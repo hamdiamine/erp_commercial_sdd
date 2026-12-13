@@ -1,6 +1,7 @@
 import type { FastifyInstance } from "fastify";
 import type { AuthEventPublisher } from "../../lib/kafka.js";
-import type { AuthRepository } from "../../lib/repository.js";
+import type { RoleRepository } from "../roles/role.repository.js";
+import type { UserRepository } from "./user.repository.js";
 import { requireTenantContext } from "../../middlewares/tenantContext.js";
 import { validateRequest } from "../../middlewares/validateRequest.js";
 import { UsersController } from "./users.controller.js";
@@ -15,9 +16,13 @@ import { UsersService } from "./users.service.js";
 
 export function registerUsersRoutes(
   app: FastifyInstance,
-  deps: { repository: AuthRepository; eventPublisher: AuthEventPublisher }
+  deps: {
+    userRepository: UserRepository;
+    roleRepository: RoleRepository;
+    eventPublisher: AuthEventPublisher;
+  }
 ): void {
-  const service = new UsersService(deps.repository, deps.eventPublisher);
+  const service = new UsersService(deps.userRepository, deps.roleRepository, deps.eventPublisher);
   const controller = new UsersController(service);
 
   app.get(

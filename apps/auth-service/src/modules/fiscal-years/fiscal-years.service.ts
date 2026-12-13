@@ -1,4 +1,4 @@
-import type { AuthRepository } from "../../lib/repository.js";
+import type { FiscalYearRepository } from "./fiscal-year.repository.js";
 import type { FiscalYearRecord } from "../../types.js";
 import type { CreateFiscalYearRequestBody } from "./fiscal-years.schema.js";
 
@@ -17,7 +17,7 @@ function serializeFiscalYear(fy: FiscalYearRecord) {
 }
 
 export class FiscalYearsService {
-  constructor(private readonly repository: AuthRepository) {}
+  constructor(private readonly repository: FiscalYearRepository) {}
 
   async list(tenantId: string) {
     const fiscalYears = await this.repository.listFiscalYears(tenantId);

@@ -3,17 +3,14 @@ import { loadAuthConfig } from "./config.js";
 import { KafkaAuthEventPublisher } from "./lib/kafka.js";
 import { logger } from "./lib/logger.js";
 import { prisma } from "./lib/prisma.js";
-import { PrismaAuthRepository } from "./lib/repository.js";
 
 const port = Number(process.env["AUTH_SERVICE_PORT"] ?? 3001);
 const host = process.env["HOST"] ?? "0.0.0.0";
 const config = loadAuthConfig();
 const eventPublisher = new KafkaAuthEventPublisher(config.kafkaBrokers);
-const repository = new PrismaAuthRepository(prisma);
 
 const app = buildApp({
   config,
-  repository,
   eventPublisher
 });
 

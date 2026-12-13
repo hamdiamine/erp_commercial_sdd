@@ -8,7 +8,9 @@ import {
   hashRefreshToken,
   verifyPassword
 } from "../../lib/password.js";
-import type { AuthRepository } from "../../lib/repository.js";
+import type { AuthModuleRepository } from "./auth.repository.js";
+import type { TenantRepository } from "../tenants/tenant.repository.js";
+import type { UserRepository } from "../users/user.repository.js";
 import type { UserRecord } from "../../types.js";
 import type { LoginRequestBody } from "./auth.schema.js";
 
@@ -35,7 +37,9 @@ export interface AuthSessionResult {
 
 export class AuthService {
   constructor(
-    private readonly repository: AuthRepository,
+    private readonly authRepository: AuthModuleRepository,
+    private readonly tenantRepository: TenantRepository,
+    private readonly userRepository: UserRepository,
     private readonly eventPublisher: AuthEventPublisher,
     private readonly config: AuthServiceConfig
   ) {}
@@ -46,7 +50,7 @@ export class AuthService {
     userAgent: string;
     correlationId: string;
   }): Promise<AuthSessionResult> {
-    const candidates = await this.repository.findAuthCandidatesByEmail(
+    const candidates = await this.authRepository.findAuthCandidatesByEmail(
       input.body.email,
       input.body.tenant_tax_id
     );
@@ -141,7 +145,7 @@ export class AuthService {
     const familyId = crypto.randomUUID();
     const expiresAt = new Date(Date.now() + this.config.refreshTokenTtlDays * 24 * 60 * 60 * 1000);
 
-    await this.repository.createRefreshToken({
+    await this.authRepository.createRefreshToken({
       user_id: user.id,
       tenant_id: tenant.id,
       token_hash: tokenHash,
@@ -176,29 +180,29 @@ export class AuthService {
     }
 
     const tokenHash = hashRefreshToken(rawRefreshToken);
-    const stored = await this.repository.findRefreshTokenByHash(tokenHash);
+    const stored = await this.authRepository.findRefreshTokenByHash(tokenHash);
 
     if (!stored) {
       throw new AppError(401, "UNAUTHORIZED", "Invalid refresh token");
     }
 
     if (stored.revoked_at !== null) {
-      await this.repository.revokeRefreshTokenFamily(stored.family_id);
+      await this.authRepository.revokeRefreshTokenFamily(stored.family_id);
       throw new AppError(401, "REFRESH_TOKEN_REUSED", "Session revoked due to token reuse");
     }
 
     if (stored.expires_at.getTime() <= Date.now()) {
-      await this.repository.revokeRefreshTokenByHash(tokenHash);
+      await this.authRepository.revokeRefreshTokenByHash(tokenHash);
       throw new AppError(401, "UNAUTHORIZED", "Refresh token expired");
     }
 
     const [tenant, user] = await Promise.all([
-      this.repository.findTenantById(stored.tenant_id),
-      this.repository.findUserById(stored.tenant_id, stored.user_id)
+      this.tenantRepository.findTenantById(stored.tenant_id),
+      this.userRepository.findUserById(stored.tenant_id, stored.user_id)
     ]);
 
     if (!tenant || tenant.status !== "ACTIVE" || !user || !user.is_active) {
-      await this.repository.revokeRefreshTokenFamily(stored.family_id);
+      await this.authRepository.revokeRefreshTokenFamily(stored.family_id);
       throw new AppError(401, "UNAUTHORIZED", "User or tenant is no longer active");
     }
 
@@ -208,7 +212,7 @@ export class AuthService {
       Date.now() + this.config.refreshTokenTtlDays * 24 * 60 * 60 * 1000
     );
 
-    await this.repository.rotateRefreshToken(stored.id, {
+    await this.authRepository.rotateRefreshToken(stored.id, {
       user_id: user.id,
       tenant_id: tenant.id,
       token_hash: nextHash,
@@ -235,15 +239,15 @@ export class AuthService {
 
   async logout(rawRefreshToken: string | undefined): Promise<void> {
     if (rawRefreshToken) {
-      await this.repository.revokeRefreshTokenByHash(hashRefreshToken(rawRefreshToken));
+      await this.authRepository.revokeRefreshTokenByHash(hashRefreshToken(rawRefreshToken));
     }
   }
 
   async getMe(tenantId: string, userId: string) {
     const [tenant, user, effective] = await Promise.all([
-      this.repository.findTenantById(tenantId),
-      this.repository.findUserById(tenantId, userId),
-      this.repository.getEffectivePermissions(tenantId, userId)
+      this.tenantRepository.findTenantById(tenantId),
+      this.userRepository.findUserById(tenantId, userId),
+      this.authRepository.getEffectivePermissions(tenantId, userId)
     ]);
 
     if (!tenant || !user || !effective || !user.is_active || tenant.status !== "ACTIVE") {
@@ -263,7 +267,7 @@ export class AuthService {
   }
 
   async getInternalUserPermissions(tenantId: string, userId: string) {
-    const effective = await this.repository.getEffectivePermissions(tenantId, userId);
+    const effective = await this.authRepository.getEffectivePermissions(tenantId, userId);
     if (!effective) {
       throw new AppError(404, "NOT_FOUND", "User not found in tenant");
     }

@@ -1,5 +1,5 @@
 import type { FastifyInstance } from "fastify";
-import type { AuthRepository } from "../../lib/repository.js";
+import type { TenantRepository } from "./tenant.repository.js";
 import { requireTenantContext } from "../../middlewares/tenantContext.js";
 import { validateRequest } from "../../middlewares/validateRequest.js";
 import { TenantsController } from "./tenants.controller.js";
@@ -8,7 +8,7 @@ import { TenantsService } from "./tenants.service.js";
 
 export function registerTenantsRoutes(
   app: FastifyInstance,
-  deps: { repository: AuthRepository }
+  deps: { repository: TenantRepository }
 ): void {
   const service = new TenantsService(deps.repository);
   const controller = new TenantsController(service);

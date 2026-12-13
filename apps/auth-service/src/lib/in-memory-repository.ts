@@ -2,15 +2,28 @@ import crypto from "node:crypto";
 import { AppError } from "./errors.js";
 import { V1_PERMISSIONS_CATALOG } from "./permissions-catalog.js";
 import type {
-  AuthRepository,
+  AuthModuleRepository,
+  CreateRefreshTokenInput
+} from "../modules/auth/auth.repository.js";
+import type {
   CreateFiscalYearInput,
-  CreateRefreshTokenInput,
+  FiscalYearRepository
+} from "../modules/fiscal-years/fiscal-year.repository.js";
+import type { PermissionRepository } from "../modules/permissions/permission.repository.js";
+import type {
   CreateRoleInput,
+  RoleRepository,
+  UpdateRoleInput
+} from "../modules/roles/role.repository.js";
+import type {
+  TenantRepository,
+  UpdateTenantInput
+} from "../modules/tenants/tenant.repository.js";
+import type {
   CreateUserInput,
-  UpdateRoleInput,
-  UpdateTenantInput,
-  UpdateUserInput
-} from "./repository.js";
+  UpdateUserInput,
+  UserRepository
+} from "../modules/users/user.repository.js";
 import type {
   AuthCandidate,
   FiscalYearRecord,
@@ -52,7 +65,15 @@ interface StoredUser {
  * In-memory implementation of AuthRepository for deterministic Vitest suites.
  * Mirrors all multi-tenant, uniqueness, and RBAC constraints of auth_db.
  */
-export class InMemoryAuthRepository implements AuthRepository {
+export class InMemoryAuthRepository
+  implements
+    AuthModuleRepository,
+    TenantRepository,
+    FiscalYearRepository,
+    UserRepository,
+    RoleRepository,
+    PermissionRepository
+{
   private readonly tenants = new Map<string, TenantRecord>();
   private readonly fiscalYears = new Map<string, FiscalYearRecord>();
   private readonly permissions = new Map<string, PermissionRecord>();

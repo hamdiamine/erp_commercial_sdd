@@ -2,7 +2,8 @@ import crypto from "node:crypto";
 import { AppError } from "../../lib/errors.js";
 import type { AuthEventPublisher } from "../../lib/kafka.js";
 import { hashPassword } from "../../lib/password.js";
-import type { AuthRepository } from "../../lib/repository.js";
+import type { RoleRepository } from "../roles/role.repository.js";
+import type { UserRepository } from "./user.repository.js";
 import type { UserRecord } from "../../types.js";
 import type {
   CreateUserRequestBody,
@@ -28,12 +29,13 @@ function serializeUser(user: UserRecord) {
 
 export class UsersService {
   constructor(
-    private readonly repository: AuthRepository,
+    private readonly userRepository: UserRepository,
+    private readonly roleRepository: RoleRepository,
     private readonly eventPublisher: AuthEventPublisher
   ) {}
 
   async list(tenantId: string, query: ListUsersQuery) {
-    const result = await this.repository.listUsers(tenantId, query);
+    const result = await this.userRepository.listUsers(tenantId, query);
     return {
       data: result.data.map(serializeUser),
       meta: {
@@ -46,7 +48,7 @@ export class UsersService {
 
   async create(tenantId: string, body: CreateUserRequestBody) {
     const passwordHash = await hashPassword(body.password);
-    const created = await this.repository.createUser(tenantId, {
+    const created = await this.userRepository.createUser(tenantId, {
       email: body.email,
       password_hash: passwordHash,
       first_name: body.first_name,
@@ -64,7 +66,7 @@ export class UsersService {
     targetUserId: string;
     body: UpdateUserRequestBody;
   }) {
-    const existing = await this.repository.findUserById(input.tenantId, input.targetUserId);
+    const existing = await this.userRepository.findUserById(input.tenantId, input.targetUserId);
     if (!existing) {
       throw new AppError(404, "NOT_FOUND", "User not found in current tenant");
     }
@@ -75,7 +77,7 @@ export class UsersService {
       }
       const isSystemAdmin = existing.roles.some((r) => r.is_system);
       if (isSystemAdmin && existing.is_active) {
-        const activeAdmins = await this.repository.countActiveSystemAdmins(input.tenantId);
+        const activeAdmins = await this.userRepository.countActiveSystemAdmins(input.tenantId);
         if (activeAdmins <= 1) {
           throw new AppError(
             409,
@@ -86,7 +88,7 @@ export class UsersService {
       }
     }
 
-    const updated = await this.repository.updateUser(
+    const updated = await this.userRepository.updateUser(
       input.tenantId,
       input.targetUserId,
       input.body
@@ -122,18 +124,18 @@ export class UsersService {
     targetUserId: string;
     body: UpdateUserRolesRequestBody;
   }) {
-    const existing = await this.repository.findUserById(input.tenantId, input.targetUserId);
+    const existing = await this.userRepository.findUserById(input.tenantId, input.targetUserId);
     if (!existing) {
       throw new AppError(404, "NOT_FOUND", "User not found in current tenant");
     }
 
     const hadSystemAdmin = existing.roles.some((r) => r.is_system);
     if (hadSystemAdmin && existing.is_active) {
-      const tenantRoles = await this.repository.listRoles(input.tenantId);
+      const tenantRoles = await this.roleRepository.listRoles(input.tenantId);
       const systemRoleIds = new Set(tenantRoles.filter((r) => r.is_system).map((r) => r.id));
       const keepsSystemRole = input.body.role_ids.some((rid) => systemRoleIds.has(rid));
       if (!keepsSystemRole) {
-        const activeAdmins = await this.repository.countActiveSystemAdmins(input.tenantId);
+        const activeAdmins = await this.userRepository.countActiveSystemAdmins(input.tenantId);
         if (activeAdmins <= 1) {
           throw new AppError(
             409,
@@ -144,7 +146,7 @@ export class UsersService {
       }
     }
 
-    const updated = await this.repository.replaceUserRoles(
+    const updated = await this.userRepository.replaceUserRoles(
       input.tenantId,
       input.targetUserId,
       input.body.role_ids

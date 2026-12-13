@@ -1,7 +1,7 @@
 import crypto from "node:crypto";
 import { AppError } from "../../lib/errors.js";
 import type { AuthEventPublisher } from "../../lib/kafka.js";
-import type { AuthRepository } from "../../lib/repository.js";
+import type { RoleRepository } from "./role.repository.js";
 import type { RoleRecord } from "../../types.js";
 import type {
   CreateRoleRequestBody,
@@ -25,7 +25,7 @@ function serializeRole(role: RoleRecord) {
 
 export class RolesService {
   constructor(
-    private readonly repository: AuthRepository,
+    private readonly repository: RoleRepository,
     private readonly eventPublisher: AuthEventPublisher
   ) {}
 

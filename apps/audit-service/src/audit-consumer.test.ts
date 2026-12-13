@@ -1,12 +1,30 @@
 import crypto from "node:crypto";
-import { describe, expect, it } from "vitest";
-import type { AuthEvent } from "@repo/events";
-import { handleAuthAuditEvent } from "./kafka-consumer.js";
-import { InMemoryAuditRepository } from "./repository.js";
+import { afterAll, describe, expect, it } from "vitest";
+import type { AuthEvent, CommercialEvent } from "@repo/events";
+import { buildApp } from "./app.js";
+import { InMemoryAuditRepository } from "./modules/audit/audit.repository.js";
+import {
+  handleAuthAuditEvent,
+  handleCommercialAuditEvent
+} from "./modules/audit/audit.consumer.js";
+import { AuditService } from "./modules/audit/audit.service.js";
 
-describe("audit-service — async Kafka consumer & idempotency", () => {
+describe("audit-service — modular architecture, idempotency & tenant isolation", () => {
+  const repo = new InMemoryAuditRepository();
+  const auditService = new AuditService(repo);
+  const app = buildApp({ repository: repo });
+
+  afterAll(async () => {
+    await app.close();
+  });
+
+  it("GET /health returns status ok and service name", async () => {
+    const res = await app.inject({ method: "GET", url: "/health" });
+    expect(res.statusCode).toBe(200);
+    expect(res.json()).toEqual({ status: "ok", service: "audit-service" });
+  });
+
   it("persists auth.events asynchronously and deduplicates duplicate event_id idempotently", async () => {
-    const repo = new InMemoryAuditRepository();
     const tenantId = crypto.randomUUID();
     const userId = crypto.randomUUID();
     const eventId = crypto.randomUUID();
@@ -25,33 +43,32 @@ describe("audit-service — async Kafka consumer & idempotency", () => {
       }
     };
 
-    const first = await handleAuthAuditEvent(loggedInEvent, repo);
+    const first = await handleAuthAuditEvent(loggedInEvent, auditService);
     expect(first.inserted).toBe(true);
-    expect(repo.count()).toBe(1);
 
     // Re-delivery of exact same event_id -> idempotent no-op
-    const duplicate = await handleAuthAuditEvent(loggedInEvent, repo);
+    const duplicate = await handleAuthAuditEvent(loggedInEvent, auditService);
     expect(duplicate.inserted).toBe(false);
-    expect(repo.count()).toBe(1);
 
-    const saved = await repo.findByEventId(eventId);
+    const saved = await auditService.findByEventId(eventId);
     expect(saved).not.toBeNull();
     expect(saved?.tenant_id).toBe(tenantId);
     expect(saved?.event_type).toBe("auth.user.logged_in");
   });
 
-  it("persists auth.user.login_failed and auth.permissions.updated with valid envelopes", async () => {
-    const repo = new InMemoryAuditRepository();
-    const tenantId = crypto.randomUUID();
-    const userId = crypto.randomUUID();
+  it("persists commercial.events and enforces strict cross-tenant isolation on GET /api/audit-logs", async () => {
+    const tenantA = crypto.randomUUID();
+    const tenantB = crypto.randomUUID();
+    const userA = crypto.randomUUID();
+    const userB = crypto.randomUUID();
 
-    const failedEvent: AuthEvent = {
+    const failedEventA: AuthEvent = {
       event_id: crypto.randomUUID(),
       event_type: "auth.user.login_failed",
       event_version: 1,
       timestamp: new Date().toISOString(),
-      tenant_id: tenantId,
-      user_id: userId,
+      tenant_id: tenantA,
+      user_id: userA,
       correlation_id: crypto.randomUUID(),
       payload: {
         identifier: "admin-a@alpha.tn",
@@ -60,29 +77,44 @@ describe("audit-service — async Kafka consumer & idempotency", () => {
       }
     };
 
-    const permsUpdatedEvent: AuthEvent = {
+    const invoiceEventB: CommercialEvent = {
       event_id: crypto.randomUUID(),
-      event_type: "auth.permissions.updated",
+      event_type: "commercial.invoice.created",
       event_version: 1,
       timestamp: new Date().toISOString(),
-      tenant_id: tenantId,
-      user_id: userId,
+      tenant_id: tenantB,
+      user_id: userB,
       correlation_id: crypto.randomUUID(),
       payload: {
-        affected_user_ids: [crypto.randomUUID()],
-        role_id: crypto.randomUUID(),
-        reason: "ROLE_PERMISSIONS_CHANGED"
+        invoice_id: crypto.randomUUID(),
+        customer_id: crypto.randomUUID(),
+        total_ttc: "1250.500"
       }
     };
 
-    await handleAuthAuditEvent(failedEvent, repo);
-    await handleAuthAuditEvent(permsUpdatedEvent, repo);
+    await handleAuthAuditEvent(failedEventA, auditService);
+    await handleCommercialAuditEvent(invoiceEventB, auditService);
 
-    const logs = await repo.listByTenant(tenantId);
-    expect(logs).toHaveLength(2);
-    expect(logs.map((l) => l.event_type).sort()).toEqual([
-      "auth.permissions.updated",
-      "auth.user.login_failed"
-    ]);
+    // Missing internal headers -> 401
+    const unauthRes = await app.inject({ method: "GET", url: "/api/audit-logs" });
+    expect(unauthRes.statusCode).toBe(401);
+
+    // Tenant A only sees Tenant A's logs, never Tenant B's
+    const resA = await app.inject({
+      method: "GET",
+      url: "/api/audit-logs",
+      headers: {
+        "x-tenant-id": tenantA,
+        "x-user-id": userA
+      }
+    });
+    expect(resA.statusCode).toBe(200);
+    const bodyA = resA.json<{
+      data: Array<{ tenant_id: string; event_type: string }>;
+      meta: { total: number };
+    }>();
+    expect(bodyA.meta.total).toBe(1);
+    expect(bodyA.data.every((row) => row.tenant_id === tenantA)).toBe(true);
+    expect(bodyA.data[0]?.event_type).toBe("auth.user.login_failed");
   });
 });

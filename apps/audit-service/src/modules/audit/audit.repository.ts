@@ -1,6 +1,6 @@
 import crypto from "node:crypto";
-import { Prisma, type PrismaClient } from "./generated/prisma/index.js";
-import type { AuthEvent } from "@repo/events";
+import { Prisma, type PrismaClient } from "../../generated/prisma/index.js";
+import type { KafkaEvent } from "@repo/events";
 
 export interface AuditLogRecord {
   id: string;
@@ -15,20 +15,30 @@ export interface AuditLogRecord {
   received_at: Date;
 }
 
+export interface ListAuditLogsParams {
+  page: number;
+  limit: number;
+  event_type?: string | undefined;
+  user_id?: string | undefined;
+}
+
 export interface AuditRepository {
   /**
    * Idempotently inserts an audit event keyed by event_id.
    * Returns { inserted: true } if newly persisted, or { inserted: false } if duplicate.
    */
-  recordEventIdempotent(event: AuthEvent): Promise<{ inserted: boolean }>;
+  recordEventIdempotent(event: KafkaEvent): Promise<{ inserted: boolean }>;
   findByEventId(eventId: string): Promise<AuditLogRecord | null>;
-  listByTenant(tenantId: string): Promise<AuditLogRecord[]>;
+  listByTenant(
+    tenantId: string,
+    params: ListAuditLogsParams
+  ): Promise<{ data: AuditLogRecord[]; total: number }>;
 }
 
 export class PrismaAuditRepository implements AuditRepository {
   constructor(private readonly prisma: PrismaClient) {}
 
-  async recordEventIdempotent(event: AuthEvent): Promise<{ inserted: boolean }> {
+  async recordEventIdempotent(event: KafkaEvent): Promise<{ inserted: boolean }> {
     try {
       await this.prisma.auditLog.create({
         data: {
@@ -61,22 +71,40 @@ export class PrismaAuditRepository implements AuditRepository {
     };
   }
 
-  async listByTenant(tenantId: string): Promise<AuditLogRecord[]> {
-    const rows = await this.prisma.auditLog.findMany({
-      where: { tenant_id: tenantId },
-      orderBy: { occurred_at: "desc" }
-    });
-    return rows.map((row) => ({
-      ...row,
-      payload: row.payload as Record<string, unknown>
-    }));
+  async listByTenant(
+    tenantId: string,
+    params: ListAuditLogsParams
+  ): Promise<{ data: AuditLogRecord[]; total: number }> {
+    const where: Prisma.AuditLogWhereInput = {
+      tenant_id: tenantId,
+      ...(params.event_type ? { event_type: params.event_type } : {}),
+      ...(params.user_id ? { user_id: params.user_id } : {})
+    };
+
+    const [rows, total] = await Promise.all([
+      this.prisma.auditLog.findMany({
+        where,
+        orderBy: { occurred_at: "desc" },
+        skip: (params.page - 1) * params.limit,
+        take: params.limit
+      }),
+      this.prisma.auditLog.count({ where })
+    ]);
+
+    return {
+      data: rows.map((row) => ({
+        ...row,
+        payload: row.payload as Record<string, unknown>
+      })),
+      total
+    };
   }
 }
 
 export class InMemoryAuditRepository implements AuditRepository {
   private readonly byEventId = new Map<string, AuditLogRecord>();
 
-  async recordEventIdempotent(event: AuthEvent): Promise<{ inserted: boolean }> {
+  async recordEventIdempotent(event: KafkaEvent): Promise<{ inserted: boolean }> {
     if (this.byEventId.has(event.event_id)) {
       return { inserted: false };
     }
@@ -99,10 +127,21 @@ export class InMemoryAuditRepository implements AuditRepository {
     return this.byEventId.get(eventId) ?? null;
   }
 
-  async listByTenant(tenantId: string): Promise<AuditLogRecord[]> {
-    return Array.from(this.byEventId.values())
+  async listByTenant(
+    tenantId: string,
+    params: ListAuditLogsParams
+  ): Promise<{ data: AuditLogRecord[]; total: number }> {
+    const filtered = Array.from(this.byEventId.values())
       .filter((r) => r.tenant_id === tenantId)
+      .filter((r) => (params.event_type ? r.event_type === params.event_type : true))
+      .filter((r) => (params.user_id ? r.user_id === params.user_id : true))
       .sort((a, b) => b.occurred_at.getTime() - a.occurred_at.getTime());
+
+    const start = (params.page - 1) * params.limit;
+    return {
+      data: filtered.slice(start, start + params.limit),
+      total: filtered.length
+    };
   }
 
   count(): number {

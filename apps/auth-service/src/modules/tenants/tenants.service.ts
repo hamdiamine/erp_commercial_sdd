@@ -1,5 +1,5 @@
 import { AppError } from "../../lib/errors.js";
-import type { AuthRepository } from "../../lib/repository.js";
+import type { TenantRepository } from "./tenant.repository.js";
 import type { TenantRecord } from "../../types.js";
 import type { UpdateTenantRequestBody } from "./tenants.schema.js";
 
@@ -20,7 +20,7 @@ function serializeTenant(tenant: TenantRecord) {
 }
 
 export class TenantsService {
-  constructor(private readonly repository: AuthRepository) {}
+  constructor(private readonly repository: TenantRepository) {}
 
   async getCurrent(tenantId: string) {
     const tenant = await this.repository.findTenantById(tenantId);

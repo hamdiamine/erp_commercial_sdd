@@ -1,7 +1,9 @@
 import type { FastifyInstance } from "fastify";
 import type { AuthServiceConfig } from "../../config.js";
 import type { AuthEventPublisher } from "../../lib/kafka.js";
-import type { AuthRepository } from "../../lib/repository.js";
+import type { AuthModuleRepository } from "./auth.repository.js";
+import type { TenantRepository } from "../tenants/tenant.repository.js";
+import type { UserRepository } from "../users/user.repository.js";
 import {
   requireInternalGateway,
   requireTenantContext
@@ -14,12 +16,20 @@ import { AuthService } from "./auth.service.js";
 export function registerAuthRoutes(
   app: FastifyInstance,
   deps: {
-    repository: AuthRepository;
+    authRepository: AuthModuleRepository;
+    tenantRepository: TenantRepository;
+    userRepository: UserRepository;
     eventPublisher: AuthEventPublisher;
     config: AuthServiceConfig;
   }
 ): void {
-  const service = new AuthService(deps.repository, deps.eventPublisher, deps.config);
+  const service = new AuthService(
+    deps.authRepository,
+    deps.tenantRepository,
+    deps.userRepository,
+    deps.eventPublisher,
+    deps.config
+  );
   const controller = new AuthController(service, deps.config);
 
   app.post(

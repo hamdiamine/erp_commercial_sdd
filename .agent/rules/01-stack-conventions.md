@@ -30,8 +30,9 @@
    - `src/app.ts` & `src/server.ts`
    - `src/middlewares/` (gestion d'erreurs globale, validation Zod, extraction du contexte tenant)
    - `src/lib/` (clients Prisma, Kafka, Redis, logger)
-   - `src/modules/<module>/` contenant 4 fichiers aux responsabilités strictes :
+   - `src/modules/<module>/` contenant 5 fichiers aux responsabilités strictes :
      - `<module>.schema.ts` : schémas de validation Zod des entrées (`body`, `params`, `query`).
      - `<module>.route.ts` : déclare les routes HTTP, attache les middlewares (validation Zod, RBAC) et délègue au contrôleur. **Interdiction :** aucune logique métier, aucun appel Prisma. Toutes les routes sont référencées dans `app.ts`.
      - `<module>.controller.ts` : extrait les données HTTP (`req.body`, `req.params`, headers `x-tenant-id`/`x-user-id`), appelle **uniquement** `<module>.service.ts` et renvoie le statut HTTP et le JSON. **Interdiction :** aucun appel Prisma, aucune règle métier, aucune publication Kafka.
-     - `<module>.service.ts` : contient tout le traitement métier, les appels Prisma (toujours filtrés par `tenant_id`) et la publication des événements Kafka. **Interdiction :** ne doit jamais importer ni manipuler `req` ou `res` (100 % agnostique de HTTP).
+     - `<module>.service.ts` : contient la logique métier, l'orchestration, la publication des événements Kafka et les appels aux repositories. **Interdiction :** 100 % agnostique de HTTP (ne doit jamais importer ni manipuler `req` ou `res`) et **aucun appel Prisma direct**.
+     - `<module>.repository.ts` : **couche d'accès aux données exclusive** contenant uniquement les requêtes Prisma du module, systématiquement filtrées par `tenant_id` (sauf catalogue global `Permission` ou résolution login).

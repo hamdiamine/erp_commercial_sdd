@@ -1,8 +1,8 @@
-import type { AuthRepository } from "../../lib/repository.js";
+import type { PermissionRepository } from "./permission.repository.js";
 import type { PermissionRecord } from "../../types.js";
 
 export class PermissionsService {
-  constructor(private readonly repository: AuthRepository) {}
+  constructor(private readonly repository: PermissionRepository) {}
 
   async listGroupedByModule() {
     const permissions = await this.repository.listPermissions();
