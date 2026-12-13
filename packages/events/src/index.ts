@@ -1,0 +1,165 @@
+import { z } from "zod";
+
+export const KAFKA_TOPICS = {
+  AUTH_EVENTS: "auth.events",
+  AUTH_EVENTS_DLT: "auth.events.dlt",
+  COMMERCIAL_EVENTS: "commercial.events",
+  COMMERCIAL_EVENTS_DLT: "commercial.events.dlt"
+} as const;
+
+export type KafkaTopic = (typeof KAFKA_TOPICS)[keyof typeof KAFKA_TOPICS];
+
+/**
+ * Montant exact en Dinars Tunisiens avec 3 décimales (millimes).
+ * Jamais de float binaire.
+ */
+export const tndAmountStringSchema = z
+  .string()
+  .regex(/^-?\d+\.\d{3}$/, "Expected exact TND decimal string with 3 decimal places (millimes)");
+
+export type TndAmountString = z.infer<typeof tndAmountStringSchema>;
+
+/**
+ * Enveloppe standard obligatoire pour tout événement Kafka (@repo/events).
+ */
+export const baseEventEnvelopeSchema = z.object({
+  event_id: z.string().uuid(),
+  event_type: z.string().min(1),
+  event_version: z.number().int().min(1),
+  timestamp: z.string().datetime(),
+  tenant_id: z.string().uuid().nullable(),
+  user_id: z.string().uuid().nullable(),
+  correlation_id: z.string().uuid()
+});
+
+export type BaseEventEnvelope = z.infer<typeof baseEventEnvelopeSchema>;
+
+// ============================================================================
+// Topic: auth.events
+// ============================================================================
+
+export const authUserLoggedInEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("auth.user.logged_in"),
+  payload: z.object({
+    ip_address: z.string().min(1),
+    user_agent: z.string().min(1)
+  })
+});
+
+export const authUserLoginFailedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("auth.user.login_failed"),
+  payload: z.object({
+    identifier: z.string().min(1),
+    reason: z.enum(["INVALID_CREDENTIALS", "ACCOUNT_LOCKED", "TENANT_SUSPENDED"]),
+    ip_address: z.string().min(1)
+  })
+});
+
+export const authTenantCreatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("auth.tenant.created"),
+  payload: z.object({
+    company_name: z.string().min(1),
+    tax_id: z.string().min(1)
+  })
+});
+
+export const authPermissionsUpdatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("auth.permissions.updated"),
+  payload: z.object({
+    affected_user_ids: z.array(z.string().uuid()).min(1),
+    role_id: z.string().uuid().nullable().optional(),
+    reason: z.enum(["USER_ROLES_CHANGED", "ROLE_PERMISSIONS_CHANGED", "USER_DEACTIVATED"])
+  })
+});
+
+export const authEventSchema = z.discriminatedUnion("event_type", [
+  authUserLoggedInEventSchema,
+  authUserLoginFailedEventSchema,
+  authTenantCreatedEventSchema,
+  authPermissionsUpdatedEventSchema
+]);
+
+export type AuthUserLoggedInEvent = z.infer<typeof authUserLoggedInEventSchema>;
+export type AuthUserLoginFailedEvent = z.infer<typeof authUserLoginFailedEventSchema>;
+export type AuthTenantCreatedEvent = z.infer<typeof authTenantCreatedEventSchema>;
+export type AuthPermissionsUpdatedEvent = z.infer<typeof authPermissionsUpdatedEventSchema>;
+export type AuthEvent = z.infer<typeof authEventSchema>;
+
+// ============================================================================
+// Topic: commercial.events
+// ============================================================================
+
+export const commercialInvoiceCreatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.invoice.created"),
+  payload: z.object({
+    invoice_id: z.string().uuid(),
+    customer_id: z.string().uuid(),
+    source_delivery_note_ids: z.array(z.string().uuid()).optional(),
+    total_ttc: tndAmountStringSchema
+  })
+});
+
+export const commercialInvoiceValidatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.invoice.validated"),
+  payload: z.object({
+    invoice_id: z.string().uuid(),
+    invoice_number: z.string().min(1),
+    customer_id: z.string().uuid(),
+    total_ht: tndAmountStringSchema,
+    total_fodec: tndAmountStringSchema,
+    total_tva: tndAmountStringSchema,
+    stamp_duty: tndAmountStringSchema,
+    total_ttc: tndAmountStringSchema,
+    vat_suspended: z.boolean().optional(),
+    validated_at: z.string().datetime()
+  })
+});
+
+export const commercialCreditNoteCreatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.credit_note.created"),
+  payload: z.object({
+    credit_note_id: z.string().uuid(),
+    credit_note_number: z.string().min(1),
+    original_invoice_id: z.string().uuid(),
+    total_ttc: tndAmountStringSchema,
+    reason: z.string().min(1)
+  })
+});
+
+export const commercialPaymentRecordedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.payment.recorded"),
+  payload: z.object({
+    payment_id: z.string().uuid(),
+    invoice_id: z.string().uuid(),
+    customer_id: z.string().uuid(),
+    amount: tndAmountStringSchema,
+    payment_method: z.enum(["CASH", "BANK_TRANSFER", "CHECK"]),
+    paid_at: z.string().datetime()
+  })
+});
+
+export const commercialEventSchema = z.discriminatedUnion("event_type", [
+  commercialInvoiceCreatedEventSchema,
+  commercialInvoiceValidatedEventSchema,
+  commercialCreditNoteCreatedEventSchema,
+  commercialPaymentRecordedEventSchema
+]);
+
+export type CommercialInvoiceCreatedEvent = z.infer<typeof commercialInvoiceCreatedEventSchema>;
+export type CommercialInvoiceValidatedEvent = z.infer<typeof commercialInvoiceValidatedEventSchema>;
+export type CommercialCreditNoteCreatedEvent = z.infer<typeof commercialCreditNoteCreatedEventSchema>;
+export type CommercialPaymentRecordedEvent = z.infer<typeof commercialPaymentRecordedEventSchema>;
+export type CommercialEvent = z.infer<typeof commercialEventSchema>;
+
+export const kafkaEventSchema = z.discriminatedUnion("event_type", [
+  authUserLoggedInEventSchema,
+  authUserLoginFailedEventSchema,
+  authTenantCreatedEventSchema,
+  authPermissionsUpdatedEventSchema,
+  commercialInvoiceCreatedEventSchema,
+  commercialInvoiceValidatedEventSchema,
+  commercialCreditNoteCreatedEventSchema,
+  commercialPaymentRecordedEventSchema
+]);
+
+export type KafkaEvent = z.infer<typeof kafkaEventSchema>;
