@@ -37,53 +37,52 @@ async function seed(): Promise<void> {
       permissions.push(perm);
     }
 
-    // 2. Seed initial demo tenant
-    let createdNewTenant = false;
-    let tenant = await tx.tenant.findUnique({ where: { tax_id: demoTaxId } });
-    if (!tenant) {
-      tenant = await tx.tenant.create({
-        data: {
-          company_name: demoCompanyName,
-          tax_id: demoTaxId,
-          default_currency: "TND",
-          status: "ACTIVE"
-        }
-      });
-      createdNewTenant = true;
-    }
+    // 2. Seed initial demo tenant (idempotent upsert)
+    const existingTenant = await tx.tenant.findUnique({
+      where: { tax_id: demoTaxId },
+      select: { id: true }
+    });
+    const createdNewTenant = existingTenant === null;
+
+    const tenant = await tx.tenant.upsert({
+      where: { tax_id: demoTaxId },
+      update: {},
+      create: {
+        company_name: demoCompanyName,
+        tax_id: demoTaxId,
+        default_currency: "TND",
+        status: "ACTIVE"
+      }
+    });
 
     // 3. Seed current fiscal year (OPEN, is_default = true)
     const fyLabel = String(currentYear);
-    const existingFy = await tx.fiscalYear.findUnique({
-      where: { tenant_id_label: { tenant_id: tenant.id, label: fyLabel } }
+    await tx.fiscalYear.upsert({
+      where: { tenant_id_label: { tenant_id: tenant.id, label: fyLabel } },
+      update: {},
+      create: {
+        tenant_id: tenant.id,
+        label: fyLabel,
+        start_date: new Date(`${currentYear}-01-01T00:00:00.000Z`),
+        end_date: new Date(`${currentYear}-12-31T00:00:00.000Z`),
+        status: "OPEN",
+        is_default: true
+      }
     });
-    if (!existingFy) {
-      await tx.fiscalYear.create({
-        data: {
-          tenant_id: tenant.id,
-          label: fyLabel,
-          start_date: new Date(`${currentYear}-01-01T00:00:00.000Z`),
-          end_date: new Date(`${currentYear}-12-31T00:00:00.000Z`),
-          status: "OPEN",
-          is_default: true
-        }
-      });
-    }
 
-    // 4. Seed system Admin role with all global permissions
-    let adminRole = await tx.role.findFirst({
-      where: { tenant_id: tenant.id, is_system: true }
+    // 4. Seed system Admin role with all global permissions (idempotent upsert)
+    const adminRole = await tx.role.upsert({
+      where: { tenant_id_name: { tenant_id: tenant.id, name: "Administrateur" } },
+      update: {
+        is_system: true
+      },
+      create: {
+        tenant_id: tenant.id,
+        name: "Administrateur",
+        description: "Rôle administrateur système initial du tenant",
+        is_system: true
+      }
     });
-    if (!adminRole) {
-      adminRole = await tx.role.create({
-        data: {
-          tenant_id: tenant.id,
-          name: "Administrateur",
-          description: "Rôle administrateur système initial du tenant",
-          is_system: true
-        }
-      });
-    }
 
     await tx.rolePermission.createMany({
       data: permissions.map((p) => ({
@@ -93,26 +92,29 @@ async function seed(): Promise<void> {
       skipDuplicates: true
     });
 
-    // 5. Seed initial Admin user
-    let adminUser = await tx.user.findUnique({
-      where: { tenant_id_email: { tenant_id: tenant.id, email: demoAdminEmail } }
+    // 5. Seed initial Admin user and role assignment (idempotent upsert)
+    const adminUser = await tx.user.upsert({
+      where: { tenant_id_email: { tenant_id: tenant.id, email: demoAdminEmail } },
+      update: {},
+      create: {
+        tenant_id: tenant.id,
+        email: demoAdminEmail,
+        password_hash: passwordHash,
+        first_name: "Admin",
+        last_name: "System",
+        preferred_language: "fr",
+        is_active: true
+      }
     });
-    if (!adminUser) {
-      adminUser = await tx.user.create({
-        data: {
-          tenant_id: tenant.id,
-          email: demoAdminEmail,
-          password_hash: passwordHash,
-          first_name: "Admin",
-          last_name: "System",
-          preferred_language: "fr",
-          is_active: true,
-          user_roles: {
-            create: { role_id: adminRole.id }
-          }
-        }
-      });
-    }
+
+    await tx.userRole.upsert({
+      where: { user_id_role_id: { user_id: adminUser.id, role_id: adminRole.id } },
+      update: {},
+      create: {
+        user_id: adminUser.id,
+        role_id: adminRole.id
+      }
+    });
 
     return { tenant, adminUser, createdNewTenant, permissionsCount: permissions.length };
   });
@@ -139,9 +141,16 @@ async function seed(): Promise<void> {
     }
   }
 
-  console.log(
-    `[auth-service:seed] Seeded ${result.permissionsCount} permissions, tenant=${result.tenant.company_name} (${result.tenant.tax_id}), admin=${result.adminUser.email}`
-  );
+  const erpWebPort = process.env["ERP_WEB_PORT"] ?? "5173";
+  console.log("============================================================");
+  console.log("[auth-service:seed] Compte Admin de démonstration prêt :");
+  console.log(`  Société          : ${result.tenant.company_name}`);
+  console.log(`  Matricule fiscal : ${result.tenant.tax_id}`);
+  console.log(`  Email            : ${result.adminUser.email}`);
+  console.log(`  Mot de passe     : ${demoAdminPassword}`);
+  console.log(`  ERP Web          : http://localhost:${erpWebPort}`);
+  console.log(`  Permissions V1   : ${String(result.permissionsCount)}`);
+  console.log("============================================================");
 }
 
 seed()

@@ -9,7 +9,12 @@
     "pnpm": ">=9.0.0"
   },
   "scripts": {
-    "dev": "pnpm -r --parallel dev",
+    "infra:up": "docker compose up -d --wait",
+    "infra:down": "docker compose down",
+    "db:setup": "tsx scripts/db-setup.ts",
+    "dev": "tsx scripts/dev.ts",
+    "stack:up": "tsx scripts/stack-up.ts",
+    "test:smoke": "tsx scripts/smoke-test.ts",
     "build": "pnpm -r build",
     "test": "pnpm -r test",
     "typecheck": "pnpm -r typecheck",
