@@ -18,3 +18,20 @@
 - `@repo/events` : Contrats, schémas et enveloppes d'événements Kafka.
 - `@repo/ui` : Composants shadcn/ui partagés entre les frontends.
 - Interdiction de créer un package Prisma partagé entre microservices (cf. règle `04-microservices-kafka.md`).
+
+## Architecture modulaire Backend (Obligatoire sur tous les microservices)
+
+1. **Séparation `app.ts` et `server.ts` :**
+   - `src/app.ts` configure uniquement l'application HTTP (middlewares globaux, parseur JSON, `correlation_id`, montage des routes des modules, `errorHandler`) et exporte l'instance `app`. Il n'appelle jamais `.listen()` et ne contient aucune logique métier ni définition directe de route métier.
+   - `src/server.ts` importe `app`, initialise les connexions (Prisma, Kafka, Redis), lance l'écoute réseau et gère l'arrêt propre (`graceful shutdown`).
+
+2. **Organisation par module métier (`src/modules/<module>/`) :**
+   Chaque microservice (`api-gateway`, `auth-service`, `commercial-service`, `audit-service`) suit strictement cette arborescence :
+   - `src/app.ts` & `src/server.ts`
+   - `src/middlewares/` (gestion d'erreurs globale, validation Zod, extraction du contexte tenant)
+   - `src/lib/` (clients Prisma, Kafka, Redis, logger)
+   - `src/modules/<module>/` contenant 4 fichiers aux responsabilités strictes :
+     - `<module>.schema.ts` : schémas de validation Zod des entrées (`body`, `params`, `query`).
+     - `<module>.route.ts` : déclare les routes HTTP, attache les middlewares (validation Zod, RBAC) et délègue au contrôleur. **Interdiction :** aucune logique métier, aucun appel Prisma. Toutes les routes sont référencées dans `app.ts`.
+     - `<module>.controller.ts` : extrait les données HTTP (`req.body`, `req.params`, headers `x-tenant-id`/`x-user-id`), appelle **uniquement** `<module>.service.ts` et renvoie le statut HTTP et le JSON. **Interdiction :** aucun appel Prisma, aucune règle métier, aucune publication Kafka.
+     - `<module>.service.ts` : contient tout le traitement métier, les appels Prisma (toujours filtrés par `tenant_id`) et la publication des événements Kafka. **Interdiction :** ne doit jamais importer ni manipuler `req` ou `res` (100 % agnostique de HTTP).
