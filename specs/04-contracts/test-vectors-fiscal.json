@@ -1,0 +1,1518 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "contract_version": "1.0.0",
+  "engine_package": "@repo/fiscal-tn",
+  "specification_ref": "specs/02-domain-rules/tn-tax-engine.md",
+  "unit": "millimes (1 TND = 1000 millimes)",
+  "rounding_mode": "HALF_UP",
+  "vat_aggregation_mode": "AGGREGATED_BY_TAX_CODE_AND_RATE",
+  "vectors": [
+    {
+      "id": "TV-01",
+      "name": "Facture simple nominale — TVA 19% + Timbre 1.000 TND",
+      "description": "Cas nominal V1 : une ligne à TVA 19% sans remise ni FODEC, avec droit de timbre fiscal de 1.000 TND.",
+      "input": {
+        "document_type": "INVOICE",
+        "document_date": "2026-03-15",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "2",
+            "unit_price_ht_millimes": 50000,
+            "discount": { "type": "NONE", "value": 0 },
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "INVOICE",
+        "document_date": "2026-03-15",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": true,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "2",
+            "unit_price_ht_millimes": 50000,
+            "gross_ht_millimes": 100000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 100000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 100000,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 19000,
+            "theoretical_line_vat_millimes": 19000,
+            "line_ttc_millimes": 119000
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 100000,
+            "vat_millimes": 19000,
+            "theoretical_vat_millimes": 19000
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 100000,
+          "total_discount_millimes": 0,
+          "total_net_ht_millimes": 100000,
+          "total_fodec_millimes": 0,
+          "total_vat_base_millimes": 100000,
+          "total_vat_millimes": 19000,
+          "total_theoretical_vat_millimes": 19000,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 1000,
+          "total_ttc_millimes": 120000
+        }
+      }
+    },
+    {
+      "id": "TV-02",
+      "name": "Facture multi-taux — 19%, 13%, 7% et 0% avec ventilation",
+      "description": "Vérifie le regroupement et le tri décroissant de vat_breakdown sur les 4 taux tunisiens standards.",
+      "input": {
+        "document_type": "INVOICE",
+        "document_date": "2026-04-10",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 80000,
+            "fodec_applicable": false,
+            "vat_code": "TVA_0",
+            "vat_rate_bps": 0
+          },
+          {
+            "line_id": "L2",
+            "quantity": "1",
+            "unit_price_ht_millimes": 150000,
+            "fodec_applicable": false,
+            "vat_code": "TVA_7",
+            "vat_rate_bps": 700
+          },
+          {
+            "line_id": "L3",
+            "quantity": "1",
+            "unit_price_ht_millimes": 200000,
+            "fodec_applicable": false,
+            "vat_code": "TVA_13",
+            "vat_rate_bps": 1300
+          },
+          {
+            "line_id": "L4",
+            "quantity": "1",
+            "unit_price_ht_millimes": 100000,
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "INVOICE",
+        "document_date": "2026-04-10",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": true,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 80000,
+            "gross_ht_millimes": 80000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 80000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 80000,
+            "vat_code": "TVA_0",
+            "theoretical_vat_rate_bps": 0,
+            "effective_vat_rate_bps": 0,
+            "line_vat_millimes": 0,
+            "theoretical_line_vat_millimes": 0,
+            "line_ttc_millimes": 80000
+          },
+          {
+            "line_id": "L2",
+            "quantity": "1",
+            "unit_price_ht_millimes": 150000,
+            "gross_ht_millimes": 150000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 150000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 150000,
+            "vat_code": "TVA_7",
+            "theoretical_vat_rate_bps": 700,
+            "effective_vat_rate_bps": 700,
+            "line_vat_millimes": 10500,
+            "theoretical_line_vat_millimes": 10500,
+            "line_ttc_millimes": 160500
+          },
+          {
+            "line_id": "L3",
+            "quantity": "1",
+            "unit_price_ht_millimes": 200000,
+            "gross_ht_millimes": 200000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 200000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 200000,
+            "vat_code": "TVA_13",
+            "theoretical_vat_rate_bps": 1300,
+            "effective_vat_rate_bps": 1300,
+            "line_vat_millimes": 26000,
+            "theoretical_line_vat_millimes": 26000,
+            "line_ttc_millimes": 226000
+          },
+          {
+            "line_id": "L4",
+            "quantity": "1",
+            "unit_price_ht_millimes": 100000,
+            "gross_ht_millimes": 100000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 100000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 100000,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 19000,
+            "theoretical_line_vat_millimes": 19000,
+            "line_ttc_millimes": 119000
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 100000,
+            "vat_millimes": 19000,
+            "theoretical_vat_millimes": 19000
+          },
+          {
+            "vat_code": "TVA_13",
+            "theoretical_vat_rate_bps": 1300,
+            "effective_vat_rate_bps": 1300,
+            "vat_base_millimes": 200000,
+            "vat_millimes": 26000,
+            "theoretical_vat_millimes": 26000
+          },
+          {
+            "vat_code": "TVA_7",
+            "theoretical_vat_rate_bps": 700,
+            "effective_vat_rate_bps": 700,
+            "vat_base_millimes": 150000,
+            "vat_millimes": 10500,
+            "theoretical_vat_millimes": 10500
+          },
+          {
+            "vat_code": "TVA_0",
+            "theoretical_vat_rate_bps": 0,
+            "effective_vat_rate_bps": 0,
+            "vat_base_millimes": 80000,
+            "vat_millimes": 0,
+            "theoretical_vat_millimes": 0
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 530000,
+          "total_discount_millimes": 0,
+          "total_net_ht_millimes": 530000,
+          "total_fodec_millimes": 0,
+          "total_vat_base_millimes": 530000,
+          "total_vat_millimes": 55500,
+          "total_theoretical_vat_millimes": 55500,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 1000,
+          "total_ttc_millimes": 586500
+        }
+      }
+    },
+    {
+      "id": "TV-03",
+      "name": "Cascade FODEC (1%) + TVA (19%) sur Assiette HT + FODEC",
+      "description": "Vérifie la règle fiscale tunisienne : Assiette TVA = HT Net + FODEC (100.000 + 1.000 = 101.000 -> TVA 19% = 19.190 TND).",
+      "input": {
+        "document_type": "INVOICE",
+        "document_date": "2026-05-02",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 100000,
+            "fodec_applicable": true,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "INVOICE",
+        "document_date": "2026-05-02",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": true,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 100000,
+            "gross_ht_millimes": 100000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 100000,
+            "fodec_applied": true,
+            "fodec_rate_bps": 100,
+            "fodec_millimes": 1000,
+            "vat_base_millimes": 101000,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 19190,
+            "theoretical_line_vat_millimes": 19190,
+            "line_ttc_millimes": 120190
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 101000,
+            "vat_millimes": 19190,
+            "theoretical_vat_millimes": 19190
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 100000,
+          "total_discount_millimes": 0,
+          "total_net_ht_millimes": 100000,
+          "total_fodec_millimes": 1000,
+          "total_vat_base_millimes": 101000,
+          "total_vat_millimes": 19190,
+          "total_theoretical_vat_millimes": 19190,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 1000,
+          "total_ttc_millimes": 121190
+        }
+      }
+    },
+    {
+      "id": "TV-04",
+      "name": "Client exonéré de FODEC sur article éligible",
+      "description": "Article soumis au FODEC mais client fodec_exempt = true : le FODEC n'est pas appliqué et la TVA s'applique sur HT Net seul.",
+      "input": {
+        "document_type": "INVOICE",
+        "document_date": "2026-05-03",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": true,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 100000,
+            "fodec_applicable": true,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "INVOICE",
+        "document_date": "2026-05-03",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": true,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 100000,
+            "gross_ht_millimes": 100000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 100000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 100000,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 19000,
+            "theoretical_line_vat_millimes": 19000,
+            "line_ttc_millimes": 119000
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 100000,
+            "vat_millimes": 19000,
+            "theoretical_vat_millimes": 19000
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 100000,
+          "total_discount_millimes": 0,
+          "total_net_ht_millimes": 100000,
+          "total_fodec_millimes": 0,
+          "total_vat_base_millimes": 100000,
+          "total_vat_millimes": 19000,
+          "total_theoretical_vat_millimes": 19000,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 1000,
+          "total_ttc_millimes": 120000
+        }
+      }
+    },
+    {
+      "id": "TV-05",
+      "name": "Remise ligne en pourcentage + arrondi Half-Up au millime",
+      "description": "Prix unitaires à 3 décimales (12.345 TND x 3 avec remise 7.5%) et remise exacte à .5 millime (10.050 TND x 5% = 502.5 -> 503).",
+      "input": {
+        "document_type": "INVOICE",
+        "document_date": "2026-05-12",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "3",
+            "unit_price_ht_millimes": 12345,
+            "discount": { "type": "PERCENT", "value": 750 },
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          },
+          {
+            "line_id": "L2",
+            "quantity": "1",
+            "unit_price_ht_millimes": 10050,
+            "discount": { "type": "PERCENT", "value": 500 },
+            "fodec_applicable": false,
+            "vat_code": "TVA_7",
+            "vat_rate_bps": 700
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "INVOICE",
+        "document_date": "2026-05-12",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": true,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "3",
+            "unit_price_ht_millimes": 12345,
+            "gross_ht_millimes": 37035,
+            "discount_millimes": 2778,
+            "net_ht_millimes": 34257,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 34257,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 6509,
+            "theoretical_line_vat_millimes": 6509,
+            "line_ttc_millimes": 40766
+          },
+          {
+            "line_id": "L2",
+            "quantity": "1",
+            "unit_price_ht_millimes": 10050,
+            "gross_ht_millimes": 10050,
+            "discount_millimes": 503,
+            "net_ht_millimes": 9547,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 9547,
+            "vat_code": "TVA_7",
+            "theoretical_vat_rate_bps": 700,
+            "effective_vat_rate_bps": 700,
+            "line_vat_millimes": 668,
+            "theoretical_line_vat_millimes": 668,
+            "line_ttc_millimes": 10215
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 34257,
+            "vat_millimes": 6509,
+            "theoretical_vat_millimes": 6509
+          },
+          {
+            "vat_code": "TVA_7",
+            "theoretical_vat_rate_bps": 700,
+            "effective_vat_rate_bps": 700,
+            "vat_base_millimes": 9547,
+            "vat_millimes": 668,
+            "theoretical_vat_millimes": 668
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 47085,
+          "total_discount_millimes": 3281,
+          "total_net_ht_millimes": 43804,
+          "total_fodec_millimes": 0,
+          "total_vat_base_millimes": 43804,
+          "total_vat_millimes": 7177,
+          "total_theoretical_vat_millimes": 7177,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 1000,
+          "total_ttc_millimes": 51981
+        }
+      }
+    },
+    {
+      "id": "TV-06",
+      "name": "Remise ligne en montant fixe + cascade FODEC et TVA 13%",
+      "description": "Vérifie que le FODEC et la TVA sont calculés sur le HT Net après déduction d'une remise fixe en millimes.",
+      "input": {
+        "document_type": "INVOICE",
+        "document_date": "2026-05-18",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "4",
+            "unit_price_ht_millimes": 25500,
+            "discount": { "type": "FIXED", "value": 2000 },
+            "fodec_applicable": true,
+            "vat_code": "TVA_13",
+            "vat_rate_bps": 1300
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "INVOICE",
+        "document_date": "2026-05-18",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": true,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "4",
+            "unit_price_ht_millimes": 25500,
+            "gross_ht_millimes": 102000,
+            "discount_millimes": 2000,
+            "net_ht_millimes": 100000,
+            "fodec_applied": true,
+            "fodec_rate_bps": 100,
+            "fodec_millimes": 1000,
+            "vat_base_millimes": 101000,
+            "vat_code": "TVA_13",
+            "theoretical_vat_rate_bps": 1300,
+            "effective_vat_rate_bps": 1300,
+            "line_vat_millimes": 13130,
+            "theoretical_line_vat_millimes": 13130,
+            "line_ttc_millimes": 114130
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_13",
+            "theoretical_vat_rate_bps": 1300,
+            "effective_vat_rate_bps": 1300,
+            "vat_base_millimes": 101000,
+            "vat_millimes": 13130,
+            "theoretical_vat_millimes": 13130
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 102000,
+          "total_discount_millimes": 2000,
+          "total_net_ht_millimes": 100000,
+          "total_fodec_millimes": 1000,
+          "total_vat_base_millimes": 101000,
+          "total_vat_millimes": 13130,
+          "total_theoretical_vat_millimes": 13130,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 1000,
+          "total_ttc_millimes": 115130
+        }
+      }
+    },
+    {
+      "id": "TV-07",
+      "name": "Quantités décimales x prix à 3 décimales + arrondi TVA agrégé",
+      "description": "Teste la multiplication exacte de quantités à 3 décimales ('2.333' x 14.775 et '1.5' x 10.001 = 15001.5 -> 15002) et l'arrondi TVA sur base agrégée (9400 vs 6549+2850=9399).",
+      "input": {
+        "document_type": "INVOICE",
+        "document_date": "2026-06-01",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "2.333",
+            "unit_price_ht_millimes": 14775,
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          },
+          {
+            "line_id": "L2",
+            "quantity": "1.5",
+            "unit_price_ht_millimes": 10001,
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "INVOICE",
+        "document_date": "2026-06-01",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": true,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "2.333",
+            "unit_price_ht_millimes": 14775,
+            "gross_ht_millimes": 34470,
+            "discount_millimes": 0,
+            "net_ht_millimes": 34470,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 34470,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 6549,
+            "theoretical_line_vat_millimes": 6549,
+            "line_ttc_millimes": 41019
+          },
+          {
+            "line_id": "L2",
+            "quantity": "1.5",
+            "unit_price_ht_millimes": 10001,
+            "gross_ht_millimes": 15002,
+            "discount_millimes": 0,
+            "net_ht_millimes": 15002,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 15002,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 2850,
+            "theoretical_line_vat_millimes": 2850,
+            "line_ttc_millimes": 17852
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 49472,
+            "vat_millimes": 9400,
+            "theoretical_vat_millimes": 9400
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 49472,
+          "total_discount_millimes": 0,
+          "total_net_ht_millimes": 49472,
+          "total_fodec_millimes": 0,
+          "total_vat_base_millimes": 49472,
+          "total_vat_millimes": 9400,
+          "total_theoretical_vat_millimes": 9400,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 1000,
+          "total_ttc_millimes": 59872
+        }
+      }
+    },
+    {
+      "id": "TV-08",
+      "name": "Suspension de TVA valide (borne valid_until incluse)",
+      "description": "Attestation valide à la date de facture : taux effectif ramené à 0%, TVA théorique et référence d'attestation conservées, FODEC et timbre non impactés sauf exonération explicite.",
+      "input": {
+        "document_type": "INVOICE",
+        "document_date": "2026-12-31",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": {
+            "certificate_number": "ATT-2026-0458",
+            "purchase_order_ref": "BC-VISA-2026-112",
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-12-31"
+          }
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "2",
+            "unit_price_ht_millimes": 100000,
+            "fodec_applicable": true,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          },
+          {
+            "line_id": "L2",
+            "quantity": "1",
+            "unit_price_ht_millimes": 50000,
+            "fodec_applicable": false,
+            "vat_code": "TVA_7",
+            "vat_rate_bps": 700
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "INVOICE",
+        "document_date": "2026-12-31",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": true,
+          "reason": "VALID",
+          "certificate_number": "ATT-2026-0458",
+          "purchase_order_ref": "BC-VISA-2026-112"
+        },
+        "stamp_duty_applied": true,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "2",
+            "unit_price_ht_millimes": 100000,
+            "gross_ht_millimes": 200000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 200000,
+            "fodec_applied": true,
+            "fodec_rate_bps": 100,
+            "fodec_millimes": 2000,
+            "vat_base_millimes": 202000,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 0,
+            "line_vat_millimes": 0,
+            "theoretical_line_vat_millimes": 38380,
+            "line_ttc_millimes": 202000
+          },
+          {
+            "line_id": "L2",
+            "quantity": "1",
+            "unit_price_ht_millimes": 50000,
+            "gross_ht_millimes": 50000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 50000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 50000,
+            "vat_code": "TVA_7",
+            "theoretical_vat_rate_bps": 700,
+            "effective_vat_rate_bps": 0,
+            "line_vat_millimes": 0,
+            "theoretical_line_vat_millimes": 3500,
+            "line_ttc_millimes": 50000
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 0,
+            "vat_base_millimes": 202000,
+            "vat_millimes": 0,
+            "theoretical_vat_millimes": 38380
+          },
+          {
+            "vat_code": "TVA_7",
+            "theoretical_vat_rate_bps": 700,
+            "effective_vat_rate_bps": 0,
+            "vat_base_millimes": 50000,
+            "vat_millimes": 0,
+            "theoretical_vat_millimes": 3500
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 250000,
+          "total_discount_millimes": 0,
+          "total_net_ht_millimes": 250000,
+          "total_fodec_millimes": 2000,
+          "total_vat_base_millimes": 252000,
+          "total_vat_millimes": 0,
+          "total_theoretical_vat_millimes": 41880,
+          "total_suspended_vat_millimes": 41880,
+          "stamp_duty_millimes": 1000,
+          "total_ttc_millimes": 253000
+        }
+      }
+    },
+    {
+      "id": "TV-09",
+      "name": "Suspension de TVA expirée à la date de facture",
+      "description": "Attestation expirée la veille (document_date > valid_until) : la suspension est ignorée (reason = EXPIRED) et la TVA normale 19% est appliquée.",
+      "input": {
+        "document_type": "INVOICE",
+        "document_date": "2026-07-01",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": {
+            "certificate_number": "ATT-2026-0120",
+            "purchase_order_ref": "BC-VISA-2026-044",
+            "valid_from": "2026-01-01",
+            "valid_until": "2026-06-30"
+          }
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 100000,
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "INVOICE",
+        "document_date": "2026-07-01",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "EXPIRED",
+          "certificate_number": "ATT-2026-0120",
+          "purchase_order_ref": "BC-VISA-2026-044"
+        },
+        "stamp_duty_applied": true,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 100000,
+            "gross_ht_millimes": 100000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 100000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 100000,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 19000,
+            "theoretical_line_vat_millimes": 19000,
+            "line_ttc_millimes": 119000
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 100000,
+            "vat_millimes": 19000,
+            "theoretical_vat_millimes": 19000
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 100000,
+          "total_discount_millimes": 0,
+          "total_net_ht_millimes": 100000,
+          "total_fodec_millimes": 0,
+          "total_vat_base_millimes": 100000,
+          "total_vat_millimes": 19000,
+          "total_theoretical_vat_millimes": 19000,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 1000,
+          "total_ttc_millimes": 120000
+        }
+      }
+    },
+    {
+      "id": "TV-10",
+      "name": "Devis (QUOTE) — sans droit de timbre fiscal",
+      "description": "Même contenu que TV-01 mais en tant que Devis : aucun timbre fiscal n'est appliqué.",
+      "input": {
+        "document_type": "QUOTE",
+        "document_date": "2026-03-10",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "2",
+            "unit_price_ht_millimes": 50000,
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "QUOTE",
+        "document_date": "2026-03-10",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": false,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "2",
+            "unit_price_ht_millimes": 50000,
+            "gross_ht_millimes": 100000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 100000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 100000,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 19000,
+            "theoretical_line_vat_millimes": 19000,
+            "line_ttc_millimes": 119000
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 100000,
+            "vat_millimes": 19000,
+            "theoretical_vat_millimes": 19000
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 100000,
+          "total_discount_millimes": 0,
+          "total_net_ht_millimes": 100000,
+          "total_fodec_millimes": 0,
+          "total_vat_base_millimes": 100000,
+          "total_vat_millimes": 19000,
+          "total_theoretical_vat_millimes": 19000,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 0,
+          "total_ttc_millimes": 119000
+        }
+      }
+    },
+    {
+      "id": "TV-11",
+      "name": "Bon de Livraison (DELIVERY_NOTE) — sans droit de timbre fiscal",
+      "description": "Même contenu que TV-01 mais en tant que Bon de Livraison : aucun timbre fiscal n'est appliqué.",
+      "input": {
+        "document_type": "DELIVERY_NOTE",
+        "document_date": "2026-03-12",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "2",
+            "unit_price_ht_millimes": 50000,
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "DELIVERY_NOTE",
+        "document_date": "2026-03-12",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": false,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "2",
+            "unit_price_ht_millimes": 50000,
+            "gross_ht_millimes": 100000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 100000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 100000,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 19000,
+            "theoretical_line_vat_millimes": 19000,
+            "line_ttc_millimes": 119000
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 100000,
+            "vat_millimes": 19000,
+            "theoretical_vat_millimes": 19000
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 100000,
+          "total_discount_millimes": 0,
+          "total_net_ht_millimes": 100000,
+          "total_fodec_millimes": 0,
+          "total_vat_base_millimes": 100000,
+          "total_vat_millimes": 19000,
+          "total_theoretical_vat_millimes": 19000,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 0,
+          "total_ttc_millimes": 119000
+        }
+      }
+    },
+    {
+      "id": "TV-12",
+      "name": "Avoir total (CREDIT_NOTE / FULL) — annulation symétrique avec timbre",
+      "description": "Annulation totale de la facture TV-03 (FODEC + TVA 19% + timbre). refund_stamp_duty omis => true par défaut car FULL et original_stamp_duty_charged = true.",
+      "input": {
+        "document_type": "CREDIT_NOTE",
+        "document_date": "2026-05-05",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "credit_note_options": {
+          "credit_note_type": "FULL",
+          "original_stamp_duty_charged": true
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 100000,
+            "fodec_applicable": true,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "CREDIT_NOTE",
+        "document_date": "2026-05-05",
+        "currency": "TND",
+        "accounting_sign": -1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": true,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 100000,
+            "gross_ht_millimes": 100000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 100000,
+            "fodec_applied": true,
+            "fodec_rate_bps": 100,
+            "fodec_millimes": 1000,
+            "vat_base_millimes": 101000,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 19190,
+            "theoretical_line_vat_millimes": 19190,
+            "line_ttc_millimes": 120190
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 101000,
+            "vat_millimes": 19190,
+            "theoretical_vat_millimes": 19190
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 100000,
+          "total_discount_millimes": 0,
+          "total_net_ht_millimes": 100000,
+          "total_fodec_millimes": 1000,
+          "total_vat_base_millimes": 101000,
+          "total_vat_millimes": 19190,
+          "total_theoretical_vat_millimes": 19190,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 1000,
+          "total_ttc_millimes": 121190
+        }
+      }
+    },
+    {
+      "id": "TV-13",
+      "name": "Avoir partiel (CREDIT_NOTE / PARTIAL) — sans timbre fiscal par défaut",
+      "description": "Retour partiel d'une unité sur la facture TV-01 : refund_stamp_duty omis => false par défaut sur un avoir PARTIAL.",
+      "input": {
+        "document_type": "CREDIT_NOTE",
+        "document_date": "2026-03-20",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "credit_note_options": {
+          "credit_note_type": "PARTIAL",
+          "original_stamp_duty_charged": true
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 50000,
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "CREDIT_NOTE",
+        "document_date": "2026-03-20",
+        "currency": "TND",
+        "accounting_sign": -1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": false,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 50000,
+            "gross_ht_millimes": 50000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 50000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 50000,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 9500,
+            "theoretical_line_vat_millimes": 9500,
+            "line_ttc_millimes": 59500
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 50000,
+            "vat_millimes": 9500,
+            "theoretical_vat_millimes": 9500
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 50000,
+          "total_discount_millimes": 0,
+          "total_net_ht_millimes": 50000,
+          "total_fodec_millimes": 0,
+          "total_vat_base_millimes": 50000,
+          "total_vat_millimes": 9500,
+          "total_theoretical_vat_millimes": 9500,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 0,
+          "total_ttc_millimes": 59500
+        }
+      }
+    },
+    {
+      "id": "TV-14",
+      "name": "Cas limites — Arrondi TVA agrégé multi-lignes, remise 100% et grand montant",
+      "description": "3 lignes à 1.002 TND (TVA individuelle 190 x 3 = 570 vs TVA sur base agrégée 3006 x 19% = 571.14 -> 571), 1 ligne offerte à remise 100%, et 1 ligne B2B de 2 500 000.000 TND.",
+      "input": {
+        "document_type": "INVOICE",
+        "document_date": "2026-09-15",
+        "tenant_config": {
+          "currency": "TND",
+          "fodec_rate_bps": 100,
+          "stamp_duty_millimes": 1000
+        },
+        "customer": {
+          "fodec_exempt": false,
+          "stamp_duty_exempt": false,
+          "vat_suspension": null
+        },
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 1002,
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          },
+          {
+            "line_id": "L2",
+            "quantity": "1",
+            "unit_price_ht_millimes": 1002,
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          },
+          {
+            "line_id": "L3",
+            "quantity": "1",
+            "unit_price_ht_millimes": 1002,
+            "fodec_applicable": false,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          },
+          {
+            "line_id": "L4",
+            "quantity": "5",
+            "unit_price_ht_millimes": 10000,
+            "discount": { "type": "PERCENT", "value": 10000 },
+            "fodec_applicable": true,
+            "vat_code": "TVA_19",
+            "vat_rate_bps": 1900
+          },
+          {
+            "line_id": "L5",
+            "quantity": "100",
+            "unit_price_ht_millimes": 25000000,
+            "fodec_applicable": false,
+            "vat_code": "TVA_13",
+            "vat_rate_bps": 1300
+          }
+        ]
+      },
+      "expected_output": {
+        "document_type": "INVOICE",
+        "document_date": "2026-09-15",
+        "currency": "TND",
+        "accounting_sign": 1,
+        "vat_suspension": {
+          "applied": false,
+          "reason": "NONE",
+          "certificate_number": null,
+          "purchase_order_ref": null
+        },
+        "stamp_duty_applied": true,
+        "lines": [
+          {
+            "line_id": "L1",
+            "quantity": "1",
+            "unit_price_ht_millimes": 1002,
+            "gross_ht_millimes": 1002,
+            "discount_millimes": 0,
+            "net_ht_millimes": 1002,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 1002,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 190,
+            "theoretical_line_vat_millimes": 190,
+            "line_ttc_millimes": 1192
+          },
+          {
+            "line_id": "L2",
+            "quantity": "1",
+            "unit_price_ht_millimes": 1002,
+            "gross_ht_millimes": 1002,
+            "discount_millimes": 0,
+            "net_ht_millimes": 1002,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 1002,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 190,
+            "theoretical_line_vat_millimes": 190,
+            "line_ttc_millimes": 1192
+          },
+          {
+            "line_id": "L3",
+            "quantity": "1",
+            "unit_price_ht_millimes": 1002,
+            "gross_ht_millimes": 1002,
+            "discount_millimes": 0,
+            "net_ht_millimes": 1002,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 1002,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 190,
+            "theoretical_line_vat_millimes": 190,
+            "line_ttc_millimes": 1192
+          },
+          {
+            "line_id": "L4",
+            "quantity": "5",
+            "unit_price_ht_millimes": 10000,
+            "gross_ht_millimes": 50000,
+            "discount_millimes": 50000,
+            "net_ht_millimes": 0,
+            "fodec_applied": true,
+            "fodec_rate_bps": 100,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 0,
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "line_vat_millimes": 0,
+            "theoretical_line_vat_millimes": 0,
+            "line_ttc_millimes": 0
+          },
+          {
+            "line_id": "L5",
+            "quantity": "100",
+            "unit_price_ht_millimes": 25000000,
+            "gross_ht_millimes": 2500000000,
+            "discount_millimes": 0,
+            "net_ht_millimes": 2500000000,
+            "fodec_applied": false,
+            "fodec_rate_bps": 0,
+            "fodec_millimes": 0,
+            "vat_base_millimes": 2500000000,
+            "vat_code": "TVA_13",
+            "theoretical_vat_rate_bps": 1300,
+            "effective_vat_rate_bps": 1300,
+            "line_vat_millimes": 325000000,
+            "theoretical_line_vat_millimes": 325000000,
+            "line_ttc_millimes": 2825000000
+          }
+        ],
+        "vat_breakdown": [
+          {
+            "vat_code": "TVA_19",
+            "theoretical_vat_rate_bps": 1900,
+            "effective_vat_rate_bps": 1900,
+            "vat_base_millimes": 3006,
+            "vat_millimes": 571,
+            "theoretical_vat_millimes": 571
+          },
+          {
+            "vat_code": "TVA_13",
+            "theoretical_vat_rate_bps": 1300,
+            "effective_vat_rate_bps": 1300,
+            "vat_base_millimes": 2500000000,
+            "vat_millimes": 325000000,
+            "theoretical_vat_millimes": 325000000
+          }
+        ],
+        "totals": {
+          "total_gross_ht_millimes": 2500053006,
+          "total_discount_millimes": 50000,
+          "total_net_ht_millimes": 2500003006,
+          "total_fodec_millimes": 0,
+          "total_vat_base_millimes": 2500003006,
+          "total_vat_millimes": 325000571,
+          "total_theoretical_vat_millimes": 325000571,
+          "total_suspended_vat_millimes": 0,
+          "stamp_duty_millimes": 1000,
+          "total_ttc_millimes": 2825004577
+        }
+      }
+    }
+  ]
+}

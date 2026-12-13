@@ -14,7 +14,8 @@
 - **Frontend E-Commerce V4 (`apps/storefront`) :** Next.js (App Router / SSR pour le SEO), React, TypeScript, Tailwind CSS, shadcn/ui.
 
 ## Packages Partagés (`packages/`)
-- `@repo/domain` : Moteur fiscal tunisien, types métier et règles de domaine pures.
+- `@repo/fiscal-tn` : Moteur de calcul fiscal tunisien pur (millimes, remises, FODEC, TVA, suspension TVA, Timbre fiscal, avoirs), sans dépendance runtime, utilisable à l'identique côté backend (`commercial-service`) et frontend (`erp-web`), ré-exportable par `@repo/domain`.
+- `@repo/domain` : Types métier partagés et règles de domaine transverses (peut ré-exporter `@repo/fiscal-tn`).
 - `@repo/events` : Contrats, schémas et enveloppes d'événements Kafka.
 - `@repo/ui` : Composants shadcn/ui partagés entre les frontends.
 - Interdiction de créer un package Prisma partagé entre microservices (cf. règle `04-microservices-kafka.md`).

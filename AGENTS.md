@@ -32,7 +32,8 @@ Application de **gestion commerciale multi-sociétés (multi-tenant)** conçue p
 - **Frontend ERP (Back-Office — `apps/erp-web`) :** React 19, TypeScript, TanStack React Query, Tailwind CSS, shadcn/ui.
 - **Frontend E-Commerce (V4 — SSR / SEO — `apps/storefront`) :** Next.js (App Router / SSR), React, TypeScript, Tailwind CSS, shadcn/ui.
 - **Packages partagés (`packages/`) :**
-  - `@repo/domain` : moteur fiscal TN, types partagés et règles métier.
+  - `@repo/fiscal-tn` : moteur de calcul fiscal tunisien pur (millimes, remises, FODEC, TVA, suspension TVA, Timbre fiscal, avoirs — zéro dépendance runtime, utilisable côté backend et frontend, ré-exportable par `@repo/domain`).
+  - `@repo/domain` : types partagés et règles métier transverses (peut ré-exporter `@repo/fiscal-tn`).
   - `@repo/ui` : composants shadcn/ui partagés.
   - `@repo/events` : schémas et contrats des événements Kafka.
 - **Infrastructure :** VPS unique, Docker, Nginx, PostgreSQL, Apache Kafka (KRaft), Redis (cache/verrous à partir de V4).
