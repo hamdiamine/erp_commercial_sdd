@@ -121,9 +121,47 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.AuditLogScalarFieldEnum = {
+  id: 'id',
+  event_id: 'event_id',
+  event_type: 'event_type',
+  event_version: 'event_version',
+  tenant_id: 'tenant_id',
+  user_id: 'user_id',
+  correlation_id: 'correlation_id',
+  payload: 'payload',
+  occurred_at: 'occurred_at',
+  received_at: 'received_at'
+};
+
+exports.Prisma.SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+};
+
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
+};
+
 
 exports.Prisma.ModelName = {
-
+  AuditLog: 'AuditLog'
 };
 
 /**

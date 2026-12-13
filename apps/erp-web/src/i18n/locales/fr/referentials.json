@@ -1,0 +1,51 @@
+{
+  "company": {
+    "title": "Paramètres Société & Exercices Fiscaux",
+    "subtitle": "Configurez les mentions légales tunisiennes et gérez vos exercices comptables.",
+    "legalSectionTitle": "Informations légales de la société",
+    "legalSectionDescription": "Ces informations figurent sur vos factures, devis et bons de livraison.",
+    "readOnlyNotice": "Vous consultez ces paramètres en lecture seule.",
+    "fields": {
+      "companyName": "Raison sociale",
+      "taxId": "Matricule Fiscal (MF)",
+      "rneNumber": "Numéro RNE",
+      "bankRib": "RIB Bancaire (20 chiffres)",
+      "address": "Adresse du siège social",
+      "logoUrl": "URL du logo"
+    },
+    "toasts": {
+      "updated": "Paramètres de la société enregistrés."
+    }
+  },
+  "fiscalYears": {
+    "title": "Exercices fiscaux",
+    "description": "Définissez l'exercice ouvert par défaut pour la numérotation et la facturation.",
+    "newFiscalYear": "Nouvel exercice",
+    "createTitle": "Créer un exercice fiscal",
+    "createDescription": "Un seul exercice peut être défini par défaut pour la société.",
+    "emptyTitle": "Aucun exercice fiscal",
+    "emptyDescription": "Créez un premier exercice fiscal ouvert pour démarrer la facturation.",
+    "columns": {
+      "label": "Libellé",
+      "startDate": "Date de début",
+      "endDate": "Date de fin",
+      "status": "Statut",
+      "default": "Par défaut"
+    },
+    "fields": {
+      "label": "Libellé de l'exercice",
+      "labelPlaceholder": "2026",
+      "startDate": "Date de début",
+      "endDate": "Date de fin",
+      "isDefault": "Définir comme exercice par défaut"
+    },
+    "status": {
+      "OPEN": "Ouvert",
+      "CLOSED": "Clôturé"
+    },
+    "defaultBadge": "Par défaut",
+    "toasts": {
+      "created": "Exercice fiscal créé avec succès."
+    }
+  }
+}

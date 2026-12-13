@@ -29,7 +29,7 @@
 
 ## 3. Refresh Token & Détection de Vol
 
-- **Transport sécurisé :** Stocké exclusivement dans un cookie HTTP avec les attributs `HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/api/auth/refresh`. Jamais accessible en JavaScript.
+- **Transport sécurisé :** Stocké exclusivement dans un cookie HTTP avec les attributs `HttpOnly`, `Secure`, `SameSite=Strict`, `Path=/api/auth` (couvrant `/api/auth/refresh` et `/api/auth/logout`). Jamais accessible en JavaScript.
 - **Rotation systématique :** Chaque appel à `POST /api/auth/refresh` invalide le Refresh Token consommé et émet un nouveau couple `(Access Token, Refresh Token)` rattaché à la même famille de session (`token_family_id`).
 - **Détection de réutilisation :** Si un Refresh Token déjà consommé/révoqué est présenté à nouveau, `auth-service` révoque immédiatement **toute la famille de tokens** associée, force la reconnexion de l'utilisateur et émet un événement de sécurité.
 

@@ -11,6 +11,46 @@ export {
 } from "./components/card.js";
 export { Badge, badgeVariants, type BadgeProps } from "./components/badge.js";
 export { Separator } from "./components/separator.js";
+export { Input, type InputProps } from "./components/input.js";
+export { Label } from "./components/label.js";
+export { Textarea, type TextareaProps } from "./components/textarea.js";
+export { Checkbox } from "./components/checkbox.js";
+export { Switch } from "./components/switch.js";
+export { Skeleton } from "./components/skeleton.js";
+export {
+  Table,
+  TableHeader,
+  TableBody,
+  TableRow,
+  TableHead,
+  TableCell
+} from "./components/table.js";
+export {
+  Dialog,
+  DialogTrigger,
+  DialogPortal,
+  DialogOverlay,
+  DialogClose,
+  DialogContent,
+  DialogHeader,
+  DialogFooter,
+  DialogTitle,
+  DialogDescription,
+  type DialogContentProps
+} from "./components/dialog.js";
+export {
+  AlertDialog,
+  AlertDialogTrigger,
+  AlertDialogPortal,
+  AlertDialogOverlay,
+  AlertDialogContent,
+  AlertDialogHeader,
+  AlertDialogFooter,
+  AlertDialogTitle,
+  AlertDialogDescription,
+  AlertDialogAction,
+  AlertDialogCancel
+} from "./components/alert-dialog.js";
 export {
   DropdownMenu,
   DropdownMenuTrigger,

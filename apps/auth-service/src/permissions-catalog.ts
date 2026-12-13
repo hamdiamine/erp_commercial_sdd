@@ -1,0 +1,39 @@
+export interface PermissionSeedDefinition {
+  code: string;
+  type: "MENU" | "ACTION";
+  module: string;
+  label_key: string;
+}
+
+/**
+ * Catalogue global des permissions V1 (MENU et ACTION) groupées par module.
+ */
+export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
+  // Module AUTH
+  { code: "menu:dashboard", type: "MENU", module: "AUTH", label_key: "permissions.auth.menuDashboard" },
+  { code: "menu:users", type: "MENU", module: "AUTH", label_key: "permissions.auth.menuUsers" },
+  { code: "users:manage", type: "ACTION", module: "AUTH", label_key: "permissions.auth.usersManage" },
+  { code: "menu:roles", type: "MENU", module: "AUTH", label_key: "permissions.auth.menuRoles" },
+  { code: "roles:manage", type: "ACTION", module: "AUTH", label_key: "permissions.auth.rolesManage" },
+  { code: "audit:read", type: "ACTION", module: "AUTH", label_key: "permissions.auth.auditRead" },
+
+  // Module SETTINGS
+  { code: "menu:settings", type: "MENU", module: "SETTINGS", label_key: "permissions.settings.menuSettings" },
+  { code: "tenant:settings", type: "ACTION", module: "SETTINGS", label_key: "permissions.settings.tenantSettings" },
+  { code: "fiscal_years:manage", type: "ACTION", module: "SETTINGS", label_key: "permissions.settings.fiscalYearsManage" },
+
+  // Module REFERENTIALS
+  { code: "menu:referentials", type: "MENU", module: "REFERENTIALS", label_key: "permissions.referentials.menuReferentials" },
+  { code: "customers:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.customersManage" },
+  { code: "products:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.productsManage" },
+  { code: "taxes:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.taxesManage" },
+
+  // Module SALES
+  { code: "menu:sales", type: "MENU", module: "SALES", label_key: "permissions.sales.menuSales" },
+  { code: "quote:create", type: "ACTION", module: "SALES", label_key: "permissions.sales.quoteCreate" },
+  { code: "delivery_note:create", type: "ACTION", module: "SALES", label_key: "permissions.sales.deliveryNoteCreate" },
+  { code: "invoice:create", type: "ACTION", module: "SALES", label_key: "permissions.sales.invoiceCreate" },
+  { code: "invoice:validate", type: "ACTION", module: "SALES", label_key: "permissions.sales.invoiceValidate" },
+  { code: "credit_note:create", type: "ACTION", module: "SALES", label_key: "permissions.sales.creditNoteCreate" },
+  { code: "payment:record", type: "ACTION", module: "SALES", label_key: "permissions.sales.paymentRecord" }
+] as const;

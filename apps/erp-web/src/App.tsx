@@ -1,10 +1,20 @@
+import * as React from "react";
+import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
+import { Toaster } from "sonner";
 import { DirectionProvider } from "@repo/ui";
-import { getDirection, type SupportedLanguage } from "./i18n/config.js";
-import { ThemeProvider } from "./providers/theme-provider.js";
 import { AppShell } from "./components/app-shell.js";
+import { ProtectedRoute } from "./features/auth/protected-route.js";
+import { AUTH_ME_QUERY_KEY } from "./features/auth/use-permissions.js";
+import { getDirection, type SupportedLanguage } from "./i18n/config.js";
+import { setUnauthorizedHandler } from "./lib/api-client.js";
+import { CompanySettingsPage } from "./pages/company-settings-page.js";
 import { HomePage } from "./pages/home-page.js";
+import { LoginPage } from "./pages/login-page.js";
+import { RolesPage } from "./pages/roles-page.js";
+import { UsersPage } from "./pages/users-page.js";
+import { ThemeProvider } from "./providers/theme-provider.js";
 
 const queryClient = new QueryClient({
   defaultOptions: {
@@ -20,13 +30,58 @@ export function App() {
   const lang: SupportedLanguage = i18n.language === "ar" ? "ar" : "fr";
   const dir = getDirection(lang);
 
+  React.useEffect(() => {
+    setUnauthorizedHandler(() => {
+      queryClient.setQueryData(AUTH_ME_QUERY_KEY, null);
+    });
+    return () => setUnauthorizedHandler(null);
+  }, []);
+
   return (
     <QueryClientProvider client={queryClient}>
       <ThemeProvider>
         <DirectionProvider dir={dir}>
-          <AppShell>
-            <HomePage />
-          </AppShell>
+          <BrowserRouter>
+            <Routes>
+              <Route path="/login" element={<LoginPage />} />
+              <Route
+                path="/"
+                element={
+                  <ProtectedRoute>
+                    <AppShell />
+                  </ProtectedRoute>
+                }
+              >
+                <Route index element={<HomePage />} />
+                <Route
+                  path="settings/company"
+                  element={
+                    <ProtectedRoute anyOf={["tenant:settings", "fiscal_years:manage"]}>
+                      <CompanySettingsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="settings/users"
+                  element={
+                    <ProtectedRoute permission="users:manage">
+                      <UsersPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="settings/roles"
+                  element={
+                    <ProtectedRoute permission="roles:manage">
+                      <RolesPage />
+                    </ProtectedRoute>
+                  }
+                />
+              </Route>
+              <Route path="*" element={<Navigate to="/" replace />} />
+            </Routes>
+          </BrowserRouter>
+          <Toaster dir={dir} richColors closeButton />
         </DirectionProvider>
       </ThemeProvider>
     </QueryClientProvider>

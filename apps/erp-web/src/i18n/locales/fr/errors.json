@@ -1,0 +1,24 @@
+{
+  "validation": {
+    "required": "Ce champ est obligatoire.",
+    "email": "Veuillez saisir une adresse e-mail valide.",
+    "minLength": "Ce champ doit contenir au moins {{min}} caractères.",
+    "ribFormat": "Le RIB tunisien doit contenir exactement 20 chiffres.",
+    "url": "Veuillez saisir une URL valide.",
+    "endDateAfterStart": "La date de fin doit être postérieure à la date de début.",
+    "minOneRole": "Sélectionnez au moins un rôle."
+  },
+  "api": {
+    "INVALID_CREDENTIALS": "Identifiants invalides ou compte indisponible.",
+    "UNAUTHORIZED": "Votre session a expiré. Veuillez vous reconnecter.",
+    "FORBIDDEN": "Vous n'avez pas la permission d'effectuer cette action.",
+    "NOT_FOUND": "La ressource demandée est introuvable.",
+    "CONFLICT": "Un conflit d'unicité empêche cette opération.",
+    "ROLE_IN_USE": "Impossible de supprimer ce rôle : il est encore attribué à au moins un utilisateur.",
+    "SYSTEM_ROLE_PROTECTED": "Le rôle Administrateur système est protégé et ne peut être modifié ainsi.",
+    "SELF_DEACTIVATION_FORBIDDEN": "Vous ne pouvez pas désactiver votre propre compte.",
+    "LAST_ADMIN_PROTECTED": "Impossible de désactiver ou retirer le dernier administrateur actif.",
+    "NETWORK": "Impossible de joindre le serveur. Vérifiez votre connexion.",
+    "UNKNOWN": "Une erreur inattendue s'est produite."
+  }
+}

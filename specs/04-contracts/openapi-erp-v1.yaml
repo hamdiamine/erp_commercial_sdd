@@ -46,7 +46,7 @@ paths:
           description: Authentification réussie (JWT minimaliste + cookie Refresh HttpOnly)
           headers:
             Set-Cookie:
-              description: Cookie refresh_token HttpOnly, Secure, SameSite=Strict, Path=/api/auth/refresh
+              description: Cookie refresh_token HttpOnly, Secure, SameSite=Strict, Path=/api/auth
               schema:
                 type: string
           content:
@@ -336,7 +336,9 @@ paths:
     get:
       tags: [Roles]
       summary: Lister les rôles dynamiques du tenant courant
-      x-required-permission: roles:manage
+      x-required-permission:
+        - roles:manage
+        - users:manage
       responses:
         '200':
           description: Liste des rôles du tenant avec leurs permissions associées
@@ -384,7 +386,9 @@ paths:
     get:
       tags: [Roles]
       summary: Récupérer le détail d'un rôle du tenant courant
-      x-required-permission: roles:manage
+      x-required-permission:
+        - roles:manage
+        - users:manage
       parameters:
         - $ref: '#/components/parameters/ResourceId'
       responses:

@@ -1,4 +1,5 @@
 import { useTranslation } from "react-i18next";
+import { Building2, CalendarRange, ShieldCheck } from "lucide-react";
 import {
   Badge,
   Card,
@@ -6,53 +7,111 @@ import {
   CardDescription,
   CardHeader,
   CardTitle,
-  Separator
+  Skeleton
 } from "@repo/ui";
+import { usePermissions } from "../features/auth/use-permissions.js";
+import { useFiscalYearsQuery } from "../features/company/hooks.js";
 
 export function HomePage() {
-  const { t } = useTranslation("common");
+  const { t } = useTranslation(["common", "referentials"]);
+  const { user, tenant, permissions, isLoading } = usePermissions();
+  const fiscalYearsQuery = useFiscalYearsQuery(Boolean(user));
+
+  const defaultFy =
+    fiscalYearsQuery.data?.find((fy) => fy.is_default) ?? fiscalYearsQuery.data?.[0] ?? null;
+
+  if (isLoading) {
+    return (
+      <div className="mx-auto max-w-5xl space-y-6">
+        <Skeleton className="h-8 w-64" />
+        <div className="grid gap-4 md:grid-cols-3">
+          <Skeleton className="h-32 w-full" />
+          <Skeleton className="h-32 w-full" />
+          <Skeleton className="h-32 w-full" />
+        </div>
+      </div>
+    );
+  }
 
   return (
-    <div className="mx-auto max-w-4xl space-y-6">
+    <div className="mx-auto max-w-5xl space-y-6">
       <div className="space-y-1 text-start">
         <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          {t("demo.pageTitle")}
+          {t("home.title")}
         </h1>
-        <p className="text-sm text-muted-foreground">{t("demo.pageDescription")}</p>
+        {user && (
+          <p className="text-sm text-muted-foreground">
+            {t("home.welcome", { name: `${user.first_name} ${user.last_name}` })}
+          </p>
+        )}
       </div>
 
-      <Card>
-        <CardHeader className="text-start">
-          <CardTitle>{t("demo.statusesTitle")}</CardTitle>
-          <CardDescription>{t("demo.statusesDescription")}</CardDescription>
-        </CardHeader>
-        <CardContent className="space-y-6">
-          <div className="flex flex-wrap items-center gap-3">
-            <Badge variant="success">{t("demo.statusPaid")}</Badge>
-            <Badge variant="warning">{t("demo.statusPartial")}</Badge>
-            <Badge variant="danger">{t("demo.statusUnpaid")}</Badge>
-            <Badge variant="info">{t("demo.statusDraft")}</Badge>
-          </div>
-
-          <Separator />
-
-          <div className="space-y-2 text-start">
-            <h2 className="text-lg font-medium text-foreground">{t("demo.amountTitle")}</h2>
-            <p className="text-sm text-muted-foreground">{t("demo.amountDescription")}</p>
-            <div className="mt-3 flex items-baseline justify-between rounded-md border border-border bg-muted/50 px-4 py-3">
-              <span className="text-sm font-medium text-muted-foreground">
-                {t("demo.amountLabel")}
-              </span>
-              <span
-                dir="ltr"
-                className="text-xl font-semibold tracking-tight text-foreground tabular-nums"
-              >
-                {t("demo.amountSample")}
+      <div className="grid gap-4 md:grid-cols-3">
+        <Card>
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-medium">{t("home.companyCardTitle")}</CardTitle>
+              <Building2 className="h-4 w-4 text-muted-foreground" />
+            </div>
+            <CardDescription>{tenant?.company_name}</CardDescription>
+          </CardHeader>
+          <CardContent className="space-y-1 text-xs">
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">{t("home.taxIdLabel")}</span>
+              <span dir="ltr" className="font-medium tabular-nums text-foreground">
+                {tenant?.tax_id}
               </span>
             </div>
-          </div>
-        </CardContent>
-      </Card>
+            <div className="flex items-center justify-between">
+              <span className="text-muted-foreground">{t("home.currencyLabel")}</span>
+              <Badge variant="info">{tenant?.default_currency ?? "TND"}</Badge>
+            </div>
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-medium">
+                {t("home.fiscalYearCardTitle")}
+              </CardTitle>
+              <CalendarRange className="h-4 w-4 text-muted-foreground" />
+            </div>
+          </CardHeader>
+          <CardContent>
+            {fiscalYearsQuery.isLoading ? (
+              <Skeleton className="h-6 w-24" />
+            ) : defaultFy ? (
+              <div className="flex items-center gap-2">
+                <span dir="ltr" className="text-lg font-semibold tabular-nums">
+                  {defaultFy.label}
+                </span>
+                <Badge variant={defaultFy.status === "OPEN" ? "success" : "secondary"}>
+                  {t(`referentials:fiscalYears.status.${defaultFy.status}`)}
+                </Badge>
+              </div>
+            ) : (
+              <span className="text-sm text-muted-foreground">{t("fiscalYear.none")}</span>
+            )}
+          </CardContent>
+        </Card>
+
+        <Card>
+          <CardHeader className="pb-2">
+            <div className="flex items-center justify-between">
+              <CardTitle className="text-sm font-medium">
+                {t("home.permissionsCardTitle")}
+              </CardTitle>
+              <ShieldCheck className="h-4 w-4 text-muted-foreground" />
+            </div>
+          </CardHeader>
+          <CardContent>
+            <p className="text-sm font-medium text-foreground">
+              {t("home.permissionsCount", { count: permissions.length })}
+            </p>
+          </CardContent>
+        </Card>
+      </div>
     </div>
   );
 }

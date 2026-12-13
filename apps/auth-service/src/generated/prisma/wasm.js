@@ -93,9 +93,127 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.TenantScalarFieldEnum = {
+  id: 'id',
+  company_name: 'company_name',
+  tax_id: 'tax_id',
+  rne_number: 'rne_number',
+  bank_rib: 'bank_rib',
+  address: 'address',
+  logo_url: 'logo_url',
+  default_currency: 'default_currency',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.FiscalYearScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  label: 'label',
+  start_date: 'start_date',
+  end_date: 'end_date',
+  status: 'status',
+  is_default: 'is_default',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.UserScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  email: 'email',
+  password_hash: 'password_hash',
+  first_name: 'first_name',
+  last_name: 'last_name',
+  preferred_language: 'preferred_language',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.PermissionScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  type: 'type',
+  module: 'module',
+  label_key: 'label_key'
+};
+
+exports.Prisma.RoleScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  name: 'name',
+  description: 'description',
+  is_system: 'is_system',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.RolePermissionScalarFieldEnum = {
+  role_id: 'role_id',
+  permission_id: 'permission_id'
+};
+
+exports.Prisma.UserRoleScalarFieldEnum = {
+  user_id: 'user_id',
+  role_id: 'role_id'
+};
+
+exports.Prisma.RefreshTokenScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  tenant_id: 'tenant_id',
+  token_hash: 'token_hash',
+  family_id: 'family_id',
+  expires_at: 'expires_at',
+  revoked_at: 'revoked_at',
+  created_at: 'created_at'
+};
+
+exports.Prisma.SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+};
+
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
+};
+exports.TenantStatus = exports.$Enums.TenantStatus = {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED'
+};
+
+exports.FiscalYearStatus = exports.$Enums.FiscalYearStatus = {
+  OPEN: 'OPEN',
+  CLOSED: 'CLOSED'
+};
+
+exports.Language = exports.$Enums.Language = {
+  fr: 'fr',
+  ar: 'ar'
+};
+
+exports.PermissionType = exports.$Enums.PermissionType = {
+  MENU: 'MENU',
+  ACTION: 'ACTION'
+};
 
 exports.Prisma.ModelName = {
-
+  Tenant: 'Tenant',
+  FiscalYear: 'FiscalYear',
+  User: 'User',
+  Permission: 'Permission',
+  Role: 'Role',
+  RolePermission: 'RolePermission',
+  UserRole: 'UserRole',
+  RefreshToken: 'RefreshToken'
 };
 /**
  * Create the Client
@@ -144,13 +262,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"AUTH_DATABASE_URL\")\n}\n",
-  "inlineSchemaHash": "b9019c13dd7287774ff9901a5bb1c664da028032ffebbd2937edc595f4d094e5",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"AUTH_DATABASE_URL\")\n}\n\nenum TenantStatus {\n  ACTIVE\n  SUSPENDED\n}\n\nenum FiscalYearStatus {\n  OPEN\n  CLOSED\n}\n\nenum Language {\n  fr\n  ar\n}\n\nenum PermissionType {\n  MENU\n  ACTION\n}\n\nmodel Tenant {\n  id               String       @id @default(uuid()) @db.Uuid\n  company_name     String       @db.VarChar(180)\n  tax_id           String       @unique @db.VarChar(32)\n  rne_number       String?      @db.VarChar(32)\n  bank_rib         String?      @db.VarChar(20)\n  address          String?      @db.Text\n  logo_url         String?      @db.Text\n  default_currency String       @default(\"TND\") @db.VarChar(3)\n  status           TenantStatus @default(ACTIVE)\n  created_at       DateTime     @default(now()) @db.Timestamptz(6)\n  updated_at       DateTime     @updatedAt @db.Timestamptz(6)\n\n  fiscal_years   FiscalYear[]\n  users          User[]\n  roles          Role[]\n  refresh_tokens RefreshToken[]\n\n  @@map(\"tenants\")\n}\n\nmodel FiscalYear {\n  id         String           @id @default(uuid()) @db.Uuid\n  tenant_id  String           @db.Uuid\n  label      String           @db.VarChar(32)\n  start_date DateTime         @db.Date\n  end_date   DateTime         @db.Date\n  status     FiscalYearStatus @default(OPEN)\n  is_default Boolean          @default(false)\n  created_at DateTime         @default(now()) @db.Timestamptz(6)\n  updated_at DateTime         @updatedAt @db.Timestamptz(6)\n\n  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)\n\n  @@unique([tenant_id, label])\n  @@index([tenant_id, start_date])\n  @@map(\"fiscal_years\")\n}\n\nmodel User {\n  id                 String   @id @default(uuid()) @db.Uuid\n  tenant_id          String   @db.Uuid\n  email              String   @db.VarChar(255)\n  password_hash      String   @db.Text\n  first_name         String   @db.VarChar(100)\n  last_name          String   @db.VarChar(100)\n  preferred_language Language @default(fr)\n  is_active          Boolean  @default(true)\n  created_at         DateTime @default(now()) @db.Timestamptz(6)\n  updated_at         DateTime @updatedAt @db.Timestamptz(6)\n\n  tenant         Tenant         @relation(fields: [tenant_id], references: [id], onDelete: Cascade)\n  user_roles     UserRole[]\n  refresh_tokens RefreshToken[]\n\n  @@unique([tenant_id, email])\n  @@index([tenant_id, is_active])\n  @@map(\"users\")\n}\n\nmodel Permission {\n  id        String         @id @default(uuid()) @db.Uuid\n  code      String         @unique @db.VarChar(64)\n  type      PermissionType\n  module    String         @db.VarChar(32)\n  label_key String         @db.VarChar(128)\n\n  role_permissions RolePermission[]\n\n  @@index([module, type])\n  @@map(\"permissions\")\n}\n\nmodel Role {\n  id          String   @id @default(uuid()) @db.Uuid\n  tenant_id   String   @db.Uuid\n  name        String   @db.VarChar(100)\n  description String?  @db.Text\n  is_system   Boolean  @default(false)\n  created_at  DateTime @default(now()) @db.Timestamptz(6)\n  updated_at  DateTime @updatedAt @db.Timestamptz(6)\n\n  tenant           Tenant           @relation(fields: [tenant_id], references: [id], onDelete: Cascade)\n  role_permissions RolePermission[]\n  user_roles       UserRole[]\n\n  @@unique([tenant_id, name])\n  @@index([tenant_id])\n  @@map(\"roles\")\n}\n\nmodel RolePermission {\n  role_id       String @db.Uuid\n  permission_id String @db.Uuid\n\n  role       Role       @relation(fields: [role_id], references: [id], onDelete: Cascade)\n  permission Permission @relation(fields: [permission_id], references: [id], onDelete: Cascade)\n\n  @@id([role_id, permission_id])\n  @@map(\"role_permissions\")\n}\n\nmodel UserRole {\n  user_id String @db.Uuid\n  role_id String @db.Uuid\n\n  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)\n  role Role @relation(fields: [role_id], references: [id], onDelete: Cascade)\n\n  @@id([user_id, role_id])\n  @@index([role_id])\n  @@map(\"user_roles\")\n}\n\nmodel RefreshToken {\n  id         String    @id @default(uuid()) @db.Uuid\n  user_id    String    @db.Uuid\n  tenant_id  String    @db.Uuid\n  token_hash String    @unique @db.VarChar(128)\n  family_id  String    @db.Uuid\n  expires_at DateTime  @db.Timestamptz(6)\n  revoked_at DateTime? @db.Timestamptz(6)\n  created_at DateTime  @default(now()) @db.Timestamptz(6)\n\n  user   User   @relation(fields: [user_id], references: [id], onDelete: Cascade)\n  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)\n\n  @@index([tenant_id, user_id])\n  @@index([family_id])\n  @@map(\"refresh_tokens\")\n}\n",
+  "inlineSchemaHash": "cb1a6dfc3407a55fab55d933321104ed5f506353f745724d5624330fb77372c0",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"Tenant\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"company_name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tax_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"rne_number\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"bank_rib\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"address\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"logo_url\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"default_currency\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"TenantStatus\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updated_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"fiscal_years\",\"kind\":\"object\",\"type\":\"FiscalYear\",\"relationName\":\"FiscalYearToTenant\"},{\"name\":\"users\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"TenantToUser\"},{\"name\":\"roles\",\"kind\":\"object\",\"type\":\"Role\",\"relationName\":\"RoleToTenant\"},{\"name\":\"refresh_tokens\",\"kind\":\"object\",\"type\":\"RefreshToken\",\"relationName\":\"RefreshTokenToTenant\"}],\"dbName\":\"tenants\"},\"FiscalYear\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tenant_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"label\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"start_date\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"end_date\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"status\",\"kind\":\"enum\",\"type\":\"FiscalYearStatus\"},{\"name\":\"is_default\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updated_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"tenant\",\"kind\":\"object\",\"type\":\"Tenant\",\"relationName\":\"FiscalYearToTenant\"}],\"dbName\":\"fiscal_years\"},\"User\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tenant_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"email\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"password_hash\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"first_name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"last_name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"preferred_language\",\"kind\":\"enum\",\"type\":\"Language\"},{\"name\":\"is_active\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updated_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"tenant\",\"kind\":\"object\",\"type\":\"Tenant\",\"relationName\":\"TenantToUser\"},{\"name\":\"user_roles\",\"kind\":\"object\",\"type\":\"UserRole\",\"relationName\":\"UserToUserRole\"},{\"name\":\"refresh_tokens\",\"kind\":\"object\",\"type\":\"RefreshToken\",\"relationName\":\"RefreshTokenToUser\"}],\"dbName\":\"users\"},\"Permission\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"code\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type\",\"kind\":\"enum\",\"type\":\"PermissionType\"},{\"name\":\"module\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"label_key\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"role_permissions\",\"kind\":\"object\",\"type\":\"RolePermission\",\"relationName\":\"PermissionToRolePermission\"}],\"dbName\":\"permissions\"},\"Role\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tenant_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"name\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"description\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"is_system\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updated_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"tenant\",\"kind\":\"object\",\"type\":\"Tenant\",\"relationName\":\"RoleToTenant\"},{\"name\":\"role_permissions\",\"kind\":\"object\",\"type\":\"RolePermission\",\"relationName\":\"RoleToRolePermission\"},{\"name\":\"user_roles\",\"kind\":\"object\",\"type\":\"UserRole\",\"relationName\":\"RoleToUserRole\"}],\"dbName\":\"roles\"},\"RolePermission\":{\"fields\":[{\"name\":\"role_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"permission_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"role\",\"kind\":\"object\",\"type\":\"Role\",\"relationName\":\"RoleToRolePermission\"},{\"name\":\"permission\",\"kind\":\"object\",\"type\":\"Permission\",\"relationName\":\"PermissionToRolePermission\"}],\"dbName\":\"role_permissions\"},\"UserRole\":{\"fields\":[{\"name\":\"user_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"role_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"UserToUserRole\"},{\"name\":\"role\",\"kind\":\"object\",\"type\":\"Role\",\"relationName\":\"RoleToUserRole\"}],\"dbName\":\"user_roles\"},\"RefreshToken\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tenant_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"token_hash\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"family_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"expires_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"revoked_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"user\",\"kind\":\"object\",\"type\":\"User\",\"relationName\":\"RefreshTokenToUser\"},{\"name\":\"tenant\",\"kind\":\"object\",\"type\":\"Tenant\",\"relationName\":\"RefreshTokenToTenant\"}],\"dbName\":\"refresh_tokens\"}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: async () => require('./query_engine_bg.js'),

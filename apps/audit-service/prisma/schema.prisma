@@ -7,3 +7,21 @@ datasource db {
   provider = "postgresql"
   url      = env("AUDIT_DATABASE_URL")
 }
+
+model AuditLog {
+  id             String   @id @default(uuid()) @db.Uuid
+  event_id       String   @unique @db.Uuid
+  event_type     String   @db.VarChar(100)
+  event_version  Int
+  tenant_id      String?  @db.Uuid
+  user_id        String?  @db.Uuid
+  correlation_id String   @db.Uuid
+  payload        Json     @db.JsonB
+  occurred_at    DateTime @db.Timestamptz(6)
+  received_at    DateTime @default(now()) @db.Timestamptz(6)
+
+  @@index([tenant_id, occurred_at])
+  @@index([user_id, occurred_at])
+  @@index([event_type])
+  @@map("audit_logs")
+}

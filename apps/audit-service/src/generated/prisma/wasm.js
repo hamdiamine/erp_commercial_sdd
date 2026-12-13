@@ -93,9 +93,47 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.AuditLogScalarFieldEnum = {
+  id: 'id',
+  event_id: 'event_id',
+  event_type: 'event_type',
+  event_version: 'event_version',
+  tenant_id: 'tenant_id',
+  user_id: 'user_id',
+  correlation_id: 'correlation_id',
+  payload: 'payload',
+  occurred_at: 'occurred_at',
+  received_at: 'received_at'
+};
+
+exports.Prisma.SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+};
+
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
+};
+
 
 exports.Prisma.ModelName = {
-
+  AuditLog: 'AuditLog'
 };
 /**
  * Create the Client
@@ -144,13 +182,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"AUDIT_DATABASE_URL\")\n}\n",
-  "inlineSchemaHash": "eb71c0c321db3ef89dc634e176321834574b1c3b39cf249bab59ac3f7550019d",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"AUDIT_DATABASE_URL\")\n}\n\nmodel AuditLog {\n  id             String   @id @default(uuid()) @db.Uuid\n  event_id       String   @unique @db.Uuid\n  event_type     String   @db.VarChar(100)\n  event_version  Int\n  tenant_id      String?  @db.Uuid\n  user_id        String?  @db.Uuid\n  correlation_id String   @db.Uuid\n  payload        Json     @db.JsonB\n  occurred_at    DateTime @db.Timestamptz(6)\n  received_at    DateTime @default(now()) @db.Timestamptz(6)\n\n  @@index([tenant_id, occurred_at])\n  @@index([user_id, occurred_at])\n  @@index([event_type])\n  @@map(\"audit_logs\")\n}\n",
+  "inlineSchemaHash": "374934335ac676c270f0d4978b341da0cdfcbcaaf61014d8de3e72f5b23a3e3f",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"AuditLog\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"event_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"event_type\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"event_version\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"tenant_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"user_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"correlation_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"payload\",\"kind\":\"scalar\",\"type\":\"Json\"},{\"name\":\"occurred_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"received_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"}],\"dbName\":\"audit_logs\"}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: async () => require('./query_engine_bg.js'),

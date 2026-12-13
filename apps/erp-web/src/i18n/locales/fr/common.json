@@ -4,7 +4,11 @@
     "subtitle": "PME Tunisiennes"
   },
   "nav": {
-    "home": "Accueil",
+    "home": "Tableau de bord",
+    "companySettings": "Paramètres Société",
+    "users": "Utilisateurs",
+    "roles": "Rôles & Permissions",
+    "settingsSection": "Administration",
     "toggleSidebar": "Réduire ou agrandir la barre latérale",
     "openMenu": "Ouvrir le menu de navigation",
     "closeMenu": "Fermer le menu"
@@ -22,18 +26,39 @@
     "system": "Système",
     "switchAria": "Changer le thème d'affichage"
   },
-  "demo": {
-    "pageTitle": "Vérification du Design System",
-    "pageDescription": "Validation visuelle du socle UI, du mode sombre et de la bascule LTR / RTL.",
-    "statusesTitle": "Badges de statuts sémantiques",
-    "statusesDescription": "Couleurs métier normalisées en mode clair et sombre.",
-    "statusPaid": "Payé",
-    "statusPartial": "Partiel",
-    "statusUnpaid": "Impayé",
-    "statusDraft": "Brouillon",
-    "amountTitle": "Isolation LTR des données structurées",
-    "amountDescription": "Montant en Dinars Tunisiens (3 décimales exactes) protégé contre toute inversion RTL.",
-    "amountLabel": "Net à payer TTC",
-    "amountSample": "1 250,500 TND"
+  "actions": {
+    "save": "Enregistrer",
+    "saving": "Enregistrement...",
+    "cancel": "Annuler",
+    "create": "Créer",
+    "edit": "Modifier",
+    "delete": "Supprimer",
+    "retry": "Réessayer",
+    "close": "Fermer",
+    "search": "Rechercher...",
+    "previous": "Précédent",
+    "next": "Suivant"
+  },
+  "states": {
+    "loading": "Chargement...",
+    "errorTitle": "Une erreur est survenue",
+    "errorDescription": "Impossible de charger les données. Veuillez réessayer.",
+    "forbiddenTitle": "Accès non autorisé",
+    "forbiddenDescription": "Vous ne disposez pas des permissions nécessaires pour consulter cette page.",
+    "pagination": "Page {{page}} sur {{totalPages}} ({{total}} éléments)"
+  },
+  "fiscalYear": {
+    "activeLabel": "Exercice actif",
+    "none": "Aucun exercice"
+  },
+  "home": {
+    "title": "Tableau de bord",
+    "welcome": "Bienvenue, {{name}}",
+    "companyCardTitle": "Société active",
+    "taxIdLabel": "Matricule Fiscal",
+    "currencyLabel": "Devise par défaut",
+    "fiscalYearCardTitle": "Exercice fiscal courant",
+    "permissionsCardTitle": "Permissions actives",
+    "permissionsCount": "{{count}} permissions attribuées"
   }
 }

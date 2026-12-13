@@ -7,3 +7,155 @@ datasource db {
   provider = "postgresql"
   url      = env("AUTH_DATABASE_URL")
 }
+
+enum TenantStatus {
+  ACTIVE
+  SUSPENDED
+}
+
+enum FiscalYearStatus {
+  OPEN
+  CLOSED
+}
+
+enum Language {
+  fr
+  ar
+}
+
+enum PermissionType {
+  MENU
+  ACTION
+}
+
+model Tenant {
+  id               String       @id @default(uuid()) @db.Uuid
+  company_name     String       @db.VarChar(180)
+  tax_id           String       @unique @db.VarChar(32)
+  rne_number       String?      @db.VarChar(32)
+  bank_rib         String?      @db.VarChar(20)
+  address          String?      @db.Text
+  logo_url         String?      @db.Text
+  default_currency String       @default("TND") @db.VarChar(3)
+  status           TenantStatus @default(ACTIVE)
+  created_at       DateTime     @default(now()) @db.Timestamptz(6)
+  updated_at       DateTime     @updatedAt @db.Timestamptz(6)
+
+  fiscal_years   FiscalYear[]
+  users          User[]
+  roles          Role[]
+  refresh_tokens RefreshToken[]
+
+  @@map("tenants")
+}
+
+model FiscalYear {
+  id         String           @id @default(uuid()) @db.Uuid
+  tenant_id  String           @db.Uuid
+  label      String           @db.VarChar(32)
+  start_date DateTime         @db.Date
+  end_date   DateTime         @db.Date
+  status     FiscalYearStatus @default(OPEN)
+  is_default Boolean          @default(false)
+  created_at DateTime         @default(now()) @db.Timestamptz(6)
+  updated_at DateTime         @updatedAt @db.Timestamptz(6)
+
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@unique([tenant_id, label])
+  @@index([tenant_id, start_date])
+  @@map("fiscal_years")
+}
+
+model User {
+  id                 String   @id @default(uuid()) @db.Uuid
+  tenant_id          String   @db.Uuid
+  email              String   @db.VarChar(255)
+  password_hash      String   @db.Text
+  first_name         String   @db.VarChar(100)
+  last_name          String   @db.VarChar(100)
+  preferred_language Language @default(fr)
+  is_active          Boolean  @default(true)
+  created_at         DateTime @default(now()) @db.Timestamptz(6)
+  updated_at         DateTime @updatedAt @db.Timestamptz(6)
+
+  tenant         Tenant         @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+  user_roles     UserRole[]
+  refresh_tokens RefreshToken[]
+
+  @@unique([tenant_id, email])
+  @@index([tenant_id, is_active])
+  @@map("users")
+}
+
+model Permission {
+  id        String         @id @default(uuid()) @db.Uuid
+  code      String         @unique @db.VarChar(64)
+  type      PermissionType
+  module    String         @db.VarChar(32)
+  label_key String         @db.VarChar(128)
+
+  role_permissions RolePermission[]
+
+  @@index([module, type])
+  @@map("permissions")
+}
+
+model Role {
+  id          String   @id @default(uuid()) @db.Uuid
+  tenant_id   String   @db.Uuid
+  name        String   @db.VarChar(100)
+  description String?  @db.Text
+  is_system   Boolean  @default(false)
+  created_at  DateTime @default(now()) @db.Timestamptz(6)
+  updated_at  DateTime @updatedAt @db.Timestamptz(6)
+
+  tenant           Tenant           @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+  role_permissions RolePermission[]
+  user_roles       UserRole[]
+
+  @@unique([tenant_id, name])
+  @@index([tenant_id])
+  @@map("roles")
+}
+
+model RolePermission {
+  role_id       String @db.Uuid
+  permission_id String @db.Uuid
+
+  role       Role       @relation(fields: [role_id], references: [id], onDelete: Cascade)
+  permission Permission @relation(fields: [permission_id], references: [id], onDelete: Cascade)
+
+  @@id([role_id, permission_id])
+  @@map("role_permissions")
+}
+
+model UserRole {
+  user_id String @db.Uuid
+  role_id String @db.Uuid
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  role Role @relation(fields: [role_id], references: [id], onDelete: Cascade)
+
+  @@id([user_id, role_id])
+  @@index([role_id])
+  @@map("user_roles")
+}
+
+model RefreshToken {
+  id         String    @id @default(uuid()) @db.Uuid
+  user_id    String    @db.Uuid
+  tenant_id  String    @db.Uuid
+  token_hash String    @unique @db.VarChar(128)
+  family_id  String    @db.Uuid
+  expires_at DateTime  @db.Timestamptz(6)
+  revoked_at DateTime? @db.Timestamptz(6)
+  created_at DateTime  @default(now()) @db.Timestamptz(6)
+
+  user   User   @relation(fields: [user_id], references: [id], onDelete: Cascade)
+  tenant Tenant @relation(fields: [tenant_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, user_id])
+  @@index([family_id])
+  @@map("refresh_tokens")
+}

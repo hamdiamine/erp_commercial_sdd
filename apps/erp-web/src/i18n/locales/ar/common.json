@@ -4,7 +4,11 @@
     "subtitle": "المؤسسات الصغرى والمتوسطة التونسية"
   },
   "nav": {
-    "home": "الرئيسية",
+    "home": "لوحة القيادة",
+    "companySettings": "إعدادات الشركة",
+    "users": "المستخدمون",
+    "roles": "الأدوار والصلاحيات",
+    "settingsSection": "الإدارة",
     "toggleSidebar": "طي أو توسيع القائمة الجانبية",
     "openMenu": "فتح قائمة التنقل",
     "closeMenu": "إغلاق القائمة"
@@ -22,18 +26,39 @@
     "system": "النظام",
     "switchAria": "تغيير مظهر العرض"
   },
-  "demo": {
-    "pageTitle": "التحقق من نظام التصميم",
-    "pageDescription": "معاينة بصرية لواجهة المستخدم والوضع الداكن والتبديل بين LTR و RTL.",
-    "statusesTitle": "شارات الحالات الدلالية",
-    "statusesDescription": "الألوان المعتمدة للحالات التجارية في الوضعين الفاتح والداكن.",
-    "statusPaid": "مدفوعة",
-    "statusPartial": "دفع جزئي",
-    "statusUnpaid": "غير مدفوعة",
-    "statusDraft": "مسودة",
-    "amountTitle": "عزل البيانات المهيكلة باتجاه LTR",
-    "amountDescription": "مبلغ بالدينار التونسي (3 أرقام بعد الفاصلة) محمي من الانعكاس في وضع العربية.",
-    "amountLabel": "الصافي للدفع باحتساب الأداءات",
-    "amountSample": "1 250,500 TND"
+  "actions": {
+    "save": "حفظ",
+    "saving": "جاري الحفظ...",
+    "cancel": "إلغاء",
+    "create": "إنشاء",
+    "edit": "تعديل",
+    "delete": "حذف",
+    "retry": "إعادة المحاولة",
+    "close": "إغلاق",
+    "search": "بحث...",
+    "previous": "السابق",
+    "next": "التالي"
+  },
+  "states": {
+    "loading": "جاري التحميل...",
+    "errorTitle": "حدث خطأ",
+    "errorDescription": "تعذر تحميل البيانات. يرجى المحاولة مجدداً.",
+    "forbiddenTitle": "وصول غير مصرح به",
+    "forbiddenDescription": "لا تملك الصلاحيات اللازمة لعرض هذه الصفحة.",
+    "pagination": "الصفحة {{page}} من {{totalPages}} ({{total}} عنصر)"
+  },
+  "fiscalYear": {
+    "activeLabel": "السنة المالية النشطة",
+    "none": "لا توجد سنة مالية"
+  },
+  "home": {
+    "title": "لوحة القيادة",
+    "welcome": "مرحباً، {{name}}",
+    "companyCardTitle": "الشركة النشطة",
+    "taxIdLabel": "المعرّف الجبائي",
+    "currencyLabel": "العملة الافتراضية",
+    "fiscalYearCardTitle": "السنة المالية الجارية",
+    "permissionsCardTitle": "الصلاحيات النشطة",
+    "permissionsCount": "{{count}} صلاحية مسندة"
   }
 }

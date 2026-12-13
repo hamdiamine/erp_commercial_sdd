@@ -2,6 +2,12 @@ import i18n from "i18next";
 import { initReactI18next } from "react-i18next";
 import frCommon from "./locales/fr/common.json";
 import arCommon from "./locales/ar/common.json";
+import frAuth from "./locales/fr/auth.json";
+import arAuth from "./locales/ar/auth.json";
+import frReferentials from "./locales/fr/referentials.json";
+import arReferentials from "./locales/ar/referentials.json";
+import frErrors from "./locales/fr/errors.json";
+import arErrors from "./locales/ar/errors.json";
 
 export type SupportedLanguage = "fr" | "ar";
 
@@ -36,13 +42,23 @@ const initialLanguage: SupportedLanguage = readCookie(LANG_COOKIE) === "ar" ? "a
 
 void i18n.use(initReactI18next).init({
   resources: {
-    fr: { common: frCommon },
-    ar: { common: arCommon }
+    fr: {
+      common: frCommon,
+      auth: frAuth,
+      referentials: frReferentials,
+      errors: frErrors
+    },
+    ar: {
+      common: arCommon,
+      auth: arAuth,
+      referentials: arReferentials,
+      errors: arErrors
+    }
   },
   lng: initialLanguage,
   fallbackLng: "fr",
   defaultNS: "common",
-  ns: ["common"],
+  ns: ["common", "auth", "referentials", "errors"],
   interpolation: {
     escapeValue: false
   }

@@ -121,9 +121,127 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.TenantScalarFieldEnum = {
+  id: 'id',
+  company_name: 'company_name',
+  tax_id: 'tax_id',
+  rne_number: 'rne_number',
+  bank_rib: 'bank_rib',
+  address: 'address',
+  logo_url: 'logo_url',
+  default_currency: 'default_currency',
+  status: 'status',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.FiscalYearScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  label: 'label',
+  start_date: 'start_date',
+  end_date: 'end_date',
+  status: 'status',
+  is_default: 'is_default',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.UserScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  email: 'email',
+  password_hash: 'password_hash',
+  first_name: 'first_name',
+  last_name: 'last_name',
+  preferred_language: 'preferred_language',
+  is_active: 'is_active',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.PermissionScalarFieldEnum = {
+  id: 'id',
+  code: 'code',
+  type: 'type',
+  module: 'module',
+  label_key: 'label_key'
+};
+
+exports.Prisma.RoleScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  name: 'name',
+  description: 'description',
+  is_system: 'is_system',
+  created_at: 'created_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.RolePermissionScalarFieldEnum = {
+  role_id: 'role_id',
+  permission_id: 'permission_id'
+};
+
+exports.Prisma.UserRoleScalarFieldEnum = {
+  user_id: 'user_id',
+  role_id: 'role_id'
+};
+
+exports.Prisma.RefreshTokenScalarFieldEnum = {
+  id: 'id',
+  user_id: 'user_id',
+  tenant_id: 'tenant_id',
+  token_hash: 'token_hash',
+  family_id: 'family_id',
+  expires_at: 'expires_at',
+  revoked_at: 'revoked_at',
+  created_at: 'created_at'
+};
+
+exports.Prisma.SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+};
+
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
+};
+exports.TenantStatus = exports.$Enums.TenantStatus = {
+  ACTIVE: 'ACTIVE',
+  SUSPENDED: 'SUSPENDED'
+};
+
+exports.FiscalYearStatus = exports.$Enums.FiscalYearStatus = {
+  OPEN: 'OPEN',
+  CLOSED: 'CLOSED'
+};
+
+exports.Language = exports.$Enums.Language = {
+  fr: 'fr',
+  ar: 'ar'
+};
+
+exports.PermissionType = exports.$Enums.PermissionType = {
+  MENU: 'MENU',
+  ACTION: 'ACTION'
+};
 
 exports.Prisma.ModelName = {
-
+  Tenant: 'Tenant',
+  FiscalYear: 'FiscalYear',
+  User: 'User',
+  Permission: 'Permission',
+  Role: 'Role',
+  RolePermission: 'RolePermission',
+  UserRole: 'UserRole',
+  RefreshToken: 'RefreshToken'
 };
 
 /**

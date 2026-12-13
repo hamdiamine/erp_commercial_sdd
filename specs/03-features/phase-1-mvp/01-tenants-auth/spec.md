@@ -115,7 +115,7 @@ Toutes les entités rattachées à une société portent une colonne `tenant_id`
 4. **En cas de succès :**
    - Émet un **Access Token JWT minimaliste** (durée de vie : `15 min`, taille strictement `< 500 octets`, **aucune permission dans le payload**) :
      `{ sub, tenant_id, roles, jti, iat, exp }`.
-   - Génère un **Refresh Token opaque** (256 bits aléatoires), persiste son `token_hash` avec une nouvelle `family_id`, et le renvoie dans un cookie `HttpOnly; Secure; SameSite=Strict; Path=/api/auth/refresh`.
+   - Génère un **Refresh Token opaque** (256 bits aléatoires), persiste son `token_hash` avec une nouvelle `family_id`, et le renvoie dans un cookie `HttpOnly; Secure; SameSite=Strict; Path=/api/auth`.
    - Publie `auth.user.logged_in` sur `auth.events`.
 
 ### 3.3 Rotation Refresh Token & Détection de Vol (`POST /api/auth/refresh`)
