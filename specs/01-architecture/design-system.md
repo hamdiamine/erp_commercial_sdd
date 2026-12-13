@@ -1,0 +1,119 @@
+# Design System — Charte Graphique, UI & UX
+
+## 1. Identité Visuelle & Palette (Tokens CSS shadcn/ui — HSL)
+
+Direction artistique : **Clean Modern SaaS** — neutres Slate froids pour le confort de lecture prolongé en environnement ERP, accent Indigo profond inspirant rigueur et confiance, et statuts sémantiques immédiatement distinguables.
+
+### Mode Clair (`:root`)
+
+```css
+:root {
+  --background: 210 40% 98%;
+  --foreground: 222 47% 11%;
+  --card: 0 0% 100%;
+  --card-foreground: 222 47% 11%;
+  --primary: 226 71% 45%;
+  --primary-foreground: 210 40% 98%;
+  --secondary: 214 32% 91%;
+  --secondary-foreground: 222 47% 11%;
+  --muted: 210 40% 96%;
+  --muted-foreground: 215 16% 47%;
+  --border: 214 32% 91%;
+  --radius: 0.5rem;
+}
+```
+
+### Mode Sombre (`.dark`)
+
+```css
+.dark {
+  --background: 222 47% 7%;
+  --foreground: 210 40% 98%;
+  --card: 222 47% 11%;
+  --card-foreground: 210 40% 98%;
+  --primary: 224 76% 60%;
+  --primary-foreground: 222 47% 11%;
+  --secondary: 217 33% 17%;
+  --secondary-foreground: 210 40% 98%;
+  --muted: 217 33% 17%;
+  --muted-foreground: 215 20% 65%;
+  --border: 217 33% 19%;
+}
+```
+
+### Couleurs Sémantiques Métier
+
+| Statut métier | Palette | Mode Clair | Mode Sombre | Exemples d'usage |
+| :--- | :--- | :---: | :---: | :--- |
+| **Succès** | Emerald | `emerald-600` | `emerald-400` | Facture payée, document validé, règlement lettré |
+| **Attention** | Amber | `amber-600` | `amber-400` | Paiement partiel, devis en attente, stock faible |
+| **Erreur / Alerte** | Rose | `rose-600` | `rose-400` | Facture impayée/échue, document annulé, erreur critique |
+| **Information** | Sky | `sky-600` | `sky-400` | Document brouillon, statut informatif |
+
+### Personnalisation Multi-Tenant (`apps/storefront` — V4)
+- Chaque boutique e-commerce injecte dynamiquement côté serveur les variables CSS `--primary` et `--primary-foreground` issues de la configuration du tenant.
+- Les surfaces neutres (`--background`, `--card`, `--border`), l'échelle typographique et les exigences de contraste WCAG AA restent verrouillés par le Design System.
+
+---
+
+## 2. Typographie & Échelle
+
+- **Police Latine (`lang="fr"` / `en`) :** `Inter` (ou `Geist`).
+- **Police Arabe (`lang="ar"`) :** `IBM Plex Sans Arabic`, chargée proprement avec `font-display: swap`.
+- **Alignement numérique :** Classe `tabular-nums` obligatoire sur tous les montants financiers, quantités, taux fiscaux et colonnes numériques de tableaux.
+
+| Niveau | Classes Tailwind | Usage |
+| :--- | :--- | :--- |
+| **Titre de page** | `text-2xl font-semibold tracking-tight` | En-tête principal d'écran |
+| **Titre de section** | `text-lg font-medium` | Cartes, blocs de formulaire, tiroirs |
+| **Corps** | `text-sm` | Texte standard, cellules de tableau, champs |
+| **Métadonnées** | `text-xs text-muted-foreground` | Sous-titres, horodatages, aides de champ |
+
+---
+
+## 3. Catalogue de Composants (`packages/ui`)
+
+- **Tableaux de données ERP :** `@tanstack/react-table` + `Table` shadcn — tri multi-colonnes, filtres combinés, pagination côté serveur, états vides illustrés et skeletons de chargement.
+- **Formulaires :** `react-hook-form` + `zod` + `Form` shadcn — validation inline claire et messages d'erreur traduits via le namespace `errors`.
+- **Feedback & Statuts :**
+  - `Sonner` : toasts non bloquants (création, sauvegarde, erreurs réseau).
+  - `AlertDialog` : confirmations obligatoires sur actions irréversibles (ex. validation légale définitive d'une facture immuable, émission d'un avoir).
+  - `Badge` : statuts normalisés utilisant les couleurs sémantiques métier.
+- **Navigation & Détails :**
+  - `Sheet` : tiroir latéral responsive (ouverture logique `end` / `start` selon LTR/RTL).
+  - `Command` : palette de recherche et navigation rapide (`Ctrl+K` / `Cmd+K`) dans l'ERP.
+
+---
+
+## 4. Bonnes Pratiques UI/UX — Back-Office ERP (`apps/erp-web`)
+
+- **Haute densité maîtrisée :** Grille d'espacement stricte `4px`/`8px` maximisant la densité d'information utile sans surcharge visuelle.
+- **Layout App Shell :**
+  - **Sidebar rétractable :** Navigation filtrée dynamiquement via `<Can permission="...">` (issue de `usePermissions()`).
+  - **Topbar fixe :** Fil d'Ariane (breadcrumb), sélecteur d'exercice fiscal actif, sélecteur de langue (`FR`/`AR`), bascule de thème (`Light`/`Dark`/`System`) et menu profil utilisateur.
+- **Productivité de saisie commerciale :**
+  - Formulaires Devis / BL / Facture / Avoir optimisés au clavier (ajout/duplication rapide de lignes).
+  - Calcul instantané et récapitulatif en temps réel des totaux (`Net HT`, `FODEC`, `Base TVA`, `TVA par taux`, `Timbre Fiscal`, `Total TTC`, `Montant en lettres`) délégué exclusivement à `@repo/domain`.
+  - Boutons d'action primaires (Enregistrer brouillon, Valider, Aperçu PDF) ancrés dans un header ou footer *sticky*.
+- **États d'interface complets obligatoires :** Chaque vue et tableau doit implémenter explicitement les 4 états :
+  1. **Loading :** Skeletons proportionnés au contenu réel.
+  2. **Empty State :** Message clair + CTA primaire contextuel (si autorisé par RBAC).
+  3. **Error State :** Message lisible traduit + bouton « Réessayer ».
+  4. **Success :** Rendu complet des données.
+
+---
+
+## 5. Bonnes Pratiques UI/UX — Storefront E-Commerce (`apps/storefront` — V4)
+
+- **Mobile-first & Performance :** Interface aérée, rendu SSR Next.js, images optimisées via `next/image` avec `aspect-ratio` explicite pour prévenir tout décalage de mise en page (CLS = 0).
+- **Navigation & Découverte :**
+  - Header clair : logo du tenant, barre de recherche avec suggestions instantanées, menu catégories, sélecteur langue (`FR`/`AR`) et thème, bouton panier ouvrant un `Sheet` drawer.
+  - Filtres catalogue (catégorie, prix, disponibilité) en colonne latérale sur desktop et dans un `Sheet` dédié sur mobile.
+- **Fiche Produit :**
+  - Galerie photos fluide, prix TTC en TND (`dir="ltr" tabular-nums`), badge de disponibilité stock temps réel (`Stock Disponible = Stock Physique - Stock Réservé`).
+  - CTA « Ajouter au panier » proéminent avec barre *sticky* en bas d'écran sur mobile.
+  - Blocs de réassurance adaptés au marché tunisien (livraison sur toute la Tunisie, paiement à la livraison COD ou carte bancaire sécurisée).
+- **Tunnel Checkout sans friction (1 page) :**
+  - Formulaire unique optimisé pour la Tunisie : sélection **Gouvernorat / Délégation** déclenchant le calcul automatique des frais de livraison.
+  - Choix clair du mode de paiement : **COD** vs passerelles tunisiennes (**ClicToPay**, **Konnect**, **Flouci**, **Paymee**).
+  - Récapitulatif transparent (sous-total, frais de livraison, total TTC) visible en permanence avant confirmation.
