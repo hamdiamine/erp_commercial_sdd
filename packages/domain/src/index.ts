@@ -1,3 +1,5 @@
+export * from "@repo/fiscal-tn";
+
 export const DOMAIN_CURRENCY = "TND" as const;
 export const DOMAIN_DECIMAL_SCALE = 3 as const;
 

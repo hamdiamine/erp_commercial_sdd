@@ -351,13 +351,19 @@ importers:
         specifier: ^6.2.2
         version: 6.4.6(@types/node@22.20.8)(jiti@1.21.7)(tsx@4.23.15)
 
-  packages/domain: {}
+  packages/domain:
+    dependencies:
+      '@repo/fiscal-tn':
+        specifier: workspace:*
+        version: link:../fiscal-tn
 
   packages/events:
     dependencies:
       zod:
         specifier: ^3.24.2
         version: 3.25.76
+
+  packages/fiscal-tn: {}
 
   packages/ui:
     dependencies:
