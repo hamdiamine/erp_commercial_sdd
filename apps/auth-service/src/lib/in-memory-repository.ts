@@ -21,7 +21,7 @@ import type {
   TenantRecord,
   TenantStatus,
   UserRecord
-} from "./types.js";
+} from "../types.js";
 
 interface StoredRole {
   id: string;

@@ -2,9 +2,9 @@ import { afterAll, beforeAll, describe, expect, it } from "vitest";
 import { decodeJwt } from "jose";
 import { authEventSchema, type AuthEvent } from "@repo/events";
 import { buildApp } from "./app.js";
-import { hashPassword } from "./crypto.js";
-import type { AuthEventPublisher } from "./events.js";
-import { InMemoryAuthRepository } from "./in-memory-repository.js";
+import { hashPassword } from "./lib/password.js";
+import type { AuthEventPublisher } from "./lib/kafka.js";
+import { InMemoryAuthRepository } from "./lib/in-memory-repository.js";
 
 class CapturingEventPublisher implements AuthEventPublisher {
   public readonly events: AuthEvent[] = [];

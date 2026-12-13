@@ -1,9 +1,9 @@
 import crypto from "node:crypto";
 import { PrismaClient } from "../src/generated/prisma/index.js";
 import { loadAuthConfig } from "../src/config.js";
-import { hashPassword } from "../src/crypto.js";
-import { KafkaAuthEventPublisher } from "../src/events.js";
-import { V1_PERMISSIONS_CATALOG } from "../src/permissions-catalog.js";
+import { hashPassword } from "../src/lib/password.js";
+import { KafkaAuthEventPublisher } from "../src/lib/kafka.js";
+import { V1_PERMISSIONS_CATALOG } from "../src/lib/permissions-catalog.js";
 
 const prisma = new PrismaClient();
 

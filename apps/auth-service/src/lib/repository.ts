@@ -1,4 +1,4 @@
-import { Prisma, type PrismaClient } from "./generated/prisma/index.js";
+import { Prisma, type PrismaClient } from "../generated/prisma/index.js";
 import { AppError } from "./errors.js";
 import type {
   AuthCandidate,
@@ -9,7 +9,7 @@ import type {
   RoleRecord,
   TenantRecord,
   UserRecord
-} from "./types.js";
+} from "../types.js";
 
 export interface UpdateTenantInput {
   company_name?: string | undefined;
@@ -301,7 +301,7 @@ export class PrismaAuthRepository implements AuthRepository {
 
     try {
       const created = await this.prisma.$transaction(async (tx) => {
-        const user = await tx.user.create({
+        return tx.user.create({
           data: {
             tenant_id: tenantId,
             email: input.email.trim().toLowerCase(),
@@ -317,7 +317,6 @@ export class PrismaAuthRepository implements AuthRepository {
           },
           include: { user_roles: { include: { role: true } } }
         });
-        return user;
       });
       return mapUser(created);
     } catch (error) {
@@ -538,7 +537,7 @@ export class PrismaAuthRepository implements AuthRepository {
       throw new AppError(400, "INVALID_PERMISSIONS", "One or more permission codes are unknown");
     }
 
-    const result = await this.prisma.$transaction(async (tx) => {
+    return this.prisma.$transaction(async (tx) => {
       await tx.rolePermission.deleteMany({ where: { role_id: existing.id } });
       if (permissions.length > 0) {
         await tx.rolePermission.createMany({
@@ -568,8 +567,6 @@ export class PrismaAuthRepository implements AuthRepository {
         affectedUserIds: affectedUsers.map((u) => u.user_id)
       };
     });
-
-    return result;
   }
 
   async deleteRole(tenantId: string, roleId: string): Promise<boolean> {
