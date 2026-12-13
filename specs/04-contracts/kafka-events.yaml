@@ -1,0 +1,406 @@
+asyncapi: 3.0.0
+info:
+  title: ERP Commercial Multi-Tenant — Contrats d'Événements Kafka
+  version: 1.0.0
+  description: >
+    Spécification normative des topics, de l'enveloppe standard (@repo/events) et
+    des schémas d'événements asynchrones transitant sur Apache Kafka (mode KRaft).
+
+defaultContentType: application/json
+
+servers:
+  vps-kafka-kraft:
+    host: kafka:9092
+    protocol: kafka
+    description: Broker Apache Kafka en mode KRaft sur le VPS unique (réseau Docker interne).
+
+x-consumer-rules:
+  idempotency:
+    required: true
+    deduplication_key: event_id
+    strategy: >
+      Chaque consommateur persiste l'event_id traité dans son propre schéma PostgreSQL
+      (ou cache dédié pour api-gateway) dans la même transaction que l'effet métier.
+      Tout message reçu avec un event_id déjà traité est ignoré sans erreur et acquitté.
+  dead_letter_topic:
+    enabled: true
+    naming_convention: "<topic>.dlt"
+    max_retries: 3
+    backoff_strategy: exponential
+    topics:
+      - auth.events.dlt
+      - commercial.events.dlt
+    behavior: >
+      Après max_retries échecs techniques non récupérables, le message original accompagné
+      des métadonnées d'erreur (cause, stack, consumer_group, failed_at) est routé vers
+      le Dead Letter Topic correspondant afin de ne pas bloquer la partition.
+
+channels:
+  authEvents:
+    address: auth.events
+    description: Événements de sécurité, authentification, provisioning tenant et mises à jour RBAC.
+    x-producer: auth-service
+    x-consumers:
+      - audit-service
+      - api-gateway
+    messages:
+      userLoggedIn:
+        $ref: '#/components/messages/AuthUserLoggedIn'
+      userLoginFailed:
+        $ref: '#/components/messages/AuthUserLoginFailed'
+      tenantCreated:
+        $ref: '#/components/messages/AuthTenantCreated'
+      permissionsUpdated:
+        $ref: '#/components/messages/AuthPermissionsUpdated'
+
+  commercialEvents:
+    address: commercial.events
+    description: Événements du cycle commercial, facturation immuable, avoirs et règlements.
+    x-producer: commercial-service
+    x-consumers:
+      - audit-service
+    messages:
+      invoiceCreated:
+        $ref: '#/components/messages/CommercialInvoiceCreated'
+      invoiceValidated:
+        $ref: '#/components/messages/CommercialInvoiceValidated'
+      creditNoteCreated:
+        $ref: '#/components/messages/CommercialCreditNoteCreated'
+      paymentRecorded:
+        $ref: '#/components/messages/CommercialPaymentRecorded'
+
+operations:
+  publishAuthEvents:
+    action: send
+    channel:
+      $ref: '#/channels/authEvents'
+    summary: Publication par auth-service sur auth.events
+
+  consumeAuthEventsForAudit:
+    action: receive
+    channel:
+      $ref: '#/channels/authEvents'
+    summary: Consommation par audit-service (groupId audit-service-auth)
+
+  consumePermissionsUpdatedForGateway:
+    action: receive
+    channel:
+      $ref: '#/channels/authEvents'
+    messages:
+      - $ref: '#/channels/authEvents/messages/permissionsUpdated'
+    summary: Consommation par api-gateway pour purge immédiate du cache Redis RBAC (groupId api-gateway-rbac)
+
+  publishCommercialEvents:
+    action: send
+    channel:
+      $ref: '#/channels/commercialEvents'
+    summary: Publication par commercial-service sur commercial.events
+
+  consumeCommercialEventsForAudit:
+    action: receive
+    channel:
+      $ref: '#/channels/commercialEvents'
+    summary: Consommation par audit-service (groupId audit-service-commercial)
+
+components:
+  schemas:
+    EventEnvelope:
+      type: object
+      description: Enveloppe obligatoire définie dans packages/@repo/events pour tout événement Kafka.
+      required:
+        - event_id
+        - event_type
+        - event_version
+        - timestamp
+        - tenant_id
+        - user_id
+        - correlation_id
+        - payload
+      properties:
+        event_id:
+          type: string
+          format: uuid
+          description: Identifiant unique de l'événement utilisé comme clé d'idempotence.
+        event_type:
+          type: string
+          description: Nom canonique de l'événement (ex. commercial.invoice.validated).
+        event_version:
+          type: integer
+          minimum: 1
+          description: Version du schéma du payload.
+        timestamp:
+          type: string
+          format: date-time
+          description: Horodatage d'émission au format ISO-8601 UTC.
+        tenant_id:
+          type: string
+          format: uuid
+          description: Identifiant du tenant concerné (peut être null uniquement pour une action plateforme Super-Admin avant création de tenant).
+          nullable: true
+        user_id:
+          type: string
+          format: uuid
+          description: Identifiant de l'utilisateur acteur (null possible sur échec d'authentification d'un identifiant inconnu).
+          nullable: true
+        correlation_id:
+          type: string
+          format: uuid
+          description: Identifiant de corrélation propagé depuis api-gateway.
+        payload:
+          type: object
+          description: Données métier spécifiques à l'event_type.
+
+    TndAmountString:
+      type: string
+      pattern: '^-?\d+\.\d{3}$'
+      description: Montant exact en Dinars Tunisiens avec 3 décimales (millimes), jamais de float binaire.
+
+  messages:
+    AuthUserLoggedIn:
+      name: auth.user.logged_in
+      title: Connexion utilisateur réussie
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: auth.user.logged_in
+              payload:
+                type: object
+                required:
+                  - ip_address
+                  - user_agent
+                properties:
+                  ip_address:
+                    type: string
+                  user_agent:
+                    type: string
+
+    AuthUserLoginFailed:
+      name: auth.user.login_failed
+      title: Échec de connexion utilisateur
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: auth.user.login_failed
+              payload:
+                type: object
+                required:
+                  - identifier
+                  - reason
+                  - ip_address
+                properties:
+                  identifier:
+                    type: string
+                    description: Email ou identifiant tenté (jamais de mot de passe).
+                  reason:
+                    type: string
+                    enum: [INVALID_CREDENTIALS, ACCOUNT_LOCKED, TENANT_SUSPENDED]
+                  ip_address:
+                    type: string
+
+    AuthTenantCreated:
+      name: auth.tenant.created
+      title: Création d'une nouvelle société (tenant)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: auth.tenant.created
+              payload:
+                type: object
+                required:
+                  - company_name
+                  - tax_id
+                properties:
+                  company_name:
+                    type: string
+                  tax_id:
+                    type: string
+                    description: Matricule Fiscal (MF) tunisien.
+
+    AuthPermissionsUpdated:
+      name: auth.permissions.updated
+      title: Modification des rôles ou permissions RBAC (invalidation Redis)
+      summary: Déclenche la suppression immédiate des clés perms:{tenant_id}:{user_id} dans api-gateway.
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: auth.permissions.updated
+              payload:
+                type: object
+                required:
+                  - affected_user_ids
+                  - reason
+                properties:
+                  affected_user_ids:
+                    type: array
+                    items:
+                      type: string
+                      format: uuid
+                    minItems: 1
+                    description: Liste des utilisateurs dont le cache Redis RBAC doit être purgé.
+                  role_id:
+                    type: string
+                    format: uuid
+                    nullable: true
+                  reason:
+                    type: string
+                    enum: [USER_ROLES_CHANGED, ROLE_PERMISSIONS_CHANGED, USER_DEACTIVATED]
+
+    CommercialInvoiceCreated:
+      name: commercial.invoice.created
+      title: Création d'un brouillon de facture
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.invoice.created
+              payload:
+                type: object
+                required:
+                  - invoice_id
+                  - customer_id
+                  - total_ttc
+                properties:
+                  invoice_id:
+                    type: string
+                    format: uuid
+                  customer_id:
+                    type: string
+                    format: uuid
+                  source_delivery_note_ids:
+                    type: array
+                    items:
+                      type: string
+                      format: uuid
+                  total_ttc:
+                    $ref: '#/components/schemas/TndAmountString'
+
+    CommercialInvoiceValidated:
+      name: commercial.invoice.validated
+      title: Validation légale et figement immuable d'une facture
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.invoice.validated
+              payload:
+                type: object
+                required:
+                  - invoice_id
+                  - invoice_number
+                  - customer_id
+                  - total_ht
+                  - total_fodec
+                  - total_tva
+                  - stamp_duty
+                  - total_ttc
+                  - validated_at
+                properties:
+                  invoice_id:
+                    type: string
+                    format: uuid
+                  invoice_number:
+                    type: string
+                  customer_id:
+                    type: string
+                    format: uuid
+                  total_ht:
+                    $ref: '#/components/schemas/TndAmountString'
+                  total_fodec:
+                    $ref: '#/components/schemas/TndAmountString'
+                  total_tva:
+                    $ref: '#/components/schemas/TndAmountString'
+                  stamp_duty:
+                    $ref: '#/components/schemas/TndAmountString'
+                  total_ttc:
+                    $ref: '#/components/schemas/TndAmountString'
+                  vat_suspended:
+                    type: boolean
+                  validated_at:
+                    type: string
+                    format: date-time
+
+    CommercialCreditNoteCreated:
+      name: commercial.credit_note.created
+      title: Émission d'une facture d'avoir liée à une facture validée
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.credit_note.created
+              payload:
+                type: object
+                required:
+                  - credit_note_id
+                  - credit_note_number
+                  - original_invoice_id
+                  - total_ttc
+                  - reason
+                properties:
+                  credit_note_id:
+                    type: string
+                    format: uuid
+                  credit_note_number:
+                    type: string
+                  original_invoice_id:
+                    type: string
+                    format: uuid
+                  total_ttc:
+                    $ref: '#/components/schemas/TndAmountString'
+                  reason:
+                    type: string
+
+    CommercialPaymentRecorded:
+      name: commercial.payment.recorded
+      title: Enregistrement d'un règlement client
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.payment.recorded
+              payload:
+                type: object
+                required:
+                  - payment_id
+                  - invoice_id
+                  - customer_id
+                  - amount
+                  - payment_method
+                  - paid_at
+                properties:
+                  payment_id:
+                    type: string
+                    format: uuid
+                  invoice_id:
+                    type: string
+                    format: uuid
+                  customer_id:
+                    type: string
+                    format: uuid
+                  amount:
+                    $ref: '#/components/schemas/TndAmountString'
+                  payment_method:
+                    type: string
+                    enum: [CASH, BANK_TRANSFER, CHECK]
+                  paid_at:
+                    type: string
+                    format: date-time
