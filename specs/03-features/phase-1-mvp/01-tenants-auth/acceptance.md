@@ -8,9 +8,9 @@ Feature: Socle Multi-Tenant, Authentification JWT/Refresh, RBAC temps réel et A
       | tenant   | company_name | tax_id          |
       | Tenant A | Alpha SARL   | 1234567/A/M/000 |
       | Tenant B | Beta SA      | 7654321/B/M/000 |
-    And chaque tenant dispose de ses rôles prédéfinis "ADMIN_TENANT", "COMMERCIAL", "FINANCIER", "READ_ONLY"
-    And un utilisateur "admin-a@alpha.tn" possède le rôle "ADMIN_TENANT" dans "Tenant A"
-    And un utilisateur "sales-a@alpha.tn" possède le rôle "COMMERCIAL" dans "Tenant A"
+    And chaque tenant dispose uniquement de son rôle système Admin initial ("Administrateur", is_system = true) et du catalogue global de permissions (MENU et ACTION)
+    And un utilisateur "admin-a@alpha.tn" possède le rôle système Admin dans "Tenant A"
+    And un utilisateur "user-a@alpha.tn" existe dans "Tenant A"
     And un utilisateur "user-b@beta.tn" existe dans "Tenant B"
 
   # --------------------------------------------------------------------------
@@ -70,25 +70,52 @@ Feature: Socle Multi-Tenant, Authentification JWT/Refresh, RBAC temps réel et A
     And les rôles de "user-b@beta.tn" restent inchangés
 
   # --------------------------------------------------------------------------
-  # 5. Révocation temps réel RBAC via Kafka & Redis
+  # 5. Création d'un rôle personnalisé dynamique & filtrage Front / API
   # --------------------------------------------------------------------------
-  Scenario: Révocation immédiate d'une permission via auth.permissions.updated et purge Redis
-    Given "sales-a@alpha.tn" dispose temporairement de la permission "tenant:settings"
-    And "sales-a@alpha.tn" a déjà appelé GET "/api/tenants/current" avec succès (cache Redis "perms:{tenant_a}:{sales_a}" hydraté)
-    When "admin-a@alpha.tn" appelle PUT "/api/roles/{role_commercial_id}/permissions" pour retirer "tenant:settings"
+  Scenario: Création d'un rôle personnalisé "Facturation uniquement", affectation et contrôle Front + API
+    Given "admin-a@alpha.tn" est authentifié avec la permission "roles:manage" dans "Tenant A"
+    When "admin-a@alpha.tn" appelle POST "/api/roles" avec name "Facturation uniquement" et permissions ["menu:sales", "invoice:create"]
+    Then la réponse a le statut HTTP 201 avec "is_system" égal à false
+    When "admin-a@alpha.tn" assigne le rôle "Facturation uniquement" à "user-a@alpha.tn" via PUT "/api/users/{id_user_a}/roles"
+    And "user-a@alpha.tn" se connecte sur "apps/erp-web"
+    Then GET "/api/auth/me" retourne exactement les permissions ["menu:sales", "invoice:create"]
+    And dans le Front ERP, seuls le menu Ventes et le bouton de création de facture sont rendus (les menus Utilisateurs, Rôles et Paramètres Société sont absents du DOM)
+    When "user-a@alpha.tn" tente un appel direct PATCH "/api/tenants/current" ou GET "/api/users"
+    Then "api-gateway" bloque la requête avec le statut HTTP 403 Forbidden
+
+  # --------------------------------------------------------------------------
+  # 6. Protection contre la suppression d'un rôle système ou encore assigné
+  # --------------------------------------------------------------------------
+  Scenario: Refus de suppression d'un rôle système ou d'un rôle encore attribué à un utilisateur
+    Given "admin-a@alpha.tn" est authentifié avec la permission "roles:manage" dans "Tenant A"
+    And un rôle personnalisé "Facturation uniquement" est attribué à "user-a@alpha.tn"
+    When "admin-a@alpha.tn" appelle DELETE "/api/roles/{id_role_system_admin}"
+    Then la réponse a le statut HTTP 403 Forbidden
+    And le rôle système reste intact en base "auth_db"
+    When "admin-a@alpha.tn" appelle DELETE "/api/roles/{id_role_facturation}"
+    Then la réponse a le statut HTTP 409 Conflict
+    And le rôle "Facturation uniquement" reste intact en base "auth_db"
+
+  # --------------------------------------------------------------------------
+  # 7. Révocation temps réel RBAC sur un rôle personnalisé via Kafka & Redis
+  # --------------------------------------------------------------------------
+  Scenario: Modification d'un rôle personnalisé invalide immédiatement le cache Redis des utilisateurs via Kafka
+    Given "user-a@alpha.tn" est rattaché au rôle personnalisé "Facturation uniquement" disposant de "tenant:settings"
+    And "user-a@alpha.tn" a déjà appelé GET "/api/tenants/current" avec succès (cache Redis "perms:{tenant_a}:{user_a}" hydraté)
+    When "admin-a@alpha.tn" appelle PUT "/api/roles/{id_role_facturation}/permissions" pour retirer "tenant:settings"
     Then la réponse a le statut HTTP 200
-    And "auth-service" publie l'événement "auth.permissions.updated" sur "auth.events" incluant "sales-a@alpha.tn" dans "affected_user_ids"
-    And "api-gateway" consomme l'événement et supprime immédiatement la clé Redis "perms:{tenant_a}:{sales_a}"
-    When "sales-a@alpha.tn" appelle immédiatement PATCH "/api/tenants/current" avec son JWT toujours valide
+    And "auth-service" publie l'événement "auth.permissions.updated" sur "auth.events" incluant "user-a@alpha.tn" dans "affected_user_ids"
+    And "api-gateway" consomme l'événement et supprime immédiatement la clé Redis "perms:{tenant_a}:{user_a}"
+    When "user-a@alpha.tn" appelle immédiatement PATCH "/api/tenants/current" avec son JWT toujours valide
     Then "api-gateway" renvoie immédiatement le statut HTTP 403 Forbidden
 
   # --------------------------------------------------------------------------
-  # 6. Front ERP (apps/erp-web) — RBAC UX, RTL Arabe & Mode Sombre
+  # 8. Front ERP (apps/erp-web) — RTL Arabe & Mode Sombre
   # --------------------------------------------------------------------------
   Scenario: Filtrage UX par permission, bascule RTL Arabe et Mode Sombre sur apps/erp-web
-    Given "sales-a@alpha.tn" (sans permission "users:manage") se connecte via la page "/login"
+    Given "user-a@alpha.tn" (sans permission "users:manage") se connecte via la page "/login"
     Then "apps/erp-web" charge "GET /api/auth/me" via TanStack React Query sans stocker les permissions dans "localStorage"
-    And l'entrée de menu "Utilisateurs & Rôles" et le bouton de création d'utilisateur ne sont pas rendus dans le DOM
+    And l'entrée de menu "Utilisateurs" et le bouton de création d'utilisateur ne sont pas rendus dans le DOM
     When l'utilisateur bascule la langue sur "Arabe (ar)" dans la Topbar
     Then la balise "<html>" porte les attributs 'lang="ar"' et 'dir="rtl"'
     And les champs structurés (MF, RIB) restent encapsulés avec 'dir="ltr"' et "tabular-nums"

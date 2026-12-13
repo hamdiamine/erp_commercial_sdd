@@ -21,8 +21,10 @@ tags:
     description: Exercices fiscaux du tenant courant
   - name: Users
     description: Gestion des utilisateurs du tenant courant
+  - name: Permissions
+    description: Catalogue global des permissions système (MENU et ACTION)
   - name: Roles
-    description: Gestion des rôles et matrice de permissions RBAC
+    description: CRUD dynamique des rôles et matrice de permissions RBAC par tenant
 
 security:
   - bearerAuth: []
@@ -313,10 +315,27 @@ paths:
         '409':
           $ref: '#/components/responses/Conflict'
 
+  /api/permissions:
+    get:
+      tags: [Permissions]
+      summary: Récupérer le catalogue global des permissions groupé par module (MENU et ACTION)
+      x-required-permission: roles:manage
+      responses:
+        '200':
+          description: Catalogue complet des permissions seedées groupées par module
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PermissionsCatalogResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
   /api/roles:
     get:
       tags: [Roles]
-      summary: Lister les rôles et permissions du tenant courant
+      summary: Lister les rôles dynamiques du tenant courant
       x-required-permission: roles:manage
       responses:
         '200':
@@ -325,25 +344,113 @@ paths:
             application/json:
               schema:
                 type: object
-                required: [data, available_permissions]
+                required: [data]
                 properties:
                   data:
                     type: array
                     items:
                       $ref: '#/components/schemas/Role'
-                  available_permissions:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/Permission'
         '401':
           $ref: '#/components/responses/Unauthorized'
         '403':
           $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Roles]
+      summary: Créer un nouveau rôle personnalisé dans le tenant courant
+      x-required-permission: roles:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateRoleRequest'
+      responses:
+        '201':
+          description: Rôle personnalisé créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/roles/{id}:
+    get:
+      tags: [Roles]
+      summary: Récupérer le détail d'un rôle du tenant courant
+      x-required-permission: roles:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du rôle et liste de ses permissions
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Roles]
+      summary: Modifier le nom ou la description d'un rôle du tenant courant
+      x-required-permission: roles:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRoleRequest'
+      responses:
+        '200':
+          description: Rôle mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    delete:
+      tags: [Roles]
+      summary: Supprimer un rôle non-système sans utilisateur rattaché
+      x-required-permission: roles:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '204':
+          description: Rôle supprimé
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
 
   /api/roles/{id}/permissions:
     put:
       tags: [Roles]
-      summary: Mettre à jour les permissions d'un rôle du tenant courant
+      summary: Mettre à jour librement les permissions (MENU et ACTION) d'un rôle du tenant courant
       x-required-permission: roles:manage
       parameters:
         - $ref: '#/components/parameters/ResourceId'
@@ -355,7 +462,7 @@ paths:
               $ref: '#/components/schemas/UpdateRolePermissionsRequest'
       responses:
         '200':
-          description: Permissions du rôle mises à jour et événement auth.permissions.updated publié
+          description: Permissions du rôle mises à jour et événement auth.permissions.updated publié pour tous les utilisateurs du rôle
           content:
             application/json:
               schema:
@@ -594,49 +701,117 @@ components:
 
     Permission:
       type: object
-      required: [id, code, category]
+      required: [id, code, type, module, label_key]
       properties:
         id:
           type: string
           format: uuid
         code:
           type: string
-          example: users:manage
-        category:
+          example: invoice:validate
+        type:
           type: string
           enum: [MENU, ACTION]
-        description:
-          type: [string, 'null']
+        module:
+          type: string
+          example: SALES
+        label_key:
+          type: string
+          example: permissions.sales.invoiceValidate
+
+    PermissionsModuleGroup:
+      type: object
+      required: [module, menus, actions]
+      properties:
+        module:
+          type: string
+          example: SALES
+        menus:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+        actions:
+          type: array
+          items:
+            $ref: '#/components/schemas/Permission'
+
+    PermissionsCatalogResponse:
+      type: object
+      required: [modules]
+      properties:
+        modules:
+          type: array
+          items:
+            $ref: '#/components/schemas/PermissionsModuleGroup'
 
     RoleSummary:
       type: object
-      required: [id, code, name]
+      required: [id, name, is_system]
       properties:
         id:
           type: string
           format: uuid
-        code:
-          type: string
-          example: ADMIN_TENANT
         name:
           type: string
+          example: Facturation uniquement
+        is_system:
+          type: boolean
 
     Role:
       allOf:
         - $ref: '#/components/schemas/RoleSummary'
         - type: object
-          required: [tenant_id, is_system, permissions]
+          required: [tenant_id, permissions, user_count, created_at, updated_at]
           properties:
             tenant_id:
               type: string
               format: uuid
-            is_system:
-              type: boolean
+            description:
+              type: [string, 'null']
             permissions:
               type: array
               items:
                 type: string
-                example: users:manage
+                example: menu:sales
+            user_count:
+              type: integer
+              minimum: 0
+            created_at:
+              type: string
+              format: date-time
+            updated_at:
+              type: string
+              format: date-time
+
+    CreateRoleRequest:
+      type: object
+      additionalProperties: false
+      required: [name]
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        description:
+          type: [string, 'null']
+          maxLength: 500
+        permission_codes:
+          type: array
+          items:
+            type: string
+          default: []
+
+    UpdateRoleRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        name:
+          type: string
+          minLength: 2
+          maxLength: 100
+        description:
+          type: [string, 'null']
+          maxLength: 500
 
     User:
       type: object

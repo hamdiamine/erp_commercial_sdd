@@ -56,19 +56,30 @@ Toutes les entités rattachées à une société portent une colonne `tenant_id`
 | `is_active` | `BOOLEAN` | `NOT NULL`, défaut `true` |
 | `created_at` / `updated_at` | `TIMESTAMPTZ` | `NOT NULL` |
 
-### 2.4 `Role`, `Permission`, `RolePermission` & `UserRole`
-- **`Role` :** `id`, `tenant_id` (`NOT NULL`, indexé), `code` (`VARCHAR(64)`, unique sur `(tenant_id, code)`), `name`, `is_system` (`BOOLEAN`, empêche la suppression des rôles prédéfinis).
-- **`Permission` :** `id`, `code` (`VARCHAR(64)`, unique global), `category` (`MENU` | `ACTION`), `description`.
-- **`RolePermission` :** `(role_id, permission_id)` PK composite.
-- **`UserRole` :** `(user_id, role_id)` PK composite (les deux appartenant impérativement au même `tenant_id`).
+### 2.4 `Role`, `Permission`, `RolePermission` & `UserRole` (RBAC 100 % Dynamique)
 
-#### Rôles prédéfinis créés à l'initialisation de chaque Tenant
-| Rôle | Code | Permissions par défaut |
+#### Catalogue global `Permission` (seedé par le système)
+| Champ | Type | Contraintes & Règles |
 | :--- | :--- | :--- |
-| **Admin Société** | `ADMIN_TENANT` | Toutes les permissions du tenant (`menu:dashboard`, `menu:sales`, `menu:referentials`, `menu:settings`, `users:manage`, `roles:manage`, `tenant:settings`, `fiscal_years:manage`, `audit:read`) |
-| **Commercial** | `COMMERCIAL` | `menu:dashboard`, `menu:sales`, `menu:referentials` |
-| **Financier / Comptable** | `FINANCIER` | `menu:dashboard`, `menu:sales`, `menu:referentials`, `audit:read` |
-| **Lecture seule** | `READ_ONLY` | `menu:dashboard` |
+| `id` | `UUID` | PK |
+| `code` | `VARCHAR(64)` | `NOT NULL`, unique global (ex. `menu:dashboard`, `menu:sales`, `invoice:validate`, `users:manage`, `roles:manage`, `tenant:settings`, `fiscal_years:manage`, `audit:read`) |
+| `type` | `ENUM` | `MENU` \| `ACTION` |
+| `module` | `VARCHAR(32)` | `NOT NULL` — regroupement fonctionnel (ex. `AUTH`, `REFERENTIALS`, `SALES`, `SETTINGS`) |
+| `label_key` | `VARCHAR(128)` | `NOT NULL` — clé i18n FR/AR utilisée pour l'affichage dans la matrice UI |
+
+#### Entité `Role` (dynamique par `tenant_id`)
+| Champ | Type | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, FK → `Tenant.id`, indexé |
+| `name` | `VARCHAR(100)` | `NOT NULL`, unique sur `(tenant_id, name)` |
+| `description` | `TEXT` | Nullable |
+| `is_system` | `BOOLEAN` | `NOT NULL`, défaut `false`. **`true` uniquement pour le rôle Admin initial** du tenant afin d'empêcher sa suppression ou le retrait de `roles:manage`. |
+| `created_at` / `updated_at` | `TIMESTAMPTZ` | `NOT NULL` |
+
+#### Tables de liaison
+- **`RolePermission` :** `(role_id, permission_id)` PK composite (relation N-N libre entre `Role` et `Permission`).
+- **`UserRole` :** `(user_id, role_id)` PK composite (les deux appartenant impérativement au même `tenant_id`).
 
 ### 2.5 `RefreshToken`
 | Champ | Type | Contraintes & Règles |
@@ -93,8 +104,8 @@ Toutes les entités rattachées à une société portent une colonne `tenant_id`
 - Exécuté via un script de seed / commande d'administration plateforme (Super-Admin) dans une transaction atomique sur `auth_db` :
   1. Crée le `Tenant` (`status = ACTIVE`, `default_currency = TND`).
   2. Crée l'exercice fiscal courant (`OPEN`, `is_default = true`).
-  3. Crée les 4 rôles prédéfinis (`ADMIN_TENANT`, `COMMERCIAL`, `FINANCIER`, `READ_ONLY`) et associe leurs permissions par défaut.
-  4. Crée le premier utilisateur administrateur (mot de passe hashé Argon2id) et lui assigne `ADMIN_TENANT`.
+  3. Crée uniquement le rôle système Admin initial (`name = "Administrateur"`, `is_system = true`) et lui associe l'ensemble des permissions du catalogue global. Aucun autre rôle métier n'est figé : chaque tenant crée librement ses propres rôles.
+  4. Crée le premier utilisateur administrateur (mot de passe hashé Argon2id) et lui assigne le rôle système Admin initial.
   5. Publie l'événement `auth.tenant.created` sur `auth.events`.
 
 ### 3.2 Login (`POST /api/auth/login`)
@@ -136,8 +147,14 @@ Toutes les entités rattachées à une société portent une colonne `tenant_id`
 - **Isolation stricte :** Toutes les opérations lisent `tenant_id` exclusivement depuis le header interne `x-tenant-id`. Tout `tenant_id` envoyé dans le body ou les query params est ignoré/rejeté.
 - **Paramètres Société :** `GET /api/tenants/current` (lecture), `PATCH /api/tenants/current` (requiert `tenant:settings`). Validation du format MF et RIB (20 chiffres).
 - **Exercices Fiscaux :** `GET /api/fiscal-years`, `POST /api/fiscal-years` (requiert `fiscal_years:manage`). Si `is_default: true`, bascule atomiquement les autres exercices du tenant à `is_default: false`.
-- **Utilisateurs :** `GET /api/users`, `POST /api/users`, `PATCH /api/users/{id}`, `PUT /api/users/{id}/roles` (requièrent `users:manage`). Interdiction pour un admin de désactiver son propre compte ou de retirer le dernier `ADMIN_TENANT` actif du tenant.
-- **Rôles :** `GET /api/roles` (requiert `roles:manage` ou `users:manage`), `PUT /api/roles/{id}/permissions` (requiert `roles:manage`). Interdiction de retirer `roles:manage` ou `users:manage` au rôle système `ADMIN_TENANT`.
+- **Utilisateurs :** `GET /api/users`, `POST /api/users`, `PATCH /api/users/{id}`, `PUT /api/users/{id}/roles` (requièrent `users:manage`). Interdiction pour un admin de désactiver son propre compte ou de retirer le rôle système Admin au dernier administrateur actif du tenant.
+- **Catalogue Permissions & CRUD complet des Rôles :**
+  - `GET /api/permissions` (requiert `roles:manage`) : retourne le catalogue global des permissions seedées, groupées par `module` et typées (`MENU` | `ACTION`).
+  - `GET /api/roles` et `GET /api/roles/{id}` (requiert `roles:manage` ou `users:manage`) : liste et détail des rôles du tenant courant avec leurs permissions et le nombre d'utilisateurs rattachés.
+  - `POST /api/roles` (requiert `roles:manage`) : permet de créer autant de rôles personnalisés que souhaité (`name` unique par tenant, `description`, liste optionnelle de `permission_codes`).
+  - `PATCH /api/roles/{id}` (requiert `roles:manage`) : modifie `name` et/ou `description` d'un rôle du tenant courant.
+  - `PUT /api/roles/{id}/permissions` (requiert `roles:manage`) : coche/décoche librement les combinaisons de menus (`MENU`) et d'actions (`ACTION`). Interdiction de retirer `roles:manage` au rôle système (`is_system = true`) → `403 Forbidden`. Publie obligatoirement `auth.permissions.updated` sur `auth.events` avec `affected_user_ids[]` contenant **tous les utilisateurs rattachés à ce rôle**, afin que `api-gateway` purge immédiatement leurs clés Redis `perms:{tenant_id}:{user_id}`.
+  - `DELETE /api/roles/{id}` (requiert `roles:manage`) : supprime un rôle non-système. Retourne `403 Forbidden` si `is_system = true`, et `409 Conflict` si au moins un utilisateur est encore rattaché à ce rôle.
 
 ### 3.8 Audit Asynchrone (`audit-service`)
 - `audit-service` consomme `auth.events` (`auth.user.logged_in`, `auth.user.login_failed`, `auth.tenant.created`, `auth.permissions.updated`).
@@ -168,8 +185,15 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
 - **Section Exercices Fiscaux :** Tableau listant les exercices (`label`, `start_date`, `end_date`, badge statut `OPEN` Emerald / `CLOSED` secondaire, badge exercice par défaut) + dialogue de création d'exercice fiscal.
 - Implémente les 4 états : *Loading (Skeleton)*, *Empty State*, *Error State (Réessayer)*, *Success*.
 
-### 4.4 Écran Gestion des Utilisateurs & Rôles (`/settings/users`)
+### 4.4 Écran Gestion des Utilisateurs (`/settings/users`)
 - Entrée de menu et bouton « Nouvel utilisateur » protégés par `<Can permission="users:manage">`.
-- Onglet **Utilisateurs :** Tableau `@tanstack/react-table` (nom, email en `dir="ltr"`, rôles en `Badge`, statut actif/inactif), tiroir `Sheet` de création/édition et d'attribution des rôles.
-- Onglet **Rôles & Permissions :** Protégé par `<Can permission="roles:manage">`, sélection d'un rôle et édition de sa matrice de permissions (menus + actions) avec confirmation `AlertDialog` avant sauvegarde.
+- Tableau `@tanstack/react-table` (nom, email en `dir="ltr"`, rôles attribués en `Badge`, statut actif/inactif), tiroir `Sheet` de création/édition et d'attribution dynamique des rôles du tenant.
 - Notifications non bloquantes via `Sonner` après chaque mutation.
+
+### 4.5 Écran Matrice Rôles & Permissions (`/settings/roles`)
+- Protégé par `<Can permission="roles:manage">`.
+- Barre d'actions incluant le bouton **« Créer un rôle »** (dialogue nom + description), édition du nom/description et suppression des rôles non-système (avec `AlertDialog` de confirmation ; bouton désactivé/protégé pour `is_system = true`).
+- **Matrice interactive groupée par `module`** (`AUTH`, `REFERENTIALS`, `SALES`, `SETTINGS`) :
+  - Distinction visuelle claire entre les permissions de type **`MENU`** (accès navigation) et **`ACTION`** (opérations métier).
+  - Cases à cocher libres par rôle avec libellés traduits via `label_key` (FR/AR) et sauvegarde atomique vers `PUT /api/roles/{id}/permissions`.
+- Implémente les 4 états UI : *Loading (Skeleton)*, *Empty State*, *Error State (Réessayer)*, *Success*.
