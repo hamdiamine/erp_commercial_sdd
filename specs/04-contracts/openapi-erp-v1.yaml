@@ -1,0 +1,796 @@
+openapi: 3.1.0
+info:
+  title: ERP Commercial Multi-Tenant — API Back-Office (V1)
+  version: 1.0.0
+  description: >
+    Contrat OpenAPI 3.1 de l'API interne ERP exposée par apps/api-gateway.
+    Strictement séparé du contrat public Storefront (openapi-storefront-v4.yaml).
+    Le contexte tenant_id est extrait exclusivement du JWT côté api-gateway et
+    propagé en interne via le header x-tenant-id.
+
+servers:
+  - url: http://localhost:3000
+    description: API Gateway locale (développement)
+
+tags:
+  - name: Auth
+    description: Authentification, rotation de session et profil utilisateur courant
+  - name: Tenants
+    description: Paramètres de la société courante (multi-tenant)
+  - name: FiscalYears
+    description: Exercices fiscaux du tenant courant
+  - name: Users
+    description: Gestion des utilisateurs du tenant courant
+  - name: Roles
+    description: Gestion des rôles et matrice de permissions RBAC
+
+security:
+  - bearerAuth: []
+
+paths:
+  /api/auth/login:
+    post:
+      tags: [Auth]
+      summary: Authentifier un utilisateur et ouvrir une session
+      security: []
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/LoginRequest'
+      responses:
+        '200':
+          description: Authentification réussie (JWT minimaliste + cookie Refresh HttpOnly)
+          headers:
+            Set-Cookie:
+              description: Cookie refresh_token HttpOnly, Secure, SameSite=Strict, Path=/api/auth/refresh
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/auth/refresh:
+    post:
+      tags: [Auth]
+      summary: Renouveler l'Access Token avec rotation du Refresh Token
+      security:
+        - refreshCookie: []
+      responses:
+        '200':
+          description: Nouveau couple Access Token + Refresh Token (même family_id)
+          headers:
+            Set-Cookie:
+              description: Nouveau cookie refresh_token rotatif
+              schema:
+                type: string
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/AuthTokenResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/auth/logout:
+    post:
+      tags: [Auth]
+      summary: Fermer la session et révoquer le Refresh Token courant
+      security:
+        - refreshCookie: []
+      responses:
+        '204':
+          description: Session fermée et cookie effacé
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/auth/me:
+    get:
+      tags: [Auth]
+      summary: Récupérer le profil utilisateur courant, le tenant résumé et permissions[]
+      responses:
+        '200':
+          description: Profil et permissions effectives chargées par apps/erp-web
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/MeResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+
+  /api/tenants/current:
+    get:
+      tags: [Tenants]
+      summary: Récupérer les informations de la société courante
+      responses:
+        '200':
+          description: Informations complètes du tenant courant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    patch:
+      tags: [Tenants]
+      summary: Mettre à jour les paramètres de la société courante
+      x-required-permission: tenant:settings
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateTenantRequest'
+      responses:
+        '200':
+          description: Société mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Tenant'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/fiscal-years:
+    get:
+      tags: [FiscalYears]
+      summary: Lister les exercices fiscaux du tenant courant
+      responses:
+        '200':
+          description: Liste des exercices fiscaux triés par date de début décroissante
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/FiscalYear'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [FiscalYears]
+      summary: Créer un nouvel exercice fiscal pour le tenant courant
+      x-required-permission: fiscal_years:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateFiscalYearRequest'
+      responses:
+        '201':
+          description: Exercice fiscal créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/FiscalYear'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/users:
+    get:
+      tags: [Users]
+      summary: Lister les utilisateurs du tenant courant
+      x-required-permission: users:manage
+      parameters:
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Liste paginée des utilisateurs du tenant courant
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedUsersResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Users]
+      summary: Créer un utilisateur dans le tenant courant
+      x-required-permission: users:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateUserRequest'
+      responses:
+        '201':
+          description: Utilisateur créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/users/{id}:
+    patch:
+      tags: [Users]
+      summary: Modifier un utilisateur du tenant courant (profil, langue, activation)
+      x-required-permission: users:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserRequest'
+      responses:
+        '200':
+          description: Utilisateur mis à jour (publie auth.permissions.updated si désactivé)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/users/{id}/roles:
+    put:
+      tags: [Users]
+      summary: Remplacer les rôles attribués à un utilisateur du tenant courant
+      x-required-permission: users:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateUserRolesRequest'
+      responses:
+        '200':
+          description: Rôles mis à jour et événement Kafka auth.permissions.updated publié
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/User'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/roles:
+    get:
+      tags: [Roles]
+      summary: Lister les rôles et permissions du tenant courant
+      x-required-permission: roles:manage
+      responses:
+        '200':
+          description: Liste des rôles du tenant avec leurs permissions associées
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, available_permissions]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Role'
+                  available_permissions:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Permission'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/roles/{id}/permissions:
+    put:
+      tags: [Roles]
+      summary: Mettre à jour les permissions d'un rôle du tenant courant
+      x-required-permission: roles:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateRolePermissionsRequest'
+      responses:
+        '200':
+          description: Permissions du rôle mises à jour et événement auth.permissions.updated publié
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Role'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer
+      bearerFormat: JWT
+      description: >
+        Access Token JWT minimaliste (sub, tenant_id, roles, jti, iat, exp).
+        Ne contient jamais permissions[].
+    refreshCookie:
+      type: apiKey
+      in: cookie
+      name: refresh_token
+      description: Cookie HttpOnly, Secure, SameSite=Strict contenant le Refresh Token rotatif.
+
+  parameters:
+    ResourceId:
+      name: id
+      in: path
+      required: true
+      schema:
+        type: string
+        format: uuid
+
+  responses:
+    BadRequest:
+      description: Requête invalide (erreur de validation de schéma ou règle métier)
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Unauthorized:
+      description: Authentification requise, identifiants invalides ou token expiré/révoqué
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Forbidden:
+      description: Permission RBAC insuffisante ou accès refusé
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    NotFound:
+      description: Ressource introuvable dans le périmètre du tenant courant
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+    Conflict:
+      description: Conflit d'unicité ou violation de contrainte métier
+      content:
+        application/json:
+          schema:
+            $ref: '#/components/schemas/ErrorResponse'
+
+  schemas:
+    ErrorResponse:
+      type: object
+      required: [code, message, correlation_id]
+      properties:
+        code:
+          type: string
+          example: FORBIDDEN
+        message:
+          type: string
+          example: Insufficient permissions
+        correlation_id:
+          type: string
+          format: uuid
+        details:
+          type: array
+          items:
+            type: object
+            required: [field, reason]
+            properties:
+              field:
+                type: string
+              reason:
+                type: string
+
+    LoginRequest:
+      type: object
+      required: [email, password]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        tenant_tax_id:
+          type: string
+          description: Optionnel — permet de désambiguïser si un email existe dans plusieurs sociétés.
+
+    AuthTokenResponse:
+      type: object
+      required: [access_token, token_type, expires_in]
+      properties:
+        access_token:
+          type: string
+          description: JWT minimaliste (< 500 octets, sans permissions[])
+        token_type:
+          type: string
+          const: Bearer
+        expires_in:
+          type: integer
+          example: 900
+
+    Tenant:
+      type: object
+      required: [id, company_name, tax_id, default_currency, status, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        company_name:
+          type: string
+        tax_id:
+          type: string
+          description: Matricule Fiscal tunisien (MF)
+          example: 1234567/A/M/000
+        rne_number:
+          type: [string, 'null']
+        bank_rib:
+          type: [string, 'null']
+          pattern: '^\d{20}$'
+        address:
+          type: [string, 'null']
+        logo_url:
+          type: [string, 'null']
+          format: uri
+        default_currency:
+          type: string
+          default: TND
+        status:
+          type: string
+          enum: [ACTIVE, SUSPENDED]
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    UpdateTenantRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        company_name:
+          type: string
+          minLength: 2
+          maxLength: 180
+        tax_id:
+          type: string
+          minLength: 5
+          maxLength: 32
+        rne_number:
+          type: [string, 'null']
+          maxLength: 32
+        bank_rib:
+          type: [string, 'null']
+          pattern: '^\d{20}$'
+        address:
+          type: [string, 'null']
+        logo_url:
+          type: [string, 'null']
+          format: uri
+
+    FiscalYear:
+      type: object
+      required: [id, tenant_id, label, start_date, end_date, status, is_default, created_at, updated_at]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        label:
+          type: string
+          example: '2026'
+        start_date:
+          type: string
+          format: date
+          example: '2026-01-01'
+        end_date:
+          type: string
+          format: date
+          example: '2026-12-31'
+        status:
+          type: string
+          enum: [OPEN, CLOSED]
+        is_default:
+          type: boolean
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    CreateFiscalYearRequest:
+      type: object
+      additionalProperties: false
+      required: [label, start_date, end_date]
+      properties:
+        label:
+          type: string
+          minLength: 2
+          maxLength: 32
+        start_date:
+          type: string
+          format: date
+        end_date:
+          type: string
+          format: date
+        is_default:
+          type: boolean
+          default: false
+
+    Permission:
+      type: object
+      required: [id, code, category]
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          example: users:manage
+        category:
+          type: string
+          enum: [MENU, ACTION]
+        description:
+          type: [string, 'null']
+
+    RoleSummary:
+      type: object
+      required: [id, code, name]
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          example: ADMIN_TENANT
+        name:
+          type: string
+
+    Role:
+      allOf:
+        - $ref: '#/components/schemas/RoleSummary'
+        - type: object
+          required: [tenant_id, is_system, permissions]
+          properties:
+            tenant_id:
+              type: string
+              format: uuid
+            is_system:
+              type: boolean
+            permissions:
+              type: array
+              items:
+                type: string
+                example: users:manage
+
+    User:
+      type: object
+      required:
+        - id
+        - tenant_id
+        - email
+        - first_name
+        - last_name
+        - preferred_language
+        - is_active
+        - roles
+        - created_at
+        - updated_at
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        email:
+          type: string
+          format: email
+        first_name:
+          type: string
+        last_name:
+          type: string
+        preferred_language:
+          type: string
+          enum: [fr, ar]
+        is_active:
+          type: boolean
+        roles:
+          type: array
+          items:
+            $ref: '#/components/schemas/RoleSummary'
+        created_at:
+          type: string
+          format: date-time
+        updated_at:
+          type: string
+          format: date-time
+
+    MeResponse:
+      type: object
+      required: [user, tenant, permissions]
+      properties:
+        user:
+          $ref: '#/components/schemas/User'
+        tenant:
+          type: object
+          required: [id, company_name, tax_id, default_currency]
+          properties:
+            id:
+              type: string
+              format: uuid
+            company_name:
+              type: string
+            tax_id:
+              type: string
+            default_currency:
+              type: string
+        permissions:
+          type: array
+          items:
+            type: string
+          description: Liste complète des codes de permissions effectives pour l'UX Front.
+
+    PaginatedUsersResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items:
+            $ref: '#/components/schemas/User'
+        meta:
+          type: object
+          required: [page, limit, total]
+          properties:
+            page:
+              type: integer
+            limit:
+              type: integer
+            total:
+              type: integer
+
+    CreateUserRequest:
+      type: object
+      additionalProperties: false
+      required: [email, password, first_name, last_name, role_ids]
+      properties:
+        email:
+          type: string
+          format: email
+        password:
+          type: string
+          minLength: 8
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        preferred_language:
+          type: string
+          enum: [fr, ar]
+          default: fr
+        role_ids:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            format: uuid
+
+    UpdateUserRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        first_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        last_name:
+          type: string
+          minLength: 1
+          maxLength: 100
+        preferred_language:
+          type: string
+          enum: [fr, ar]
+        is_active:
+          type: boolean
+
+    UpdateUserRolesRequest:
+      type: object
+      additionalProperties: false
+      required: [role_ids]
+      properties:
+        role_ids:
+          type: array
+          minItems: 1
+          items:
+            type: string
+            format: uuid
+
+    UpdateRolePermissionsRequest:
+      type: object
+      additionalProperties: false
+      required: [permission_codes]
+      properties:
+        permission_codes:
+          type: array
+          items:
+            type: string
