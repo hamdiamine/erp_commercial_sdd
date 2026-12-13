@@ -1,0 +1,58 @@
+import i18n from "i18next";
+import { initReactI18next } from "react-i18next";
+import frCommon from "./locales/fr/common.json";
+import arCommon from "./locales/ar/common.json";
+
+export type SupportedLanguage = "fr" | "ar";
+
+const LANG_COOKIE = "erp_lang";
+
+function readCookie(name: string): string | undefined {
+  if (typeof document === "undefined") return undefined;
+  const entry = document.cookie
+    .split(";")
+    .map((part) => part.trim())
+    .find((part) => part.startsWith(`${name}=`));
+  return entry ? decodeURIComponent(entry.slice(name.length + 1)) : undefined;
+}
+
+function writeCookie(name: string, value: string): void {
+  if (typeof document === "undefined") return;
+  document.cookie = `${name}=${encodeURIComponent(value)}; path=/; max-age=31536000; SameSite=Lax`;
+}
+
+export function getDirection(lang: SupportedLanguage): "ltr" | "rtl" {
+  return lang === "ar" ? "rtl" : "ltr";
+}
+
+export function applyDocumentLanguage(lang: SupportedLanguage): void {
+  if (typeof document === "undefined") return;
+  document.documentElement.lang = lang;
+  document.documentElement.dir = getDirection(lang);
+  writeCookie(LANG_COOKIE, lang);
+}
+
+const initialLanguage: SupportedLanguage = readCookie(LANG_COOKIE) === "ar" ? "ar" : "fr";
+
+void i18n.use(initReactI18next).init({
+  resources: {
+    fr: { common: frCommon },
+    ar: { common: arCommon }
+  },
+  lng: initialLanguage,
+  fallbackLng: "fr",
+  defaultNS: "common",
+  ns: ["common"],
+  interpolation: {
+    escapeValue: false
+  }
+});
+
+applyDocumentLanguage(initialLanguage);
+
+i18n.on("languageChanged", (lng) => {
+  const normalized: SupportedLanguage = lng === "ar" ? "ar" : "fr";
+  applyDocumentLanguage(normalized);
+});
+
+export default i18n;

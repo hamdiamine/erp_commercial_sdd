@@ -1,0 +1,39 @@
+{
+  "app": {
+    "name": "ERP Commercial",
+    "subtitle": "PME Tunisiennes"
+  },
+  "nav": {
+    "home": "Accueil",
+    "toggleSidebar": "Réduire ou agrandir la barre latérale",
+    "openMenu": "Ouvrir le menu de navigation",
+    "closeMenu": "Fermer le menu"
+  },
+  "language": {
+    "label": "Langue",
+    "fr": "Français",
+    "ar": "العربية",
+    "switchAria": "Changer la langue de l'interface"
+  },
+  "theme": {
+    "label": "Thème",
+    "light": "Clair",
+    "dark": "Sombre",
+    "system": "Système",
+    "switchAria": "Changer le thème d'affichage"
+  },
+  "demo": {
+    "pageTitle": "Vérification du Design System",
+    "pageDescription": "Validation visuelle du socle UI, du mode sombre et de la bascule LTR / RTL.",
+    "statusesTitle": "Badges de statuts sémantiques",
+    "statusesDescription": "Couleurs métier normalisées en mode clair et sombre.",
+    "statusPaid": "Payé",
+    "statusPartial": "Partiel",
+    "statusUnpaid": "Impayé",
+    "statusDraft": "Brouillon",
+    "amountTitle": "Isolation LTR des données structurées",
+    "amountDescription": "Montant en Dinars Tunisiens (3 décimales exactes) protégé contre toute inversion RTL.",
+    "amountLabel": "Net à payer TTC",
+    "amountSample": "1 250,500 TND"
+  }
+}

@@ -8,7 +8,8 @@ export default tseslint.config(
       "**/dist/**",
       "**/src/generated/**",
       "**/.turbo/**",
-      "**/coverage/**"
+      "**/coverage/**",
+      "**/*.cjs"
     ]
   },
   js.configs.recommended,
