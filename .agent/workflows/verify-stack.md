@@ -32,6 +32,10 @@ Cette commande enchaîne automatiquement :
    - exécute le seed idempotent de `auth-service` (`upsert` du catalogue de permissions V1, tenant démo, exercice fiscal, rôle Admin système et utilisateur Admin) et affiche les identifiants de démonstration dans la console.
 3. **`pnpm dev`** : démarre en parallèle tous les `apps/*` (`api-gateway`, `auth-service`, `commercial-service`, `audit-service`, `erp-web`) avec préfixes de logs lisibles.
 
+### Garde-fou Kafka KRaft & Santé Infrastructure (`docker-compose.yml`)
+- **Interdiction de `0.0.0.0` dans les listeners Kafka KRaft :** Ne jamais utiliser `0.0.0.0` dans `KAFKA_LISTENERS` (Apache Kafka 3.9.0 KRaft échoue dans `StorageTool` si le listener `CONTROLLER` contient `0.0.0.0`). Utiliser impérativement `KAFKA_LISTENERS: PLAINTEXT://:9092,CONTROLLER://:9093`, `KAFKA_CONTROLLER_QUORUM_VOTERS: 1@localhost:9093` et `KAFKA_ADVERTISED_LISTENERS: PLAINTEXT://localhost:9092`.
+- **Critère de santé obligatoire :** L'exécution de `pnpm infra:up` (`docker compose up -d --wait`) doit impérativement faire passer **tous** les conteneurs (`erp-postgres`, `erp-redis`, `erp-kafka`) à l'état `healthy` avant toute étape suivante.
+
 ### Commandes granulaires utiles
 | Commande | Rôle |
 | :--- | :--- |
