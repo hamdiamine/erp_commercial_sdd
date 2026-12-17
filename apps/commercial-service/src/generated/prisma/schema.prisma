@@ -137,7 +137,6 @@ model SectorZone {
   type_entite Vocabulary   @relation(fields: [type_entite_id], references: [id], onDelete: Restrict)
   parent      SectorZone?  @relation("SectorZoneHierarchy", fields: [parent_id], references: [id], onDelete: Restrict)
   children    SectorZone[] @relation("SectorZoneHierarchy")
-  pricings    Pricing[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -161,8 +160,7 @@ model VatRate {
   updated_by   String       @db.Uuid
   version_lock Int          @default(1)
 
-  families        ArticleFamily[]
-  pricing_periods PricingPeriod[]
+  families ArticleFamily[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -255,7 +253,6 @@ model ArticleService {
   type_article           Vocabulary       @relation("ArticleTypeVocabulary", fields: [type_article_id], references: [id], onDelete: Restrict)
   unite                  Vocabulary       @relation("ArticleUnitVocabulary", fields: [unite_id], references: [id], onDelete: Restrict)
   type_entite_indexation Vocabulary?      @relation("ArticleIndexEntityTypeVocabulary", fields: [type_entite_indexation_id], references: [id], onDelete: Restrict)
-  pricings               Pricing[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -265,50 +262,4 @@ model ArticleService {
   @@index([tenant_id, unite_id])
   @@index([tenant_id, type_entite_indexation_id])
   @@map("ref_article_service")
-}
-
-model Pricing {
-  id                  String       @id @default(uuid()) @db.Uuid
-  tenant_id           String       @db.Uuid
-  article_id          String       @db.Uuid
-  secteur_zone_id     String?      @db.Uuid
-  categorie_client_id String?      @db.Uuid
-  statut              ActiveStatus @default(ACTIF)
-  created_at          DateTime     @default(now()) @db.Timestamptz(6)
-  created_by          String       @db.Uuid
-  updated_at          DateTime     @updatedAt @db.Timestamptz(6)
-  updated_by          String       @db.Uuid
-  version_lock        Int          @default(1)
-
-  article      ArticleService  @relation(fields: [article_id], references: [id], onDelete: Restrict)
-  secteur_zone SectorZone?     @relation(fields: [secteur_zone_id], references: [id], onDelete: Restrict)
-  periods      PricingPeriod[]
-
-  @@index([tenant_id])
-  @@index([tenant_id, article_id])
-  @@index([tenant_id, secteur_zone_id])
-  @@index([tenant_id, categorie_client_id])
-  @@map("ref_tarification")
-}
-
-model PricingPeriod {
-  id               String    @id @default(uuid()) @db.Uuid
-  tenant_id        String    @db.Uuid
-  tarification_id  String    @db.Uuid
-  tva_id           String    @db.Uuid
-  prix_unitaire_ht Decimal   @db.Decimal(15, 3)
-  date_debut       DateTime  @db.Date
-  date_fin         DateTime? @db.Date
-  created_at       DateTime  @default(now()) @db.Timestamptz(6)
-  created_by       String    @db.Uuid
-  updated_at       DateTime  @updatedAt @db.Timestamptz(6)
-  updated_by       String    @db.Uuid
-  version_lock     Int       @default(1)
-
-  tarification Pricing @relation(fields: [tarification_id], references: [id], onDelete: Restrict)
-  tva          VatRate @relation(fields: [tva_id], references: [id], onDelete: Restrict)
-
-  @@index([tenant_id, tarification_id, date_debut])
-  @@index([tenant_id, tva_id])
-  @@map("ref_tarification_periode")
 }

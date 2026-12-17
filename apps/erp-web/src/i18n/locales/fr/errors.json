@@ -48,10 +48,6 @@
     "ERR-ART-INVALID-UNIT": "L'unité de mesure sélectionnée est invalide ou inactive dans le vocabulaire UNITE_MESURE.",
     "ERR-ART-INVALID-INDEX-TYPE": "Le type d'entité d'indexation sélectionné est invalide ou inactif dans le vocabulaire TYPE_ENTITE.",
     "ERR-ART-SELF-LINK": "Un article ne peut pas être lié à lui-même.",
-    "ERR-TAR-DUPLICATE": "Une tarification existe déjà pour cette combinaison d'article, d'entité et de catégorie client.",
-    "ERR-TAR-INDEX-ENTITY-MISMATCH": "L'entité sélectionnée ne correspond pas au type d'entité d'indexation configuré sur l'article.",
-    "ERR-TAR-DATE-INVALID": "La date de début de la nouvelle période doit être strictement postérieure à la date de début de la période en cours.",
-    "ERR-TAR-PERIOD-CLOSED": "Une période tarifaire clôturée est en lecture seule et ne peut être modifiée ni supprimée.",
     "NETWORK": "Impossible de joindre le serveur. Vérifiez votre connexion.",
     "UNKNOWN": "Une erreur inattendue s'est produite."
   }

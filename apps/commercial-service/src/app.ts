@@ -40,13 +40,6 @@ import { VatController } from "./modules/vat/vat.controller.js";
 import { PrismaVatRepository, type VatRepository } from "./modules/vat/vat.repository.js";
 import { registerVatRoutes } from "./modules/vat/vat.route.js";
 import { VatService } from "./modules/vat/vat.service.js";
-import { PricingController } from "./modules/pricing/pricing.controller.js";
-import {
-  PrismaPricingRepository,
-  type PricingRepository
-} from "./modules/pricing/pricing.repository.js";
-import { registerPricingRoutes } from "./modules/pricing/pricing.route.js";
-import { PricingService } from "./modules/pricing/pricing.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -58,7 +51,6 @@ export interface CommercialAppDeps {
   sectorsRepository?: SectorsRepository;
   catalogRepository?: CatalogRepository;
   vatRepository?: VatRepository;
-  pricingRepository?: PricingRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -79,8 +71,6 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.catalogRepository ?? new PrismaCatalogRepository(prisma);
   const vatRepository =
     deps.vatRepository ?? new PrismaVatRepository(prisma);
-  const pricingRepository =
-    deps.pricingRepository ?? new PrismaPricingRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -99,9 +89,6 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
 
   const vatService = new VatService(vatRepository, eventPublisher);
   const vatController = new VatController(vatService);
-
-  const pricingService = new PricingService(pricingRepository, eventPublisher);
-  const pricingController = new PricingController(pricingService);
 
   const app = Fastify({
     logger: false
@@ -122,7 +109,6 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerSectorsRoutes(app, sectorsController);
   registerCatalogRoutes(app, catalogController);
   registerVatRoutes(app, vatController);
-  registerPricingRoutes(app, pricingController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();

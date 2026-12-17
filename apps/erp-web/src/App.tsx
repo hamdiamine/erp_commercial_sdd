@@ -16,7 +16,6 @@ import { ParametersPage } from "./pages/referentials/parameters-page.js";
 import { SectorsPage } from "./pages/referentials/sectors-page.js";
 import { VatPage } from "./pages/referentials/vat-page.js";
 import { CatalogPage } from "./pages/referentials/catalog-page.js";
-import { PricingPage } from "./pages/referentials/pricing-page.js";
 import { VocabulariesPage } from "./pages/referentials/vocabularies-page.js";
 import { RolesPage } from "./pages/roles-page.js";
 import { UsersPage } from "./pages/users-page.js";
@@ -120,14 +119,6 @@ export function App() {
                   element={
                     <ProtectedRoute anyOf={["referentials:read", "products:manage"]}>
                       <CatalogPage />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="referentials/pricing"
-                  element={
-                    <ProtectedRoute anyOf={["referentials:read", "price_lists:manage"]}>
-                      <PricingPage />
                     </ProtectedRoute>
                   }
                 />

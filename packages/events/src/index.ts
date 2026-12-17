@@ -98,8 +98,6 @@ export const referentialEntityTypeSchema = z.enum([
   "ARTICLE_FAMILY",
   "ARTICLE_SUBFAMILY",
   "ARTICLE_SERVICE",
-  "PRICING",
-  "PRICING_PERIOD",
   "CUSTOMER_CATEGORY",
   "CUSTOMER",
   "PRICE_LIST",
@@ -163,26 +161,6 @@ export const commercialReferentialVocabularyChildUnlinkedEventSchema =
     })
   });
 
-export const commercialReferentialPricingPeriodOpenedEventSchema =
-  baseEventEnvelopeSchema.extend({
-    event_type: z.literal("commercial.referential.pricing_period_opened"),
-    payload: z.object({
-      tarification_id: z.string().uuid(),
-      article_id: z.string().uuid(),
-      new_period_id: z.string().uuid(),
-      previous_period_id: z.string().uuid().nullable().optional(),
-      previous_period_closed_at: z
-        .string()
-        .regex(/^\d{4}-\d{2}-\d{2}$/)
-        .nullable()
-        .optional(),
-      new_date_debut: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
-      prix_unitaire_ht: tndAmountStringSchema,
-      tva_id: z.string().uuid(),
-      taux_tva: z.string().regex(/^\d{1,3}\.\d{2}$/)
-    })
-  });
-
 export const commercialInvoiceCreatedEventSchema = baseEventEnvelopeSchema.extend({
   event_type: z.literal("commercial.invoice.created"),
   payload: z.object({
@@ -238,7 +216,6 @@ export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialReferentialStatusChangedEventSchema,
   commercialReferentialVocabularyChildrenLinkedEventSchema,
   commercialReferentialVocabularyChildUnlinkedEventSchema,
-  commercialReferentialPricingPeriodOpenedEventSchema,
   commercialInvoiceCreatedEventSchema,
   commercialInvoiceValidatedEventSchema,
   commercialCreditNoteCreatedEventSchema,
@@ -260,9 +237,6 @@ export type CommercialReferentialVocabularyChildrenLinkedEvent = z.infer<
 export type CommercialReferentialVocabularyChildUnlinkedEvent = z.infer<
   typeof commercialReferentialVocabularyChildUnlinkedEventSchema
 >;
-export type CommercialReferentialPricingPeriodOpenedEvent = z.infer<
-  typeof commercialReferentialPricingPeriodOpenedEventSchema
->;
 export type CommercialInvoiceCreatedEvent = z.infer<typeof commercialInvoiceCreatedEventSchema>;
 export type CommercialInvoiceValidatedEvent = z.infer<typeof commercialInvoiceValidatedEventSchema>;
 export type CommercialCreditNoteCreatedEvent = z.infer<typeof commercialCreditNoteCreatedEventSchema>;
@@ -279,7 +253,6 @@ export const kafkaEventSchema = z.discriminatedUnion("event_type", [
   commercialReferentialStatusChangedEventSchema,
   commercialReferentialVocabularyChildrenLinkedEventSchema,
   commercialReferentialVocabularyChildUnlinkedEventSchema,
-  commercialReferentialPricingPeriodOpenedEventSchema,
   commercialInvoiceCreatedEventSchema,
   commercialInvoiceValidatedEventSchema,
   commercialCreditNoteCreatedEventSchema,

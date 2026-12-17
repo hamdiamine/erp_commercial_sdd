@@ -204,7 +204,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/sectors$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "sectors:manage", "price_lists:manage"] },
+    access: { kind: "permissions", anyOf: ["referentials:read", "sectors:manage"] },
     target: "commercial"
   },
   {
@@ -244,13 +244,13 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/vat$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "taxes:manage", "products:manage", "price_lists:manage"] },
+    access: { kind: "permissions", anyOf: ["referentials:read", "taxes:manage", "products:manage"] },
     target: "commercial"
   },
   {
     method: "GET",
     pattern: new RegExp(`^/api/referentials/vat/${UUID_SEG}$`),
-    access: { kind: "permissions", anyOf: ["referentials:read", "taxes:manage", "products:manage", "price_lists:manage"] },
+    access: { kind: "permissions", anyOf: ["referentials:read", "taxes:manage", "products:manage"] },
     target: "commercial"
   },
   {
@@ -285,7 +285,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/catalog\/families$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage", "price_lists:manage"] },
+    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage"] },
     target: "commercial"
   },
   {
@@ -347,7 +347,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/catalog\/items$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage", "price_lists:manage"] },
+    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage"] },
     target: "commercial"
   },
   {
@@ -372,46 +372,6 @@ const ROUTE_RULES: readonly RouteRule[] = [
     method: "PATCH",
     pattern: new RegExp(`^/api/referentials/catalog/items/${UUID_SEG}/status$`),
     access: { kind: "permissions", anyOf: ["products:manage"] },
-    target: "commercial"
-  },
-
-  // ==========================================================================
-  // Commercial Service — Referentials Lot 3B (Pricing & Periods)
-  // ==========================================================================
-  {
-    method: "GET",
-    pattern: /^\/api\/referentials\/pricing$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "price_lists:manage"] },
-    target: "commercial"
-  },
-  {
-    method: "GET",
-    pattern: new RegExp(`^/api/referentials/pricing/${UUID_SEG}$`),
-    access: { kind: "permissions", anyOf: ["referentials:read", "price_lists:manage"] },
-    target: "commercial"
-  },
-  {
-    method: "POST",
-    pattern: /^\/api\/referentials\/pricing$/,
-    access: { kind: "permissions", anyOf: ["price_lists:manage"] },
-    target: "commercial"
-  },
-  {
-    method: "PATCH",
-    pattern: new RegExp(`^/api/referentials/pricing/${UUID_SEG}/status$`),
-    access: { kind: "permissions", anyOf: ["price_lists:manage"] },
-    target: "commercial"
-  },
-  {
-    method: "GET",
-    pattern: new RegExp(`^/api/referentials/pricing/${UUID_SEG}/periods$`),
-    access: { kind: "permissions", anyOf: ["referentials:read", "price_lists:manage"] },
-    target: "commercial"
-  },
-  {
-    method: "POST",
-    pattern: new RegExp(`^/api/referentials/pricing/${UUID_SEG}/periods$`),
-    access: { kind: "permissions", anyOf: ["price_lists:manage"] },
     target: "commercial"
   }
 ];

@@ -10,7 +10,6 @@ import {
   Shield,
   ShieldCheck,
   SlidersHorizontal,
-  Tags,
   Users
 } from "lucide-react";
 
@@ -116,13 +115,6 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
         labelKey: "nav.catalog",
         icon: Package,
         anyOf: ["referentials:read", "products:manage"]
-      },
-      {
-        kind: "item",
-        to: "/referentials/pricing",
-        labelKey: "nav.pricing",
-        icon: Tags,
-        anyOf: ["referentials:read", "price_lists:manage"]
       }
     ]
   }

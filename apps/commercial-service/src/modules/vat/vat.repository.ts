@@ -105,23 +105,13 @@ export class PrismaVatRepository implements VatRepository {
   }
 
   async countActiveReferences(tenantId: string, vatId: string): Promise<number> {
-    const [familyRefs, pricingPeriodRefs] = await Promise.all([
-      this.prisma.articleFamily.count({
-        where: {
-          tenant_id: tenantId,
-          tva_defaut_id: vatId,
-          statut: "ACTIF"
-        }
-      }),
-      this.prisma.pricingPeriod.count({
-        where: {
-          tenant_id: tenantId,
-          tva_id: vatId,
-          date_fin: null
-        }
-      })
-    ]);
-    return familyRefs + pricingPeriodRefs;
+    return this.prisma.articleFamily.count({
+      where: {
+        tenant_id: tenantId,
+        tva_defaut_id: vatId,
+        statut: "ACTIF"
+      }
+    });
   }
 
   async create(tenantId: string, input: CreateVatRepoInput): Promise<VatRateRecord> {
