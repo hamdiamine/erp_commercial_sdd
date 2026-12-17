@@ -92,20 +92,42 @@ Feature: Paramétrage Métier & Référentiels Multi-Tenant (commercial-service 
     Then la réponse a le statut HTTP 404 Not Found sans fuite d'existence inter-tenants
 
   # --------------------------------------------------------------------------
-  # 5. Secteurs / Zones — TreeView, anti-cycle, immuabilité code & désactivation
+  # 5. Secteurs / Zones — Type dynamique TYPE_ENTITE, path matérialisé, anti-cycle & immuabilité
   # --------------------------------------------------------------------------
-  Scenario: Hiérarchie Secteurs en TreeView, anti-cycle, immuabilité du code référencé et désactivation
-    Given la hiérarchie "DC-NAT" -> "DR-NORD" -> "ZN-TUNIS" existe dans "Tenant A"
+  Scenario: Validation du type d'entité dynamique via Vocabulaire (TYPE_ENTITE) et isolation tenant_id
+    Given le seed idempotent de "Tenant A" a pré-peuplé le TypeVocabulaire "TYPE_ENTITE" avec "DIRECTION_CENTRALE", "DIRECTION_REGIONALE", "GOUVERNORAT", "ZONE" et "SECTEUR"
+    And un vocabulaire "BMW" appartient au TypeVocabulaire "MARQUE" dans "Tenant A"
+    And un vocabulaire "ZONE" (id "voc-type-b") appartient au TypeVocabulaire "TYPE_ENTITE" dans "Tenant B"
+    When "admin-a@alpha.tn" appelle POST "/api/referentials/sectors" avec code "GOV-TUNIS", libelle_fr "Gouvernorat de Tunis" et type_entite_id correspondant à "GOUVERNORAT" de "Tenant A"
+    Then la réponse a le statut HTTP 201 avec "type_entite_id" renseigné et "path" égal à "/{id_gov_tunis}/"
+    When "admin-a@alpha.tn" appelle POST "/api/referentials/sectors" avec type_entite_id égal à l'id de "BMW" (type "MARQUE")
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-SEC-INVALID-TYPE"
+    When "admin-a@alpha.tn" appelle POST "/api/referentials/sectors" avec type_entite_id égal à "voc-type-b" (appartenant à "Tenant B")
+    Then la réponse a le statut HTTP 404 Not Found sans fuite d'existence inter-tenants
+
+  Scenario: Chemin matérialisé (path), recalcul atomique lors d'un déplacement de sous-arbre, anti-cycle, immuabilité code & UI TreeView
+    Given la hiérarchie "DC-NAT" -> "DR-NORD" -> "GOV-TUNIS" -> "ZN-CENTRE" existe dans "Tenant A" ainsi qu'une racine "DR-SUD"
+    Then le "path" de "DC-NAT" vaut "/{id_dc_nat}/"
+    And le "path" de "DR-NORD" vaut "/{id_dc_nat}/{id_dr_nord}/"
+    And le "path" de "GOV-TUNIS" vaut "/{id_dc_nat}/{id_dr_nord}/{id_gov_tunis}/"
+    And le "path" de "ZN-CENTRE" vaut "/{id_dc_nat}/{id_dr_nord}/{id_gov_tunis}/{id_zn_centre}/"
+    When "admin-a@alpha.tn" modifie le "code" de "ZN-CENTRE" (non encore référencé) en "ZN-CENTRE-V2" via PATCH "/api/referentials/sectors/{id_zn_centre}"
+    Then la réponse a le statut HTTP 200 et son "path" reste inchangé "/{id_dc_nat}/{id_dr_nord}/{id_gov_tunis}/{id_zn_centre}/" (UUID immuables)
+    When "admin-a@alpha.tn" déplace "GOV-TUNIS" sous "DR-SUD" via PATCH "/api/referentials/sectors/{id_gov_tunis}" avec '{"parent_id": "{id_dr_sud}"}'
+    Then la réponse a le statut HTTP 200
+    And le "path" de "GOV-TUNIS" est recalculé atomiquement en "/{id_dr_sud}/{id_gov_tunis}/"
+    And le "path" de son descendant "ZN-CENTRE-V2" est recalculé atomiquement en "/{id_dr_sud}/{id_gov_tunis}/{id_zn_centre}/"
     When "admin-a@alpha.tn" appelle GET "/api/referentials/sectors/tree"
-    Then la réponse a le statut HTTP 200 et renvoie l'arborescence imbriquée "DC-NAT > DR-NORD > ZN-TUNIS"
-    When "admin-a@alpha.tn" tente de rattacher "DC-NAT" comme enfant de "ZN-TUNIS"
+    Then la réponse a le statut HTTP 200 et renvoie l'arborescence imbriquée à jour
+    When "admin-a@alpha.tn" tente de rattacher "DR-SUD" comme enfant de "ZN-CENTRE-V2"
     Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-SEC-002"
-    Given un client actif est rattaché à "DR-NORD"
+    Given un client actif est rattaché à "DR-NORD" via "secteur_zone_id"
     When "admin-a@alpha.tn" tente de modifier le "code" de "DR-NORD" en "DR-NORD-NEW"
     Then la réponse a le statut HTTP 409 Conflict avec le code erreur "ERR-SEC-CODE-IMMUTABLE"
     When "admin-a@alpha.tn" appelle PATCH "/api/referentials/sectors/{id_dr_nord}/status" avec '{"statut": "INACTIF"}'
     Then la réponse a le statut HTTP 200 avec "statut" égal à "INACTIF"
     And le secteur reste conservé en base et visible dans les filtres d'historique sans suppression physique
+    And sur l'écran "/referentials/sectors" de "apps/erp-web", aucun filtre ni champ "Gouvernorat" n'est affiché ; seuls la recherche texte, le filtre dynamique "Type d'entité" (issu de "TYPE_ENTITE") et le filtre "Statut" sont proposés au-dessus du TreeView
 
   # --------------------------------------------------------------------------
   # 6. Catalogue Articles — TreeView unique + 3 panneaux détails séparés

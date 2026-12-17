@@ -82,6 +82,7 @@ model Vocabulary {
   vocabulary_type VocabularyType        @relation(fields: [type_vocabulaire_id], references: [id], onDelete: Restrict)
   child_links     VocabularyHierarchy[] @relation("VocabularyParentLinks")
   parent_links    VocabularyHierarchy[] @relation("VocabularyChildLinks")
+  sectors         SectorZone[]
 
   @@unique([tenant_id, type_vocabulaire_id, code])
   @@index([tenant_id, type_vocabulaire_id])
@@ -103,4 +104,34 @@ model VocabularyHierarchy {
   @@index([tenant_id, parent_vocabulaire_id])
   @@index([tenant_id, child_vocabulaire_id])
   @@map("ref_vocabulaire_hierarchie")
+}
+
+model SectorZone {
+  id                  String       @id @default(uuid()) @db.Uuid
+  tenant_id           String       @db.Uuid
+  code                String       @db.VarChar(20)
+  libelle_fr          String       @db.VarChar(120)
+  libelle_ar          String?      @db.VarChar(120)
+  type_entite_id      String       @db.Uuid
+  parent_id           String?      @db.Uuid
+  path                String       @db.VarChar(1024)
+  responsable_user_id String?      @db.Uuid
+  statut              ActiveStatus @default(ACTIF)
+  description         String?      @db.Text
+  created_at          DateTime     @default(now()) @db.Timestamptz(6)
+  created_by          String       @db.Uuid
+  updated_at          DateTime     @updatedAt @db.Timestamptz(6)
+  updated_by          String       @db.Uuid
+  version_lock        Int          @default(1)
+
+  type_entite Vocabulary   @relation(fields: [type_entite_id], references: [id], onDelete: Restrict)
+  parent      SectorZone?  @relation("SectorZoneHierarchy", fields: [parent_id], references: [id], onDelete: Restrict)
+  children    SectorZone[] @relation("SectorZoneHierarchy")
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, parent_id])
+  @@index([tenant_id, type_entite_id])
+  @@index([tenant_id, path])
+  @@map("ref_secteur_zone")
 }

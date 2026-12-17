@@ -3,6 +3,7 @@ import {
   Building2,
   FolderTree,
   Home,
+  MapPin,
   Settings2,
   Shield,
   ShieldCheck,
@@ -91,6 +92,13 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
         labelKey: "nav.vocabularies",
         icon: FolderTree,
         anyOf: ["referentials:read", "vocabularies:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/sectors",
+        labelKey: "nav.sectors",
+        icon: MapPin,
+        anyOf: ["referentials:read", "sectors:manage"]
       }
     ]
   }

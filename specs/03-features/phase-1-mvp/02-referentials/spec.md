@@ -33,7 +33,7 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 ### 2.1 Isolation Multi-Tenant Stricte
 - Chaque table référentielle possède une colonne `tenant_id` (`UUID`, `NOT NULL`) en tête des contraintes d'unicité et des index composites.
 - `tenant_id` et `user_id` sont lus **exclusivement** depuis les headers internes `x-tenant-id` et `x-user-id` injectés par `apps/api-gateway`. Tout `tenant_id` envoyé dans le body ou les query params est ignoré/rejeté.
-- Toute référence étrangère (`parent_id`, `parent_vocabulaire_id`, `child_vocabulaire_id`, `famille_id`, `sous_famille_id`, `categorie_client_id`, `direction_regionale_id`, `modalite_paiement_id`, `scenario_relance_id`, `article_id`, `client_id`, `elements_lies_ids[]`) doit impérativement appartenir au **même `tenant_id`** que l'entité en cours de création/modification. Toute référence cross-tenant retourne `404 Not Found` (sans fuite d'existence).
+- Toute référence étrangère (`parent_id`, `parent_vocabulaire_id`, `child_vocabulaire_id`, `type_entite_id`, `famille_id`, `sous_famille_id`, `categorie_client_id`, `secteur_zone_id`, `modalite_paiement_id`, `scenario_relance_id`, `article_id`, `client_id`, `elements_lies_ids[]`) doit impérativement appartenir au **même `tenant_id`** que l'entité en cours de création/modification. Toute référence cross-tenant retourne `404 Not Found` (sans fuite d'existence).
 
 ### 2.2 Unicité Normalisée des Codes par Tenant
 - Tous les identifiants métier (`code`, `code_client`) sont **normalisés** côté serveur (`trim().toUpperCase()`) avant validation et persistance, garantissant une unicité **insensible à la casse** au sein d'un même `tenant_id`.
@@ -65,7 +65,6 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 | `ActiveStatus` | `ACTIF`, `INACTIF` |
 | `ArticleStatus` | `ACTIF`, `INACTIF`, `OBSOLETE` |
 | `GeneralParameterValueType` | `STRING`, `INTEGER`, `DECIMAL_MILLIMES`, `PERCENT`, `BOOLEAN` |
-| `SectorEntityType` | `DIRECTION_CENTRALE`, `DIRECTION_REGIONALE`, `ZONE`, `SECTEUR` |
 | `ArticleNature` | `BIEN`, `SERVICE`, `LICENCE`, `FORFAIT` |
 | `ArticleType` | `SERVICE`, `LICENCE`, `BIEN`, `ELEMENT_FACTURATION` |
 | `RiskLevel` | `SOLVABLE`, `MOYENNEMENT_SOLVABLE`, `A_RISQUE`, `PONCTUEL` |
@@ -141,13 +140,13 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 | Champ | Type SQL / Prisma | Contraintes & Règles |
 | :--- | :--- | :--- |
 | `id` | `UUID` | PK |
-| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, parent_id)` |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, parent_id)`, `(tenant_id, type_entite_id)` et `(tenant_id, path)` |
 | `code` | `VARCHAR(20)` | `NOT NULL`, normalisé `UPPER`, regex `^[A-Z0-9_-]{2,20}$`, unique sur `(tenant_id, code)` |
 | `libelle_fr` | `VARCHAR(120)` | `NOT NULL` (3–120 car.) |
 | `libelle_ar` | `VARCHAR(120)` | Nullable |
-| `type_entite` | `SectorEntityType` | `NOT NULL`, défaut `DIRECTION_REGIONALE` |
-| `gouvernorat` | `VARCHAR(60)` | `NOT NULL` (gouvernorat tunisien) |
+| `type_entite_id` | `UUID` | `NOT NULL`, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — doit appartenir au `TypeVocabulaire` de code `TYPE_ENTITE` du même `tenant_id` |
 | `parent_id` | `UUID` | Nullable, FK récursive → `ref_secteur_zone(id)` (`ON DELETE RESTRICT`) |
+| `path` | `VARCHAR(1024)` | `NOT NULL`, indexé — chemin matérialisé technique basé sur les `id` UUID immuables (`/<id_racine>/<id_parent>/<id_courant>/`), maintenu automatiquement côté service (lecture seule API) |
 | `responsable_user_id` | `UUID` | Nullable (identifiant utilisateur `auth-service`, sans FK cross-DB) |
 | `statut` | `ActiveStatus` | `NOT NULL`, défaut `ACTIF` |
 | `description` | `TEXT` | Nullable |
@@ -226,7 +225,7 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 | Champ | Type SQL / Prisma | Contraintes & Règles |
 | :--- | :--- | :--- |
 | `id` | `UUID` | PK |
-| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, matricule_fiscal)`, `(tenant_id, categorie_client_id)`, `(tenant_id, direction_regionale_id)` |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, matricule_fiscal)`, `(tenant_id, categorie_client_id)`, `(tenant_id, secteur_zone_id)` |
 | `code_client` | `VARCHAR(20)` | `NOT NULL`, normalisé `UPPER`, auto-généré (`CL-00001`, ...) si omis, unique sur `(tenant_id, code_client)` |
 | `raison_sociale` | `VARCHAR(200)` | `NOT NULL` |
 | `type_client` | `CustomerType` | `NOT NULL`, défaut `MORALE` |
@@ -237,7 +236,7 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 | `adresse` | `TEXT` | `NOT NULL` |
 | `categorie_client_id` | `UUID` | `NOT NULL`, FK → `ref_categorie_client(id)` (`ON DELETE RESTRICT`) |
 | `niveau_risque` | `RiskLevel` | `NOT NULL` (hérité par défaut de `categorie_client` à la création, surchargeable) |
-| `direction_regionale_id` | `UUID` | `NOT NULL`, FK → `ref_secteur_zone(id)` (`ON DELETE RESTRICT`) |
+| `secteur_zone_id` | `UUID` | `NOT NULL`, FK → `ref_secteur_zone(id)` (`ON DELETE RESTRICT`) — référence n'importe quel nœud actif de `ref_secteur_zone` du même tenant |
 | `commercial_user_id` | `UUID` | `NOT NULL` (identifiant utilisateur `auth-service`, sans FK cross-DB) |
 | `modalite_paiement_id` | `UUID` | Nullable, FK → `ref_modalite_paiement(id)` (`ON DELETE RESTRICT`) |
 | `encours_autorise_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000`, `>= 0` (pré-rempli depuis `categorie_client.encours_defaut_tnd`) |
@@ -282,7 +281,7 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
   - `code` et `type_valeur` ne sont jamais modifiables via l'API.
 
 ### 4.2 Vocabulaire, Types de Vocabulaire & Hiérarchie par Association (`ref_type_vocabulaire`, `ref_vocabulaire`, `ref_vocabulaire_hierarchie`)
-- **Seed idempotent des types :** `ref_type_vocabulaire` est initialisé par tenant depuis un fichier de référence versionné (`apps/commercial-service/prisma/seeds/vocabulary-types.reference.json`) contenant les types standards (ex. `CATEGORIE_ARTICLE`, `CATEGORIE_CLIENT_TAG`, `MARQUE`, `MODELE`, `UNITE_MESURE`, `GOUVERNORAT`, `TYPE_PIECE_JOINTE`, `CANAL_VENTE`). L'exécution répétée du seed est strictement idempotente (`upsert` sur `(tenant_id, code)`).
+- **Seed idempotent des types :** `ref_type_vocabulaire` est initialisé par tenant depuis un fichier de référence versionné (`apps/commercial-service/prisma/seeds/vocabulary-types.reference.json`) contenant les types standards (ex. `TYPE_ENTITE`, `CATEGORIE_ARTICLE`, `CATEGORIE_CLIENT_TAG`, `MARQUE`, `MODELE`, `UNITE_MESURE`, `GOUVERNORAT`, `TYPE_PIECE_JOINTE`, `CANAL_VENTE`). Pour le type `TYPE_ENTITE`, le seed pré-peuple également de manière idempotente dans `ref_vocabulaire` les valeurs initiales `DIRECTION_CENTRALE`, `DIRECTION_REGIONALE`, `GOUVERNORAT`, `ZONE` et `SECTEUR` (librement modifiables ou extensibles par chaque tenant depuis l'écran **Vocabulaires**). L'exécution répétée du seed est strictement idempotente (`upsert` sur `(tenant_id, code)` et `(tenant_id, type_vocabulaire_id, code)`).
 - **Création indépendante par `TypeVocabulaire` :**
   - Les vocabulaires sont créés normalement et indépendamment dans leur `TypeVocabulaire` respectif **sans renseigner de parent à la création** (aucune colonne `parent_id`).
   - Exemple illustratif (la hiérarchie étant 100 % générique entre n'importe quels types) : des valeurs `CAT1`, `CAT2`, `CAT3` créées dans un type `CATEG` (ou des marques dans `MARQUE`) et des valeurs `CAT11`, `CAT12`, `CAT21`, `CAT22` créées dans un type `SCATEG` (ou des modèles dans `MODELE`).
@@ -301,8 +300,17 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
   - **Désactivation :** un vocabulaire possédant encore des fils actifs associés dans `ref_vocabulaire_hierarchie` ne peut être désactivé (`409 Conflict`, `ERR-VOC-HAS-ACTIVE-CHILDREN`) tant que ses fils actifs n'ont pas été dissociés ou désactivés.
 
 ### 4.3 Secteur / Zone Géographique & Direction Régionale (`ref_secteur_zone`)
-- **Hiérarchie récursive :** `DIRECTION_CENTRALE → DIRECTION_REGIONALE → ZONE → SECTEUR` via `parent_id` avec contrôle anti-cycle obligatoire (`ERR-SEC-002`).
-- **Immuabilité du code (`RG-SEC-01`) :** Dès qu'au moins un client (`ref_client.direction_regionale_id`) ou un document commercial référence le secteur, toute modification de `code` est rejetée (`409 Conflict`, `ERR-SEC-CODE-IMMUTABLE`).
+- **Type d'entité 100 % dynamique via `Vocabulaire` :**
+  - Aucun ENUM figé ni champ plat `gouvernorat` : un gouvernorat (ou tout autre niveau organisationnel/géographique défini par la société) est une entité à part entière dans l'arbre avec son `type_entite_id` (ex. valeur `GOUVERNORAT` du type `TYPE_ENTITE`).
+  - `type_entite_id` doit impérativement référencer un enregistrement existant de `ref_vocabulaire` appartenant au **même `tenant_id`** (`404 Not Found` sinon) et rattaché au `TypeVocabulaire` de code **`TYPE_ENTITE`** (`400 Bad Request`, `ERR-SEC-INVALID-TYPE` sinon).
+- **Hiérarchie récursive & Chemin matérialisé (`path`) :**
+  - Arborescence libre multi-niveaux via `parent_id` avec contrôle anti-cycle obligatoire (`ERR-SEC-002`).
+  - **Chemin matérialisé (`path`) basé sur les `id` (UUID immuables) :**
+    - Nœud racine (`parent_id = null`) : `path = /<id>/`.
+    - Nœud enfant (`parent_id != null`) : `path = <parent.path><id>/` (ex. `/<id_racine>/<id_parent>/<id_courant>/`).
+    - **Recalcul atomique lors d'un déplacement :** si `parent_id` est modifié via `PATCH`, le service exécute dans une même transaction la mise à jour du `path` du nœud déplacé **ainsi que le remplacement du préfixe `path` sur tous les descendants du sous-arbre déplacé** (`WHERE tenant_id = :tenantId AND path LIKE '<old_path>%'`).
+    - L'utilisation des UUID immuables dans `path` garantit l'absence totale de désynchronisation lorsqu'un `code` est modifié avant d'être référencé, tout en permettant des requêtes performantes de reporting et de périmètre RBAC par préfixe (`path LIKE '<node.path>%'`).
+- **Immuabilité du code (`RG-SEC-01`) :** Dès qu'au moins un client (`ref_client.secteur_zone_id`) ou un document commercial référence le secteur, toute modification de `code` est rejetée (`409 Conflict`, `ERR-SEC-CODE-IMMUTABLE`).
 - **Désactivation (`RG-SEC-02`) :** Si des clients ou secteurs fils sont rattachés, la suppression physique est interdite (`409 Conflict`, `ERR-SEC-IN-USE`) ; seule la désactivation (`statut = INACTIF`) est autorisée.
 
 ### 4.4 Catalogue des Articles (`ref_famille_article`, `ref_sous_famille_article`, `ref_article_service`)
@@ -431,6 +439,7 @@ Exécuté dans `vocabularies.service.ts` avant toute association `POST /api/refe
 | `ERR-VOC-HAS-ACTIVE-CHILDREN` | `409` | Tentative de désactivation d'un vocabulaire ayant des fils actifs associés |
 | `ERR-SEC-001` | `409` | Code secteur déjà existant dans le tenant |
 | `ERR-SEC-002` | `400` | Référence circulaire sur `ref_secteur_zone.parent_id` |
+| `ERR-SEC-INVALID-TYPE` | `400` | `type_entite_id` n'appartient pas au `TypeVocabulaire` `TYPE_ENTITE` du tenant |
 | `ERR-SEC-CODE-IMMUTABLE` | `409` | Modification de `code` sur un secteur déjà référencé |
 | `ERR-FAM-002` | `409` | Suppression/désactivation bloquée sur famille liée à des éléments actifs |
 | `ERR-SFAM-CYCLE` | `400` | Référence circulaire sur `ref_sous_famille_article.parent_id` |
@@ -514,9 +523,10 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
   - **Zone d'association de fils existants (sans formulaire de recréation) :** dropdown de filtre par `TypeVocabulaire` (ex. `SCATEG`, `MODELE`, ou tout autre type), champ de recherche texte, sélection multiple (cases à cocher) des vocabulaires existants disponibles (excluant le père lui-même et les fils déjà associés) + bouton **« Associer »** (`POST /api/referentials/vocabularies/:id/children`). Les erreurs métier (ex. `ERR-VOC-CYCLE`, `ERR-VOC-LINK-DUPLICATE`) sont affichées clairement en FR/AR.
 
 ### 7.3 Écran Secteurs & Directions Régionales (`/referentials/sectors`)
+- Sous-élément du menu parent **« Paramétrage »**, accessible si `<Can anyOf={["referentials:read", "sectors:manage"]}>`.
 - Layout maître-détail en deux volets logiques (`start` / `end`) :
-  - **Volet `start` :** **TreeView** hiérarchique extensible (`Direction Centrale → Direction Régionale → Zone → Secteur`) avec recherche, filtre statut et badges `type_entite`.
-  - **Volet `end` :** Panneau de détails complet du nœud sélectionné (création racine, ajout d'enfant direct, édition FR/AR, gouvernorat, responsable, désactivation).
+  - **Volet `start` :** **TreeView** hiérarchique extensible (ex. `Direction Centrale → Direction Régionale → Gouvernorat → Zone → Secteur`, selon les types définis dans `TYPE_ENTITE`) avec uniquement **3 filtres au-dessus du TreeView** : recherche texte, filtre dynamique **Type d'entité** (alimenté par les vocabulaires de code `TYPE_ENTITE`) et filtre **Statut** (`ACTIF` / `INACTIF`), plus badges dynamiques du type d'entité sur chaque nœud. *(Aucun filtre ni champ plat `Gouvernorat`.)*
+  - **Volet `end` :** Panneau de détails complet du nœud sélectionné (création racine, ajout d'enfant direct, édition `code`, `libelle_fr/ar`, sélecteur dynamique `type_entite_id` filtré sur `TYPE_ENTITE`, rattachement/déplacement `parent_id`, `responsable_user_id`, `description`, activation/désactivation).
 
 ### 7.4 Écran Unique « Catalogue des Articles » (`/referentials/catalog`)
 - Layout maître-détail en deux volets logiques (`start` / `end`) :

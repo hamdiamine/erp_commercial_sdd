@@ -22,6 +22,13 @@ import {
 } from "./modules/vocabularies/vocabularies.repository.js";
 import { registerVocabulariesRoutes } from "./modules/vocabularies/vocabularies.route.js";
 import { VocabulariesService } from "./modules/vocabularies/vocabularies.service.js";
+import { SectorsController } from "./modules/sectors/sectors.controller.js";
+import {
+  PrismaSectorsRepository,
+  type SectorsRepository
+} from "./modules/sectors/sectors.repository.js";
+import { registerSectorsRoutes } from "./modules/sectors/sectors.route.js";
+import { SectorsService } from "./modules/sectors/sectors.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -30,6 +37,7 @@ export interface CommercialAppDeps {
   eventPublisher?: CommercialEventPublisher;
   systemParametersRepository?: SystemParametersRepository;
   vocabulariesRepository?: VocabulariesRepository;
+  sectorsRepository?: SectorsRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -44,6 +52,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.systemParametersRepository ?? new PrismaSystemParametersRepository(prisma);
   const vocabulariesRepository =
     deps.vocabulariesRepository ?? new PrismaVocabulariesRepository(prisma);
+  const sectorsRepository =
+    deps.sectorsRepository ?? new PrismaSectorsRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -53,6 +63,9 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
 
   const vocabulariesService = new VocabulariesService(vocabulariesRepository, eventPublisher);
   const vocabulariesController = new VocabulariesController(vocabulariesService);
+
+  const sectorsService = new SectorsService(sectorsRepository, eventPublisher);
+  const sectorsController = new SectorsController(sectorsService);
 
   const app = Fastify({
     logger: false
@@ -70,6 +83,7 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
 
   registerSystemParametersRoutes(app, systemParametersController);
   registerVocabulariesRoutes(app, vocabulariesController);
+  registerSectorsRoutes(app, sectorsController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();

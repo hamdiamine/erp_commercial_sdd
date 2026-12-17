@@ -169,5 +169,67 @@
       "childrenLinked": "تم ربط الفروع بنجاح.",
       "childUnlinked": "تم فك الارتباط الهرمي (مع الإبقاء على المفردة الفرعية)."
     }
+  },
+  "sectors": {
+    "title": "القطاعات والمناطق والإدارات الجهوية",
+    "subtitle": "نظّم بحرية التسلسل الجغرافي والتجاري لشركتك اعتماداً على أنواع الجهات المعرّفة في المفردات.",
+    "treeTitle": "الهيكل الهرمي",
+    "newRootButton": "+ جهة رئيسية جديدة",
+    "addChildButton": "+ فرع",
+    "searchPlaceholder": "البحث بالرمز أو التسمية...",
+    "allTypes": "جميع الأنواع",
+    "allStatuses": "جميع الحالات",
+    "expandAll": "توسيع الكل",
+    "collapseAll": "طي الكل",
+    "emptyTitle": "لا توجد قطاعات",
+    "emptyDescription": "لا توجد أي جهة جغرافية مطابقة لفلاتر البحث أو لم يتم إنشاؤها بعد.",
+    "selectPromptTitle": "اختر جهة",
+    "selectPromptDescription": "انقر على عنصر من الشجرة لعرض أو تعديل تفاصيله، أو أنشئ جهة جديدة.",
+    "createRootTitle": "جهة رئيسية جديدة",
+    "createChildTitle": "فرع جديد تحت {{code}}",
+    "editTitle": "تفاصيل الجهة — {{code}}",
+    "readOnlyNotice": "أنت تتصفح هذا المرجع للعرض فقط.",
+    "codeImmutableHint": "هذا الرمز مقفل ولا يمكن تغييره لأن الجهة مستخدمة بالفعل.",
+    "noParentOption": "بدون جهة أم (جهة رئيسية)",
+    "noResponsableOption": "بدون مسؤول معيّن",
+    "typeEntitePlaceholder": "اختر نوع الجهة...",
+    "noEntityTypesHint": "لا يوجد أي نوع نشط في مفردات TYPE_ENTITE.",
+    "status": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط"
+    },
+    "fields": {
+      "code": "الرمز",
+      "codePlaceholder": "مثال: DR-TUN",
+      "typeEntite": "نوع الجهة",
+      "libelleFr": "التسمية (بالفرنسية)",
+      "libelleFrPlaceholder": "Direction Régionale Tunis",
+      "libelleAr": "التسمية (بالعربية)",
+      "libelleArPlaceholder": "مثال: الإدارة الجهوية تونس",
+      "parentId": "الجهة الأم",
+      "responsableUserId": "المسؤول",
+      "responsableUuidPlaceholder": "معرّف المسؤول UUID (اختياري)",
+      "description": "الوصف",
+      "descriptionPlaceholder": "ملاحظات أو النطاق الجغرافي للجهة...",
+      "statut": "الحالة"
+    },
+    "actions": {
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "statusDialog": {
+      "activateTitle": "تفعيل هذه الجهة؟",
+      "deactivateTitle": "تعطيل هذه الجهة؟",
+      "activateDescription": "ستصبح الجهة {{code}} متاحة مجدداً للتعيينات الجديدة.",
+      "deactivateDescription": "سيتم تعطيل الجهة {{code}} مع الاحتفاظ بها في السجلات التاريخية دون حذف فعلي.",
+      "confirm": "تأكيد"
+    },
+    "toasts": {
+      "created": "تم إنشاء الجهة الجغرافية بنجاح.",
+      "updated": "تم تحديث الجهة الجغرافية بنجاح.",
+      "statusUpdated": "تم تحديث حالة الجهة بنجاح."
+    }
   }
 }

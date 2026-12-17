@@ -1,5 +1,12 @@
 [
   {
+    "code": "TYPE_ENTITE",
+    "libelle_fr": "Types d'entités géographiques",
+    "libelle_ar": "أنواع الكيانات الجغرافية",
+    "is_hierarchical": false,
+    "is_system": true
+  },
+  {
     "code": "UNITE_MESURE",
     "libelle_fr": "Unités de mesure",
     "libelle_ar": "وحدات القياس",

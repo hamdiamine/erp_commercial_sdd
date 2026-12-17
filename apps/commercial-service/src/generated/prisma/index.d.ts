@@ -33,6 +33,11 @@ export type Vocabulary = $Result.DefaultSelection<Prisma.$VocabularyPayload>
  * 
  */
 export type VocabularyHierarchy = $Result.DefaultSelection<Prisma.$VocabularyHierarchyPayload>
+/**
+ * Model SectorZone
+ * 
+ */
+export type SectorZone = $Result.DefaultSelection<Prisma.$SectorZonePayload>
 
 /**
  * Enums
@@ -223,6 +228,16 @@ export class PrismaClient<
     * ```
     */
   get vocabularyHierarchy(): Prisma.VocabularyHierarchyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.sectorZone`: Exposes CRUD operations for the **SectorZone** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SectorZones
+    * const sectorZones = await prisma.sectorZone.findMany()
+    * ```
+    */
+  get sectorZone(): Prisma.SectorZoneDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -667,7 +682,8 @@ export namespace Prisma {
     GeneralParameter: 'GeneralParameter',
     VocabularyType: 'VocabularyType',
     Vocabulary: 'Vocabulary',
-    VocabularyHierarchy: 'VocabularyHierarchy'
+    VocabularyHierarchy: 'VocabularyHierarchy',
+    SectorZone: 'SectorZone'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -686,7 +702,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy"
+      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -986,6 +1002,80 @@ export namespace Prisma {
           }
         }
       }
+      SectorZone: {
+        payload: Prisma.$SectorZonePayload<ExtArgs>
+        fields: Prisma.SectorZoneFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SectorZoneFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SectorZonePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SectorZoneFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SectorZonePayload>
+          }
+          findFirst: {
+            args: Prisma.SectorZoneFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SectorZonePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SectorZoneFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SectorZonePayload>
+          }
+          findMany: {
+            args: Prisma.SectorZoneFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SectorZonePayload>[]
+          }
+          create: {
+            args: Prisma.SectorZoneCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SectorZonePayload>
+          }
+          createMany: {
+            args: Prisma.SectorZoneCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SectorZoneCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SectorZonePayload>[]
+          }
+          delete: {
+            args: Prisma.SectorZoneDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SectorZonePayload>
+          }
+          update: {
+            args: Prisma.SectorZoneUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SectorZonePayload>
+          }
+          deleteMany: {
+            args: Prisma.SectorZoneDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SectorZoneUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SectorZoneUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SectorZonePayload>[]
+          }
+          upsert: {
+            args: Prisma.SectorZoneUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SectorZonePayload>
+          }
+          aggregate: {
+            args: Prisma.SectorZoneAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSectorZone>
+          }
+          groupBy: {
+            args: Prisma.SectorZoneGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SectorZoneGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SectorZoneCountArgs<ExtArgs>
+            result: $Utils.Optional<SectorZoneCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1086,6 +1176,7 @@ export namespace Prisma {
     vocabularyType?: VocabularyTypeOmit
     vocabulary?: VocabularyOmit
     vocabularyHierarchy?: VocabularyHierarchyOmit
+    sectorZone?: SectorZoneOmit
   }
 
   /* Types for Logging */
@@ -1199,11 +1290,13 @@ export namespace Prisma {
   export type VocabularyCountOutputType = {
     child_links: number
     parent_links: number
+    sectors: number
   }
 
   export type VocabularyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     child_links?: boolean | VocabularyCountOutputTypeCountChild_linksArgs
     parent_links?: boolean | VocabularyCountOutputTypeCountParent_linksArgs
+    sectors?: boolean | VocabularyCountOutputTypeCountSectorsArgs
   }
 
   // Custom InputTypes
@@ -1229,6 +1322,44 @@ export namespace Prisma {
    */
   export type VocabularyCountOutputTypeCountParent_linksArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: VocabularyHierarchyWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountSectorsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SectorZoneWhereInput
+  }
+
+
+  /**
+   * Count Type SectorZoneCountOutputType
+   */
+
+  export type SectorZoneCountOutputType = {
+    children: number
+  }
+
+  export type SectorZoneCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    children?: boolean | SectorZoneCountOutputTypeCountChildrenArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SectorZoneCountOutputType without action
+   */
+  export type SectorZoneCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZoneCountOutputType
+     */
+    select?: SectorZoneCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SectorZoneCountOutputType without action
+   */
+  export type SectorZoneCountOutputTypeCountChildrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SectorZoneWhereInput
   }
 
 
@@ -3863,6 +3994,7 @@ export namespace Prisma {
     vocabulary_type?: boolean | VocabularyTypeDefaultArgs<ExtArgs>
     child_links?: boolean | Vocabulary$child_linksArgs<ExtArgs>
     parent_links?: boolean | Vocabulary$parent_linksArgs<ExtArgs>
+    sectors?: boolean | Vocabulary$sectorsArgs<ExtArgs>
     _count?: boolean | VocabularyCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["vocabulary"]>
 
@@ -3921,6 +4053,7 @@ export namespace Prisma {
     vocabulary_type?: boolean | VocabularyTypeDefaultArgs<ExtArgs>
     child_links?: boolean | Vocabulary$child_linksArgs<ExtArgs>
     parent_links?: boolean | Vocabulary$parent_linksArgs<ExtArgs>
+    sectors?: boolean | Vocabulary$sectorsArgs<ExtArgs>
     _count?: boolean | VocabularyCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type VocabularyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -3936,6 +4069,7 @@ export namespace Prisma {
       vocabulary_type: Prisma.$VocabularyTypePayload<ExtArgs>
       child_links: Prisma.$VocabularyHierarchyPayload<ExtArgs>[]
       parent_links: Prisma.$VocabularyHierarchyPayload<ExtArgs>[]
+      sectors: Prisma.$SectorZonePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4348,6 +4482,7 @@ export namespace Prisma {
     vocabulary_type<T extends VocabularyTypeDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyTypeDefaultArgs<ExtArgs>>): Prisma__VocabularyTypeClient<$Result.GetResult<Prisma.$VocabularyTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     child_links<T extends Vocabulary$child_linksArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$child_linksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VocabularyHierarchyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     parent_links<T extends Vocabulary$parent_linksArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$parent_linksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VocabularyHierarchyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sectors<T extends Vocabulary$sectorsArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$sectorsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4831,6 +4966,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: VocabularyHierarchyScalarFieldEnum | VocabularyHierarchyScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.sectors
+   */
+  export type Vocabulary$sectorsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    where?: SectorZoneWhereInput
+    orderBy?: SectorZoneOrderByWithRelationInput | SectorZoneOrderByWithRelationInput[]
+    cursor?: SectorZoneWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SectorZoneScalarFieldEnum | SectorZoneScalarFieldEnum[]
   }
 
   /**
@@ -5932,6 +6091,1298 @@ export namespace Prisma {
 
 
   /**
+   * Model SectorZone
+   */
+
+  export type AggregateSectorZone = {
+    _count: SectorZoneCountAggregateOutputType | null
+    _avg: SectorZoneAvgAggregateOutputType | null
+    _sum: SectorZoneSumAggregateOutputType | null
+    _min: SectorZoneMinAggregateOutputType | null
+    _max: SectorZoneMaxAggregateOutputType | null
+  }
+
+  export type SectorZoneAvgAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type SectorZoneSumAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type SectorZoneMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    type_entite_id: string | null
+    parent_id: string | null
+    path: string | null
+    responsable_user_id: string | null
+    statut: $Enums.ActiveStatus | null
+    description: string | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type SectorZoneMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    type_entite_id: string | null
+    parent_id: string | null
+    path: string | null
+    responsable_user_id: string | null
+    statut: $Enums.ActiveStatus | null
+    description: string | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type SectorZoneCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    libelle_fr: number
+    libelle_ar: number
+    type_entite_id: number
+    parent_id: number
+    path: number
+    responsable_user_id: number
+    statut: number
+    description: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type SectorZoneAvgAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type SectorZoneSumAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type SectorZoneMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    type_entite_id?: true
+    parent_id?: true
+    path?: true
+    responsable_user_id?: true
+    statut?: true
+    description?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type SectorZoneMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    type_entite_id?: true
+    parent_id?: true
+    path?: true
+    responsable_user_id?: true
+    statut?: true
+    description?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type SectorZoneCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    type_entite_id?: true
+    parent_id?: true
+    path?: true
+    responsable_user_id?: true
+    statut?: true
+    description?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type SectorZoneAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SectorZone to aggregate.
+     */
+    where?: SectorZoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SectorZones to fetch.
+     */
+    orderBy?: SectorZoneOrderByWithRelationInput | SectorZoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SectorZoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SectorZones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SectorZones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SectorZones
+    **/
+    _count?: true | SectorZoneCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SectorZoneAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SectorZoneSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SectorZoneMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SectorZoneMaxAggregateInputType
+  }
+
+  export type GetSectorZoneAggregateType<T extends SectorZoneAggregateArgs> = {
+        [P in keyof T & keyof AggregateSectorZone]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSectorZone[P]>
+      : GetScalarType<T[P], AggregateSectorZone[P]>
+  }
+
+
+
+
+  export type SectorZoneGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SectorZoneWhereInput
+    orderBy?: SectorZoneOrderByWithAggregationInput | SectorZoneOrderByWithAggregationInput[]
+    by: SectorZoneScalarFieldEnum[] | SectorZoneScalarFieldEnum
+    having?: SectorZoneScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SectorZoneCountAggregateInputType | true
+    _avg?: SectorZoneAvgAggregateInputType
+    _sum?: SectorZoneSumAggregateInputType
+    _min?: SectorZoneMinAggregateInputType
+    _max?: SectorZoneMaxAggregateInputType
+  }
+
+  export type SectorZoneGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar: string | null
+    type_entite_id: string
+    parent_id: string | null
+    path: string
+    responsable_user_id: string | null
+    statut: $Enums.ActiveStatus
+    description: string | null
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: SectorZoneCountAggregateOutputType | null
+    _avg: SectorZoneAvgAggregateOutputType | null
+    _sum: SectorZoneSumAggregateOutputType | null
+    _min: SectorZoneMinAggregateOutputType | null
+    _max: SectorZoneMaxAggregateOutputType | null
+  }
+
+  type GetSectorZoneGroupByPayload<T extends SectorZoneGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SectorZoneGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SectorZoneGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SectorZoneGroupByOutputType[P]>
+            : GetScalarType<T[P], SectorZoneGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SectorZoneSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    type_entite_id?: boolean
+    parent_id?: boolean
+    path?: boolean
+    responsable_user_id?: boolean
+    statut?: boolean
+    description?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    type_entite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    parent?: boolean | SectorZone$parentArgs<ExtArgs>
+    children?: boolean | SectorZone$childrenArgs<ExtArgs>
+    _count?: boolean | SectorZoneCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["sectorZone"]>
+
+  export type SectorZoneSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    type_entite_id?: boolean
+    parent_id?: boolean
+    path?: boolean
+    responsable_user_id?: boolean
+    statut?: boolean
+    description?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    type_entite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    parent?: boolean | SectorZone$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["sectorZone"]>
+
+  export type SectorZoneSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    type_entite_id?: boolean
+    parent_id?: boolean
+    path?: boolean
+    responsable_user_id?: boolean
+    statut?: boolean
+    description?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    type_entite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    parent?: boolean | SectorZone$parentArgs<ExtArgs>
+  }, ExtArgs["result"]["sectorZone"]>
+
+  export type SectorZoneSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    type_entite_id?: boolean
+    parent_id?: boolean
+    path?: boolean
+    responsable_user_id?: boolean
+    statut?: boolean
+    description?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type SectorZoneOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "libelle_fr" | "libelle_ar" | "type_entite_id" | "parent_id" | "path" | "responsable_user_id" | "statut" | "description" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["sectorZone"]>
+  export type SectorZoneInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    type_entite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    parent?: boolean | SectorZone$parentArgs<ExtArgs>
+    children?: boolean | SectorZone$childrenArgs<ExtArgs>
+    _count?: boolean | SectorZoneCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SectorZoneIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    type_entite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    parent?: boolean | SectorZone$parentArgs<ExtArgs>
+  }
+  export type SectorZoneIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    type_entite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    parent?: boolean | SectorZone$parentArgs<ExtArgs>
+  }
+
+  export type $SectorZonePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SectorZone"
+    objects: {
+      type_entite: Prisma.$VocabularyPayload<ExtArgs>
+      parent: Prisma.$SectorZonePayload<ExtArgs> | null
+      children: Prisma.$SectorZonePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      libelle_fr: string
+      libelle_ar: string | null
+      type_entite_id: string
+      parent_id: string | null
+      path: string
+      responsable_user_id: string | null
+      statut: $Enums.ActiveStatus
+      description: string | null
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["sectorZone"]>
+    composites: {}
+  }
+
+  type SectorZoneGetPayload<S extends boolean | null | undefined | SectorZoneDefaultArgs> = $Result.GetResult<Prisma.$SectorZonePayload, S>
+
+  type SectorZoneCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SectorZoneFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SectorZoneCountAggregateInputType | true
+    }
+
+  export interface SectorZoneDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SectorZone'], meta: { name: 'SectorZone' } }
+    /**
+     * Find zero or one SectorZone that matches the filter.
+     * @param {SectorZoneFindUniqueArgs} args - Arguments to find a SectorZone
+     * @example
+     * // Get one SectorZone
+     * const sectorZone = await prisma.sectorZone.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SectorZoneFindUniqueArgs>(args: SelectSubset<T, SectorZoneFindUniqueArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SectorZone that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SectorZoneFindUniqueOrThrowArgs} args - Arguments to find a SectorZone
+     * @example
+     * // Get one SectorZone
+     * const sectorZone = await prisma.sectorZone.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SectorZoneFindUniqueOrThrowArgs>(args: SelectSubset<T, SectorZoneFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SectorZone that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SectorZoneFindFirstArgs} args - Arguments to find a SectorZone
+     * @example
+     * // Get one SectorZone
+     * const sectorZone = await prisma.sectorZone.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SectorZoneFindFirstArgs>(args?: SelectSubset<T, SectorZoneFindFirstArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SectorZone that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SectorZoneFindFirstOrThrowArgs} args - Arguments to find a SectorZone
+     * @example
+     * // Get one SectorZone
+     * const sectorZone = await prisma.sectorZone.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SectorZoneFindFirstOrThrowArgs>(args?: SelectSubset<T, SectorZoneFindFirstOrThrowArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SectorZones that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SectorZoneFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SectorZones
+     * const sectorZones = await prisma.sectorZone.findMany()
+     * 
+     * // Get first 10 SectorZones
+     * const sectorZones = await prisma.sectorZone.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const sectorZoneWithIdOnly = await prisma.sectorZone.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SectorZoneFindManyArgs>(args?: SelectSubset<T, SectorZoneFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SectorZone.
+     * @param {SectorZoneCreateArgs} args - Arguments to create a SectorZone.
+     * @example
+     * // Create one SectorZone
+     * const SectorZone = await prisma.sectorZone.create({
+     *   data: {
+     *     // ... data to create a SectorZone
+     *   }
+     * })
+     * 
+     */
+    create<T extends SectorZoneCreateArgs>(args: SelectSubset<T, SectorZoneCreateArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SectorZones.
+     * @param {SectorZoneCreateManyArgs} args - Arguments to create many SectorZones.
+     * @example
+     * // Create many SectorZones
+     * const sectorZone = await prisma.sectorZone.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SectorZoneCreateManyArgs>(args?: SelectSubset<T, SectorZoneCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SectorZones and returns the data saved in the database.
+     * @param {SectorZoneCreateManyAndReturnArgs} args - Arguments to create many SectorZones.
+     * @example
+     * // Create many SectorZones
+     * const sectorZone = await prisma.sectorZone.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SectorZones and only return the `id`
+     * const sectorZoneWithIdOnly = await prisma.sectorZone.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SectorZoneCreateManyAndReturnArgs>(args?: SelectSubset<T, SectorZoneCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SectorZone.
+     * @param {SectorZoneDeleteArgs} args - Arguments to delete one SectorZone.
+     * @example
+     * // Delete one SectorZone
+     * const SectorZone = await prisma.sectorZone.delete({
+     *   where: {
+     *     // ... filter to delete one SectorZone
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SectorZoneDeleteArgs>(args: SelectSubset<T, SectorZoneDeleteArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SectorZone.
+     * @param {SectorZoneUpdateArgs} args - Arguments to update one SectorZone.
+     * @example
+     * // Update one SectorZone
+     * const sectorZone = await prisma.sectorZone.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SectorZoneUpdateArgs>(args: SelectSubset<T, SectorZoneUpdateArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SectorZones.
+     * @param {SectorZoneDeleteManyArgs} args - Arguments to filter SectorZones to delete.
+     * @example
+     * // Delete a few SectorZones
+     * const { count } = await prisma.sectorZone.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SectorZoneDeleteManyArgs>(args?: SelectSubset<T, SectorZoneDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SectorZones.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SectorZoneUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SectorZones
+     * const sectorZone = await prisma.sectorZone.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SectorZoneUpdateManyArgs>(args: SelectSubset<T, SectorZoneUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SectorZones and returns the data updated in the database.
+     * @param {SectorZoneUpdateManyAndReturnArgs} args - Arguments to update many SectorZones.
+     * @example
+     * // Update many SectorZones
+     * const sectorZone = await prisma.sectorZone.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SectorZones and only return the `id`
+     * const sectorZoneWithIdOnly = await prisma.sectorZone.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SectorZoneUpdateManyAndReturnArgs>(args: SelectSubset<T, SectorZoneUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SectorZone.
+     * @param {SectorZoneUpsertArgs} args - Arguments to update or create a SectorZone.
+     * @example
+     * // Update or create a SectorZone
+     * const sectorZone = await prisma.sectorZone.upsert({
+     *   create: {
+     *     // ... data to create a SectorZone
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SectorZone we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SectorZoneUpsertArgs>(args: SelectSubset<T, SectorZoneUpsertArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SectorZones.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SectorZoneCountArgs} args - Arguments to filter SectorZones to count.
+     * @example
+     * // Count the number of SectorZones
+     * const count = await prisma.sectorZone.count({
+     *   where: {
+     *     // ... the filter for the SectorZones we want to count
+     *   }
+     * })
+    **/
+    count<T extends SectorZoneCountArgs>(
+      args?: Subset<T, SectorZoneCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SectorZoneCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SectorZone.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SectorZoneAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SectorZoneAggregateArgs>(args: Subset<T, SectorZoneAggregateArgs>): Prisma.PrismaPromise<GetSectorZoneAggregateType<T>>
+
+    /**
+     * Group by SectorZone.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SectorZoneGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SectorZoneGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SectorZoneGroupByArgs['orderBy'] }
+        : { orderBy?: SectorZoneGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SectorZoneGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSectorZoneGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SectorZone model
+   */
+  readonly fields: SectorZoneFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SectorZone.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SectorZoneClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    type_entite<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    parent<T extends SectorZone$parentArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$parentArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    children<T extends SectorZone$childrenArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SectorZone model
+   */
+  interface SectorZoneFieldRefs {
+    readonly id: FieldRef<"SectorZone", 'String'>
+    readonly tenant_id: FieldRef<"SectorZone", 'String'>
+    readonly code: FieldRef<"SectorZone", 'String'>
+    readonly libelle_fr: FieldRef<"SectorZone", 'String'>
+    readonly libelle_ar: FieldRef<"SectorZone", 'String'>
+    readonly type_entite_id: FieldRef<"SectorZone", 'String'>
+    readonly parent_id: FieldRef<"SectorZone", 'String'>
+    readonly path: FieldRef<"SectorZone", 'String'>
+    readonly responsable_user_id: FieldRef<"SectorZone", 'String'>
+    readonly statut: FieldRef<"SectorZone", 'ActiveStatus'>
+    readonly description: FieldRef<"SectorZone", 'String'>
+    readonly created_at: FieldRef<"SectorZone", 'DateTime'>
+    readonly created_by: FieldRef<"SectorZone", 'String'>
+    readonly updated_at: FieldRef<"SectorZone", 'DateTime'>
+    readonly updated_by: FieldRef<"SectorZone", 'String'>
+    readonly version_lock: FieldRef<"SectorZone", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SectorZone findUnique
+   */
+  export type SectorZoneFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    /**
+     * Filter, which SectorZone to fetch.
+     */
+    where: SectorZoneWhereUniqueInput
+  }
+
+  /**
+   * SectorZone findUniqueOrThrow
+   */
+  export type SectorZoneFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    /**
+     * Filter, which SectorZone to fetch.
+     */
+    where: SectorZoneWhereUniqueInput
+  }
+
+  /**
+   * SectorZone findFirst
+   */
+  export type SectorZoneFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    /**
+     * Filter, which SectorZone to fetch.
+     */
+    where?: SectorZoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SectorZones to fetch.
+     */
+    orderBy?: SectorZoneOrderByWithRelationInput | SectorZoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SectorZones.
+     */
+    cursor?: SectorZoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SectorZones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SectorZones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SectorZones.
+     */
+    distinct?: SectorZoneScalarFieldEnum | SectorZoneScalarFieldEnum[]
+  }
+
+  /**
+   * SectorZone findFirstOrThrow
+   */
+  export type SectorZoneFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    /**
+     * Filter, which SectorZone to fetch.
+     */
+    where?: SectorZoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SectorZones to fetch.
+     */
+    orderBy?: SectorZoneOrderByWithRelationInput | SectorZoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SectorZones.
+     */
+    cursor?: SectorZoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SectorZones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SectorZones.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SectorZones.
+     */
+    distinct?: SectorZoneScalarFieldEnum | SectorZoneScalarFieldEnum[]
+  }
+
+  /**
+   * SectorZone findMany
+   */
+  export type SectorZoneFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    /**
+     * Filter, which SectorZones to fetch.
+     */
+    where?: SectorZoneWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SectorZones to fetch.
+     */
+    orderBy?: SectorZoneOrderByWithRelationInput | SectorZoneOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SectorZones.
+     */
+    cursor?: SectorZoneWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SectorZones from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SectorZones.
+     */
+    skip?: number
+    distinct?: SectorZoneScalarFieldEnum | SectorZoneScalarFieldEnum[]
+  }
+
+  /**
+   * SectorZone create
+   */
+  export type SectorZoneCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SectorZone.
+     */
+    data: XOR<SectorZoneCreateInput, SectorZoneUncheckedCreateInput>
+  }
+
+  /**
+   * SectorZone createMany
+   */
+  export type SectorZoneCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SectorZones.
+     */
+    data: SectorZoneCreateManyInput | SectorZoneCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SectorZone createManyAndReturn
+   */
+  export type SectorZoneCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * The data used to create many SectorZones.
+     */
+    data: SectorZoneCreateManyInput | SectorZoneCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SectorZone update
+   */
+  export type SectorZoneUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SectorZone.
+     */
+    data: XOR<SectorZoneUpdateInput, SectorZoneUncheckedUpdateInput>
+    /**
+     * Choose, which SectorZone to update.
+     */
+    where: SectorZoneWhereUniqueInput
+  }
+
+  /**
+   * SectorZone updateMany
+   */
+  export type SectorZoneUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SectorZones.
+     */
+    data: XOR<SectorZoneUpdateManyMutationInput, SectorZoneUncheckedUpdateManyInput>
+    /**
+     * Filter which SectorZones to update
+     */
+    where?: SectorZoneWhereInput
+    /**
+     * Limit how many SectorZones to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SectorZone updateManyAndReturn
+   */
+  export type SectorZoneUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * The data used to update SectorZones.
+     */
+    data: XOR<SectorZoneUpdateManyMutationInput, SectorZoneUncheckedUpdateManyInput>
+    /**
+     * Filter which SectorZones to update
+     */
+    where?: SectorZoneWhereInput
+    /**
+     * Limit how many SectorZones to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SectorZone upsert
+   */
+  export type SectorZoneUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SectorZone to update in case it exists.
+     */
+    where: SectorZoneWhereUniqueInput
+    /**
+     * In case the SectorZone found by the `where` argument doesn't exist, create a new SectorZone with this data.
+     */
+    create: XOR<SectorZoneCreateInput, SectorZoneUncheckedCreateInput>
+    /**
+     * In case the SectorZone was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SectorZoneUpdateInput, SectorZoneUncheckedUpdateInput>
+  }
+
+  /**
+   * SectorZone delete
+   */
+  export type SectorZoneDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    /**
+     * Filter which SectorZone to delete.
+     */
+    where: SectorZoneWhereUniqueInput
+  }
+
+  /**
+   * SectorZone deleteMany
+   */
+  export type SectorZoneDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SectorZones to delete
+     */
+    where?: SectorZoneWhereInput
+    /**
+     * Limit how many SectorZones to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SectorZone.parent
+   */
+  export type SectorZone$parentArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    where?: SectorZoneWhereInput
+  }
+
+  /**
+   * SectorZone.children
+   */
+  export type SectorZone$childrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    where?: SectorZoneWhereInput
+    orderBy?: SectorZoneOrderByWithRelationInput | SectorZoneOrderByWithRelationInput[]
+    cursor?: SectorZoneWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SectorZoneScalarFieldEnum | SectorZoneScalarFieldEnum[]
+  }
+
+  /**
+   * SectorZone without action
+   */
+  export type SectorZoneDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -6013,6 +7464,28 @@ export namespace Prisma {
   };
 
   export type VocabularyHierarchyScalarFieldEnum = (typeof VocabularyHierarchyScalarFieldEnum)[keyof typeof VocabularyHierarchyScalarFieldEnum]
+
+
+  export const SectorZoneScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    libelle_fr: 'libelle_fr',
+    libelle_ar: 'libelle_ar',
+    type_entite_id: 'type_entite_id',
+    parent_id: 'parent_id',
+    path: 'path',
+    responsable_user_id: 'responsable_user_id',
+    statut: 'statut',
+    description: 'description',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type SectorZoneScalarFieldEnum = (typeof SectorZoneScalarFieldEnum)[keyof typeof SectorZoneScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -6370,6 +7843,7 @@ export namespace Prisma {
     vocabulary_type?: XOR<VocabularyTypeScalarRelationFilter, VocabularyTypeWhereInput>
     child_links?: VocabularyHierarchyListRelationFilter
     parent_links?: VocabularyHierarchyListRelationFilter
+    sectors?: SectorZoneListRelationFilter
   }
 
   export type VocabularyOrderByWithRelationInput = {
@@ -6389,6 +7863,7 @@ export namespace Prisma {
     vocabulary_type?: VocabularyTypeOrderByWithRelationInput
     child_links?: VocabularyHierarchyOrderByRelationAggregateInput
     parent_links?: VocabularyHierarchyOrderByRelationAggregateInput
+    sectors?: SectorZoneOrderByRelationAggregateInput
   }
 
   export type VocabularyWhereUniqueInput = Prisma.AtLeast<{
@@ -6412,6 +7887,7 @@ export namespace Prisma {
     vocabulary_type?: XOR<VocabularyTypeScalarRelationFilter, VocabularyTypeWhereInput>
     child_links?: VocabularyHierarchyListRelationFilter
     parent_links?: VocabularyHierarchyListRelationFilter
+    sectors?: SectorZoneListRelationFilter
   }, "id" | "tenant_id_type_vocabulaire_id_code">
 
   export type VocabularyOrderByWithAggregationInput = {
@@ -6516,6 +7992,125 @@ export namespace Prisma {
     child_vocabulaire_id?: UuidWithAggregatesFilter<"VocabularyHierarchy"> | string
     created_at?: DateTimeWithAggregatesFilter<"VocabularyHierarchy"> | Date | string
     created_by?: UuidWithAggregatesFilter<"VocabularyHierarchy"> | string
+  }
+
+  export type SectorZoneWhereInput = {
+    AND?: SectorZoneWhereInput | SectorZoneWhereInput[]
+    OR?: SectorZoneWhereInput[]
+    NOT?: SectorZoneWhereInput | SectorZoneWhereInput[]
+    id?: UuidFilter<"SectorZone"> | string
+    tenant_id?: UuidFilter<"SectorZone"> | string
+    code?: StringFilter<"SectorZone"> | string
+    libelle_fr?: StringFilter<"SectorZone"> | string
+    libelle_ar?: StringNullableFilter<"SectorZone"> | string | null
+    type_entite_id?: UuidFilter<"SectorZone"> | string
+    parent_id?: UuidNullableFilter<"SectorZone"> | string | null
+    path?: StringFilter<"SectorZone"> | string
+    responsable_user_id?: UuidNullableFilter<"SectorZone"> | string | null
+    statut?: EnumActiveStatusFilter<"SectorZone"> | $Enums.ActiveStatus
+    description?: StringNullableFilter<"SectorZone"> | string | null
+    created_at?: DateTimeFilter<"SectorZone"> | Date | string
+    created_by?: UuidFilter<"SectorZone"> | string
+    updated_at?: DateTimeFilter<"SectorZone"> | Date | string
+    updated_by?: UuidFilter<"SectorZone"> | string
+    version_lock?: IntFilter<"SectorZone"> | number
+    type_entite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    parent?: XOR<SectorZoneNullableScalarRelationFilter, SectorZoneWhereInput> | null
+    children?: SectorZoneListRelationFilter
+  }
+
+  export type SectorZoneOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    type_entite_id?: SortOrder
+    parent_id?: SortOrderInput | SortOrder
+    path?: SortOrder
+    responsable_user_id?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    description?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    type_entite?: VocabularyOrderByWithRelationInput
+    parent?: SectorZoneOrderByWithRelationInput
+    children?: SectorZoneOrderByRelationAggregateInput
+  }
+
+  export type SectorZoneWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: SectorZoneTenant_idCodeCompoundUniqueInput
+    AND?: SectorZoneWhereInput | SectorZoneWhereInput[]
+    OR?: SectorZoneWhereInput[]
+    NOT?: SectorZoneWhereInput | SectorZoneWhereInput[]
+    tenant_id?: UuidFilter<"SectorZone"> | string
+    code?: StringFilter<"SectorZone"> | string
+    libelle_fr?: StringFilter<"SectorZone"> | string
+    libelle_ar?: StringNullableFilter<"SectorZone"> | string | null
+    type_entite_id?: UuidFilter<"SectorZone"> | string
+    parent_id?: UuidNullableFilter<"SectorZone"> | string | null
+    path?: StringFilter<"SectorZone"> | string
+    responsable_user_id?: UuidNullableFilter<"SectorZone"> | string | null
+    statut?: EnumActiveStatusFilter<"SectorZone"> | $Enums.ActiveStatus
+    description?: StringNullableFilter<"SectorZone"> | string | null
+    created_at?: DateTimeFilter<"SectorZone"> | Date | string
+    created_by?: UuidFilter<"SectorZone"> | string
+    updated_at?: DateTimeFilter<"SectorZone"> | Date | string
+    updated_by?: UuidFilter<"SectorZone"> | string
+    version_lock?: IntFilter<"SectorZone"> | number
+    type_entite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    parent?: XOR<SectorZoneNullableScalarRelationFilter, SectorZoneWhereInput> | null
+    children?: SectorZoneListRelationFilter
+  }, "id" | "tenant_id_code">
+
+  export type SectorZoneOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    type_entite_id?: SortOrder
+    parent_id?: SortOrderInput | SortOrder
+    path?: SortOrder
+    responsable_user_id?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    description?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: SectorZoneCountOrderByAggregateInput
+    _avg?: SectorZoneAvgOrderByAggregateInput
+    _max?: SectorZoneMaxOrderByAggregateInput
+    _min?: SectorZoneMinOrderByAggregateInput
+    _sum?: SectorZoneSumOrderByAggregateInput
+  }
+
+  export type SectorZoneScalarWhereWithAggregatesInput = {
+    AND?: SectorZoneScalarWhereWithAggregatesInput | SectorZoneScalarWhereWithAggregatesInput[]
+    OR?: SectorZoneScalarWhereWithAggregatesInput[]
+    NOT?: SectorZoneScalarWhereWithAggregatesInput | SectorZoneScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"SectorZone"> | string
+    tenant_id?: UuidWithAggregatesFilter<"SectorZone"> | string
+    code?: StringWithAggregatesFilter<"SectorZone"> | string
+    libelle_fr?: StringWithAggregatesFilter<"SectorZone"> | string
+    libelle_ar?: StringNullableWithAggregatesFilter<"SectorZone"> | string | null
+    type_entite_id?: UuidWithAggregatesFilter<"SectorZone"> | string
+    parent_id?: UuidNullableWithAggregatesFilter<"SectorZone"> | string | null
+    path?: StringWithAggregatesFilter<"SectorZone"> | string
+    responsable_user_id?: UuidNullableWithAggregatesFilter<"SectorZone"> | string | null
+    statut?: EnumActiveStatusWithAggregatesFilter<"SectorZone"> | $Enums.ActiveStatus
+    description?: StringNullableWithAggregatesFilter<"SectorZone"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"SectorZone"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"SectorZone"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"SectorZone"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"SectorZone"> | string
+    version_lock?: IntWithAggregatesFilter<"SectorZone"> | number
   }
 
   export type GeneralParameterCreateInput = {
@@ -6769,6 +8364,7 @@ export namespace Prisma {
     vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
     child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
     parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
   }
 
   export type VocabularyUncheckedCreateInput = {
@@ -6787,6 +8383,7 @@ export namespace Prisma {
     version_lock?: number
     child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
     parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
   }
 
   export type VocabularyUpdateInput = {
@@ -6805,6 +8402,7 @@ export namespace Prisma {
     vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
     child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
     parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
   }
 
   export type VocabularyUncheckedUpdateInput = {
@@ -6823,6 +8421,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
     parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
   }
 
   export type VocabularyCreateManyInput = {
@@ -6931,6 +8530,141 @@ export namespace Prisma {
     child_vocabulaire_id?: StringFieldUpdateOperationsInput | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SectorZoneCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    type_entite: VocabularyCreateNestedOneWithoutSectorsInput
+    parent?: SectorZoneCreateNestedOneWithoutChildrenInput
+    children?: SectorZoneCreateNestedManyWithoutParentInput
+  }
+
+  export type SectorZoneUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    type_entite_id: string
+    parent_id?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type SectorZoneUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
+    parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
+    children?: SectorZoneUpdateManyWithoutParentNestedInput
+  }
+
+  export type SectorZoneUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    type_entite_id?: StringFieldUpdateOperationsInput | string
+    parent_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
+  }
+
+  export type SectorZoneCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    type_entite_id: string
+    parent_id?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SectorZoneUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SectorZoneUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    type_entite_id?: StringFieldUpdateOperationsInput | string
+    parent_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
   }
 
   export type UuidFilter<$PrismaModel = never> = {
@@ -7295,7 +9029,17 @@ export namespace Prisma {
     none?: VocabularyHierarchyWhereInput
   }
 
+  export type SectorZoneListRelationFilter = {
+    every?: SectorZoneWhereInput
+    some?: SectorZoneWhereInput
+    none?: SectorZoneWhereInput
+  }
+
   export type VocabularyHierarchyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SectorZoneOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -7411,6 +9155,108 @@ export namespace Prisma {
     created_by?: SortOrder
   }
 
+  export type UuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type SectorZoneNullableScalarRelationFilter = {
+    is?: SectorZoneWhereInput | null
+    isNot?: SectorZoneWhereInput | null
+  }
+
+  export type SectorZoneTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type SectorZoneCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    type_entite_id?: SortOrder
+    parent_id?: SortOrder
+    path?: SortOrder
+    responsable_user_id?: SortOrder
+    statut?: SortOrder
+    description?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type SectorZoneAvgOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type SectorZoneMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    type_entite_id?: SortOrder
+    parent_id?: SortOrder
+    path?: SortOrder
+    responsable_user_id?: SortOrder
+    statut?: SortOrder
+    description?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type SectorZoneMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    type_entite_id?: SortOrder
+    parent_id?: SortOrder
+    path?: SortOrder
+    responsable_user_id?: SortOrder
+    statut?: SortOrder
+    description?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type SectorZoneSumOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type UuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    mode?: QueryMode
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -7509,6 +9355,13 @@ export namespace Prisma {
     connect?: VocabularyHierarchyWhereUniqueInput | VocabularyHierarchyWhereUniqueInput[]
   }
 
+  export type SectorZoneCreateNestedManyWithoutType_entiteInput = {
+    create?: XOR<SectorZoneCreateWithoutType_entiteInput, SectorZoneUncheckedCreateWithoutType_entiteInput> | SectorZoneCreateWithoutType_entiteInput[] | SectorZoneUncheckedCreateWithoutType_entiteInput[]
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutType_entiteInput | SectorZoneCreateOrConnectWithoutType_entiteInput[]
+    createMany?: SectorZoneCreateManyType_entiteInputEnvelope
+    connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+  }
+
   export type VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput = {
     create?: XOR<VocabularyHierarchyCreateWithoutParentInput, VocabularyHierarchyUncheckedCreateWithoutParentInput> | VocabularyHierarchyCreateWithoutParentInput[] | VocabularyHierarchyUncheckedCreateWithoutParentInput[]
     connectOrCreate?: VocabularyHierarchyCreateOrConnectWithoutParentInput | VocabularyHierarchyCreateOrConnectWithoutParentInput[]
@@ -7521,6 +9374,13 @@ export namespace Prisma {
     connectOrCreate?: VocabularyHierarchyCreateOrConnectWithoutChildInput | VocabularyHierarchyCreateOrConnectWithoutChildInput[]
     createMany?: VocabularyHierarchyCreateManyChildInputEnvelope
     connect?: VocabularyHierarchyWhereUniqueInput | VocabularyHierarchyWhereUniqueInput[]
+  }
+
+  export type SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput = {
+    create?: XOR<SectorZoneCreateWithoutType_entiteInput, SectorZoneUncheckedCreateWithoutType_entiteInput> | SectorZoneCreateWithoutType_entiteInput[] | SectorZoneUncheckedCreateWithoutType_entiteInput[]
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutType_entiteInput | SectorZoneCreateOrConnectWithoutType_entiteInput[]
+    createMany?: SectorZoneCreateManyType_entiteInputEnvelope
+    connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
   }
 
   export type EnumActiveStatusFieldUpdateOperationsInput = {
@@ -7563,6 +9423,20 @@ export namespace Prisma {
     deleteMany?: VocabularyHierarchyScalarWhereInput | VocabularyHierarchyScalarWhereInput[]
   }
 
+  export type SectorZoneUpdateManyWithoutType_entiteNestedInput = {
+    create?: XOR<SectorZoneCreateWithoutType_entiteInput, SectorZoneUncheckedCreateWithoutType_entiteInput> | SectorZoneCreateWithoutType_entiteInput[] | SectorZoneUncheckedCreateWithoutType_entiteInput[]
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutType_entiteInput | SectorZoneCreateOrConnectWithoutType_entiteInput[]
+    upsert?: SectorZoneUpsertWithWhereUniqueWithoutType_entiteInput | SectorZoneUpsertWithWhereUniqueWithoutType_entiteInput[]
+    createMany?: SectorZoneCreateManyType_entiteInputEnvelope
+    set?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    disconnect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    delete?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    update?: SectorZoneUpdateWithWhereUniqueWithoutType_entiteInput | SectorZoneUpdateWithWhereUniqueWithoutType_entiteInput[]
+    updateMany?: SectorZoneUpdateManyWithWhereWithoutType_entiteInput | SectorZoneUpdateManyWithWhereWithoutType_entiteInput[]
+    deleteMany?: SectorZoneScalarWhereInput | SectorZoneScalarWhereInput[]
+  }
+
   export type VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput = {
     create?: XOR<VocabularyHierarchyCreateWithoutParentInput, VocabularyHierarchyUncheckedCreateWithoutParentInput> | VocabularyHierarchyCreateWithoutParentInput[] | VocabularyHierarchyUncheckedCreateWithoutParentInput[]
     connectOrCreate?: VocabularyHierarchyCreateOrConnectWithoutParentInput | VocabularyHierarchyCreateOrConnectWithoutParentInput[]
@@ -7591,6 +9465,20 @@ export namespace Prisma {
     deleteMany?: VocabularyHierarchyScalarWhereInput | VocabularyHierarchyScalarWhereInput[]
   }
 
+  export type SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput = {
+    create?: XOR<SectorZoneCreateWithoutType_entiteInput, SectorZoneUncheckedCreateWithoutType_entiteInput> | SectorZoneCreateWithoutType_entiteInput[] | SectorZoneUncheckedCreateWithoutType_entiteInput[]
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutType_entiteInput | SectorZoneCreateOrConnectWithoutType_entiteInput[]
+    upsert?: SectorZoneUpsertWithWhereUniqueWithoutType_entiteInput | SectorZoneUpsertWithWhereUniqueWithoutType_entiteInput[]
+    createMany?: SectorZoneCreateManyType_entiteInputEnvelope
+    set?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    disconnect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    delete?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    update?: SectorZoneUpdateWithWhereUniqueWithoutType_entiteInput | SectorZoneUpdateWithWhereUniqueWithoutType_entiteInput[]
+    updateMany?: SectorZoneUpdateManyWithWhereWithoutType_entiteInput | SectorZoneUpdateManyWithWhereWithoutType_entiteInput[]
+    deleteMany?: SectorZoneScalarWhereInput | SectorZoneScalarWhereInput[]
+  }
+
   export type VocabularyCreateNestedOneWithoutChild_linksInput = {
     create?: XOR<VocabularyCreateWithoutChild_linksInput, VocabularyUncheckedCreateWithoutChild_linksInput>
     connectOrCreate?: VocabularyCreateOrConnectWithoutChild_linksInput
@@ -7617,6 +9505,78 @@ export namespace Prisma {
     upsert?: VocabularyUpsertWithoutParent_linksInput
     connect?: VocabularyWhereUniqueInput
     update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutParent_linksInput, VocabularyUpdateWithoutParent_linksInput>, VocabularyUncheckedUpdateWithoutParent_linksInput>
+  }
+
+  export type VocabularyCreateNestedOneWithoutSectorsInput = {
+    create?: XOR<VocabularyCreateWithoutSectorsInput, VocabularyUncheckedCreateWithoutSectorsInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutSectorsInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type SectorZoneCreateNestedOneWithoutChildrenInput = {
+    create?: XOR<SectorZoneCreateWithoutChildrenInput, SectorZoneUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutChildrenInput
+    connect?: SectorZoneWhereUniqueInput
+  }
+
+  export type SectorZoneCreateNestedManyWithoutParentInput = {
+    create?: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput> | SectorZoneCreateWithoutParentInput[] | SectorZoneUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutParentInput | SectorZoneCreateOrConnectWithoutParentInput[]
+    createMany?: SectorZoneCreateManyParentInputEnvelope
+    connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+  }
+
+  export type SectorZoneUncheckedCreateNestedManyWithoutParentInput = {
+    create?: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput> | SectorZoneCreateWithoutParentInput[] | SectorZoneUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutParentInput | SectorZoneCreateOrConnectWithoutParentInput[]
+    createMany?: SectorZoneCreateManyParentInputEnvelope
+    connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+  }
+
+  export type VocabularyUpdateOneRequiredWithoutSectorsNestedInput = {
+    create?: XOR<VocabularyCreateWithoutSectorsInput, VocabularyUncheckedCreateWithoutSectorsInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutSectorsInput
+    upsert?: VocabularyUpsertWithoutSectorsInput
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutSectorsInput, VocabularyUpdateWithoutSectorsInput>, VocabularyUncheckedUpdateWithoutSectorsInput>
+  }
+
+  export type SectorZoneUpdateOneWithoutChildrenNestedInput = {
+    create?: XOR<SectorZoneCreateWithoutChildrenInput, SectorZoneUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutChildrenInput
+    upsert?: SectorZoneUpsertWithoutChildrenInput
+    disconnect?: SectorZoneWhereInput | boolean
+    delete?: SectorZoneWhereInput | boolean
+    connect?: SectorZoneWhereUniqueInput
+    update?: XOR<XOR<SectorZoneUpdateToOneWithWhereWithoutChildrenInput, SectorZoneUpdateWithoutChildrenInput>, SectorZoneUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type SectorZoneUpdateManyWithoutParentNestedInput = {
+    create?: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput> | SectorZoneCreateWithoutParentInput[] | SectorZoneUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutParentInput | SectorZoneCreateOrConnectWithoutParentInput[]
+    upsert?: SectorZoneUpsertWithWhereUniqueWithoutParentInput | SectorZoneUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: SectorZoneCreateManyParentInputEnvelope
+    set?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    disconnect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    delete?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    update?: SectorZoneUpdateWithWhereUniqueWithoutParentInput | SectorZoneUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: SectorZoneUpdateManyWithWhereWithoutParentInput | SectorZoneUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: SectorZoneScalarWhereInput | SectorZoneScalarWhereInput[]
+  }
+
+  export type SectorZoneUncheckedUpdateManyWithoutParentNestedInput = {
+    create?: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput> | SectorZoneCreateWithoutParentInput[] | SectorZoneUncheckedCreateWithoutParentInput[]
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutParentInput | SectorZoneCreateOrConnectWithoutParentInput[]
+    upsert?: SectorZoneUpsertWithWhereUniqueWithoutParentInput | SectorZoneUpsertWithWhereUniqueWithoutParentInput[]
+    createMany?: SectorZoneCreateManyParentInputEnvelope
+    set?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    disconnect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    delete?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+    update?: SectorZoneUpdateWithWhereUniqueWithoutParentInput | SectorZoneUpdateWithWhereUniqueWithoutParentInput[]
+    updateMany?: SectorZoneUpdateManyWithWhereWithoutParentInput | SectorZoneUpdateManyWithWhereWithoutParentInput[]
+    deleteMany?: SectorZoneScalarWhereInput | SectorZoneScalarWhereInput[]
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -7854,6 +9814,31 @@ export namespace Prisma {
     _max?: NestedEnumActiveStatusFilter<$PrismaModel>
   }
 
+  export type NestedUuidNullableFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableFilter<$PrismaModel> | string | null
+  }
+
+  export type NestedUuidNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: string | StringFieldRefInput<$PrismaModel> | null
+    in?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    notIn?: string[] | ListStringFieldRefInput<$PrismaModel> | null
+    lt?: string | StringFieldRefInput<$PrismaModel>
+    lte?: string | StringFieldRefInput<$PrismaModel>
+    gt?: string | StringFieldRefInput<$PrismaModel>
+    gte?: string | StringFieldRefInput<$PrismaModel>
+    not?: NestedUuidNullableWithAggregatesFilter<$PrismaModel> | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedStringNullableFilter<$PrismaModel>
+    _max?: NestedStringNullableFilter<$PrismaModel>
+  }
+
   export type VocabularyCreateWithoutVocabulary_typeInput = {
     id?: string
     tenant_id: string
@@ -7869,6 +9854,7 @@ export namespace Prisma {
     version_lock?: number
     child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
     parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
   }
 
   export type VocabularyUncheckedCreateWithoutVocabulary_typeInput = {
@@ -7886,6 +9872,7 @@ export namespace Prisma {
     version_lock?: number
     child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
     parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
   }
 
   export type VocabularyCreateOrConnectWithoutVocabulary_typeInput = {
@@ -8020,6 +10007,54 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SectorZoneCreateWithoutType_entiteInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    parent?: SectorZoneCreateNestedOneWithoutChildrenInput
+    children?: SectorZoneCreateNestedManyWithoutParentInput
+  }
+
+  export type SectorZoneUncheckedCreateWithoutType_entiteInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    parent_id?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type SectorZoneCreateOrConnectWithoutType_entiteInput = {
+    where: SectorZoneWhereUniqueInput
+    create: XOR<SectorZoneCreateWithoutType_entiteInput, SectorZoneUncheckedCreateWithoutType_entiteInput>
+  }
+
+  export type SectorZoneCreateManyType_entiteInputEnvelope = {
+    data: SectorZoneCreateManyType_entiteInput | SectorZoneCreateManyType_entiteInput[]
+    skipDuplicates?: boolean
+  }
+
   export type VocabularyTypeUpsertWithoutVocabulariesInput = {
     update: XOR<VocabularyTypeUpdateWithoutVocabulariesInput, VocabularyTypeUncheckedUpdateWithoutVocabulariesInput>
     create: XOR<VocabularyTypeCreateWithoutVocabulariesInput, VocabularyTypeUncheckedCreateWithoutVocabulariesInput>
@@ -8105,6 +10140,44 @@ export namespace Prisma {
     data: XOR<VocabularyHierarchyUpdateManyMutationInput, VocabularyHierarchyUncheckedUpdateManyWithoutChildInput>
   }
 
+  export type SectorZoneUpsertWithWhereUniqueWithoutType_entiteInput = {
+    where: SectorZoneWhereUniqueInput
+    update: XOR<SectorZoneUpdateWithoutType_entiteInput, SectorZoneUncheckedUpdateWithoutType_entiteInput>
+    create: XOR<SectorZoneCreateWithoutType_entiteInput, SectorZoneUncheckedCreateWithoutType_entiteInput>
+  }
+
+  export type SectorZoneUpdateWithWhereUniqueWithoutType_entiteInput = {
+    where: SectorZoneWhereUniqueInput
+    data: XOR<SectorZoneUpdateWithoutType_entiteInput, SectorZoneUncheckedUpdateWithoutType_entiteInput>
+  }
+
+  export type SectorZoneUpdateManyWithWhereWithoutType_entiteInput = {
+    where: SectorZoneScalarWhereInput
+    data: XOR<SectorZoneUpdateManyMutationInput, SectorZoneUncheckedUpdateManyWithoutType_entiteInput>
+  }
+
+  export type SectorZoneScalarWhereInput = {
+    AND?: SectorZoneScalarWhereInput | SectorZoneScalarWhereInput[]
+    OR?: SectorZoneScalarWhereInput[]
+    NOT?: SectorZoneScalarWhereInput | SectorZoneScalarWhereInput[]
+    id?: UuidFilter<"SectorZone"> | string
+    tenant_id?: UuidFilter<"SectorZone"> | string
+    code?: StringFilter<"SectorZone"> | string
+    libelle_fr?: StringFilter<"SectorZone"> | string
+    libelle_ar?: StringNullableFilter<"SectorZone"> | string | null
+    type_entite_id?: UuidFilter<"SectorZone"> | string
+    parent_id?: UuidNullableFilter<"SectorZone"> | string | null
+    path?: StringFilter<"SectorZone"> | string
+    responsable_user_id?: UuidNullableFilter<"SectorZone"> | string | null
+    statut?: EnumActiveStatusFilter<"SectorZone"> | $Enums.ActiveStatus
+    description?: StringNullableFilter<"SectorZone"> | string | null
+    created_at?: DateTimeFilter<"SectorZone"> | Date | string
+    created_by?: UuidFilter<"SectorZone"> | string
+    updated_at?: DateTimeFilter<"SectorZone"> | Date | string
+    updated_by?: UuidFilter<"SectorZone"> | string
+    version_lock?: IntFilter<"SectorZone"> | number
+  }
+
   export type VocabularyCreateWithoutChild_linksInput = {
     id?: string
     tenant_id: string
@@ -8120,6 +10193,7 @@ export namespace Prisma {
     version_lock?: number
     vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
     parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
   }
 
   export type VocabularyUncheckedCreateWithoutChild_linksInput = {
@@ -8137,6 +10211,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
   }
 
   export type VocabularyCreateOrConnectWithoutChild_linksInput = {
@@ -8159,6 +10234,7 @@ export namespace Prisma {
     version_lock?: number
     vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
     child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
   }
 
   export type VocabularyUncheckedCreateWithoutParent_linksInput = {
@@ -8176,6 +10252,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
   }
 
   export type VocabularyCreateOrConnectWithoutParent_linksInput = {
@@ -8209,6 +10286,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
     parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutChild_linksInput = {
@@ -8226,6 +10304,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
   }
 
   export type VocabularyUpsertWithoutParent_linksInput = {
@@ -8254,6 +10333,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
     child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutParent_linksInput = {
@@ -8271,6 +10351,251 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+  }
+
+  export type VocabularyCreateWithoutSectorsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutSectorsInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutSectorsInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutSectorsInput, VocabularyUncheckedCreateWithoutSectorsInput>
+  }
+
+  export type SectorZoneCreateWithoutChildrenInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    type_entite: VocabularyCreateNestedOneWithoutSectorsInput
+    parent?: SectorZoneCreateNestedOneWithoutChildrenInput
+  }
+
+  export type SectorZoneUncheckedCreateWithoutChildrenInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    type_entite_id: string
+    parent_id?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SectorZoneCreateOrConnectWithoutChildrenInput = {
+    where: SectorZoneWhereUniqueInput
+    create: XOR<SectorZoneCreateWithoutChildrenInput, SectorZoneUncheckedCreateWithoutChildrenInput>
+  }
+
+  export type SectorZoneCreateWithoutParentInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    type_entite: VocabularyCreateNestedOneWithoutSectorsInput
+    children?: SectorZoneCreateNestedManyWithoutParentInput
+  }
+
+  export type SectorZoneUncheckedCreateWithoutParentInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    type_entite_id: string
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type SectorZoneCreateOrConnectWithoutParentInput = {
+    where: SectorZoneWhereUniqueInput
+    create: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput>
+  }
+
+  export type SectorZoneCreateManyParentInputEnvelope = {
+    data: SectorZoneCreateManyParentInput | SectorZoneCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type VocabularyUpsertWithoutSectorsInput = {
+    update: XOR<VocabularyUpdateWithoutSectorsInput, VocabularyUncheckedUpdateWithoutSectorsInput>
+    create: XOR<VocabularyCreateWithoutSectorsInput, VocabularyUncheckedCreateWithoutSectorsInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutSectorsInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutSectorsInput, VocabularyUncheckedUpdateWithoutSectorsInput>
+  }
+
+  export type VocabularyUpdateWithoutSectorsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutSectorsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+  }
+
+  export type SectorZoneUpsertWithoutChildrenInput = {
+    update: XOR<SectorZoneUpdateWithoutChildrenInput, SectorZoneUncheckedUpdateWithoutChildrenInput>
+    create: XOR<SectorZoneCreateWithoutChildrenInput, SectorZoneUncheckedCreateWithoutChildrenInput>
+    where?: SectorZoneWhereInput
+  }
+
+  export type SectorZoneUpdateToOneWithWhereWithoutChildrenInput = {
+    where?: SectorZoneWhereInput
+    data: XOR<SectorZoneUpdateWithoutChildrenInput, SectorZoneUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type SectorZoneUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
+    parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
+  }
+
+  export type SectorZoneUncheckedUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    type_entite_id?: StringFieldUpdateOperationsInput | string
+    parent_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SectorZoneUpsertWithWhereUniqueWithoutParentInput = {
+    where: SectorZoneWhereUniqueInput
+    update: XOR<SectorZoneUpdateWithoutParentInput, SectorZoneUncheckedUpdateWithoutParentInput>
+    create: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput>
+  }
+
+  export type SectorZoneUpdateWithWhereUniqueWithoutParentInput = {
+    where: SectorZoneWhereUniqueInput
+    data: XOR<SectorZoneUpdateWithoutParentInput, SectorZoneUncheckedUpdateWithoutParentInput>
+  }
+
+  export type SectorZoneUpdateManyWithWhereWithoutParentInput = {
+    where: SectorZoneScalarWhereInput
+    data: XOR<SectorZoneUpdateManyMutationInput, SectorZoneUncheckedUpdateManyWithoutParentInput>
   }
 
   export type VocabularyCreateManyVocabulary_typeInput = {
@@ -8303,6 +10628,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
     parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutVocabulary_typeInput = {
@@ -8320,6 +10646,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
     parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
   }
 
   export type VocabularyUncheckedUpdateManyWithoutVocabulary_typeInput = {
@@ -8351,6 +10678,24 @@ export namespace Prisma {
     parent_vocabulaire_id: string
     created_at?: Date | string
     created_by: string
+  }
+
+  export type SectorZoneCreateManyType_entiteInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    parent_id?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
   }
 
   export type VocabularyHierarchyUpdateWithoutParentInput = {
@@ -8399,6 +10744,136 @@ export namespace Prisma {
     parent_vocabulaire_id?: StringFieldUpdateOperationsInput | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type SectorZoneUpdateWithoutType_entiteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
+    children?: SectorZoneUpdateManyWithoutParentNestedInput
+  }
+
+  export type SectorZoneUncheckedUpdateWithoutType_entiteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    parent_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
+  }
+
+  export type SectorZoneUncheckedUpdateManyWithoutType_entiteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    parent_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SectorZoneCreateManyParentInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    type_entite_id: string
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SectorZoneUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
+    children?: SectorZoneUpdateManyWithoutParentNestedInput
+  }
+
+  export type SectorZoneUncheckedUpdateWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    type_entite_id?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
+  }
+
+  export type SectorZoneUncheckedUpdateManyWithoutParentInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    type_entite_id?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
   }
 
 

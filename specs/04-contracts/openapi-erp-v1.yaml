@@ -853,11 +853,12 @@ paths:
         - referentials:read
         - sectors:manage
       parameters:
-        - name: type_entite
+        - name: type_entite_id
           in: query
+          description: Identifiant UUID d'un vocabulaire du TypeVocabulaire TYPE_ENTITE du tenant courant
           schema:
             type: string
-            enum: [DIRECTION_CENTRALE, DIRECTION_REGIONALE, ZONE, SECTEUR]
+            format: uuid
         - name: statut
           in: query
           schema:
@@ -1526,7 +1527,7 @@ paths:
           schema:
             type: string
             format: uuid
-        - name: direction_regionale_id
+        - name: secteur_zone_id
           in: query
           schema:
             type: string
@@ -2842,7 +2843,7 @@ components:
 
     SectorZone:
       type: object
-      required: [id, tenant_id, code, libelle_fr, type_entite, gouvernorat, statut, version_lock]
+      required: [id, tenant_id, code, libelle_fr, type_entite_id, path, statut, version_lock]
       properties:
         id:
           type: string
@@ -2856,14 +2857,32 @@ components:
           type: string
         libelle_ar:
           type: [string, 'null']
+        type_entite_id:
+          type: string
+          format: uuid
+          description: Référence vers ref_vocabulaire(id) appartenant au TypeVocabulaire TYPE_ENTITE du tenant courant
         type_entite:
-          type: string
-          enum: [DIRECTION_CENTRALE, DIRECTION_REGIONALE, ZONE, SECTEUR]
-        gouvernorat:
-          type: string
+          type: object
+          readOnly: true
+          description: Résumé en lecture seule du vocabulaire TYPE_ENTITE associé
+          required: [id, code, libelle_fr]
+          properties:
+            id:
+              type: string
+              format: uuid
+            code:
+              type: string
+            libelle_fr:
+              type: string
+            libelle_ar:
+              type: [string, 'null']
         parent_id:
           type: [string, 'null']
           format: uuid
+        path:
+          type: string
+          readOnly: true
+          description: Chemin matérialisé technique basé sur les UUID immuables (ex. /<id_racine>/<id_parent>/<id_courant>/), maintenu automatiquement côté serveur
         responsable_user_id:
           type: [string, 'null']
           format: uuid
@@ -2889,7 +2908,7 @@ components:
     CreateSectorZoneRequest:
       type: object
       additionalProperties: false
-      required: [code, libelle_fr, type_entite, gouvernorat]
+      required: [code, libelle_fr, type_entite_id]
       properties:
         code:
           type: string
@@ -2901,12 +2920,10 @@ components:
         libelle_ar:
           type: [string, 'null']
           maxLength: 120
-        type_entite:
+        type_entite_id:
           type: string
-          enum: [DIRECTION_CENTRALE, DIRECTION_REGIONALE, ZONE, SECTEUR]
-        gouvernorat:
-          type: string
-          maxLength: 60
+          format: uuid
+          description: UUID d'un vocabulaire appartenant au TypeVocabulaire TYPE_ENTITE du tenant courant
         parent_id:
           type: [string, 'null']
           format: uuid
@@ -2929,11 +2946,10 @@ components:
           maxLength: 120
         libelle_ar:
           type: [string, 'null']
-        type_entite:
+        type_entite_id:
           type: string
-          enum: [DIRECTION_CENTRALE, DIRECTION_REGIONALE, ZONE, SECTEUR]
-        gouvernorat:
-          type: string
+          format: uuid
+          description: UUID d'un vocabulaire appartenant au TypeVocabulaire TYPE_ENTITE du tenant courant
         parent_id:
           type: [string, 'null']
           format: uuid
@@ -3366,7 +3382,7 @@ components:
 
     Customer:
       type: object
-      required: [id, tenant_id, code_client, raison_sociale, type_client, matricule_fiscal, email_facturation, telephone, adresse, categorie_client_id, niveau_risque, direction_regionale_id, commercial_user_id, encours_autorise_tnd, encours_consomme_tnd, exonere_tva, fodec_exempt, stamp_duty_exempt, statut, version_lock]
+      required: [id, tenant_id, code_client, raison_sociale, type_client, matricule_fiscal, email_facturation, telephone, adresse, categorie_client_id, niveau_risque, secteur_zone_id, commercial_user_id, encours_autorise_tnd, encours_consomme_tnd, exonere_tva, fodec_exempt, stamp_duty_exempt, statut, version_lock]
       properties:
         id:
           type: string
@@ -3398,7 +3414,7 @@ components:
         niveau_risque:
           type: string
           enum: [SOLVABLE, MOYENNEMENT_SOLVABLE, A_RISQUE, PONCTUEL]
-        direction_regionale_id:
+        secteur_zone_id:
           type: string
           format: uuid
         commercial_user_id:
@@ -3436,7 +3452,7 @@ components:
     CreateCustomerRequest:
       type: object
       additionalProperties: false
-      required: [raison_sociale, type_client, matricule_fiscal, email_facturation, telephone, adresse, categorie_client_id, direction_regionale_id, commercial_user_id]
+      required: [raison_sociale, type_client, matricule_fiscal, email_facturation, telephone, adresse, categorie_client_id, secteur_zone_id, commercial_user_id]
       properties:
         code_client:
           type: string
@@ -3462,7 +3478,7 @@ components:
         niveau_risque:
           type: string
           enum: [SOLVABLE, MOYENNEMENT_SOLVABLE, A_RISQUE, PONCTUEL]
-        direction_regionale_id:
+        secteur_zone_id:
           type: string
           format: uuid
         commercial_user_id:
@@ -3519,7 +3535,7 @@ components:
         niveau_risque:
           type: string
           enum: [SOLVABLE, MOYENNEMENT_SOLVABLE, A_RISQUE, PONCTUEL]
-        direction_regionale_id:
+        secteur_zone_id:
           type: string
           format: uuid
         commercial_user_id:

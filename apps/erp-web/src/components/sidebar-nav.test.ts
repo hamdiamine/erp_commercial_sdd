@@ -37,7 +37,7 @@ describe("sidebar-nav RBAC filtering & active group resolution", () => {
     expect(groups[0]?.children.map((c) => c.to)).toEqual(["/referentials/vocabularies"]);
   });
 
-  it("grants both Settings items when user has referentials:read", () => {
+  it("grants all Settings items when user has referentials:read", () => {
     const visible = filterNavEntriesByPermissions(
       SIDEBAR_NAV_ENTRIES,
       new Set(["referentials:read"])
@@ -47,7 +47,8 @@ describe("sidebar-nav RBAC filtering & active group resolution", () => {
     );
     expect(settingsGroup?.children.map((c) => c.to)).toEqual([
       "/referentials/parameters",
-      "/referentials/vocabularies"
+      "/referentials/vocabularies",
+      "/referentials/sectors"
     ]);
   });
 
@@ -60,7 +61,8 @@ describe("sidebar-nav RBAC filtering & active group resolution", () => {
         "users:manage",
         "roles:manage",
         "parameters:manage",
-        "vocabularies:manage"
+        "vocabularies:manage",
+        "sectors:manage"
       ])
     );
     const groups = visible.filter((entry): entry is NavGroupItem => entry.kind === "group");
@@ -72,7 +74,8 @@ describe("sidebar-nav RBAC filtering & active group resolution", () => {
     ]);
     expect(groups[1]?.children.map((c) => c.to)).toEqual([
       "/referentials/parameters",
-      "/referentials/vocabularies"
+      "/referentials/vocabularies",
+      "/referentials/sectors"
     ]);
   });
 

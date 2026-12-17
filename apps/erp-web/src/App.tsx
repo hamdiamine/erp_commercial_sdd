@@ -13,6 +13,7 @@ import { CompanySettingsPage } from "./pages/company-settings-page.js";
 import { HomePage } from "./pages/home-page.js";
 import { LoginPage } from "./pages/login-page.js";
 import { ParametersPage } from "./pages/referentials/parameters-page.js";
+import { SectorsPage } from "./pages/referentials/sectors-page.js";
 import { VocabulariesPage } from "./pages/referentials/vocabularies-page.js";
 import { RolesPage } from "./pages/roles-page.js";
 import { UsersPage } from "./pages/users-page.js";
@@ -92,6 +93,14 @@ export function App() {
                   element={
                     <ProtectedRoute anyOf={["referentials:read", "vocabularies:manage"]}>
                       <VocabulariesPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/sectors"
+                  element={
+                    <ProtectedRoute anyOf={["referentials:read", "sectors:manage"]}>
+                      <SectorsPage />
                     </ProtectedRoute>
                   }
                 />

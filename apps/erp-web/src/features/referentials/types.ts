@@ -95,3 +95,60 @@ export interface DissociateVocabularyChildInput {
   parentId: string;
   childId: string;
 }
+
+export interface SectorEntityTypeSummary {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+}
+
+export interface SectorZone {
+  id: string;
+  tenant_id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  type_entite_id: string;
+  type_entite: SectorEntityTypeSummary;
+  parent_id: string | null;
+  path: string;
+  responsable_user_id: string | null;
+  statut: ActiveStatus;
+  description: string | null;
+  children_count: number;
+  is_code_immutable: boolean;
+  version_lock: number;
+}
+
+export interface SectorZoneTreeNode extends SectorZone {
+  children: SectorZoneTreeNode[];
+}
+
+export interface CreateSectorZoneInput {
+  code: string;
+  libelle_fr: string;
+  libelle_ar?: string | null;
+  type_entite_id: string;
+  parent_id?: string | null;
+  responsable_user_id?: string | null;
+  description?: string | null;
+}
+
+export interface UpdateSectorZoneInput {
+  id: string;
+  code?: string;
+  libelle_fr?: string;
+  libelle_ar?: string | null;
+  type_entite_id?: string;
+  parent_id?: string | null;
+  responsable_user_id?: string | null;
+  description?: string | null;
+  version_lock?: number;
+}
+
+export interface UpdateSectorZoneStatusInput {
+  id: string;
+  statut: ActiveStatus;
+  version_lock?: number;
+}

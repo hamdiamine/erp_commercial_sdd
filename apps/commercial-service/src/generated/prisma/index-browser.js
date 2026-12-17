@@ -179,6 +179,25 @@ exports.Prisma.VocabularyHierarchyScalarFieldEnum = {
   created_by: 'created_by'
 };
 
+exports.Prisma.SectorZoneScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  type_entite_id: 'type_entite_id',
+  parent_id: 'parent_id',
+  path: 'path',
+  responsable_user_id: 'responsable_user_id',
+  statut: 'statut',
+  description: 'description',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -210,7 +229,8 @@ exports.Prisma.ModelName = {
   GeneralParameter: 'GeneralParameter',
   VocabularyType: 'VocabularyType',
   Vocabulary: 'Vocabulary',
-  VocabularyHierarchy: 'VocabularyHierarchy'
+  VocabularyHierarchy: 'VocabularyHierarchy',
+  SectorZone: 'SectorZone'
 };
 
 /**

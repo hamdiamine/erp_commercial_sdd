@@ -25,6 +25,10 @@
     "ERR-VOC-CYCLE": "Référence circulaire détectée : impossible d'associer un vocabulaire à lui-même ou à l'un de ses ancêtres.",
     "ERR-VOC-LINK-DUPLICATE": "Un ou plusieurs vocabulaires sélectionnés sont déjà associés comme fils de cet élément.",
     "ERR-VOC-HAS-ACTIVE-CHILDREN": "Impossible de désactiver cet élément car il possède encore des fils actifs associés.",
+    "ERR-SEC-001": "Ce code de secteur existe déjà dans votre société.",
+    "ERR-SEC-002": "Référence circulaire détectée : impossible de rattacher une entité à elle-même ou à l'un de ses descendants.",
+    "ERR-SEC-INVALID-TYPE": "Le type d'entité sélectionné est invalide ou inactif dans le vocabulaire TYPE_ENTITE.",
+    "ERR-SEC-CODE-IMMUTABLE": "Le code de cette entité est verrouillé car elle est déjà référencée.",
     "ERR-TREE-MAX-DEPTH": "La profondeur maximale de hiérarchie (10 niveaux) est dépassée.",
     "NETWORK": "Impossible de joindre le serveur. Vérifiez votre connexion.",
     "UNKNOWN": "Une erreur inattendue s'est produite."

@@ -140,13 +140,19 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/vocabulary-types$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "vocabularies:manage"] },
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "vocabularies:manage", "sectors:manage"]
+    },
     target: "commercial"
   },
   {
     method: "GET",
     pattern: /^\/api\/referentials\/vocabularies$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "vocabularies:manage"] },
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "vocabularies:manage", "sectors:manage"]
+    },
     target: "commercial"
   },
   {
@@ -189,6 +195,46 @@ const ROUTE_RULES: readonly RouteRule[] = [
     method: "DELETE",
     pattern: new RegExp(`^/api/referentials/vocabularies/${UUID_SEG}/children/${UUID_SEG}$`),
     access: { kind: "permissions", anyOf: ["vocabularies:manage"] },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Referentials Lot 2 (Sectors & Regional Directions)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/sectors$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "sectors:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/sectors\/tree$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "sectors:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/sectors/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "sectors:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/sectors$/,
+    access: { kind: "permissions", anyOf: ["sectors:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/sectors/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["sectors:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/sectors/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["sectors:manage"] },
     target: "commercial"
   }
 ];

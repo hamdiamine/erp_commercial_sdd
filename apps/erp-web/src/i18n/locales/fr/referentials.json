@@ -169,5 +169,67 @@
       "childrenLinked": "Fils associés avec succès.",
       "childUnlinked": "Lien hiérarchique dissocié (le vocabulaire fils a été conservé)."
     }
+  },
+  "sectors": {
+    "title": "Secteurs, Zones & Directions Régionales",
+    "subtitle": "Structurez librement la hiérarchie géographique et commerciale de votre société à partir des types d'entités définis dans Vocabulaires.",
+    "treeTitle": "Arborescence hiérarchique",
+    "newRootButton": "+ Nouvelle entité racine",
+    "addChildButton": "+ Enfant",
+    "searchPlaceholder": "Rechercher par code ou libellé...",
+    "allTypes": "Tous les types",
+    "allStatuses": "Tous les statuts",
+    "expandAll": "Tout déplier",
+    "collapseAll": "Tout replier",
+    "emptyTitle": "Aucun secteur configuré",
+    "emptyDescription": "Aucune entité géographique ne correspond à vos filtres ou n'a encore été créée.",
+    "selectPromptTitle": "Sélectionnez une entité",
+    "selectPromptDescription": "Cliquez sur un nœud dans l'arborescence pour consulter ou modifier ses détails, ou créez une nouvelle entité.",
+    "createRootTitle": "Nouvelle entité racine",
+    "createChildTitle": "Nouvel enfant sous {{code}}",
+    "editTitle": "Détails de l'entité — {{code}}",
+    "readOnlyNotice": "Vous consultez ce référentiel en lecture seule.",
+    "codeImmutableHint": "Ce code est verrouillé car cette entité est déjà référencée.",
+    "noParentOption": "Aucun parent (entité racine)",
+    "noResponsableOption": "Aucun responsable assigné",
+    "typeEntitePlaceholder": "Sélectionner un type d'entité...",
+    "noEntityTypesHint": "Aucun type actif trouvé dans le vocabulaire TYPE_ENTITE.",
+    "status": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif"
+    },
+    "fields": {
+      "code": "Code",
+      "codePlaceholder": "Ex. DR-TUN",
+      "typeEntite": "Type d'entité",
+      "libelleFr": "Libellé (FR)",
+      "libelleFrPlaceholder": "Ex. Direction Régionale Tunis",
+      "libelleAr": "Libellé (AR)",
+      "libelleArPlaceholder": "مثال: الإدارة الجهوية تونس",
+      "parentId": "Entité parente",
+      "responsableUserId": "Responsable",
+      "responsableUuidPlaceholder": "UUID du responsable (optionnel)",
+      "description": "Description",
+      "descriptionPlaceholder": "Notes ou périmètre géographique de l'entité...",
+      "statut": "Statut"
+    },
+    "actions": {
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "statusDialog": {
+      "activateTitle": "Activer cette entité ?",
+      "deactivateTitle": "Désactiver cette entité ?",
+      "activateDescription": "L'entité {{code}} redeviendra disponible pour les nouvelles affectations.",
+      "deactivateDescription": "L'entité {{code}} sera désactivée (conservation historique sans suppression physique) et masquée des nouvelles saisies.",
+      "confirm": "Confirmer"
+    },
+    "toasts": {
+      "created": "Entité géographique créée avec succès.",
+      "updated": "Entité géographique mise à jour avec succès.",
+      "statusUpdated": "Statut de l'entité mis à jour."
+    }
   }
 }

@@ -27,6 +27,7 @@ export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
   { code: "referentials:read", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.read" },
   { code: "parameters:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.parametersManage" },
   { code: "vocabularies:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.vocabulariesManage" },
+  { code: "sectors:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.sectorsManage" },
   { code: "customers:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.customersManage" },
   { code: "products:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.productsManage" },
   { code: "taxes:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.taxesManage" },
