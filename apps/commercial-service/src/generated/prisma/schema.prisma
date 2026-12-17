@@ -21,6 +21,12 @@ enum GeneralParameterValueType {
   BOOLEAN
 }
 
+enum ArticleStatus {
+  ACTIF
+  INACTIF
+  OBSOLETE
+}
+
 model GeneralParameter {
   id               String                    @id @default(uuid()) @db.Uuid
   tenant_id        String                    @db.Uuid
@@ -79,10 +85,14 @@ model Vocabulary {
   updated_by          String       @db.Uuid
   version_lock        Int          @default(1)
 
-  vocabulary_type VocabularyType        @relation(fields: [type_vocabulaire_id], references: [id], onDelete: Restrict)
-  child_links     VocabularyHierarchy[] @relation("VocabularyParentLinks")
-  parent_links    VocabularyHierarchy[] @relation("VocabularyChildLinks")
-  sectors         SectorZone[]
+  vocabulary_type        VocabularyType        @relation(fields: [type_vocabulaire_id], references: [id], onDelete: Restrict)
+  child_links            VocabularyHierarchy[] @relation("VocabularyParentLinks")
+  parent_links           VocabularyHierarchy[] @relation("VocabularyChildLinks")
+  sectors                SectorZone[]
+  family_natures         ArticleFamily[]       @relation("FamilyNatureVocabulary")
+  article_types          ArticleService[]      @relation("ArticleTypeVocabulary")
+  article_units          ArticleService[]      @relation("ArticleUnitVocabulary")
+  article_index_entities ArticleService[]      @relation("ArticleIndexEntityTypeVocabulary")
 
   @@unique([tenant_id, type_vocabulaire_id, code])
   @@index([tenant_id, type_vocabulaire_id])
@@ -134,4 +144,122 @@ model SectorZone {
   @@index([tenant_id, type_entite_id])
   @@index([tenant_id, path])
   @@map("ref_secteur_zone")
+}
+
+model VatRate {
+  id           String       @id @default(uuid()) @db.Uuid
+  tenant_id    String       @db.Uuid
+  code         String       @db.VarChar(20)
+  taux         Decimal      @db.Decimal(5, 2)
+  libelle      String       @db.VarChar(120)
+  libelle_ar   String?      @db.VarChar(120)
+  statut       ActiveStatus @default(ACTIF)
+  created_at   DateTime     @default(now()) @db.Timestamptz(6)
+  created_by   String       @db.Uuid
+  updated_at   DateTime     @updatedAt @db.Timestamptz(6)
+  updated_by   String       @db.Uuid
+  version_lock Int          @default(1)
+
+  families ArticleFamily[]
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@map("ref_tva")
+}
+
+model ArticleFamily {
+  id                  String       @id @default(uuid()) @db.Uuid
+  tenant_id           String       @db.Uuid
+  code                String       @db.VarChar(20)
+  libelle_fr          String       @db.VarChar(120)
+  libelle_ar          String?      @db.VarChar(120)
+  nature_id           String       @db.Uuid
+  tva_defaut_id       String       @db.Uuid
+  compte_produit      String       @db.VarChar(20)
+  axe_analytique_code String?      @db.VarChar(30)
+  statut              ActiveStatus @default(ACTIF)
+  created_at          DateTime     @default(now()) @db.Timestamptz(6)
+  created_by          String       @db.Uuid
+  updated_at          DateTime     @updatedAt @db.Timestamptz(6)
+  updated_by          String       @db.Uuid
+  version_lock        Int          @default(1)
+
+  nature       Vocabulary         @relation("FamilyNatureVocabulary", fields: [nature_id], references: [id], onDelete: Restrict)
+  tva_defaut   VatRate            @relation(fields: [tva_defaut_id], references: [id], onDelete: Restrict)
+  sub_families ArticleSubFamily[]
+  articles     ArticleService[]
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, nature_id])
+  @@index([tenant_id, tva_defaut_id])
+  @@map("ref_famille_article")
+}
+
+model ArticleSubFamily {
+  id                     String       @id @default(uuid()) @db.Uuid
+  tenant_id              String       @db.Uuid
+  code                   String       @db.VarChar(20)
+  famille_id             String       @db.Uuid
+  parent_sous_famille_id String?      @db.Uuid
+  path                   String       @db.VarChar(1024)
+  libelle_fr             String       @db.VarChar(120)
+  libelle_ar             String?      @db.VarChar(120)
+  remise_max_pct         Decimal?     @db.Decimal(5, 2)
+  description            String?      @db.Text
+  statut                 ActiveStatus @default(ACTIF)
+  created_at             DateTime     @default(now()) @db.Timestamptz(6)
+  created_by             String       @db.Uuid
+  updated_at             DateTime     @updatedAt @db.Timestamptz(6)
+  updated_by             String       @db.Uuid
+  version_lock           Int          @default(1)
+
+  famille             ArticleFamily      @relation(fields: [famille_id], references: [id], onDelete: Restrict)
+  parent_sous_famille ArticleSubFamily?  @relation("ArticleSubFamilyHierarchy", fields: [parent_sous_famille_id], references: [id], onDelete: Restrict)
+  children            ArticleSubFamily[] @relation("ArticleSubFamilyHierarchy")
+  articles            ArticleService[]
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, famille_id])
+  @@index([tenant_id, parent_sous_famille_id])
+  @@index([tenant_id, path])
+  @@map("ref_sous_famille_article")
+}
+
+model ArticleService {
+  id                        String        @id @default(uuid()) @db.Uuid
+  tenant_id                 String        @db.Uuid
+  code                      String        @db.VarChar(30)
+  type_article_id           String        @db.Uuid
+  designation_fr            String        @db.VarChar(200)
+  designation_ar            String?       @db.VarChar(200)
+  famille_id                String        @db.Uuid
+  sous_famille_id           String        @db.Uuid
+  unite_id                  String        @db.Uuid
+  type_entite_indexation_id String?       @db.Uuid
+  soumis_fodec              Boolean       @default(false)
+  prix_verrouille_facture   Boolean       @default(true)
+  elements_lies_ids         Json          @default("[]")
+  statut                    ArticleStatus @default(ACTIF)
+  created_at                DateTime      @default(now()) @db.Timestamptz(6)
+  created_by                String        @db.Uuid
+  updated_at                DateTime      @updatedAt @db.Timestamptz(6)
+  updated_by                String        @db.Uuid
+  version_lock              Int           @default(1)
+
+  famille                ArticleFamily    @relation(fields: [famille_id], references: [id], onDelete: Restrict)
+  sous_famille           ArticleSubFamily @relation(fields: [sous_famille_id], references: [id], onDelete: Restrict)
+  type_article           Vocabulary       @relation("ArticleTypeVocabulary", fields: [type_article_id], references: [id], onDelete: Restrict)
+  unite                  Vocabulary       @relation("ArticleUnitVocabulary", fields: [unite_id], references: [id], onDelete: Restrict)
+  type_entite_indexation Vocabulary?      @relation("ArticleIndexEntityTypeVocabulary", fields: [type_entite_indexation_id], references: [id], onDelete: Restrict)
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, famille_id])
+  @@index([tenant_id, sous_famille_id])
+  @@index([tenant_id, type_article_id])
+  @@index([tenant_id, unite_id])
+  @@index([tenant_id, type_entite_indexation_id])
+  @@map("ref_article_service")
 }

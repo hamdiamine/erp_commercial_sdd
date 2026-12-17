@@ -94,6 +94,7 @@ export const referentialEntityTypeSchema = z.enum([
   "VOCABULARY_TYPE",
   "VOCABULARY",
   "SECTOR_ZONE",
+  "VAT_RATE",
   "ARTICLE_FAMILY",
   "ARTICLE_SUBFAMILY",
   "ARTICLE_SERVICE",

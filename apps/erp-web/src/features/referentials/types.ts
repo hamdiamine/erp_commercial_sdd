@@ -152,3 +152,206 @@ export interface UpdateSectorZoneStatusInput {
   statut: ActiveStatus;
   version_lock?: number;
 }
+
+// ============================================================================
+// VAT (Lot 3A — ref_tva)
+// ============================================================================
+export interface VatRate {
+  id: string;
+  tenant_id: string;
+  code: string;
+  taux: string;
+  libelle: string;
+  libelle_ar: string | null;
+  statut: ActiveStatus;
+  version_lock: number;
+}
+
+export interface CreateVatRateInput {
+  code: string;
+  taux: string;
+  libelle: string;
+  libelle_ar?: string | null;
+}
+
+export interface UpdateVatRateInput {
+  id: string;
+  code?: string;
+  taux?: string;
+  libelle?: string;
+  libelle_ar?: string | null;
+  version_lock?: number;
+}
+
+export interface UpdateVatRateStatusInput {
+  id: string;
+  statut: ActiveStatus;
+  version_lock?: number;
+}
+
+// ============================================================================
+// Catalog (Lot 3A — Families, Recursive Sub-Families, Articles without price)
+// ============================================================================
+export type ArticleStatus = "ACTIF" | "INACTIF" | "OBSOLETE";
+
+export interface CatalogVocabularySummary {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+}
+
+export interface CatalogVatSummary {
+  id: string;
+  code: string;
+  taux: string;
+  libelle: string;
+  libelle_ar: string | null;
+}
+
+export interface ArticleFamily {
+  id: string;
+  tenant_id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  nature_id: string;
+  nature: CatalogVocabularySummary;
+  tva_defaut_id: string;
+  tva_defaut: CatalogVatSummary;
+  compte_produit: string;
+  axe_analytique_code: string | null;
+  statut: ActiveStatus;
+  version_lock: number;
+}
+
+export interface ArticleSubFamily {
+  id: string;
+  tenant_id: string;
+  code: string;
+  famille_id: string;
+  parent_sous_famille_id: string | null;
+  path: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  remise_max_pct: string | null;
+  description: string | null;
+  statut: ActiveStatus;
+  version_lock: number;
+}
+
+export interface ArticleService {
+  id: string;
+  tenant_id: string;
+  code: string;
+  type_article_id: string;
+  type_article: CatalogVocabularySummary;
+  designation_fr: string;
+  designation_ar: string | null;
+  famille_id: string;
+  sous_famille_id: string;
+  unite_id: string;
+  unite: CatalogVocabularySummary;
+  type_entite_indexation_id: string | null;
+  type_entite_indexation: CatalogVocabularySummary | null;
+  soumis_fodec: boolean;
+  prix_verrouille_facture: boolean;
+  elements_lies_ids: string[];
+  statut: ArticleStatus;
+  version_lock: number;
+}
+
+export interface CatalogSubFamilyTreeNode extends ArticleSubFamily {
+  children: CatalogSubFamilyTreeNode[];
+  items: ArticleService[];
+}
+
+export interface CatalogFamilyTreeNode extends ArticleFamily {
+  sub_families: CatalogSubFamilyTreeNode[];
+}
+
+export interface CreateArticleFamilyInput {
+  code: string;
+  libelle_fr: string;
+  libelle_ar?: string | null;
+  nature_id: string;
+  tva_defaut_id: string;
+  compte_produit: string;
+  axe_analytique_code?: string | null;
+}
+
+export interface UpdateArticleFamilyInput {
+  id: string;
+  code?: string;
+  libelle_fr?: string;
+  libelle_ar?: string | null;
+  nature_id?: string;
+  tva_defaut_id?: string;
+  compte_produit?: string;
+  axe_analytique_code?: string | null;
+  version_lock?: number;
+}
+
+export interface CreateArticleSubFamilyInput {
+  code: string;
+  famille_id: string;
+  parent_sous_famille_id?: string | null;
+  libelle_fr: string;
+  libelle_ar?: string | null;
+  remise_max_pct?: string | null;
+  description?: string | null;
+}
+
+export interface UpdateArticleSubFamilyInput {
+  id: string;
+  code?: string;
+  famille_id?: string;
+  parent_sous_famille_id?: string | null;
+  libelle_fr?: string;
+  libelle_ar?: string | null;
+  remise_max_pct?: string | null;
+  description?: string | null;
+  version_lock?: number;
+}
+
+export interface CreateArticleServiceInput {
+  code: string;
+  type_article_id: string;
+  designation_fr: string;
+  designation_ar?: string | null;
+  famille_id: string;
+  sous_famille_id: string;
+  unite_id: string;
+  type_entite_indexation_id?: string | null;
+  soumis_fodec: boolean;
+  prix_verrouille_facture: boolean;
+  elements_lies_ids: string[];
+}
+
+export interface UpdateArticleServiceInput {
+  id: string;
+  code?: string;
+  type_article_id?: string;
+  designation_fr?: string;
+  designation_ar?: string | null;
+  famille_id?: string;
+  sous_famille_id?: string;
+  unite_id?: string;
+  type_entite_indexation_id?: string | null;
+  soumis_fodec?: boolean;
+  prix_verrouille_facture?: boolean;
+  elements_lies_ids?: string[];
+  version_lock?: number;
+}
+
+export interface UpdateCatalogActiveStatusInput {
+  id: string;
+  statut: ActiveStatus;
+  version_lock?: number;
+}
+
+export interface UpdateArticleStatusInput {
+  id: string;
+  statut: ArticleStatus;
+  version_lock?: number;
+}

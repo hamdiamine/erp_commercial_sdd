@@ -130,20 +130,72 @@ Feature: Paramétrage Métier & Référentiels Multi-Tenant (commercial-service 
     And sur l'écran "/referentials/sectors" de "apps/erp-web", aucun filtre ni champ "Gouvernorat" n'est affiché ; seuls la recherche texte, le filtre dynamique "Type d'entité" (issu de "TYPE_ENTITE") et le filtre "Statut" sont proposés au-dessus du TreeView
 
   # --------------------------------------------------------------------------
-  # 6. Catalogue Articles — TreeView unique + 3 panneaux détails séparés
+  # 6. Référentiel TVA (ref_tva) — Seed idempotent, CRUD & Intégrité
   # --------------------------------------------------------------------------
-  Scenario: Catalogue Articles en TreeView avec panneaux de détails distincts, cohérence et millimes
-    Given une famille "FAM-SRV" (taux_tva_defaut 19.00, compte_produit "706100") et une sous-famille "SF-AUDIT" (remise_max_pct 15.00) existent dans "Tenant A"
+  Scenario: Seed idempotent des taux TVA tunisiens, unicité par tenant, isolation et désactivation logique
+    Given le seed idempotent de "ref_tva" a été exécuté pour "Tenant A" et "Tenant B"
+    Then "Tenant A" dispose exactement des taux standard "TVA-0" (0.00%), "TVA-7" (7.00%), "TVA-13" (13.00%) et "TVA-19" (19.00%)
+    When le script de seed est exécuté une seconde fois pour "Tenant A"
+    Then aucun doublon n'est créé dans "ref_tva"
+    When "admin-a@alpha.tn" crée une TVA avec code "tva-5", taux "5.00" et libelle "TVA Réduite 5%"
+    Then la réponse a le statut HTTP 201 avec code normalisé "TVA-5"
+    When "admin-a@alpha.tn" tente de créer une seconde TVA avec code "TVA-5" dans "Tenant A"
+    Then la réponse a le statut HTTP 409 Conflict avec le code erreur "ERR-TVA-001"
+    When "admin-b@beta.tn" appelle GET "/api/referentials/vat-rates/{id_tva_5_tenant_a}"
+    Then la réponse a le statut HTTP 404 Not Found
+    When "admin-a@alpha.tn" appelle PATCH "/api/referentials/vat-rates/{id_tva_5_tenant_a}/status" avec '{"statut": "INACTIF"}'
+    Then la réponse a le statut HTTP 200 avec "statut" égal à "INACTIF" et aucune suppression physique n'est effectuée
+
+  # --------------------------------------------------------------------------
+  # 7. Catalogue Articles — Vocabulaires NATURE_FAMILLE / TYPE_ARTICLE, TVA ref_tva & Indexation
+  # --------------------------------------------------------------------------
+  Scenario: Catalogue Articles en TreeView avec vocabulaires dynamiques, tva_defaut_id et type_entite_indexation_id
+    Given le seed idempotent de "Tenant A" a pré-peuplé "NATURE_FAMILLE" (BIEN, SERVICE, LICENCE, FORFAIT), "TYPE_ARTICLE" (SERVICE, LICENCE, BIEN, ELEMENT_FACTURATION), "UNITE_MESURE" (JOUR, FORFAIT, UNITE) et "TYPE_ENTITE" (GOUVERNORAT, DIRECTION_REGIONALE)
+    And une famille "FAM-SRV" (nature_id = "SERVICE", tva_defaut_id = "TVA-19", compte_produit "706100") et une sous-famille "SF-AUDIT" (remise_max_pct 15.00) existent dans "Tenant A"
     And une autre famille "FAM-MAT" existe dans "Tenant A"
-    When "admin-a@alpha.tn" crée un article "SRV-001" dans "FAM-SRV" / "SF-AUDIT" avec prix_unitaire_ht "125.500", vat_code "TVA_19", fodec_applicable true et prix_verrouille_facture true
-    Then la réponse a le statut HTTP 201 avec prix_unitaire_ht exact à 3 décimales "125.500"
+    When "admin-a@alpha.tn" crée un article "SRV-001" dans "FAM-SRV" / "SF-AUDIT" avec type_article_id = "SERVICE", unite_id = "JOUR", type_entite_indexation_id = "DIRECTION_REGIONALE", soumis_fodec true et prix_verrouille_facture true
+    Then la réponse a le statut HTTP 201 sans champ "prix_unitaire_ht" ni "taux_tva" sur la fiche article
+    When "admin-a@alpha.tn" tente de créer une famille avec nature_id pointant vers un vocabulaire de type "MARQUE"
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-FAM-INVALID-NATURE"
+    When "admin-a@alpha.tn" tente de créer un article avec type_article_id pointant vers un vocabulaire de type "MARQUE"
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-ART-INVALID-TYPE"
+    When "admin-a@alpha.tn" tente de créer un article avec type_entite_indexation_id pointant vers un vocabulaire de type "MARQUE"
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-ART-INVALID-INDEX-TYPE"
     When "admin-a@alpha.tn" tente de créer un article avec famille_id "FAM-MAT" et sous_famille_id "SF-AUDIT"
     Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-ART-FAMILY-MISMATCH"
     When "admin-a@alpha.tn" ouvre l'écran "/referentials/catalog" dans "apps/erp-web"
     Then le TreeView affiche "FAM-SRV > SF-AUDIT > SRV-001"
-    And la sélection de "FAM-SRV" affiche exclusivement le panneau "Détails Famille"
+    And la sélection de "FAM-SRV" affiche exclusivement le panneau "Détails Famille" avec les sélecteurs dynamiques "Nature" (NATURE_FAMILLE) et "TVA par défaut" (ref_tva)
     And la sélection de "SF-AUDIT" affiche exclusivement le panneau "Détails Sous-Famille"
-    And la sélection de "SRV-001" affiche exclusivement le panneau "Détails Article" avec prix formaté en 'dir="ltr"' et "tabular-nums"
+    And la sélection de "SRV-001" affiche exclusivement le panneau "Détails Article" avec "Type article" (TYPE_ARTICLE), "Unité" (UNITE_MESURE), "Niveau d'indexation tarifaire" (TYPE_ENTITE) et sans champ prix ni TVA
+
+  # --------------------------------------------------------------------------
+  # 8. Tarification Historisée par Périodes (ref_tarification & ref_tarification_periode)
+  # --------------------------------------------------------------------------
+  Scenario: Validation d'indexation entité, unicité de la période ouverte, clôture atomique à J-1 et immuabilité de l'historique
+    Given un article "SRV-001" avec type_entite_indexation_id = "DIRECTION_REGIONALE" existe dans "Tenant A"
+    And les secteurs "DR-TUN" (type_entite_id = "DIRECTION_REGIONALE") et "GOV-TUN" (type_entite_id = "GOUVERNORAT") existent dans "Tenant A"
+    And la TVA "TVA-19" (19.00%) et la TVA "TVA-13" (13.00%) existent dans "Tenant A"
+    When "admin-a@alpha.tn" tente de créer une tarification pour "SRV-001" avec secteur_zone_id = "GOV-TUN"
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-TAR-INDEX-ENTITY-MISMATCH"
+    When "admin-a@alpha.tn" crée une tarification pour "SRV-001" avec secteur_zone_id = "DR-TUN", categorie_client_id = null et période initiale (date_debut "2026-01-01", prix_unitaire_ht "450.000", tva_id = "TVA-19")
+    Then la réponse a le statut HTTP 201
+    And la période initiale "P1" est créée avec date_debut "2026-01-01", date_fin null et prix_unitaire_ht "450.000"
+    When "admin-a@alpha.tn" tente de créer une seconde tarification pour la même combinaison ("SRV-001", "DR-TUN", null)
+    Then la réponse a le statut HTTP 409 Conflict avec le code erreur "ERR-TAR-DUPLICATE"
+    When "admin-a@alpha.tn" tente d'ouvrir une nouvelle période via POST "/api/referentials/pricing/{id_tarif}/periods" avec date_debut "2026-01-01" (ou "2025-12-15")
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-TAR-DATE-INVALID"
+    And la période "P1" reste ouverte avec date_fin null
+    When "admin-a@alpha.tn" ouvre une nouvelle période via POST "/api/referentials/pricing/{id_tarif}/periods" avec date_debut "2026-07-01", prix_unitaire_ht "480.500", tva_id = "TVA-13"
+    Then la réponse a le statut HTTP 201
+    And dans la même transaction atomique, la période précédente "P1" est clôturée avec date_fin "2026-06-30" (J-1)
+    And la nouvelle période "P2" est créée avec date_debut "2026-07-01", date_fin null et prix_unitaire_ht "480.500"
+    And il existe exactement une seule période ouverte (date_fin IS NULL) pour cette tarification
+    And "commercial-service" publie l'événement "commercial.referential.pricing_period_opened" sur "commercial.events"
+    When "admin-a@alpha.tn" consulte GET "/api/referentials/pricing/{id_tarif}/periods"
+    Then la réponse retourne "P2" (ouverte) et "P1" (clôturée du "2026-01-01" au "2026-06-30") en lecture seule
+    And aucune route de modification ou suppression rétroactive n'est autorisée sur la période clôturée "P1" (rejet "ERR-TAR-PERIOD-CLOSED" ou HTTP 404/405)
+    And sur l'écran "/referentials/pricing" de "apps/erp-web", le sélecteur d'entité ne propose que les secteurs de type "DIRECTION_REGIONALE", la période ouverte "P2" et l'historique clos "P1" sont affichés en 'dir="ltr"' + "tabular-nums", et le formulaire "Ouvrir une nouvelle période tarifaire" indique explicitement la date de clôture automatique (J-1) de la période en cours
 
   # --------------------------------------------------------------------------
   # 7. Catégories Clients & Clients — MF Tunisien, Suspension TVA & Statut Workflow

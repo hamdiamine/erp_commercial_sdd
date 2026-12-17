@@ -38,6 +38,26 @@ export type VocabularyHierarchy = $Result.DefaultSelection<Prisma.$VocabularyHie
  * 
  */
 export type SectorZone = $Result.DefaultSelection<Prisma.$SectorZonePayload>
+/**
+ * Model VatRate
+ * 
+ */
+export type VatRate = $Result.DefaultSelection<Prisma.$VatRatePayload>
+/**
+ * Model ArticleFamily
+ * 
+ */
+export type ArticleFamily = $Result.DefaultSelection<Prisma.$ArticleFamilyPayload>
+/**
+ * Model ArticleSubFamily
+ * 
+ */
+export type ArticleSubFamily = $Result.DefaultSelection<Prisma.$ArticleSubFamilyPayload>
+/**
+ * Model ArticleService
+ * 
+ */
+export type ArticleService = $Result.DefaultSelection<Prisma.$ArticleServicePayload>
 
 /**
  * Enums
@@ -61,6 +81,15 @@ export const GeneralParameterValueType: {
 
 export type GeneralParameterValueType = (typeof GeneralParameterValueType)[keyof typeof GeneralParameterValueType]
 
+
+export const ArticleStatus: {
+  ACTIF: 'ACTIF',
+  INACTIF: 'INACTIF',
+  OBSOLETE: 'OBSOLETE'
+};
+
+export type ArticleStatus = (typeof ArticleStatus)[keyof typeof ArticleStatus]
+
 }
 
 export type ActiveStatus = $Enums.ActiveStatus
@@ -70,6 +99,10 @@ export const ActiveStatus: typeof $Enums.ActiveStatus
 export type GeneralParameterValueType = $Enums.GeneralParameterValueType
 
 export const GeneralParameterValueType: typeof $Enums.GeneralParameterValueType
+
+export type ArticleStatus = $Enums.ArticleStatus
+
+export const ArticleStatus: typeof $Enums.ArticleStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -238,6 +271,46 @@ export class PrismaClient<
     * ```
     */
   get sectorZone(): Prisma.SectorZoneDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.vatRate`: Exposes CRUD operations for the **VatRate** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more VatRates
+    * const vatRates = await prisma.vatRate.findMany()
+    * ```
+    */
+  get vatRate(): Prisma.VatRateDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.articleFamily`: Exposes CRUD operations for the **ArticleFamily** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ArticleFamilies
+    * const articleFamilies = await prisma.articleFamily.findMany()
+    * ```
+    */
+  get articleFamily(): Prisma.ArticleFamilyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.articleSubFamily`: Exposes CRUD operations for the **ArticleSubFamily** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ArticleSubFamilies
+    * const articleSubFamilies = await prisma.articleSubFamily.findMany()
+    * ```
+    */
+  get articleSubFamily(): Prisma.ArticleSubFamilyDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.articleService`: Exposes CRUD operations for the **ArticleService** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ArticleServices
+    * const articleServices = await prisma.articleService.findMany()
+    * ```
+    */
+  get articleService(): Prisma.ArticleServiceDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -683,7 +756,11 @@ export namespace Prisma {
     VocabularyType: 'VocabularyType',
     Vocabulary: 'Vocabulary',
     VocabularyHierarchy: 'VocabularyHierarchy',
-    SectorZone: 'SectorZone'
+    SectorZone: 'SectorZone',
+    VatRate: 'VatRate',
+    ArticleFamily: 'ArticleFamily',
+    ArticleSubFamily: 'ArticleSubFamily',
+    ArticleService: 'ArticleService'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -702,7 +779,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone"
+      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1076,6 +1153,302 @@ export namespace Prisma {
           }
         }
       }
+      VatRate: {
+        payload: Prisma.$VatRatePayload<ExtArgs>
+        fields: Prisma.VatRateFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.VatRateFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VatRatePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.VatRateFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VatRatePayload>
+          }
+          findFirst: {
+            args: Prisma.VatRateFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VatRatePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.VatRateFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VatRatePayload>
+          }
+          findMany: {
+            args: Prisma.VatRateFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VatRatePayload>[]
+          }
+          create: {
+            args: Prisma.VatRateCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VatRatePayload>
+          }
+          createMany: {
+            args: Prisma.VatRateCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.VatRateCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VatRatePayload>[]
+          }
+          delete: {
+            args: Prisma.VatRateDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VatRatePayload>
+          }
+          update: {
+            args: Prisma.VatRateUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VatRatePayload>
+          }
+          deleteMany: {
+            args: Prisma.VatRateDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.VatRateUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.VatRateUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VatRatePayload>[]
+          }
+          upsert: {
+            args: Prisma.VatRateUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$VatRatePayload>
+          }
+          aggregate: {
+            args: Prisma.VatRateAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateVatRate>
+          }
+          groupBy: {
+            args: Prisma.VatRateGroupByArgs<ExtArgs>
+            result: $Utils.Optional<VatRateGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.VatRateCountArgs<ExtArgs>
+            result: $Utils.Optional<VatRateCountAggregateOutputType> | number
+          }
+        }
+      }
+      ArticleFamily: {
+        payload: Prisma.$ArticleFamilyPayload<ExtArgs>
+        fields: Prisma.ArticleFamilyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ArticleFamilyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleFamilyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ArticleFamilyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleFamilyPayload>
+          }
+          findFirst: {
+            args: Prisma.ArticleFamilyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleFamilyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ArticleFamilyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleFamilyPayload>
+          }
+          findMany: {
+            args: Prisma.ArticleFamilyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleFamilyPayload>[]
+          }
+          create: {
+            args: Prisma.ArticleFamilyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleFamilyPayload>
+          }
+          createMany: {
+            args: Prisma.ArticleFamilyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ArticleFamilyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleFamilyPayload>[]
+          }
+          delete: {
+            args: Prisma.ArticleFamilyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleFamilyPayload>
+          }
+          update: {
+            args: Prisma.ArticleFamilyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleFamilyPayload>
+          }
+          deleteMany: {
+            args: Prisma.ArticleFamilyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ArticleFamilyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ArticleFamilyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleFamilyPayload>[]
+          }
+          upsert: {
+            args: Prisma.ArticleFamilyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleFamilyPayload>
+          }
+          aggregate: {
+            args: Prisma.ArticleFamilyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateArticleFamily>
+          }
+          groupBy: {
+            args: Prisma.ArticleFamilyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ArticleFamilyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ArticleFamilyCountArgs<ExtArgs>
+            result: $Utils.Optional<ArticleFamilyCountAggregateOutputType> | number
+          }
+        }
+      }
+      ArticleSubFamily: {
+        payload: Prisma.$ArticleSubFamilyPayload<ExtArgs>
+        fields: Prisma.ArticleSubFamilyFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ArticleSubFamilyFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleSubFamilyPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ArticleSubFamilyFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleSubFamilyPayload>
+          }
+          findFirst: {
+            args: Prisma.ArticleSubFamilyFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleSubFamilyPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ArticleSubFamilyFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleSubFamilyPayload>
+          }
+          findMany: {
+            args: Prisma.ArticleSubFamilyFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleSubFamilyPayload>[]
+          }
+          create: {
+            args: Prisma.ArticleSubFamilyCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleSubFamilyPayload>
+          }
+          createMany: {
+            args: Prisma.ArticleSubFamilyCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ArticleSubFamilyCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleSubFamilyPayload>[]
+          }
+          delete: {
+            args: Prisma.ArticleSubFamilyDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleSubFamilyPayload>
+          }
+          update: {
+            args: Prisma.ArticleSubFamilyUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleSubFamilyPayload>
+          }
+          deleteMany: {
+            args: Prisma.ArticleSubFamilyDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ArticleSubFamilyUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ArticleSubFamilyUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleSubFamilyPayload>[]
+          }
+          upsert: {
+            args: Prisma.ArticleSubFamilyUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleSubFamilyPayload>
+          }
+          aggregate: {
+            args: Prisma.ArticleSubFamilyAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateArticleSubFamily>
+          }
+          groupBy: {
+            args: Prisma.ArticleSubFamilyGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ArticleSubFamilyGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ArticleSubFamilyCountArgs<ExtArgs>
+            result: $Utils.Optional<ArticleSubFamilyCountAggregateOutputType> | number
+          }
+        }
+      }
+      ArticleService: {
+        payload: Prisma.$ArticleServicePayload<ExtArgs>
+        fields: Prisma.ArticleServiceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ArticleServiceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleServicePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ArticleServiceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleServicePayload>
+          }
+          findFirst: {
+            args: Prisma.ArticleServiceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleServicePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ArticleServiceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleServicePayload>
+          }
+          findMany: {
+            args: Prisma.ArticleServiceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleServicePayload>[]
+          }
+          create: {
+            args: Prisma.ArticleServiceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleServicePayload>
+          }
+          createMany: {
+            args: Prisma.ArticleServiceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ArticleServiceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleServicePayload>[]
+          }
+          delete: {
+            args: Prisma.ArticleServiceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleServicePayload>
+          }
+          update: {
+            args: Prisma.ArticleServiceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleServicePayload>
+          }
+          deleteMany: {
+            args: Prisma.ArticleServiceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ArticleServiceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ArticleServiceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleServicePayload>[]
+          }
+          upsert: {
+            args: Prisma.ArticleServiceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleServicePayload>
+          }
+          aggregate: {
+            args: Prisma.ArticleServiceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateArticleService>
+          }
+          groupBy: {
+            args: Prisma.ArticleServiceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ArticleServiceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ArticleServiceCountArgs<ExtArgs>
+            result: $Utils.Optional<ArticleServiceCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1177,6 +1550,10 @@ export namespace Prisma {
     vocabulary?: VocabularyOmit
     vocabularyHierarchy?: VocabularyHierarchyOmit
     sectorZone?: SectorZoneOmit
+    vatRate?: VatRateOmit
+    articleFamily?: ArticleFamilyOmit
+    articleSubFamily?: ArticleSubFamilyOmit
+    articleService?: ArticleServiceOmit
   }
 
   /* Types for Logging */
@@ -1291,12 +1668,20 @@ export namespace Prisma {
     child_links: number
     parent_links: number
     sectors: number
+    family_natures: number
+    article_types: number
+    article_units: number
+    article_index_entities: number
   }
 
   export type VocabularyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     child_links?: boolean | VocabularyCountOutputTypeCountChild_linksArgs
     parent_links?: boolean | VocabularyCountOutputTypeCountParent_linksArgs
     sectors?: boolean | VocabularyCountOutputTypeCountSectorsArgs
+    family_natures?: boolean | VocabularyCountOutputTypeCountFamily_naturesArgs
+    article_types?: boolean | VocabularyCountOutputTypeCountArticle_typesArgs
+    article_units?: boolean | VocabularyCountOutputTypeCountArticle_unitsArgs
+    article_index_entities?: boolean | VocabularyCountOutputTypeCountArticle_index_entitiesArgs
   }
 
   // Custom InputTypes
@@ -1331,6 +1716,34 @@ export namespace Prisma {
     where?: SectorZoneWhereInput
   }
 
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountFamily_naturesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleFamilyWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountArticle_typesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleServiceWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountArticle_unitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleServiceWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountArticle_index_entitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleServiceWhereInput
+  }
+
 
   /**
    * Count Type SectorZoneCountOutputType
@@ -1360,6 +1773,117 @@ export namespace Prisma {
    */
   export type SectorZoneCountOutputTypeCountChildrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SectorZoneWhereInput
+  }
+
+
+  /**
+   * Count Type VatRateCountOutputType
+   */
+
+  export type VatRateCountOutputType = {
+    families: number
+  }
+
+  export type VatRateCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    families?: boolean | VatRateCountOutputTypeCountFamiliesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * VatRateCountOutputType without action
+   */
+  export type VatRateCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRateCountOutputType
+     */
+    select?: VatRateCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * VatRateCountOutputType without action
+   */
+  export type VatRateCountOutputTypeCountFamiliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleFamilyWhereInput
+  }
+
+
+  /**
+   * Count Type ArticleFamilyCountOutputType
+   */
+
+  export type ArticleFamilyCountOutputType = {
+    sub_families: number
+    articles: number
+  }
+
+  export type ArticleFamilyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    sub_families?: boolean | ArticleFamilyCountOutputTypeCountSub_familiesArgs
+    articles?: boolean | ArticleFamilyCountOutputTypeCountArticlesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ArticleFamilyCountOutputType without action
+   */
+  export type ArticleFamilyCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamilyCountOutputType
+     */
+    select?: ArticleFamilyCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ArticleFamilyCountOutputType without action
+   */
+  export type ArticleFamilyCountOutputTypeCountSub_familiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleSubFamilyWhereInput
+  }
+
+  /**
+   * ArticleFamilyCountOutputType without action
+   */
+  export type ArticleFamilyCountOutputTypeCountArticlesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleServiceWhereInput
+  }
+
+
+  /**
+   * Count Type ArticleSubFamilyCountOutputType
+   */
+
+  export type ArticleSubFamilyCountOutputType = {
+    children: number
+    articles: number
+  }
+
+  export type ArticleSubFamilyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    children?: boolean | ArticleSubFamilyCountOutputTypeCountChildrenArgs
+    articles?: boolean | ArticleSubFamilyCountOutputTypeCountArticlesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ArticleSubFamilyCountOutputType without action
+   */
+  export type ArticleSubFamilyCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamilyCountOutputType
+     */
+    select?: ArticleSubFamilyCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ArticleSubFamilyCountOutputType without action
+   */
+  export type ArticleSubFamilyCountOutputTypeCountChildrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleSubFamilyWhereInput
+  }
+
+  /**
+   * ArticleSubFamilyCountOutputType without action
+   */
+  export type ArticleSubFamilyCountOutputTypeCountArticlesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleServiceWhereInput
   }
 
 
@@ -3995,6 +4519,10 @@ export namespace Prisma {
     child_links?: boolean | Vocabulary$child_linksArgs<ExtArgs>
     parent_links?: boolean | Vocabulary$parent_linksArgs<ExtArgs>
     sectors?: boolean | Vocabulary$sectorsArgs<ExtArgs>
+    family_natures?: boolean | Vocabulary$family_naturesArgs<ExtArgs>
+    article_types?: boolean | Vocabulary$article_typesArgs<ExtArgs>
+    article_units?: boolean | Vocabulary$article_unitsArgs<ExtArgs>
+    article_index_entities?: boolean | Vocabulary$article_index_entitiesArgs<ExtArgs>
     _count?: boolean | VocabularyCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["vocabulary"]>
 
@@ -4054,6 +4582,10 @@ export namespace Prisma {
     child_links?: boolean | Vocabulary$child_linksArgs<ExtArgs>
     parent_links?: boolean | Vocabulary$parent_linksArgs<ExtArgs>
     sectors?: boolean | Vocabulary$sectorsArgs<ExtArgs>
+    family_natures?: boolean | Vocabulary$family_naturesArgs<ExtArgs>
+    article_types?: boolean | Vocabulary$article_typesArgs<ExtArgs>
+    article_units?: boolean | Vocabulary$article_unitsArgs<ExtArgs>
+    article_index_entities?: boolean | Vocabulary$article_index_entitiesArgs<ExtArgs>
     _count?: boolean | VocabularyCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type VocabularyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4070,6 +4602,10 @@ export namespace Prisma {
       child_links: Prisma.$VocabularyHierarchyPayload<ExtArgs>[]
       parent_links: Prisma.$VocabularyHierarchyPayload<ExtArgs>[]
       sectors: Prisma.$SectorZonePayload<ExtArgs>[]
+      family_natures: Prisma.$ArticleFamilyPayload<ExtArgs>[]
+      article_types: Prisma.$ArticleServicePayload<ExtArgs>[]
+      article_units: Prisma.$ArticleServicePayload<ExtArgs>[]
+      article_index_entities: Prisma.$ArticleServicePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -4483,6 +5019,10 @@ export namespace Prisma {
     child_links<T extends Vocabulary$child_linksArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$child_linksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VocabularyHierarchyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     parent_links<T extends Vocabulary$parent_linksArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$parent_linksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VocabularyHierarchyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     sectors<T extends Vocabulary$sectorsArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$sectorsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    family_natures<T extends Vocabulary$family_naturesArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$family_naturesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    article_types<T extends Vocabulary$article_typesArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$article_typesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    article_units<T extends Vocabulary$article_unitsArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$article_unitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    article_index_entities<T extends Vocabulary$article_index_entitiesArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$article_index_entitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -4990,6 +5530,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SectorZoneScalarFieldEnum | SectorZoneScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.family_natures
+   */
+  export type Vocabulary$family_naturesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+    where?: ArticleFamilyWhereInput
+    orderBy?: ArticleFamilyOrderByWithRelationInput | ArticleFamilyOrderByWithRelationInput[]
+    cursor?: ArticleFamilyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleFamilyScalarFieldEnum | ArticleFamilyScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.article_types
+   */
+  export type Vocabulary$article_typesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    where?: ArticleServiceWhereInput
+    orderBy?: ArticleServiceOrderByWithRelationInput | ArticleServiceOrderByWithRelationInput[]
+    cursor?: ArticleServiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleServiceScalarFieldEnum | ArticleServiceScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.article_units
+   */
+  export type Vocabulary$article_unitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    where?: ArticleServiceWhereInput
+    orderBy?: ArticleServiceOrderByWithRelationInput | ArticleServiceOrderByWithRelationInput[]
+    cursor?: ArticleServiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleServiceScalarFieldEnum | ArticleServiceScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.article_index_entities
+   */
+  export type Vocabulary$article_index_entitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    where?: ArticleServiceWhereInput
+    orderBy?: ArticleServiceOrderByWithRelationInput | ArticleServiceOrderByWithRelationInput[]
+    cursor?: ArticleServiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleServiceScalarFieldEnum | ArticleServiceScalarFieldEnum[]
   }
 
   /**
@@ -7383,6 +8019,5138 @@ export namespace Prisma {
 
 
   /**
+   * Model VatRate
+   */
+
+  export type AggregateVatRate = {
+    _count: VatRateCountAggregateOutputType | null
+    _avg: VatRateAvgAggregateOutputType | null
+    _sum: VatRateSumAggregateOutputType | null
+    _min: VatRateMinAggregateOutputType | null
+    _max: VatRateMaxAggregateOutputType | null
+  }
+
+  export type VatRateAvgAggregateOutputType = {
+    taux: Decimal | null
+    version_lock: number | null
+  }
+
+  export type VatRateSumAggregateOutputType = {
+    taux: Decimal | null
+    version_lock: number | null
+  }
+
+  export type VatRateMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    taux: Decimal | null
+    libelle: string | null
+    libelle_ar: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type VatRateMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    taux: Decimal | null
+    libelle: string | null
+    libelle_ar: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type VatRateCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    taux: number
+    libelle: number
+    libelle_ar: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type VatRateAvgAggregateInputType = {
+    taux?: true
+    version_lock?: true
+  }
+
+  export type VatRateSumAggregateInputType = {
+    taux?: true
+    version_lock?: true
+  }
+
+  export type VatRateMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    taux?: true
+    libelle?: true
+    libelle_ar?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type VatRateMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    taux?: true
+    libelle?: true
+    libelle_ar?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type VatRateCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    taux?: true
+    libelle?: true
+    libelle_ar?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type VatRateAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VatRate to aggregate.
+     */
+    where?: VatRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VatRates to fetch.
+     */
+    orderBy?: VatRateOrderByWithRelationInput | VatRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: VatRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VatRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VatRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned VatRates
+    **/
+    _count?: true | VatRateCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: VatRateAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: VatRateSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: VatRateMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: VatRateMaxAggregateInputType
+  }
+
+  export type GetVatRateAggregateType<T extends VatRateAggregateArgs> = {
+        [P in keyof T & keyof AggregateVatRate]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateVatRate[P]>
+      : GetScalarType<T[P], AggregateVatRate[P]>
+  }
+
+
+
+
+  export type VatRateGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: VatRateWhereInput
+    orderBy?: VatRateOrderByWithAggregationInput | VatRateOrderByWithAggregationInput[]
+    by: VatRateScalarFieldEnum[] | VatRateScalarFieldEnum
+    having?: VatRateScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: VatRateCountAggregateInputType | true
+    _avg?: VatRateAvgAggregateInputType
+    _sum?: VatRateSumAggregateInputType
+    _min?: VatRateMinAggregateInputType
+    _max?: VatRateMaxAggregateInputType
+  }
+
+  export type VatRateGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    taux: Decimal
+    libelle: string
+    libelle_ar: string | null
+    statut: $Enums.ActiveStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: VatRateCountAggregateOutputType | null
+    _avg: VatRateAvgAggregateOutputType | null
+    _sum: VatRateSumAggregateOutputType | null
+    _min: VatRateMinAggregateOutputType | null
+    _max: VatRateMaxAggregateOutputType | null
+  }
+
+  type GetVatRateGroupByPayload<T extends VatRateGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<VatRateGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof VatRateGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], VatRateGroupByOutputType[P]>
+            : GetScalarType<T[P], VatRateGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type VatRateSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    taux?: boolean
+    libelle?: boolean
+    libelle_ar?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    families?: boolean | VatRate$familiesArgs<ExtArgs>
+    _count?: boolean | VatRateCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["vatRate"]>
+
+  export type VatRateSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    taux?: boolean
+    libelle?: boolean
+    libelle_ar?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["vatRate"]>
+
+  export type VatRateSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    taux?: boolean
+    libelle?: boolean
+    libelle_ar?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["vatRate"]>
+
+  export type VatRateSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    taux?: boolean
+    libelle?: boolean
+    libelle_ar?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type VatRateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "taux" | "libelle" | "libelle_ar" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["vatRate"]>
+  export type VatRateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    families?: boolean | VatRate$familiesArgs<ExtArgs>
+    _count?: boolean | VatRateCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type VatRateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type VatRateIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $VatRatePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "VatRate"
+    objects: {
+      families: Prisma.$ArticleFamilyPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      taux: Prisma.Decimal
+      libelle: string
+      libelle_ar: string | null
+      statut: $Enums.ActiveStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["vatRate"]>
+    composites: {}
+  }
+
+  type VatRateGetPayload<S extends boolean | null | undefined | VatRateDefaultArgs> = $Result.GetResult<Prisma.$VatRatePayload, S>
+
+  type VatRateCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<VatRateFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: VatRateCountAggregateInputType | true
+    }
+
+  export interface VatRateDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['VatRate'], meta: { name: 'VatRate' } }
+    /**
+     * Find zero or one VatRate that matches the filter.
+     * @param {VatRateFindUniqueArgs} args - Arguments to find a VatRate
+     * @example
+     * // Get one VatRate
+     * const vatRate = await prisma.vatRate.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends VatRateFindUniqueArgs>(args: SelectSubset<T, VatRateFindUniqueArgs<ExtArgs>>): Prisma__VatRateClient<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one VatRate that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {VatRateFindUniqueOrThrowArgs} args - Arguments to find a VatRate
+     * @example
+     * // Get one VatRate
+     * const vatRate = await prisma.vatRate.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends VatRateFindUniqueOrThrowArgs>(args: SelectSubset<T, VatRateFindUniqueOrThrowArgs<ExtArgs>>): Prisma__VatRateClient<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VatRate that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VatRateFindFirstArgs} args - Arguments to find a VatRate
+     * @example
+     * // Get one VatRate
+     * const vatRate = await prisma.vatRate.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends VatRateFindFirstArgs>(args?: SelectSubset<T, VatRateFindFirstArgs<ExtArgs>>): Prisma__VatRateClient<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first VatRate that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VatRateFindFirstOrThrowArgs} args - Arguments to find a VatRate
+     * @example
+     * // Get one VatRate
+     * const vatRate = await prisma.vatRate.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends VatRateFindFirstOrThrowArgs>(args?: SelectSubset<T, VatRateFindFirstOrThrowArgs<ExtArgs>>): Prisma__VatRateClient<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more VatRates that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VatRateFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all VatRates
+     * const vatRates = await prisma.vatRate.findMany()
+     * 
+     * // Get first 10 VatRates
+     * const vatRates = await prisma.vatRate.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const vatRateWithIdOnly = await prisma.vatRate.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends VatRateFindManyArgs>(args?: SelectSubset<T, VatRateFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a VatRate.
+     * @param {VatRateCreateArgs} args - Arguments to create a VatRate.
+     * @example
+     * // Create one VatRate
+     * const VatRate = await prisma.vatRate.create({
+     *   data: {
+     *     // ... data to create a VatRate
+     *   }
+     * })
+     * 
+     */
+    create<T extends VatRateCreateArgs>(args: SelectSubset<T, VatRateCreateArgs<ExtArgs>>): Prisma__VatRateClient<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many VatRates.
+     * @param {VatRateCreateManyArgs} args - Arguments to create many VatRates.
+     * @example
+     * // Create many VatRates
+     * const vatRate = await prisma.vatRate.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends VatRateCreateManyArgs>(args?: SelectSubset<T, VatRateCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many VatRates and returns the data saved in the database.
+     * @param {VatRateCreateManyAndReturnArgs} args - Arguments to create many VatRates.
+     * @example
+     * // Create many VatRates
+     * const vatRate = await prisma.vatRate.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many VatRates and only return the `id`
+     * const vatRateWithIdOnly = await prisma.vatRate.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends VatRateCreateManyAndReturnArgs>(args?: SelectSubset<T, VatRateCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a VatRate.
+     * @param {VatRateDeleteArgs} args - Arguments to delete one VatRate.
+     * @example
+     * // Delete one VatRate
+     * const VatRate = await prisma.vatRate.delete({
+     *   where: {
+     *     // ... filter to delete one VatRate
+     *   }
+     * })
+     * 
+     */
+    delete<T extends VatRateDeleteArgs>(args: SelectSubset<T, VatRateDeleteArgs<ExtArgs>>): Prisma__VatRateClient<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one VatRate.
+     * @param {VatRateUpdateArgs} args - Arguments to update one VatRate.
+     * @example
+     * // Update one VatRate
+     * const vatRate = await prisma.vatRate.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends VatRateUpdateArgs>(args: SelectSubset<T, VatRateUpdateArgs<ExtArgs>>): Prisma__VatRateClient<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more VatRates.
+     * @param {VatRateDeleteManyArgs} args - Arguments to filter VatRates to delete.
+     * @example
+     * // Delete a few VatRates
+     * const { count } = await prisma.vatRate.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends VatRateDeleteManyArgs>(args?: SelectSubset<T, VatRateDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VatRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VatRateUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many VatRates
+     * const vatRate = await prisma.vatRate.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends VatRateUpdateManyArgs>(args: SelectSubset<T, VatRateUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more VatRates and returns the data updated in the database.
+     * @param {VatRateUpdateManyAndReturnArgs} args - Arguments to update many VatRates.
+     * @example
+     * // Update many VatRates
+     * const vatRate = await prisma.vatRate.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more VatRates and only return the `id`
+     * const vatRateWithIdOnly = await prisma.vatRate.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends VatRateUpdateManyAndReturnArgs>(args: SelectSubset<T, VatRateUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one VatRate.
+     * @param {VatRateUpsertArgs} args - Arguments to update or create a VatRate.
+     * @example
+     * // Update or create a VatRate
+     * const vatRate = await prisma.vatRate.upsert({
+     *   create: {
+     *     // ... data to create a VatRate
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the VatRate we want to update
+     *   }
+     * })
+     */
+    upsert<T extends VatRateUpsertArgs>(args: SelectSubset<T, VatRateUpsertArgs<ExtArgs>>): Prisma__VatRateClient<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of VatRates.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VatRateCountArgs} args - Arguments to filter VatRates to count.
+     * @example
+     * // Count the number of VatRates
+     * const count = await prisma.vatRate.count({
+     *   where: {
+     *     // ... the filter for the VatRates we want to count
+     *   }
+     * })
+    **/
+    count<T extends VatRateCountArgs>(
+      args?: Subset<T, VatRateCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], VatRateCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a VatRate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VatRateAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends VatRateAggregateArgs>(args: Subset<T, VatRateAggregateArgs>): Prisma.PrismaPromise<GetVatRateAggregateType<T>>
+
+    /**
+     * Group by VatRate.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {VatRateGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends VatRateGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: VatRateGroupByArgs['orderBy'] }
+        : { orderBy?: VatRateGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, VatRateGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetVatRateGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the VatRate model
+   */
+  readonly fields: VatRateFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for VatRate.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__VatRateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    families<T extends VatRate$familiesArgs<ExtArgs> = {}>(args?: Subset<T, VatRate$familiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the VatRate model
+   */
+  interface VatRateFieldRefs {
+    readonly id: FieldRef<"VatRate", 'String'>
+    readonly tenant_id: FieldRef<"VatRate", 'String'>
+    readonly code: FieldRef<"VatRate", 'String'>
+    readonly taux: FieldRef<"VatRate", 'Decimal'>
+    readonly libelle: FieldRef<"VatRate", 'String'>
+    readonly libelle_ar: FieldRef<"VatRate", 'String'>
+    readonly statut: FieldRef<"VatRate", 'ActiveStatus'>
+    readonly created_at: FieldRef<"VatRate", 'DateTime'>
+    readonly created_by: FieldRef<"VatRate", 'String'>
+    readonly updated_at: FieldRef<"VatRate", 'DateTime'>
+    readonly updated_by: FieldRef<"VatRate", 'String'>
+    readonly version_lock: FieldRef<"VatRate", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * VatRate findUnique
+   */
+  export type VatRateFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VatRateInclude<ExtArgs> | null
+    /**
+     * Filter, which VatRate to fetch.
+     */
+    where: VatRateWhereUniqueInput
+  }
+
+  /**
+   * VatRate findUniqueOrThrow
+   */
+  export type VatRateFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VatRateInclude<ExtArgs> | null
+    /**
+     * Filter, which VatRate to fetch.
+     */
+    where: VatRateWhereUniqueInput
+  }
+
+  /**
+   * VatRate findFirst
+   */
+  export type VatRateFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VatRateInclude<ExtArgs> | null
+    /**
+     * Filter, which VatRate to fetch.
+     */
+    where?: VatRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VatRates to fetch.
+     */
+    orderBy?: VatRateOrderByWithRelationInput | VatRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VatRates.
+     */
+    cursor?: VatRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VatRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VatRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VatRates.
+     */
+    distinct?: VatRateScalarFieldEnum | VatRateScalarFieldEnum[]
+  }
+
+  /**
+   * VatRate findFirstOrThrow
+   */
+  export type VatRateFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VatRateInclude<ExtArgs> | null
+    /**
+     * Filter, which VatRate to fetch.
+     */
+    where?: VatRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VatRates to fetch.
+     */
+    orderBy?: VatRateOrderByWithRelationInput | VatRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for VatRates.
+     */
+    cursor?: VatRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VatRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VatRates.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of VatRates.
+     */
+    distinct?: VatRateScalarFieldEnum | VatRateScalarFieldEnum[]
+  }
+
+  /**
+   * VatRate findMany
+   */
+  export type VatRateFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VatRateInclude<ExtArgs> | null
+    /**
+     * Filter, which VatRates to fetch.
+     */
+    where?: VatRateWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of VatRates to fetch.
+     */
+    orderBy?: VatRateOrderByWithRelationInput | VatRateOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing VatRates.
+     */
+    cursor?: VatRateWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` VatRates from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` VatRates.
+     */
+    skip?: number
+    distinct?: VatRateScalarFieldEnum | VatRateScalarFieldEnum[]
+  }
+
+  /**
+   * VatRate create
+   */
+  export type VatRateCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VatRateInclude<ExtArgs> | null
+    /**
+     * The data needed to create a VatRate.
+     */
+    data: XOR<VatRateCreateInput, VatRateUncheckedCreateInput>
+  }
+
+  /**
+   * VatRate createMany
+   */
+  export type VatRateCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many VatRates.
+     */
+    data: VatRateCreateManyInput | VatRateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VatRate createManyAndReturn
+   */
+  export type VatRateCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * The data used to create many VatRates.
+     */
+    data: VatRateCreateManyInput | VatRateCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * VatRate update
+   */
+  export type VatRateUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VatRateInclude<ExtArgs> | null
+    /**
+     * The data needed to update a VatRate.
+     */
+    data: XOR<VatRateUpdateInput, VatRateUncheckedUpdateInput>
+    /**
+     * Choose, which VatRate to update.
+     */
+    where: VatRateWhereUniqueInput
+  }
+
+  /**
+   * VatRate updateMany
+   */
+  export type VatRateUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update VatRates.
+     */
+    data: XOR<VatRateUpdateManyMutationInput, VatRateUncheckedUpdateManyInput>
+    /**
+     * Filter which VatRates to update
+     */
+    where?: VatRateWhereInput
+    /**
+     * Limit how many VatRates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * VatRate updateManyAndReturn
+   */
+  export type VatRateUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * The data used to update VatRates.
+     */
+    data: XOR<VatRateUpdateManyMutationInput, VatRateUncheckedUpdateManyInput>
+    /**
+     * Filter which VatRates to update
+     */
+    where?: VatRateWhereInput
+    /**
+     * Limit how many VatRates to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * VatRate upsert
+   */
+  export type VatRateUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VatRateInclude<ExtArgs> | null
+    /**
+     * The filter to search for the VatRate to update in case it exists.
+     */
+    where: VatRateWhereUniqueInput
+    /**
+     * In case the VatRate found by the `where` argument doesn't exist, create a new VatRate with this data.
+     */
+    create: XOR<VatRateCreateInput, VatRateUncheckedCreateInput>
+    /**
+     * In case the VatRate was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<VatRateUpdateInput, VatRateUncheckedUpdateInput>
+  }
+
+  /**
+   * VatRate delete
+   */
+  export type VatRateDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VatRateInclude<ExtArgs> | null
+    /**
+     * Filter which VatRate to delete.
+     */
+    where: VatRateWhereUniqueInput
+  }
+
+  /**
+   * VatRate deleteMany
+   */
+  export type VatRateDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which VatRates to delete
+     */
+    where?: VatRateWhereInput
+    /**
+     * Limit how many VatRates to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * VatRate.families
+   */
+  export type VatRate$familiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+    where?: ArticleFamilyWhereInput
+    orderBy?: ArticleFamilyOrderByWithRelationInput | ArticleFamilyOrderByWithRelationInput[]
+    cursor?: ArticleFamilyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleFamilyScalarFieldEnum | ArticleFamilyScalarFieldEnum[]
+  }
+
+  /**
+   * VatRate without action
+   */
+  export type VatRateDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VatRate
+     */
+    select?: VatRateSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VatRate
+     */
+    omit?: VatRateOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VatRateInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ArticleFamily
+   */
+
+  export type AggregateArticleFamily = {
+    _count: ArticleFamilyCountAggregateOutputType | null
+    _avg: ArticleFamilyAvgAggregateOutputType | null
+    _sum: ArticleFamilySumAggregateOutputType | null
+    _min: ArticleFamilyMinAggregateOutputType | null
+    _max: ArticleFamilyMaxAggregateOutputType | null
+  }
+
+  export type ArticleFamilyAvgAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type ArticleFamilySumAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type ArticleFamilyMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    nature_id: string | null
+    tva_defaut_id: string | null
+    compte_produit: string | null
+    axe_analytique_code: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type ArticleFamilyMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    nature_id: string | null
+    tva_defaut_id: string | null
+    compte_produit: string | null
+    axe_analytique_code: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type ArticleFamilyCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    libelle_fr: number
+    libelle_ar: number
+    nature_id: number
+    tva_defaut_id: number
+    compte_produit: number
+    axe_analytique_code: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type ArticleFamilyAvgAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type ArticleFamilySumAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type ArticleFamilyMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    nature_id?: true
+    tva_defaut_id?: true
+    compte_produit?: true
+    axe_analytique_code?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type ArticleFamilyMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    nature_id?: true
+    tva_defaut_id?: true
+    compte_produit?: true
+    axe_analytique_code?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type ArticleFamilyCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    nature_id?: true
+    tva_defaut_id?: true
+    compte_produit?: true
+    axe_analytique_code?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type ArticleFamilyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleFamily to aggregate.
+     */
+    where?: ArticleFamilyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleFamilies to fetch.
+     */
+    orderBy?: ArticleFamilyOrderByWithRelationInput | ArticleFamilyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ArticleFamilyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleFamilies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleFamilies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ArticleFamilies
+    **/
+    _count?: true | ArticleFamilyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ArticleFamilyAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ArticleFamilySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ArticleFamilyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ArticleFamilyMaxAggregateInputType
+  }
+
+  export type GetArticleFamilyAggregateType<T extends ArticleFamilyAggregateArgs> = {
+        [P in keyof T & keyof AggregateArticleFamily]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateArticleFamily[P]>
+      : GetScalarType<T[P], AggregateArticleFamily[P]>
+  }
+
+
+
+
+  export type ArticleFamilyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleFamilyWhereInput
+    orderBy?: ArticleFamilyOrderByWithAggregationInput | ArticleFamilyOrderByWithAggregationInput[]
+    by: ArticleFamilyScalarFieldEnum[] | ArticleFamilyScalarFieldEnum
+    having?: ArticleFamilyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ArticleFamilyCountAggregateInputType | true
+    _avg?: ArticleFamilyAvgAggregateInputType
+    _sum?: ArticleFamilySumAggregateInputType
+    _min?: ArticleFamilyMinAggregateInputType
+    _max?: ArticleFamilyMaxAggregateInputType
+  }
+
+  export type ArticleFamilyGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar: string | null
+    nature_id: string
+    tva_defaut_id: string
+    compte_produit: string
+    axe_analytique_code: string | null
+    statut: $Enums.ActiveStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: ArticleFamilyCountAggregateOutputType | null
+    _avg: ArticleFamilyAvgAggregateOutputType | null
+    _sum: ArticleFamilySumAggregateOutputType | null
+    _min: ArticleFamilyMinAggregateOutputType | null
+    _max: ArticleFamilyMaxAggregateOutputType | null
+  }
+
+  type GetArticleFamilyGroupByPayload<T extends ArticleFamilyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ArticleFamilyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ArticleFamilyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ArticleFamilyGroupByOutputType[P]>
+            : GetScalarType<T[P], ArticleFamilyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ArticleFamilySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    nature_id?: boolean
+    tva_defaut_id?: boolean
+    compte_produit?: boolean
+    axe_analytique_code?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    nature?: boolean | VocabularyDefaultArgs<ExtArgs>
+    tva_defaut?: boolean | VatRateDefaultArgs<ExtArgs>
+    sub_families?: boolean | ArticleFamily$sub_familiesArgs<ExtArgs>
+    articles?: boolean | ArticleFamily$articlesArgs<ExtArgs>
+    _count?: boolean | ArticleFamilyCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["articleFamily"]>
+
+  export type ArticleFamilySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    nature_id?: boolean
+    tva_defaut_id?: boolean
+    compte_produit?: boolean
+    axe_analytique_code?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    nature?: boolean | VocabularyDefaultArgs<ExtArgs>
+    tva_defaut?: boolean | VatRateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["articleFamily"]>
+
+  export type ArticleFamilySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    nature_id?: boolean
+    tva_defaut_id?: boolean
+    compte_produit?: boolean
+    axe_analytique_code?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    nature?: boolean | VocabularyDefaultArgs<ExtArgs>
+    tva_defaut?: boolean | VatRateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["articleFamily"]>
+
+  export type ArticleFamilySelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    nature_id?: boolean
+    tva_defaut_id?: boolean
+    compte_produit?: boolean
+    axe_analytique_code?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type ArticleFamilyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "libelle_fr" | "libelle_ar" | "nature_id" | "tva_defaut_id" | "compte_produit" | "axe_analytique_code" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["articleFamily"]>
+  export type ArticleFamilyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    nature?: boolean | VocabularyDefaultArgs<ExtArgs>
+    tva_defaut?: boolean | VatRateDefaultArgs<ExtArgs>
+    sub_families?: boolean | ArticleFamily$sub_familiesArgs<ExtArgs>
+    articles?: boolean | ArticleFamily$articlesArgs<ExtArgs>
+    _count?: boolean | ArticleFamilyCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ArticleFamilyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    nature?: boolean | VocabularyDefaultArgs<ExtArgs>
+    tva_defaut?: boolean | VatRateDefaultArgs<ExtArgs>
+  }
+  export type ArticleFamilyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    nature?: boolean | VocabularyDefaultArgs<ExtArgs>
+    tva_defaut?: boolean | VatRateDefaultArgs<ExtArgs>
+  }
+
+  export type $ArticleFamilyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ArticleFamily"
+    objects: {
+      nature: Prisma.$VocabularyPayload<ExtArgs>
+      tva_defaut: Prisma.$VatRatePayload<ExtArgs>
+      sub_families: Prisma.$ArticleSubFamilyPayload<ExtArgs>[]
+      articles: Prisma.$ArticleServicePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      libelle_fr: string
+      libelle_ar: string | null
+      nature_id: string
+      tva_defaut_id: string
+      compte_produit: string
+      axe_analytique_code: string | null
+      statut: $Enums.ActiveStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["articleFamily"]>
+    composites: {}
+  }
+
+  type ArticleFamilyGetPayload<S extends boolean | null | undefined | ArticleFamilyDefaultArgs> = $Result.GetResult<Prisma.$ArticleFamilyPayload, S>
+
+  type ArticleFamilyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ArticleFamilyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ArticleFamilyCountAggregateInputType | true
+    }
+
+  export interface ArticleFamilyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ArticleFamily'], meta: { name: 'ArticleFamily' } }
+    /**
+     * Find zero or one ArticleFamily that matches the filter.
+     * @param {ArticleFamilyFindUniqueArgs} args - Arguments to find a ArticleFamily
+     * @example
+     * // Get one ArticleFamily
+     * const articleFamily = await prisma.articleFamily.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ArticleFamilyFindUniqueArgs>(args: SelectSubset<T, ArticleFamilyFindUniqueArgs<ExtArgs>>): Prisma__ArticleFamilyClient<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ArticleFamily that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ArticleFamilyFindUniqueOrThrowArgs} args - Arguments to find a ArticleFamily
+     * @example
+     * // Get one ArticleFamily
+     * const articleFamily = await prisma.articleFamily.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ArticleFamilyFindUniqueOrThrowArgs>(args: SelectSubset<T, ArticleFamilyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ArticleFamilyClient<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleFamily that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleFamilyFindFirstArgs} args - Arguments to find a ArticleFamily
+     * @example
+     * // Get one ArticleFamily
+     * const articleFamily = await prisma.articleFamily.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ArticleFamilyFindFirstArgs>(args?: SelectSubset<T, ArticleFamilyFindFirstArgs<ExtArgs>>): Prisma__ArticleFamilyClient<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleFamily that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleFamilyFindFirstOrThrowArgs} args - Arguments to find a ArticleFamily
+     * @example
+     * // Get one ArticleFamily
+     * const articleFamily = await prisma.articleFamily.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ArticleFamilyFindFirstOrThrowArgs>(args?: SelectSubset<T, ArticleFamilyFindFirstOrThrowArgs<ExtArgs>>): Prisma__ArticleFamilyClient<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ArticleFamilies that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleFamilyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ArticleFamilies
+     * const articleFamilies = await prisma.articleFamily.findMany()
+     * 
+     * // Get first 10 ArticleFamilies
+     * const articleFamilies = await prisma.articleFamily.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const articleFamilyWithIdOnly = await prisma.articleFamily.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ArticleFamilyFindManyArgs>(args?: SelectSubset<T, ArticleFamilyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ArticleFamily.
+     * @param {ArticleFamilyCreateArgs} args - Arguments to create a ArticleFamily.
+     * @example
+     * // Create one ArticleFamily
+     * const ArticleFamily = await prisma.articleFamily.create({
+     *   data: {
+     *     // ... data to create a ArticleFamily
+     *   }
+     * })
+     * 
+     */
+    create<T extends ArticleFamilyCreateArgs>(args: SelectSubset<T, ArticleFamilyCreateArgs<ExtArgs>>): Prisma__ArticleFamilyClient<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ArticleFamilies.
+     * @param {ArticleFamilyCreateManyArgs} args - Arguments to create many ArticleFamilies.
+     * @example
+     * // Create many ArticleFamilies
+     * const articleFamily = await prisma.articleFamily.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ArticleFamilyCreateManyArgs>(args?: SelectSubset<T, ArticleFamilyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ArticleFamilies and returns the data saved in the database.
+     * @param {ArticleFamilyCreateManyAndReturnArgs} args - Arguments to create many ArticleFamilies.
+     * @example
+     * // Create many ArticleFamilies
+     * const articleFamily = await prisma.articleFamily.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ArticleFamilies and only return the `id`
+     * const articleFamilyWithIdOnly = await prisma.articleFamily.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ArticleFamilyCreateManyAndReturnArgs>(args?: SelectSubset<T, ArticleFamilyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ArticleFamily.
+     * @param {ArticleFamilyDeleteArgs} args - Arguments to delete one ArticleFamily.
+     * @example
+     * // Delete one ArticleFamily
+     * const ArticleFamily = await prisma.articleFamily.delete({
+     *   where: {
+     *     // ... filter to delete one ArticleFamily
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ArticleFamilyDeleteArgs>(args: SelectSubset<T, ArticleFamilyDeleteArgs<ExtArgs>>): Prisma__ArticleFamilyClient<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ArticleFamily.
+     * @param {ArticleFamilyUpdateArgs} args - Arguments to update one ArticleFamily.
+     * @example
+     * // Update one ArticleFamily
+     * const articleFamily = await prisma.articleFamily.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ArticleFamilyUpdateArgs>(args: SelectSubset<T, ArticleFamilyUpdateArgs<ExtArgs>>): Prisma__ArticleFamilyClient<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ArticleFamilies.
+     * @param {ArticleFamilyDeleteManyArgs} args - Arguments to filter ArticleFamilies to delete.
+     * @example
+     * // Delete a few ArticleFamilies
+     * const { count } = await prisma.articleFamily.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ArticleFamilyDeleteManyArgs>(args?: SelectSubset<T, ArticleFamilyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleFamilies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleFamilyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ArticleFamilies
+     * const articleFamily = await prisma.articleFamily.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ArticleFamilyUpdateManyArgs>(args: SelectSubset<T, ArticleFamilyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleFamilies and returns the data updated in the database.
+     * @param {ArticleFamilyUpdateManyAndReturnArgs} args - Arguments to update many ArticleFamilies.
+     * @example
+     * // Update many ArticleFamilies
+     * const articleFamily = await prisma.articleFamily.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ArticleFamilies and only return the `id`
+     * const articleFamilyWithIdOnly = await prisma.articleFamily.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ArticleFamilyUpdateManyAndReturnArgs>(args: SelectSubset<T, ArticleFamilyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ArticleFamily.
+     * @param {ArticleFamilyUpsertArgs} args - Arguments to update or create a ArticleFamily.
+     * @example
+     * // Update or create a ArticleFamily
+     * const articleFamily = await prisma.articleFamily.upsert({
+     *   create: {
+     *     // ... data to create a ArticleFamily
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ArticleFamily we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ArticleFamilyUpsertArgs>(args: SelectSubset<T, ArticleFamilyUpsertArgs<ExtArgs>>): Prisma__ArticleFamilyClient<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ArticleFamilies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleFamilyCountArgs} args - Arguments to filter ArticleFamilies to count.
+     * @example
+     * // Count the number of ArticleFamilies
+     * const count = await prisma.articleFamily.count({
+     *   where: {
+     *     // ... the filter for the ArticleFamilies we want to count
+     *   }
+     * })
+    **/
+    count<T extends ArticleFamilyCountArgs>(
+      args?: Subset<T, ArticleFamilyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ArticleFamilyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ArticleFamily.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleFamilyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ArticleFamilyAggregateArgs>(args: Subset<T, ArticleFamilyAggregateArgs>): Prisma.PrismaPromise<GetArticleFamilyAggregateType<T>>
+
+    /**
+     * Group by ArticleFamily.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleFamilyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ArticleFamilyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ArticleFamilyGroupByArgs['orderBy'] }
+        : { orderBy?: ArticleFamilyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ArticleFamilyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetArticleFamilyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ArticleFamily model
+   */
+  readonly fields: ArticleFamilyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ArticleFamily.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ArticleFamilyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    nature<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tva_defaut<T extends VatRateDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VatRateDefaultArgs<ExtArgs>>): Prisma__VatRateClient<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    sub_families<T extends ArticleFamily$sub_familiesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleFamily$sub_familiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    articles<T extends ArticleFamily$articlesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleFamily$articlesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ArticleFamily model
+   */
+  interface ArticleFamilyFieldRefs {
+    readonly id: FieldRef<"ArticleFamily", 'String'>
+    readonly tenant_id: FieldRef<"ArticleFamily", 'String'>
+    readonly code: FieldRef<"ArticleFamily", 'String'>
+    readonly libelle_fr: FieldRef<"ArticleFamily", 'String'>
+    readonly libelle_ar: FieldRef<"ArticleFamily", 'String'>
+    readonly nature_id: FieldRef<"ArticleFamily", 'String'>
+    readonly tva_defaut_id: FieldRef<"ArticleFamily", 'String'>
+    readonly compte_produit: FieldRef<"ArticleFamily", 'String'>
+    readonly axe_analytique_code: FieldRef<"ArticleFamily", 'String'>
+    readonly statut: FieldRef<"ArticleFamily", 'ActiveStatus'>
+    readonly created_at: FieldRef<"ArticleFamily", 'DateTime'>
+    readonly created_by: FieldRef<"ArticleFamily", 'String'>
+    readonly updated_at: FieldRef<"ArticleFamily", 'DateTime'>
+    readonly updated_by: FieldRef<"ArticleFamily", 'String'>
+    readonly version_lock: FieldRef<"ArticleFamily", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ArticleFamily findUnique
+   */
+  export type ArticleFamilyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleFamily to fetch.
+     */
+    where: ArticleFamilyWhereUniqueInput
+  }
+
+  /**
+   * ArticleFamily findUniqueOrThrow
+   */
+  export type ArticleFamilyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleFamily to fetch.
+     */
+    where: ArticleFamilyWhereUniqueInput
+  }
+
+  /**
+   * ArticleFamily findFirst
+   */
+  export type ArticleFamilyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleFamily to fetch.
+     */
+    where?: ArticleFamilyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleFamilies to fetch.
+     */
+    orderBy?: ArticleFamilyOrderByWithRelationInput | ArticleFamilyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleFamilies.
+     */
+    cursor?: ArticleFamilyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleFamilies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleFamilies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleFamilies.
+     */
+    distinct?: ArticleFamilyScalarFieldEnum | ArticleFamilyScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleFamily findFirstOrThrow
+   */
+  export type ArticleFamilyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleFamily to fetch.
+     */
+    where?: ArticleFamilyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleFamilies to fetch.
+     */
+    orderBy?: ArticleFamilyOrderByWithRelationInput | ArticleFamilyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleFamilies.
+     */
+    cursor?: ArticleFamilyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleFamilies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleFamilies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleFamilies.
+     */
+    distinct?: ArticleFamilyScalarFieldEnum | ArticleFamilyScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleFamily findMany
+   */
+  export type ArticleFamilyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleFamilies to fetch.
+     */
+    where?: ArticleFamilyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleFamilies to fetch.
+     */
+    orderBy?: ArticleFamilyOrderByWithRelationInput | ArticleFamilyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ArticleFamilies.
+     */
+    cursor?: ArticleFamilyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleFamilies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleFamilies.
+     */
+    skip?: number
+    distinct?: ArticleFamilyScalarFieldEnum | ArticleFamilyScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleFamily create
+   */
+  export type ArticleFamilyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ArticleFamily.
+     */
+    data: XOR<ArticleFamilyCreateInput, ArticleFamilyUncheckedCreateInput>
+  }
+
+  /**
+   * ArticleFamily createMany
+   */
+  export type ArticleFamilyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ArticleFamilies.
+     */
+    data: ArticleFamilyCreateManyInput | ArticleFamilyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ArticleFamily createManyAndReturn
+   */
+  export type ArticleFamilyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * The data used to create many ArticleFamilies.
+     */
+    data: ArticleFamilyCreateManyInput | ArticleFamilyCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleFamily update
+   */
+  export type ArticleFamilyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ArticleFamily.
+     */
+    data: XOR<ArticleFamilyUpdateInput, ArticleFamilyUncheckedUpdateInput>
+    /**
+     * Choose, which ArticleFamily to update.
+     */
+    where: ArticleFamilyWhereUniqueInput
+  }
+
+  /**
+   * ArticleFamily updateMany
+   */
+  export type ArticleFamilyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ArticleFamilies.
+     */
+    data: XOR<ArticleFamilyUpdateManyMutationInput, ArticleFamilyUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleFamilies to update
+     */
+    where?: ArticleFamilyWhereInput
+    /**
+     * Limit how many ArticleFamilies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleFamily updateManyAndReturn
+   */
+  export type ArticleFamilyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * The data used to update ArticleFamilies.
+     */
+    data: XOR<ArticleFamilyUpdateManyMutationInput, ArticleFamilyUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleFamilies to update
+     */
+    where?: ArticleFamilyWhereInput
+    /**
+     * Limit how many ArticleFamilies to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleFamily upsert
+   */
+  export type ArticleFamilyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ArticleFamily to update in case it exists.
+     */
+    where: ArticleFamilyWhereUniqueInput
+    /**
+     * In case the ArticleFamily found by the `where` argument doesn't exist, create a new ArticleFamily with this data.
+     */
+    create: XOR<ArticleFamilyCreateInput, ArticleFamilyUncheckedCreateInput>
+    /**
+     * In case the ArticleFamily was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ArticleFamilyUpdateInput, ArticleFamilyUncheckedUpdateInput>
+  }
+
+  /**
+   * ArticleFamily delete
+   */
+  export type ArticleFamilyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+    /**
+     * Filter which ArticleFamily to delete.
+     */
+    where: ArticleFamilyWhereUniqueInput
+  }
+
+  /**
+   * ArticleFamily deleteMany
+   */
+  export type ArticleFamilyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleFamilies to delete
+     */
+    where?: ArticleFamilyWhereInput
+    /**
+     * Limit how many ArticleFamilies to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleFamily.sub_families
+   */
+  export type ArticleFamily$sub_familiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    where?: ArticleSubFamilyWhereInput
+    orderBy?: ArticleSubFamilyOrderByWithRelationInput | ArticleSubFamilyOrderByWithRelationInput[]
+    cursor?: ArticleSubFamilyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleSubFamilyScalarFieldEnum | ArticleSubFamilyScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleFamily.articles
+   */
+  export type ArticleFamily$articlesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    where?: ArticleServiceWhereInput
+    orderBy?: ArticleServiceOrderByWithRelationInput | ArticleServiceOrderByWithRelationInput[]
+    cursor?: ArticleServiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleServiceScalarFieldEnum | ArticleServiceScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleFamily without action
+   */
+  export type ArticleFamilyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleFamily
+     */
+    select?: ArticleFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleFamily
+     */
+    omit?: ArticleFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleFamilyInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ArticleSubFamily
+   */
+
+  export type AggregateArticleSubFamily = {
+    _count: ArticleSubFamilyCountAggregateOutputType | null
+    _avg: ArticleSubFamilyAvgAggregateOutputType | null
+    _sum: ArticleSubFamilySumAggregateOutputType | null
+    _min: ArticleSubFamilyMinAggregateOutputType | null
+    _max: ArticleSubFamilyMaxAggregateOutputType | null
+  }
+
+  export type ArticleSubFamilyAvgAggregateOutputType = {
+    remise_max_pct: Decimal | null
+    version_lock: number | null
+  }
+
+  export type ArticleSubFamilySumAggregateOutputType = {
+    remise_max_pct: Decimal | null
+    version_lock: number | null
+  }
+
+  export type ArticleSubFamilyMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    famille_id: string | null
+    parent_sous_famille_id: string | null
+    path: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    remise_max_pct: Decimal | null
+    description: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type ArticleSubFamilyMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    famille_id: string | null
+    parent_sous_famille_id: string | null
+    path: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    remise_max_pct: Decimal | null
+    description: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type ArticleSubFamilyCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    famille_id: number
+    parent_sous_famille_id: number
+    path: number
+    libelle_fr: number
+    libelle_ar: number
+    remise_max_pct: number
+    description: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type ArticleSubFamilyAvgAggregateInputType = {
+    remise_max_pct?: true
+    version_lock?: true
+  }
+
+  export type ArticleSubFamilySumAggregateInputType = {
+    remise_max_pct?: true
+    version_lock?: true
+  }
+
+  export type ArticleSubFamilyMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    famille_id?: true
+    parent_sous_famille_id?: true
+    path?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    remise_max_pct?: true
+    description?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type ArticleSubFamilyMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    famille_id?: true
+    parent_sous_famille_id?: true
+    path?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    remise_max_pct?: true
+    description?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type ArticleSubFamilyCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    famille_id?: true
+    parent_sous_famille_id?: true
+    path?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    remise_max_pct?: true
+    description?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type ArticleSubFamilyAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleSubFamily to aggregate.
+     */
+    where?: ArticleSubFamilyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleSubFamilies to fetch.
+     */
+    orderBy?: ArticleSubFamilyOrderByWithRelationInput | ArticleSubFamilyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ArticleSubFamilyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleSubFamilies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleSubFamilies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ArticleSubFamilies
+    **/
+    _count?: true | ArticleSubFamilyCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ArticleSubFamilyAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ArticleSubFamilySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ArticleSubFamilyMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ArticleSubFamilyMaxAggregateInputType
+  }
+
+  export type GetArticleSubFamilyAggregateType<T extends ArticleSubFamilyAggregateArgs> = {
+        [P in keyof T & keyof AggregateArticleSubFamily]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateArticleSubFamily[P]>
+      : GetScalarType<T[P], AggregateArticleSubFamily[P]>
+  }
+
+
+
+
+  export type ArticleSubFamilyGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleSubFamilyWhereInput
+    orderBy?: ArticleSubFamilyOrderByWithAggregationInput | ArticleSubFamilyOrderByWithAggregationInput[]
+    by: ArticleSubFamilyScalarFieldEnum[] | ArticleSubFamilyScalarFieldEnum
+    having?: ArticleSubFamilyScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ArticleSubFamilyCountAggregateInputType | true
+    _avg?: ArticleSubFamilyAvgAggregateInputType
+    _sum?: ArticleSubFamilySumAggregateInputType
+    _min?: ArticleSubFamilyMinAggregateInputType
+    _max?: ArticleSubFamilyMaxAggregateInputType
+  }
+
+  export type ArticleSubFamilyGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    famille_id: string
+    parent_sous_famille_id: string | null
+    path: string
+    libelle_fr: string
+    libelle_ar: string | null
+    remise_max_pct: Decimal | null
+    description: string | null
+    statut: $Enums.ActiveStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: ArticleSubFamilyCountAggregateOutputType | null
+    _avg: ArticleSubFamilyAvgAggregateOutputType | null
+    _sum: ArticleSubFamilySumAggregateOutputType | null
+    _min: ArticleSubFamilyMinAggregateOutputType | null
+    _max: ArticleSubFamilyMaxAggregateOutputType | null
+  }
+
+  type GetArticleSubFamilyGroupByPayload<T extends ArticleSubFamilyGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ArticleSubFamilyGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ArticleSubFamilyGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ArticleSubFamilyGroupByOutputType[P]>
+            : GetScalarType<T[P], ArticleSubFamilyGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ArticleSubFamilySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    famille_id?: boolean
+    parent_sous_famille_id?: boolean
+    path?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    remise_max_pct?: boolean
+    description?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    parent_sous_famille?: boolean | ArticleSubFamily$parent_sous_familleArgs<ExtArgs>
+    children?: boolean | ArticleSubFamily$childrenArgs<ExtArgs>
+    articles?: boolean | ArticleSubFamily$articlesArgs<ExtArgs>
+    _count?: boolean | ArticleSubFamilyCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["articleSubFamily"]>
+
+  export type ArticleSubFamilySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    famille_id?: boolean
+    parent_sous_famille_id?: boolean
+    path?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    remise_max_pct?: boolean
+    description?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    parent_sous_famille?: boolean | ArticleSubFamily$parent_sous_familleArgs<ExtArgs>
+  }, ExtArgs["result"]["articleSubFamily"]>
+
+  export type ArticleSubFamilySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    famille_id?: boolean
+    parent_sous_famille_id?: boolean
+    path?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    remise_max_pct?: boolean
+    description?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    parent_sous_famille?: boolean | ArticleSubFamily$parent_sous_familleArgs<ExtArgs>
+  }, ExtArgs["result"]["articleSubFamily"]>
+
+  export type ArticleSubFamilySelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    famille_id?: boolean
+    parent_sous_famille_id?: boolean
+    path?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    remise_max_pct?: boolean
+    description?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type ArticleSubFamilyOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "famille_id" | "parent_sous_famille_id" | "path" | "libelle_fr" | "libelle_ar" | "remise_max_pct" | "description" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["articleSubFamily"]>
+  export type ArticleSubFamilyInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    parent_sous_famille?: boolean | ArticleSubFamily$parent_sous_familleArgs<ExtArgs>
+    children?: boolean | ArticleSubFamily$childrenArgs<ExtArgs>
+    articles?: boolean | ArticleSubFamily$articlesArgs<ExtArgs>
+    _count?: boolean | ArticleSubFamilyCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ArticleSubFamilyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    parent_sous_famille?: boolean | ArticleSubFamily$parent_sous_familleArgs<ExtArgs>
+  }
+  export type ArticleSubFamilyIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    parent_sous_famille?: boolean | ArticleSubFamily$parent_sous_familleArgs<ExtArgs>
+  }
+
+  export type $ArticleSubFamilyPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ArticleSubFamily"
+    objects: {
+      famille: Prisma.$ArticleFamilyPayload<ExtArgs>
+      parent_sous_famille: Prisma.$ArticleSubFamilyPayload<ExtArgs> | null
+      children: Prisma.$ArticleSubFamilyPayload<ExtArgs>[]
+      articles: Prisma.$ArticleServicePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      famille_id: string
+      parent_sous_famille_id: string | null
+      path: string
+      libelle_fr: string
+      libelle_ar: string | null
+      remise_max_pct: Prisma.Decimal | null
+      description: string | null
+      statut: $Enums.ActiveStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["articleSubFamily"]>
+    composites: {}
+  }
+
+  type ArticleSubFamilyGetPayload<S extends boolean | null | undefined | ArticleSubFamilyDefaultArgs> = $Result.GetResult<Prisma.$ArticleSubFamilyPayload, S>
+
+  type ArticleSubFamilyCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ArticleSubFamilyFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ArticleSubFamilyCountAggregateInputType | true
+    }
+
+  export interface ArticleSubFamilyDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ArticleSubFamily'], meta: { name: 'ArticleSubFamily' } }
+    /**
+     * Find zero or one ArticleSubFamily that matches the filter.
+     * @param {ArticleSubFamilyFindUniqueArgs} args - Arguments to find a ArticleSubFamily
+     * @example
+     * // Get one ArticleSubFamily
+     * const articleSubFamily = await prisma.articleSubFamily.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ArticleSubFamilyFindUniqueArgs>(args: SelectSubset<T, ArticleSubFamilyFindUniqueArgs<ExtArgs>>): Prisma__ArticleSubFamilyClient<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ArticleSubFamily that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ArticleSubFamilyFindUniqueOrThrowArgs} args - Arguments to find a ArticleSubFamily
+     * @example
+     * // Get one ArticleSubFamily
+     * const articleSubFamily = await prisma.articleSubFamily.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ArticleSubFamilyFindUniqueOrThrowArgs>(args: SelectSubset<T, ArticleSubFamilyFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ArticleSubFamilyClient<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleSubFamily that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleSubFamilyFindFirstArgs} args - Arguments to find a ArticleSubFamily
+     * @example
+     * // Get one ArticleSubFamily
+     * const articleSubFamily = await prisma.articleSubFamily.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ArticleSubFamilyFindFirstArgs>(args?: SelectSubset<T, ArticleSubFamilyFindFirstArgs<ExtArgs>>): Prisma__ArticleSubFamilyClient<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleSubFamily that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleSubFamilyFindFirstOrThrowArgs} args - Arguments to find a ArticleSubFamily
+     * @example
+     * // Get one ArticleSubFamily
+     * const articleSubFamily = await prisma.articleSubFamily.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ArticleSubFamilyFindFirstOrThrowArgs>(args?: SelectSubset<T, ArticleSubFamilyFindFirstOrThrowArgs<ExtArgs>>): Prisma__ArticleSubFamilyClient<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ArticleSubFamilies that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleSubFamilyFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ArticleSubFamilies
+     * const articleSubFamilies = await prisma.articleSubFamily.findMany()
+     * 
+     * // Get first 10 ArticleSubFamilies
+     * const articleSubFamilies = await prisma.articleSubFamily.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const articleSubFamilyWithIdOnly = await prisma.articleSubFamily.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ArticleSubFamilyFindManyArgs>(args?: SelectSubset<T, ArticleSubFamilyFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ArticleSubFamily.
+     * @param {ArticleSubFamilyCreateArgs} args - Arguments to create a ArticleSubFamily.
+     * @example
+     * // Create one ArticleSubFamily
+     * const ArticleSubFamily = await prisma.articleSubFamily.create({
+     *   data: {
+     *     // ... data to create a ArticleSubFamily
+     *   }
+     * })
+     * 
+     */
+    create<T extends ArticleSubFamilyCreateArgs>(args: SelectSubset<T, ArticleSubFamilyCreateArgs<ExtArgs>>): Prisma__ArticleSubFamilyClient<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ArticleSubFamilies.
+     * @param {ArticleSubFamilyCreateManyArgs} args - Arguments to create many ArticleSubFamilies.
+     * @example
+     * // Create many ArticleSubFamilies
+     * const articleSubFamily = await prisma.articleSubFamily.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ArticleSubFamilyCreateManyArgs>(args?: SelectSubset<T, ArticleSubFamilyCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ArticleSubFamilies and returns the data saved in the database.
+     * @param {ArticleSubFamilyCreateManyAndReturnArgs} args - Arguments to create many ArticleSubFamilies.
+     * @example
+     * // Create many ArticleSubFamilies
+     * const articleSubFamily = await prisma.articleSubFamily.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ArticleSubFamilies and only return the `id`
+     * const articleSubFamilyWithIdOnly = await prisma.articleSubFamily.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ArticleSubFamilyCreateManyAndReturnArgs>(args?: SelectSubset<T, ArticleSubFamilyCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ArticleSubFamily.
+     * @param {ArticleSubFamilyDeleteArgs} args - Arguments to delete one ArticleSubFamily.
+     * @example
+     * // Delete one ArticleSubFamily
+     * const ArticleSubFamily = await prisma.articleSubFamily.delete({
+     *   where: {
+     *     // ... filter to delete one ArticleSubFamily
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ArticleSubFamilyDeleteArgs>(args: SelectSubset<T, ArticleSubFamilyDeleteArgs<ExtArgs>>): Prisma__ArticleSubFamilyClient<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ArticleSubFamily.
+     * @param {ArticleSubFamilyUpdateArgs} args - Arguments to update one ArticleSubFamily.
+     * @example
+     * // Update one ArticleSubFamily
+     * const articleSubFamily = await prisma.articleSubFamily.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ArticleSubFamilyUpdateArgs>(args: SelectSubset<T, ArticleSubFamilyUpdateArgs<ExtArgs>>): Prisma__ArticleSubFamilyClient<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ArticleSubFamilies.
+     * @param {ArticleSubFamilyDeleteManyArgs} args - Arguments to filter ArticleSubFamilies to delete.
+     * @example
+     * // Delete a few ArticleSubFamilies
+     * const { count } = await prisma.articleSubFamily.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ArticleSubFamilyDeleteManyArgs>(args?: SelectSubset<T, ArticleSubFamilyDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleSubFamilies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleSubFamilyUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ArticleSubFamilies
+     * const articleSubFamily = await prisma.articleSubFamily.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ArticleSubFamilyUpdateManyArgs>(args: SelectSubset<T, ArticleSubFamilyUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleSubFamilies and returns the data updated in the database.
+     * @param {ArticleSubFamilyUpdateManyAndReturnArgs} args - Arguments to update many ArticleSubFamilies.
+     * @example
+     * // Update many ArticleSubFamilies
+     * const articleSubFamily = await prisma.articleSubFamily.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ArticleSubFamilies and only return the `id`
+     * const articleSubFamilyWithIdOnly = await prisma.articleSubFamily.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ArticleSubFamilyUpdateManyAndReturnArgs>(args: SelectSubset<T, ArticleSubFamilyUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ArticleSubFamily.
+     * @param {ArticleSubFamilyUpsertArgs} args - Arguments to update or create a ArticleSubFamily.
+     * @example
+     * // Update or create a ArticleSubFamily
+     * const articleSubFamily = await prisma.articleSubFamily.upsert({
+     *   create: {
+     *     // ... data to create a ArticleSubFamily
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ArticleSubFamily we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ArticleSubFamilyUpsertArgs>(args: SelectSubset<T, ArticleSubFamilyUpsertArgs<ExtArgs>>): Prisma__ArticleSubFamilyClient<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ArticleSubFamilies.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleSubFamilyCountArgs} args - Arguments to filter ArticleSubFamilies to count.
+     * @example
+     * // Count the number of ArticleSubFamilies
+     * const count = await prisma.articleSubFamily.count({
+     *   where: {
+     *     // ... the filter for the ArticleSubFamilies we want to count
+     *   }
+     * })
+    **/
+    count<T extends ArticleSubFamilyCountArgs>(
+      args?: Subset<T, ArticleSubFamilyCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ArticleSubFamilyCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ArticleSubFamily.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleSubFamilyAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ArticleSubFamilyAggregateArgs>(args: Subset<T, ArticleSubFamilyAggregateArgs>): Prisma.PrismaPromise<GetArticleSubFamilyAggregateType<T>>
+
+    /**
+     * Group by ArticleSubFamily.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleSubFamilyGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ArticleSubFamilyGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ArticleSubFamilyGroupByArgs['orderBy'] }
+        : { orderBy?: ArticleSubFamilyGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ArticleSubFamilyGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetArticleSubFamilyGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ArticleSubFamily model
+   */
+  readonly fields: ArticleSubFamilyFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ArticleSubFamily.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ArticleSubFamilyClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    famille<T extends ArticleFamilyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleFamilyDefaultArgs<ExtArgs>>): Prisma__ArticleFamilyClient<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    parent_sous_famille<T extends ArticleSubFamily$parent_sous_familleArgs<ExtArgs> = {}>(args?: Subset<T, ArticleSubFamily$parent_sous_familleArgs<ExtArgs>>): Prisma__ArticleSubFamilyClient<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    children<T extends ArticleSubFamily$childrenArgs<ExtArgs> = {}>(args?: Subset<T, ArticleSubFamily$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    articles<T extends ArticleSubFamily$articlesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleSubFamily$articlesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ArticleSubFamily model
+   */
+  interface ArticleSubFamilyFieldRefs {
+    readonly id: FieldRef<"ArticleSubFamily", 'String'>
+    readonly tenant_id: FieldRef<"ArticleSubFamily", 'String'>
+    readonly code: FieldRef<"ArticleSubFamily", 'String'>
+    readonly famille_id: FieldRef<"ArticleSubFamily", 'String'>
+    readonly parent_sous_famille_id: FieldRef<"ArticleSubFamily", 'String'>
+    readonly path: FieldRef<"ArticleSubFamily", 'String'>
+    readonly libelle_fr: FieldRef<"ArticleSubFamily", 'String'>
+    readonly libelle_ar: FieldRef<"ArticleSubFamily", 'String'>
+    readonly remise_max_pct: FieldRef<"ArticleSubFamily", 'Decimal'>
+    readonly description: FieldRef<"ArticleSubFamily", 'String'>
+    readonly statut: FieldRef<"ArticleSubFamily", 'ActiveStatus'>
+    readonly created_at: FieldRef<"ArticleSubFamily", 'DateTime'>
+    readonly created_by: FieldRef<"ArticleSubFamily", 'String'>
+    readonly updated_at: FieldRef<"ArticleSubFamily", 'DateTime'>
+    readonly updated_by: FieldRef<"ArticleSubFamily", 'String'>
+    readonly version_lock: FieldRef<"ArticleSubFamily", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ArticleSubFamily findUnique
+   */
+  export type ArticleSubFamilyFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleSubFamily to fetch.
+     */
+    where: ArticleSubFamilyWhereUniqueInput
+  }
+
+  /**
+   * ArticleSubFamily findUniqueOrThrow
+   */
+  export type ArticleSubFamilyFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleSubFamily to fetch.
+     */
+    where: ArticleSubFamilyWhereUniqueInput
+  }
+
+  /**
+   * ArticleSubFamily findFirst
+   */
+  export type ArticleSubFamilyFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleSubFamily to fetch.
+     */
+    where?: ArticleSubFamilyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleSubFamilies to fetch.
+     */
+    orderBy?: ArticleSubFamilyOrderByWithRelationInput | ArticleSubFamilyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleSubFamilies.
+     */
+    cursor?: ArticleSubFamilyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleSubFamilies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleSubFamilies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleSubFamilies.
+     */
+    distinct?: ArticleSubFamilyScalarFieldEnum | ArticleSubFamilyScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleSubFamily findFirstOrThrow
+   */
+  export type ArticleSubFamilyFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleSubFamily to fetch.
+     */
+    where?: ArticleSubFamilyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleSubFamilies to fetch.
+     */
+    orderBy?: ArticleSubFamilyOrderByWithRelationInput | ArticleSubFamilyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleSubFamilies.
+     */
+    cursor?: ArticleSubFamilyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleSubFamilies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleSubFamilies.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleSubFamilies.
+     */
+    distinct?: ArticleSubFamilyScalarFieldEnum | ArticleSubFamilyScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleSubFamily findMany
+   */
+  export type ArticleSubFamilyFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleSubFamilies to fetch.
+     */
+    where?: ArticleSubFamilyWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleSubFamilies to fetch.
+     */
+    orderBy?: ArticleSubFamilyOrderByWithRelationInput | ArticleSubFamilyOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ArticleSubFamilies.
+     */
+    cursor?: ArticleSubFamilyWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleSubFamilies from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleSubFamilies.
+     */
+    skip?: number
+    distinct?: ArticleSubFamilyScalarFieldEnum | ArticleSubFamilyScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleSubFamily create
+   */
+  export type ArticleSubFamilyCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ArticleSubFamily.
+     */
+    data: XOR<ArticleSubFamilyCreateInput, ArticleSubFamilyUncheckedCreateInput>
+  }
+
+  /**
+   * ArticleSubFamily createMany
+   */
+  export type ArticleSubFamilyCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ArticleSubFamilies.
+     */
+    data: ArticleSubFamilyCreateManyInput | ArticleSubFamilyCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ArticleSubFamily createManyAndReturn
+   */
+  export type ArticleSubFamilyCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * The data used to create many ArticleSubFamilies.
+     */
+    data: ArticleSubFamilyCreateManyInput | ArticleSubFamilyCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleSubFamily update
+   */
+  export type ArticleSubFamilyUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ArticleSubFamily.
+     */
+    data: XOR<ArticleSubFamilyUpdateInput, ArticleSubFamilyUncheckedUpdateInput>
+    /**
+     * Choose, which ArticleSubFamily to update.
+     */
+    where: ArticleSubFamilyWhereUniqueInput
+  }
+
+  /**
+   * ArticleSubFamily updateMany
+   */
+  export type ArticleSubFamilyUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ArticleSubFamilies.
+     */
+    data: XOR<ArticleSubFamilyUpdateManyMutationInput, ArticleSubFamilyUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleSubFamilies to update
+     */
+    where?: ArticleSubFamilyWhereInput
+    /**
+     * Limit how many ArticleSubFamilies to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleSubFamily updateManyAndReturn
+   */
+  export type ArticleSubFamilyUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * The data used to update ArticleSubFamilies.
+     */
+    data: XOR<ArticleSubFamilyUpdateManyMutationInput, ArticleSubFamilyUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleSubFamilies to update
+     */
+    where?: ArticleSubFamilyWhereInput
+    /**
+     * Limit how many ArticleSubFamilies to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleSubFamily upsert
+   */
+  export type ArticleSubFamilyUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ArticleSubFamily to update in case it exists.
+     */
+    where: ArticleSubFamilyWhereUniqueInput
+    /**
+     * In case the ArticleSubFamily found by the `where` argument doesn't exist, create a new ArticleSubFamily with this data.
+     */
+    create: XOR<ArticleSubFamilyCreateInput, ArticleSubFamilyUncheckedCreateInput>
+    /**
+     * In case the ArticleSubFamily was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ArticleSubFamilyUpdateInput, ArticleSubFamilyUncheckedUpdateInput>
+  }
+
+  /**
+   * ArticleSubFamily delete
+   */
+  export type ArticleSubFamilyDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    /**
+     * Filter which ArticleSubFamily to delete.
+     */
+    where: ArticleSubFamilyWhereUniqueInput
+  }
+
+  /**
+   * ArticleSubFamily deleteMany
+   */
+  export type ArticleSubFamilyDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleSubFamilies to delete
+     */
+    where?: ArticleSubFamilyWhereInput
+    /**
+     * Limit how many ArticleSubFamilies to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleSubFamily.parent_sous_famille
+   */
+  export type ArticleSubFamily$parent_sous_familleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    where?: ArticleSubFamilyWhereInput
+  }
+
+  /**
+   * ArticleSubFamily.children
+   */
+  export type ArticleSubFamily$childrenArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+    where?: ArticleSubFamilyWhereInput
+    orderBy?: ArticleSubFamilyOrderByWithRelationInput | ArticleSubFamilyOrderByWithRelationInput[]
+    cursor?: ArticleSubFamilyWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleSubFamilyScalarFieldEnum | ArticleSubFamilyScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleSubFamily.articles
+   */
+  export type ArticleSubFamily$articlesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    where?: ArticleServiceWhereInput
+    orderBy?: ArticleServiceOrderByWithRelationInput | ArticleServiceOrderByWithRelationInput[]
+    cursor?: ArticleServiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleServiceScalarFieldEnum | ArticleServiceScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleSubFamily without action
+   */
+  export type ArticleSubFamilyDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleSubFamily
+     */
+    select?: ArticleSubFamilySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleSubFamily
+     */
+    omit?: ArticleSubFamilyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleSubFamilyInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ArticleService
+   */
+
+  export type AggregateArticleService = {
+    _count: ArticleServiceCountAggregateOutputType | null
+    _avg: ArticleServiceAvgAggregateOutputType | null
+    _sum: ArticleServiceSumAggregateOutputType | null
+    _min: ArticleServiceMinAggregateOutputType | null
+    _max: ArticleServiceMaxAggregateOutputType | null
+  }
+
+  export type ArticleServiceAvgAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type ArticleServiceSumAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type ArticleServiceMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    type_article_id: string | null
+    designation_fr: string | null
+    designation_ar: string | null
+    famille_id: string | null
+    sous_famille_id: string | null
+    unite_id: string | null
+    type_entite_indexation_id: string | null
+    soumis_fodec: boolean | null
+    prix_verrouille_facture: boolean | null
+    statut: $Enums.ArticleStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type ArticleServiceMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    type_article_id: string | null
+    designation_fr: string | null
+    designation_ar: string | null
+    famille_id: string | null
+    sous_famille_id: string | null
+    unite_id: string | null
+    type_entite_indexation_id: string | null
+    soumis_fodec: boolean | null
+    prix_verrouille_facture: boolean | null
+    statut: $Enums.ArticleStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type ArticleServiceCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    type_article_id: number
+    designation_fr: number
+    designation_ar: number
+    famille_id: number
+    sous_famille_id: number
+    unite_id: number
+    type_entite_indexation_id: number
+    soumis_fodec: number
+    prix_verrouille_facture: number
+    elements_lies_ids: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type ArticleServiceAvgAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type ArticleServiceSumAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type ArticleServiceMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    type_article_id?: true
+    designation_fr?: true
+    designation_ar?: true
+    famille_id?: true
+    sous_famille_id?: true
+    unite_id?: true
+    type_entite_indexation_id?: true
+    soumis_fodec?: true
+    prix_verrouille_facture?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type ArticleServiceMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    type_article_id?: true
+    designation_fr?: true
+    designation_ar?: true
+    famille_id?: true
+    sous_famille_id?: true
+    unite_id?: true
+    type_entite_indexation_id?: true
+    soumis_fodec?: true
+    prix_verrouille_facture?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type ArticleServiceCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    type_article_id?: true
+    designation_fr?: true
+    designation_ar?: true
+    famille_id?: true
+    sous_famille_id?: true
+    unite_id?: true
+    type_entite_indexation_id?: true
+    soumis_fodec?: true
+    prix_verrouille_facture?: true
+    elements_lies_ids?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type ArticleServiceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleService to aggregate.
+     */
+    where?: ArticleServiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleServices to fetch.
+     */
+    orderBy?: ArticleServiceOrderByWithRelationInput | ArticleServiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ArticleServiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleServices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleServices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ArticleServices
+    **/
+    _count?: true | ArticleServiceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ArticleServiceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ArticleServiceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ArticleServiceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ArticleServiceMaxAggregateInputType
+  }
+
+  export type GetArticleServiceAggregateType<T extends ArticleServiceAggregateArgs> = {
+        [P in keyof T & keyof AggregateArticleService]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateArticleService[P]>
+      : GetScalarType<T[P], AggregateArticleService[P]>
+  }
+
+
+
+
+  export type ArticleServiceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleServiceWhereInput
+    orderBy?: ArticleServiceOrderByWithAggregationInput | ArticleServiceOrderByWithAggregationInput[]
+    by: ArticleServiceScalarFieldEnum[] | ArticleServiceScalarFieldEnum
+    having?: ArticleServiceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ArticleServiceCountAggregateInputType | true
+    _avg?: ArticleServiceAvgAggregateInputType
+    _sum?: ArticleServiceSumAggregateInputType
+    _min?: ArticleServiceMinAggregateInputType
+    _max?: ArticleServiceMaxAggregateInputType
+  }
+
+  export type ArticleServiceGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id: string | null
+    soumis_fodec: boolean
+    prix_verrouille_facture: boolean
+    elements_lies_ids: JsonValue
+    statut: $Enums.ArticleStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: ArticleServiceCountAggregateOutputType | null
+    _avg: ArticleServiceAvgAggregateOutputType | null
+    _sum: ArticleServiceSumAggregateOutputType | null
+    _min: ArticleServiceMinAggregateOutputType | null
+    _max: ArticleServiceMaxAggregateOutputType | null
+  }
+
+  type GetArticleServiceGroupByPayload<T extends ArticleServiceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ArticleServiceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ArticleServiceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ArticleServiceGroupByOutputType[P]>
+            : GetScalarType<T[P], ArticleServiceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ArticleServiceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    type_article_id?: boolean
+    designation_fr?: boolean
+    designation_ar?: boolean
+    famille_id?: boolean
+    sous_famille_id?: boolean
+    unite_id?: boolean
+    type_entite_indexation_id?: boolean
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    unite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
+  }, ExtArgs["result"]["articleService"]>
+
+  export type ArticleServiceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    type_article_id?: boolean
+    designation_fr?: boolean
+    designation_ar?: boolean
+    famille_id?: boolean
+    sous_famille_id?: boolean
+    unite_id?: boolean
+    type_entite_indexation_id?: boolean
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    unite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
+  }, ExtArgs["result"]["articleService"]>
+
+  export type ArticleServiceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    type_article_id?: boolean
+    designation_fr?: boolean
+    designation_ar?: boolean
+    famille_id?: boolean
+    sous_famille_id?: boolean
+    unite_id?: boolean
+    type_entite_indexation_id?: boolean
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    unite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
+  }, ExtArgs["result"]["articleService"]>
+
+  export type ArticleServiceSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    type_article_id?: boolean
+    designation_fr?: boolean
+    designation_ar?: boolean
+    famille_id?: boolean
+    sous_famille_id?: boolean
+    unite_id?: boolean
+    type_entite_indexation_id?: boolean
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type ArticleServiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "type_article_id" | "designation_fr" | "designation_ar" | "famille_id" | "sous_famille_id" | "unite_id" | "type_entite_indexation_id" | "soumis_fodec" | "prix_verrouille_facture" | "elements_lies_ids" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["articleService"]>
+  export type ArticleServiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    unite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
+  }
+  export type ArticleServiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    unite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
+  }
+  export type ArticleServiceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
+    sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    unite?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
+  }
+
+  export type $ArticleServicePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ArticleService"
+    objects: {
+      famille: Prisma.$ArticleFamilyPayload<ExtArgs>
+      sous_famille: Prisma.$ArticleSubFamilyPayload<ExtArgs>
+      type_article: Prisma.$VocabularyPayload<ExtArgs>
+      unite: Prisma.$VocabularyPayload<ExtArgs>
+      type_entite_indexation: Prisma.$VocabularyPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      type_article_id: string
+      designation_fr: string
+      designation_ar: string | null
+      famille_id: string
+      sous_famille_id: string
+      unite_id: string
+      type_entite_indexation_id: string | null
+      soumis_fodec: boolean
+      prix_verrouille_facture: boolean
+      elements_lies_ids: Prisma.JsonValue
+      statut: $Enums.ArticleStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["articleService"]>
+    composites: {}
+  }
+
+  type ArticleServiceGetPayload<S extends boolean | null | undefined | ArticleServiceDefaultArgs> = $Result.GetResult<Prisma.$ArticleServicePayload, S>
+
+  type ArticleServiceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ArticleServiceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ArticleServiceCountAggregateInputType | true
+    }
+
+  export interface ArticleServiceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ArticleService'], meta: { name: 'ArticleService' } }
+    /**
+     * Find zero or one ArticleService that matches the filter.
+     * @param {ArticleServiceFindUniqueArgs} args - Arguments to find a ArticleService
+     * @example
+     * // Get one ArticleService
+     * const articleService = await prisma.articleService.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ArticleServiceFindUniqueArgs>(args: SelectSubset<T, ArticleServiceFindUniqueArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ArticleService that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ArticleServiceFindUniqueOrThrowArgs} args - Arguments to find a ArticleService
+     * @example
+     * // Get one ArticleService
+     * const articleService = await prisma.articleService.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ArticleServiceFindUniqueOrThrowArgs>(args: SelectSubset<T, ArticleServiceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleService that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleServiceFindFirstArgs} args - Arguments to find a ArticleService
+     * @example
+     * // Get one ArticleService
+     * const articleService = await prisma.articleService.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ArticleServiceFindFirstArgs>(args?: SelectSubset<T, ArticleServiceFindFirstArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleService that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleServiceFindFirstOrThrowArgs} args - Arguments to find a ArticleService
+     * @example
+     * // Get one ArticleService
+     * const articleService = await prisma.articleService.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ArticleServiceFindFirstOrThrowArgs>(args?: SelectSubset<T, ArticleServiceFindFirstOrThrowArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ArticleServices that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleServiceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ArticleServices
+     * const articleServices = await prisma.articleService.findMany()
+     * 
+     * // Get first 10 ArticleServices
+     * const articleServices = await prisma.articleService.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const articleServiceWithIdOnly = await prisma.articleService.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ArticleServiceFindManyArgs>(args?: SelectSubset<T, ArticleServiceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ArticleService.
+     * @param {ArticleServiceCreateArgs} args - Arguments to create a ArticleService.
+     * @example
+     * // Create one ArticleService
+     * const ArticleService = await prisma.articleService.create({
+     *   data: {
+     *     // ... data to create a ArticleService
+     *   }
+     * })
+     * 
+     */
+    create<T extends ArticleServiceCreateArgs>(args: SelectSubset<T, ArticleServiceCreateArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ArticleServices.
+     * @param {ArticleServiceCreateManyArgs} args - Arguments to create many ArticleServices.
+     * @example
+     * // Create many ArticleServices
+     * const articleService = await prisma.articleService.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ArticleServiceCreateManyArgs>(args?: SelectSubset<T, ArticleServiceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ArticleServices and returns the data saved in the database.
+     * @param {ArticleServiceCreateManyAndReturnArgs} args - Arguments to create many ArticleServices.
+     * @example
+     * // Create many ArticleServices
+     * const articleService = await prisma.articleService.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ArticleServices and only return the `id`
+     * const articleServiceWithIdOnly = await prisma.articleService.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ArticleServiceCreateManyAndReturnArgs>(args?: SelectSubset<T, ArticleServiceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ArticleService.
+     * @param {ArticleServiceDeleteArgs} args - Arguments to delete one ArticleService.
+     * @example
+     * // Delete one ArticleService
+     * const ArticleService = await prisma.articleService.delete({
+     *   where: {
+     *     // ... filter to delete one ArticleService
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ArticleServiceDeleteArgs>(args: SelectSubset<T, ArticleServiceDeleteArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ArticleService.
+     * @param {ArticleServiceUpdateArgs} args - Arguments to update one ArticleService.
+     * @example
+     * // Update one ArticleService
+     * const articleService = await prisma.articleService.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ArticleServiceUpdateArgs>(args: SelectSubset<T, ArticleServiceUpdateArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ArticleServices.
+     * @param {ArticleServiceDeleteManyArgs} args - Arguments to filter ArticleServices to delete.
+     * @example
+     * // Delete a few ArticleServices
+     * const { count } = await prisma.articleService.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ArticleServiceDeleteManyArgs>(args?: SelectSubset<T, ArticleServiceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleServices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleServiceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ArticleServices
+     * const articleService = await prisma.articleService.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ArticleServiceUpdateManyArgs>(args: SelectSubset<T, ArticleServiceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleServices and returns the data updated in the database.
+     * @param {ArticleServiceUpdateManyAndReturnArgs} args - Arguments to update many ArticleServices.
+     * @example
+     * // Update many ArticleServices
+     * const articleService = await prisma.articleService.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ArticleServices and only return the `id`
+     * const articleServiceWithIdOnly = await prisma.articleService.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ArticleServiceUpdateManyAndReturnArgs>(args: SelectSubset<T, ArticleServiceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ArticleService.
+     * @param {ArticleServiceUpsertArgs} args - Arguments to update or create a ArticleService.
+     * @example
+     * // Update or create a ArticleService
+     * const articleService = await prisma.articleService.upsert({
+     *   create: {
+     *     // ... data to create a ArticleService
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ArticleService we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ArticleServiceUpsertArgs>(args: SelectSubset<T, ArticleServiceUpsertArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ArticleServices.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleServiceCountArgs} args - Arguments to filter ArticleServices to count.
+     * @example
+     * // Count the number of ArticleServices
+     * const count = await prisma.articleService.count({
+     *   where: {
+     *     // ... the filter for the ArticleServices we want to count
+     *   }
+     * })
+    **/
+    count<T extends ArticleServiceCountArgs>(
+      args?: Subset<T, ArticleServiceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ArticleServiceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ArticleService.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleServiceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ArticleServiceAggregateArgs>(args: Subset<T, ArticleServiceAggregateArgs>): Prisma.PrismaPromise<GetArticleServiceAggregateType<T>>
+
+    /**
+     * Group by ArticleService.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleServiceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ArticleServiceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ArticleServiceGroupByArgs['orderBy'] }
+        : { orderBy?: ArticleServiceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ArticleServiceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetArticleServiceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ArticleService model
+   */
+  readonly fields: ArticleServiceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ArticleService.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ArticleServiceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    famille<T extends ArticleFamilyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleFamilyDefaultArgs<ExtArgs>>): Prisma__ArticleFamilyClient<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    sous_famille<T extends ArticleSubFamilyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleSubFamilyDefaultArgs<ExtArgs>>): Prisma__ArticleSubFamilyClient<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    type_article<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    unite<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    type_entite_indexation<T extends ArticleService$type_entite_indexationArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$type_entite_indexationArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ArticleService model
+   */
+  interface ArticleServiceFieldRefs {
+    readonly id: FieldRef<"ArticleService", 'String'>
+    readonly tenant_id: FieldRef<"ArticleService", 'String'>
+    readonly code: FieldRef<"ArticleService", 'String'>
+    readonly type_article_id: FieldRef<"ArticleService", 'String'>
+    readonly designation_fr: FieldRef<"ArticleService", 'String'>
+    readonly designation_ar: FieldRef<"ArticleService", 'String'>
+    readonly famille_id: FieldRef<"ArticleService", 'String'>
+    readonly sous_famille_id: FieldRef<"ArticleService", 'String'>
+    readonly unite_id: FieldRef<"ArticleService", 'String'>
+    readonly type_entite_indexation_id: FieldRef<"ArticleService", 'String'>
+    readonly soumis_fodec: FieldRef<"ArticleService", 'Boolean'>
+    readonly prix_verrouille_facture: FieldRef<"ArticleService", 'Boolean'>
+    readonly elements_lies_ids: FieldRef<"ArticleService", 'Json'>
+    readonly statut: FieldRef<"ArticleService", 'ArticleStatus'>
+    readonly created_at: FieldRef<"ArticleService", 'DateTime'>
+    readonly created_by: FieldRef<"ArticleService", 'String'>
+    readonly updated_at: FieldRef<"ArticleService", 'DateTime'>
+    readonly updated_by: FieldRef<"ArticleService", 'String'>
+    readonly version_lock: FieldRef<"ArticleService", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ArticleService findUnique
+   */
+  export type ArticleServiceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleService to fetch.
+     */
+    where: ArticleServiceWhereUniqueInput
+  }
+
+  /**
+   * ArticleService findUniqueOrThrow
+   */
+  export type ArticleServiceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleService to fetch.
+     */
+    where: ArticleServiceWhereUniqueInput
+  }
+
+  /**
+   * ArticleService findFirst
+   */
+  export type ArticleServiceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleService to fetch.
+     */
+    where?: ArticleServiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleServices to fetch.
+     */
+    orderBy?: ArticleServiceOrderByWithRelationInput | ArticleServiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleServices.
+     */
+    cursor?: ArticleServiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleServices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleServices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleServices.
+     */
+    distinct?: ArticleServiceScalarFieldEnum | ArticleServiceScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleService findFirstOrThrow
+   */
+  export type ArticleServiceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleService to fetch.
+     */
+    where?: ArticleServiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleServices to fetch.
+     */
+    orderBy?: ArticleServiceOrderByWithRelationInput | ArticleServiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleServices.
+     */
+    cursor?: ArticleServiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleServices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleServices.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleServices.
+     */
+    distinct?: ArticleServiceScalarFieldEnum | ArticleServiceScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleService findMany
+   */
+  export type ArticleServiceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleServices to fetch.
+     */
+    where?: ArticleServiceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleServices to fetch.
+     */
+    orderBy?: ArticleServiceOrderByWithRelationInput | ArticleServiceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ArticleServices.
+     */
+    cursor?: ArticleServiceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleServices from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleServices.
+     */
+    skip?: number
+    distinct?: ArticleServiceScalarFieldEnum | ArticleServiceScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleService create
+   */
+  export type ArticleServiceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ArticleService.
+     */
+    data: XOR<ArticleServiceCreateInput, ArticleServiceUncheckedCreateInput>
+  }
+
+  /**
+   * ArticleService createMany
+   */
+  export type ArticleServiceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ArticleServices.
+     */
+    data: ArticleServiceCreateManyInput | ArticleServiceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ArticleService createManyAndReturn
+   */
+  export type ArticleServiceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * The data used to create many ArticleServices.
+     */
+    data: ArticleServiceCreateManyInput | ArticleServiceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleService update
+   */
+  export type ArticleServiceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ArticleService.
+     */
+    data: XOR<ArticleServiceUpdateInput, ArticleServiceUncheckedUpdateInput>
+    /**
+     * Choose, which ArticleService to update.
+     */
+    where: ArticleServiceWhereUniqueInput
+  }
+
+  /**
+   * ArticleService updateMany
+   */
+  export type ArticleServiceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ArticleServices.
+     */
+    data: XOR<ArticleServiceUpdateManyMutationInput, ArticleServiceUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleServices to update
+     */
+    where?: ArticleServiceWhereInput
+    /**
+     * Limit how many ArticleServices to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleService updateManyAndReturn
+   */
+  export type ArticleServiceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * The data used to update ArticleServices.
+     */
+    data: XOR<ArticleServiceUpdateManyMutationInput, ArticleServiceUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleServices to update
+     */
+    where?: ArticleServiceWhereInput
+    /**
+     * Limit how many ArticleServices to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleService upsert
+   */
+  export type ArticleServiceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ArticleService to update in case it exists.
+     */
+    where: ArticleServiceWhereUniqueInput
+    /**
+     * In case the ArticleService found by the `where` argument doesn't exist, create a new ArticleService with this data.
+     */
+    create: XOR<ArticleServiceCreateInput, ArticleServiceUncheckedCreateInput>
+    /**
+     * In case the ArticleService was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ArticleServiceUpdateInput, ArticleServiceUncheckedUpdateInput>
+  }
+
+  /**
+   * ArticleService delete
+   */
+  export type ArticleServiceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    /**
+     * Filter which ArticleService to delete.
+     */
+    where: ArticleServiceWhereUniqueInput
+  }
+
+  /**
+   * ArticleService deleteMany
+   */
+  export type ArticleServiceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleServices to delete
+     */
+    where?: ArticleServiceWhereInput
+    /**
+     * Limit how many ArticleServices to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleService.type_entite_indexation
+   */
+  export type ArticleService$type_entite_indexationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vocabulary
+     */
+    select?: VocabularySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vocabulary
+     */
+    omit?: VocabularyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VocabularyInclude<ExtArgs> | null
+    where?: VocabularyWhereInput
+  }
+
+  /**
+   * ArticleService without action
+   */
+  export type ArticleServiceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -7488,12 +13256,105 @@ export namespace Prisma {
   export type SectorZoneScalarFieldEnum = (typeof SectorZoneScalarFieldEnum)[keyof typeof SectorZoneScalarFieldEnum]
 
 
+  export const VatRateScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    taux: 'taux',
+    libelle: 'libelle',
+    libelle_ar: 'libelle_ar',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type VatRateScalarFieldEnum = (typeof VatRateScalarFieldEnum)[keyof typeof VatRateScalarFieldEnum]
+
+
+  export const ArticleFamilyScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    libelle_fr: 'libelle_fr',
+    libelle_ar: 'libelle_ar',
+    nature_id: 'nature_id',
+    tva_defaut_id: 'tva_defaut_id',
+    compte_produit: 'compte_produit',
+    axe_analytique_code: 'axe_analytique_code',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type ArticleFamilyScalarFieldEnum = (typeof ArticleFamilyScalarFieldEnum)[keyof typeof ArticleFamilyScalarFieldEnum]
+
+
+  export const ArticleSubFamilyScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    famille_id: 'famille_id',
+    parent_sous_famille_id: 'parent_sous_famille_id',
+    path: 'path',
+    libelle_fr: 'libelle_fr',
+    libelle_ar: 'libelle_ar',
+    remise_max_pct: 'remise_max_pct',
+    description: 'description',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type ArticleSubFamilyScalarFieldEnum = (typeof ArticleSubFamilyScalarFieldEnum)[keyof typeof ArticleSubFamilyScalarFieldEnum]
+
+
+  export const ArticleServiceScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    type_article_id: 'type_article_id',
+    designation_fr: 'designation_fr',
+    designation_ar: 'designation_ar',
+    famille_id: 'famille_id',
+    sous_famille_id: 'sous_famille_id',
+    unite_id: 'unite_id',
+    type_entite_indexation_id: 'type_entite_indexation_id',
+    soumis_fodec: 'soumis_fodec',
+    prix_verrouille_facture: 'prix_verrouille_facture',
+    elements_lies_ids: 'elements_lies_ids',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type ArticleServiceScalarFieldEnum = (typeof ArticleServiceScalarFieldEnum)[keyof typeof ArticleServiceScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
   };
 
   export type SortOrder = (typeof SortOrder)[keyof typeof SortOrder]
+
+
+  export const JsonNullValueInput: {
+    JsonNull: typeof JsonNull
+  };
+
+  export type JsonNullValueInput = (typeof JsonNullValueInput)[keyof typeof JsonNullValueInput]
 
 
   export const QueryMode: {
@@ -7510,6 +13371,15 @@ export namespace Prisma {
   };
 
   export type NullsOrder = (typeof NullsOrder)[keyof typeof NullsOrder]
+
+
+  export const JsonNullValueFilter: {
+    DbNull: typeof DbNull,
+    JsonNull: typeof JsonNull,
+    AnyNull: typeof AnyNull
+  };
+
+  export type JsonNullValueFilter = (typeof JsonNullValueFilter)[keyof typeof JsonNullValueFilter]
 
 
   /**
@@ -7605,6 +13475,34 @@ export namespace Prisma {
    * Reference to a field of type 'ActiveStatus[]'
    */
   export type ListEnumActiveStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ActiveStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'Json'
+   */
+  export type JsonFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'Json'>
+    
+
+
+  /**
+   * Reference to a field of type 'QueryMode'
+   */
+  export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'ArticleStatus'
+   */
+  export type EnumArticleStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ArticleStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'ArticleStatus[]'
+   */
+  export type ListEnumArticleStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ArticleStatus[]'>
     
 
 
@@ -7844,6 +13742,10 @@ export namespace Prisma {
     child_links?: VocabularyHierarchyListRelationFilter
     parent_links?: VocabularyHierarchyListRelationFilter
     sectors?: SectorZoneListRelationFilter
+    family_natures?: ArticleFamilyListRelationFilter
+    article_types?: ArticleServiceListRelationFilter
+    article_units?: ArticleServiceListRelationFilter
+    article_index_entities?: ArticleServiceListRelationFilter
   }
 
   export type VocabularyOrderByWithRelationInput = {
@@ -7864,6 +13766,10 @@ export namespace Prisma {
     child_links?: VocabularyHierarchyOrderByRelationAggregateInput
     parent_links?: VocabularyHierarchyOrderByRelationAggregateInput
     sectors?: SectorZoneOrderByRelationAggregateInput
+    family_natures?: ArticleFamilyOrderByRelationAggregateInput
+    article_types?: ArticleServiceOrderByRelationAggregateInput
+    article_units?: ArticleServiceOrderByRelationAggregateInput
+    article_index_entities?: ArticleServiceOrderByRelationAggregateInput
   }
 
   export type VocabularyWhereUniqueInput = Prisma.AtLeast<{
@@ -7888,6 +13794,10 @@ export namespace Prisma {
     child_links?: VocabularyHierarchyListRelationFilter
     parent_links?: VocabularyHierarchyListRelationFilter
     sectors?: SectorZoneListRelationFilter
+    family_natures?: ArticleFamilyListRelationFilter
+    article_types?: ArticleServiceListRelationFilter
+    article_units?: ArticleServiceListRelationFilter
+    article_index_entities?: ArticleServiceListRelationFilter
   }, "id" | "tenant_id_type_vocabulaire_id_code">
 
   export type VocabularyOrderByWithAggregationInput = {
@@ -8111,6 +14021,478 @@ export namespace Prisma {
     updated_at?: DateTimeWithAggregatesFilter<"SectorZone"> | Date | string
     updated_by?: UuidWithAggregatesFilter<"SectorZone"> | string
     version_lock?: IntWithAggregatesFilter<"SectorZone"> | number
+  }
+
+  export type VatRateWhereInput = {
+    AND?: VatRateWhereInput | VatRateWhereInput[]
+    OR?: VatRateWhereInput[]
+    NOT?: VatRateWhereInput | VatRateWhereInput[]
+    id?: UuidFilter<"VatRate"> | string
+    tenant_id?: UuidFilter<"VatRate"> | string
+    code?: StringFilter<"VatRate"> | string
+    taux?: DecimalFilter<"VatRate"> | Decimal | DecimalJsLike | number | string
+    libelle?: StringFilter<"VatRate"> | string
+    libelle_ar?: StringNullableFilter<"VatRate"> | string | null
+    statut?: EnumActiveStatusFilter<"VatRate"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"VatRate"> | Date | string
+    created_by?: UuidFilter<"VatRate"> | string
+    updated_at?: DateTimeFilter<"VatRate"> | Date | string
+    updated_by?: UuidFilter<"VatRate"> | string
+    version_lock?: IntFilter<"VatRate"> | number
+    families?: ArticleFamilyListRelationFilter
+  }
+
+  export type VatRateOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    taux?: SortOrder
+    libelle?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    families?: ArticleFamilyOrderByRelationAggregateInput
+  }
+
+  export type VatRateWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: VatRateTenant_idCodeCompoundUniqueInput
+    AND?: VatRateWhereInput | VatRateWhereInput[]
+    OR?: VatRateWhereInput[]
+    NOT?: VatRateWhereInput | VatRateWhereInput[]
+    tenant_id?: UuidFilter<"VatRate"> | string
+    code?: StringFilter<"VatRate"> | string
+    taux?: DecimalFilter<"VatRate"> | Decimal | DecimalJsLike | number | string
+    libelle?: StringFilter<"VatRate"> | string
+    libelle_ar?: StringNullableFilter<"VatRate"> | string | null
+    statut?: EnumActiveStatusFilter<"VatRate"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"VatRate"> | Date | string
+    created_by?: UuidFilter<"VatRate"> | string
+    updated_at?: DateTimeFilter<"VatRate"> | Date | string
+    updated_by?: UuidFilter<"VatRate"> | string
+    version_lock?: IntFilter<"VatRate"> | number
+    families?: ArticleFamilyListRelationFilter
+  }, "id" | "tenant_id_code">
+
+  export type VatRateOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    taux?: SortOrder
+    libelle?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: VatRateCountOrderByAggregateInput
+    _avg?: VatRateAvgOrderByAggregateInput
+    _max?: VatRateMaxOrderByAggregateInput
+    _min?: VatRateMinOrderByAggregateInput
+    _sum?: VatRateSumOrderByAggregateInput
+  }
+
+  export type VatRateScalarWhereWithAggregatesInput = {
+    AND?: VatRateScalarWhereWithAggregatesInput | VatRateScalarWhereWithAggregatesInput[]
+    OR?: VatRateScalarWhereWithAggregatesInput[]
+    NOT?: VatRateScalarWhereWithAggregatesInput | VatRateScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"VatRate"> | string
+    tenant_id?: UuidWithAggregatesFilter<"VatRate"> | string
+    code?: StringWithAggregatesFilter<"VatRate"> | string
+    taux?: DecimalWithAggregatesFilter<"VatRate"> | Decimal | DecimalJsLike | number | string
+    libelle?: StringWithAggregatesFilter<"VatRate"> | string
+    libelle_ar?: StringNullableWithAggregatesFilter<"VatRate"> | string | null
+    statut?: EnumActiveStatusWithAggregatesFilter<"VatRate"> | $Enums.ActiveStatus
+    created_at?: DateTimeWithAggregatesFilter<"VatRate"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"VatRate"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"VatRate"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"VatRate"> | string
+    version_lock?: IntWithAggregatesFilter<"VatRate"> | number
+  }
+
+  export type ArticleFamilyWhereInput = {
+    AND?: ArticleFamilyWhereInput | ArticleFamilyWhereInput[]
+    OR?: ArticleFamilyWhereInput[]
+    NOT?: ArticleFamilyWhereInput | ArticleFamilyWhereInput[]
+    id?: UuidFilter<"ArticleFamily"> | string
+    tenant_id?: UuidFilter<"ArticleFamily"> | string
+    code?: StringFilter<"ArticleFamily"> | string
+    libelle_fr?: StringFilter<"ArticleFamily"> | string
+    libelle_ar?: StringNullableFilter<"ArticleFamily"> | string | null
+    nature_id?: UuidFilter<"ArticleFamily"> | string
+    tva_defaut_id?: UuidFilter<"ArticleFamily"> | string
+    compte_produit?: StringFilter<"ArticleFamily"> | string
+    axe_analytique_code?: StringNullableFilter<"ArticleFamily"> | string | null
+    statut?: EnumActiveStatusFilter<"ArticleFamily"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"ArticleFamily"> | Date | string
+    created_by?: UuidFilter<"ArticleFamily"> | string
+    updated_at?: DateTimeFilter<"ArticleFamily"> | Date | string
+    updated_by?: UuidFilter<"ArticleFamily"> | string
+    version_lock?: IntFilter<"ArticleFamily"> | number
+    nature?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    tva_defaut?: XOR<VatRateScalarRelationFilter, VatRateWhereInput>
+    sub_families?: ArticleSubFamilyListRelationFilter
+    articles?: ArticleServiceListRelationFilter
+  }
+
+  export type ArticleFamilyOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    nature_id?: SortOrder
+    tva_defaut_id?: SortOrder
+    compte_produit?: SortOrder
+    axe_analytique_code?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    nature?: VocabularyOrderByWithRelationInput
+    tva_defaut?: VatRateOrderByWithRelationInput
+    sub_families?: ArticleSubFamilyOrderByRelationAggregateInput
+    articles?: ArticleServiceOrderByRelationAggregateInput
+  }
+
+  export type ArticleFamilyWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: ArticleFamilyTenant_idCodeCompoundUniqueInput
+    AND?: ArticleFamilyWhereInput | ArticleFamilyWhereInput[]
+    OR?: ArticleFamilyWhereInput[]
+    NOT?: ArticleFamilyWhereInput | ArticleFamilyWhereInput[]
+    tenant_id?: UuidFilter<"ArticleFamily"> | string
+    code?: StringFilter<"ArticleFamily"> | string
+    libelle_fr?: StringFilter<"ArticleFamily"> | string
+    libelle_ar?: StringNullableFilter<"ArticleFamily"> | string | null
+    nature_id?: UuidFilter<"ArticleFamily"> | string
+    tva_defaut_id?: UuidFilter<"ArticleFamily"> | string
+    compte_produit?: StringFilter<"ArticleFamily"> | string
+    axe_analytique_code?: StringNullableFilter<"ArticleFamily"> | string | null
+    statut?: EnumActiveStatusFilter<"ArticleFamily"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"ArticleFamily"> | Date | string
+    created_by?: UuidFilter<"ArticleFamily"> | string
+    updated_at?: DateTimeFilter<"ArticleFamily"> | Date | string
+    updated_by?: UuidFilter<"ArticleFamily"> | string
+    version_lock?: IntFilter<"ArticleFamily"> | number
+    nature?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    tva_defaut?: XOR<VatRateScalarRelationFilter, VatRateWhereInput>
+    sub_families?: ArticleSubFamilyListRelationFilter
+    articles?: ArticleServiceListRelationFilter
+  }, "id" | "tenant_id_code">
+
+  export type ArticleFamilyOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    nature_id?: SortOrder
+    tva_defaut_id?: SortOrder
+    compte_produit?: SortOrder
+    axe_analytique_code?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: ArticleFamilyCountOrderByAggregateInput
+    _avg?: ArticleFamilyAvgOrderByAggregateInput
+    _max?: ArticleFamilyMaxOrderByAggregateInput
+    _min?: ArticleFamilyMinOrderByAggregateInput
+    _sum?: ArticleFamilySumOrderByAggregateInput
+  }
+
+  export type ArticleFamilyScalarWhereWithAggregatesInput = {
+    AND?: ArticleFamilyScalarWhereWithAggregatesInput | ArticleFamilyScalarWhereWithAggregatesInput[]
+    OR?: ArticleFamilyScalarWhereWithAggregatesInput[]
+    NOT?: ArticleFamilyScalarWhereWithAggregatesInput | ArticleFamilyScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"ArticleFamily"> | string
+    tenant_id?: UuidWithAggregatesFilter<"ArticleFamily"> | string
+    code?: StringWithAggregatesFilter<"ArticleFamily"> | string
+    libelle_fr?: StringWithAggregatesFilter<"ArticleFamily"> | string
+    libelle_ar?: StringNullableWithAggregatesFilter<"ArticleFamily"> | string | null
+    nature_id?: UuidWithAggregatesFilter<"ArticleFamily"> | string
+    tva_defaut_id?: UuidWithAggregatesFilter<"ArticleFamily"> | string
+    compte_produit?: StringWithAggregatesFilter<"ArticleFamily"> | string
+    axe_analytique_code?: StringNullableWithAggregatesFilter<"ArticleFamily"> | string | null
+    statut?: EnumActiveStatusWithAggregatesFilter<"ArticleFamily"> | $Enums.ActiveStatus
+    created_at?: DateTimeWithAggregatesFilter<"ArticleFamily"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"ArticleFamily"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"ArticleFamily"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"ArticleFamily"> | string
+    version_lock?: IntWithAggregatesFilter<"ArticleFamily"> | number
+  }
+
+  export type ArticleSubFamilyWhereInput = {
+    AND?: ArticleSubFamilyWhereInput | ArticleSubFamilyWhereInput[]
+    OR?: ArticleSubFamilyWhereInput[]
+    NOT?: ArticleSubFamilyWhereInput | ArticleSubFamilyWhereInput[]
+    id?: UuidFilter<"ArticleSubFamily"> | string
+    tenant_id?: UuidFilter<"ArticleSubFamily"> | string
+    code?: StringFilter<"ArticleSubFamily"> | string
+    famille_id?: UuidFilter<"ArticleSubFamily"> | string
+    parent_sous_famille_id?: UuidNullableFilter<"ArticleSubFamily"> | string | null
+    path?: StringFilter<"ArticleSubFamily"> | string
+    libelle_fr?: StringFilter<"ArticleSubFamily"> | string
+    libelle_ar?: StringNullableFilter<"ArticleSubFamily"> | string | null
+    remise_max_pct?: DecimalNullableFilter<"ArticleSubFamily"> | Decimal | DecimalJsLike | number | string | null
+    description?: StringNullableFilter<"ArticleSubFamily"> | string | null
+    statut?: EnumActiveStatusFilter<"ArticleSubFamily"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"ArticleSubFamily"> | Date | string
+    created_by?: UuidFilter<"ArticleSubFamily"> | string
+    updated_at?: DateTimeFilter<"ArticleSubFamily"> | Date | string
+    updated_by?: UuidFilter<"ArticleSubFamily"> | string
+    version_lock?: IntFilter<"ArticleSubFamily"> | number
+    famille?: XOR<ArticleFamilyScalarRelationFilter, ArticleFamilyWhereInput>
+    parent_sous_famille?: XOR<ArticleSubFamilyNullableScalarRelationFilter, ArticleSubFamilyWhereInput> | null
+    children?: ArticleSubFamilyListRelationFilter
+    articles?: ArticleServiceListRelationFilter
+  }
+
+  export type ArticleSubFamilyOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    famille_id?: SortOrder
+    parent_sous_famille_id?: SortOrderInput | SortOrder
+    path?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    remise_max_pct?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    famille?: ArticleFamilyOrderByWithRelationInput
+    parent_sous_famille?: ArticleSubFamilyOrderByWithRelationInput
+    children?: ArticleSubFamilyOrderByRelationAggregateInput
+    articles?: ArticleServiceOrderByRelationAggregateInput
+  }
+
+  export type ArticleSubFamilyWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: ArticleSubFamilyTenant_idCodeCompoundUniqueInput
+    AND?: ArticleSubFamilyWhereInput | ArticleSubFamilyWhereInput[]
+    OR?: ArticleSubFamilyWhereInput[]
+    NOT?: ArticleSubFamilyWhereInput | ArticleSubFamilyWhereInput[]
+    tenant_id?: UuidFilter<"ArticleSubFamily"> | string
+    code?: StringFilter<"ArticleSubFamily"> | string
+    famille_id?: UuidFilter<"ArticleSubFamily"> | string
+    parent_sous_famille_id?: UuidNullableFilter<"ArticleSubFamily"> | string | null
+    path?: StringFilter<"ArticleSubFamily"> | string
+    libelle_fr?: StringFilter<"ArticleSubFamily"> | string
+    libelle_ar?: StringNullableFilter<"ArticleSubFamily"> | string | null
+    remise_max_pct?: DecimalNullableFilter<"ArticleSubFamily"> | Decimal | DecimalJsLike | number | string | null
+    description?: StringNullableFilter<"ArticleSubFamily"> | string | null
+    statut?: EnumActiveStatusFilter<"ArticleSubFamily"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"ArticleSubFamily"> | Date | string
+    created_by?: UuidFilter<"ArticleSubFamily"> | string
+    updated_at?: DateTimeFilter<"ArticleSubFamily"> | Date | string
+    updated_by?: UuidFilter<"ArticleSubFamily"> | string
+    version_lock?: IntFilter<"ArticleSubFamily"> | number
+    famille?: XOR<ArticleFamilyScalarRelationFilter, ArticleFamilyWhereInput>
+    parent_sous_famille?: XOR<ArticleSubFamilyNullableScalarRelationFilter, ArticleSubFamilyWhereInput> | null
+    children?: ArticleSubFamilyListRelationFilter
+    articles?: ArticleServiceListRelationFilter
+  }, "id" | "tenant_id_code">
+
+  export type ArticleSubFamilyOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    famille_id?: SortOrder
+    parent_sous_famille_id?: SortOrderInput | SortOrder
+    path?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    remise_max_pct?: SortOrderInput | SortOrder
+    description?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: ArticleSubFamilyCountOrderByAggregateInput
+    _avg?: ArticleSubFamilyAvgOrderByAggregateInput
+    _max?: ArticleSubFamilyMaxOrderByAggregateInput
+    _min?: ArticleSubFamilyMinOrderByAggregateInput
+    _sum?: ArticleSubFamilySumOrderByAggregateInput
+  }
+
+  export type ArticleSubFamilyScalarWhereWithAggregatesInput = {
+    AND?: ArticleSubFamilyScalarWhereWithAggregatesInput | ArticleSubFamilyScalarWhereWithAggregatesInput[]
+    OR?: ArticleSubFamilyScalarWhereWithAggregatesInput[]
+    NOT?: ArticleSubFamilyScalarWhereWithAggregatesInput | ArticleSubFamilyScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"ArticleSubFamily"> | string
+    tenant_id?: UuidWithAggregatesFilter<"ArticleSubFamily"> | string
+    code?: StringWithAggregatesFilter<"ArticleSubFamily"> | string
+    famille_id?: UuidWithAggregatesFilter<"ArticleSubFamily"> | string
+    parent_sous_famille_id?: UuidNullableWithAggregatesFilter<"ArticleSubFamily"> | string | null
+    path?: StringWithAggregatesFilter<"ArticleSubFamily"> | string
+    libelle_fr?: StringWithAggregatesFilter<"ArticleSubFamily"> | string
+    libelle_ar?: StringNullableWithAggregatesFilter<"ArticleSubFamily"> | string | null
+    remise_max_pct?: DecimalNullableWithAggregatesFilter<"ArticleSubFamily"> | Decimal | DecimalJsLike | number | string | null
+    description?: StringNullableWithAggregatesFilter<"ArticleSubFamily"> | string | null
+    statut?: EnumActiveStatusWithAggregatesFilter<"ArticleSubFamily"> | $Enums.ActiveStatus
+    created_at?: DateTimeWithAggregatesFilter<"ArticleSubFamily"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"ArticleSubFamily"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"ArticleSubFamily"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"ArticleSubFamily"> | string
+    version_lock?: IntWithAggregatesFilter<"ArticleSubFamily"> | number
+  }
+
+  export type ArticleServiceWhereInput = {
+    AND?: ArticleServiceWhereInput | ArticleServiceWhereInput[]
+    OR?: ArticleServiceWhereInput[]
+    NOT?: ArticleServiceWhereInput | ArticleServiceWhereInput[]
+    id?: UuidFilter<"ArticleService"> | string
+    tenant_id?: UuidFilter<"ArticleService"> | string
+    code?: StringFilter<"ArticleService"> | string
+    type_article_id?: UuidFilter<"ArticleService"> | string
+    designation_fr?: StringFilter<"ArticleService"> | string
+    designation_ar?: StringNullableFilter<"ArticleService"> | string | null
+    famille_id?: UuidFilter<"ArticleService"> | string
+    sous_famille_id?: UuidFilter<"ArticleService"> | string
+    unite_id?: UuidFilter<"ArticleService"> | string
+    type_entite_indexation_id?: UuidNullableFilter<"ArticleService"> | string | null
+    soumis_fodec?: BoolFilter<"ArticleService"> | boolean
+    prix_verrouille_facture?: BoolFilter<"ArticleService"> | boolean
+    elements_lies_ids?: JsonFilter<"ArticleService">
+    statut?: EnumArticleStatusFilter<"ArticleService"> | $Enums.ArticleStatus
+    created_at?: DateTimeFilter<"ArticleService"> | Date | string
+    created_by?: UuidFilter<"ArticleService"> | string
+    updated_at?: DateTimeFilter<"ArticleService"> | Date | string
+    updated_by?: UuidFilter<"ArticleService"> | string
+    version_lock?: IntFilter<"ArticleService"> | number
+    famille?: XOR<ArticleFamilyScalarRelationFilter, ArticleFamilyWhereInput>
+    sous_famille?: XOR<ArticleSubFamilyScalarRelationFilter, ArticleSubFamilyWhereInput>
+    type_article?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    unite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    type_entite_indexation?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+  }
+
+  export type ArticleServiceOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    type_article_id?: SortOrder
+    designation_fr?: SortOrder
+    designation_ar?: SortOrderInput | SortOrder
+    famille_id?: SortOrder
+    sous_famille_id?: SortOrder
+    unite_id?: SortOrder
+    type_entite_indexation_id?: SortOrderInput | SortOrder
+    soumis_fodec?: SortOrder
+    prix_verrouille_facture?: SortOrder
+    elements_lies_ids?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    famille?: ArticleFamilyOrderByWithRelationInput
+    sous_famille?: ArticleSubFamilyOrderByWithRelationInput
+    type_article?: VocabularyOrderByWithRelationInput
+    unite?: VocabularyOrderByWithRelationInput
+    type_entite_indexation?: VocabularyOrderByWithRelationInput
+  }
+
+  export type ArticleServiceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: ArticleServiceTenant_idCodeCompoundUniqueInput
+    AND?: ArticleServiceWhereInput | ArticleServiceWhereInput[]
+    OR?: ArticleServiceWhereInput[]
+    NOT?: ArticleServiceWhereInput | ArticleServiceWhereInput[]
+    tenant_id?: UuidFilter<"ArticleService"> | string
+    code?: StringFilter<"ArticleService"> | string
+    type_article_id?: UuidFilter<"ArticleService"> | string
+    designation_fr?: StringFilter<"ArticleService"> | string
+    designation_ar?: StringNullableFilter<"ArticleService"> | string | null
+    famille_id?: UuidFilter<"ArticleService"> | string
+    sous_famille_id?: UuidFilter<"ArticleService"> | string
+    unite_id?: UuidFilter<"ArticleService"> | string
+    type_entite_indexation_id?: UuidNullableFilter<"ArticleService"> | string | null
+    soumis_fodec?: BoolFilter<"ArticleService"> | boolean
+    prix_verrouille_facture?: BoolFilter<"ArticleService"> | boolean
+    elements_lies_ids?: JsonFilter<"ArticleService">
+    statut?: EnumArticleStatusFilter<"ArticleService"> | $Enums.ArticleStatus
+    created_at?: DateTimeFilter<"ArticleService"> | Date | string
+    created_by?: UuidFilter<"ArticleService"> | string
+    updated_at?: DateTimeFilter<"ArticleService"> | Date | string
+    updated_by?: UuidFilter<"ArticleService"> | string
+    version_lock?: IntFilter<"ArticleService"> | number
+    famille?: XOR<ArticleFamilyScalarRelationFilter, ArticleFamilyWhereInput>
+    sous_famille?: XOR<ArticleSubFamilyScalarRelationFilter, ArticleSubFamilyWhereInput>
+    type_article?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    unite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    type_entite_indexation?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+  }, "id" | "tenant_id_code">
+
+  export type ArticleServiceOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    type_article_id?: SortOrder
+    designation_fr?: SortOrder
+    designation_ar?: SortOrderInput | SortOrder
+    famille_id?: SortOrder
+    sous_famille_id?: SortOrder
+    unite_id?: SortOrder
+    type_entite_indexation_id?: SortOrderInput | SortOrder
+    soumis_fodec?: SortOrder
+    prix_verrouille_facture?: SortOrder
+    elements_lies_ids?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: ArticleServiceCountOrderByAggregateInput
+    _avg?: ArticleServiceAvgOrderByAggregateInput
+    _max?: ArticleServiceMaxOrderByAggregateInput
+    _min?: ArticleServiceMinOrderByAggregateInput
+    _sum?: ArticleServiceSumOrderByAggregateInput
+  }
+
+  export type ArticleServiceScalarWhereWithAggregatesInput = {
+    AND?: ArticleServiceScalarWhereWithAggregatesInput | ArticleServiceScalarWhereWithAggregatesInput[]
+    OR?: ArticleServiceScalarWhereWithAggregatesInput[]
+    NOT?: ArticleServiceScalarWhereWithAggregatesInput | ArticleServiceScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"ArticleService"> | string
+    tenant_id?: UuidWithAggregatesFilter<"ArticleService"> | string
+    code?: StringWithAggregatesFilter<"ArticleService"> | string
+    type_article_id?: UuidWithAggregatesFilter<"ArticleService"> | string
+    designation_fr?: StringWithAggregatesFilter<"ArticleService"> | string
+    designation_ar?: StringNullableWithAggregatesFilter<"ArticleService"> | string | null
+    famille_id?: UuidWithAggregatesFilter<"ArticleService"> | string
+    sous_famille_id?: UuidWithAggregatesFilter<"ArticleService"> | string
+    unite_id?: UuidWithAggregatesFilter<"ArticleService"> | string
+    type_entite_indexation_id?: UuidNullableWithAggregatesFilter<"ArticleService"> | string | null
+    soumis_fodec?: BoolWithAggregatesFilter<"ArticleService"> | boolean
+    prix_verrouille_facture?: BoolWithAggregatesFilter<"ArticleService"> | boolean
+    elements_lies_ids?: JsonWithAggregatesFilter<"ArticleService">
+    statut?: EnumArticleStatusWithAggregatesFilter<"ArticleService"> | $Enums.ArticleStatus
+    created_at?: DateTimeWithAggregatesFilter<"ArticleService"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"ArticleService"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"ArticleService"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"ArticleService"> | string
+    version_lock?: IntWithAggregatesFilter<"ArticleService"> | number
   }
 
   export type GeneralParameterCreateInput = {
@@ -8365,6 +14747,10 @@ export namespace Prisma {
     child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
     parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
   }
 
   export type VocabularyUncheckedCreateInput = {
@@ -8384,6 +14770,10 @@ export namespace Prisma {
     child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
     parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
   }
 
   export type VocabularyUpdateInput = {
@@ -8403,6 +14793,10 @@ export namespace Prisma {
     child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
     parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
   }
 
   export type VocabularyUncheckedUpdateInput = {
@@ -8422,6 +14816,10 @@ export namespace Prisma {
     child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
     parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
   }
 
   export type VocabularyCreateManyInput = {
@@ -8660,6 +15058,535 @@ export namespace Prisma {
     responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type VatRateCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    taux: Decimal | DecimalJsLike | number | string
+    libelle: string
+    libelle_ar?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    families?: ArticleFamilyCreateNestedManyWithoutTva_defautInput
+  }
+
+  export type VatRateUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    taux: Decimal | DecimalJsLike | number | string
+    libelle: string
+    libelle_ar?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    families?: ArticleFamilyUncheckedCreateNestedManyWithoutTva_defautInput
+  }
+
+  export type VatRateUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    taux?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    libelle?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    families?: ArticleFamilyUpdateManyWithoutTva_defautNestedInput
+  }
+
+  export type VatRateUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    taux?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    libelle?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    families?: ArticleFamilyUncheckedUpdateManyWithoutTva_defautNestedInput
+  }
+
+  export type VatRateCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    taux: Decimal | DecimalJsLike | number | string
+    libelle: string
+    libelle_ar?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type VatRateUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    taux?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    libelle?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type VatRateUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    taux?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    libelle?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleFamilyCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    nature: VocabularyCreateNestedOneWithoutFamily_naturesInput
+    tva_defaut: VatRateCreateNestedOneWithoutFamiliesInput
+    sub_families?: ArticleSubFamilyCreateNestedManyWithoutFamilleInput
+    articles?: ArticleServiceCreateNestedManyWithoutFamilleInput
+  }
+
+  export type ArticleFamilyUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    nature_id: string
+    tva_defaut_id: string
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    sub_families?: ArticleSubFamilyUncheckedCreateNestedManyWithoutFamilleInput
+    articles?: ArticleServiceUncheckedCreateNestedManyWithoutFamilleInput
+  }
+
+  export type ArticleFamilyUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    nature?: VocabularyUpdateOneRequiredWithoutFamily_naturesNestedInput
+    tva_defaut?: VatRateUpdateOneRequiredWithoutFamiliesNestedInput
+    sub_families?: ArticleSubFamilyUpdateManyWithoutFamilleNestedInput
+    articles?: ArticleServiceUpdateManyWithoutFamilleNestedInput
+  }
+
+  export type ArticleFamilyUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    nature_id?: StringFieldUpdateOperationsInput | string
+    tva_defaut_id?: StringFieldUpdateOperationsInput | string
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    sub_families?: ArticleSubFamilyUncheckedUpdateManyWithoutFamilleNestedInput
+    articles?: ArticleServiceUncheckedUpdateManyWithoutFamilleNestedInput
+  }
+
+  export type ArticleFamilyCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    nature_id: string
+    tva_defaut_id: string
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleFamilyUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleFamilyUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    nature_id?: StringFieldUpdateOperationsInput | string
+    tva_defaut_id?: StringFieldUpdateOperationsInput | string
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleSubFamilyCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutSub_familiesInput
+    parent_sous_famille?: ArticleSubFamilyCreateNestedOneWithoutChildrenInput
+    children?: ArticleSubFamilyCreateNestedManyWithoutParent_sous_familleInput
+    articles?: ArticleServiceCreateNestedManyWithoutSous_familleInput
+  }
+
+  export type ArticleSubFamilyUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    famille_id: string
+    parent_sous_famille_id?: string | null
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    children?: ArticleSubFamilyUncheckedCreateNestedManyWithoutParent_sous_familleInput
+    articles?: ArticleServiceUncheckedCreateNestedManyWithoutSous_familleInput
+  }
+
+  export type ArticleSubFamilyUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutSub_familiesNestedInput
+    parent_sous_famille?: ArticleSubFamilyUpdateOneWithoutChildrenNestedInput
+    children?: ArticleSubFamilyUpdateManyWithoutParent_sous_familleNestedInput
+    articles?: ArticleServiceUpdateManyWithoutSous_familleNestedInput
+  }
+
+  export type ArticleSubFamilyUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    famille_id?: StringFieldUpdateOperationsInput | string
+    parent_sous_famille_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    children?: ArticleSubFamilyUncheckedUpdateManyWithoutParent_sous_familleNestedInput
+    articles?: ArticleServiceUncheckedUpdateManyWithoutSous_familleNestedInput
+  }
+
+  export type ArticleSubFamilyCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    famille_id: string
+    parent_sous_famille_id?: string | null
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleSubFamilyUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleSubFamilyUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    famille_id?: StringFieldUpdateOperationsInput | string
+    parent_sous_famille_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+  }
+
+  export type ArticleServiceUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -9035,11 +15962,31 @@ export namespace Prisma {
     none?: SectorZoneWhereInput
   }
 
+  export type ArticleFamilyListRelationFilter = {
+    every?: ArticleFamilyWhereInput
+    some?: ArticleFamilyWhereInput
+    none?: ArticleFamilyWhereInput
+  }
+
+  export type ArticleServiceListRelationFilter = {
+    every?: ArticleServiceWhereInput
+    some?: ArticleServiceWhereInput
+    none?: ArticleServiceWhereInput
+  }
+
   export type VocabularyHierarchyOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type SectorZoneOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ArticleFamilyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ArticleServiceOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -9257,6 +16204,410 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type DecimalFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type VatRateTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type VatRateCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    taux?: SortOrder
+    libelle?: SortOrder
+    libelle_ar?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type VatRateAvgOrderByAggregateInput = {
+    taux?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type VatRateMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    taux?: SortOrder
+    libelle?: SortOrder
+    libelle_ar?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type VatRateMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    taux?: SortOrder
+    libelle?: SortOrder
+    libelle_ar?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type VatRateSumOrderByAggregateInput = {
+    taux?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type DecimalWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedDecimalFilter<$PrismaModel>
+    _sum?: NestedDecimalFilter<$PrismaModel>
+    _min?: NestedDecimalFilter<$PrismaModel>
+    _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type VatRateScalarRelationFilter = {
+    is?: VatRateWhereInput
+    isNot?: VatRateWhereInput
+  }
+
+  export type ArticleSubFamilyListRelationFilter = {
+    every?: ArticleSubFamilyWhereInput
+    some?: ArticleSubFamilyWhereInput
+    none?: ArticleSubFamilyWhereInput
+  }
+
+  export type ArticleSubFamilyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ArticleFamilyTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type ArticleFamilyCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    nature_id?: SortOrder
+    tva_defaut_id?: SortOrder
+    compte_produit?: SortOrder
+    axe_analytique_code?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ArticleFamilyAvgOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type ArticleFamilyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    nature_id?: SortOrder
+    tva_defaut_id?: SortOrder
+    compte_produit?: SortOrder
+    axe_analytique_code?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ArticleFamilyMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    nature_id?: SortOrder
+    tva_defaut_id?: SortOrder
+    compte_produit?: SortOrder
+    axe_analytique_code?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ArticleFamilySumOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type ArticleFamilyScalarRelationFilter = {
+    is?: ArticleFamilyWhereInput
+    isNot?: ArticleFamilyWhereInput
+  }
+
+  export type ArticleSubFamilyNullableScalarRelationFilter = {
+    is?: ArticleSubFamilyWhereInput | null
+    isNot?: ArticleSubFamilyWhereInput | null
+  }
+
+  export type ArticleSubFamilyTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type ArticleSubFamilyCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    famille_id?: SortOrder
+    parent_sous_famille_id?: SortOrder
+    path?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    remise_max_pct?: SortOrder
+    description?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ArticleSubFamilyAvgOrderByAggregateInput = {
+    remise_max_pct?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ArticleSubFamilyMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    famille_id?: SortOrder
+    parent_sous_famille_id?: SortOrder
+    path?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    remise_max_pct?: SortOrder
+    description?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ArticleSubFamilyMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    famille_id?: SortOrder
+    parent_sous_famille_id?: SortOrder
+    path?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    remise_max_pct?: SortOrder
+    description?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ArticleSubFamilySumOrderByAggregateInput = {
+    remise_max_pct?: SortOrder
+    version_lock?: SortOrder
+  }
+  export type JsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type EnumArticleStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ArticleStatus | EnumArticleStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ArticleStatus[] | ListEnumArticleStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ArticleStatus[] | ListEnumArticleStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumArticleStatusFilter<$PrismaModel> | $Enums.ArticleStatus
+  }
+
+  export type ArticleSubFamilyScalarRelationFilter = {
+    is?: ArticleSubFamilyWhereInput
+    isNot?: ArticleSubFamilyWhereInput
+  }
+
+  export type VocabularyNullableScalarRelationFilter = {
+    is?: VocabularyWhereInput | null
+    isNot?: VocabularyWhereInput | null
+  }
+
+  export type ArticleServiceTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type ArticleServiceCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    type_article_id?: SortOrder
+    designation_fr?: SortOrder
+    designation_ar?: SortOrder
+    famille_id?: SortOrder
+    sous_famille_id?: SortOrder
+    unite_id?: SortOrder
+    type_entite_indexation_id?: SortOrder
+    soumis_fodec?: SortOrder
+    prix_verrouille_facture?: SortOrder
+    elements_lies_ids?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ArticleServiceAvgOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type ArticleServiceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    type_article_id?: SortOrder
+    designation_fr?: SortOrder
+    designation_ar?: SortOrder
+    famille_id?: SortOrder
+    sous_famille_id?: SortOrder
+    unite_id?: SortOrder
+    type_entite_indexation_id?: SortOrder
+    soumis_fodec?: SortOrder
+    prix_verrouille_facture?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ArticleServiceMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    type_article_id?: SortOrder
+    designation_fr?: SortOrder
+    designation_ar?: SortOrder
+    famille_id?: SortOrder
+    sous_famille_id?: SortOrder
+    unite_id?: SortOrder
+    type_entite_indexation_id?: SortOrder
+    soumis_fodec?: SortOrder
+    prix_verrouille_facture?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ArticleServiceSumOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+  export type JsonWithAggregatesFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, Exclude<keyof Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>,
+        Required<JsonWithAggregatesFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<JsonWithAggregatesFilterBase<$PrismaModel>>, 'path'>>
+
+  export type JsonWithAggregatesFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedJsonFilter<$PrismaModel>
+    _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type EnumArticleStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ArticleStatus | EnumArticleStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ArticleStatus[] | ListEnumArticleStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ArticleStatus[] | ListEnumArticleStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumArticleStatusWithAggregatesFilter<$PrismaModel> | $Enums.ArticleStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumArticleStatusFilter<$PrismaModel>
+    _max?: NestedEnumArticleStatusFilter<$PrismaModel>
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -9362,6 +16713,34 @@ export namespace Prisma {
     connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
   }
 
+  export type ArticleFamilyCreateNestedManyWithoutNatureInput = {
+    create?: XOR<ArticleFamilyCreateWithoutNatureInput, ArticleFamilyUncheckedCreateWithoutNatureInput> | ArticleFamilyCreateWithoutNatureInput[] | ArticleFamilyUncheckedCreateWithoutNatureInput[]
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutNatureInput | ArticleFamilyCreateOrConnectWithoutNatureInput[]
+    createMany?: ArticleFamilyCreateManyNatureInputEnvelope
+    connect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+  }
+
+  export type ArticleServiceCreateNestedManyWithoutType_articleInput = {
+    create?: XOR<ArticleServiceCreateWithoutType_articleInput, ArticleServiceUncheckedCreateWithoutType_articleInput> | ArticleServiceCreateWithoutType_articleInput[] | ArticleServiceUncheckedCreateWithoutType_articleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutType_articleInput | ArticleServiceCreateOrConnectWithoutType_articleInput[]
+    createMany?: ArticleServiceCreateManyType_articleInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type ArticleServiceCreateNestedManyWithoutUniteInput = {
+    create?: XOR<ArticleServiceCreateWithoutUniteInput, ArticleServiceUncheckedCreateWithoutUniteInput> | ArticleServiceCreateWithoutUniteInput[] | ArticleServiceUncheckedCreateWithoutUniteInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutUniteInput | ArticleServiceCreateOrConnectWithoutUniteInput[]
+    createMany?: ArticleServiceCreateManyUniteInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type ArticleServiceCreateNestedManyWithoutType_entite_indexationInput = {
+    create?: XOR<ArticleServiceCreateWithoutType_entite_indexationInput, ArticleServiceUncheckedCreateWithoutType_entite_indexationInput> | ArticleServiceCreateWithoutType_entite_indexationInput[] | ArticleServiceUncheckedCreateWithoutType_entite_indexationInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutType_entite_indexationInput | ArticleServiceCreateOrConnectWithoutType_entite_indexationInput[]
+    createMany?: ArticleServiceCreateManyType_entite_indexationInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
   export type VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput = {
     create?: XOR<VocabularyHierarchyCreateWithoutParentInput, VocabularyHierarchyUncheckedCreateWithoutParentInput> | VocabularyHierarchyCreateWithoutParentInput[] | VocabularyHierarchyUncheckedCreateWithoutParentInput[]
     connectOrCreate?: VocabularyHierarchyCreateOrConnectWithoutParentInput | VocabularyHierarchyCreateOrConnectWithoutParentInput[]
@@ -9381,6 +16760,34 @@ export namespace Prisma {
     connectOrCreate?: SectorZoneCreateOrConnectWithoutType_entiteInput | SectorZoneCreateOrConnectWithoutType_entiteInput[]
     createMany?: SectorZoneCreateManyType_entiteInputEnvelope
     connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+  }
+
+  export type ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput = {
+    create?: XOR<ArticleFamilyCreateWithoutNatureInput, ArticleFamilyUncheckedCreateWithoutNatureInput> | ArticleFamilyCreateWithoutNatureInput[] | ArticleFamilyUncheckedCreateWithoutNatureInput[]
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutNatureInput | ArticleFamilyCreateOrConnectWithoutNatureInput[]
+    createMany?: ArticleFamilyCreateManyNatureInputEnvelope
+    connect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+  }
+
+  export type ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput = {
+    create?: XOR<ArticleServiceCreateWithoutType_articleInput, ArticleServiceUncheckedCreateWithoutType_articleInput> | ArticleServiceCreateWithoutType_articleInput[] | ArticleServiceUncheckedCreateWithoutType_articleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutType_articleInput | ArticleServiceCreateOrConnectWithoutType_articleInput[]
+    createMany?: ArticleServiceCreateManyType_articleInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type ArticleServiceUncheckedCreateNestedManyWithoutUniteInput = {
+    create?: XOR<ArticleServiceCreateWithoutUniteInput, ArticleServiceUncheckedCreateWithoutUniteInput> | ArticleServiceCreateWithoutUniteInput[] | ArticleServiceUncheckedCreateWithoutUniteInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutUniteInput | ArticleServiceCreateOrConnectWithoutUniteInput[]
+    createMany?: ArticleServiceCreateManyUniteInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput = {
+    create?: XOR<ArticleServiceCreateWithoutType_entite_indexationInput, ArticleServiceUncheckedCreateWithoutType_entite_indexationInput> | ArticleServiceCreateWithoutType_entite_indexationInput[] | ArticleServiceUncheckedCreateWithoutType_entite_indexationInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutType_entite_indexationInput | ArticleServiceCreateOrConnectWithoutType_entite_indexationInput[]
+    createMany?: ArticleServiceCreateManyType_entite_indexationInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
   }
 
   export type EnumActiveStatusFieldUpdateOperationsInput = {
@@ -9437,6 +16844,62 @@ export namespace Prisma {
     deleteMany?: SectorZoneScalarWhereInput | SectorZoneScalarWhereInput[]
   }
 
+  export type ArticleFamilyUpdateManyWithoutNatureNestedInput = {
+    create?: XOR<ArticleFamilyCreateWithoutNatureInput, ArticleFamilyUncheckedCreateWithoutNatureInput> | ArticleFamilyCreateWithoutNatureInput[] | ArticleFamilyUncheckedCreateWithoutNatureInput[]
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutNatureInput | ArticleFamilyCreateOrConnectWithoutNatureInput[]
+    upsert?: ArticleFamilyUpsertWithWhereUniqueWithoutNatureInput | ArticleFamilyUpsertWithWhereUniqueWithoutNatureInput[]
+    createMany?: ArticleFamilyCreateManyNatureInputEnvelope
+    set?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    disconnect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    delete?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    connect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    update?: ArticleFamilyUpdateWithWhereUniqueWithoutNatureInput | ArticleFamilyUpdateWithWhereUniqueWithoutNatureInput[]
+    updateMany?: ArticleFamilyUpdateManyWithWhereWithoutNatureInput | ArticleFamilyUpdateManyWithWhereWithoutNatureInput[]
+    deleteMany?: ArticleFamilyScalarWhereInput | ArticleFamilyScalarWhereInput[]
+  }
+
+  export type ArticleServiceUpdateManyWithoutType_articleNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutType_articleInput, ArticleServiceUncheckedCreateWithoutType_articleInput> | ArticleServiceCreateWithoutType_articleInput[] | ArticleServiceUncheckedCreateWithoutType_articleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutType_articleInput | ArticleServiceCreateOrConnectWithoutType_articleInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutType_articleInput | ArticleServiceUpsertWithWhereUniqueWithoutType_articleInput[]
+    createMany?: ArticleServiceCreateManyType_articleInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutType_articleInput | ArticleServiceUpdateWithWhereUniqueWithoutType_articleInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutType_articleInput | ArticleServiceUpdateManyWithWhereWithoutType_articleInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type ArticleServiceUpdateManyWithoutUniteNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutUniteInput, ArticleServiceUncheckedCreateWithoutUniteInput> | ArticleServiceCreateWithoutUniteInput[] | ArticleServiceUncheckedCreateWithoutUniteInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutUniteInput | ArticleServiceCreateOrConnectWithoutUniteInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutUniteInput | ArticleServiceUpsertWithWhereUniqueWithoutUniteInput[]
+    createMany?: ArticleServiceCreateManyUniteInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutUniteInput | ArticleServiceUpdateWithWhereUniqueWithoutUniteInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutUniteInput | ArticleServiceUpdateManyWithWhereWithoutUniteInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutType_entite_indexationInput, ArticleServiceUncheckedCreateWithoutType_entite_indexationInput> | ArticleServiceCreateWithoutType_entite_indexationInput[] | ArticleServiceUncheckedCreateWithoutType_entite_indexationInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutType_entite_indexationInput | ArticleServiceCreateOrConnectWithoutType_entite_indexationInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutType_entite_indexationInput | ArticleServiceUpsertWithWhereUniqueWithoutType_entite_indexationInput[]
+    createMany?: ArticleServiceCreateManyType_entite_indexationInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutType_entite_indexationInput | ArticleServiceUpdateWithWhereUniqueWithoutType_entite_indexationInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutType_entite_indexationInput | ArticleServiceUpdateManyWithWhereWithoutType_entite_indexationInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
   export type VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput = {
     create?: XOR<VocabularyHierarchyCreateWithoutParentInput, VocabularyHierarchyUncheckedCreateWithoutParentInput> | VocabularyHierarchyCreateWithoutParentInput[] | VocabularyHierarchyUncheckedCreateWithoutParentInput[]
     connectOrCreate?: VocabularyHierarchyCreateOrConnectWithoutParentInput | VocabularyHierarchyCreateOrConnectWithoutParentInput[]
@@ -9477,6 +16940,62 @@ export namespace Prisma {
     update?: SectorZoneUpdateWithWhereUniqueWithoutType_entiteInput | SectorZoneUpdateWithWhereUniqueWithoutType_entiteInput[]
     updateMany?: SectorZoneUpdateManyWithWhereWithoutType_entiteInput | SectorZoneUpdateManyWithWhereWithoutType_entiteInput[]
     deleteMany?: SectorZoneScalarWhereInput | SectorZoneScalarWhereInput[]
+  }
+
+  export type ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput = {
+    create?: XOR<ArticleFamilyCreateWithoutNatureInput, ArticleFamilyUncheckedCreateWithoutNatureInput> | ArticleFamilyCreateWithoutNatureInput[] | ArticleFamilyUncheckedCreateWithoutNatureInput[]
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutNatureInput | ArticleFamilyCreateOrConnectWithoutNatureInput[]
+    upsert?: ArticleFamilyUpsertWithWhereUniqueWithoutNatureInput | ArticleFamilyUpsertWithWhereUniqueWithoutNatureInput[]
+    createMany?: ArticleFamilyCreateManyNatureInputEnvelope
+    set?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    disconnect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    delete?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    connect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    update?: ArticleFamilyUpdateWithWhereUniqueWithoutNatureInput | ArticleFamilyUpdateWithWhereUniqueWithoutNatureInput[]
+    updateMany?: ArticleFamilyUpdateManyWithWhereWithoutNatureInput | ArticleFamilyUpdateManyWithWhereWithoutNatureInput[]
+    deleteMany?: ArticleFamilyScalarWhereInput | ArticleFamilyScalarWhereInput[]
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutType_articleInput, ArticleServiceUncheckedCreateWithoutType_articleInput> | ArticleServiceCreateWithoutType_articleInput[] | ArticleServiceUncheckedCreateWithoutType_articleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutType_articleInput | ArticleServiceCreateOrConnectWithoutType_articleInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutType_articleInput | ArticleServiceUpsertWithWhereUniqueWithoutType_articleInput[]
+    createMany?: ArticleServiceCreateManyType_articleInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutType_articleInput | ArticleServiceUpdateWithWhereUniqueWithoutType_articleInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutType_articleInput | ArticleServiceUpdateManyWithWhereWithoutType_articleInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutUniteInput, ArticleServiceUncheckedCreateWithoutUniteInput> | ArticleServiceCreateWithoutUniteInput[] | ArticleServiceUncheckedCreateWithoutUniteInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutUniteInput | ArticleServiceCreateOrConnectWithoutUniteInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutUniteInput | ArticleServiceUpsertWithWhereUniqueWithoutUniteInput[]
+    createMany?: ArticleServiceCreateManyUniteInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutUniteInput | ArticleServiceUpdateWithWhereUniqueWithoutUniteInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutUniteInput | ArticleServiceUpdateManyWithWhereWithoutUniteInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutType_entite_indexationInput, ArticleServiceUncheckedCreateWithoutType_entite_indexationInput> | ArticleServiceCreateWithoutType_entite_indexationInput[] | ArticleServiceUncheckedCreateWithoutType_entite_indexationInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutType_entite_indexationInput | ArticleServiceCreateOrConnectWithoutType_entite_indexationInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutType_entite_indexationInput | ArticleServiceUpsertWithWhereUniqueWithoutType_entite_indexationInput[]
+    createMany?: ArticleServiceCreateManyType_entite_indexationInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutType_entite_indexationInput | ArticleServiceUpdateWithWhereUniqueWithoutType_entite_indexationInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutType_entite_indexationInput | ArticleServiceUpdateManyWithWhereWithoutType_entite_indexationInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
   }
 
   export type VocabularyCreateNestedOneWithoutChild_linksInput = {
@@ -9577,6 +17096,358 @@ export namespace Prisma {
     update?: SectorZoneUpdateWithWhereUniqueWithoutParentInput | SectorZoneUpdateWithWhereUniqueWithoutParentInput[]
     updateMany?: SectorZoneUpdateManyWithWhereWithoutParentInput | SectorZoneUpdateManyWithWhereWithoutParentInput[]
     deleteMany?: SectorZoneScalarWhereInput | SectorZoneScalarWhereInput[]
+  }
+
+  export type ArticleFamilyCreateNestedManyWithoutTva_defautInput = {
+    create?: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput> | ArticleFamilyCreateWithoutTva_defautInput[] | ArticleFamilyUncheckedCreateWithoutTva_defautInput[]
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutTva_defautInput | ArticleFamilyCreateOrConnectWithoutTva_defautInput[]
+    createMany?: ArticleFamilyCreateManyTva_defautInputEnvelope
+    connect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+  }
+
+  export type ArticleFamilyUncheckedCreateNestedManyWithoutTva_defautInput = {
+    create?: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput> | ArticleFamilyCreateWithoutTva_defautInput[] | ArticleFamilyUncheckedCreateWithoutTva_defautInput[]
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutTva_defautInput | ArticleFamilyCreateOrConnectWithoutTva_defautInput[]
+    createMany?: ArticleFamilyCreateManyTva_defautInputEnvelope
+    connect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+  }
+
+  export type DecimalFieldUpdateOperationsInput = {
+    set?: Decimal | DecimalJsLike | number | string
+    increment?: Decimal | DecimalJsLike | number | string
+    decrement?: Decimal | DecimalJsLike | number | string
+    multiply?: Decimal | DecimalJsLike | number | string
+    divide?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type ArticleFamilyUpdateManyWithoutTva_defautNestedInput = {
+    create?: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput> | ArticleFamilyCreateWithoutTva_defautInput[] | ArticleFamilyUncheckedCreateWithoutTva_defautInput[]
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutTva_defautInput | ArticleFamilyCreateOrConnectWithoutTva_defautInput[]
+    upsert?: ArticleFamilyUpsertWithWhereUniqueWithoutTva_defautInput | ArticleFamilyUpsertWithWhereUniqueWithoutTva_defautInput[]
+    createMany?: ArticleFamilyCreateManyTva_defautInputEnvelope
+    set?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    disconnect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    delete?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    connect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    update?: ArticleFamilyUpdateWithWhereUniqueWithoutTva_defautInput | ArticleFamilyUpdateWithWhereUniqueWithoutTva_defautInput[]
+    updateMany?: ArticleFamilyUpdateManyWithWhereWithoutTva_defautInput | ArticleFamilyUpdateManyWithWhereWithoutTva_defautInput[]
+    deleteMany?: ArticleFamilyScalarWhereInput | ArticleFamilyScalarWhereInput[]
+  }
+
+  export type ArticleFamilyUncheckedUpdateManyWithoutTva_defautNestedInput = {
+    create?: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput> | ArticleFamilyCreateWithoutTva_defautInput[] | ArticleFamilyUncheckedCreateWithoutTva_defautInput[]
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutTva_defautInput | ArticleFamilyCreateOrConnectWithoutTva_defautInput[]
+    upsert?: ArticleFamilyUpsertWithWhereUniqueWithoutTva_defautInput | ArticleFamilyUpsertWithWhereUniqueWithoutTva_defautInput[]
+    createMany?: ArticleFamilyCreateManyTva_defautInputEnvelope
+    set?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    disconnect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    delete?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    connect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+    update?: ArticleFamilyUpdateWithWhereUniqueWithoutTva_defautInput | ArticleFamilyUpdateWithWhereUniqueWithoutTva_defautInput[]
+    updateMany?: ArticleFamilyUpdateManyWithWhereWithoutTva_defautInput | ArticleFamilyUpdateManyWithWhereWithoutTva_defautInput[]
+    deleteMany?: ArticleFamilyScalarWhereInput | ArticleFamilyScalarWhereInput[]
+  }
+
+  export type VocabularyCreateNestedOneWithoutFamily_naturesInput = {
+    create?: XOR<VocabularyCreateWithoutFamily_naturesInput, VocabularyUncheckedCreateWithoutFamily_naturesInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutFamily_naturesInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type VatRateCreateNestedOneWithoutFamiliesInput = {
+    create?: XOR<VatRateCreateWithoutFamiliesInput, VatRateUncheckedCreateWithoutFamiliesInput>
+    connectOrCreate?: VatRateCreateOrConnectWithoutFamiliesInput
+    connect?: VatRateWhereUniqueInput
+  }
+
+  export type ArticleSubFamilyCreateNestedManyWithoutFamilleInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutFamilleInput, ArticleSubFamilyUncheckedCreateWithoutFamilleInput> | ArticleSubFamilyCreateWithoutFamilleInput[] | ArticleSubFamilyUncheckedCreateWithoutFamilleInput[]
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutFamilleInput | ArticleSubFamilyCreateOrConnectWithoutFamilleInput[]
+    createMany?: ArticleSubFamilyCreateManyFamilleInputEnvelope
+    connect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+  }
+
+  export type ArticleServiceCreateNestedManyWithoutFamilleInput = {
+    create?: XOR<ArticleServiceCreateWithoutFamilleInput, ArticleServiceUncheckedCreateWithoutFamilleInput> | ArticleServiceCreateWithoutFamilleInput[] | ArticleServiceUncheckedCreateWithoutFamilleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutFamilleInput | ArticleServiceCreateOrConnectWithoutFamilleInput[]
+    createMany?: ArticleServiceCreateManyFamilleInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type ArticleSubFamilyUncheckedCreateNestedManyWithoutFamilleInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutFamilleInput, ArticleSubFamilyUncheckedCreateWithoutFamilleInput> | ArticleSubFamilyCreateWithoutFamilleInput[] | ArticleSubFamilyUncheckedCreateWithoutFamilleInput[]
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutFamilleInput | ArticleSubFamilyCreateOrConnectWithoutFamilleInput[]
+    createMany?: ArticleSubFamilyCreateManyFamilleInputEnvelope
+    connect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+  }
+
+  export type ArticleServiceUncheckedCreateNestedManyWithoutFamilleInput = {
+    create?: XOR<ArticleServiceCreateWithoutFamilleInput, ArticleServiceUncheckedCreateWithoutFamilleInput> | ArticleServiceCreateWithoutFamilleInput[] | ArticleServiceUncheckedCreateWithoutFamilleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutFamilleInput | ArticleServiceCreateOrConnectWithoutFamilleInput[]
+    createMany?: ArticleServiceCreateManyFamilleInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type VocabularyUpdateOneRequiredWithoutFamily_naturesNestedInput = {
+    create?: XOR<VocabularyCreateWithoutFamily_naturesInput, VocabularyUncheckedCreateWithoutFamily_naturesInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutFamily_naturesInput
+    upsert?: VocabularyUpsertWithoutFamily_naturesInput
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutFamily_naturesInput, VocabularyUpdateWithoutFamily_naturesInput>, VocabularyUncheckedUpdateWithoutFamily_naturesInput>
+  }
+
+  export type VatRateUpdateOneRequiredWithoutFamiliesNestedInput = {
+    create?: XOR<VatRateCreateWithoutFamiliesInput, VatRateUncheckedCreateWithoutFamiliesInput>
+    connectOrCreate?: VatRateCreateOrConnectWithoutFamiliesInput
+    upsert?: VatRateUpsertWithoutFamiliesInput
+    connect?: VatRateWhereUniqueInput
+    update?: XOR<XOR<VatRateUpdateToOneWithWhereWithoutFamiliesInput, VatRateUpdateWithoutFamiliesInput>, VatRateUncheckedUpdateWithoutFamiliesInput>
+  }
+
+  export type ArticleSubFamilyUpdateManyWithoutFamilleNestedInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutFamilleInput, ArticleSubFamilyUncheckedCreateWithoutFamilleInput> | ArticleSubFamilyCreateWithoutFamilleInput[] | ArticleSubFamilyUncheckedCreateWithoutFamilleInput[]
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutFamilleInput | ArticleSubFamilyCreateOrConnectWithoutFamilleInput[]
+    upsert?: ArticleSubFamilyUpsertWithWhereUniqueWithoutFamilleInput | ArticleSubFamilyUpsertWithWhereUniqueWithoutFamilleInput[]
+    createMany?: ArticleSubFamilyCreateManyFamilleInputEnvelope
+    set?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    disconnect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    delete?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    connect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    update?: ArticleSubFamilyUpdateWithWhereUniqueWithoutFamilleInput | ArticleSubFamilyUpdateWithWhereUniqueWithoutFamilleInput[]
+    updateMany?: ArticleSubFamilyUpdateManyWithWhereWithoutFamilleInput | ArticleSubFamilyUpdateManyWithWhereWithoutFamilleInput[]
+    deleteMany?: ArticleSubFamilyScalarWhereInput | ArticleSubFamilyScalarWhereInput[]
+  }
+
+  export type ArticleServiceUpdateManyWithoutFamilleNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutFamilleInput, ArticleServiceUncheckedCreateWithoutFamilleInput> | ArticleServiceCreateWithoutFamilleInput[] | ArticleServiceUncheckedCreateWithoutFamilleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutFamilleInput | ArticleServiceCreateOrConnectWithoutFamilleInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutFamilleInput | ArticleServiceUpsertWithWhereUniqueWithoutFamilleInput[]
+    createMany?: ArticleServiceCreateManyFamilleInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutFamilleInput | ArticleServiceUpdateWithWhereUniqueWithoutFamilleInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutFamilleInput | ArticleServiceUpdateManyWithWhereWithoutFamilleInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type ArticleSubFamilyUncheckedUpdateManyWithoutFamilleNestedInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutFamilleInput, ArticleSubFamilyUncheckedCreateWithoutFamilleInput> | ArticleSubFamilyCreateWithoutFamilleInput[] | ArticleSubFamilyUncheckedCreateWithoutFamilleInput[]
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutFamilleInput | ArticleSubFamilyCreateOrConnectWithoutFamilleInput[]
+    upsert?: ArticleSubFamilyUpsertWithWhereUniqueWithoutFamilleInput | ArticleSubFamilyUpsertWithWhereUniqueWithoutFamilleInput[]
+    createMany?: ArticleSubFamilyCreateManyFamilleInputEnvelope
+    set?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    disconnect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    delete?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    connect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    update?: ArticleSubFamilyUpdateWithWhereUniqueWithoutFamilleInput | ArticleSubFamilyUpdateWithWhereUniqueWithoutFamilleInput[]
+    updateMany?: ArticleSubFamilyUpdateManyWithWhereWithoutFamilleInput | ArticleSubFamilyUpdateManyWithWhereWithoutFamilleInput[]
+    deleteMany?: ArticleSubFamilyScalarWhereInput | ArticleSubFamilyScalarWhereInput[]
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutFamilleNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutFamilleInput, ArticleServiceUncheckedCreateWithoutFamilleInput> | ArticleServiceCreateWithoutFamilleInput[] | ArticleServiceUncheckedCreateWithoutFamilleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutFamilleInput | ArticleServiceCreateOrConnectWithoutFamilleInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutFamilleInput | ArticleServiceUpsertWithWhereUniqueWithoutFamilleInput[]
+    createMany?: ArticleServiceCreateManyFamilleInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutFamilleInput | ArticleServiceUpdateWithWhereUniqueWithoutFamilleInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutFamilleInput | ArticleServiceUpdateManyWithWhereWithoutFamilleInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type ArticleFamilyCreateNestedOneWithoutSub_familiesInput = {
+    create?: XOR<ArticleFamilyCreateWithoutSub_familiesInput, ArticleFamilyUncheckedCreateWithoutSub_familiesInput>
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutSub_familiesInput
+    connect?: ArticleFamilyWhereUniqueInput
+  }
+
+  export type ArticleSubFamilyCreateNestedOneWithoutChildrenInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutChildrenInput, ArticleSubFamilyUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutChildrenInput
+    connect?: ArticleSubFamilyWhereUniqueInput
+  }
+
+  export type ArticleSubFamilyCreateNestedManyWithoutParent_sous_familleInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutParent_sous_familleInput, ArticleSubFamilyUncheckedCreateWithoutParent_sous_familleInput> | ArticleSubFamilyCreateWithoutParent_sous_familleInput[] | ArticleSubFamilyUncheckedCreateWithoutParent_sous_familleInput[]
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutParent_sous_familleInput | ArticleSubFamilyCreateOrConnectWithoutParent_sous_familleInput[]
+    createMany?: ArticleSubFamilyCreateManyParent_sous_familleInputEnvelope
+    connect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+  }
+
+  export type ArticleServiceCreateNestedManyWithoutSous_familleInput = {
+    create?: XOR<ArticleServiceCreateWithoutSous_familleInput, ArticleServiceUncheckedCreateWithoutSous_familleInput> | ArticleServiceCreateWithoutSous_familleInput[] | ArticleServiceUncheckedCreateWithoutSous_familleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutSous_familleInput | ArticleServiceCreateOrConnectWithoutSous_familleInput[]
+    createMany?: ArticleServiceCreateManySous_familleInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type ArticleSubFamilyUncheckedCreateNestedManyWithoutParent_sous_familleInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutParent_sous_familleInput, ArticleSubFamilyUncheckedCreateWithoutParent_sous_familleInput> | ArticleSubFamilyCreateWithoutParent_sous_familleInput[] | ArticleSubFamilyUncheckedCreateWithoutParent_sous_familleInput[]
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutParent_sous_familleInput | ArticleSubFamilyCreateOrConnectWithoutParent_sous_familleInput[]
+    createMany?: ArticleSubFamilyCreateManyParent_sous_familleInputEnvelope
+    connect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+  }
+
+  export type ArticleServiceUncheckedCreateNestedManyWithoutSous_familleInput = {
+    create?: XOR<ArticleServiceCreateWithoutSous_familleInput, ArticleServiceUncheckedCreateWithoutSous_familleInput> | ArticleServiceCreateWithoutSous_familleInput[] | ArticleServiceUncheckedCreateWithoutSous_familleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutSous_familleInput | ArticleServiceCreateOrConnectWithoutSous_familleInput[]
+    createMany?: ArticleServiceCreateManySous_familleInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type ArticleFamilyUpdateOneRequiredWithoutSub_familiesNestedInput = {
+    create?: XOR<ArticleFamilyCreateWithoutSub_familiesInput, ArticleFamilyUncheckedCreateWithoutSub_familiesInput>
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutSub_familiesInput
+    upsert?: ArticleFamilyUpsertWithoutSub_familiesInput
+    connect?: ArticleFamilyWhereUniqueInput
+    update?: XOR<XOR<ArticleFamilyUpdateToOneWithWhereWithoutSub_familiesInput, ArticleFamilyUpdateWithoutSub_familiesInput>, ArticleFamilyUncheckedUpdateWithoutSub_familiesInput>
+  }
+
+  export type ArticleSubFamilyUpdateOneWithoutChildrenNestedInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutChildrenInput, ArticleSubFamilyUncheckedCreateWithoutChildrenInput>
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutChildrenInput
+    upsert?: ArticleSubFamilyUpsertWithoutChildrenInput
+    disconnect?: ArticleSubFamilyWhereInput | boolean
+    delete?: ArticleSubFamilyWhereInput | boolean
+    connect?: ArticleSubFamilyWhereUniqueInput
+    update?: XOR<XOR<ArticleSubFamilyUpdateToOneWithWhereWithoutChildrenInput, ArticleSubFamilyUpdateWithoutChildrenInput>, ArticleSubFamilyUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type ArticleSubFamilyUpdateManyWithoutParent_sous_familleNestedInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutParent_sous_familleInput, ArticleSubFamilyUncheckedCreateWithoutParent_sous_familleInput> | ArticleSubFamilyCreateWithoutParent_sous_familleInput[] | ArticleSubFamilyUncheckedCreateWithoutParent_sous_familleInput[]
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutParent_sous_familleInput | ArticleSubFamilyCreateOrConnectWithoutParent_sous_familleInput[]
+    upsert?: ArticleSubFamilyUpsertWithWhereUniqueWithoutParent_sous_familleInput | ArticleSubFamilyUpsertWithWhereUniqueWithoutParent_sous_familleInput[]
+    createMany?: ArticleSubFamilyCreateManyParent_sous_familleInputEnvelope
+    set?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    disconnect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    delete?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    connect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    update?: ArticleSubFamilyUpdateWithWhereUniqueWithoutParent_sous_familleInput | ArticleSubFamilyUpdateWithWhereUniqueWithoutParent_sous_familleInput[]
+    updateMany?: ArticleSubFamilyUpdateManyWithWhereWithoutParent_sous_familleInput | ArticleSubFamilyUpdateManyWithWhereWithoutParent_sous_familleInput[]
+    deleteMany?: ArticleSubFamilyScalarWhereInput | ArticleSubFamilyScalarWhereInput[]
+  }
+
+  export type ArticleServiceUpdateManyWithoutSous_familleNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutSous_familleInput, ArticleServiceUncheckedCreateWithoutSous_familleInput> | ArticleServiceCreateWithoutSous_familleInput[] | ArticleServiceUncheckedCreateWithoutSous_familleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutSous_familleInput | ArticleServiceCreateOrConnectWithoutSous_familleInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutSous_familleInput | ArticleServiceUpsertWithWhereUniqueWithoutSous_familleInput[]
+    createMany?: ArticleServiceCreateManySous_familleInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutSous_familleInput | ArticleServiceUpdateWithWhereUniqueWithoutSous_familleInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutSous_familleInput | ArticleServiceUpdateManyWithWhereWithoutSous_familleInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type ArticleSubFamilyUncheckedUpdateManyWithoutParent_sous_familleNestedInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutParent_sous_familleInput, ArticleSubFamilyUncheckedCreateWithoutParent_sous_familleInput> | ArticleSubFamilyCreateWithoutParent_sous_familleInput[] | ArticleSubFamilyUncheckedCreateWithoutParent_sous_familleInput[]
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutParent_sous_familleInput | ArticleSubFamilyCreateOrConnectWithoutParent_sous_familleInput[]
+    upsert?: ArticleSubFamilyUpsertWithWhereUniqueWithoutParent_sous_familleInput | ArticleSubFamilyUpsertWithWhereUniqueWithoutParent_sous_familleInput[]
+    createMany?: ArticleSubFamilyCreateManyParent_sous_familleInputEnvelope
+    set?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    disconnect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    delete?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    connect?: ArticleSubFamilyWhereUniqueInput | ArticleSubFamilyWhereUniqueInput[]
+    update?: ArticleSubFamilyUpdateWithWhereUniqueWithoutParent_sous_familleInput | ArticleSubFamilyUpdateWithWhereUniqueWithoutParent_sous_familleInput[]
+    updateMany?: ArticleSubFamilyUpdateManyWithWhereWithoutParent_sous_familleInput | ArticleSubFamilyUpdateManyWithWhereWithoutParent_sous_familleInput[]
+    deleteMany?: ArticleSubFamilyScalarWhereInput | ArticleSubFamilyScalarWhereInput[]
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutSous_familleNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutSous_familleInput, ArticleServiceUncheckedCreateWithoutSous_familleInput> | ArticleServiceCreateWithoutSous_familleInput[] | ArticleServiceUncheckedCreateWithoutSous_familleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutSous_familleInput | ArticleServiceCreateOrConnectWithoutSous_familleInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutSous_familleInput | ArticleServiceUpsertWithWhereUniqueWithoutSous_familleInput[]
+    createMany?: ArticleServiceCreateManySous_familleInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutSous_familleInput | ArticleServiceUpdateWithWhereUniqueWithoutSous_familleInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutSous_familleInput | ArticleServiceUpdateManyWithWhereWithoutSous_familleInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type ArticleFamilyCreateNestedOneWithoutArticlesInput = {
+    create?: XOR<ArticleFamilyCreateWithoutArticlesInput, ArticleFamilyUncheckedCreateWithoutArticlesInput>
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutArticlesInput
+    connect?: ArticleFamilyWhereUniqueInput
+  }
+
+  export type ArticleSubFamilyCreateNestedOneWithoutArticlesInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutArticlesInput, ArticleSubFamilyUncheckedCreateWithoutArticlesInput>
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutArticlesInput
+    connect?: ArticleSubFamilyWhereUniqueInput
+  }
+
+  export type VocabularyCreateNestedOneWithoutArticle_typesInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_typesInput, VocabularyUncheckedCreateWithoutArticle_typesInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_typesInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type VocabularyCreateNestedOneWithoutArticle_unitsInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_unitsInput, VocabularyUncheckedCreateWithoutArticle_unitsInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_unitsInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type VocabularyCreateNestedOneWithoutArticle_index_entitiesInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_index_entitiesInput, VocabularyUncheckedCreateWithoutArticle_index_entitiesInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_index_entitiesInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type EnumArticleStatusFieldUpdateOperationsInput = {
+    set?: $Enums.ArticleStatus
+  }
+
+  export type ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput = {
+    create?: XOR<ArticleFamilyCreateWithoutArticlesInput, ArticleFamilyUncheckedCreateWithoutArticlesInput>
+    connectOrCreate?: ArticleFamilyCreateOrConnectWithoutArticlesInput
+    upsert?: ArticleFamilyUpsertWithoutArticlesInput
+    connect?: ArticleFamilyWhereUniqueInput
+    update?: XOR<XOR<ArticleFamilyUpdateToOneWithWhereWithoutArticlesInput, ArticleFamilyUpdateWithoutArticlesInput>, ArticleFamilyUncheckedUpdateWithoutArticlesInput>
+  }
+
+  export type ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput = {
+    create?: XOR<ArticleSubFamilyCreateWithoutArticlesInput, ArticleSubFamilyUncheckedCreateWithoutArticlesInput>
+    connectOrCreate?: ArticleSubFamilyCreateOrConnectWithoutArticlesInput
+    upsert?: ArticleSubFamilyUpsertWithoutArticlesInput
+    connect?: ArticleSubFamilyWhereUniqueInput
+    update?: XOR<XOR<ArticleSubFamilyUpdateToOneWithWhereWithoutArticlesInput, ArticleSubFamilyUpdateWithoutArticlesInput>, ArticleSubFamilyUncheckedUpdateWithoutArticlesInput>
+  }
+
+  export type VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_typesInput, VocabularyUncheckedCreateWithoutArticle_typesInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_typesInput
+    upsert?: VocabularyUpsertWithoutArticle_typesInput
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutArticle_typesInput, VocabularyUpdateWithoutArticle_typesInput>, VocabularyUncheckedUpdateWithoutArticle_typesInput>
+  }
+
+  export type VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_unitsInput, VocabularyUncheckedCreateWithoutArticle_unitsInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_unitsInput
+    upsert?: VocabularyUpsertWithoutArticle_unitsInput
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutArticle_unitsInput, VocabularyUpdateWithoutArticle_unitsInput>, VocabularyUncheckedUpdateWithoutArticle_unitsInput>
+  }
+
+  export type VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_index_entitiesInput, VocabularyUncheckedCreateWithoutArticle_index_entitiesInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_index_entitiesInput
+    upsert?: VocabularyUpsertWithoutArticle_index_entitiesInput
+    disconnect?: VocabularyWhereInput | boolean
+    delete?: VocabularyWhereInput | boolean
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutArticle_index_entitiesInput, VocabularyUpdateWithoutArticle_index_entitiesInput>, VocabularyUncheckedUpdateWithoutArticle_index_entitiesInput>
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -9839,6 +17710,73 @@ export namespace Prisma {
     _max?: NestedStringNullableFilter<$PrismaModel>
   }
 
+  export type NestedDecimalFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type NestedDecimalWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    in?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    notIn?: Decimal[] | DecimalJsLike[] | number[] | string[] | ListDecimalFieldRefInput<$PrismaModel>
+    lt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    lte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
+    not?: NestedDecimalWithAggregatesFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+    _count?: NestedIntFilter<$PrismaModel>
+    _avg?: NestedDecimalFilter<$PrismaModel>
+    _sum?: NestedDecimalFilter<$PrismaModel>
+    _min?: NestedDecimalFilter<$PrismaModel>
+    _max?: NestedDecimalFilter<$PrismaModel>
+  }
+
+  export type NestedEnumArticleStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.ArticleStatus | EnumArticleStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ArticleStatus[] | ListEnumArticleStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ArticleStatus[] | ListEnumArticleStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumArticleStatusFilter<$PrismaModel> | $Enums.ArticleStatus
+  }
+  export type NestedJsonFilter<$PrismaModel = never> =
+    | PatchUndefined<
+        Either<Required<NestedJsonFilterBase<$PrismaModel>>, Exclude<keyof Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>,
+        Required<NestedJsonFilterBase<$PrismaModel>>
+      >
+    | OptionalFlat<Omit<Required<NestedJsonFilterBase<$PrismaModel>>, 'path'>>
+
+  export type NestedJsonFilterBase<$PrismaModel = never> = {
+    equals?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+    path?: string[]
+    mode?: QueryMode | EnumQueryModeFieldRefInput<$PrismaModel>
+    string_contains?: string | StringFieldRefInput<$PrismaModel>
+    string_starts_with?: string | StringFieldRefInput<$PrismaModel>
+    string_ends_with?: string | StringFieldRefInput<$PrismaModel>
+    array_starts_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_ends_with?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    array_contains?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | null
+    lt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    lte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
+    not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumArticleStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ArticleStatus | EnumArticleStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.ArticleStatus[] | ListEnumArticleStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ArticleStatus[] | ListEnumArticleStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumArticleStatusWithAggregatesFilter<$PrismaModel> | $Enums.ArticleStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumArticleStatusFilter<$PrismaModel>
+    _max?: NestedEnumArticleStatusFilter<$PrismaModel>
+  }
+
   export type VocabularyCreateWithoutVocabulary_typeInput = {
     id?: string
     tenant_id: string
@@ -9855,6 +17793,10 @@ export namespace Prisma {
     child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
     parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
   }
 
   export type VocabularyUncheckedCreateWithoutVocabulary_typeInput = {
@@ -9873,6 +17815,10 @@ export namespace Prisma {
     child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
     parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
   }
 
   export type VocabularyCreateOrConnectWithoutVocabulary_typeInput = {
@@ -10055,6 +18001,210 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type ArticleFamilyCreateWithoutNatureInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    tva_defaut: VatRateCreateNestedOneWithoutFamiliesInput
+    sub_families?: ArticleSubFamilyCreateNestedManyWithoutFamilleInput
+    articles?: ArticleServiceCreateNestedManyWithoutFamilleInput
+  }
+
+  export type ArticleFamilyUncheckedCreateWithoutNatureInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    tva_defaut_id: string
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    sub_families?: ArticleSubFamilyUncheckedCreateNestedManyWithoutFamilleInput
+    articles?: ArticleServiceUncheckedCreateNestedManyWithoutFamilleInput
+  }
+
+  export type ArticleFamilyCreateOrConnectWithoutNatureInput = {
+    where: ArticleFamilyWhereUniqueInput
+    create: XOR<ArticleFamilyCreateWithoutNatureInput, ArticleFamilyUncheckedCreateWithoutNatureInput>
+  }
+
+  export type ArticleFamilyCreateManyNatureInputEnvelope = {
+    data: ArticleFamilyCreateManyNatureInput | ArticleFamilyCreateManyNatureInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleServiceCreateWithoutType_articleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutType_articleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutType_articleInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutType_articleInput, ArticleServiceUncheckedCreateWithoutType_articleInput>
+  }
+
+  export type ArticleServiceCreateManyType_articleInputEnvelope = {
+    data: ArticleServiceCreateManyType_articleInput | ArticleServiceCreateManyType_articleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleServiceCreateWithoutUniteInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutUniteInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutUniteInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutUniteInput, ArticleServiceUncheckedCreateWithoutUniteInput>
+  }
+
+  export type ArticleServiceCreateManyUniteInputEnvelope = {
+    data: ArticleServiceCreateManyUniteInput | ArticleServiceCreateManyUniteInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleServiceCreateWithoutType_entite_indexationInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutType_entite_indexationInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutType_entite_indexationInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutType_entite_indexationInput, ArticleServiceUncheckedCreateWithoutType_entite_indexationInput>
+  }
+
+  export type ArticleServiceCreateManyType_entite_indexationInputEnvelope = {
+    data: ArticleServiceCreateManyType_entite_indexationInput | ArticleServiceCreateManyType_entite_indexationInput[]
+    skipDuplicates?: boolean
+  }
+
   export type VocabularyTypeUpsertWithoutVocabulariesInput = {
     update: XOR<VocabularyTypeUpdateWithoutVocabulariesInput, VocabularyTypeUncheckedUpdateWithoutVocabulariesInput>
     create: XOR<VocabularyTypeCreateWithoutVocabulariesInput, VocabularyTypeUncheckedCreateWithoutVocabulariesInput>
@@ -10178,6 +18328,116 @@ export namespace Prisma {
     version_lock?: IntFilter<"SectorZone"> | number
   }
 
+  export type ArticleFamilyUpsertWithWhereUniqueWithoutNatureInput = {
+    where: ArticleFamilyWhereUniqueInput
+    update: XOR<ArticleFamilyUpdateWithoutNatureInput, ArticleFamilyUncheckedUpdateWithoutNatureInput>
+    create: XOR<ArticleFamilyCreateWithoutNatureInput, ArticleFamilyUncheckedCreateWithoutNatureInput>
+  }
+
+  export type ArticleFamilyUpdateWithWhereUniqueWithoutNatureInput = {
+    where: ArticleFamilyWhereUniqueInput
+    data: XOR<ArticleFamilyUpdateWithoutNatureInput, ArticleFamilyUncheckedUpdateWithoutNatureInput>
+  }
+
+  export type ArticleFamilyUpdateManyWithWhereWithoutNatureInput = {
+    where: ArticleFamilyScalarWhereInput
+    data: XOR<ArticleFamilyUpdateManyMutationInput, ArticleFamilyUncheckedUpdateManyWithoutNatureInput>
+  }
+
+  export type ArticleFamilyScalarWhereInput = {
+    AND?: ArticleFamilyScalarWhereInput | ArticleFamilyScalarWhereInput[]
+    OR?: ArticleFamilyScalarWhereInput[]
+    NOT?: ArticleFamilyScalarWhereInput | ArticleFamilyScalarWhereInput[]
+    id?: UuidFilter<"ArticleFamily"> | string
+    tenant_id?: UuidFilter<"ArticleFamily"> | string
+    code?: StringFilter<"ArticleFamily"> | string
+    libelle_fr?: StringFilter<"ArticleFamily"> | string
+    libelle_ar?: StringNullableFilter<"ArticleFamily"> | string | null
+    nature_id?: UuidFilter<"ArticleFamily"> | string
+    tva_defaut_id?: UuidFilter<"ArticleFamily"> | string
+    compte_produit?: StringFilter<"ArticleFamily"> | string
+    axe_analytique_code?: StringNullableFilter<"ArticleFamily"> | string | null
+    statut?: EnumActiveStatusFilter<"ArticleFamily"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"ArticleFamily"> | Date | string
+    created_by?: UuidFilter<"ArticleFamily"> | string
+    updated_at?: DateTimeFilter<"ArticleFamily"> | Date | string
+    updated_by?: UuidFilter<"ArticleFamily"> | string
+    version_lock?: IntFilter<"ArticleFamily"> | number
+  }
+
+  export type ArticleServiceUpsertWithWhereUniqueWithoutType_articleInput = {
+    where: ArticleServiceWhereUniqueInput
+    update: XOR<ArticleServiceUpdateWithoutType_articleInput, ArticleServiceUncheckedUpdateWithoutType_articleInput>
+    create: XOR<ArticleServiceCreateWithoutType_articleInput, ArticleServiceUncheckedCreateWithoutType_articleInput>
+  }
+
+  export type ArticleServiceUpdateWithWhereUniqueWithoutType_articleInput = {
+    where: ArticleServiceWhereUniqueInput
+    data: XOR<ArticleServiceUpdateWithoutType_articleInput, ArticleServiceUncheckedUpdateWithoutType_articleInput>
+  }
+
+  export type ArticleServiceUpdateManyWithWhereWithoutType_articleInput = {
+    where: ArticleServiceScalarWhereInput
+    data: XOR<ArticleServiceUpdateManyMutationInput, ArticleServiceUncheckedUpdateManyWithoutType_articleInput>
+  }
+
+  export type ArticleServiceScalarWhereInput = {
+    AND?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+    OR?: ArticleServiceScalarWhereInput[]
+    NOT?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+    id?: UuidFilter<"ArticleService"> | string
+    tenant_id?: UuidFilter<"ArticleService"> | string
+    code?: StringFilter<"ArticleService"> | string
+    type_article_id?: UuidFilter<"ArticleService"> | string
+    designation_fr?: StringFilter<"ArticleService"> | string
+    designation_ar?: StringNullableFilter<"ArticleService"> | string | null
+    famille_id?: UuidFilter<"ArticleService"> | string
+    sous_famille_id?: UuidFilter<"ArticleService"> | string
+    unite_id?: UuidFilter<"ArticleService"> | string
+    type_entite_indexation_id?: UuidNullableFilter<"ArticleService"> | string | null
+    soumis_fodec?: BoolFilter<"ArticleService"> | boolean
+    prix_verrouille_facture?: BoolFilter<"ArticleService"> | boolean
+    elements_lies_ids?: JsonFilter<"ArticleService">
+    statut?: EnumArticleStatusFilter<"ArticleService"> | $Enums.ArticleStatus
+    created_at?: DateTimeFilter<"ArticleService"> | Date | string
+    created_by?: UuidFilter<"ArticleService"> | string
+    updated_at?: DateTimeFilter<"ArticleService"> | Date | string
+    updated_by?: UuidFilter<"ArticleService"> | string
+    version_lock?: IntFilter<"ArticleService"> | number
+  }
+
+  export type ArticleServiceUpsertWithWhereUniqueWithoutUniteInput = {
+    where: ArticleServiceWhereUniqueInput
+    update: XOR<ArticleServiceUpdateWithoutUniteInput, ArticleServiceUncheckedUpdateWithoutUniteInput>
+    create: XOR<ArticleServiceCreateWithoutUniteInput, ArticleServiceUncheckedCreateWithoutUniteInput>
+  }
+
+  export type ArticleServiceUpdateWithWhereUniqueWithoutUniteInput = {
+    where: ArticleServiceWhereUniqueInput
+    data: XOR<ArticleServiceUpdateWithoutUniteInput, ArticleServiceUncheckedUpdateWithoutUniteInput>
+  }
+
+  export type ArticleServiceUpdateManyWithWhereWithoutUniteInput = {
+    where: ArticleServiceScalarWhereInput
+    data: XOR<ArticleServiceUpdateManyMutationInput, ArticleServiceUncheckedUpdateManyWithoutUniteInput>
+  }
+
+  export type ArticleServiceUpsertWithWhereUniqueWithoutType_entite_indexationInput = {
+    where: ArticleServiceWhereUniqueInput
+    update: XOR<ArticleServiceUpdateWithoutType_entite_indexationInput, ArticleServiceUncheckedUpdateWithoutType_entite_indexationInput>
+    create: XOR<ArticleServiceCreateWithoutType_entite_indexationInput, ArticleServiceUncheckedCreateWithoutType_entite_indexationInput>
+  }
+
+  export type ArticleServiceUpdateWithWhereUniqueWithoutType_entite_indexationInput = {
+    where: ArticleServiceWhereUniqueInput
+    data: XOR<ArticleServiceUpdateWithoutType_entite_indexationInput, ArticleServiceUncheckedUpdateWithoutType_entite_indexationInput>
+  }
+
+  export type ArticleServiceUpdateManyWithWhereWithoutType_entite_indexationInput = {
+    where: ArticleServiceScalarWhereInput
+    data: XOR<ArticleServiceUpdateManyMutationInput, ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationInput>
+  }
+
   export type VocabularyCreateWithoutChild_linksInput = {
     id?: string
     tenant_id: string
@@ -10194,6 +18454,10 @@ export namespace Prisma {
     vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
     parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
   }
 
   export type VocabularyUncheckedCreateWithoutChild_linksInput = {
@@ -10212,6 +18476,10 @@ export namespace Prisma {
     version_lock?: number
     parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
   }
 
   export type VocabularyCreateOrConnectWithoutChild_linksInput = {
@@ -10235,6 +18503,10 @@ export namespace Prisma {
     vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
     child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
   }
 
   export type VocabularyUncheckedCreateWithoutParent_linksInput = {
@@ -10253,6 +18525,10 @@ export namespace Prisma {
     version_lock?: number
     child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
   }
 
   export type VocabularyCreateOrConnectWithoutParent_linksInput = {
@@ -10287,6 +18563,10 @@ export namespace Prisma {
     vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
     parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutChild_linksInput = {
@@ -10305,6 +18585,10 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
   }
 
   export type VocabularyUpsertWithoutParent_linksInput = {
@@ -10334,6 +18618,10 @@ export namespace Prisma {
     vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
     child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutParent_linksInput = {
@@ -10352,6 +18640,10 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
   }
 
   export type VocabularyCreateWithoutSectorsInput = {
@@ -10370,6 +18662,10 @@ export namespace Prisma {
     vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
     child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
     parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
   }
 
   export type VocabularyUncheckedCreateWithoutSectorsInput = {
@@ -10388,6 +18684,10 @@ export namespace Prisma {
     version_lock?: number
     child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
     parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
   }
 
   export type VocabularyCreateOrConnectWithoutSectorsInput = {
@@ -10513,6 +18813,10 @@ export namespace Prisma {
     vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
     child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
     parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutSectorsInput = {
@@ -10531,6 +18835,10 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
     parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
   }
 
   export type SectorZoneUpsertWithoutChildrenInput = {
@@ -10598,6 +18906,1228 @@ export namespace Prisma {
     data: XOR<SectorZoneUpdateManyMutationInput, SectorZoneUncheckedUpdateManyWithoutParentInput>
   }
 
+  export type ArticleFamilyCreateWithoutTva_defautInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    nature: VocabularyCreateNestedOneWithoutFamily_naturesInput
+    sub_families?: ArticleSubFamilyCreateNestedManyWithoutFamilleInput
+    articles?: ArticleServiceCreateNestedManyWithoutFamilleInput
+  }
+
+  export type ArticleFamilyUncheckedCreateWithoutTva_defautInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    nature_id: string
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    sub_families?: ArticleSubFamilyUncheckedCreateNestedManyWithoutFamilleInput
+    articles?: ArticleServiceUncheckedCreateNestedManyWithoutFamilleInput
+  }
+
+  export type ArticleFamilyCreateOrConnectWithoutTva_defautInput = {
+    where: ArticleFamilyWhereUniqueInput
+    create: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput>
+  }
+
+  export type ArticleFamilyCreateManyTva_defautInputEnvelope = {
+    data: ArticleFamilyCreateManyTva_defautInput | ArticleFamilyCreateManyTva_defautInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleFamilyUpsertWithWhereUniqueWithoutTva_defautInput = {
+    where: ArticleFamilyWhereUniqueInput
+    update: XOR<ArticleFamilyUpdateWithoutTva_defautInput, ArticleFamilyUncheckedUpdateWithoutTva_defautInput>
+    create: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput>
+  }
+
+  export type ArticleFamilyUpdateWithWhereUniqueWithoutTva_defautInput = {
+    where: ArticleFamilyWhereUniqueInput
+    data: XOR<ArticleFamilyUpdateWithoutTva_defautInput, ArticleFamilyUncheckedUpdateWithoutTva_defautInput>
+  }
+
+  export type ArticleFamilyUpdateManyWithWhereWithoutTva_defautInput = {
+    where: ArticleFamilyScalarWhereInput
+    data: XOR<ArticleFamilyUpdateManyMutationInput, ArticleFamilyUncheckedUpdateManyWithoutTva_defautInput>
+  }
+
+  export type VocabularyCreateWithoutFamily_naturesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutFamily_naturesInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutFamily_naturesInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutFamily_naturesInput, VocabularyUncheckedCreateWithoutFamily_naturesInput>
+  }
+
+  export type VatRateCreateWithoutFamiliesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    taux: Decimal | DecimalJsLike | number | string
+    libelle: string
+    libelle_ar?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type VatRateUncheckedCreateWithoutFamiliesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    taux: Decimal | DecimalJsLike | number | string
+    libelle: string
+    libelle_ar?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type VatRateCreateOrConnectWithoutFamiliesInput = {
+    where: VatRateWhereUniqueInput
+    create: XOR<VatRateCreateWithoutFamiliesInput, VatRateUncheckedCreateWithoutFamiliesInput>
+  }
+
+  export type ArticleSubFamilyCreateWithoutFamilleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    parent_sous_famille?: ArticleSubFamilyCreateNestedOneWithoutChildrenInput
+    children?: ArticleSubFamilyCreateNestedManyWithoutParent_sous_familleInput
+    articles?: ArticleServiceCreateNestedManyWithoutSous_familleInput
+  }
+
+  export type ArticleSubFamilyUncheckedCreateWithoutFamilleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    parent_sous_famille_id?: string | null
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    children?: ArticleSubFamilyUncheckedCreateNestedManyWithoutParent_sous_familleInput
+    articles?: ArticleServiceUncheckedCreateNestedManyWithoutSous_familleInput
+  }
+
+  export type ArticleSubFamilyCreateOrConnectWithoutFamilleInput = {
+    where: ArticleSubFamilyWhereUniqueInput
+    create: XOR<ArticleSubFamilyCreateWithoutFamilleInput, ArticleSubFamilyUncheckedCreateWithoutFamilleInput>
+  }
+
+  export type ArticleSubFamilyCreateManyFamilleInputEnvelope = {
+    data: ArticleSubFamilyCreateManyFamilleInput | ArticleSubFamilyCreateManyFamilleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleServiceCreateWithoutFamilleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutFamilleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutFamilleInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutFamilleInput, ArticleServiceUncheckedCreateWithoutFamilleInput>
+  }
+
+  export type ArticleServiceCreateManyFamilleInputEnvelope = {
+    data: ArticleServiceCreateManyFamilleInput | ArticleServiceCreateManyFamilleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type VocabularyUpsertWithoutFamily_naturesInput = {
+    update: XOR<VocabularyUpdateWithoutFamily_naturesInput, VocabularyUncheckedUpdateWithoutFamily_naturesInput>
+    create: XOR<VocabularyCreateWithoutFamily_naturesInput, VocabularyUncheckedCreateWithoutFamily_naturesInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutFamily_naturesInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutFamily_naturesInput, VocabularyUncheckedUpdateWithoutFamily_naturesInput>
+  }
+
+  export type VocabularyUpdateWithoutFamily_naturesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutFamily_naturesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+  }
+
+  export type VatRateUpsertWithoutFamiliesInput = {
+    update: XOR<VatRateUpdateWithoutFamiliesInput, VatRateUncheckedUpdateWithoutFamiliesInput>
+    create: XOR<VatRateCreateWithoutFamiliesInput, VatRateUncheckedCreateWithoutFamiliesInput>
+    where?: VatRateWhereInput
+  }
+
+  export type VatRateUpdateToOneWithWhereWithoutFamiliesInput = {
+    where?: VatRateWhereInput
+    data: XOR<VatRateUpdateWithoutFamiliesInput, VatRateUncheckedUpdateWithoutFamiliesInput>
+  }
+
+  export type VatRateUpdateWithoutFamiliesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    taux?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    libelle?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type VatRateUncheckedUpdateWithoutFamiliesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    taux?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    libelle?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleSubFamilyUpsertWithWhereUniqueWithoutFamilleInput = {
+    where: ArticleSubFamilyWhereUniqueInput
+    update: XOR<ArticleSubFamilyUpdateWithoutFamilleInput, ArticleSubFamilyUncheckedUpdateWithoutFamilleInput>
+    create: XOR<ArticleSubFamilyCreateWithoutFamilleInput, ArticleSubFamilyUncheckedCreateWithoutFamilleInput>
+  }
+
+  export type ArticleSubFamilyUpdateWithWhereUniqueWithoutFamilleInput = {
+    where: ArticleSubFamilyWhereUniqueInput
+    data: XOR<ArticleSubFamilyUpdateWithoutFamilleInput, ArticleSubFamilyUncheckedUpdateWithoutFamilleInput>
+  }
+
+  export type ArticleSubFamilyUpdateManyWithWhereWithoutFamilleInput = {
+    where: ArticleSubFamilyScalarWhereInput
+    data: XOR<ArticleSubFamilyUpdateManyMutationInput, ArticleSubFamilyUncheckedUpdateManyWithoutFamilleInput>
+  }
+
+  export type ArticleSubFamilyScalarWhereInput = {
+    AND?: ArticleSubFamilyScalarWhereInput | ArticleSubFamilyScalarWhereInput[]
+    OR?: ArticleSubFamilyScalarWhereInput[]
+    NOT?: ArticleSubFamilyScalarWhereInput | ArticleSubFamilyScalarWhereInput[]
+    id?: UuidFilter<"ArticleSubFamily"> | string
+    tenant_id?: UuidFilter<"ArticleSubFamily"> | string
+    code?: StringFilter<"ArticleSubFamily"> | string
+    famille_id?: UuidFilter<"ArticleSubFamily"> | string
+    parent_sous_famille_id?: UuidNullableFilter<"ArticleSubFamily"> | string | null
+    path?: StringFilter<"ArticleSubFamily"> | string
+    libelle_fr?: StringFilter<"ArticleSubFamily"> | string
+    libelle_ar?: StringNullableFilter<"ArticleSubFamily"> | string | null
+    remise_max_pct?: DecimalNullableFilter<"ArticleSubFamily"> | Decimal | DecimalJsLike | number | string | null
+    description?: StringNullableFilter<"ArticleSubFamily"> | string | null
+    statut?: EnumActiveStatusFilter<"ArticleSubFamily"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"ArticleSubFamily"> | Date | string
+    created_by?: UuidFilter<"ArticleSubFamily"> | string
+    updated_at?: DateTimeFilter<"ArticleSubFamily"> | Date | string
+    updated_by?: UuidFilter<"ArticleSubFamily"> | string
+    version_lock?: IntFilter<"ArticleSubFamily"> | number
+  }
+
+  export type ArticleServiceUpsertWithWhereUniqueWithoutFamilleInput = {
+    where: ArticleServiceWhereUniqueInput
+    update: XOR<ArticleServiceUpdateWithoutFamilleInput, ArticleServiceUncheckedUpdateWithoutFamilleInput>
+    create: XOR<ArticleServiceCreateWithoutFamilleInput, ArticleServiceUncheckedCreateWithoutFamilleInput>
+  }
+
+  export type ArticleServiceUpdateWithWhereUniqueWithoutFamilleInput = {
+    where: ArticleServiceWhereUniqueInput
+    data: XOR<ArticleServiceUpdateWithoutFamilleInput, ArticleServiceUncheckedUpdateWithoutFamilleInput>
+  }
+
+  export type ArticleServiceUpdateManyWithWhereWithoutFamilleInput = {
+    where: ArticleServiceScalarWhereInput
+    data: XOR<ArticleServiceUpdateManyMutationInput, ArticleServiceUncheckedUpdateManyWithoutFamilleInput>
+  }
+
+  export type ArticleFamilyCreateWithoutSub_familiesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    nature: VocabularyCreateNestedOneWithoutFamily_naturesInput
+    tva_defaut: VatRateCreateNestedOneWithoutFamiliesInput
+    articles?: ArticleServiceCreateNestedManyWithoutFamilleInput
+  }
+
+  export type ArticleFamilyUncheckedCreateWithoutSub_familiesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    nature_id: string
+    tva_defaut_id: string
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    articles?: ArticleServiceUncheckedCreateNestedManyWithoutFamilleInput
+  }
+
+  export type ArticleFamilyCreateOrConnectWithoutSub_familiesInput = {
+    where: ArticleFamilyWhereUniqueInput
+    create: XOR<ArticleFamilyCreateWithoutSub_familiesInput, ArticleFamilyUncheckedCreateWithoutSub_familiesInput>
+  }
+
+  export type ArticleSubFamilyCreateWithoutChildrenInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutSub_familiesInput
+    parent_sous_famille?: ArticleSubFamilyCreateNestedOneWithoutChildrenInput
+    articles?: ArticleServiceCreateNestedManyWithoutSous_familleInput
+  }
+
+  export type ArticleSubFamilyUncheckedCreateWithoutChildrenInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    famille_id: string
+    parent_sous_famille_id?: string | null
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    articles?: ArticleServiceUncheckedCreateNestedManyWithoutSous_familleInput
+  }
+
+  export type ArticleSubFamilyCreateOrConnectWithoutChildrenInput = {
+    where: ArticleSubFamilyWhereUniqueInput
+    create: XOR<ArticleSubFamilyCreateWithoutChildrenInput, ArticleSubFamilyUncheckedCreateWithoutChildrenInput>
+  }
+
+  export type ArticleSubFamilyCreateWithoutParent_sous_familleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutSub_familiesInput
+    children?: ArticleSubFamilyCreateNestedManyWithoutParent_sous_familleInput
+    articles?: ArticleServiceCreateNestedManyWithoutSous_familleInput
+  }
+
+  export type ArticleSubFamilyUncheckedCreateWithoutParent_sous_familleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    famille_id: string
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    children?: ArticleSubFamilyUncheckedCreateNestedManyWithoutParent_sous_familleInput
+    articles?: ArticleServiceUncheckedCreateNestedManyWithoutSous_familleInput
+  }
+
+  export type ArticleSubFamilyCreateOrConnectWithoutParent_sous_familleInput = {
+    where: ArticleSubFamilyWhereUniqueInput
+    create: XOR<ArticleSubFamilyCreateWithoutParent_sous_familleInput, ArticleSubFamilyUncheckedCreateWithoutParent_sous_familleInput>
+  }
+
+  export type ArticleSubFamilyCreateManyParent_sous_familleInputEnvelope = {
+    data: ArticleSubFamilyCreateManyParent_sous_familleInput | ArticleSubFamilyCreateManyParent_sous_familleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleServiceCreateWithoutSous_familleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutSous_familleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutSous_familleInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutSous_familleInput, ArticleServiceUncheckedCreateWithoutSous_familleInput>
+  }
+
+  export type ArticleServiceCreateManySous_familleInputEnvelope = {
+    data: ArticleServiceCreateManySous_familleInput | ArticleServiceCreateManySous_familleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleFamilyUpsertWithoutSub_familiesInput = {
+    update: XOR<ArticleFamilyUpdateWithoutSub_familiesInput, ArticleFamilyUncheckedUpdateWithoutSub_familiesInput>
+    create: XOR<ArticleFamilyCreateWithoutSub_familiesInput, ArticleFamilyUncheckedCreateWithoutSub_familiesInput>
+    where?: ArticleFamilyWhereInput
+  }
+
+  export type ArticleFamilyUpdateToOneWithWhereWithoutSub_familiesInput = {
+    where?: ArticleFamilyWhereInput
+    data: XOR<ArticleFamilyUpdateWithoutSub_familiesInput, ArticleFamilyUncheckedUpdateWithoutSub_familiesInput>
+  }
+
+  export type ArticleFamilyUpdateWithoutSub_familiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    nature?: VocabularyUpdateOneRequiredWithoutFamily_naturesNestedInput
+    tva_defaut?: VatRateUpdateOneRequiredWithoutFamiliesNestedInput
+    articles?: ArticleServiceUpdateManyWithoutFamilleNestedInput
+  }
+
+  export type ArticleFamilyUncheckedUpdateWithoutSub_familiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    nature_id?: StringFieldUpdateOperationsInput | string
+    tva_defaut_id?: StringFieldUpdateOperationsInput | string
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    articles?: ArticleServiceUncheckedUpdateManyWithoutFamilleNestedInput
+  }
+
+  export type ArticleSubFamilyUpsertWithoutChildrenInput = {
+    update: XOR<ArticleSubFamilyUpdateWithoutChildrenInput, ArticleSubFamilyUncheckedUpdateWithoutChildrenInput>
+    create: XOR<ArticleSubFamilyCreateWithoutChildrenInput, ArticleSubFamilyUncheckedCreateWithoutChildrenInput>
+    where?: ArticleSubFamilyWhereInput
+  }
+
+  export type ArticleSubFamilyUpdateToOneWithWhereWithoutChildrenInput = {
+    where?: ArticleSubFamilyWhereInput
+    data: XOR<ArticleSubFamilyUpdateWithoutChildrenInput, ArticleSubFamilyUncheckedUpdateWithoutChildrenInput>
+  }
+
+  export type ArticleSubFamilyUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutSub_familiesNestedInput
+    parent_sous_famille?: ArticleSubFamilyUpdateOneWithoutChildrenNestedInput
+    articles?: ArticleServiceUpdateManyWithoutSous_familleNestedInput
+  }
+
+  export type ArticleSubFamilyUncheckedUpdateWithoutChildrenInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    famille_id?: StringFieldUpdateOperationsInput | string
+    parent_sous_famille_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    articles?: ArticleServiceUncheckedUpdateManyWithoutSous_familleNestedInput
+  }
+
+  export type ArticleSubFamilyUpsertWithWhereUniqueWithoutParent_sous_familleInput = {
+    where: ArticleSubFamilyWhereUniqueInput
+    update: XOR<ArticleSubFamilyUpdateWithoutParent_sous_familleInput, ArticleSubFamilyUncheckedUpdateWithoutParent_sous_familleInput>
+    create: XOR<ArticleSubFamilyCreateWithoutParent_sous_familleInput, ArticleSubFamilyUncheckedCreateWithoutParent_sous_familleInput>
+  }
+
+  export type ArticleSubFamilyUpdateWithWhereUniqueWithoutParent_sous_familleInput = {
+    where: ArticleSubFamilyWhereUniqueInput
+    data: XOR<ArticleSubFamilyUpdateWithoutParent_sous_familleInput, ArticleSubFamilyUncheckedUpdateWithoutParent_sous_familleInput>
+  }
+
+  export type ArticleSubFamilyUpdateManyWithWhereWithoutParent_sous_familleInput = {
+    where: ArticleSubFamilyScalarWhereInput
+    data: XOR<ArticleSubFamilyUpdateManyMutationInput, ArticleSubFamilyUncheckedUpdateManyWithoutParent_sous_familleInput>
+  }
+
+  export type ArticleServiceUpsertWithWhereUniqueWithoutSous_familleInput = {
+    where: ArticleServiceWhereUniqueInput
+    update: XOR<ArticleServiceUpdateWithoutSous_familleInput, ArticleServiceUncheckedUpdateWithoutSous_familleInput>
+    create: XOR<ArticleServiceCreateWithoutSous_familleInput, ArticleServiceUncheckedCreateWithoutSous_familleInput>
+  }
+
+  export type ArticleServiceUpdateWithWhereUniqueWithoutSous_familleInput = {
+    where: ArticleServiceWhereUniqueInput
+    data: XOR<ArticleServiceUpdateWithoutSous_familleInput, ArticleServiceUncheckedUpdateWithoutSous_familleInput>
+  }
+
+  export type ArticleServiceUpdateManyWithWhereWithoutSous_familleInput = {
+    where: ArticleServiceScalarWhereInput
+    data: XOR<ArticleServiceUpdateManyMutationInput, ArticleServiceUncheckedUpdateManyWithoutSous_familleInput>
+  }
+
+  export type ArticleFamilyCreateWithoutArticlesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    nature: VocabularyCreateNestedOneWithoutFamily_naturesInput
+    tva_defaut: VatRateCreateNestedOneWithoutFamiliesInput
+    sub_families?: ArticleSubFamilyCreateNestedManyWithoutFamilleInput
+  }
+
+  export type ArticleFamilyUncheckedCreateWithoutArticlesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    nature_id: string
+    tva_defaut_id: string
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    sub_families?: ArticleSubFamilyUncheckedCreateNestedManyWithoutFamilleInput
+  }
+
+  export type ArticleFamilyCreateOrConnectWithoutArticlesInput = {
+    where: ArticleFamilyWhereUniqueInput
+    create: XOR<ArticleFamilyCreateWithoutArticlesInput, ArticleFamilyUncheckedCreateWithoutArticlesInput>
+  }
+
+  export type ArticleSubFamilyCreateWithoutArticlesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutSub_familiesInput
+    parent_sous_famille?: ArticleSubFamilyCreateNestedOneWithoutChildrenInput
+    children?: ArticleSubFamilyCreateNestedManyWithoutParent_sous_familleInput
+  }
+
+  export type ArticleSubFamilyUncheckedCreateWithoutArticlesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    famille_id: string
+    parent_sous_famille_id?: string | null
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    children?: ArticleSubFamilyUncheckedCreateNestedManyWithoutParent_sous_familleInput
+  }
+
+  export type ArticleSubFamilyCreateOrConnectWithoutArticlesInput = {
+    where: ArticleSubFamilyWhereUniqueInput
+    create: XOR<ArticleSubFamilyCreateWithoutArticlesInput, ArticleSubFamilyUncheckedCreateWithoutArticlesInput>
+  }
+
+  export type VocabularyCreateWithoutArticle_typesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutArticle_typesInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutArticle_typesInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutArticle_typesInput, VocabularyUncheckedCreateWithoutArticle_typesInput>
+  }
+
+  export type VocabularyCreateWithoutArticle_unitsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutArticle_unitsInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutArticle_unitsInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutArticle_unitsInput, VocabularyUncheckedCreateWithoutArticle_unitsInput>
+  }
+
+  export type VocabularyCreateWithoutArticle_index_entitiesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutArticle_index_entitiesInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutArticle_index_entitiesInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutArticle_index_entitiesInput, VocabularyUncheckedCreateWithoutArticle_index_entitiesInput>
+  }
+
+  export type ArticleFamilyUpsertWithoutArticlesInput = {
+    update: XOR<ArticleFamilyUpdateWithoutArticlesInput, ArticleFamilyUncheckedUpdateWithoutArticlesInput>
+    create: XOR<ArticleFamilyCreateWithoutArticlesInput, ArticleFamilyUncheckedCreateWithoutArticlesInput>
+    where?: ArticleFamilyWhereInput
+  }
+
+  export type ArticleFamilyUpdateToOneWithWhereWithoutArticlesInput = {
+    where?: ArticleFamilyWhereInput
+    data: XOR<ArticleFamilyUpdateWithoutArticlesInput, ArticleFamilyUncheckedUpdateWithoutArticlesInput>
+  }
+
+  export type ArticleFamilyUpdateWithoutArticlesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    nature?: VocabularyUpdateOneRequiredWithoutFamily_naturesNestedInput
+    tva_defaut?: VatRateUpdateOneRequiredWithoutFamiliesNestedInput
+    sub_families?: ArticleSubFamilyUpdateManyWithoutFamilleNestedInput
+  }
+
+  export type ArticleFamilyUncheckedUpdateWithoutArticlesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    nature_id?: StringFieldUpdateOperationsInput | string
+    tva_defaut_id?: StringFieldUpdateOperationsInput | string
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    sub_families?: ArticleSubFamilyUncheckedUpdateManyWithoutFamilleNestedInput
+  }
+
+  export type ArticleSubFamilyUpsertWithoutArticlesInput = {
+    update: XOR<ArticleSubFamilyUpdateWithoutArticlesInput, ArticleSubFamilyUncheckedUpdateWithoutArticlesInput>
+    create: XOR<ArticleSubFamilyCreateWithoutArticlesInput, ArticleSubFamilyUncheckedCreateWithoutArticlesInput>
+    where?: ArticleSubFamilyWhereInput
+  }
+
+  export type ArticleSubFamilyUpdateToOneWithWhereWithoutArticlesInput = {
+    where?: ArticleSubFamilyWhereInput
+    data: XOR<ArticleSubFamilyUpdateWithoutArticlesInput, ArticleSubFamilyUncheckedUpdateWithoutArticlesInput>
+  }
+
+  export type ArticleSubFamilyUpdateWithoutArticlesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutSub_familiesNestedInput
+    parent_sous_famille?: ArticleSubFamilyUpdateOneWithoutChildrenNestedInput
+    children?: ArticleSubFamilyUpdateManyWithoutParent_sous_familleNestedInput
+  }
+
+  export type ArticleSubFamilyUncheckedUpdateWithoutArticlesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    famille_id?: StringFieldUpdateOperationsInput | string
+    parent_sous_famille_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    children?: ArticleSubFamilyUncheckedUpdateManyWithoutParent_sous_familleNestedInput
+  }
+
+  export type VocabularyUpsertWithoutArticle_typesInput = {
+    update: XOR<VocabularyUpdateWithoutArticle_typesInput, VocabularyUncheckedUpdateWithoutArticle_typesInput>
+    create: XOR<VocabularyCreateWithoutArticle_typesInput, VocabularyUncheckedCreateWithoutArticle_typesInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutArticle_typesInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutArticle_typesInput, VocabularyUncheckedUpdateWithoutArticle_typesInput>
+  }
+
+  export type VocabularyUpdateWithoutArticle_typesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutArticle_typesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+  }
+
+  export type VocabularyUpsertWithoutArticle_unitsInput = {
+    update: XOR<VocabularyUpdateWithoutArticle_unitsInput, VocabularyUncheckedUpdateWithoutArticle_unitsInput>
+    create: XOR<VocabularyCreateWithoutArticle_unitsInput, VocabularyUncheckedCreateWithoutArticle_unitsInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutArticle_unitsInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutArticle_unitsInput, VocabularyUncheckedUpdateWithoutArticle_unitsInput>
+  }
+
+  export type VocabularyUpdateWithoutArticle_unitsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutArticle_unitsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+  }
+
+  export type VocabularyUpsertWithoutArticle_index_entitiesInput = {
+    update: XOR<VocabularyUpdateWithoutArticle_index_entitiesInput, VocabularyUncheckedUpdateWithoutArticle_index_entitiesInput>
+    create: XOR<VocabularyCreateWithoutArticle_index_entitiesInput, VocabularyUncheckedCreateWithoutArticle_index_entitiesInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutArticle_index_entitiesInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutArticle_index_entitiesInput, VocabularyUncheckedUpdateWithoutArticle_index_entitiesInput>
+  }
+
+  export type VocabularyUpdateWithoutArticle_index_entitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutArticle_index_entitiesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+  }
+
   export type VocabularyCreateManyVocabulary_typeInput = {
     id?: string
     tenant_id: string
@@ -10629,6 +20159,10 @@ export namespace Prisma {
     child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
     parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutVocabulary_typeInput = {
@@ -10647,6 +20181,10 @@ export namespace Prisma {
     child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
     parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
   }
 
   export type VocabularyUncheckedUpdateManyWithoutVocabulary_typeInput = {
@@ -10691,6 +20229,86 @@ export namespace Prisma {
     responsable_user_id?: string | null
     statut?: $Enums.ActiveStatus
     description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleFamilyCreateManyNatureInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    tva_defaut_id: string
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateManyType_articleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateManyUniteInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateManyType_entite_indexationInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
     updated_at?: Date | string
@@ -10802,6 +20420,250 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
   }
 
+  export type ArticleFamilyUpdateWithoutNatureInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    tva_defaut?: VatRateUpdateOneRequiredWithoutFamiliesNestedInput
+    sub_families?: ArticleSubFamilyUpdateManyWithoutFamilleNestedInput
+    articles?: ArticleServiceUpdateManyWithoutFamilleNestedInput
+  }
+
+  export type ArticleFamilyUncheckedUpdateWithoutNatureInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    tva_defaut_id?: StringFieldUpdateOperationsInput | string
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    sub_families?: ArticleSubFamilyUncheckedUpdateManyWithoutFamilleNestedInput
+    articles?: ArticleServiceUncheckedUpdateManyWithoutFamilleNestedInput
+  }
+
+  export type ArticleFamilyUncheckedUpdateManyWithoutNatureInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    tva_defaut_id?: StringFieldUpdateOperationsInput | string
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUpdateWithoutType_articleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutType_articleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutType_articleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUpdateWithoutUniteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutUniteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutUniteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUpdateWithoutType_entite_indexationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutType_entite_indexationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
   export type SectorZoneCreateManyParentInput = {
     id?: string
     tenant_id: string
@@ -10869,6 +20731,398 @@ export namespace Prisma {
     responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
     description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleFamilyCreateManyTva_defautInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    nature_id: string
+    compte_produit: string
+    axe_analytique_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleFamilyUpdateWithoutTva_defautInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    nature?: VocabularyUpdateOneRequiredWithoutFamily_naturesNestedInput
+    sub_families?: ArticleSubFamilyUpdateManyWithoutFamilleNestedInput
+    articles?: ArticleServiceUpdateManyWithoutFamilleNestedInput
+  }
+
+  export type ArticleFamilyUncheckedUpdateWithoutTva_defautInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    nature_id?: StringFieldUpdateOperationsInput | string
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    sub_families?: ArticleSubFamilyUncheckedUpdateManyWithoutFamilleNestedInput
+    articles?: ArticleServiceUncheckedUpdateManyWithoutFamilleNestedInput
+  }
+
+  export type ArticleFamilyUncheckedUpdateManyWithoutTva_defautInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    nature_id?: StringFieldUpdateOperationsInput | string
+    compte_produit?: StringFieldUpdateOperationsInput | string
+    axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleSubFamilyCreateManyFamilleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    parent_sous_famille_id?: string | null
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateManyFamilleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleSubFamilyUpdateWithoutFamilleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    parent_sous_famille?: ArticleSubFamilyUpdateOneWithoutChildrenNestedInput
+    children?: ArticleSubFamilyUpdateManyWithoutParent_sous_familleNestedInput
+    articles?: ArticleServiceUpdateManyWithoutSous_familleNestedInput
+  }
+
+  export type ArticleSubFamilyUncheckedUpdateWithoutFamilleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    parent_sous_famille_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    children?: ArticleSubFamilyUncheckedUpdateManyWithoutParent_sous_familleNestedInput
+    articles?: ArticleServiceUncheckedUpdateManyWithoutSous_familleNestedInput
+  }
+
+  export type ArticleSubFamilyUncheckedUpdateManyWithoutFamilleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    parent_sous_famille_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUpdateWithoutFamilleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutFamilleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutFamilleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleSubFamilyCreateManyParent_sous_familleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    famille_id: string
+    path: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    description?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateManySous_familleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleSubFamilyUpdateWithoutParent_sous_familleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutSub_familiesNestedInput
+    children?: ArticleSubFamilyUpdateManyWithoutParent_sous_familleNestedInput
+    articles?: ArticleServiceUpdateManyWithoutSous_familleNestedInput
+  }
+
+  export type ArticleSubFamilyUncheckedUpdateWithoutParent_sous_familleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    famille_id?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    children?: ArticleSubFamilyUncheckedUpdateManyWithoutParent_sous_familleNestedInput
+    articles?: ArticleServiceUncheckedUpdateManyWithoutSous_familleNestedInput
+  }
+
+  export type ArticleSubFamilyUncheckedUpdateManyWithoutParent_sous_familleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    famille_id?: StringFieldUpdateOperationsInput | string
+    path?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUpdateWithoutSous_familleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutSous_familleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutSous_familleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string

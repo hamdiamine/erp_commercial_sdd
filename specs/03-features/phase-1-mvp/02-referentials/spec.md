@@ -11,20 +11,22 @@
 
 Fournir l'ensemble du socle de **Paramétrage Métier et Référentiels** multi-tenant nécessaire au cycle commercial tunisien (`Devis → BL → Facture → Avoir`, tarification, échéanciers, recouvrement et pénalités de retard).
 
-Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01-stack-conventions.md), `apps/commercial-service` implémente strictement **10 modules métier** dans `src/modules/<module>/`, chacun découpé en **5 fichiers aux responsabilités inviolables** (`<module>.schema.ts`, `<module>.route.ts`, `<module>.controller.ts`, `<module>.service.ts`, `<module>.repository.ts`) :
+Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01-stack-conventions.md), `apps/commercial-service` implémente strictement **12 modules métier** dans `src/modules/<module>/`, chacun découpé en **5 fichiers aux responsabilités inviolables** (`<module>.schema.ts`, `<module>.route.ts`, `<module>.controller.ts`, `<module>.service.ts`, `<module>.repository.ts`) :
 
 | # | Module (`apps/commercial-service/src/modules/`) | Tables `commercial_db` |
 | :-: | :--- | :--- |
 | 1 | `system-parameters` | `ref_parametre_general` |
 | 2 | `vocabularies` | `ref_type_vocabulaire`, `ref_vocabulaire`, `ref_vocabulaire_hierarchie` |
 | 3 | `sectors` | `ref_secteur_zone` |
-| 4 | `catalog` | `ref_famille_article`, `ref_sous_famille_article`, `ref_article_service` |
-| 5 | `customer-categories` | `ref_categorie_client` |
-| 6 | `customers` | `ref_client` |
-| 7 | `price-lists` | `ref_fiche_tarif`, `ref_fiche_tarif_ligne` |
-| 8 | `payment-terms` | `ref_modalite_paiement` |
-| 9 | `reasons-dunning` | `ref_motif_action` |
-| 10 | `penalty-formulas` | `ref_formule_penalite` |
+| 4 | `vat-rates` | `ref_tva` |
+| 5 | `catalog` | `ref_famille_article`, `ref_sous_famille_article`, `ref_article_service` |
+| 6 | `pricing` | `ref_tarification`, `ref_tarification_periode` |
+| 7 | `customer-categories` | `ref_categorie_client` |
+| 8 | `customers` | `ref_client` |
+| 9 | `price-lists` | `ref_fiche_tarif`, `ref_fiche_tarif_ligne` |
+| 10 | `payment-terms` | `ref_modalite_paiement` |
+| 11 | `reasons-dunning` | `ref_motif_action` |
+| 12 | `penalty-formulas` | `ref_formule_penalite` |
 
 ---
 
@@ -33,7 +35,7 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 ### 2.1 Isolation Multi-Tenant Stricte
 - Chaque table référentielle possède une colonne `tenant_id` (`UUID`, `NOT NULL`) en tête des contraintes d'unicité et des index composites.
 - `tenant_id` et `user_id` sont lus **exclusivement** depuis les headers internes `x-tenant-id` et `x-user-id` injectés par `apps/api-gateway`. Tout `tenant_id` envoyé dans le body ou les query params est ignoré/rejeté.
-- Toute référence étrangère (`parent_id`, `parent_vocabulaire_id`, `child_vocabulaire_id`, `type_entite_id`, `famille_id`, `sous_famille_id`, `categorie_client_id`, `secteur_zone_id`, `modalite_paiement_id`, `scenario_relance_id`, `article_id`, `client_id`, `elements_lies_ids[]`) doit impérativement appartenir au **même `tenant_id`** que l'entité en cours de création/modification. Toute référence cross-tenant retourne `404 Not Found` (sans fuite d'existence).
+- Toute référence étrangère (`parent_id`, `parent_sous_famille_id`, `parent_vocabulaire_id`, `child_vocabulaire_id`, `type_entite_id`, `nature_id`, `tva_defaut_id`, `type_article_id`, `unite_id`, `type_entite_indexation_id`, `famille_id`, `sous_famille_id`, `tarification_id`, `tva_id`, `categorie_client_id`, `secteur_zone_id`, `modalite_paiement_id`, `scenario_relance_id`, `article_id`, `client_id`, `elements_lies_ids[]`) doit impérativement appartenir au **même `tenant_id`** que l'entité en cours de création/modification. Toute référence cross-tenant retourne `404 Not Found` (sans fuite d'existence).
 
 ### 2.2 Unicité Normalisée des Codes par Tenant
 - Tous les identifiants métier (`code`, `code_client`) sont **normalisés** côté serveur (`trim().toUpperCase()`) avant validation et persistance, garantissant une unicité **insensible à la casse** au sein d'un même `tenant_id`.
@@ -47,7 +49,7 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 
 ### 2.4 Précision Financière Tunisienne (Millimes) & Alignement `@repo/fiscal-tn`
 - Tous les montants monétaires en TND sont stockés avec exactement **3 décimales (millimes)** (`Decimal(15, 3)` ou `Decimal(18, 3)` en PostgreSQL/Prisma) et échangés en API sous forme de chaînes décimales exactes à 3 décimales (`"125.500"`) ou d'entiers millimes pour le moteur `@repo/fiscal-tn`. Aucun `float` binaire n'est utilisé pour les calculs.
-- Les attributs fiscaux des articles (`vat_code`, `taux_tva`, `fodec_applicable`) et des clients (`exonere_tva`, `fodec_exempt`, `stamp_duty_exempt`, `vat_suspension_cert_number`, `vat_suspension_po_ref`, `vat_suspension_valid_from`, `vat_suspension_valid_until`) mappent directement les entrées de `calculateDocumentTotals` dans [tn-tax-engine.md](../../../02-domain-rules/tn-tax-engine.md).
+- Les attributs fiscaux résolus lors d'un calcul documentaire proviennent de la période tarifaire active (`ref_tarification_periode.prix_unitaire_ht`, `ref_tva.code`, `ref_tva.taux`), de l'article (`ref_article_service.soumis_fodec`) et du client (`exonere_tva`, `fodec_exempt`, `stamp_duty_exempt`, `vat_suspension_cert_number`, `vat_suspension_po_ref`, `vat_suspension_valid_from`, `vat_suspension_valid_until`), mappant directement les entrées de `calculateDocumentTotals` dans [tn-tax-engine.md](../../../02-domain-rules/tn-tax-engine.md).
 
 ### 2.5 Colonnes Techniques d'Audit & Concurrence Optimiste
 - Chaque table référentielle porte : `created_at` (`TIMESTAMPTZ`), `created_by` (`UUID`), `updated_at` (`TIMESTAMPTZ`), `updated_by` (`UUID`), `version_lock` (`INT`, défaut `1`, incrémenté à chaque mise à jour).
@@ -65,8 +67,6 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 | `ActiveStatus` | `ACTIF`, `INACTIF` |
 | `ArticleStatus` | `ACTIF`, `INACTIF`, `OBSOLETE` |
 | `GeneralParameterValueType` | `STRING`, `INTEGER`, `DECIMAL_MILLIMES`, `PERCENT`, `BOOLEAN` |
-| `ArticleNature` | `BIEN`, `SERVICE`, `LICENCE`, `FORFAIT` |
-| `ArticleType` | `SERVICE`, `LICENCE`, `BIEN`, `ELEMENT_FACTURATION` |
 | `RiskLevel` | `SOLVABLE`, `MOYENNEMENT_SOLVABLE`, `A_RISQUE`, `PONCTUEL` |
 | `CustomerType` | `MORALE`, `PHYSIQUE`, `ADMINISTRATION_PUBLIQUE` |
 | `CustomerStatus` | `ACTIF`, `INACTIF`, `BLOQUE_RECOUVREMENT`, `CONTENTIEUX` |
@@ -152,18 +152,29 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 | `description` | `TEXT` | Nullable |
 | Audit | Colonnes standard | Obligatoires |
 
-### 3.5 Catalogue Articles : `ArticleFamily`, `ArticleSubFamily`, `ArticleService`
-
-#### `ArticleFamily` (`ref_famille_article`)
+### 3.5 Référentiel TVA : `VatRate` (`ref_tva`)
 | Champ | Type SQL / Prisma | Contraintes & Règles |
 | :--- | :--- | :--- |
 | `id` | `UUID` | PK |
 | `tenant_id` | `UUID` | `NOT NULL`, indexé |
 | `code` | `VARCHAR(20)` | `NOT NULL`, normalisé `UPPER`, regex `^[A-Z0-9_-]{2,20}$`, unique sur `(tenant_id, code)` |
+| `taux` | `DECIMAL(5,2)` | `NOT NULL`, `[0.00..100.00]` (taux standards TN : `0.00`, `7.00`, `13.00`, `19.00`) |
+| `libelle` | `VARCHAR(120)` | `NOT NULL` (libellé FR) |
+| `libelle_ar` | `VARCHAR(120)` | Nullable (libellé AR) |
+| `statut` | `ActiveStatus` | `NOT NULL`, défaut `ACTIF` |
+| Audit | Colonnes standard | Obligatoires |
+
+### 3.6 Catalogue Articles : `ArticleFamily`, `ArticleSubFamily`, `ArticleService`
+
+#### `ArticleFamily` (`ref_famille_article`)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, nature_id)` et `(tenant_id, tva_defaut_id)` |
+| `code` | `VARCHAR(20)` | `NOT NULL`, normalisé `UPPER`, regex `^[A-Z0-9_-]{2,20}$`, unique sur `(tenant_id, code)` |
 | `libelle_fr` / `libelle_ar` | `VARCHAR(120)` | `libelle_fr` `NOT NULL`, `libelle_ar` nullable |
-| `nature` | `ArticleNature` | `NOT NULL`, défaut `SERVICE` |
-| `taux_tva_defaut` | `DECIMAL(5,2)` | `NOT NULL`, défaut `19.00` (taux TN autorisés `0.00`, `7.00`, `13.00`, `19.00`, ou `[0..100]`) |
-| `fodec_applicable_defaut` | `BOOLEAN` | `NOT NULL`, défaut `false` |
+| `nature_id` | `UUID` | `NOT NULL`, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — doit appartenir au `TypeVocabulaire` de code **`NATURE_FAMILLE`** du même `tenant_id` |
+| `tva_defaut_id` | `UUID` | `NOT NULL`, FK → `ref_tva(id)` (`ON DELETE RESTRICT`) — TVA active du même `tenant_id` |
 | `compte_produit` | `VARCHAR(20)` | `NOT NULL`, numérique 6 à 12 chiffres (`^\d{6,12}$`, ex. `706100`) |
 | `axe_analytique_code` | `VARCHAR(30)` | Nullable |
 | `statut` | `ActiveStatus` | `NOT NULL`, défaut `ACTIF` |
@@ -173,10 +184,11 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 | Champ | Type SQL / Prisma | Contraintes & Règles |
 | :--- | :--- | :--- |
 | `id` | `UUID` | PK |
-| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, famille_id)` et `(tenant_id, parent_id)` |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, famille_id)`, `(tenant_id, parent_sous_famille_id)` et `(tenant_id, path)` |
 | `code` | `VARCHAR(20)` | `NOT NULL`, normalisé `UPPER`, regex `^[A-Z0-9_-]{2,20}$`, unique sur `(tenant_id, code)` |
 | `famille_id` | `UUID` | `NOT NULL`, FK → `ref_famille_article(id)` (`ON DELETE RESTRICT`) |
-| `parent_id` | `UUID` | Nullable, FK récursive → `ref_sous_famille_article(id)` (`ON DELETE RESTRICT`, même `famille_id`) |
+| `parent_sous_famille_id` | `UUID` | Nullable, FK récursive → `ref_sous_famille_article(id)` (`ON DELETE RESTRICT`, même `famille_id`) |
+| `path` | `VARCHAR(1024)` | `NOT NULL`, indexé — chemin matérialisé UUID (`/<id_racine>/.../<id>/`), maintenu atomiquement côté service |
 | `libelle_fr` / `libelle_ar` | `VARCHAR(120)` | `libelle_fr` `NOT NULL` |
 | `remise_max_pct` | `DECIMAL(5,2)` | Nullable, `[0.00..100.00]` |
 | `statut` | `ActiveStatus` | `NOT NULL`, défaut `ACTIF` |
@@ -184,24 +196,55 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 | Audit | Colonnes standard | Obligatoires |
 
 #### `ArticleService` (`ref_article_service`)
+*(Les prix unitaires HT et taux de TVA ne sont plus stockés sur la fiche article : ils sont gérés exclusivement dans le module **Tarification** via `ref_tarification` et `ref_tarification_periode`.)*
+
 | Champ | Type SQL / Prisma | Contraintes & Règles |
 | :--- | :--- | :--- |
 | `id` | `UUID` | PK |
-| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, famille_id)` et `(tenant_id, sous_famille_id)` |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, famille_id)`, `(tenant_id, sous_famille_id)`, `(tenant_id, type_article_id)`, `(tenant_id, unite_id)`, `(tenant_id, type_entite_indexation_id)` |
 | `code` | `VARCHAR(30)` | `NOT NULL`, normalisé `UPPER`, regex `^[A-Z0-9_-]{2,30}$`, unique sur `(tenant_id, code)` |
-| `type_article` | `ArticleType` | `NOT NULL`, défaut `SERVICE` |
+| `type_article_id` | `UUID` | `NOT NULL`, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — doit appartenir au `TypeVocabulaire` de code **`TYPE_ARTICLE`** du même `tenant_id` |
 | `designation_fr` / `designation_ar` | `VARCHAR(200)` | `designation_fr` `NOT NULL` (non modifiable en vente) |
 | `famille_id` | `UUID` | `NOT NULL`, FK → `ref_famille_article(id)` (`ON DELETE RESTRICT`) |
 | `sous_famille_id` | `UUID` | `NOT NULL`, FK → `ref_sous_famille_article(id)` (`ON DELETE RESTRICT`) |
-| `unite_mesure` | `VARCHAR(40)` | `NOT NULL`, défaut `'FORFAIT'` (ex. `FORFAIT`, `UNITE`, `LICENCE`, `JOUR`, `HEURE` ou code vocabulaire `UNITE_MESURE`) |
-| `prix_unitaire_ht` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000`, `>= 0` (exactement 3 décimales — millimes) |
-| `vat_code` | `VARCHAR(20)` | `NOT NULL`, défaut `'TVA_19'` (aligné `@repo/fiscal-tn` : `TVA_0`, `TVA_7`, `TVA_13`, `TVA_19`) |
-| `taux_tva` | `DECIMAL(5,2)` | `NOT NULL`, défaut `19.00`, `[0..100]` |
-| `fodec_applicable` | `BOOLEAN` | `NOT NULL`, défaut `false` |
+| `unite_id` | `UUID` | `NOT NULL`, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — doit appartenir au `TypeVocabulaire` de code **`UNITE_MESURE`** du même `tenant_id` |
+| `type_entite_indexation_id` | `UUID` | Nullable, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — si renseigné, doit appartenir au `TypeVocabulaire` de code **`TYPE_ENTITE`** du même `tenant_id`. Définit le niveau d'entité autorisé pour indexer les tarifs de l'article (`NULL` = tarification globale / non indexée par entité). |
+| `soumis_fodec` | `BOOLEAN` | `NOT NULL`, défaut `false` |
 | `prix_verrouille_facture` | `BOOLEAN` | `NOT NULL`, défaut `true` |
 | `elements_lies_ids` | `JSONB` | `NOT NULL`, défaut `[]` — tableau d'`UUID` d'autres `ref_article_service` du même tenant |
 | `statut` | `ArticleStatus` | `NOT NULL`, défaut `ACTIF` |
 | Audit | Colonnes standard | Obligatoires |
+
+### 3.7 Tarification Historisée : `Pricing` (`ref_tarification`) & `PricingPeriod` (`ref_tarification_periode`)
+
+#### `Pricing` (`ref_tarification`)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, article_id)`, `(tenant_id, secteur_zone_id)`, `(tenant_id, categorie_client_id)` |
+| `article_id` | `UUID` | `NOT NULL`, FK → `ref_article_service(id)` (`ON DELETE RESTRICT`) |
+| `secteur_zone_id` | `UUID` | Nullable, FK → `ref_secteur_zone(id)` (`ON DELETE RESTRICT`) — si renseigné et que l'article définit `type_entite_indexation_id`, doit satisfaire `secteur_zone.type_entite_id === article.type_entite_indexation_id` |
+| `categorie_client_id` | `UUID` | Nullable, FK → `ref_categorie_client(id)` (`ON DELETE RESTRICT`) |
+| `statut` | `ActiveStatus` | `NOT NULL`, défaut `ACTIF` |
+| Audit | Colonnes standard | Obligatoires |
+
+- **Contrainte d'unicité par combinaison d'axes :**
+  `CREATE UNIQUE INDEX ref_tarification_tenant_axes_unique ON ref_tarification (tenant_id, article_id, COALESCE(secteur_zone_id, '00000000-0000-0000-0000-000000000000'::uuid), COALESCE(categorie_client_id, '00000000-0000-0000-0000-000000000000'::uuid));`
+
+#### `PricingPeriod` (`ref_tarification_periode`)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, tarification_id, date_debut)` et `(tenant_id, tva_id)` |
+| `tarification_id` | `UUID` | `NOT NULL`, FK → `ref_tarification(id)` (`ON DELETE RESTRICT`) |
+| `tva_id` | `UUID` | `NOT NULL`, FK → `ref_tva(id)` (`ON DELETE RESTRICT`) |
+| `prix_unitaire_ht` | `DECIMAL(15,3)` | `NOT NULL`, `>= 0` (exactement 3 décimales — millimes) |
+| `date_debut` | `DATE` | `NOT NULL` |
+| `date_fin` | `DATE` | **Nullable** (`NULL` = période actuellement ouverte ; contrainte `CHECK (date_fin IS NULL OR date_fin >= date_debut)`) |
+| Audit | Colonnes standard | Obligatoires |
+
+- **Index unique partiel PostgreSQL (unicité de la période ouverte) :**
+  `CREATE UNIQUE INDEX ref_tarification_periode_single_open_idx ON ref_tarification_periode (tenant_id, tarification_id) WHERE date_fin IS NULL;`
 
 ### 3.6 `CustomerCategory` (`ref_categorie_client`) & `Customer` (`ref_client`)
 
@@ -281,7 +324,12 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
   - `code` et `type_valeur` ne sont jamais modifiables via l'API.
 
 ### 4.2 Vocabulaire, Types de Vocabulaire & Hiérarchie par Association (`ref_type_vocabulaire`, `ref_vocabulaire`, `ref_vocabulaire_hierarchie`)
-- **Seed idempotent des types :** `ref_type_vocabulaire` est initialisé par tenant depuis un fichier de référence versionné (`apps/commercial-service/prisma/seeds/vocabulary-types.reference.json`) contenant les types standards (ex. `TYPE_ENTITE`, `CATEGORIE_ARTICLE`, `CATEGORIE_CLIENT_TAG`, `MARQUE`, `MODELE`, `UNITE_MESURE`, `GOUVERNORAT`, `TYPE_PIECE_JOINTE`, `CANAL_VENTE`). Pour le type `TYPE_ENTITE`, le seed pré-peuple également de manière idempotente dans `ref_vocabulaire` les valeurs initiales `DIRECTION_CENTRALE`, `DIRECTION_REGIONALE`, `GOUVERNORAT`, `ZONE` et `SECTEUR` (librement modifiables ou extensibles par chaque tenant depuis l'écran **Vocabulaires**). L'exécution répétée du seed est strictement idempotente (`upsert` sur `(tenant_id, code)` et `(tenant_id, type_vocabulaire_id, code)`).
+- **Seed idempotent des types :** `ref_type_vocabulaire` est initialisé par tenant depuis un fichier de référence versionné (`apps/commercial-service/prisma/seeds/vocabulary-types.reference.json`) contenant les types standards (ex. `TYPE_ENTITE`, `NATURE_FAMILLE`, `TYPE_ARTICLE`, `UNITE_MESURE`, `CATEGORIE_ARTICLE`, `CATEGORIE_CLIENT_TAG`, `MARQUE`, `MODELE`, `GOUVERNORAT`, `TYPE_PIECE_JOINTE`, `CANAL_VENTE`). Le seed pré-peuple également de manière idempotente dans `ref_vocabulaire` :
+  - pour `TYPE_ENTITE` : `DIRECTION_CENTRALE`, `DIRECTION_REGIONALE`, `GOUVERNORAT`, `ZONE`, `SECTEUR` ;
+  - pour `NATURE_FAMILLE` : `BIEN`, `SERVICE`, `LICENCE`, `FORFAIT` ;
+  - pour `TYPE_ARTICLE` : `SERVICE`, `LICENCE`, `BIEN`, `ELEMENT_FACTURATION` ;
+  - pour `UNITE_MESURE` : `UNITE`, `FORFAIT`, `JOUR`, `HEURE`, `LICENCE`.
+  Toutes ces valeurs restent librement modifiables ou extensibles par chaque tenant depuis l'écran **Vocabulaires**. L'exécution répétée du seed est strictement idempotente (`upsert` sur `(tenant_id, code)` et `(tenant_id, type_vocabulaire_id, code)`).
 - **Création indépendante par `TypeVocabulaire` :**
   - Les vocabulaires sont créés normalement et indépendamment dans leur `TypeVocabulaire` respectif **sans renseigner de parent à la création** (aucune colonne `parent_id`).
   - Exemple illustratif (la hiérarchie étant 100 % générique entre n'importe quels types) : des valeurs `CAT1`, `CAT2`, `CAT3` créées dans un type `CATEG` (ou des marques dans `MARQUE`) et des valeurs `CAT11`, `CAT12`, `CAT21`, `CAT22` créées dans un type `SCATEG` (ou des modèles dans `MODELE`).
@@ -313,23 +361,52 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 - **Immuabilité du code (`RG-SEC-01`) :** Dès qu'au moins un client (`ref_client.secteur_zone_id`) ou un document commercial référence le secteur, toute modification de `code` est rejetée (`409 Conflict`, `ERR-SEC-CODE-IMMUTABLE`).
 - **Désactivation (`RG-SEC-02`) :** Si des clients ou secteurs fils sont rattachés, la suppression physique est interdite (`409 Conflict`, `ERR-SEC-IN-USE`) ; seule la désactivation (`statut = INACTIF`) est autorisée.
 
-### 4.4 Catalogue des Articles (`ref_famille_article`, `ref_sous_famille_article`, `ref_article_service`)
-- **Hiérarchie à 3 niveaux :** `Famille` → `Sous-Famille` (avec `parent_id` récursif optionnel au sein de la même `famille_id`) → `Article / Service`.
+### 4.4 TVA (`ref_tva`)
+- **Seed idempotent par tenant :** initialise les 4 taux tunisiens standard (`TVA-0` à `0.00` %, `TVA-7` à `7.00` %, `TVA-13` à `13.00` %, `TVA-19` à `19.00` %) avec libellés FR et AR.
+- **Unicité & Validation :** `code` normalisé `UPPER` unique sur `(tenant_id, code)` (`409 Conflict`, `ERR-TVA-001`) ; `taux` dans `[0.00..100.00]` avec au plus 2 décimales.
+- **Intégrité & Cycle de vie :** aucune suppression physique si la TVA est référencée par au moins une famille (`ref_famille_article.tva_defaut_id`) ou une période tarifaire (`ref_tarification_periode.tva_id`) (`409 Conflict`, `ERR-TVA-IN-USE`). La désactivation logique (`PATCH /api/referentials/vat-rates/{id}/status`) masque la TVA des nouvelles saisies tout en préservant l'historique.
+
+### 4.5 Catalogue des Articles (`ref_famille_article`, `ref_sous_famille_article`, `ref_article_service`)
+- **Hiérarchie à 3 niveaux :** `Famille` → `Sous-Famille` (avec `parent_sous_famille_id` récursif optionnel au sein de la même `famille_id` et `path` matérialisé) → `Article / Service`.
 - **Règles Famille :**
+  - `nature_id` doit référencer un vocabulaire `ACTIF` du même tenant appartenant au `TypeVocabulaire` **`NATURE_FAMILLE`** (`400 Bad Request`, `ERR-FAM-INVALID-NATURE` sinon ; `404` si cross-tenant/absent).
+  - `tva_defaut_id` doit référencer une TVA `ACTIF` de `ref_tva` du même tenant (`400 Bad Request`, `ERR-FAM-INVALID-TVA` si inactive ; `404` si cross-tenant/absent).
   - `compte_produit` numérique de 6 à 12 chiffres (`^\d{6,12}$`).
-  - Modification de `taux_tva_defaut` n'altère pas automatiquement les articles existants ; un endpoint explicite `POST /api/referentials/article-families/{id}/propagate-vat` permet la propagation volontaire aux articles actifs de la famille.
-  - Suppression physique interdite si des sous-familles ou articles y sont rattachés (`ERR-FAM-002`).
+  - Suppression physique interdite ; désactivation bloquée si des sous-familles actives ou articles actifs y sont rattachés (`409 Conflict`, `ERR-FAM-002`).
 - **Règles Sous-Famille :**
   - `famille_id` doit référencer une famille `ACTIF` du même tenant.
-  - Si `parent_id` est renseigné, le parent doit appartenir à la **même `famille_id`** et passer le contrôle anti-cycle (`ERR-SFAM-CYCLE`).
+  - Si `parent_sous_famille_id` est renseigné, le parent doit appartenir à la **même `famille_id`** (`400`, `ERR-SFAM-FAMILY-MISMATCH`) et passer le contrôle anti-cycle (`400`, `ERR-SFAM-CYCLE`), avec recalcul atomique du `path` sur le nœud et tous ses descendants lors d'un déplacement.
   - `remise_max_pct` (si renseigné) dans `[0, 100]` gouverne le seuil de dérogation hiérarchique en vente.
-  - Changement de `famille_id` interdit si la sous-famille possède des sous-familles filles ou des articles rattachés (`409 Conflict`).
+  - Changement de `famille_id` interdit si la sous-famille possède des sous-familles filles ou des articles rattachés (`409 Conflict`, `ERR-SFAM-HAS-CHILDREN`).
+  - Désactivation bloquée si des sous-familles filles actives ou des articles actifs y sont rattachés (`409 Conflict`, `ERR-SFAM-002`).
 - **Règles Article / Service :**
-  - Cohérence stricte : `sous_famille.famille_id === article.famille_id` (`ERR-ART-FAMILY-MISMATCH`).
-  - `prix_unitaire_ht >= 0` en millimes (3 décimales exactes). La modification du prix standard n'affecte jamais les documents existants (snapshot ligne).
-  - `prix_verrouille_facture = true` par défaut : en facturation, le champ prix unitaire HT est verrouillé en lecture seule.
-  - `elements_lies_ids[]` : chaque UUID doit exister dans `ref_article_service` du même tenant et ne peut contenir `article.id` lui-même.
-  - Statuts `ACTIF`, `INACTIF`, `OBSOLETE`. Suppression physique interdite si référencé dans une fiche tarif ou un document commercial.
+  - Cohérence stricte : `sous_famille.famille_id === article.famille_id` (`400`, `ERR-ART-FAMILY-MISMATCH`).
+  - `type_article_id` doit référencer un vocabulaire `ACTIF` du même tenant appartenant au `TypeVocabulaire` **`TYPE_ARTICLE`** (`400`, `ERR-ART-INVALID-TYPE`).
+  - `unite_id` doit référencer un vocabulaire `ACTIF` du même tenant appartenant au `TypeVocabulaire` **`UNITE_MESURE`** (`400`, `ERR-ART-INVALID-UNIT`).
+  - `type_entite_indexation_id` (optionnel) : si renseigné, doit référencer un vocabulaire `ACTIF` du même tenant appartenant au `TypeVocabulaire` **`TYPE_ENTITE`** (`400`, `ERR-ART-INVALID-INDEX-TYPE`). Définit le niveau d'entité géographique/organisationnelle autorisé dans la fenêtre **Tarification** pour indexer les tarifs de cet article (`NULL` = tarification globale / non indexée par entité).
+  - **Séparation Prix/TVA :** `prix_unitaire_ht` et `taux_tva` ne figurent plus sur la fiche article ; toute tarification (prix HT en millimes et TVA applicable) est portée exclusivement par `ref_tarification` / `ref_tarification_periode`.
+  - `soumis_fodec` (`BOOLEAN`, défaut `false`) et `prix_verrouille_facture` (`BOOLEAN`, défaut `true`).
+  - `elements_lies_ids[]` : chaque UUID doit exister dans `ref_article_service` du même tenant et ne peut contenir `article.id` lui-même (`400`, `ERR-ART-SELF-LINK`).
+  - Statuts `ACTIF`, `INACTIF`, `OBSOLETE`. Suppression physique interdite.
+
+### 4.6 Tarification Historisée par Périodes (`ref_tarification`, `ref_tarification_periode`)
+- **Unicité par combinaison d'axes :** au sein d'un même `tenant_id`, il ne peut exister qu'une seule fiche `ref_tarification` pour une même combinaison `(article_id, secteur_zone_id, categorie_client_id)` (valeurs `NULL` traitées comme identiques). Tout doublon retourne `409 Conflict` (`ERR-TAR-DUPLICATE`).
+- **Règle d'indexation par entité (`type_entite_indexation_id`) :**
+  - Si `article.type_entite_indexation_id !== null` et `secteur_zone_id !== null`, l'entité `secteur_zone` référencée doit impérativement appartenir au même `tenant_id` (`404` sinon) et vérifier **`secteur_zone.type_entite_id === article.type_entite_indexation_id`** (`400 Bad Request`, `ERR-TAR-INDEX-ENTITY-MISMATCH` sinon).
+  - Si `article.type_entite_indexation_id === null` et qu'un `secteur_zone_id` est fourni, le service rejette la requête (`400 Bad Request`, `ERR-TAR-INDEX-ENTITY-MISMATCH`) car l'article est configuré en tarification globale (non indexée par entité).
+- **Unicité de la période ouverte (`date_fin IS NULL`) :**
+  - Pour un même `tarification_id`, il existe **au maximum une seule période ouverte** (`date_fin IS NULL`), garantie à la fois par l'index unique partiel PostgreSQL (`WHERE date_fin IS NULL`) et par le contrôle applicatif dans `pricing.service.ts`.
+  - Lors de la création d'une `ref_tarification`, une première période tarifaire ouverte (`date_fin = null`, `tva_id` actif du même tenant, `prix_unitaire_ht >= 0` en millimes, `date_debut`) est créée atomiquement.
+- **Ouverture d'une nouvelle période & Clôture automatique à `J-1` (`POST /api/referentials/pricing/{id}/periods`) :**
+  - Exécuté dans **une seule transaction atomique** :
+    1. Charger la période ouverte courante (`date_fin IS NULL`) pour `(tenant_id, tarification_id)`.
+    2. Vérifier strictement que **`new.date_debut > currentOpenPeriod.date_debut`** (comparaison de dates calendaires `YYYY-MM-DD`). Si `new.date_debut <= currentOpenPeriod.date_debut` → rejet `400 Bad Request` (`ERR-TAR-DATE-INVALID`).
+    3. Valider que `tva_id` référence une TVA `ACTIF` de `ref_tva` du même tenant et que `prix_unitaire_ht >= 0` (3 décimales exactes).
+    4. Mettre à jour la période ouverte précédente en fixant **`date_fin = new.date_debut - 1 jour`** (date calendaire exacte UTC).
+    5. Insérer la nouvelle période avec **`date_fin = NULL`**.
+    6. Publier l'événement `commercial.referential.pricing_period_opened` sur `commercial.events`.
+- **Immuabilité de l'historique :**
+  - Toute période déjà clôturée (`date_fin IS NOT NULL`) est **strictement en lecture seule**. Aucune modification ni suppression rétroactive n'est autorisée (`409 Conflict`, `ERR-TAR-PERIOD-CLOSED`).
 
 ### 4.5 Catégorie Client & Profil de Risque (`ref_categorie_client`)
 - Quatre niveaux de risque normatifs : `SOLVABLE`, `MOYENNEMENT_SOLVABLE`, `A_RISQUE`, `PONCTUEL`.
@@ -370,7 +447,7 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
   3. Fiche tarif `ACTIVE` de portée `CLIENT` (ou `CONTRAT`) couvrant `date` et le palier `[qte_min, qte_max]`
   4. Fiche tarif `ACTIVE` de portée `CATEGORIE_CLIENT` du client
   5. Fiche tarif `ACTIVE` de portée `GLOBAL`
-  6. Prix standard `ref_article_service.prix_unitaire_ht` (remise `0 %`).
+  6. Tarification historisée active (`ref_tarification` + `ref_tarification_periode` couvrant `date` sur la combinaison `(article_id, secteur_zone_id, categorie_client_id)` la plus spécifique, puis globale, avec remise `0 %`).
 
 ### 4.8 Modalité & Condition de Paiement (`ref_modalite_paiement`)
 - **Validation des tranches (`ERR-MOD-001`) :**
@@ -441,9 +518,27 @@ Exécuté dans `vocabularies.service.ts` avant toute association `POST /api/refe
 | `ERR-SEC-002` | `400` | Référence circulaire sur `ref_secteur_zone.parent_id` |
 | `ERR-SEC-INVALID-TYPE` | `400` | `type_entite_id` n'appartient pas au `TypeVocabulaire` `TYPE_ENTITE` du tenant |
 | `ERR-SEC-CODE-IMMUTABLE` | `409` | Modification de `code` sur un secteur déjà référencé |
+| `ERR-TVA-001` | `409` | Code TVA déjà existant dans le tenant (`ref_tva`) |
+| `ERR-TVA-IN-USE` | `409` | Tentative de suppression d'une TVA déjà référencée par une famille ou une période tarifaire |
+| `ERR-FAM-001` | `409` | Code famille d'articles déjà existant dans le tenant |
 | `ERR-FAM-002` | `409` | Suppression/désactivation bloquée sur famille liée à des éléments actifs |
-| `ERR-SFAM-CYCLE` | `400` | Référence circulaire sur `ref_sous_famille_article.parent_id` |
+| `ERR-FAM-INVALID-NATURE` | `400` | `nature_id` n'appartient pas au `TypeVocabulaire` `NATURE_FAMILLE` actif du tenant |
+| `ERR-FAM-INVALID-TVA` | `400` | `tva_defaut_id` référence une TVA inactive de `ref_tva` |
+| `ERR-SFAM-001` | `409` | Code sous-famille déjà existant dans le tenant |
+| `ERR-SFAM-002` | `409` | Désactivation bloquée sur sous-famille ayant des sous-familles ou articles actifs |
+| `ERR-SFAM-CYCLE` | `400` | Référence circulaire sur `ref_sous_famille_article.parent_sous_famille_id` |
+| `ERR-SFAM-FAMILY-MISMATCH` | `400` | `parent_sous_famille_id` n'appartient pas à la même `famille_id` |
+| `ERR-SFAM-HAS-CHILDREN` | `409` | Changement de `famille_id` interdit sur une sous-famille ayant des enfants ou articles |
+| `ERR-ART-001` | `409` | Code article déjà existant dans le tenant |
 | `ERR-ART-FAMILY-MISMATCH` | `400` | `sous_famille_id` n'appartient pas à `famille_id` |
+| `ERR-ART-INVALID-TYPE` | `400` | `type_article_id` n'appartient pas au `TypeVocabulaire` `TYPE_ARTICLE` actif du tenant |
+| `ERR-ART-INVALID-UNIT` | `400` | `unite_id` n'appartient pas au `TypeVocabulaire` `UNITE_MESURE` actif du tenant |
+| `ERR-ART-INVALID-INDEX-TYPE` | `400` | `type_entite_indexation_id` n'appartient pas au `TypeVocabulaire` `TYPE_ENTITE` actif du tenant |
+| `ERR-ART-SELF-LINK` | `400` | Un article ne peut pas se référencer lui-même dans `elements_lies_ids` |
+| `ERR-TAR-DUPLICATE` | `409` | Combinaison `(article_id, secteur_zone_id, categorie_client_id)` déjà existante dans `ref_tarification` |
+| `ERR-TAR-INDEX-ENTITY-MISMATCH` | `400` | `secteur_zone.type_entite_id` ne correspond pas à `article.type_entite_indexation_id` (ou article non indexé) |
+| `ERR-TAR-DATE-INVALID` | `400` | `new.date_debut <= currentOpenPeriod.date_debut` lors de l'ouverture d'une nouvelle période tarifaire |
+| `ERR-TAR-PERIOD-CLOSED` | `409` | Tentative de modification ou suppression rétroactive d'une période tarifaire déjà clôturée (`date_fin IS NOT NULL`) |
 | `ERR-CLI-001` | `409` | Matricule fiscal déjà utilisé par un client actif dans le tenant |
 | `ERR-CLI-VAT-SUSPENSION` | `400` | Données d'attestation de suspension TVA incomplètes ou dates invalides |
 | `ERR-CLI-STATUS-WORKFLOW-ONLY` | `403` | Tentative CRUD de poser ou lever `BLOQUE_RECOUVREMENT` / `CONTENTIEUX` |
@@ -469,9 +564,10 @@ Module `REFERENTIALS` (en complément des permissions existantes `menu:referenti
 | `parameters:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.parametersManage` | Édition des valeurs des Paramètres Généraux |
 | `vocabularies:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.vocabulariesManage` | CRUD Vocabulaires |
 | `sectors:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.sectorsManage` | CRUD Secteurs / Zones / Directions Régionales |
+| `taxes:manage` *(existant)* | `ACTION` | `REFERENTIALS` | `permissions.referentials.taxesManage` | CRUD Référentiel TVA (`ref_tva`) |
 | `products:manage` *(existant)* | `ACTION` | `REFERENTIALS` | `permissions.referentials.productsManage` | CRUD Familles, Sous-Familles, Articles/Services |
 | `customers:manage` *(existant)* | `ACTION` | `REFERENTIALS` | `permissions.referentials.customersManage` | CRUD Catégories Clients & Clients |
-| `price_lists:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.priceListsManage` | CRUD & Activation Fiches Tarifs |
+| `price_lists:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.priceListsManage` | CRUD Tarification historisée (`ref_tarification` / périodes) & Fiches Tarifs |
 | `payment_terms:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.paymentTermsManage` | CRUD Modalités de Paiement |
 | `reasons_dunning:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.reasonsDunningManage` | CRUD Motifs & Scénarios de Relance |
 | `penalty_formulas:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.penaltyFormulasManage` | CRUD & Simulation Formules de Pénalité |
@@ -486,8 +582,9 @@ Chaque mutation persistée dans `commercial-service` publie un événement confo
 - `commercial.referential.status_changed`
 - `commercial.referential.vocabulary_children_linked`
 - `commercial.referential.vocabulary_child_unlinked`
+- `commercial.referential.pricing_period_opened`
 
-Payload normatif : `entity_type` (ex. `GENERAL_PARAMETER`, `VOCABULARY`, `SECTOR_ZONE`, `ARTICLE_FAMILY`, `ARTICLE_SUBFAMILY`, `ARTICLE_SERVICE`, `CUSTOMER_CATEGORY`, `CUSTOMER`, `PRICE_LIST`, `PAYMENT_TERM`, `REASON_ACTION`, `PENALTY_FORMULA`), `entity_id` (`UUID`), `code` (`string`), `previous_status?`, `new_status?`, `changed_fields[]`.  
+Payload normatif : `entity_type` (ex. `GENERAL_PARAMETER`, `VOCABULARY`, `SECTOR_ZONE`, `VAT_RATE`, `ARTICLE_FAMILY`, `ARTICLE_SUBFAMILY`, `ARTICLE_SERVICE`, `PRICING`, `PRICING_PERIOD`, `CUSTOMER_CATEGORY`, `CUSTOMER`, `PRICE_LIST`, `PAYMENT_TERM`, `REASON_ACTION`, `PENALTY_FORMULA`), `entity_id` (`UUID`), `code` (`string`), `previous_status?`, `new_status?`, `changed_fields[]`.  
 `audit-service` consomme `commercial.events` de manière asynchrone et idempotente (`UNIQUE(event_id)`). Aucun appel HTTP synchrone vers `audit-service`.
 
 ---
@@ -503,7 +600,7 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
 - **Rattachement Sidebar — Menu parent « Paramétrage »** (FR : *Paramétrage* / AR : *الإعدادات*, conformément à [design-system.md](../../../01-architecture/design-system.md#41-arborescence-de-navigation-de-la-sidebar-appserp-web)) :
   - Tous les écrans référentiels ci-dessous sont regroupés dans le menu parent accordéon dépliable **« Paramétrage »** :
     - **Actifs dès le premier lot :** **Paramètres Généraux** (`/referentials/parameters`) et **Vocabulaires** (`/referentials/vocabularies`).
-    - **Prêts à accueillir les lots suivants :** Secteurs/Zones (`/referentials/sectors`), Catalogue Articles (`/referentials/catalog`), Catégories Clients (`/referentials/customer-categories`), Clients (`/referentials/customers`), Fiches Tarifs (`/referentials/price-lists`), Modalités de paiement (`/referentials/payment-terms`), Motifs/Relances (`/referentials/reasons-dunning`), Formules de pénalité (`/referentials/penalty-formulas`).
+    - **Prêts à accueillir les lots suivants :** Secteurs/Zones (`/referentials/sectors`), TVA (`/referentials/vat-rates`), Catalogue Articles (`/referentials/catalog`), Tarification (`/referentials/pricing`), Catégories Clients (`/referentials/customer-categories`), Clients (`/referentials/customers`), Fiches Tarifs (`/referentials/price-lists`), Modalités de paiement (`/referentials/payment-terms`), Motifs/Relances (`/referentials/reasons-dunning`), Formules de pénalité (`/referentials/penalty-formulas`).
   - **Visibilité RBAC :** Le menu parent « Paramétrage » n'est affiché dans la sidebar que si l'utilisateur dispose d'au moins une permission donnant accès à l'un de ses sous-éléments actifs (`referentials:read` ou une permission `*:manage` correspondante).
   - **Ouverture automatique (Deep-link) :** Une navigation directe vers une URL enfant (ex. `/referentials/vocabularies`, `/referentials/parameters`, ...) déplie automatiquement le menu parent « Paramétrage » et met en surbrillance l'entrée active (`aria-current="page"`).
   - **RTL & Thème :** Chevrons directionnels conformes RTL, indentation logique (`ps-*`/`ms-*`/`border-s`) et tokens sémantiques Clair/Sombre.
@@ -528,15 +625,34 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
   - **Volet `start` :** **TreeView** hiérarchique extensible (ex. `Direction Centrale → Direction Régionale → Gouvernorat → Zone → Secteur`, selon les types définis dans `TYPE_ENTITE`) avec uniquement **3 filtres au-dessus du TreeView** : recherche texte, filtre dynamique **Type d'entité** (alimenté par les vocabulaires de code `TYPE_ENTITE`) et filtre **Statut** (`ACTIF` / `INACTIF`), plus badges dynamiques du type d'entité sur chaque nœud. *(Aucun filtre ni champ plat `Gouvernorat`.)*
   - **Volet `end` :** Panneau de détails complet du nœud sélectionné (création racine, ajout d'enfant direct, édition `code`, `libelle_fr/ar`, sélecteur dynamique `type_entite_id` filtré sur `TYPE_ENTITE`, rattachement/déplacement `parent_id`, `responsable_user_id`, `description`, activation/désactivation).
 
-### 7.4 Écran Unique « Catalogue des Articles » (`/referentials/catalog`)
-- Layout maître-détail en deux volets logiques (`start` / `end`) :
-  - **Volet `start` :** **TreeView** arborescent unique affichant `Famille → Sous-Famille (récursive) → Article / Service` avec icônes distinctes par type de nœud, recherche et filtres statut.
-  - **Volet `end` — 3 panneaux de détails strictement séparés selon le nœud sélectionné :**
-    1. **Panneau Détails Famille :** `code`, `libelle_fr/ar`, `nature`, `taux_tva_defaut`, `fodec_applicable_defaut`, `compte_produit`, `axe_analytique_code`, action « Propager la TVA aux articles actifs », bouton « + Nouvelle Sous-Famille ».
-    2. **Panneau Détails Sous-Famille :** `code`, `famille_id`, `parent_id` (sous-famille parente), `libelle_fr/ar`, `remise_max_pct`, `description`, boutons « + Sous-Famille fille » et « + Nouvel Article ».
-    3. **Panneau Détails Article / Service :** `code`, `type_article`, `designation_fr/ar`, `famille_id`, `sous_famille_id` (filtré en cascade), `unite_mesure`, `prix_unitaire_ht` (`dir="ltr" tabular-nums`), `vat_code`, `taux_tva`, `fodec_applicable`, switch `prix_verrouille_facture`, sélecteur multi-valeurs `elements_lies_ids`, statut (`ACTIF` / `INACTIF` / `OBSOLETE`).
+### 7.4 Écran TVA (`/referentials/vat-rates`)
+- Sous-élément du menu parent **« Paramétrage »**, accessible si `<Can anyOf={["referentials:read", "taxes:manage"]}>`.
+- Liste paginée/filtrable avec recherche texte (`code`, `libelle`, `libelle_ar`) et filtre statut (`ACTIF` / `INACTIF`).
+- Création / édition via `Sheet` ou `Dialog` (`code` isolé `dir="ltr" tabular-nums`, `taux` en % `dir="ltr" tabular-nums`, `libelle` FR, `libelle_ar` RTL), activation / désactivation logique (pas de suppression physique si référencée).
 
-### 7.5 Écrans Complémentaires (CRUD 05 à 10)
+### 7.5 Écran Unique « Catalogue des Articles » (`/referentials/catalog`)
+- Layout maître-détail en deux volets logiques (`start` / `end`) :
+  - **Volet `start` :** **TreeView** arborescent unique affichant `Famille → Sous-Famille (récursive) → Article / Service` avec icônes distinctes par type de nœud, recherche et filtres (`Nature` issu de `NATURE_FAMILLE`, `Statut`).
+  - **Volet `end` — 3 panneaux de détails strictement séparés selon le nœud sélectionné :**
+    1. **Panneau Détails Famille :** `code` (LTR), `libelle_fr/ar`, `nature_id` (dropdown issu du vocabulaire `NATURE_FAMILLE`), `tva_defaut_id` (dropdown issu de `ref_tva`), `compte_produit` (LTR), `axe_analytique_code` (LTR), statut, bouton « + Nouvelle Sous-Famille ».
+    2. **Panneau Détails Sous-Famille :** `code` (LTR), `famille_id`, `parent_sous_famille_id` (sous-famille parente de la même famille), `libelle_fr/ar`, `remise_max_pct`, `description`, statut, boutons « + Sous-Famille fille » et « + Nouvel Article ».
+    3. **Panneau Détails Article / Service :** `code` (LTR), `type_article_id` (dropdown issu du vocabulaire `TYPE_ARTICLE`), `designation_fr/ar`, `famille_id`, `sous_famille_id` (filtré en cascade), `unite_id` (dropdown issu de `UNITE_MESURE`), `type_entite_indexation_id` (dropdown optionnel issu de `TYPE_ENTITE` — « Global / non indexé » si vide), switch `soumis_fodec`, switch `prix_verrouille_facture`, sélecteur multi-valeurs `elements_lies_ids`, statut (`ACTIF` / `INACTIF` / `OBSOLETE`). *(Aucun champ prix ni TVA sur la fiche article.)*
+
+### 7.6 Écran « Tarification » (`/referentials/pricing`)
+- Sous-élément du menu parent **« Paramétrage »**, accessible si `<Can anyOf={["referentials:read", "price_lists:manage"]}>`.
+- **Sélection d'article & Combinaisons d'indexation :**
+  - Recherche et sélection d'un article actif du catalogue.
+  - Affichage et création des fiches de tarification (`ref_tarification`) par combinaison d'axes :
+    - Sélecteur **Entité / Secteur** (`secteur_zone_id`) dynamiquement filtré sur les entités dont `type_entite_id === article.type_entite_indexation_id` (désactivé/masqué si `article.type_entite_indexation_id === null`).
+    - Sélecteur optionnel **Catégorie Client** (`categorie_client_id`).
+- **Période ouverte courante & Historique chronologique :**
+  - Mise en évidence de la **période ouverte courante** (`date_fin = null`) avec son prix unitaire HT (`dir="ltr" tabular-nums`, 3 décimales TND), sa TVA (`ref_tva`) et sa `date_debut`.
+  - Tableau chronologique en lecture seule des **périodes clôturées** (`date_fin != null`, aucun bouton d'édition ni de suppression).
+- **Action « Ouvrir une nouvelle période tarifaire » :**
+  - Formulaire saisissant `date_debut`, `prix_unitaire_ht` (3 décimales TND, `dir="ltr"`), et `tva_id` (pré-rempli depuis la période courante ou `famille.tva_defaut_id`).
+  - Affiche explicitement un bandeau d'information indiquant la **date de clôture automatique (`J-1`)** qui sera appliquée à la période ouverte précédente avant confirmation.
+
+### 7.7 Écrans Complémentaires (CRUD 07 à 12)
 - **Catégories Clients (`/referentials/customer-categories`) :** Table + `Sheet` avec badges de risque sémantiques (`SOLVABLE` Emerald, `MOYENNEMENT_SOLVABLE` Sky, `A_RISQUE` Amber, `PONCTUEL` Secondary).
 - **Clients (`/referentials/customers`) :** DataTable multicritères + fiche détaillée structurée en onglets (*Identité & Fiscalité / Suspension TVA*, *Paramètres Financiers & Encours*, *Contacts*). `encours_consomme_tnd` affiché en lecture seule (`dir="ltr" tabular-nums`) ; badge verrouillé si `BLOQUE_RECOUVREMENT` ou `CONTENTIEUX`.
 - **Fiches Tarifs (`/referentials/price-lists`) :** Vue maître-détail (En-tête + grille éditable de paliers `[qte_min, qte_max]`, prix HT, remise %), validation instantanée anti-chevauchement, actions *Activer*, *Archiver* et *Dupliquer (avec révision %)*.

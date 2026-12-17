@@ -31,8 +31,12 @@ tags:
     description: Types de vocabulaires seedés et vocabulaires récursifs par tenant
   - name: Referentials - Sectors
     description: Secteurs, zones géographiques et directions régionales (TreeView récursif)
+  - name: Referentials - VAT
+    description: Référentiel dédié des taux de TVA tunisiens (ref_tva) par tenant
   - name: Referentials - Catalog
     description: Catalogue unifié des articles (Familles, Sous-Familles récursives et Articles/Services)
+  - name: Referentials - Pricing
+    description: Tarification historisée par périodes (période ouverte unique et clôture atomique à J-1)
   - name: Referentials - Customers
     description: Catégories clients (profils de risque) et fiches clients (MF, encours, suspension TVA)
   - name: Referentials - PriceLists
@@ -992,7 +996,133 @@ paths:
           $ref: '#/components/responses/NotFound'
 
   # ==========================================================================
-  # REFERENTIALS — 4. Catalogue des Articles (TreeView + Familles / Sous-Familles / Articles)
+  # REFERENTIALS — 4. TVA (ref_tva)
+  # ==========================================================================
+  /api/referentials/vat-rates:
+    get:
+      tags: [Referentials - VAT]
+      summary: Lister et filtrer les taux de TVA du tenant courant
+      x-required-permission:
+        - referentials:read
+        - taxes:manage
+        - products:manage
+        - price_lists:manage
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: statut
+          in: query
+          schema:
+            type: string
+            enum: [ACTIF, INACTIF]
+      responses:
+        '200':
+          description: Liste des taux de TVA
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/VatRate'
+    post:
+      tags: [Referentials - VAT]
+      summary: Créer un taux de TVA dans le tenant courant
+      x-required-permission: taxes:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateVatRateRequest'
+      responses:
+        '201':
+          description: TVA créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VatRate'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/vat-rates/{id}:
+    get:
+      tags: [Referentials - VAT]
+      summary: Détail d'un taux de TVA
+      x-required-permission:
+        - referentials:read
+        - taxes:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail TVA
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VatRate'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Referentials - VAT]
+      summary: Mettre à jour un taux de TVA
+      x-required-permission: taxes:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateVatRateRequest'
+      responses:
+        '200':
+          description: TVA mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VatRate'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/vat-rates/{id}/status:
+    patch:
+      tags: [Referentials - VAT]
+      summary: Activer ou désactiver un taux de TVA (aucune suppression physique si référencé)
+      x-required-permission: taxes:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActiveStatusRequest'
+      responses:
+        '200':
+          description: Statut TVA mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/VatRate'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  # ==========================================================================
+  # REFERENTIALS — 5. Catalogue des Articles (TreeView + Familles / Sous-Familles / Articles)
   # ==========================================================================
   /api/referentials/catalog/tree:
     get:
@@ -1127,25 +1257,6 @@ paths:
                 $ref: '#/components/schemas/ArticleFamily'
         '409':
           $ref: '#/components/responses/Conflict'
-
-  /api/referentials/article-families/{id}/propagate-vat:
-    post:
-      tags: [Referentials - Catalog]
-      summary: Propager explicitement le taux de TVA par défaut de la famille aux articles actifs rattachés
-      x-required-permission: products:manage
-      parameters:
-        - $ref: '#/components/parameters/ResourceId'
-      responses:
-        '200':
-          description: Nombre d'articles mis à jour
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [updated_count]
-                properties:
-                  updated_count:
-                    type: integer
 
   /api/referentials/article-subfamilies:
     get:
@@ -1403,6 +1514,166 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ArticleService'
+
+  # ==========================================================================
+  # REFERENTIALS — 6. Tarification Historisée par Périodes (ref_tarification & ref_tarification_periode)
+  # ==========================================================================
+  /api/referentials/pricing:
+    get:
+      tags: [Referentials - Pricing]
+      summary: Lister les fiches de tarification du tenant courant (filtrables par article, entité, catégorie client, statut)
+      x-required-permission:
+        - referentials:read
+        - price_lists:manage
+      parameters:
+        - name: article_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: secteur_zone_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: categorie_client_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: statut
+          in: query
+          schema:
+            type: string
+            enum: [ACTIF, INACTIF]
+      responses:
+        '200':
+          description: Liste des tarifications avec leur période ouverte courante
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Pricing'
+    post:
+      tags: [Referentials - Pricing]
+      summary: Créer une tarification (en-tête + période initiale ouverte) avec contrôle d'indexation entité
+      x-required-permission: price_lists:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePricingRequest'
+      responses:
+        '201':
+          description: Tarification et période initiale créées
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pricing'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/pricing/{id}:
+    get:
+      tags: [Referentials - Pricing]
+      summary: Récupérer le détail d'une tarification avec sa période ouverte et son historique chronologique
+      x-required-permission:
+        - referentials:read
+        - price_lists:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail de la tarification et historique des périodes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PricingDetail'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/referentials/pricing/{id}/status:
+    patch:
+      tags: [Referentials - Pricing]
+      summary: Activer ou désactiver une fiche de tarification
+      x-required-permission: price_lists:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActiveStatusRequest'
+      responses:
+        '200':
+          description: Statut tarification mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Pricing'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/referentials/pricing/{id}/periods:
+    get:
+      tags: [Referentials - Pricing]
+      summary: Lister l'historique chronologique des périodes d'une tarification (ouverte + clôturées en lecture seule)
+      x-required-permission:
+        - referentials:read
+        - price_lists:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Liste des périodes tarifaires triées par date_debut décroissante
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PricingPeriod'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Referentials - Pricing]
+      summary: Ouvrir une nouvelle période tarifaire (clôture atomique automatique de la période ouverte précédente à J-1)
+      x-required-permission: price_lists:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OpenPricingPeriodRequest'
+      responses:
+        '201':
+          description: Nouvelle période ouverte créée et période précédente clôturée à J-1 dans la même transaction
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PricingPeriod'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
 
   # ==========================================================================
   # REFERENTIALS — 5 & 6. Catégories Clients & Clients
@@ -2961,9 +3232,91 @@ components:
         version_lock:
           type: integer
 
+    VocabularySummary:
+      type: object
+      readOnly: true
+      required: [id, code, libelle_fr]
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+
+    VatRate:
+      type: object
+      required: [id, tenant_id, code, taux, libelle, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+          example: TVA-19
+        taux:
+          type: string
+          pattern: '^\d{1,3}\.\d{2}$'
+          example: '19.00'
+        libelle:
+          type: string
+          example: TVA Standard 19 %
+        libelle_ar:
+          type: [string, 'null']
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        version_lock:
+          type: integer
+
+    CreateVatRateRequest:
+      type: object
+      additionalProperties: false
+      required: [code, taux, libelle]
+      properties:
+        code:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{2,20}$'
+        taux:
+          type: string
+          pattern: '^\d{1,3}(\.\d{1,2})?$'
+        libelle:
+          type: string
+          minLength: 2
+          maxLength: 120
+        libelle_ar:
+          type: [string, 'null']
+          maxLength: 120
+
+    UpdateVatRateRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{2,20}$'
+        taux:
+          type: string
+          pattern: '^\d{1,3}(\.\d{1,2})?$'
+        libelle:
+          type: string
+          minLength: 2
+          maxLength: 120
+        libelle_ar:
+          type: [string, 'null']
+          maxLength: 120
+        version_lock:
+          type: integer
+
     ArticleFamily:
       type: object
-      required: [id, tenant_id, code, libelle_fr, nature, taux_tva_defaut, fodec_applicable_defaut, compte_produit, statut, version_lock]
+      required: [id, tenant_id, code, libelle_fr, nature_id, tva_defaut_id, compte_produit, statut, version_lock]
       properties:
         id:
           type: string
@@ -2977,13 +3330,18 @@ components:
           type: string
         libelle_ar:
           type: [string, 'null']
+        nature_id:
+          type: string
+          format: uuid
+          description: FK vers ref_vocabulaire(id) de type NATURE_FAMILLE du même tenant
         nature:
+          $ref: '#/components/schemas/VocabularySummary'
+        tva_defaut_id:
           type: string
-          enum: [BIEN, SERVICE, LICENCE, FORFAIT]
-        taux_tva_defaut:
-          type: string
-        fodec_applicable_defaut:
-          type: boolean
+          format: uuid
+          description: FK vers ref_tva(id) du même tenant
+        tva_defaut:
+          $ref: '#/components/schemas/VatRate'
         compte_produit:
           type: string
         axe_analytique_code:
@@ -2997,7 +3355,7 @@ components:
     CreateArticleFamilyRequest:
       type: object
       additionalProperties: false
-      required: [code, libelle_fr, nature, taux_tva_defaut, compte_produit]
+      required: [code, libelle_fr, nature_id, tva_defaut_id, compte_produit]
       properties:
         code:
           type: string
@@ -3006,16 +3364,12 @@ components:
           type: string
         libelle_ar:
           type: [string, 'null']
-        nature:
+        nature_id:
           type: string
-          enum: [BIEN, SERVICE, LICENCE, FORFAIT]
-        taux_tva_defaut:
-          type: number
-          minimum: 0
-          maximum: 100
-        fodec_applicable_defaut:
-          type: boolean
-          default: false
+          format: uuid
+        tva_defaut_id:
+          type: string
+          format: uuid
         compte_produit:
           type: string
           pattern: '^\d{6,12}$'
@@ -3026,19 +3380,19 @@ components:
       type: object
       additionalProperties: false
       properties:
+        code:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{2,20}$'
         libelle_fr:
           type: string
         libelle_ar:
           type: [string, 'null']
-        nature:
+        nature_id:
           type: string
-          enum: [BIEN, SERVICE, LICENCE, FORFAIT]
-        taux_tva_defaut:
-          type: number
-          minimum: 0
-          maximum: 100
-        fodec_applicable_defaut:
-          type: boolean
+          format: uuid
+        tva_defaut_id:
+          type: string
+          format: uuid
         compte_produit:
           type: string
           pattern: '^\d{6,12}$'
@@ -3049,7 +3403,7 @@ components:
 
     ArticleSubFamily:
       type: object
-      required: [id, tenant_id, code, famille_id, libelle_fr, statut, version_lock]
+      required: [id, tenant_id, code, famille_id, path, libelle_fr, statut, version_lock]
       properties:
         id:
           type: string
@@ -3062,9 +3416,12 @@ components:
         famille_id:
           type: string
           format: uuid
-        parent_id:
+        parent_sous_famille_id:
           type: [string, 'null']
           format: uuid
+        path:
+          type: string
+          readOnly: true
         libelle_fr:
           type: string
         libelle_ar:
@@ -3090,7 +3447,7 @@ components:
         famille_id:
           type: string
           format: uuid
-        parent_id:
+        parent_sous_famille_id:
           type: [string, 'null']
           format: uuid
         libelle_fr:
@@ -3098,9 +3455,7 @@ components:
         libelle_ar:
           type: [string, 'null']
         remise_max_pct:
-          type: [number, 'null']
-          minimum: 0
-          maximum: 100
+          type: [string, 'null']
         description:
           type: [string, 'null']
 
@@ -3108,7 +3463,13 @@ components:
       type: object
       additionalProperties: false
       properties:
-        parent_id:
+        code:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{2,20}$'
+        famille_id:
+          type: string
+          format: uuid
+        parent_sous_famille_id:
           type: [string, 'null']
           format: uuid
         libelle_fr:
@@ -3116,9 +3477,7 @@ components:
         libelle_ar:
           type: [string, 'null']
         remise_max_pct:
-          type: [number, 'null']
-          minimum: 0
-          maximum: 100
+          type: [string, 'null']
         description:
           type: [string, 'null']
         version_lock:
@@ -3126,7 +3485,7 @@ components:
 
     ArticleService:
       type: object
-      required: [id, tenant_id, code, type_article, designation_fr, famille_id, sous_famille_id, unite_mesure, prix_unitaire_ht, vat_code, taux_tva, fodec_applicable, prix_verrouille_facture, elements_lies_ids, statut, version_lock]
+      required: [id, tenant_id, code, type_article_id, designation_fr, famille_id, sous_famille_id, unite_id, soumis_fodec, prix_verrouille_facture, elements_lies_ids, statut, version_lock]
       properties:
         id:
           type: string
@@ -3136,9 +3495,12 @@ components:
           format: uuid
         code:
           type: string
-        type_article:
+        type_article_id:
           type: string
-          enum: [SERVICE, LICENCE, BIEN, ELEMENT_FACTURATION]
+          format: uuid
+          description: FK vers ref_vocabulaire(id) de type TYPE_ARTICLE du même tenant
+        type_article:
+          $ref: '#/components/schemas/VocabularySummary'
         designation_fr:
           type: string
         designation_ar:
@@ -3149,15 +3511,21 @@ components:
         sous_famille_id:
           type: string
           format: uuid
-        unite_mesure:
+        unite_id:
           type: string
-        prix_unitaire_ht:
-          $ref: '#/components/schemas/TndAmountString'
-        vat_code:
-          type: string
-        taux_tva:
-          type: string
-        fodec_applicable:
+          format: uuid
+          description: FK vers ref_vocabulaire(id) de type UNITE_MESURE du même tenant
+        unite:
+          $ref: '#/components/schemas/VocabularySummary'
+        type_entite_indexation_id:
+          type: [string, 'null']
+          format: uuid
+          description: FK optionnelle vers ref_vocabulaire(id) de type TYPE_ENTITE définissant le niveau d'entité d'indexation tarifaire (null = tarification globale)
+        type_entite_indexation:
+          oneOf:
+            - $ref: '#/components/schemas/VocabularySummary'
+            - type: 'null'
+        soumis_fodec:
           type: boolean
         prix_verrouille_facture:
           type: boolean
@@ -3207,14 +3575,14 @@ components:
     CreateArticleServiceRequest:
       type: object
       additionalProperties: false
-      required: [code, type_article, designation_fr, famille_id, sous_famille_id, unite_mesure, prix_unitaire_ht, vat_code, taux_tva]
+      required: [code, type_article_id, designation_fr, famille_id, sous_famille_id, unite_id]
       properties:
         code:
           type: string
           pattern: '^[A-Za-z0-9_-]{2,30}$'
-        type_article:
+        type_article_id:
           type: string
-          enum: [SERVICE, LICENCE, BIEN, ELEMENT_FACTURATION]
+          format: uuid
         designation_fr:
           type: string
         designation_ar:
@@ -3225,17 +3593,13 @@ components:
         sous_famille_id:
           type: string
           format: uuid
-        unite_mesure:
+        unite_id:
           type: string
-        prix_unitaire_ht:
-          $ref: '#/components/schemas/TndAmountString'
-        vat_code:
-          type: string
-        taux_tva:
-          type: number
-          minimum: 0
-          maximum: 100
-        fodec_applicable:
+          format: uuid
+        type_entite_indexation_id:
+          type: [string, 'null']
+          format: uuid
+        soumis_fodec:
           type: boolean
           default: false
         prix_verrouille_facture:
@@ -3252,9 +3616,12 @@ components:
       type: object
       additionalProperties: false
       properties:
-        type_article:
+        code:
           type: string
-          enum: [SERVICE, LICENCE, BIEN, ELEMENT_FACTURATION]
+          pattern: '^[A-Za-z0-9_-]{2,30}$'
+        type_article_id:
+          type: string
+          format: uuid
         designation_fr:
           type: string
         designation_ar:
@@ -3265,17 +3632,13 @@ components:
         sous_famille_id:
           type: string
           format: uuid
-        unite_mesure:
+        unite_id:
           type: string
-        prix_unitaire_ht:
-          $ref: '#/components/schemas/TndAmountString'
-        vat_code:
-          type: string
-        taux_tva:
-          type: number
-          minimum: 0
-          maximum: 100
-        fodec_applicable:
+          format: uuid
+        type_entite_indexation_id:
+          type: [string, 'null']
+          format: uuid
+        soumis_fodec:
           type: boolean
         prix_verrouille_facture:
           type: boolean
@@ -3286,6 +3649,114 @@ components:
             format: uuid
         version_lock:
           type: integer
+
+    PricingPeriod:
+      type: object
+      required: [id, tenant_id, tarification_id, tva_id, prix_unitaire_ht, date_debut, date_fin, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        tarification_id:
+          type: string
+          format: uuid
+        tva_id:
+          type: string
+          format: uuid
+        tva:
+          $ref: '#/components/schemas/VatRate'
+        prix_unitaire_ht:
+          $ref: '#/components/schemas/TndAmountString'
+        date_debut:
+          type: string
+          format: date
+        date_fin:
+          type: [string, 'null']
+          format: date
+          description: Null si la période est actuellement ouverte ; sinon date de clôture (en lecture seule / immuable)
+        version_lock:
+          type: integer
+
+    Pricing:
+      type: object
+      required: [id, tenant_id, article_id, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        article_id:
+          type: string
+          format: uuid
+        secteur_zone_id:
+          type: [string, 'null']
+          format: uuid
+        categorie_client_id:
+          type: [string, 'null']
+          format: uuid
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        current_period:
+          oneOf:
+            - $ref: '#/components/schemas/PricingPeriod'
+            - type: 'null'
+        version_lock:
+          type: integer
+
+    PricingDetail:
+      allOf:
+        - $ref: '#/components/schemas/Pricing'
+        - type: object
+          required: [periods]
+          properties:
+            periods:
+              type: array
+              items:
+                $ref: '#/components/schemas/PricingPeriod'
+
+    CreatePricingRequest:
+      type: object
+      additionalProperties: false
+      required: [article_id, tva_id, prix_unitaire_ht, date_debut]
+      properties:
+        article_id:
+          type: string
+          format: uuid
+        secteur_zone_id:
+          type: [string, 'null']
+          format: uuid
+        categorie_client_id:
+          type: [string, 'null']
+          format: uuid
+        tva_id:
+          type: string
+          format: uuid
+        prix_unitaire_ht:
+          $ref: '#/components/schemas/TndAmountString'
+        date_debut:
+          type: string
+          format: date
+
+    OpenPricingPeriodRequest:
+      type: object
+      additionalProperties: false
+      required: [tva_id, prix_unitaire_ht, date_debut]
+      properties:
+        tva_id:
+          type: string
+          format: uuid
+        prix_unitaire_ht:
+          $ref: '#/components/schemas/TndAmountString'
+        date_debut:
+          type: string
+          format: date
+          description: Doit être strictement postérieure à la date_debut de la période ouverte courante (clôturée automatiquement à date_debut - 1 jour)
 
     CustomerCategory:
       type: object

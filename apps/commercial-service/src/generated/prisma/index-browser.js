@@ -198,9 +198,87 @@ exports.Prisma.SectorZoneScalarFieldEnum = {
   version_lock: 'version_lock'
 };
 
+exports.Prisma.VatRateScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  taux: 'taux',
+  libelle: 'libelle',
+  libelle_ar: 'libelle_ar',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.ArticleFamilyScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  nature_id: 'nature_id',
+  tva_defaut_id: 'tva_defaut_id',
+  compte_produit: 'compte_produit',
+  axe_analytique_code: 'axe_analytique_code',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.ArticleSubFamilyScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  famille_id: 'famille_id',
+  parent_sous_famille_id: 'parent_sous_famille_id',
+  path: 'path',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  remise_max_pct: 'remise_max_pct',
+  description: 'description',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.ArticleServiceScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  type_article_id: 'type_article_id',
+  designation_fr: 'designation_fr',
+  designation_ar: 'designation_ar',
+  famille_id: 'famille_id',
+  sous_famille_id: 'sous_famille_id',
+  unite_id: 'unite_id',
+  type_entite_indexation_id: 'type_entite_indexation_id',
+  soumis_fodec: 'soumis_fodec',
+  prix_verrouille_facture: 'prix_verrouille_facture',
+  elements_lies_ids: 'elements_lies_ids',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
+};
+
+exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
 };
 
 exports.Prisma.QueryMode = {
@@ -211,6 +289,12 @@ exports.Prisma.QueryMode = {
 exports.Prisma.NullsOrder = {
   first: 'first',
   last: 'last'
+};
+
+exports.Prisma.JsonNullValueFilter = {
+  DbNull: Prisma.DbNull,
+  JsonNull: Prisma.JsonNull,
+  AnyNull: Prisma.AnyNull
 };
 exports.GeneralParameterValueType = exports.$Enums.GeneralParameterValueType = {
   STRING: 'STRING',
@@ -225,12 +309,22 @@ exports.ActiveStatus = exports.$Enums.ActiveStatus = {
   INACTIF: 'INACTIF'
 };
 
+exports.ArticleStatus = exports.$Enums.ArticleStatus = {
+  ACTIF: 'ACTIF',
+  INACTIF: 'INACTIF',
+  OBSOLETE: 'OBSOLETE'
+};
+
 exports.Prisma.ModelName = {
   GeneralParameter: 'GeneralParameter',
   VocabularyType: 'VocabularyType',
   Vocabulary: 'Vocabulary',
   VocabularyHierarchy: 'VocabularyHierarchy',
-  SectorZone: 'SectorZone'
+  SectorZone: 'SectorZone',
+  VatRate: 'VatRate',
+  ArticleFamily: 'ArticleFamily',
+  ArticleSubFamily: 'ArticleSubFamily',
+  ArticleService: 'ArticleService'
 };
 
 /**

@@ -29,6 +29,17 @@ import {
 } from "./modules/sectors/sectors.repository.js";
 import { registerSectorsRoutes } from "./modules/sectors/sectors.route.js";
 import { SectorsService } from "./modules/sectors/sectors.service.js";
+import { CatalogController } from "./modules/catalog/catalog.controller.js";
+import {
+  PrismaCatalogRepository,
+  type CatalogRepository
+} from "./modules/catalog/catalog.repository.js";
+import { registerCatalogRoutes } from "./modules/catalog/catalog.route.js";
+import { CatalogService } from "./modules/catalog/catalog.service.js";
+import { VatController } from "./modules/vat/vat.controller.js";
+import { PrismaVatRepository, type VatRepository } from "./modules/vat/vat.repository.js";
+import { registerVatRoutes } from "./modules/vat/vat.route.js";
+import { VatService } from "./modules/vat/vat.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -38,6 +49,8 @@ export interface CommercialAppDeps {
   systemParametersRepository?: SystemParametersRepository;
   vocabulariesRepository?: VocabulariesRepository;
   sectorsRepository?: SectorsRepository;
+  catalogRepository?: CatalogRepository;
+  vatRepository?: VatRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -54,6 +67,10 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.vocabulariesRepository ?? new PrismaVocabulariesRepository(prisma);
   const sectorsRepository =
     deps.sectorsRepository ?? new PrismaSectorsRepository(prisma);
+  const catalogRepository =
+    deps.catalogRepository ?? new PrismaCatalogRepository(prisma);
+  const vatRepository =
+    deps.vatRepository ?? new PrismaVatRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -66,6 +83,12 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
 
   const sectorsService = new SectorsService(sectorsRepository, eventPublisher);
   const sectorsController = new SectorsController(sectorsService);
+
+  const catalogService = new CatalogService(catalogRepository, eventPublisher);
+  const catalogController = new CatalogController(catalogService);
+
+  const vatService = new VatService(vatRepository, eventPublisher);
+  const vatController = new VatController(vatService);
 
   const app = Fastify({
     logger: false
@@ -84,6 +107,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerSystemParametersRoutes(app, systemParametersController);
   registerVocabulariesRoutes(app, vocabulariesController);
   registerSectorsRoutes(app, sectorsController);
+  registerCatalogRoutes(app, catalogController);
+  registerVatRoutes(app, vatController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();

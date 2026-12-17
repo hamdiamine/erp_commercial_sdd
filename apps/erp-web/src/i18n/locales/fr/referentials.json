@@ -231,5 +231,162 @@
       "updated": "Entité géographique mise à jour avec succès.",
       "statusUpdated": "Statut de l'entité mis à jour."
     }
+  },
+  "catalog": {
+    "title": "Catalogue des articles",
+    "subtitle": "Gérez vos familles, sous-familles récursives et articles / prestations de services avec précision fiscale tunisienne (millimes, TVA, FODEC).",
+    "treeTitle": "Arborescence du catalogue",
+    "newFamilyButton": "+ Nouvelle Famille",
+    "addSubFamilyButton": "+ Sous-Famille",
+    "addArticleButton": "+ Article",
+    "searchPlaceholder": "Rechercher par code, libellé ou désignation...",
+    "allNatures": "Toutes les natures",
+    "allStatuses": "Tous les statuts",
+    "expandAll": "Tout déplier",
+    "collapseAll": "Tout replier",
+    "emptyTitle": "Catalogue vide",
+    "emptyDescription": "Aucune famille, sous-famille ou article ne correspond à vos filtres.",
+    "selectPromptTitle": "Sélectionnez un élément du catalogue",
+    "selectPromptDescription": "Choisissez une famille, une sous-famille ou un article dans l'arbre à gauche pour consulter ou modifier ses détails.",
+    "readOnlyNotice": "Vous consultez le catalogue en lecture seule.",
+    "nodeBadges": {
+      "family": "Famille",
+      "subFamily": "Sous-Famille",
+      "article": "Article"
+    },
+    "natures": {
+      "BIEN": "Bien",
+      "SERVICE": "Service",
+      "LICENCE": "Licence",
+      "FORFAIT": "Forfait"
+    },
+    "articleTypes": {
+      "SERVICE": "Prestation de service",
+      "LICENCE": "Licence",
+      "BIEN": "Bien matériel",
+      "ELEMENT_FACTURATION": "Élément de facturation"
+    },
+    "status": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif",
+      "OBSOLETE": "Obsolète"
+    },
+    "panels": {
+      "createFamilyTitle": "Nouvelle Famille d'articles",
+      "editFamilyTitle": "Détails Famille — {{code}}",
+      "createSubFamilyTitle": "Nouvelle Sous-Famille",
+      "createChildSubFamilyTitle": "Nouvelle Sous-Famille sous {{code}}",
+      "editSubFamilyTitle": "Détails Sous-Famille — {{code}}",
+      "createArticleTitle": "Nouvel Article / Service",
+      "editArticleTitle": "Détails Article / Service — {{code}}"
+    },
+    "fields": {
+      "code": "Code",
+      "nature": "Nature",
+      "typeArticle": "Type d'article",
+      "libelleFr": "Libellé (FR)",
+      "libelleAr": "Libellé (AR)",
+      "designationFr": "Désignation (FR)",
+      "designationAr": "Désignation (AR)",
+      "tauxTvaDefaut": "TVA par défaut",
+      "tvaDefautPlaceholder": "Sélectionner une TVA (ref_tva)...",
+      "naturePlaceholder": "Sélectionner une nature (NATURE_FAMILLE)...",
+      "typeArticlePlaceholder": "Sélectionner un type (TYPE_ARTICLE)...",
+      "typeEntiteIndexation": "Type d'entité d'indexation tarifaire",
+      "globalPricingOption": "Aucun (tarification globale / non indexée)",
+      "typeEntiteIndexationHint": "Niveau d'entité autorisé dans la fenêtre Tarification pour indexer les prix de cet article.",
+      "compteProduit": "Compte produit (comptable)",
+      "axeAnalytique": "Axe analytique",
+      "famille": "Famille",
+      "parentSubFamily": "Sous-famille parente",
+      "noParentSubFamily": "Aucune (niveau racine de la famille)",
+      "sousFamille": "Sous-famille",
+      "remiseMaxPct": "Remise maximale (%)",
+      "description": "Description",
+      "unite": "Unité de mesure",
+      "unitePlaceholder": "Sélectionner une unité (UNITE_MESURE)...",
+      "noUnitsHint": "Aucune unité active dans le vocabulaire UNITE_MESURE.",
+      "prixUnitaireHt": "Prix unitaire HT (TND)",
+      "soumisFodec": "Soumis au FODEC (1 %)",
+      "soumisFodecHint": "Le FODEC (1 %) s'ajoute au HT net et entre dans l'assiette TVA.",
+      "prixVerrouilleFacture": "Prix verrouillé sur facture",
+      "prixVerrouilleFactureHint": "Empêche la modification manuelle du prix unitaire lors de la facturation.",
+      "elementsLies": "Éléments liés (articles actifs)",
+      "elementsLiesEmpty": "Aucun autre article actif disponible à lier.",
+      "statut": "Statut"
+    },
+    "actions": {
+      "save": "Enregistrer",
+      "cancel": "Annuler",
+      "activate": "Activer",
+      "deactivate": "Désactiver",
+      "markObsolete": "Marquer obsolète"
+    },
+    "statusDialog": {
+      "activateTitle": "Activer cet élément ?",
+      "deactivateTitle": "Désactiver cet élément ?",
+      "obsoleteTitle": "Marquer cet article comme obsolète ?",
+      "activateDescription": "L'élément {{code}} redeviendra actif et sélectionnable.",
+      "deactivateDescription": "L'élément {{code}} sera désactivé (conservation historique sans suppression physique).",
+      "obsoleteDescription": "L'article {{code}} sera marqué comme obsolète tout en restant visible dans les historiques.",
+      "confirm": "Confirmer"
+    },
+    "toasts": {
+      "familyCreated": "Famille d'articles créée avec succès.",
+      "familyUpdated": "Famille d'articles mise à jour avec succès.",
+      "familyStatusUpdated": "Statut de la famille mis à jour.",
+      "subFamilyCreated": "Sous-famille créée avec succès.",
+      "subFamilyUpdated": "Sous-famille mise à jour avec succès.",
+      "subFamilyStatusUpdated": "Statut de la sous-famille mis à jour.",
+      "articleCreated": "Article / service créé avec succès.",
+      "articleUpdated": "Article / service mis à jour avec succès.",
+      "articleStatusUpdated": "Statut de l'article mis à jour."
+    }
+  },
+  "vat": {
+    "title": "Paramétrage TVA",
+    "subtitle": "Gérez les taux de TVA tunisiens applicables aux familles d'articles et aux périodes tarifaires.",
+    "newButton": "+ Nouvelle TVA",
+    "searchPlaceholder": "Rechercher par code, taux ou libellé...",
+    "allStatuses": "Tous les statuts",
+    "emptyTitle": "Aucune TVA configurée",
+    "emptyDescription": "Aucun taux de TVA ne correspond à vos filtres.",
+    "createTitle": "Nouvelle TVA",
+    "editTitle": "Modifier la TVA — {{code}}",
+    "columns": {
+      "code": "Code",
+      "taux": "Taux (%)",
+      "libelle": "Libellé (FR)",
+      "libelleAr": "Libellé (AR)",
+      "statut": "Statut",
+      "actions": "Actions"
+    },
+    "fields": {
+      "code": "Code",
+      "taux": "Taux (%)",
+      "libelle": "Libellé (FR)",
+      "libelleAr": "Libellé (AR)"
+    },
+    "status": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "statusDialog": {
+      "activateTitle": "Activer cette TVA ?",
+      "deactivateTitle": "Désactiver cette TVA ?",
+      "activateDescription": "La TVA {{code}} redeviendra disponible pour les familles et tarifications.",
+      "deactivateDescription": "La TVA {{code}} sera désactivée (conservation historique sans suppression physique).",
+      "confirm": "Confirmer"
+    },
+    "toasts": {
+      "created": "TVA créée avec succès.",
+      "updated": "TVA mise à jour avec succès.",
+      "statusUpdated": "Statut de la TVA mis à jour."
+    }
   }
 }

@@ -231,5 +231,162 @@
       "updated": "تم تحديث الجهة الجغرافية بنجاح.",
       "statusUpdated": "تم تحديث حالة الجهة بنجاح."
     }
+  },
+  "catalog": {
+    "title": "دليل المواد والخدمات",
+    "subtitle": "إدارة عائلات المواد والعائلات الفرعية المتداخلة والمواد والخدمات بدقة جبائية تونسية (المليمات، الأداء على القيمة المضافة، FODEC).",
+    "treeTitle": "شجرة الدليل",
+    "newFamilyButton": "+ عائلة جديدة",
+    "addSubFamilyButton": "+ عائلة فرعية",
+    "addArticleButton": "+ مادة / خدمة",
+    "searchPlaceholder": "البحث بالرمز أو التسمية أو الوصف...",
+    "allNatures": "جميع الطبائع",
+    "allStatuses": "جميع الحالات",
+    "expandAll": "توسيع الكل",
+    "collapseAll": "طي الكل",
+    "emptyTitle": "الدليل فارغ",
+    "emptyDescription": "لا توجد عائلة أو عائلة فرعية أو مادة مطابقة لفلاتر البحث.",
+    "selectPromptTitle": "اختر عنصراً من الدليل",
+    "selectPromptDescription": "انقر على عائلة أو عائلة فرعية أو مادة في الشجرة لعرض تفاصيلها أو تعديلها.",
+    "readOnlyNotice": "أنت تتصفح الدليل للعرض فقط.",
+    "nodeBadges": {
+      "family": "عائلة",
+      "subFamily": "عائلة فرعية",
+      "article": "مادة / خدمة"
+    },
+    "natures": {
+      "BIEN": "سلعة / منتج",
+      "SERVICE": "خدمة",
+      "LICENCE": "رخصة",
+      "FORFAIT": "باقة جزافية"
+    },
+    "articleTypes": {
+      "SERVICE": "خدمة",
+      "LICENCE": "رخصة",
+      "BIEN": "سلعة مادية",
+      "ELEMENT_FACTURATION": "عنصر فوترة"
+    },
+    "status": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط",
+      "OBSOLETE": "متقادم"
+    },
+    "panels": {
+      "createFamilyTitle": "عائلة مواد جديدة",
+      "editFamilyTitle": "تفاصيل العائلة — {{code}}",
+      "createSubFamilyTitle": "عائلة فرعية جديدة",
+      "createChildSubFamilyTitle": "عائلة فرعية جديدة تحت {{code}}",
+      "editSubFamilyTitle": "تفاصيل العائلة الفرعية — {{code}}",
+      "createArticleTitle": "مادة / خدمة جديدة",
+      "editArticleTitle": "تفاصيل المادة / الخدمة — {{code}}"
+    },
+    "fields": {
+      "code": "الرمز",
+      "nature": "الطبيعة",
+      "typeArticle": "نوع المادة",
+      "libelleFr": "التسمية (بالفرنسية)",
+      "libelleAr": "التسمية (بالعربية)",
+      "designationFr": "الوصف التجاري (بالفرنسية)",
+      "designationAr": "الوصف التجاري (بالعربية)",
+      "tauxTvaDefaut": "الأداء على القيمة المضافة الافتراضي",
+      "tvaDefautPlaceholder": "اختر نسبة TVA...",
+      "naturePlaceholder": "اختر الطبيعة (NATURE_FAMILLE)...",
+      "typeArticlePlaceholder": "اختر النوع (TYPE_ARTICLE)...",
+      "typeEntiteIndexation": "نوع جهة التثمين التسعيري",
+      "globalPricingOption": "بدون (تسعير شامل غير مفهرس حسب الجهة)",
+      "typeEntiteIndexationHint": "مستوى الجهة المسموح به في شاشة التسعير لتحديد أسعار هذه المادة.",
+      "compteProduit": "حساب الإيرادات (المحاسبي)",
+      "axeAnalytique": "المحور التحليلي",
+      "famille": "العائلة",
+      "parentSubFamily": "العائلة الفرعية الأم",
+      "noParentSubFamily": "بدون (مستوى جذر داخل العائلة)",
+      "sousFamille": "العائلة الفرعية",
+      "remiseMaxPct": "الخصم الأقصى (%)",
+      "description": "الوصف",
+      "unite": "وحدة القياس",
+      "unitePlaceholder": "اختر وحدة قياس (UNITE_MESURE)...",
+      "noUnitsHint": "لا توجد وحدة قياس نشطة في مفردات UNITE_MESURE.",
+      "prixUnitaireHt": "السعر الفردي دون أداء (د.ت)",
+      "soumisFodec": "خاضع لمعلوم FODEC (1%)",
+      "soumisFodecHint": "يُضاف معلوم FODEC بنسبة 1% إلى المبلغ الصافي ويدخل في قاعدة الأداء على القيمة المضافة.",
+      "prixVerrouilleFacture": "قفل السعر في الفاتورة",
+      "prixVerrouilleFactureHint": "يمنع التعديل اليدوي للسعر الفردي أثناء إصدار الفاتورة.",
+      "elementsLies": "العناصر المرتبطة (مواد نشطة)",
+      "elementsLiesEmpty": "لا توجد مواد نشطة أخرى متاحة للربط.",
+      "statut": "الحالة"
+    },
+    "actions": {
+      "save": "حفظ",
+      "cancel": "إلغاء",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل",
+      "markObsolete": "تحديد كمتقادم"
+    },
+    "statusDialog": {
+      "activateTitle": "تفعيل هذا العنصر؟",
+      "deactivateTitle": "تعطيل هذا العنصر؟",
+      "obsoleteTitle": "تحديد هذه المادة كمتقادمة؟",
+      "activateDescription": "سيصبح العنصر {{code}} نشطاً ومتاحاً مجدداً.",
+      "deactivateDescription": "سيتم تعطيل العنصر {{code}} مع الاحتفاظ به في السجلات التاريخية دون حذف فعلي.",
+      "obsoleteDescription": "سيتم تحديد المادة {{code}} كمتقادمة مع بقائها ظاهرة في السجلات التاريخية.",
+      "confirm": "تأكيد"
+    },
+    "toasts": {
+      "familyCreated": "تم إنشاء عائلة المواد بنجاح.",
+      "familyUpdated": "تم تحديث عائلة المواد بنجاح.",
+      "familyStatusUpdated": "تم تحديث حالة العائلة بنجاح.",
+      "subFamilyCreated": "تم إنشاء العائلة الفرعية بنجاح.",
+      "subFamilyUpdated": "تم تحديث العائلة الفرعية بنجاح.",
+      "subFamilyStatusUpdated": "تم تحديث حالة العائلة الفرعية بنجاح.",
+      "articleCreated": "تم إنشاء المادة / الخدمة بنجاح.",
+      "articleUpdated": "تم تحديث المادة / الخدمة بنجاح.",
+      "articleStatusUpdated": "تم تحديث حالة المادة بنجاح."
+    }
+  },
+  "vat": {
+    "title": "إعدادات الأداء على القيمة المضافة (TVA)",
+    "subtitle": "إدارة نسب الأداء على القيمة المضافة التونسية المطبقة على عائلات المواد وفترات التسعير.",
+    "newButton": "+ نسبة TVA جديدة",
+    "searchPlaceholder": "البحث بالرمز أو النسبة أو التسمية...",
+    "allStatuses": "جميع الحالات",
+    "emptyTitle": "لا توجد نسب TVA",
+    "emptyDescription": "لا توجد نسبة أداء مطابقة لفلاتر البحث.",
+    "createTitle": "نسبة TVA جديدة",
+    "editTitle": "تعديل نسبة TVA — {{code}}",
+    "columns": {
+      "code": "الرمز",
+      "taux": "النسبة (%)",
+      "libelle": "التسمية (بالفرنسية)",
+      "libelleAr": "التسمية (بالعربية)",
+      "statut": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "fields": {
+      "code": "الرمز",
+      "taux": "النسبة (%)",
+      "libelle": "التسمية (بالفرنسية)",
+      "libelleAr": "التسمية (بالعربية)"
+    },
+    "status": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط"
+    },
+    "actions": {
+      "edit": "تعديل",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "statusDialog": {
+      "activateTitle": "تفعيل هذه النسبة؟",
+      "deactivateTitle": "تعطيل هذه النسبة؟",
+      "activateDescription": "ستصبح النسبة {{code}} متاحة مجدداً للعائلات والتسعير.",
+      "deactivateDescription": "سيتم تعطيل النسبة {{code}} مع الحفاظ عليها في السجلات التاريخية دون حذف فعلي.",
+      "confirm": "تأكيد"
+    },
+    "toasts": {
+      "created": "تم إنشاء نسبة TVA بنجاح.",
+      "updated": "تم تحديث نسبة TVA بنجاح.",
+      "statusUpdated": "تم تحديث حالة نسبة TVA بنجاح."
+    }
   }
 }

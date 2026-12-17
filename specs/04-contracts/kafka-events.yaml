@@ -70,6 +70,8 @@ channels:
         $ref: '#/components/messages/CommercialReferentialVocabularyChildrenLinked'
       vocabularyChildUnlinked:
         $ref: '#/components/messages/CommercialReferentialVocabularyChildUnlinked'
+      pricingPeriodOpened:
+        $ref: '#/components/messages/CommercialReferentialPricingPeriodOpened'
       invoiceCreated:
         $ref: '#/components/messages/CommercialInvoiceCreated'
       invoiceValidated:
@@ -172,9 +174,12 @@ components:
         - VOCABULARY_TYPE
         - VOCABULARY
         - SECTOR_ZONE
+        - VAT_RATE
         - ARTICLE_FAMILY
         - ARTICLE_SUBFAMILY
         - ARTICLE_SERVICE
+        - PRICING
+        - PRICING_PERIOD
         - CUSTOMER_CATEGORY
         - CUSTOMER
         - PRICE_LIST
@@ -582,3 +587,53 @@ components:
                     format: uuid
                   child_code:
                     type: string
+
+    CommercialReferentialPricingPeriodOpened:
+      name: commercial.referential.pricing_period_opened
+      title: Ouverture d'une nouvelle période tarifaire avec clôture atomique à J-1 de la période précédente
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.referential.pricing_period_opened
+              payload:
+                type: object
+                required:
+                  - tarification_id
+                  - article_id
+                  - new_period_id
+                  - new_date_debut
+                  - prix_unitaire_ht
+                  - tva_id
+                  - taux_tva
+                properties:
+                  tarification_id:
+                    type: string
+                    format: uuid
+                  article_id:
+                    type: string
+                    format: uuid
+                  new_period_id:
+                    type: string
+                    format: uuid
+                  previous_period_id:
+                    type: string
+                    format: uuid
+                    nullable: true
+                  previous_period_closed_at:
+                    type: string
+                    format: date
+                    nullable: true
+                  new_date_debut:
+                    type: string
+                    format: date
+                  prix_unitaire_ht:
+                    $ref: '#/components/schemas/TndAmountString'
+                  tva_id:
+                    type: string
+                    format: uuid
+                  taux_tva:
+                    type: string
+                    pattern: '^\d{1,3}\.\d{2}$'

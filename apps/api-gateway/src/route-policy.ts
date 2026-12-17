@@ -142,7 +142,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/vocabulary-types$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "vocabularies:manage", "sectors:manage"]
+      anyOf: ["referentials:read", "vocabularies:manage", "sectors:manage", "products:manage"]
     },
     target: "commercial"
   },
@@ -151,7 +151,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/vocabularies$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "vocabularies:manage", "sectors:manage"]
+      anyOf: ["referentials:read", "vocabularies:manage", "sectors:manage", "products:manage"]
     },
     target: "commercial"
   },
@@ -235,6 +235,143 @@ const ROUTE_RULES: readonly RouteRule[] = [
     method: "PATCH",
     pattern: new RegExp(`^/api/referentials/sectors/${UUID_SEG}/status$`),
     access: { kind: "permissions", anyOf: ["sectors:manage"] },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Referentials Lot 3A (VAT / ref_tva)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/vat$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "taxes:manage", "products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/vat/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "taxes:manage", "products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/vat$/,
+    access: { kind: "permissions", anyOf: ["taxes:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/vat/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["taxes:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/vat/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["taxes:manage"] },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Referentials Lot 3 (Catalog: Families, Sub-Families, Items)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/catalog\/tree$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage"] },
+    target: "commercial"
+  },
+  // Families
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/catalog\/families$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/catalog/families/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/catalog\/families$/,
+    access: { kind: "permissions", anyOf: ["products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/catalog/families/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/catalog/families/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["products:manage"] },
+    target: "commercial"
+  },
+  // Sub-Families
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/catalog\/sub-families$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/catalog/sub-families/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/catalog\/sub-families$/,
+    access: { kind: "permissions", anyOf: ["products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/catalog/sub-families/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/catalog/sub-families/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["products:manage"] },
+    target: "commercial"
+  },
+  // Items
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/catalog\/items$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/catalog/items/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/catalog\/items$/,
+    access: { kind: "permissions", anyOf: ["products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/catalog/items/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["products:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/catalog/items/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["products:manage"] },
     target: "commercial"
   }
 ];

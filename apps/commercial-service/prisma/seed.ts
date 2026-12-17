@@ -85,8 +85,63 @@ const DEFAULT_ENTITY_TYPE_VOCABULARIES: readonly DemoVocabularySeedRecord[] = [
   }
 ];
 
+const DEFAULT_UNIT_VOCABULARIES: readonly DemoVocabularySeedRecord[] = [
+  {
+    type_code: "UNITE_MESURE",
+    code: "UNITE",
+    libelle_fr: "Unité",
+    libelle_ar: "وحدة",
+    ordre_affichage: 1
+  },
+  {
+    type_code: "UNITE_MESURE",
+    code: "FORFAIT",
+    libelle_fr: "Forfait",
+    libelle_ar: "جزافي",
+    ordre_affichage: 2
+  },
+  {
+    type_code: "UNITE_MESURE",
+    code: "JOUR",
+    libelle_fr: "Jour",
+    libelle_ar: "يوم",
+    ordre_affichage: 3
+  },
+  {
+    type_code: "UNITE_MESURE",
+    code: "HEURE",
+    libelle_fr: "Heure",
+    libelle_ar: "ساعة",
+    ordre_affichage: 4
+  },
+  {
+    type_code: "UNITE_MESURE",
+    code: "LICENCE",
+    libelle_fr: "Licence",
+    libelle_ar: "رخصة",
+    ordre_affichage: 5
+  }
+];
+
+const DEFAULT_FAMILY_NATURE_VOCABULARIES: readonly DemoVocabularySeedRecord[] = [
+  { type_code: "NATURE_FAMILLE", code: "BIEN", libelle_fr: "Bien", libelle_ar: "سلعة", ordre_affichage: 1 },
+  { type_code: "NATURE_FAMILLE", code: "SERVICE", libelle_fr: "Service", libelle_ar: "خدمة", ordre_affichage: 2 },
+  { type_code: "NATURE_FAMILLE", code: "LICENCE", libelle_fr: "Licence", libelle_ar: "رخصة", ordre_affichage: 3 },
+  { type_code: "NATURE_FAMILLE", code: "FORFAIT", libelle_fr: "Forfait", libelle_ar: "باقة جزافية", ordre_affichage: 4 }
+];
+
+const DEFAULT_ARTICLE_TYPE_VOCABULARIES: readonly DemoVocabularySeedRecord[] = [
+  { type_code: "TYPE_ARTICLE", code: "SERVICE", libelle_fr: "Prestation de service", libelle_ar: "خدمة", ordre_affichage: 1 },
+  { type_code: "TYPE_ARTICLE", code: "LICENCE", libelle_fr: "Licence", libelle_ar: "رخصة", ordre_affichage: 2 },
+  { type_code: "TYPE_ARTICLE", code: "BIEN", libelle_fr: "Bien matériel", libelle_ar: "سلعة مادية", ordre_affichage: 3 },
+  { type_code: "TYPE_ARTICLE", code: "ELEMENT_FACTURATION", libelle_fr: "Élément de facturation", libelle_ar: "عنصر فوترة", ordre_affichage: 4 }
+];
+
 const DEMO_VOCABULARIES: readonly DemoVocabularySeedRecord[] = [
   ...DEFAULT_ENTITY_TYPE_VOCABULARIES,
+  ...DEFAULT_UNIT_VOCABULARIES,
+  ...DEFAULT_FAMILY_NATURE_VOCABULARIES,
+  ...DEFAULT_ARTICLE_TYPE_VOCABULARIES,
   { type_code: "MARQUE", code: "MRQ-01", libelle_fr: "Marque Alpha", libelle_ar: "علامة ألفا", ordre_affichage: 1 },
   { type_code: "MARQUE", code: "MRQ-02", libelle_fr: "Marque Beta", libelle_ar: "علامة بيتا", ordre_affichage: 2 },
   { type_code: "MODELE", code: "MOD-01", libelle_fr: "Modèle Standard", libelle_ar: "موديل قياسي", ordre_affichage: 1 },
@@ -147,6 +202,143 @@ const DEMO_SECTORS: readonly DemoSectorSeedRecord[] = [
   }
 ];
 
+export interface DemoVatRateSeedRecord {
+  code: string;
+  taux: string;
+  libelle: string;
+  libelle_ar: string | null;
+}
+
+const DEFAULT_VAT_RATES: readonly DemoVatRateSeedRecord[] = [
+  { code: "TVA-0", taux: "0.00", libelle: "TVA Exonérée 0 %", libelle_ar: "أداء معفى 0 %" },
+  { code: "TVA-7", taux: "7.00", libelle: "TVA Réduite 7 %", libelle_ar: "أداء مخفض 7 %" },
+  { code: "TVA-13", taux: "13.00", libelle: "TVA Intermédiaire 13 %", libelle_ar: "أداء متوسط 13 %" },
+  { code: "TVA-19", taux: "19.00", libelle: "TVA Standard 19 %", libelle_ar: "أداء قياسي 19 %" }
+];
+
+export interface DemoArticleFamilySeedRecord {
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  nature_code: string;
+  tva_defaut_code: string;
+  compte_produit: string;
+  axe_analytique_code: string | null;
+}
+
+const DEMO_ARTICLE_FAMILIES: readonly DemoArticleFamilySeedRecord[] = [
+  {
+    code: "FAM-SRV",
+    libelle_fr: "Prestations & Services",
+    libelle_ar: "الخدمات والاستشارات",
+    nature_code: "SERVICE",
+    tva_defaut_code: "TVA-19",
+    compte_produit: "706100",
+    axe_analytique_code: "AXE-SRV"
+  },
+  {
+    code: "FAM-BIEN",
+    libelle_fr: "Équipements & Matériels",
+    libelle_ar: "المعدات والتجهيزات",
+    nature_code: "BIEN",
+    tva_defaut_code: "TVA-19",
+    compte_produit: "707100",
+    axe_analytique_code: "AXE-MAT"
+  }
+];
+
+export interface DemoArticleSubFamilySeedRecord {
+  code: string;
+  famille_code: string;
+  parent_code: string | null;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  remise_max_pct: string | null;
+  description: string | null;
+}
+
+const DEMO_ARTICLE_SUBFAMILIES: readonly DemoArticleSubFamilySeedRecord[] = [
+  {
+    code: "SF-AUDIT",
+    famille_code: "FAM-SRV",
+    parent_code: null,
+    libelle_fr: "Audit & Conseil",
+    libelle_ar: "التدقيق والاستشارة",
+    remise_max_pct: "15.00",
+    description: "Prestations d'audit organisationnel et technique"
+  },
+  {
+    code: "SF-AUDIT-SEC",
+    famille_code: "FAM-SRV",
+    parent_code: "SF-AUDIT",
+    libelle_fr: "Audit Sécurité & Conformité",
+    libelle_ar: "تدقيق الأمن والمطابقة",
+    remise_max_pct: "10.00",
+    description: "Sous-sous-famille dédiée aux audits sécurité SI"
+  },
+  {
+    code: "SF-MAT-IT",
+    famille_code: "FAM-BIEN",
+    parent_code: null,
+    libelle_fr: "Matériel Informatique",
+    libelle_ar: "معدات إعلامية",
+    remise_max_pct: "8.00",
+    description: "Serveurs, postes de travail et équipements réseau"
+  }
+];
+
+export interface DemoArticleServiceSeedRecord {
+  code: string;
+  type_article_code: string;
+  designation_fr: string;
+  designation_ar: string | null;
+  famille_code: string;
+  sous_famille_code: string;
+  unite_code: string;
+  type_entite_indexation_code: string | null;
+  soumis_fodec: boolean;
+  prix_verrouille_facture: boolean;
+}
+
+const DEMO_ARTICLES: readonly DemoArticleServiceSeedRecord[] = [
+  {
+    code: "SRV-AUD-01",
+    type_article_code: "SERVICE",
+    designation_fr: "Journée Audit Commercial & SI",
+    designation_ar: "يوم تدقيق تجاري ونظم معلومات",
+    famille_code: "FAM-SRV",
+    sous_famille_code: "SF-AUDIT",
+    unite_code: "JOUR",
+    type_entite_indexation_code: "DIRECTION_REGIONALE",
+    soumis_fodec: false,
+    prix_verrouille_facture: true
+  },
+  {
+    code: "SRV-SEC-01",
+    type_article_code: "SERVICE",
+    designation_fr: "Forfait Audit Sécurité Applicative",
+    designation_ar: "باقة تدقيق أمن التطبيقات",
+    famille_code: "FAM-SRV",
+    sous_famille_code: "SF-AUDIT-SEC",
+    unite_code: "FORFAIT",
+    type_entite_indexation_code: null,
+    soumis_fodec: false,
+    prix_verrouille_facture: true
+  },
+  {
+    code: "MAT-SRV-01",
+    type_article_code: "BIEN",
+    designation_fr: "Serveur Rack Entreprise 1U",
+    designation_ar: "خادم مؤسساتي 1U",
+    famille_code: "FAM-BIEN",
+    sous_famille_code: "SF-MAT-IT",
+    unite_code: "UNITE",
+    type_entite_indexation_code: "GOUVERNORAT",
+    soumis_fodec: true,
+    prix_verrouille_facture: true
+  }
+];
+
 export async function seedTenantReferentials(
   prisma: PrismaClient,
   tenantId: string,
@@ -156,6 +348,10 @@ export async function seedTenantReferentials(
   demoVocabulariesCount: number;
   parametersCount: number;
   demoSectorsCount: number;
+  vatRatesCount: number;
+  demoArticleFamiliesCount: number;
+  demoArticleSubFamiliesCount: number;
+  demoArticlesCount: number;
 }> {
   const vocabularyTypes = loadVocabularyTypeReferenceData();
   const generalParameters = loadGeneralParameterReferenceData();
@@ -194,6 +390,9 @@ export async function seedTenantReferentials(
     }
 
     const entityTypeVocabIdByCode = new Map<string, string>();
+    const unitVocabIdByCode = new Map<string, string>();
+    const natureVocabIdByCode = new Map<string, string>();
+    const articleTypeVocabIdByCode = new Map<string, string>();
     for (const demo of DEMO_VOCABULARIES) {
       const typeId = typeIdByCode.get(demo.type_code);
       if (!typeId) continue;
@@ -221,6 +420,12 @@ export async function seedTenantReferentials(
       });
       if (demo.type_code === "TYPE_ENTITE") {
         entityTypeVocabIdByCode.set(normalizedCode, upsertedVocab.id);
+      } else if (demo.type_code === "UNITE_MESURE") {
+        unitVocabIdByCode.set(normalizedCode, upsertedVocab.id);
+      } else if (demo.type_code === "NATURE_FAMILLE") {
+        natureVocabIdByCode.set(normalizedCode, upsertedVocab.id);
+      } else if (demo.type_code === "TYPE_ARTICLE") {
+        articleTypeVocabIdByCode.set(normalizedCode, upsertedVocab.id);
       }
     }
 
@@ -306,13 +511,166 @@ export async function seedTenantReferentials(
       });
       sectorByCode.set(normalizedCode, createdSector);
     }
+
+    const vatRateIdByCode = new Map<string, string>();
+    for (const vat of DEFAULT_VAT_RATES) {
+      const normalizedCode = vat.code.trim().toUpperCase();
+      const upsertedVat = await tx.vatRate.upsert({
+        where: {
+          tenant_id_code: {
+            tenant_id: tenantId,
+            code: normalizedCode
+          }
+        },
+        update: {},
+        create: {
+          tenant_id: tenantId,
+          code: normalizedCode,
+          taux: vat.taux,
+          libelle: vat.libelle,
+          libelle_ar: vat.libelle_ar,
+          statut: "ACTIF",
+          created_by: actorUserId,
+          updated_by: actorUserId
+        },
+        select: { id: true }
+      });
+      vatRateIdByCode.set(normalizedCode, upsertedVat.id);
+    }
+
+    const familyIdByCode = new Map<string, string>();
+    for (const family of DEMO_ARTICLE_FAMILIES) {
+      const normalizedCode = family.code.trim().toUpperCase();
+      const natureId = natureVocabIdByCode.get(family.nature_code.trim().toUpperCase());
+      const tvaDefautId = vatRateIdByCode.get(family.tva_defaut_code.trim().toUpperCase());
+      if (!natureId || !tvaDefautId) continue;
+
+      const upsertedFamily = await tx.articleFamily.upsert({
+        where: {
+          tenant_id_code: {
+            tenant_id: tenantId,
+            code: normalizedCode
+          }
+        },
+        update: {},
+        create: {
+          tenant_id: tenantId,
+          code: normalizedCode,
+          libelle_fr: family.libelle_fr,
+          libelle_ar: family.libelle_ar,
+          nature_id: natureId,
+          tva_defaut_id: tvaDefautId,
+          compte_produit: family.compte_produit,
+          axe_analytique_code: family.axe_analytique_code,
+          statut: "ACTIF",
+          created_by: actorUserId,
+          updated_by: actorUserId
+        },
+        select: { id: true }
+      });
+      familyIdByCode.set(normalizedCode, upsertedFamily.id);
+    }
+
+    const subFamilyByCode = new Map<string, { id: string; path: string }>();
+    for (const subFamily of DEMO_ARTICLE_SUBFAMILIES) {
+      const normalizedCode = subFamily.code.trim().toUpperCase();
+      const familleId = familyIdByCode.get(subFamily.famille_code.trim().toUpperCase());
+      if (!familleId) continue;
+
+      const existingSubFamily = await tx.articleSubFamily.findUnique({
+        where: {
+          tenant_id_code: {
+            tenant_id: tenantId,
+            code: normalizedCode
+          }
+        },
+        select: { id: true, path: true }
+      });
+
+      if (existingSubFamily) {
+        subFamilyByCode.set(normalizedCode, existingSubFamily);
+        continue;
+      }
+
+      const parentEntry = subFamily.parent_code
+        ? (subFamilyByCode.get(subFamily.parent_code.trim().toUpperCase()) ?? null)
+        : null;
+      const newId = crypto.randomUUID();
+      const computedPath = parentEntry ? `${parentEntry.path}${newId}/` : `/${newId}/`;
+
+      const createdSubFamily = await tx.articleSubFamily.create({
+        data: {
+          id: newId,
+          tenant_id: tenantId,
+          code: normalizedCode,
+          famille_id: familleId,
+          parent_sous_famille_id: parentEntry?.id ?? null,
+          path: computedPath,
+          libelle_fr: subFamily.libelle_fr,
+          libelle_ar: subFamily.libelle_ar,
+          remise_max_pct: subFamily.remise_max_pct,
+          description: subFamily.description,
+          statut: "ACTIF",
+          created_by: actorUserId,
+          updated_by: actorUserId
+        },
+        select: { id: true, path: true }
+      });
+      subFamilyByCode.set(normalizedCode, createdSubFamily);
+    }
+
+    for (const article of DEMO_ARTICLES) {
+      const normalizedCode = article.code.trim().toUpperCase();
+      const familleId = familyIdByCode.get(article.famille_code.trim().toUpperCase());
+      const subFamilyEntry = subFamilyByCode.get(article.sous_famille_code.trim().toUpperCase());
+      const typeArticleId = articleTypeVocabIdByCode.get(
+        article.type_article_code.trim().toUpperCase()
+      );
+      const uniteId = unitVocabIdByCode.get(article.unite_code.trim().toUpperCase());
+      const indexEntityId = article.type_entite_indexation_code
+        ? (entityTypeVocabIdByCode.get(article.type_entite_indexation_code.trim().toUpperCase()) ??
+          null)
+        : null;
+      if (!familleId || !subFamilyEntry || !typeArticleId || !uniteId) continue;
+
+      await tx.articleService.upsert({
+        where: {
+          tenant_id_code: {
+            tenant_id: tenantId,
+            code: normalizedCode
+          }
+        },
+        update: {},
+        create: {
+          tenant_id: tenantId,
+          code: normalizedCode,
+          type_article_id: typeArticleId,
+          designation_fr: article.designation_fr,
+          designation_ar: article.designation_ar,
+          famille_id: familleId,
+          sous_famille_id: subFamilyEntry.id,
+          unite_id: uniteId,
+          type_entite_indexation_id: indexEntityId,
+          soumis_fodec: article.soumis_fodec,
+          prix_verrouille_facture: article.prix_verrouille_facture,
+          elements_lies_ids: [],
+          statut: "ACTIF",
+          created_by: actorUserId,
+          updated_by: actorUserId
+        }
+      });
+    }
   });
 
   return {
     vocabularyTypesCount: vocabularyTypes.length,
     demoVocabulariesCount: DEMO_VOCABULARIES.length,
     parametersCount: generalParameters.length,
-    demoSectorsCount: DEMO_SECTORS.length
+    demoSectorsCount: DEMO_SECTORS.length,
+    vatRatesCount: DEFAULT_VAT_RATES.length,
+    demoArticleFamiliesCount: DEMO_ARTICLE_FAMILIES.length,
+    demoArticleSubFamiliesCount: DEMO_ARTICLE_SUBFAMILIES.length,
+    demoArticlesCount: DEMO_ARTICLES.length
   };
 }
 
@@ -332,6 +690,9 @@ async function main(): Promise<void> {
     console.log(`  Types de vocabulaires  : ${String(result.vocabularyTypesCount)}`);
     console.log(`  Paramètres généraux    : ${String(result.parametersCount)}`);
     console.log(`  Secteurs / Directions  : ${String(result.demoSectorsCount)}`);
+    console.log(`  Familles d'articles    : ${String(result.demoArticleFamiliesCount)}`);
+    console.log(`  Sous-familles articles : ${String(result.demoArticleSubFamiliesCount)}`);
+    console.log(`  Articles / Services    : ${String(result.demoArticlesCount)}`);
     console.log("============================================================");
   } finally {
     await prisma.$disconnect();

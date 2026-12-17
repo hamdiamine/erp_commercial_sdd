@@ -4,6 +4,8 @@ import {
   FolderTree,
   Home,
   MapPin,
+  Package,
+  Percent,
   Settings2,
   Shield,
   ShieldCheck,
@@ -99,6 +101,20 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
         labelKey: "nav.sectors",
         icon: MapPin,
         anyOf: ["referentials:read", "sectors:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/vat",
+        labelKey: "nav.vat",
+        icon: Percent,
+        anyOf: ["referentials:read", "taxes:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/catalog",
+        labelKey: "nav.catalog",
+        icon: Package,
+        anyOf: ["referentials:read", "products:manage"]
       }
     ]
   }
