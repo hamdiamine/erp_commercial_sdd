@@ -52,6 +52,11 @@
     "ERR-TAR-INDEX-ENTITY-MISMATCH": "L'entité sélectionnée ne correspond pas au type d'entité d'indexation configuré sur l'article.",
     "ERR-TAR-DATE-INVALID": "La date de début de la nouvelle période doit être strictement postérieure à la date de début de la période en cours.",
     "ERR-TAR-PERIOD-CLOSED": "Une période tarifaire clôturée est en lecture seule et ne peut être modifiée ni supprimée.",
+    "ERR-MOD-001": "La somme exacte des pourcentages des tranches doit être égale à 100,00 % et correspondre au nombre d'échéances.",
+    "ERR-MOD-DUPLICATE": "Ce code de modalité de paiement existe déjà dans votre société.",
+    "ERR-MOT-001": "Cet ordre d'escalade est déjà utilisé par une action de recouvrement automatique active.",
+    "ERR-MOT-DUPLICATE": "Ce code de motif ou d'action existe déjà dans votre société.",
+    "ERR-MOT-INVALID-RECOVERY": "Une action de recouvrement automatique exige un délai après échéance (>= 1 jour) et un ordre d'escalade (>= 1).",
     "NETWORK": "Impossible de joindre le serveur. Vérifiez votre connexion.",
     "UNKNOWN": "Une erreur inattendue s'est produite."
   }

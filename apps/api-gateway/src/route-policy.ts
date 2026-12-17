@@ -413,6 +413,70 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: new RegExp(`^/api/referentials/pricing/${UUID_SEG}/periods$`),
     access: { kind: "permissions", anyOf: ["price_lists:manage"] },
     target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Referentials Lot 4 (Payment Terms & Reasons/Dunning)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/payment-terms$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "payment_terms:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/payment-terms/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "payment_terms:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/payment-terms$/,
+    access: { kind: "permissions", anyOf: ["payment_terms:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/payment-terms/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["payment_terms:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/payment-terms/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["payment_terms:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/reasons-dunning$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "reasons_dunning:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/reasons-dunning/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "reasons_dunning:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/reasons-dunning$/,
+    access: { kind: "permissions", anyOf: ["reasons_dunning:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/reasons-dunning/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["reasons_dunning:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/reasons-dunning/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["reasons_dunning:manage"] },
+    target: "commercial"
   }
 ];
 

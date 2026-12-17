@@ -68,6 +68,16 @@ export type Pricing = $Result.DefaultSelection<Prisma.$PricingPayload>
  * 
  */
 export type PricingPeriod = $Result.DefaultSelection<Prisma.$PricingPeriodPayload>
+/**
+ * Model PaymentTerm
+ * 
+ */
+export type PaymentTerm = $Result.DefaultSelection<Prisma.$PaymentTermPayload>
+/**
+ * Model ReasonAction
+ * 
+ */
+export type ReasonAction = $Result.DefaultSelection<Prisma.$ReasonActionPayload>
 
 /**
  * Enums
@@ -100,6 +110,45 @@ export const ArticleStatus: {
 
 export type ArticleStatus = (typeof ArticleStatus)[keyof typeof ArticleStatus]
 
+
+export const PaymentMethod: {
+  ESPECES: 'ESPECES',
+  CHEQUE: 'CHEQUE',
+  EFFET_TRAITE: 'EFFET_TRAITE',
+  VIREMENT: 'VIREMENT'
+};
+
+export type PaymentMethod = (typeof PaymentMethod)[keyof typeof PaymentMethod]
+
+
+export const DueDateBase: {
+  DATE_FACTURATION: 'DATE_FACTURATION',
+  DATE_CONVENTION: 'DATE_CONVENTION',
+  DATE_LIVRAISON: 'DATE_LIVRAISON'
+};
+
+export type DueDateBase = (typeof DueDateBase)[keyof typeof DueDateBase]
+
+
+export const ReasonUsageCategory: {
+  MOTIF_RECLAMATION: 'MOTIF_RECLAMATION',
+  MOTIF_SOLDE_CMD: 'MOTIF_SOLDE_CMD',
+  MOTIF_REJET: 'MOTIF_REJET',
+  ACTION_RECOUVREMENT: 'ACTION_RECOUVREMENT',
+  RESULTAT_RECOUVREMENT: 'RESULTAT_RECOUVREMENT'
+};
+
+export type ReasonUsageCategory = (typeof ReasonUsageCategory)[keyof typeof ReasonUsageCategory]
+
+
+export const TriggerMode: {
+  AUTOMATIQUE: 'AUTOMATIQUE',
+  CALENDAIRE: 'CALENDAIRE',
+  MANUEL: 'MANUEL'
+};
+
+export type TriggerMode = (typeof TriggerMode)[keyof typeof TriggerMode]
+
 }
 
 export type ActiveStatus = $Enums.ActiveStatus
@@ -113,6 +162,22 @@ export const GeneralParameterValueType: typeof $Enums.GeneralParameterValueType
 export type ArticleStatus = $Enums.ArticleStatus
 
 export const ArticleStatus: typeof $Enums.ArticleStatus
+
+export type PaymentMethod = $Enums.PaymentMethod
+
+export const PaymentMethod: typeof $Enums.PaymentMethod
+
+export type DueDateBase = $Enums.DueDateBase
+
+export const DueDateBase: typeof $Enums.DueDateBase
+
+export type ReasonUsageCategory = $Enums.ReasonUsageCategory
+
+export const ReasonUsageCategory: typeof $Enums.ReasonUsageCategory
+
+export type TriggerMode = $Enums.TriggerMode
+
+export const TriggerMode: typeof $Enums.TriggerMode
 
 /**
  * ##  Prisma Client ʲˢ
@@ -341,6 +406,26 @@ export class PrismaClient<
     * ```
     */
   get pricingPeriod(): Prisma.PricingPeriodDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.paymentTerm`: Exposes CRUD operations for the **PaymentTerm** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PaymentTerms
+    * const paymentTerms = await prisma.paymentTerm.findMany()
+    * ```
+    */
+  get paymentTerm(): Prisma.PaymentTermDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.reasonAction`: Exposes CRUD operations for the **ReasonAction** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ReasonActions
+    * const reasonActions = await prisma.reasonAction.findMany()
+    * ```
+    */
+  get reasonAction(): Prisma.ReasonActionDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -792,7 +877,9 @@ export namespace Prisma {
     ArticleSubFamily: 'ArticleSubFamily',
     ArticleService: 'ArticleService',
     Pricing: 'Pricing',
-    PricingPeriod: 'PricingPeriod'
+    PricingPeriod: 'PricingPeriod',
+    PaymentTerm: 'PaymentTerm',
+    ReasonAction: 'ReasonAction'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -811,7 +898,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "pricing" | "pricingPeriod"
+      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1629,6 +1716,154 @@ export namespace Prisma {
           }
         }
       }
+      PaymentTerm: {
+        payload: Prisma.$PaymentTermPayload<ExtArgs>
+        fields: Prisma.PaymentTermFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PaymentTermFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentTermPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PaymentTermFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentTermPayload>
+          }
+          findFirst: {
+            args: Prisma.PaymentTermFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentTermPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PaymentTermFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentTermPayload>
+          }
+          findMany: {
+            args: Prisma.PaymentTermFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentTermPayload>[]
+          }
+          create: {
+            args: Prisma.PaymentTermCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentTermPayload>
+          }
+          createMany: {
+            args: Prisma.PaymentTermCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PaymentTermCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentTermPayload>[]
+          }
+          delete: {
+            args: Prisma.PaymentTermDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentTermPayload>
+          }
+          update: {
+            args: Prisma.PaymentTermUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentTermPayload>
+          }
+          deleteMany: {
+            args: Prisma.PaymentTermDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PaymentTermUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PaymentTermUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentTermPayload>[]
+          }
+          upsert: {
+            args: Prisma.PaymentTermUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentTermPayload>
+          }
+          aggregate: {
+            args: Prisma.PaymentTermAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePaymentTerm>
+          }
+          groupBy: {
+            args: Prisma.PaymentTermGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PaymentTermGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PaymentTermCountArgs<ExtArgs>
+            result: $Utils.Optional<PaymentTermCountAggregateOutputType> | number
+          }
+        }
+      }
+      ReasonAction: {
+        payload: Prisma.$ReasonActionPayload<ExtArgs>
+        fields: Prisma.ReasonActionFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ReasonActionFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReasonActionPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ReasonActionFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReasonActionPayload>
+          }
+          findFirst: {
+            args: Prisma.ReasonActionFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReasonActionPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ReasonActionFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReasonActionPayload>
+          }
+          findMany: {
+            args: Prisma.ReasonActionFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReasonActionPayload>[]
+          }
+          create: {
+            args: Prisma.ReasonActionCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReasonActionPayload>
+          }
+          createMany: {
+            args: Prisma.ReasonActionCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ReasonActionCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReasonActionPayload>[]
+          }
+          delete: {
+            args: Prisma.ReasonActionDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReasonActionPayload>
+          }
+          update: {
+            args: Prisma.ReasonActionUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReasonActionPayload>
+          }
+          deleteMany: {
+            args: Prisma.ReasonActionDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ReasonActionUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ReasonActionUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReasonActionPayload>[]
+          }
+          upsert: {
+            args: Prisma.ReasonActionUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ReasonActionPayload>
+          }
+          aggregate: {
+            args: Prisma.ReasonActionAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateReasonAction>
+          }
+          groupBy: {
+            args: Prisma.ReasonActionGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ReasonActionGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ReasonActionCountArgs<ExtArgs>
+            result: $Utils.Optional<ReasonActionCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1736,6 +1971,8 @@ export namespace Prisma {
     articleService?: ArticleServiceOmit
     pricing?: PricingOmit
     pricingPeriod?: PricingPeriodOmit
+    paymentTerm?: PaymentTermOmit
+    reasonAction?: ReasonActionOmit
   }
 
   /* Types for Logging */
@@ -15921,6 +16158,2392 @@ export namespace Prisma {
 
 
   /**
+   * Model PaymentTerm
+   */
+
+  export type AggregatePaymentTerm = {
+    _count: PaymentTermCountAggregateOutputType | null
+    _avg: PaymentTermAvgAggregateOutputType | null
+    _sum: PaymentTermSumAggregateOutputType | null
+    _min: PaymentTermMinAggregateOutputType | null
+    _max: PaymentTermMaxAggregateOutputType | null
+  }
+
+  export type PaymentTermAvgAggregateOutputType = {
+    nb_jours: number | null
+    nb_echeances: number | null
+    taux_rs_defaut: Decimal | null
+    version_lock: number | null
+  }
+
+  export type PaymentTermSumAggregateOutputType = {
+    nb_jours: number | null
+    nb_echeances: number | null
+    taux_rs_defaut: Decimal | null
+    version_lock: number | null
+  }
+
+  export type PaymentTermMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    mode_reglement: $Enums.PaymentMethod | null
+    base_calcul_echeance: $Enums.DueDateBase | null
+    nb_jours: number | null
+    fin_de_mois: boolean | null
+    nb_echeances: number | null
+    taux_rs_defaut: Decimal | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type PaymentTermMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    mode_reglement: $Enums.PaymentMethod | null
+    base_calcul_echeance: $Enums.DueDateBase | null
+    nb_jours: number | null
+    fin_de_mois: boolean | null
+    nb_echeances: number | null
+    taux_rs_defaut: Decimal | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type PaymentTermCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    libelle_fr: number
+    libelle_ar: number
+    mode_reglement: number
+    base_calcul_echeance: number
+    nb_jours: number
+    fin_de_mois: number
+    nb_echeances: number
+    tranches_json: number
+    taux_rs_defaut: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type PaymentTermAvgAggregateInputType = {
+    nb_jours?: true
+    nb_echeances?: true
+    taux_rs_defaut?: true
+    version_lock?: true
+  }
+
+  export type PaymentTermSumAggregateInputType = {
+    nb_jours?: true
+    nb_echeances?: true
+    taux_rs_defaut?: true
+    version_lock?: true
+  }
+
+  export type PaymentTermMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    mode_reglement?: true
+    base_calcul_echeance?: true
+    nb_jours?: true
+    fin_de_mois?: true
+    nb_echeances?: true
+    taux_rs_defaut?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type PaymentTermMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    mode_reglement?: true
+    base_calcul_echeance?: true
+    nb_jours?: true
+    fin_de_mois?: true
+    nb_echeances?: true
+    taux_rs_defaut?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type PaymentTermCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    mode_reglement?: true
+    base_calcul_echeance?: true
+    nb_jours?: true
+    fin_de_mois?: true
+    nb_echeances?: true
+    tranches_json?: true
+    taux_rs_defaut?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type PaymentTermAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PaymentTerm to aggregate.
+     */
+    where?: PaymentTermWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentTerms to fetch.
+     */
+    orderBy?: PaymentTermOrderByWithRelationInput | PaymentTermOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PaymentTermWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentTerms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentTerms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PaymentTerms
+    **/
+    _count?: true | PaymentTermCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PaymentTermAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PaymentTermSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PaymentTermMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PaymentTermMaxAggregateInputType
+  }
+
+  export type GetPaymentTermAggregateType<T extends PaymentTermAggregateArgs> = {
+        [P in keyof T & keyof AggregatePaymentTerm]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePaymentTerm[P]>
+      : GetScalarType<T[P], AggregatePaymentTerm[P]>
+  }
+
+
+
+
+  export type PaymentTermGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentTermWhereInput
+    orderBy?: PaymentTermOrderByWithAggregationInput | PaymentTermOrderByWithAggregationInput[]
+    by: PaymentTermScalarFieldEnum[] | PaymentTermScalarFieldEnum
+    having?: PaymentTermScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PaymentTermCountAggregateInputType | true
+    _avg?: PaymentTermAvgAggregateInputType
+    _sum?: PaymentTermSumAggregateInputType
+    _min?: PaymentTermMinAggregateInputType
+    _max?: PaymentTermMaxAggregateInputType
+  }
+
+  export type PaymentTermGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar: string | null
+    mode_reglement: $Enums.PaymentMethod
+    base_calcul_echeance: $Enums.DueDateBase
+    nb_jours: number
+    fin_de_mois: boolean
+    nb_echeances: number
+    tranches_json: JsonValue
+    taux_rs_defaut: Decimal
+    statut: $Enums.ActiveStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: PaymentTermCountAggregateOutputType | null
+    _avg: PaymentTermAvgAggregateOutputType | null
+    _sum: PaymentTermSumAggregateOutputType | null
+    _min: PaymentTermMinAggregateOutputType | null
+    _max: PaymentTermMaxAggregateOutputType | null
+  }
+
+  type GetPaymentTermGroupByPayload<T extends PaymentTermGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PaymentTermGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PaymentTermGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PaymentTermGroupByOutputType[P]>
+            : GetScalarType<T[P], PaymentTermGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PaymentTermSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    mode_reglement?: boolean
+    base_calcul_echeance?: boolean
+    nb_jours?: boolean
+    fin_de_mois?: boolean
+    nb_echeances?: boolean
+    tranches_json?: boolean
+    taux_rs_defaut?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["paymentTerm"]>
+
+  export type PaymentTermSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    mode_reglement?: boolean
+    base_calcul_echeance?: boolean
+    nb_jours?: boolean
+    fin_de_mois?: boolean
+    nb_echeances?: boolean
+    tranches_json?: boolean
+    taux_rs_defaut?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["paymentTerm"]>
+
+  export type PaymentTermSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    mode_reglement?: boolean
+    base_calcul_echeance?: boolean
+    nb_jours?: boolean
+    fin_de_mois?: boolean
+    nb_echeances?: boolean
+    tranches_json?: boolean
+    taux_rs_defaut?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["paymentTerm"]>
+
+  export type PaymentTermSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    mode_reglement?: boolean
+    base_calcul_echeance?: boolean
+    nb_jours?: boolean
+    fin_de_mois?: boolean
+    nb_echeances?: boolean
+    tranches_json?: boolean
+    taux_rs_defaut?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type PaymentTermOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "libelle_fr" | "libelle_ar" | "mode_reglement" | "base_calcul_echeance" | "nb_jours" | "fin_de_mois" | "nb_echeances" | "tranches_json" | "taux_rs_defaut" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["paymentTerm"]>
+
+  export type $PaymentTermPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PaymentTerm"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      libelle_fr: string
+      libelle_ar: string | null
+      mode_reglement: $Enums.PaymentMethod
+      base_calcul_echeance: $Enums.DueDateBase
+      nb_jours: number
+      fin_de_mois: boolean
+      nb_echeances: number
+      tranches_json: Prisma.JsonValue
+      taux_rs_defaut: Prisma.Decimal
+      statut: $Enums.ActiveStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["paymentTerm"]>
+    composites: {}
+  }
+
+  type PaymentTermGetPayload<S extends boolean | null | undefined | PaymentTermDefaultArgs> = $Result.GetResult<Prisma.$PaymentTermPayload, S>
+
+  type PaymentTermCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PaymentTermFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PaymentTermCountAggregateInputType | true
+    }
+
+  export interface PaymentTermDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PaymentTerm'], meta: { name: 'PaymentTerm' } }
+    /**
+     * Find zero or one PaymentTerm that matches the filter.
+     * @param {PaymentTermFindUniqueArgs} args - Arguments to find a PaymentTerm
+     * @example
+     * // Get one PaymentTerm
+     * const paymentTerm = await prisma.paymentTerm.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PaymentTermFindUniqueArgs>(args: SelectSubset<T, PaymentTermFindUniqueArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PaymentTerm that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PaymentTermFindUniqueOrThrowArgs} args - Arguments to find a PaymentTerm
+     * @example
+     * // Get one PaymentTerm
+     * const paymentTerm = await prisma.paymentTerm.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PaymentTermFindUniqueOrThrowArgs>(args: SelectSubset<T, PaymentTermFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PaymentTerm that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentTermFindFirstArgs} args - Arguments to find a PaymentTerm
+     * @example
+     * // Get one PaymentTerm
+     * const paymentTerm = await prisma.paymentTerm.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PaymentTermFindFirstArgs>(args?: SelectSubset<T, PaymentTermFindFirstArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PaymentTerm that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentTermFindFirstOrThrowArgs} args - Arguments to find a PaymentTerm
+     * @example
+     * // Get one PaymentTerm
+     * const paymentTerm = await prisma.paymentTerm.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PaymentTermFindFirstOrThrowArgs>(args?: SelectSubset<T, PaymentTermFindFirstOrThrowArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PaymentTerms that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentTermFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PaymentTerms
+     * const paymentTerms = await prisma.paymentTerm.findMany()
+     * 
+     * // Get first 10 PaymentTerms
+     * const paymentTerms = await prisma.paymentTerm.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const paymentTermWithIdOnly = await prisma.paymentTerm.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PaymentTermFindManyArgs>(args?: SelectSubset<T, PaymentTermFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PaymentTerm.
+     * @param {PaymentTermCreateArgs} args - Arguments to create a PaymentTerm.
+     * @example
+     * // Create one PaymentTerm
+     * const PaymentTerm = await prisma.paymentTerm.create({
+     *   data: {
+     *     // ... data to create a PaymentTerm
+     *   }
+     * })
+     * 
+     */
+    create<T extends PaymentTermCreateArgs>(args: SelectSubset<T, PaymentTermCreateArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PaymentTerms.
+     * @param {PaymentTermCreateManyArgs} args - Arguments to create many PaymentTerms.
+     * @example
+     * // Create many PaymentTerms
+     * const paymentTerm = await prisma.paymentTerm.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PaymentTermCreateManyArgs>(args?: SelectSubset<T, PaymentTermCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PaymentTerms and returns the data saved in the database.
+     * @param {PaymentTermCreateManyAndReturnArgs} args - Arguments to create many PaymentTerms.
+     * @example
+     * // Create many PaymentTerms
+     * const paymentTerm = await prisma.paymentTerm.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PaymentTerms and only return the `id`
+     * const paymentTermWithIdOnly = await prisma.paymentTerm.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PaymentTermCreateManyAndReturnArgs>(args?: SelectSubset<T, PaymentTermCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PaymentTerm.
+     * @param {PaymentTermDeleteArgs} args - Arguments to delete one PaymentTerm.
+     * @example
+     * // Delete one PaymentTerm
+     * const PaymentTerm = await prisma.paymentTerm.delete({
+     *   where: {
+     *     // ... filter to delete one PaymentTerm
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PaymentTermDeleteArgs>(args: SelectSubset<T, PaymentTermDeleteArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PaymentTerm.
+     * @param {PaymentTermUpdateArgs} args - Arguments to update one PaymentTerm.
+     * @example
+     * // Update one PaymentTerm
+     * const paymentTerm = await prisma.paymentTerm.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PaymentTermUpdateArgs>(args: SelectSubset<T, PaymentTermUpdateArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PaymentTerms.
+     * @param {PaymentTermDeleteManyArgs} args - Arguments to filter PaymentTerms to delete.
+     * @example
+     * // Delete a few PaymentTerms
+     * const { count } = await prisma.paymentTerm.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PaymentTermDeleteManyArgs>(args?: SelectSubset<T, PaymentTermDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PaymentTerms.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentTermUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PaymentTerms
+     * const paymentTerm = await prisma.paymentTerm.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PaymentTermUpdateManyArgs>(args: SelectSubset<T, PaymentTermUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PaymentTerms and returns the data updated in the database.
+     * @param {PaymentTermUpdateManyAndReturnArgs} args - Arguments to update many PaymentTerms.
+     * @example
+     * // Update many PaymentTerms
+     * const paymentTerm = await prisma.paymentTerm.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PaymentTerms and only return the `id`
+     * const paymentTermWithIdOnly = await prisma.paymentTerm.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PaymentTermUpdateManyAndReturnArgs>(args: SelectSubset<T, PaymentTermUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PaymentTerm.
+     * @param {PaymentTermUpsertArgs} args - Arguments to update or create a PaymentTerm.
+     * @example
+     * // Update or create a PaymentTerm
+     * const paymentTerm = await prisma.paymentTerm.upsert({
+     *   create: {
+     *     // ... data to create a PaymentTerm
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PaymentTerm we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PaymentTermUpsertArgs>(args: SelectSubset<T, PaymentTermUpsertArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PaymentTerms.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentTermCountArgs} args - Arguments to filter PaymentTerms to count.
+     * @example
+     * // Count the number of PaymentTerms
+     * const count = await prisma.paymentTerm.count({
+     *   where: {
+     *     // ... the filter for the PaymentTerms we want to count
+     *   }
+     * })
+    **/
+    count<T extends PaymentTermCountArgs>(
+      args?: Subset<T, PaymentTermCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PaymentTermCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PaymentTerm.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentTermAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PaymentTermAggregateArgs>(args: Subset<T, PaymentTermAggregateArgs>): Prisma.PrismaPromise<GetPaymentTermAggregateType<T>>
+
+    /**
+     * Group by PaymentTerm.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentTermGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PaymentTermGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PaymentTermGroupByArgs['orderBy'] }
+        : { orderBy?: PaymentTermGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PaymentTermGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPaymentTermGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PaymentTerm model
+   */
+  readonly fields: PaymentTermFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PaymentTerm.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PaymentTermClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PaymentTerm model
+   */
+  interface PaymentTermFieldRefs {
+    readonly id: FieldRef<"PaymentTerm", 'String'>
+    readonly tenant_id: FieldRef<"PaymentTerm", 'String'>
+    readonly code: FieldRef<"PaymentTerm", 'String'>
+    readonly libelle_fr: FieldRef<"PaymentTerm", 'String'>
+    readonly libelle_ar: FieldRef<"PaymentTerm", 'String'>
+    readonly mode_reglement: FieldRef<"PaymentTerm", 'PaymentMethod'>
+    readonly base_calcul_echeance: FieldRef<"PaymentTerm", 'DueDateBase'>
+    readonly nb_jours: FieldRef<"PaymentTerm", 'Int'>
+    readonly fin_de_mois: FieldRef<"PaymentTerm", 'Boolean'>
+    readonly nb_echeances: FieldRef<"PaymentTerm", 'Int'>
+    readonly tranches_json: FieldRef<"PaymentTerm", 'Json'>
+    readonly taux_rs_defaut: FieldRef<"PaymentTerm", 'Decimal'>
+    readonly statut: FieldRef<"PaymentTerm", 'ActiveStatus'>
+    readonly created_at: FieldRef<"PaymentTerm", 'DateTime'>
+    readonly created_by: FieldRef<"PaymentTerm", 'String'>
+    readonly updated_at: FieldRef<"PaymentTerm", 'DateTime'>
+    readonly updated_by: FieldRef<"PaymentTerm", 'String'>
+    readonly version_lock: FieldRef<"PaymentTerm", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PaymentTerm findUnique
+   */
+  export type PaymentTermFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Filter, which PaymentTerm to fetch.
+     */
+    where: PaymentTermWhereUniqueInput
+  }
+
+  /**
+   * PaymentTerm findUniqueOrThrow
+   */
+  export type PaymentTermFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Filter, which PaymentTerm to fetch.
+     */
+    where: PaymentTermWhereUniqueInput
+  }
+
+  /**
+   * PaymentTerm findFirst
+   */
+  export type PaymentTermFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Filter, which PaymentTerm to fetch.
+     */
+    where?: PaymentTermWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentTerms to fetch.
+     */
+    orderBy?: PaymentTermOrderByWithRelationInput | PaymentTermOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PaymentTerms.
+     */
+    cursor?: PaymentTermWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentTerms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentTerms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PaymentTerms.
+     */
+    distinct?: PaymentTermScalarFieldEnum | PaymentTermScalarFieldEnum[]
+  }
+
+  /**
+   * PaymentTerm findFirstOrThrow
+   */
+  export type PaymentTermFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Filter, which PaymentTerm to fetch.
+     */
+    where?: PaymentTermWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentTerms to fetch.
+     */
+    orderBy?: PaymentTermOrderByWithRelationInput | PaymentTermOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PaymentTerms.
+     */
+    cursor?: PaymentTermWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentTerms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentTerms.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PaymentTerms.
+     */
+    distinct?: PaymentTermScalarFieldEnum | PaymentTermScalarFieldEnum[]
+  }
+
+  /**
+   * PaymentTerm findMany
+   */
+  export type PaymentTermFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Filter, which PaymentTerms to fetch.
+     */
+    where?: PaymentTermWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentTerms to fetch.
+     */
+    orderBy?: PaymentTermOrderByWithRelationInput | PaymentTermOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PaymentTerms.
+     */
+    cursor?: PaymentTermWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentTerms from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentTerms.
+     */
+    skip?: number
+    distinct?: PaymentTermScalarFieldEnum | PaymentTermScalarFieldEnum[]
+  }
+
+  /**
+   * PaymentTerm create
+   */
+  export type PaymentTermCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * The data needed to create a PaymentTerm.
+     */
+    data: XOR<PaymentTermCreateInput, PaymentTermUncheckedCreateInput>
+  }
+
+  /**
+   * PaymentTerm createMany
+   */
+  export type PaymentTermCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PaymentTerms.
+     */
+    data: PaymentTermCreateManyInput | PaymentTermCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PaymentTerm createManyAndReturn
+   */
+  export type PaymentTermCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * The data used to create many PaymentTerms.
+     */
+    data: PaymentTermCreateManyInput | PaymentTermCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PaymentTerm update
+   */
+  export type PaymentTermUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * The data needed to update a PaymentTerm.
+     */
+    data: XOR<PaymentTermUpdateInput, PaymentTermUncheckedUpdateInput>
+    /**
+     * Choose, which PaymentTerm to update.
+     */
+    where: PaymentTermWhereUniqueInput
+  }
+
+  /**
+   * PaymentTerm updateMany
+   */
+  export type PaymentTermUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PaymentTerms.
+     */
+    data: XOR<PaymentTermUpdateManyMutationInput, PaymentTermUncheckedUpdateManyInput>
+    /**
+     * Filter which PaymentTerms to update
+     */
+    where?: PaymentTermWhereInput
+    /**
+     * Limit how many PaymentTerms to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PaymentTerm updateManyAndReturn
+   */
+  export type PaymentTermUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * The data used to update PaymentTerms.
+     */
+    data: XOR<PaymentTermUpdateManyMutationInput, PaymentTermUncheckedUpdateManyInput>
+    /**
+     * Filter which PaymentTerms to update
+     */
+    where?: PaymentTermWhereInput
+    /**
+     * Limit how many PaymentTerms to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PaymentTerm upsert
+   */
+  export type PaymentTermUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * The filter to search for the PaymentTerm to update in case it exists.
+     */
+    where: PaymentTermWhereUniqueInput
+    /**
+     * In case the PaymentTerm found by the `where` argument doesn't exist, create a new PaymentTerm with this data.
+     */
+    create: XOR<PaymentTermCreateInput, PaymentTermUncheckedCreateInput>
+    /**
+     * In case the PaymentTerm was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PaymentTermUpdateInput, PaymentTermUncheckedUpdateInput>
+  }
+
+  /**
+   * PaymentTerm delete
+   */
+  export type PaymentTermDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Filter which PaymentTerm to delete.
+     */
+    where: PaymentTermWhereUniqueInput
+  }
+
+  /**
+   * PaymentTerm deleteMany
+   */
+  export type PaymentTermDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PaymentTerms to delete
+     */
+    where?: PaymentTermWhereInput
+    /**
+     * Limit how many PaymentTerms to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PaymentTerm without action
+   */
+  export type PaymentTermDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ReasonAction
+   */
+
+  export type AggregateReasonAction = {
+    _count: ReasonActionCountAggregateOutputType | null
+    _avg: ReasonActionAvgAggregateOutputType | null
+    _sum: ReasonActionSumAggregateOutputType | null
+    _min: ReasonActionMinAggregateOutputType | null
+    _max: ReasonActionMaxAggregateOutputType | null
+  }
+
+  export type ReasonActionAvgAggregateOutputType = {
+    delai_apres_echeance_j: number | null
+    ordre_escalade: number | null
+    version_lock: number | null
+  }
+
+  export type ReasonActionSumAggregateOutputType = {
+    delai_apres_echeance_j: number | null
+    ordre_escalade: number | null
+    version_lock: number | null
+  }
+
+  export type ReasonActionMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    categorie_usage: $Enums.ReasonUsageCategory | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    mode_declenchement: $Enums.TriggerMode | null
+    delai_apres_echeance_j: number | null
+    ordre_escalade: number | null
+    modele_message_code: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type ReasonActionMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    categorie_usage: $Enums.ReasonUsageCategory | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    mode_declenchement: $Enums.TriggerMode | null
+    delai_apres_echeance_j: number | null
+    ordre_escalade: number | null
+    modele_message_code: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type ReasonActionCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    categorie_usage: number
+    libelle_fr: number
+    libelle_ar: number
+    mode_declenchement: number
+    delai_apres_echeance_j: number
+    ordre_escalade: number
+    modele_message_code: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type ReasonActionAvgAggregateInputType = {
+    delai_apres_echeance_j?: true
+    ordre_escalade?: true
+    version_lock?: true
+  }
+
+  export type ReasonActionSumAggregateInputType = {
+    delai_apres_echeance_j?: true
+    ordre_escalade?: true
+    version_lock?: true
+  }
+
+  export type ReasonActionMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    categorie_usage?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    mode_declenchement?: true
+    delai_apres_echeance_j?: true
+    ordre_escalade?: true
+    modele_message_code?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type ReasonActionMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    categorie_usage?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    mode_declenchement?: true
+    delai_apres_echeance_j?: true
+    ordre_escalade?: true
+    modele_message_code?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type ReasonActionCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    categorie_usage?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    mode_declenchement?: true
+    delai_apres_echeance_j?: true
+    ordre_escalade?: true
+    modele_message_code?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type ReasonActionAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReasonAction to aggregate.
+     */
+    where?: ReasonActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReasonActions to fetch.
+     */
+    orderBy?: ReasonActionOrderByWithRelationInput | ReasonActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ReasonActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReasonActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReasonActions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ReasonActions
+    **/
+    _count?: true | ReasonActionCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: ReasonActionAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: ReasonActionSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ReasonActionMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ReasonActionMaxAggregateInputType
+  }
+
+  export type GetReasonActionAggregateType<T extends ReasonActionAggregateArgs> = {
+        [P in keyof T & keyof AggregateReasonAction]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateReasonAction[P]>
+      : GetScalarType<T[P], AggregateReasonAction[P]>
+  }
+
+
+
+
+  export type ReasonActionGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ReasonActionWhereInput
+    orderBy?: ReasonActionOrderByWithAggregationInput | ReasonActionOrderByWithAggregationInput[]
+    by: ReasonActionScalarFieldEnum[] | ReasonActionScalarFieldEnum
+    having?: ReasonActionScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ReasonActionCountAggregateInputType | true
+    _avg?: ReasonActionAvgAggregateInputType
+    _sum?: ReasonActionSumAggregateInputType
+    _min?: ReasonActionMinAggregateInputType
+    _max?: ReasonActionMaxAggregateInputType
+  }
+
+  export type ReasonActionGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    categorie_usage: $Enums.ReasonUsageCategory
+    libelle_fr: string
+    libelle_ar: string | null
+    mode_declenchement: $Enums.TriggerMode
+    delai_apres_echeance_j: number | null
+    ordre_escalade: number | null
+    modele_message_code: string | null
+    statut: $Enums.ActiveStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: ReasonActionCountAggregateOutputType | null
+    _avg: ReasonActionAvgAggregateOutputType | null
+    _sum: ReasonActionSumAggregateOutputType | null
+    _min: ReasonActionMinAggregateOutputType | null
+    _max: ReasonActionMaxAggregateOutputType | null
+  }
+
+  type GetReasonActionGroupByPayload<T extends ReasonActionGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ReasonActionGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ReasonActionGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ReasonActionGroupByOutputType[P]>
+            : GetScalarType<T[P], ReasonActionGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ReasonActionSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    categorie_usage?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    mode_declenchement?: boolean
+    delai_apres_echeance_j?: boolean
+    ordre_escalade?: boolean
+    modele_message_code?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["reasonAction"]>
+
+  export type ReasonActionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    categorie_usage?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    mode_declenchement?: boolean
+    delai_apres_echeance_j?: boolean
+    ordre_escalade?: boolean
+    modele_message_code?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["reasonAction"]>
+
+  export type ReasonActionSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    categorie_usage?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    mode_declenchement?: boolean
+    delai_apres_echeance_j?: boolean
+    ordre_escalade?: boolean
+    modele_message_code?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["reasonAction"]>
+
+  export type ReasonActionSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    categorie_usage?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    mode_declenchement?: boolean
+    delai_apres_echeance_j?: boolean
+    ordre_escalade?: boolean
+    modele_message_code?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type ReasonActionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "categorie_usage" | "libelle_fr" | "libelle_ar" | "mode_declenchement" | "delai_apres_echeance_j" | "ordre_escalade" | "modele_message_code" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["reasonAction"]>
+
+  export type $ReasonActionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ReasonAction"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      categorie_usage: $Enums.ReasonUsageCategory
+      libelle_fr: string
+      libelle_ar: string | null
+      mode_declenchement: $Enums.TriggerMode
+      delai_apres_echeance_j: number | null
+      ordre_escalade: number | null
+      modele_message_code: string | null
+      statut: $Enums.ActiveStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["reasonAction"]>
+    composites: {}
+  }
+
+  type ReasonActionGetPayload<S extends boolean | null | undefined | ReasonActionDefaultArgs> = $Result.GetResult<Prisma.$ReasonActionPayload, S>
+
+  type ReasonActionCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ReasonActionFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ReasonActionCountAggregateInputType | true
+    }
+
+  export interface ReasonActionDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ReasonAction'], meta: { name: 'ReasonAction' } }
+    /**
+     * Find zero or one ReasonAction that matches the filter.
+     * @param {ReasonActionFindUniqueArgs} args - Arguments to find a ReasonAction
+     * @example
+     * // Get one ReasonAction
+     * const reasonAction = await prisma.reasonAction.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ReasonActionFindUniqueArgs>(args: SelectSubset<T, ReasonActionFindUniqueArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ReasonAction that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ReasonActionFindUniqueOrThrowArgs} args - Arguments to find a ReasonAction
+     * @example
+     * // Get one ReasonAction
+     * const reasonAction = await prisma.reasonAction.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ReasonActionFindUniqueOrThrowArgs>(args: SelectSubset<T, ReasonActionFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReasonAction that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReasonActionFindFirstArgs} args - Arguments to find a ReasonAction
+     * @example
+     * // Get one ReasonAction
+     * const reasonAction = await prisma.reasonAction.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ReasonActionFindFirstArgs>(args?: SelectSubset<T, ReasonActionFindFirstArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ReasonAction that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReasonActionFindFirstOrThrowArgs} args - Arguments to find a ReasonAction
+     * @example
+     * // Get one ReasonAction
+     * const reasonAction = await prisma.reasonAction.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ReasonActionFindFirstOrThrowArgs>(args?: SelectSubset<T, ReasonActionFindFirstOrThrowArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ReasonActions that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReasonActionFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ReasonActions
+     * const reasonActions = await prisma.reasonAction.findMany()
+     * 
+     * // Get first 10 ReasonActions
+     * const reasonActions = await prisma.reasonAction.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const reasonActionWithIdOnly = await prisma.reasonAction.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ReasonActionFindManyArgs>(args?: SelectSubset<T, ReasonActionFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ReasonAction.
+     * @param {ReasonActionCreateArgs} args - Arguments to create a ReasonAction.
+     * @example
+     * // Create one ReasonAction
+     * const ReasonAction = await prisma.reasonAction.create({
+     *   data: {
+     *     // ... data to create a ReasonAction
+     *   }
+     * })
+     * 
+     */
+    create<T extends ReasonActionCreateArgs>(args: SelectSubset<T, ReasonActionCreateArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ReasonActions.
+     * @param {ReasonActionCreateManyArgs} args - Arguments to create many ReasonActions.
+     * @example
+     * // Create many ReasonActions
+     * const reasonAction = await prisma.reasonAction.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ReasonActionCreateManyArgs>(args?: SelectSubset<T, ReasonActionCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ReasonActions and returns the data saved in the database.
+     * @param {ReasonActionCreateManyAndReturnArgs} args - Arguments to create many ReasonActions.
+     * @example
+     * // Create many ReasonActions
+     * const reasonAction = await prisma.reasonAction.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ReasonActions and only return the `id`
+     * const reasonActionWithIdOnly = await prisma.reasonAction.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ReasonActionCreateManyAndReturnArgs>(args?: SelectSubset<T, ReasonActionCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ReasonAction.
+     * @param {ReasonActionDeleteArgs} args - Arguments to delete one ReasonAction.
+     * @example
+     * // Delete one ReasonAction
+     * const ReasonAction = await prisma.reasonAction.delete({
+     *   where: {
+     *     // ... filter to delete one ReasonAction
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ReasonActionDeleteArgs>(args: SelectSubset<T, ReasonActionDeleteArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ReasonAction.
+     * @param {ReasonActionUpdateArgs} args - Arguments to update one ReasonAction.
+     * @example
+     * // Update one ReasonAction
+     * const reasonAction = await prisma.reasonAction.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ReasonActionUpdateArgs>(args: SelectSubset<T, ReasonActionUpdateArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ReasonActions.
+     * @param {ReasonActionDeleteManyArgs} args - Arguments to filter ReasonActions to delete.
+     * @example
+     * // Delete a few ReasonActions
+     * const { count } = await prisma.reasonAction.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ReasonActionDeleteManyArgs>(args?: SelectSubset<T, ReasonActionDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReasonActions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReasonActionUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ReasonActions
+     * const reasonAction = await prisma.reasonAction.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ReasonActionUpdateManyArgs>(args: SelectSubset<T, ReasonActionUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ReasonActions and returns the data updated in the database.
+     * @param {ReasonActionUpdateManyAndReturnArgs} args - Arguments to update many ReasonActions.
+     * @example
+     * // Update many ReasonActions
+     * const reasonAction = await prisma.reasonAction.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ReasonActions and only return the `id`
+     * const reasonActionWithIdOnly = await prisma.reasonAction.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ReasonActionUpdateManyAndReturnArgs>(args: SelectSubset<T, ReasonActionUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ReasonAction.
+     * @param {ReasonActionUpsertArgs} args - Arguments to update or create a ReasonAction.
+     * @example
+     * // Update or create a ReasonAction
+     * const reasonAction = await prisma.reasonAction.upsert({
+     *   create: {
+     *     // ... data to create a ReasonAction
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ReasonAction we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ReasonActionUpsertArgs>(args: SelectSubset<T, ReasonActionUpsertArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ReasonActions.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReasonActionCountArgs} args - Arguments to filter ReasonActions to count.
+     * @example
+     * // Count the number of ReasonActions
+     * const count = await prisma.reasonAction.count({
+     *   where: {
+     *     // ... the filter for the ReasonActions we want to count
+     *   }
+     * })
+    **/
+    count<T extends ReasonActionCountArgs>(
+      args?: Subset<T, ReasonActionCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ReasonActionCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ReasonAction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReasonActionAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ReasonActionAggregateArgs>(args: Subset<T, ReasonActionAggregateArgs>): Prisma.PrismaPromise<GetReasonActionAggregateType<T>>
+
+    /**
+     * Group by ReasonAction.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ReasonActionGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ReasonActionGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ReasonActionGroupByArgs['orderBy'] }
+        : { orderBy?: ReasonActionGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ReasonActionGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetReasonActionGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ReasonAction model
+   */
+  readonly fields: ReasonActionFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ReasonAction.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ReasonActionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ReasonAction model
+   */
+  interface ReasonActionFieldRefs {
+    readonly id: FieldRef<"ReasonAction", 'String'>
+    readonly tenant_id: FieldRef<"ReasonAction", 'String'>
+    readonly code: FieldRef<"ReasonAction", 'String'>
+    readonly categorie_usage: FieldRef<"ReasonAction", 'ReasonUsageCategory'>
+    readonly libelle_fr: FieldRef<"ReasonAction", 'String'>
+    readonly libelle_ar: FieldRef<"ReasonAction", 'String'>
+    readonly mode_declenchement: FieldRef<"ReasonAction", 'TriggerMode'>
+    readonly delai_apres_echeance_j: FieldRef<"ReasonAction", 'Int'>
+    readonly ordre_escalade: FieldRef<"ReasonAction", 'Int'>
+    readonly modele_message_code: FieldRef<"ReasonAction", 'String'>
+    readonly statut: FieldRef<"ReasonAction", 'ActiveStatus'>
+    readonly created_at: FieldRef<"ReasonAction", 'DateTime'>
+    readonly created_by: FieldRef<"ReasonAction", 'String'>
+    readonly updated_at: FieldRef<"ReasonAction", 'DateTime'>
+    readonly updated_by: FieldRef<"ReasonAction", 'String'>
+    readonly version_lock: FieldRef<"ReasonAction", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ReasonAction findUnique
+   */
+  export type ReasonActionFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Filter, which ReasonAction to fetch.
+     */
+    where: ReasonActionWhereUniqueInput
+  }
+
+  /**
+   * ReasonAction findUniqueOrThrow
+   */
+  export type ReasonActionFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Filter, which ReasonAction to fetch.
+     */
+    where: ReasonActionWhereUniqueInput
+  }
+
+  /**
+   * ReasonAction findFirst
+   */
+  export type ReasonActionFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Filter, which ReasonAction to fetch.
+     */
+    where?: ReasonActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReasonActions to fetch.
+     */
+    orderBy?: ReasonActionOrderByWithRelationInput | ReasonActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReasonActions.
+     */
+    cursor?: ReasonActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReasonActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReasonActions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReasonActions.
+     */
+    distinct?: ReasonActionScalarFieldEnum | ReasonActionScalarFieldEnum[]
+  }
+
+  /**
+   * ReasonAction findFirstOrThrow
+   */
+  export type ReasonActionFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Filter, which ReasonAction to fetch.
+     */
+    where?: ReasonActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReasonActions to fetch.
+     */
+    orderBy?: ReasonActionOrderByWithRelationInput | ReasonActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ReasonActions.
+     */
+    cursor?: ReasonActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReasonActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReasonActions.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ReasonActions.
+     */
+    distinct?: ReasonActionScalarFieldEnum | ReasonActionScalarFieldEnum[]
+  }
+
+  /**
+   * ReasonAction findMany
+   */
+  export type ReasonActionFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Filter, which ReasonActions to fetch.
+     */
+    where?: ReasonActionWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ReasonActions to fetch.
+     */
+    orderBy?: ReasonActionOrderByWithRelationInput | ReasonActionOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ReasonActions.
+     */
+    cursor?: ReasonActionWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ReasonActions from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ReasonActions.
+     */
+    skip?: number
+    distinct?: ReasonActionScalarFieldEnum | ReasonActionScalarFieldEnum[]
+  }
+
+  /**
+   * ReasonAction create
+   */
+  export type ReasonActionCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * The data needed to create a ReasonAction.
+     */
+    data: XOR<ReasonActionCreateInput, ReasonActionUncheckedCreateInput>
+  }
+
+  /**
+   * ReasonAction createMany
+   */
+  export type ReasonActionCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ReasonActions.
+     */
+    data: ReasonActionCreateManyInput | ReasonActionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ReasonAction createManyAndReturn
+   */
+  export type ReasonActionCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * The data used to create many ReasonActions.
+     */
+    data: ReasonActionCreateManyInput | ReasonActionCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ReasonAction update
+   */
+  export type ReasonActionUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * The data needed to update a ReasonAction.
+     */
+    data: XOR<ReasonActionUpdateInput, ReasonActionUncheckedUpdateInput>
+    /**
+     * Choose, which ReasonAction to update.
+     */
+    where: ReasonActionWhereUniqueInput
+  }
+
+  /**
+   * ReasonAction updateMany
+   */
+  export type ReasonActionUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ReasonActions.
+     */
+    data: XOR<ReasonActionUpdateManyMutationInput, ReasonActionUncheckedUpdateManyInput>
+    /**
+     * Filter which ReasonActions to update
+     */
+    where?: ReasonActionWhereInput
+    /**
+     * Limit how many ReasonActions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReasonAction updateManyAndReturn
+   */
+  export type ReasonActionUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * The data used to update ReasonActions.
+     */
+    data: XOR<ReasonActionUpdateManyMutationInput, ReasonActionUncheckedUpdateManyInput>
+    /**
+     * Filter which ReasonActions to update
+     */
+    where?: ReasonActionWhereInput
+    /**
+     * Limit how many ReasonActions to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReasonAction upsert
+   */
+  export type ReasonActionUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * The filter to search for the ReasonAction to update in case it exists.
+     */
+    where: ReasonActionWhereUniqueInput
+    /**
+     * In case the ReasonAction found by the `where` argument doesn't exist, create a new ReasonAction with this data.
+     */
+    create: XOR<ReasonActionCreateInput, ReasonActionUncheckedCreateInput>
+    /**
+     * In case the ReasonAction was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ReasonActionUpdateInput, ReasonActionUncheckedUpdateInput>
+  }
+
+  /**
+   * ReasonAction delete
+   */
+  export type ReasonActionDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Filter which ReasonAction to delete.
+     */
+    where: ReasonActionWhereUniqueInput
+  }
+
+  /**
+   * ReasonAction deleteMany
+   */
+  export type ReasonActionDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ReasonActions to delete
+     */
+    where?: ReasonActionWhereInput
+    /**
+     * Limit how many ReasonActions to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ReasonAction without action
+   */
+  export type ReasonActionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -16147,6 +18770,52 @@ export namespace Prisma {
   export type PricingPeriodScalarFieldEnum = (typeof PricingPeriodScalarFieldEnum)[keyof typeof PricingPeriodScalarFieldEnum]
 
 
+  export const PaymentTermScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    libelle_fr: 'libelle_fr',
+    libelle_ar: 'libelle_ar',
+    mode_reglement: 'mode_reglement',
+    base_calcul_echeance: 'base_calcul_echeance',
+    nb_jours: 'nb_jours',
+    fin_de_mois: 'fin_de_mois',
+    nb_echeances: 'nb_echeances',
+    tranches_json: 'tranches_json',
+    taux_rs_defaut: 'taux_rs_defaut',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type PaymentTermScalarFieldEnum = (typeof PaymentTermScalarFieldEnum)[keyof typeof PaymentTermScalarFieldEnum]
+
+
+  export const ReasonActionScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    categorie_usage: 'categorie_usage',
+    libelle_fr: 'libelle_fr',
+    libelle_ar: 'libelle_ar',
+    mode_declenchement: 'mode_declenchement',
+    delai_apres_echeance_j: 'delai_apres_echeance_j',
+    ordre_escalade: 'ordre_escalade',
+    modele_message_code: 'modele_message_code',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type ReasonActionScalarFieldEnum = (typeof ReasonActionScalarFieldEnum)[keyof typeof ReasonActionScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -16308,6 +18977,62 @@ export namespace Prisma {
    * Reference to a field of type 'ArticleStatus[]'
    */
   export type ListEnumArticleStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ArticleStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentMethod'
+   */
+  export type EnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod'>
+    
+
+
+  /**
+   * Reference to a field of type 'PaymentMethod[]'
+   */
+  export type ListEnumPaymentMethodFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PaymentMethod[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'DueDateBase'
+   */
+  export type EnumDueDateBaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DueDateBase'>
+    
+
+
+  /**
+   * Reference to a field of type 'DueDateBase[]'
+   */
+  export type ListEnumDueDateBaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'DueDateBase[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReasonUsageCategory'
+   */
+  export type EnumReasonUsageCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReasonUsageCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'ReasonUsageCategory[]'
+   */
+  export type ListEnumReasonUsageCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'ReasonUsageCategory[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'TriggerMode'
+   */
+  export type EnumTriggerModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TriggerMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'TriggerMode[]'
+   */
+  export type ListEnumTriggerModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TriggerMode[]'>
     
 
 
@@ -17495,6 +20220,236 @@ export namespace Prisma {
     updated_at?: DateTimeWithAggregatesFilter<"PricingPeriod"> | Date | string
     updated_by?: UuidWithAggregatesFilter<"PricingPeriod"> | string
     version_lock?: IntWithAggregatesFilter<"PricingPeriod"> | number
+  }
+
+  export type PaymentTermWhereInput = {
+    AND?: PaymentTermWhereInput | PaymentTermWhereInput[]
+    OR?: PaymentTermWhereInput[]
+    NOT?: PaymentTermWhereInput | PaymentTermWhereInput[]
+    id?: UuidFilter<"PaymentTerm"> | string
+    tenant_id?: UuidFilter<"PaymentTerm"> | string
+    code?: StringFilter<"PaymentTerm"> | string
+    libelle_fr?: StringFilter<"PaymentTerm"> | string
+    libelle_ar?: StringNullableFilter<"PaymentTerm"> | string | null
+    mode_reglement?: EnumPaymentMethodFilter<"PaymentTerm"> | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFilter<"PaymentTerm"> | $Enums.DueDateBase
+    nb_jours?: IntFilter<"PaymentTerm"> | number
+    fin_de_mois?: BoolFilter<"PaymentTerm"> | boolean
+    nb_echeances?: IntFilter<"PaymentTerm"> | number
+    tranches_json?: JsonFilter<"PaymentTerm">
+    taux_rs_defaut?: DecimalFilter<"PaymentTerm"> | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFilter<"PaymentTerm"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"PaymentTerm"> | Date | string
+    created_by?: UuidFilter<"PaymentTerm"> | string
+    updated_at?: DateTimeFilter<"PaymentTerm"> | Date | string
+    updated_by?: UuidFilter<"PaymentTerm"> | string
+    version_lock?: IntFilter<"PaymentTerm"> | number
+  }
+
+  export type PaymentTermOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    mode_reglement?: SortOrder
+    base_calcul_echeance?: SortOrder
+    nb_jours?: SortOrder
+    fin_de_mois?: SortOrder
+    nb_echeances?: SortOrder
+    tranches_json?: SortOrder
+    taux_rs_defaut?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PaymentTermWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: PaymentTermTenant_idCodeCompoundUniqueInput
+    AND?: PaymentTermWhereInput | PaymentTermWhereInput[]
+    OR?: PaymentTermWhereInput[]
+    NOT?: PaymentTermWhereInput | PaymentTermWhereInput[]
+    tenant_id?: UuidFilter<"PaymentTerm"> | string
+    code?: StringFilter<"PaymentTerm"> | string
+    libelle_fr?: StringFilter<"PaymentTerm"> | string
+    libelle_ar?: StringNullableFilter<"PaymentTerm"> | string | null
+    mode_reglement?: EnumPaymentMethodFilter<"PaymentTerm"> | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFilter<"PaymentTerm"> | $Enums.DueDateBase
+    nb_jours?: IntFilter<"PaymentTerm"> | number
+    fin_de_mois?: BoolFilter<"PaymentTerm"> | boolean
+    nb_echeances?: IntFilter<"PaymentTerm"> | number
+    tranches_json?: JsonFilter<"PaymentTerm">
+    taux_rs_defaut?: DecimalFilter<"PaymentTerm"> | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFilter<"PaymentTerm"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"PaymentTerm"> | Date | string
+    created_by?: UuidFilter<"PaymentTerm"> | string
+    updated_at?: DateTimeFilter<"PaymentTerm"> | Date | string
+    updated_by?: UuidFilter<"PaymentTerm"> | string
+    version_lock?: IntFilter<"PaymentTerm"> | number
+  }, "id" | "tenant_id_code">
+
+  export type PaymentTermOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    mode_reglement?: SortOrder
+    base_calcul_echeance?: SortOrder
+    nb_jours?: SortOrder
+    fin_de_mois?: SortOrder
+    nb_echeances?: SortOrder
+    tranches_json?: SortOrder
+    taux_rs_defaut?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: PaymentTermCountOrderByAggregateInput
+    _avg?: PaymentTermAvgOrderByAggregateInput
+    _max?: PaymentTermMaxOrderByAggregateInput
+    _min?: PaymentTermMinOrderByAggregateInput
+    _sum?: PaymentTermSumOrderByAggregateInput
+  }
+
+  export type PaymentTermScalarWhereWithAggregatesInput = {
+    AND?: PaymentTermScalarWhereWithAggregatesInput | PaymentTermScalarWhereWithAggregatesInput[]
+    OR?: PaymentTermScalarWhereWithAggregatesInput[]
+    NOT?: PaymentTermScalarWhereWithAggregatesInput | PaymentTermScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"PaymentTerm"> | string
+    tenant_id?: UuidWithAggregatesFilter<"PaymentTerm"> | string
+    code?: StringWithAggregatesFilter<"PaymentTerm"> | string
+    libelle_fr?: StringWithAggregatesFilter<"PaymentTerm"> | string
+    libelle_ar?: StringNullableWithAggregatesFilter<"PaymentTerm"> | string | null
+    mode_reglement?: EnumPaymentMethodWithAggregatesFilter<"PaymentTerm"> | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseWithAggregatesFilter<"PaymentTerm"> | $Enums.DueDateBase
+    nb_jours?: IntWithAggregatesFilter<"PaymentTerm"> | number
+    fin_de_mois?: BoolWithAggregatesFilter<"PaymentTerm"> | boolean
+    nb_echeances?: IntWithAggregatesFilter<"PaymentTerm"> | number
+    tranches_json?: JsonWithAggregatesFilter<"PaymentTerm">
+    taux_rs_defaut?: DecimalWithAggregatesFilter<"PaymentTerm"> | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusWithAggregatesFilter<"PaymentTerm"> | $Enums.ActiveStatus
+    created_at?: DateTimeWithAggregatesFilter<"PaymentTerm"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"PaymentTerm"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"PaymentTerm"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"PaymentTerm"> | string
+    version_lock?: IntWithAggregatesFilter<"PaymentTerm"> | number
+  }
+
+  export type ReasonActionWhereInput = {
+    AND?: ReasonActionWhereInput | ReasonActionWhereInput[]
+    OR?: ReasonActionWhereInput[]
+    NOT?: ReasonActionWhereInput | ReasonActionWhereInput[]
+    id?: UuidFilter<"ReasonAction"> | string
+    tenant_id?: UuidFilter<"ReasonAction"> | string
+    code?: StringFilter<"ReasonAction"> | string
+    categorie_usage?: EnumReasonUsageCategoryFilter<"ReasonAction"> | $Enums.ReasonUsageCategory
+    libelle_fr?: StringFilter<"ReasonAction"> | string
+    libelle_ar?: StringNullableFilter<"ReasonAction"> | string | null
+    mode_declenchement?: EnumTriggerModeFilter<"ReasonAction"> | $Enums.TriggerMode
+    delai_apres_echeance_j?: IntNullableFilter<"ReasonAction"> | number | null
+    ordre_escalade?: IntNullableFilter<"ReasonAction"> | number | null
+    modele_message_code?: StringNullableFilter<"ReasonAction"> | string | null
+    statut?: EnumActiveStatusFilter<"ReasonAction"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"ReasonAction"> | Date | string
+    created_by?: UuidFilter<"ReasonAction"> | string
+    updated_at?: DateTimeFilter<"ReasonAction"> | Date | string
+    updated_by?: UuidFilter<"ReasonAction"> | string
+    version_lock?: IntFilter<"ReasonAction"> | number
+  }
+
+  export type ReasonActionOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    categorie_usage?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    mode_declenchement?: SortOrder
+    delai_apres_echeance_j?: SortOrderInput | SortOrder
+    ordre_escalade?: SortOrderInput | SortOrder
+    modele_message_code?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ReasonActionWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: ReasonActionTenant_idCodeCompoundUniqueInput
+    AND?: ReasonActionWhereInput | ReasonActionWhereInput[]
+    OR?: ReasonActionWhereInput[]
+    NOT?: ReasonActionWhereInput | ReasonActionWhereInput[]
+    tenant_id?: UuidFilter<"ReasonAction"> | string
+    code?: StringFilter<"ReasonAction"> | string
+    categorie_usage?: EnumReasonUsageCategoryFilter<"ReasonAction"> | $Enums.ReasonUsageCategory
+    libelle_fr?: StringFilter<"ReasonAction"> | string
+    libelle_ar?: StringNullableFilter<"ReasonAction"> | string | null
+    mode_declenchement?: EnumTriggerModeFilter<"ReasonAction"> | $Enums.TriggerMode
+    delai_apres_echeance_j?: IntNullableFilter<"ReasonAction"> | number | null
+    ordre_escalade?: IntNullableFilter<"ReasonAction"> | number | null
+    modele_message_code?: StringNullableFilter<"ReasonAction"> | string | null
+    statut?: EnumActiveStatusFilter<"ReasonAction"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"ReasonAction"> | Date | string
+    created_by?: UuidFilter<"ReasonAction"> | string
+    updated_at?: DateTimeFilter<"ReasonAction"> | Date | string
+    updated_by?: UuidFilter<"ReasonAction"> | string
+    version_lock?: IntFilter<"ReasonAction"> | number
+  }, "id" | "tenant_id_code">
+
+  export type ReasonActionOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    categorie_usage?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    mode_declenchement?: SortOrder
+    delai_apres_echeance_j?: SortOrderInput | SortOrder
+    ordre_escalade?: SortOrderInput | SortOrder
+    modele_message_code?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: ReasonActionCountOrderByAggregateInput
+    _avg?: ReasonActionAvgOrderByAggregateInput
+    _max?: ReasonActionMaxOrderByAggregateInput
+    _min?: ReasonActionMinOrderByAggregateInput
+    _sum?: ReasonActionSumOrderByAggregateInput
+  }
+
+  export type ReasonActionScalarWhereWithAggregatesInput = {
+    AND?: ReasonActionScalarWhereWithAggregatesInput | ReasonActionScalarWhereWithAggregatesInput[]
+    OR?: ReasonActionScalarWhereWithAggregatesInput[]
+    NOT?: ReasonActionScalarWhereWithAggregatesInput | ReasonActionScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"ReasonAction"> | string
+    tenant_id?: UuidWithAggregatesFilter<"ReasonAction"> | string
+    code?: StringWithAggregatesFilter<"ReasonAction"> | string
+    categorie_usage?: EnumReasonUsageCategoryWithAggregatesFilter<"ReasonAction"> | $Enums.ReasonUsageCategory
+    libelle_fr?: StringWithAggregatesFilter<"ReasonAction"> | string
+    libelle_ar?: StringNullableWithAggregatesFilter<"ReasonAction"> | string | null
+    mode_declenchement?: EnumTriggerModeWithAggregatesFilter<"ReasonAction"> | $Enums.TriggerMode
+    delai_apres_echeance_j?: IntNullableWithAggregatesFilter<"ReasonAction"> | number | null
+    ordre_escalade?: IntNullableWithAggregatesFilter<"ReasonAction"> | number | null
+    modele_message_code?: StringNullableWithAggregatesFilter<"ReasonAction"> | string | null
+    statut?: EnumActiveStatusWithAggregatesFilter<"ReasonAction"> | $Enums.ActiveStatus
+    created_at?: DateTimeWithAggregatesFilter<"ReasonAction"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"ReasonAction"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"ReasonAction"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"ReasonAction"> | string
+    version_lock?: IntWithAggregatesFilter<"ReasonAction"> | number
   }
 
   export type GeneralParameterCreateInput = {
@@ -18811,6 +21766,286 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
   }
 
+  export type PaymentTermCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_reglement: $Enums.PaymentMethod
+    base_calcul_echeance: $Enums.DueDateBase
+    nb_jours: number
+    fin_de_mois?: boolean
+    nb_echeances: number
+    tranches_json: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: Decimal | DecimalJsLike | number | string
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PaymentTermUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_reglement: $Enums.PaymentMethod
+    base_calcul_echeance: $Enums.DueDateBase
+    nb_jours: number
+    fin_de_mois?: boolean
+    nb_echeances: number
+    tranches_json: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: Decimal | DecimalJsLike | number | string
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PaymentTermUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFieldUpdateOperationsInput | $Enums.DueDateBase
+    nb_jours?: IntFieldUpdateOperationsInput | number
+    fin_de_mois?: BoolFieldUpdateOperationsInput | boolean
+    nb_echeances?: IntFieldUpdateOperationsInput | number
+    tranches_json?: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PaymentTermUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFieldUpdateOperationsInput | $Enums.DueDateBase
+    nb_jours?: IntFieldUpdateOperationsInput | number
+    fin_de_mois?: BoolFieldUpdateOperationsInput | boolean
+    nb_echeances?: IntFieldUpdateOperationsInput | number
+    tranches_json?: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PaymentTermCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_reglement: $Enums.PaymentMethod
+    base_calcul_echeance: $Enums.DueDateBase
+    nb_jours: number
+    fin_de_mois?: boolean
+    nb_echeances: number
+    tranches_json: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: Decimal | DecimalJsLike | number | string
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PaymentTermUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFieldUpdateOperationsInput | $Enums.DueDateBase
+    nb_jours?: IntFieldUpdateOperationsInput | number
+    fin_de_mois?: BoolFieldUpdateOperationsInput | boolean
+    nb_echeances?: IntFieldUpdateOperationsInput | number
+    tranches_json?: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PaymentTermUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFieldUpdateOperationsInput | $Enums.DueDateBase
+    nb_jours?: IntFieldUpdateOperationsInput | number
+    fin_de_mois?: BoolFieldUpdateOperationsInput | boolean
+    nb_echeances?: IntFieldUpdateOperationsInput | number
+    tranches_json?: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ReasonActionCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    categorie_usage: $Enums.ReasonUsageCategory
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_declenchement?: $Enums.TriggerMode
+    delai_apres_echeance_j?: number | null
+    ordre_escalade?: number | null
+    modele_message_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ReasonActionUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    categorie_usage: $Enums.ReasonUsageCategory
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_declenchement?: $Enums.TriggerMode
+    delai_apres_echeance_j?: number | null
+    ordre_escalade?: number | null
+    modele_message_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ReasonActionUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    categorie_usage?: EnumReasonUsageCategoryFieldUpdateOperationsInput | $Enums.ReasonUsageCategory
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_declenchement?: EnumTriggerModeFieldUpdateOperationsInput | $Enums.TriggerMode
+    delai_apres_echeance_j?: NullableIntFieldUpdateOperationsInput | number | null
+    ordre_escalade?: NullableIntFieldUpdateOperationsInput | number | null
+    modele_message_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ReasonActionUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    categorie_usage?: EnumReasonUsageCategoryFieldUpdateOperationsInput | $Enums.ReasonUsageCategory
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_declenchement?: EnumTriggerModeFieldUpdateOperationsInput | $Enums.TriggerMode
+    delai_apres_echeance_j?: NullableIntFieldUpdateOperationsInput | number | null
+    ordre_escalade?: NullableIntFieldUpdateOperationsInput | number | null
+    modele_message_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ReasonActionCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    categorie_usage: $Enums.ReasonUsageCategory
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_declenchement?: $Enums.TriggerMode
+    delai_apres_echeance_j?: number | null
+    ordre_escalade?: number | null
+    modele_message_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ReasonActionUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    categorie_usage?: EnumReasonUsageCategoryFieldUpdateOperationsInput | $Enums.ReasonUsageCategory
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_declenchement?: EnumTriggerModeFieldUpdateOperationsInput | $Enums.TriggerMode
+    delai_apres_echeance_j?: NullableIntFieldUpdateOperationsInput | number | null
+    ordre_escalade?: NullableIntFieldUpdateOperationsInput | number | null
+    modele_message_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ReasonActionUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    categorie_usage?: EnumReasonUsageCategoryFieldUpdateOperationsInput | $Enums.ReasonUsageCategory
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_declenchement?: EnumTriggerModeFieldUpdateOperationsInput | $Enums.TriggerMode
+    delai_apres_echeance_j?: NullableIntFieldUpdateOperationsInput | number | null
+    ordre_escalade?: NullableIntFieldUpdateOperationsInput | number | null
+    modele_message_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
   export type UuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -19985,6 +23220,255 @@ export namespace Prisma {
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
+  export type EnumPaymentMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodFilter<$PrismaModel> | $Enums.PaymentMethod
+  }
+
+  export type EnumDueDateBaseFilter<$PrismaModel = never> = {
+    equals?: $Enums.DueDateBase | EnumDueDateBaseFieldRefInput<$PrismaModel>
+    in?: $Enums.DueDateBase[] | ListEnumDueDateBaseFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DueDateBase[] | ListEnumDueDateBaseFieldRefInput<$PrismaModel>
+    not?: NestedEnumDueDateBaseFilter<$PrismaModel> | $Enums.DueDateBase
+  }
+
+  export type PaymentTermTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type PaymentTermCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    mode_reglement?: SortOrder
+    base_calcul_echeance?: SortOrder
+    nb_jours?: SortOrder
+    fin_de_mois?: SortOrder
+    nb_echeances?: SortOrder
+    tranches_json?: SortOrder
+    taux_rs_defaut?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PaymentTermAvgOrderByAggregateInput = {
+    nb_jours?: SortOrder
+    nb_echeances?: SortOrder
+    taux_rs_defaut?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PaymentTermMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    mode_reglement?: SortOrder
+    base_calcul_echeance?: SortOrder
+    nb_jours?: SortOrder
+    fin_de_mois?: SortOrder
+    nb_echeances?: SortOrder
+    taux_rs_defaut?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PaymentTermMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    mode_reglement?: SortOrder
+    base_calcul_echeance?: SortOrder
+    nb_jours?: SortOrder
+    fin_de_mois?: SortOrder
+    nb_echeances?: SortOrder
+    taux_rs_defaut?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PaymentTermSumOrderByAggregateInput = {
+    nb_jours?: SortOrder
+    nb_echeances?: SortOrder
+    taux_rs_defaut?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type EnumPaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.PaymentMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentMethodFilter<$PrismaModel>
+    _max?: NestedEnumPaymentMethodFilter<$PrismaModel>
+  }
+
+  export type EnumDueDateBaseWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.DueDateBase | EnumDueDateBaseFieldRefInput<$PrismaModel>
+    in?: $Enums.DueDateBase[] | ListEnumDueDateBaseFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DueDateBase[] | ListEnumDueDateBaseFieldRefInput<$PrismaModel>
+    not?: NestedEnumDueDateBaseWithAggregatesFilter<$PrismaModel> | $Enums.DueDateBase
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDueDateBaseFilter<$PrismaModel>
+    _max?: NestedEnumDueDateBaseFilter<$PrismaModel>
+  }
+
+  export type EnumReasonUsageCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReasonUsageCategory | EnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ReasonUsageCategory[] | ListEnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReasonUsageCategory[] | ListEnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumReasonUsageCategoryFilter<$PrismaModel> | $Enums.ReasonUsageCategory
+  }
+
+  export type EnumTriggerModeFilter<$PrismaModel = never> = {
+    equals?: $Enums.TriggerMode | EnumTriggerModeFieldRefInput<$PrismaModel>
+    in?: $Enums.TriggerMode[] | ListEnumTriggerModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TriggerMode[] | ListEnumTriggerModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTriggerModeFilter<$PrismaModel> | $Enums.TriggerMode
+  }
+
+  export type IntNullableFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableFilter<$PrismaModel> | number | null
+  }
+
+  export type ReasonActionTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type ReasonActionCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    categorie_usage?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    mode_declenchement?: SortOrder
+    delai_apres_echeance_j?: SortOrder
+    ordre_escalade?: SortOrder
+    modele_message_code?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ReasonActionAvgOrderByAggregateInput = {
+    delai_apres_echeance_j?: SortOrder
+    ordre_escalade?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ReasonActionMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    categorie_usage?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    mode_declenchement?: SortOrder
+    delai_apres_echeance_j?: SortOrder
+    ordre_escalade?: SortOrder
+    modele_message_code?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ReasonActionMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    categorie_usage?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    mode_declenchement?: SortOrder
+    delai_apres_echeance_j?: SortOrder
+    ordre_escalade?: SortOrder
+    modele_message_code?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type ReasonActionSumOrderByAggregateInput = {
+    delai_apres_echeance_j?: SortOrder
+    ordre_escalade?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type EnumReasonUsageCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReasonUsageCategory | EnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ReasonUsageCategory[] | ListEnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReasonUsageCategory[] | ListEnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumReasonUsageCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ReasonUsageCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReasonUsageCategoryFilter<$PrismaModel>
+    _max?: NestedEnumReasonUsageCategoryFilter<$PrismaModel>
+  }
+
+  export type EnumTriggerModeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TriggerMode | EnumTriggerModeFieldRefInput<$PrismaModel>
+    in?: $Enums.TriggerMode[] | ListEnumTriggerModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TriggerMode[] | ListEnumTriggerModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTriggerModeWithAggregatesFilter<$PrismaModel> | $Enums.TriggerMode
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTriggerModeFilter<$PrismaModel>
+    _max?: NestedEnumTriggerModeFilter<$PrismaModel>
+  }
+
+  export type IntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -21057,6 +24541,30 @@ export namespace Prisma {
     update?: XOR<XOR<VatRateUpdateToOneWithWhereWithoutPricing_periodsInput, VatRateUpdateWithoutPricing_periodsInput>, VatRateUncheckedUpdateWithoutPricing_periodsInput>
   }
 
+  export type EnumPaymentMethodFieldUpdateOperationsInput = {
+    set?: $Enums.PaymentMethod
+  }
+
+  export type EnumDueDateBaseFieldUpdateOperationsInput = {
+    set?: $Enums.DueDateBase
+  }
+
+  export type EnumReasonUsageCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.ReasonUsageCategory
+  }
+
+  export type EnumTriggerModeFieldUpdateOperationsInput = {
+    set?: $Enums.TriggerMode
+  }
+
+  export type NullableIntFieldUpdateOperationsInput = {
+    set?: number | null
+    increment?: number
+    decrement?: number
+    multiply?: number
+    divide?: number
+  }
+
   export type NestedUuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -21407,6 +24915,101 @@ export namespace Prisma {
     _count?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedDateTimeNullableFilter<$PrismaModel>
     _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPaymentMethodFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodFilter<$PrismaModel> | $Enums.PaymentMethod
+  }
+
+  export type NestedEnumDueDateBaseFilter<$PrismaModel = never> = {
+    equals?: $Enums.DueDateBase | EnumDueDateBaseFieldRefInput<$PrismaModel>
+    in?: $Enums.DueDateBase[] | ListEnumDueDateBaseFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DueDateBase[] | ListEnumDueDateBaseFieldRefInput<$PrismaModel>
+    not?: NestedEnumDueDateBaseFilter<$PrismaModel> | $Enums.DueDateBase
+  }
+
+  export type NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PaymentMethod | EnumPaymentMethodFieldRefInput<$PrismaModel>
+    in?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PaymentMethod[] | ListEnumPaymentMethodFieldRefInput<$PrismaModel>
+    not?: NestedEnumPaymentMethodWithAggregatesFilter<$PrismaModel> | $Enums.PaymentMethod
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPaymentMethodFilter<$PrismaModel>
+    _max?: NestedEnumPaymentMethodFilter<$PrismaModel>
+  }
+
+  export type NestedEnumDueDateBaseWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.DueDateBase | EnumDueDateBaseFieldRefInput<$PrismaModel>
+    in?: $Enums.DueDateBase[] | ListEnumDueDateBaseFieldRefInput<$PrismaModel>
+    notIn?: $Enums.DueDateBase[] | ListEnumDueDateBaseFieldRefInput<$PrismaModel>
+    not?: NestedEnumDueDateBaseWithAggregatesFilter<$PrismaModel> | $Enums.DueDateBase
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumDueDateBaseFilter<$PrismaModel>
+    _max?: NestedEnumDueDateBaseFilter<$PrismaModel>
+  }
+
+  export type NestedEnumReasonUsageCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReasonUsageCategory | EnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ReasonUsageCategory[] | ListEnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReasonUsageCategory[] | ListEnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumReasonUsageCategoryFilter<$PrismaModel> | $Enums.ReasonUsageCategory
+  }
+
+  export type NestedEnumTriggerModeFilter<$PrismaModel = never> = {
+    equals?: $Enums.TriggerMode | EnumTriggerModeFieldRefInput<$PrismaModel>
+    in?: $Enums.TriggerMode[] | ListEnumTriggerModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TriggerMode[] | ListEnumTriggerModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTriggerModeFilter<$PrismaModel> | $Enums.TriggerMode
+  }
+
+  export type NestedEnumReasonUsageCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.ReasonUsageCategory | EnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.ReasonUsageCategory[] | ListEnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.ReasonUsageCategory[] | ListEnumReasonUsageCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumReasonUsageCategoryWithAggregatesFilter<$PrismaModel> | $Enums.ReasonUsageCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumReasonUsageCategoryFilter<$PrismaModel>
+    _max?: NestedEnumReasonUsageCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumTriggerModeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.TriggerMode | EnumTriggerModeFieldRefInput<$PrismaModel>
+    in?: $Enums.TriggerMode[] | ListEnumTriggerModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.TriggerMode[] | ListEnumTriggerModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumTriggerModeWithAggregatesFilter<$PrismaModel> | $Enums.TriggerMode
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumTriggerModeFilter<$PrismaModel>
+    _max?: NestedEnumTriggerModeFilter<$PrismaModel>
+  }
+
+  export type NestedIntNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: number | IntFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListIntFieldRefInput<$PrismaModel> | null
+    lt?: number | IntFieldRefInput<$PrismaModel>
+    lte?: number | IntFieldRefInput<$PrismaModel>
+    gt?: number | IntFieldRefInput<$PrismaModel>
+    gte?: number | IntFieldRefInput<$PrismaModel>
+    not?: NestedIntNullableWithAggregatesFilter<$PrismaModel> | number | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _avg?: NestedFloatNullableFilter<$PrismaModel>
+    _sum?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedIntNullableFilter<$PrismaModel>
+    _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type NestedFloatNullableFilter<$PrismaModel = never> = {
+    equals?: number | FloatFieldRefInput<$PrismaModel> | null
+    in?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    notIn?: number[] | ListFloatFieldRefInput<$PrismaModel> | null
+    lt?: number | FloatFieldRefInput<$PrismaModel>
+    lte?: number | FloatFieldRefInput<$PrismaModel>
+    gt?: number | FloatFieldRefInput<$PrismaModel>
+    gte?: number | FloatFieldRefInput<$PrismaModel>
+    not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
   export type VocabularyCreateWithoutVocabulary_typeInput = {

@@ -478,5 +478,153 @@
       "periodOpened": "Nouvelle période tarifaire ouverte et période précédente clôturée à J-1.",
       "statusUpdated": "Statut de la tarification mis à jour."
     }
+  },
+  "paymentTerms": {
+    "title": "Modalités de paiement",
+    "subtitle": "Configurez les conditions de règlement, délais d'échéance (fin de mois) et échéanciers multi-tranches.",
+    "newButton": "+ Nouvelle modalité",
+    "searchPlaceholder": "Rechercher par code ou libellé...",
+    "allMethods": "Tous les modes",
+    "allBases": "Toutes les bases de calcul",
+    "allStatuses": "Tous les statuts",
+    "columns": {
+      "code": "Code",
+      "label": "Libellé",
+      "method": "Mode",
+      "delay": "Délai",
+      "tranches": "Tranches",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "methods": {
+      "ESPECES": "Espèces",
+      "CHEQUE": "Chèque",
+      "EFFET_TRAITE": "Effet / Traite",
+      "VIREMENT": "Virement"
+    },
+    "bases": {
+      "DATE_FACTURATION": "Date de facturation",
+      "DATE_CONVENTION": "Date de convention",
+      "DATE_LIVRAISON": "Date de livraison"
+    },
+    "fmBadge": "FM",
+    "daysShort": "{{count}} j",
+    "trancheSummary": "{{pct}}% à J+{{jours}}",
+    "dialog": {
+      "createTitle": "Nouvelle modalité de paiement",
+      "editTitle": "Modifier la modalité de paiement",
+      "codeLabel": "Code",
+      "codePlaceholder": "Ex. MOD-CHQ30FM",
+      "labelFrLabel": "Libellé (FR)",
+      "labelFrPlaceholder": "Ex. Chèque à 30 jours fin de mois",
+      "labelArLabel": "Libellé (AR)",
+      "labelArPlaceholder": "مثال: شيك خلال 30 يوماً نهاية الشهر",
+      "methodLabel": "Mode de règlement",
+      "baseLabel": "Base de calcul d'échéance",
+      "daysLabel": "Délai principal (jours)",
+      "endOfMonthLabel": "Aligner sur la fin de mois (FM)",
+      "rsRateLabel": "Taux RS indicatif (%)",
+      "tranchesTitle": "Échéancier des tranches",
+      "addTranche": "+ Ajouter une tranche",
+      "tranchePctLabel": "Pourcentage (%)",
+      "trancheDaysLabel": "Jours",
+      "removeTranche": "Supprimer la tranche",
+      "totalLabel": "Total des tranches",
+      "totalValid": "Total exact : 100,00 %",
+      "totalInvalid": "La somme doit être exactement égale à 100,00 % (actuel : {{total}} %)"
+    },
+    "statusConfirm": {
+      "activateTitle": "Activer la modalité « {{code}} » ?",
+      "deactivateTitle": "Désactiver la modalité « {{code}} » ?",
+      "activateDescription": "Cette modalité redeviendra disponible pour les nouveaux clients et documents.",
+      "deactivateDescription": "Cette modalité sera masquée des nouvelles saisies tout en préservant l'historique."
+    },
+    "actions": {
+      "edit": "Modifier",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "emptyTitle": "Aucune modalité de paiement",
+    "emptyDescription": "Aucune modalité ne correspond à vos filtres. Créez une nouvelle modalité pour démarrer.",
+    "status": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif"
+    },
+    "toasts": {
+      "created": "Modalité de paiement créée avec succès.",
+      "updated": "Modalité de paiement mise à jour avec succès.",
+      "statusUpdated": "Statut de la modalité mis à jour."
+    }
+  },
+  "reasonsDunning": {
+    "title": "Motifs & Relances",
+    "subtitle": "Gérez les motifs métier (réclamations, rejets, soldes) et les scénarios d'escalade de recouvrement.",
+    "newButton": "+ Nouveau motif / action",
+    "searchPlaceholder": "Rechercher par code ou libellé...",
+    "allCategories": "Toutes les catégories d'usage",
+    "allStatuses": "Tous les statuts",
+    "columns": {
+      "code": "Code",
+      "category": "Catégorie",
+      "label": "Libellé",
+      "recovery": "Mode / Délai / Ordre",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "categories": {
+      "MOTIF_RECLAMATION": "Motif de réclamation",
+      "MOTIF_SOLDE_CMD": "Motif de solde commande",
+      "MOTIF_REJET": "Motif de rejet",
+      "ACTION_RECOUVREMENT": "Action de recouvrement",
+      "RESULTAT_RECOUVREMENT": "Résultat de recouvrement"
+    },
+    "triggerModes": {
+      "AUTOMATIQUE": "Automatique",
+      "CALENDAIRE": "Calendaire",
+      "MANUEL": "Manuel"
+    },
+    "delayBadge": "J+{{days}}",
+    "orderBadge": "Ordre #{{order}}",
+    "notApplicable": "—",
+    "dialog": {
+      "createTitle": "Nouveau motif / action de relance",
+      "editTitle": "Modifier le motif / l'action",
+      "codeLabel": "Code",
+      "codePlaceholder": "Ex. AREC-REL1",
+      "categoryLabel": "Catégorie d'usage",
+      "labelFrLabel": "Libellé (FR)",
+      "labelFrPlaceholder": "Ex. Relance amiable niveau 1",
+      "labelArLabel": "Libellé (AR)",
+      "labelArPlaceholder": "مثال: تذكير ودي المستوى 1",
+      "recoverySectionTitle": "Paramètres d'escalade et de relance",
+      "triggerModeLabel": "Mode de déclenchement",
+      "delayLabel": "Délai après échéance (jours)",
+      "escalationOrderLabel": "Ordre d'escalade",
+      "messageTemplateLabel": "Code modèle de message",
+      "messageTemplatePlaceholder": "Ex. TPL-RELANCE-1",
+      "autoRuleHint": "En mode Automatique, le délai (>= 1 jour) et un ordre d'escalade unique (>= 1) sont obligatoires."
+    },
+    "statusConfirm": {
+      "activateTitle": "Activer « {{code}} » ?",
+      "deactivateTitle": "Désactiver « {{code}} » ?",
+      "activateDescription": "Cet élément redeviendra disponible dans les workflows métier et de recouvrement.",
+      "deactivateDescription": "Cet élément sera désactivé sans suppression physique afin de préserver l'historique."
+    },
+    "actions": {
+      "edit": "Modifier",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "emptyTitle": "Aucun motif ou action trouvé",
+    "emptyDescription": "Aucun enregistrement ne correspond à vos filtres. Créez un nouveau motif ou une action de relance.",
+    "status": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif"
+    },
+    "toasts": {
+      "created": "Motif / action créé avec succès.",
+      "updated": "Motif / action mis à jour avec succès.",
+      "statusUpdated": "Statut mis à jour."
+    }
   }
 }

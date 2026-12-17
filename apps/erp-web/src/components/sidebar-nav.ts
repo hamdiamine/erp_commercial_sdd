@@ -1,6 +1,8 @@
 import type * as React from "react";
 import {
+  BellRing,
   Building2,
+  CreditCard,
   FolderTree,
   Home,
   MapPin,
@@ -123,6 +125,20 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
         labelKey: "nav.pricing",
         icon: Tags,
         anyOf: ["referentials:read", "price_lists:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/payment-terms",
+        labelKey: "nav.paymentTerms",
+        icon: CreditCard,
+        anyOf: ["referentials:read", "payment_terms:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/reasons-dunning",
+        labelKey: "nav.reasonsDunning",
+        icon: BellRing,
+        anyOf: ["referentials:read", "reasons_dunning:manage"]
       }
     ]
   }

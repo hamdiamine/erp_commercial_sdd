@@ -17,6 +17,8 @@ import { SectorsPage } from "./pages/referentials/sectors-page.js";
 import { VatPage } from "./pages/referentials/vat-page.js";
 import { CatalogPage } from "./pages/referentials/catalog-page.js";
 import { PricingPage } from "./pages/referentials/pricing-page.js";
+import { PaymentTermsPage } from "./pages/referentials/payment-terms-page.js";
+import { ReasonsDunningPage } from "./pages/referentials/reasons-dunning-page.js";
 import { VocabulariesPage } from "./pages/referentials/vocabularies-page.js";
 import { RolesPage } from "./pages/roles-page.js";
 import { UsersPage } from "./pages/users-page.js";
@@ -128,6 +130,22 @@ export function App() {
                   element={
                     <ProtectedRoute anyOf={["referentials:read", "price_lists:manage"]}>
                       <PricingPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/payment-terms"
+                  element={
+                    <ProtectedRoute anyOf={["referentials:read", "payment_terms:manage"]}>
+                      <PaymentTermsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/reasons-dunning"
+                  element={
+                    <ProtectedRoute anyOf={["referentials:read", "reasons_dunning:manage"]}>
+                      <ReasonsDunningPage />
                     </ProtectedRoute>
                   }
                 />

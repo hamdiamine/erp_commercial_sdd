@@ -27,6 +27,33 @@ enum ArticleStatus {
   OBSOLETE
 }
 
+enum PaymentMethod {
+  ESPECES
+  CHEQUE
+  EFFET_TRAITE
+  VIREMENT
+}
+
+enum DueDateBase {
+  DATE_FACTURATION
+  DATE_CONVENTION
+  DATE_LIVRAISON
+}
+
+enum ReasonUsageCategory {
+  MOTIF_RECLAMATION
+  MOTIF_SOLDE_CMD
+  MOTIF_REJET
+  ACTION_RECOUVREMENT
+  RESULTAT_RECOUVREMENT
+}
+
+enum TriggerMode {
+  AUTOMATIQUE
+  CALENDAIRE
+  MANUEL
+}
+
 model GeneralParameter {
   id               String                    @id @default(uuid()) @db.Uuid
   tenant_id        String                    @db.Uuid
@@ -311,4 +338,55 @@ model PricingPeriod {
   @@index([tenant_id, tarification_id, date_debut])
   @@index([tenant_id, tva_id])
   @@map("ref_tarification_periode")
+}
+
+model PaymentTerm {
+  id                   String        @id @default(uuid()) @db.Uuid
+  tenant_id            String        @db.Uuid
+  code                 String        @db.VarChar(30)
+  libelle_fr           String        @db.VarChar(150)
+  libelle_ar           String?       @db.VarChar(150)
+  mode_reglement       PaymentMethod
+  base_calcul_echeance DueDateBase
+  nb_jours             Int
+  fin_de_mois          Boolean       @default(false)
+  nb_echeances         Int
+  tranches_json        Json
+  taux_rs_defaut       Decimal       @default(0.00) @db.Decimal(5, 2)
+  statut               ActiveStatus  @default(ACTIF)
+  created_at           DateTime      @default(now()) @db.Timestamptz(6)
+  created_by           String        @db.Uuid
+  updated_at           DateTime      @updatedAt @db.Timestamptz(6)
+  updated_by           String        @db.Uuid
+  version_lock         Int           @default(1)
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, mode_reglement])
+  @@index([tenant_id, base_calcul_echeance])
+  @@map("ref_modalite_paiement")
+}
+
+model ReasonAction {
+  id                     String              @id @default(uuid()) @db.Uuid
+  tenant_id              String              @db.Uuid
+  code                   String              @db.VarChar(30)
+  categorie_usage        ReasonUsageCategory
+  libelle_fr             String              @db.VarChar(150)
+  libelle_ar             String?             @db.VarChar(150)
+  mode_declenchement     TriggerMode         @default(MANUEL)
+  delai_apres_echeance_j Int?
+  ordre_escalade         Int?
+  modele_message_code    String?             @db.VarChar(60)
+  statut                 ActiveStatus        @default(ACTIF)
+  created_at             DateTime            @default(now()) @db.Timestamptz(6)
+  created_by             String              @db.Uuid
+  updated_at             DateTime            @updatedAt @db.Timestamptz(6)
+  updated_by             String              @db.Uuid
+  version_lock           Int                 @default(1)
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, categorie_usage])
+  @@map("ref_motif_action")
 }

@@ -18,6 +18,8 @@
     "vat": "TVA",
     "catalog": "Catalogue des articles",
     "pricing": "Tarification",
+    "paymentTerms": "Modalités de paiement",
+    "reasonsDunning": "Motifs & Relances",
     "settingsSection": "Administration",
     "toggleSidebar": "Réduire ou agrandir la barre latérale",
     "openMenu": "Ouvrir le menu de navigation",

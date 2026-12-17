@@ -4,7 +4,11 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   PrismaClient,
-  type GeneralParameterValueType
+  type DueDateBase,
+  type GeneralParameterValueType,
+  type PaymentMethod,
+  type ReasonUsageCategory,
+  type TriggerMode
 } from "../src/generated/prisma/index.js";
 
 const __filename = fileURLToPath(import.meta.url);
@@ -339,6 +343,138 @@ const DEMO_ARTICLES: readonly DemoArticleServiceSeedRecord[] = [
   }
 ];
 
+export interface DefaultPaymentTermSeedRecord {
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  mode_reglement: PaymentMethod;
+  base_calcul_echeance: DueDateBase;
+  nb_jours: number;
+  fin_de_mois: boolean;
+  nb_echeances: number;
+  tranches_json: Array<{ pct: number; jours: number }>;
+  taux_rs_defaut: string;
+}
+
+const DEFAULT_PAYMENT_TERMS: readonly DefaultPaymentTermSeedRecord[] = [
+  {
+    code: "MOD-COMPTANT",
+    libelle_fr: "Paiement comptant",
+    libelle_ar: "دفع نقدي فوري",
+    mode_reglement: "ESPECES",
+    base_calcul_echeance: "DATE_FACTURATION",
+    nb_jours: 0,
+    fin_de_mois: false,
+    nb_echeances: 1,
+    tranches_json: [{ pct: 100, jours: 0 }],
+    taux_rs_defaut: "0.00"
+  },
+  {
+    code: "MOD-VIR45",
+    libelle_fr: "Virement bancaire à 45 jours",
+    libelle_ar: "تحويل بنكي خلال 45 يوما",
+    mode_reglement: "VIREMENT",
+    base_calcul_echeance: "DATE_FACTURATION",
+    nb_jours: 45,
+    fin_de_mois: false,
+    nb_echeances: 1,
+    tranches_json: [{ pct: 100, jours: 45 }],
+    taux_rs_defaut: "1.00"
+  },
+  {
+    code: "MOD-CHQ30FM",
+    libelle_fr: "Chèque à 30 jours fin de mois",
+    libelle_ar: "شيك خلال 30 يوما نهاية الشهر",
+    mode_reglement: "CHEQUE",
+    base_calcul_echeance: "DATE_FACTURATION",
+    nb_jours: 30,
+    fin_de_mois: true,
+    nb_echeances: 1,
+    tranches_json: [{ pct: 100, jours: 30 }],
+    taux_rs_defaut: "1.00"
+  },
+  {
+    code: "MOD-ECH3",
+    libelle_fr: "Échelonné 3 tranches (40% / 30% / 30%)",
+    libelle_ar: "دفع مقسط على 3 أقساط (40% / 30% / 30%)",
+    mode_reglement: "EFFET_TRAITE",
+    base_calcul_echeance: "DATE_FACTURATION",
+    nb_jours: 90,
+    fin_de_mois: false,
+    nb_echeances: 3,
+    tranches_json: [
+      { pct: 40, jours: 30 },
+      { pct: 30, jours: 60 },
+      { pct: 30, jours: 90 }
+    ],
+    taux_rs_defaut: "0.00"
+  }
+];
+
+export interface DefaultReasonActionSeedRecord {
+  code: string;
+  categorie_usage: ReasonUsageCategory;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  mode_declenchement: TriggerMode;
+  delai_apres_echeance_j: number | null;
+  ordre_escalade: number | null;
+  modele_message_code: string | null;
+}
+
+const DEFAULT_REASONS_DUNNING: readonly DefaultReasonActionSeedRecord[] = [
+  {
+    code: "MRCL-ERR",
+    categorie_usage: "MOTIF_RECLAMATION",
+    libelle_fr: "Erreur de facturation ou quantité",
+    libelle_ar: "خطأ في الفوترة أو الكمية",
+    mode_declenchement: "MANUEL",
+    delai_apres_echeance_j: null,
+    ordre_escalade: null,
+    modele_message_code: null
+  },
+  {
+    code: "MSOL-CLI",
+    categorie_usage: "MOTIF_SOLDE_CMD",
+    libelle_fr: "Solde commande à la demande du client",
+    libelle_ar: "إغلاق الطلب بناء على طلب الحريف",
+    mode_declenchement: "MANUEL",
+    delai_apres_echeance_j: null,
+    ordre_escalade: null,
+    modele_message_code: null
+  },
+  {
+    code: "MREJ-REM",
+    categorie_usage: "MOTIF_REJET",
+    libelle_fr: "Remise commerciale hors plafond autorisé",
+    libelle_ar: "تخفيض تجاري يتجاوز السقف المسموح به",
+    mode_declenchement: "MANUEL",
+    delai_apres_echeance_j: null,
+    ordre_escalade: null,
+    modele_message_code: null
+  },
+  {
+    code: "AREC-REL1",
+    categorie_usage: "ACTION_RECOUVREMENT",
+    libelle_fr: "Relance amiable niveau 1 (E-mail)",
+    libelle_ar: "تذكير ودي المستوى 1 (بريد إلكتروني)",
+    mode_declenchement: "AUTOMATIQUE",
+    delai_apres_echeance_j: 10,
+    ordre_escalade: 1,
+    modele_message_code: "TPL-RELANCE-1"
+  },
+  {
+    code: "AREC-REL2",
+    categorie_usage: "ACTION_RECOUVREMENT",
+    libelle_fr: "Relance ferme niveau 2 (Mise en demeure)",
+    libelle_ar: "تذكير حازم المستوى 2 (إنذار بالدفع)",
+    mode_declenchement: "AUTOMATIQUE",
+    delai_apres_echeance_j: 25,
+    ordre_escalade: 2,
+    modele_message_code: "TPL-RELANCE-2"
+  }
+];
+
 export async function seedTenantReferentials(
   prisma: PrismaClient,
   tenantId: string,
@@ -352,6 +488,8 @@ export async function seedTenantReferentials(
   demoArticleFamiliesCount: number;
   demoArticleSubFamiliesCount: number;
   demoArticlesCount: number;
+  paymentTermsCount: number;
+  reasonsDunningCount: number;
 }> {
   const vocabularyTypes = loadVocabularyTypeReferenceData();
   const generalParameters = loadGeneralParameterReferenceData();
@@ -660,6 +798,62 @@ export async function seedTenantReferentials(
         }
       });
     }
+
+    for (const term of DEFAULT_PAYMENT_TERMS) {
+      const normalizedCode = term.code.trim().toUpperCase();
+      await tx.paymentTerm.upsert({
+        where: {
+          tenant_id_code: {
+            tenant_id: tenantId,
+            code: normalizedCode
+          }
+        },
+        update: {},
+        create: {
+          tenant_id: tenantId,
+          code: normalizedCode,
+          libelle_fr: term.libelle_fr,
+          libelle_ar: term.libelle_ar,
+          mode_reglement: term.mode_reglement,
+          base_calcul_echeance: term.base_calcul_echeance,
+          nb_jours: term.nb_jours,
+          fin_de_mois: term.fin_de_mois,
+          nb_echeances: term.nb_echeances,
+          tranches_json: term.tranches_json,
+          taux_rs_defaut: term.taux_rs_defaut,
+          statut: "ACTIF",
+          created_by: actorUserId,
+          updated_by: actorUserId
+        }
+      });
+    }
+
+    for (const item of DEFAULT_REASONS_DUNNING) {
+      const normalizedCode = item.code.trim().toUpperCase();
+      await tx.reasonAction.upsert({
+        where: {
+          tenant_id_code: {
+            tenant_id: tenantId,
+            code: normalizedCode
+          }
+        },
+        update: {},
+        create: {
+          tenant_id: tenantId,
+          code: normalizedCode,
+          categorie_usage: item.categorie_usage,
+          libelle_fr: item.libelle_fr,
+          libelle_ar: item.libelle_ar,
+          mode_declenchement: item.mode_declenchement,
+          delai_apres_echeance_j: item.delai_apres_echeance_j,
+          ordre_escalade: item.ordre_escalade,
+          modele_message_code: item.modele_message_code,
+          statut: "ACTIF",
+          created_by: actorUserId,
+          updated_by: actorUserId
+        }
+      });
+    }
   });
 
   return {
@@ -670,7 +864,9 @@ export async function seedTenantReferentials(
     vatRatesCount: DEFAULT_VAT_RATES.length,
     demoArticleFamiliesCount: DEMO_ARTICLE_FAMILIES.length,
     demoArticleSubFamiliesCount: DEMO_ARTICLE_SUBFAMILIES.length,
-    demoArticlesCount: DEMO_ARTICLES.length
+    demoArticlesCount: DEMO_ARTICLES.length,
+    paymentTermsCount: DEFAULT_PAYMENT_TERMS.length,
+    reasonsDunningCount: DEFAULT_REASONS_DUNNING.length
   };
 }
 
@@ -693,6 +889,8 @@ async function main(): Promise<void> {
     console.log(`  Familles d'articles    : ${String(result.demoArticleFamiliesCount)}`);
     console.log(`  Sous-familles articles : ${String(result.demoArticleSubFamiliesCount)}`);
     console.log(`  Articles / Services    : ${String(result.demoArticlesCount)}`);
+    console.log(`  Modalités de paiement  : ${String(result.paymentTermsCount)}`);
+    console.log(`  Motifs & Relances      : ${String(result.reasonsDunningCount)}`);
     console.log("============================================================");
   } finally {
     await prisma.$disconnect();

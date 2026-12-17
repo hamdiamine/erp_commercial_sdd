@@ -301,6 +301,46 @@ exports.Prisma.PricingPeriodScalarFieldEnum = {
   version_lock: 'version_lock'
 };
 
+exports.Prisma.PaymentTermScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  mode_reglement: 'mode_reglement',
+  base_calcul_echeance: 'base_calcul_echeance',
+  nb_jours: 'nb_jours',
+  fin_de_mois: 'fin_de_mois',
+  nb_echeances: 'nb_echeances',
+  tranches_json: 'tranches_json',
+  taux_rs_defaut: 'taux_rs_defaut',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.ReasonActionScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  categorie_usage: 'categorie_usage',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  mode_declenchement: 'mode_declenchement',
+  delai_apres_echeance_j: 'delai_apres_echeance_j',
+  ordre_escalade: 'ordre_escalade',
+  modele_message_code: 'modele_message_code',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -344,6 +384,33 @@ exports.ArticleStatus = exports.$Enums.ArticleStatus = {
   OBSOLETE: 'OBSOLETE'
 };
 
+exports.PaymentMethod = exports.$Enums.PaymentMethod = {
+  ESPECES: 'ESPECES',
+  CHEQUE: 'CHEQUE',
+  EFFET_TRAITE: 'EFFET_TRAITE',
+  VIREMENT: 'VIREMENT'
+};
+
+exports.DueDateBase = exports.$Enums.DueDateBase = {
+  DATE_FACTURATION: 'DATE_FACTURATION',
+  DATE_CONVENTION: 'DATE_CONVENTION',
+  DATE_LIVRAISON: 'DATE_LIVRAISON'
+};
+
+exports.ReasonUsageCategory = exports.$Enums.ReasonUsageCategory = {
+  MOTIF_RECLAMATION: 'MOTIF_RECLAMATION',
+  MOTIF_SOLDE_CMD: 'MOTIF_SOLDE_CMD',
+  MOTIF_REJET: 'MOTIF_REJET',
+  ACTION_RECOUVREMENT: 'ACTION_RECOUVREMENT',
+  RESULTAT_RECOUVREMENT: 'RESULTAT_RECOUVREMENT'
+};
+
+exports.TriggerMode = exports.$Enums.TriggerMode = {
+  AUTOMATIQUE: 'AUTOMATIQUE',
+  CALENDAIRE: 'CALENDAIRE',
+  MANUEL: 'MANUEL'
+};
+
 exports.Prisma.ModelName = {
   GeneralParameter: 'GeneralParameter',
   VocabularyType: 'VocabularyType',
@@ -355,7 +422,9 @@ exports.Prisma.ModelName = {
   ArticleSubFamily: 'ArticleSubFamily',
   ArticleService: 'ArticleService',
   Pricing: 'Pricing',
-  PricingPeriod: 'PricingPeriod'
+  PricingPeriod: 'PricingPeriod',
+  PaymentTerm: 'PaymentTerm',
+  ReasonAction: 'ReasonAction'
 };
 
 /**

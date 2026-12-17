@@ -47,6 +47,20 @@ import {
 } from "./modules/pricing/pricing.repository.js";
 import { registerPricingRoutes } from "./modules/pricing/pricing.route.js";
 import { PricingService } from "./modules/pricing/pricing.service.js";
+import { PaymentTermsController } from "./modules/payment-terms/payment-terms.controller.js";
+import {
+  PrismaPaymentTermsRepository,
+  type PaymentTermsRepository
+} from "./modules/payment-terms/payment-terms.repository.js";
+import { registerPaymentTermsRoutes } from "./modules/payment-terms/payment-terms.route.js";
+import { PaymentTermsService } from "./modules/payment-terms/payment-terms.service.js";
+import { ReasonsDunningController } from "./modules/reasons-dunning/reasons-dunning.controller.js";
+import {
+  PrismaReasonsDunningRepository,
+  type ReasonsDunningRepository
+} from "./modules/reasons-dunning/reasons-dunning.repository.js";
+import { registerReasonsDunningRoutes } from "./modules/reasons-dunning/reasons-dunning.route.js";
+import { ReasonsDunningService } from "./modules/reasons-dunning/reasons-dunning.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -59,6 +73,8 @@ export interface CommercialAppDeps {
   catalogRepository?: CatalogRepository;
   vatRepository?: VatRepository;
   pricingRepository?: PricingRepository;
+  paymentTermsRepository?: PaymentTermsRepository;
+  reasonsDunningRepository?: ReasonsDunningRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -81,6 +97,10 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.vatRepository ?? new PrismaVatRepository(prisma);
   const pricingRepository =
     deps.pricingRepository ?? new PrismaPricingRepository(prisma);
+  const paymentTermsRepository =
+    deps.paymentTermsRepository ?? new PrismaPaymentTermsRepository(prisma);
+  const reasonsDunningRepository =
+    deps.reasonsDunningRepository ?? new PrismaReasonsDunningRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -103,6 +123,12 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   const pricingService = new PricingService(pricingRepository, eventPublisher);
   const pricingController = new PricingController(pricingService);
 
+  const paymentTermsService = new PaymentTermsService(paymentTermsRepository, eventPublisher);
+  const paymentTermsController = new PaymentTermsController(paymentTermsService);
+
+  const reasonsDunningService = new ReasonsDunningService(reasonsDunningRepository, eventPublisher);
+  const reasonsDunningController = new ReasonsDunningController(reasonsDunningService);
+
   const app = Fastify({
     logger: false
   });
@@ -123,6 +149,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerCatalogRoutes(app, catalogController);
   registerVatRoutes(app, vatController);
   registerPricingRoutes(app, pricingController);
+  registerPaymentTermsRoutes(app, paymentTermsController);
+  registerReasonsDunningRoutes(app, reasonsDunningController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();

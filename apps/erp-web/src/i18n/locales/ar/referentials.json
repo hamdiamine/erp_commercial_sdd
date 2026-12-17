@@ -478,5 +478,153 @@
       "periodOpened": "تم فتح الفترة الجديدة وإغلاق الفترة السابقة تلقائياً بتاريخ J-1.",
       "statusUpdated": "تم تحديث حالة التسعيرة بنجاح."
     }
+  },
+  "paymentTerms": {
+    "title": "شروط وطرق الدفع",
+    "subtitle": "إعداد شروط الخلاص وآجال الاستحقاق (نهاية الشهر) وجداول الأقساط المتعددة.",
+    "newButton": "+ شرط دفع جديد",
+    "searchPlaceholder": "بحث بالرمز أو التسمية...",
+    "allMethods": "جميع طرق الدفع",
+    "allBases": "جميع أسس الحساب",
+    "allStatuses": "جميع الحالات",
+    "columns": {
+      "code": "الرمز",
+      "label": "التسمية",
+      "method": "الطريقة",
+      "delay": "الأجل",
+      "tranches": "الأقساط",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "methods": {
+      "ESPECES": "نقداً",
+      "CHEQUE": "شيك",
+      "EFFET_TRAITE": "كمبيالة",
+      "VIREMENT": "تحويل بنكي"
+    },
+    "bases": {
+      "DATE_FACTURATION": "تاريخ الفوترة",
+      "DATE_CONVENTION": "تاريخ الاتفاقية",
+      "DATE_LIVRAISON": "تاريخ التسليم"
+    },
+    "fmBadge": "FM",
+    "daysShort": "{{count}} يوم",
+    "trancheSummary": "{{pct}}% عند J+{{jours}}",
+    "dialog": {
+      "createTitle": "شرط دفع جديد",
+      "editTitle": "تعديل شرط الدفع",
+      "codeLabel": "الرمز",
+      "codePlaceholder": "مثال: MOD-CHQ30FM",
+      "labelFrLabel": "التسمية (بالفرنسية)",
+      "labelFrPlaceholder": "Ex. Chèque à 30 jours fin de mois",
+      "labelArLabel": "التسمية (بالعربية)",
+      "labelArPlaceholder": "مثال: شيك خلال 30 يوماً نهاية الشهر",
+      "methodLabel": "طريقة الخلاص",
+      "baseLabel": "أساس حساب الاستحقاق",
+      "daysLabel": "الأجل الرئيسي (أيام)",
+      "endOfMonthLabel": "تعديل إلى نهاية الشهر (FM)",
+      "rsRateLabel": "نسبة الخصم من المورد الاسترشادية (%)",
+      "tranchesTitle": "جدول الأقساط",
+      "addTranche": "+ إضافة قسط",
+      "tranchePctLabel": "النسبة (%)",
+      "trancheDaysLabel": "الأيام",
+      "removeTranche": "حذف القسط",
+      "totalLabel": "مجموع الأقساط",
+      "totalValid": "المجموع مطابق: 100.00%",
+      "totalInvalid": "يجب أن يساوي المجموع 100.00% بالضبط (الحالي: {{total}}%)"
+    },
+    "statusConfirm": {
+      "activateTitle": "تفعيل شرط الدفع « {{code}} »؟",
+      "deactivateTitle": "تعطيل شرط الدفع « {{code}} »؟",
+      "activateDescription": "سيصبح هذا الشرط متاحاً مجدداً للحرفاء والوثائق الجديدة.",
+      "deactivateDescription": "سيتم إخفاء هذا الشرط من الإدخالات الجديدة مع الحفاظ على السجل التاريخي."
+    },
+    "actions": {
+      "edit": "تعديل",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "emptyTitle": "لا توجد شروط دفع",
+    "emptyDescription": "لا يوجد شرط دفع مطابق لفلاتر البحث. أنشئ شرط دفع جديد للبدء.",
+    "status": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط"
+    },
+    "toasts": {
+      "created": "تم إنشاء شرط الدفع بنجاح.",
+      "updated": "تم تحديث شرط الدفع بنجاح.",
+      "statusUpdated": "تم تحديث حالة شرط الدفع."
+    }
+  },
+  "reasonsDunning": {
+    "title": "الأسباب والتذكيرات",
+    "subtitle": "إدارة أسباب العمليات التجارية (الشكاوى، الرفض، الإغلاق) وسيناريوهات تصعيد الاستخلاص.",
+    "newButton": "+ سبب / إجراء جديد",
+    "searchPlaceholder": "بحث بالرمز أو التسمية...",
+    "allCategories": "جميع فئات الاستخدام",
+    "allStatuses": "جميع الحالات",
+    "columns": {
+      "code": "الرمز",
+      "category": "الفئة",
+      "label": "التسمية",
+      "recovery": "النمط / المهلة / الترتيب",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "categories": {
+      "MOTIF_RECLAMATION": "سبب شكوى",
+      "MOTIF_SOLDE_CMD": "سبب إغلاق طلب",
+      "MOTIF_REJET": "سبب رفض",
+      "ACTION_RECOUVREMENT": "إجراء استخلاص",
+      "RESULTAT_RECOUVREMENT": "نتيجة استخلاص"
+    },
+    "triggerModes": {
+      "AUTOMATIQUE": "تلقائي",
+      "CALENDAIRE": "تقويمي",
+      "MANUEL": "يدوي"
+    },
+    "delayBadge": "J+{{days}}",
+    "orderBadge": "الترتيب #{{order}}",
+    "notApplicable": "—",
+    "dialog": {
+      "createTitle": "سبب / إجراء تذكير جديد",
+      "editTitle": "تعديل السبب / الإجراء",
+      "codeLabel": "الرمز",
+      "codePlaceholder": "مثال: AREC-REL1",
+      "categoryLabel": "فئة الاستخدام",
+      "labelFrLabel": "التسمية (بالفرنسية)",
+      "labelFrPlaceholder": "Ex. Relance amiable niveau 1",
+      "labelArLabel": "التسمية (بالعربية)",
+      "labelArPlaceholder": "مثال: تذكير ودي المستوى 1",
+      "recoverySectionTitle": "إعدادات التصعيد والتذكير",
+      "triggerModeLabel": "نمط التشغيل",
+      "delayLabel": "المهلة بعد الاستحقاق (أيام)",
+      "escalationOrderLabel": "ترتيب التصعيد",
+      "messageTemplateLabel": "رمز قالب الرسالة",
+      "messageTemplatePlaceholder": "مثال: TPL-RELANCE-1",
+      "autoRuleHint": "في النمط التلقائي، المهلة (>= 1 يوم) وترتيب تصعيد فريد (>= 1) إلزاميان."
+    },
+    "statusConfirm": {
+      "activateTitle": "تفعيل « {{code}} »؟",
+      "deactivateTitle": "تعطيل « {{code}} »؟",
+      "activateDescription": "سيصبح هذا العنصر متاحاً مجدداً في مسارات العمل والاستخلاص.",
+      "deactivateDescription": "سيتم تعطيل هذا العنصر دون حذف فعلي للحفاظ على السجل التاريخي."
+    },
+    "actions": {
+      "edit": "تعديل",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "emptyTitle": "لا توجد أسباب أو إجراءات",
+    "emptyDescription": "لا يوجد سجل مطابق لفلاتر البحث. أنشئ سبباً أو إجراء تذكير جديداً.",
+    "status": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط"
+    },
+    "toasts": {
+      "created": "تم إنشاء السبب / الإجراء بنجاح.",
+      "updated": "تم تحديث السبب / الإجراء بنجاح.",
+      "statusUpdated": "تم تحديث الحالة بنجاح."
+    }
   }
 }

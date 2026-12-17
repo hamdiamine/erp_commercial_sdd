@@ -427,3 +427,122 @@ export interface UpdatePricingStatusInput {
   statut: ActiveStatus;
   version_lock?: number;
 }
+
+// ============================================================================
+// Payment Terms (Lot 4 — ref_modalite_paiement)
+// ============================================================================
+export type PaymentMethod = "ESPECES" | "CHEQUE" | "EFFET_TRAITE" | "VIREMENT";
+export type DueDateBase = "DATE_FACTURATION" | "DATE_CONVENTION" | "DATE_LIVRAISON";
+
+export interface PaymentTranche {
+  pct: number;
+  jours: number;
+}
+
+export interface PaymentTerm {
+  id: string;
+  tenant_id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  mode_reglement: PaymentMethod;
+  base_calcul_echeance: DueDateBase;
+  nb_jours: number;
+  fin_de_mois: boolean;
+  nb_echeances: number;
+  tranches_json: PaymentTranche[];
+  taux_rs_defaut: string;
+  statut: ActiveStatus;
+  version_lock: number;
+}
+
+export interface CreatePaymentTermInput {
+  code: string;
+  libelle_fr: string;
+  libelle_ar?: string | null;
+  mode_reglement: PaymentMethod;
+  base_calcul_echeance: DueDateBase;
+  nb_jours: number;
+  fin_de_mois: boolean;
+  nb_echeances: number;
+  tranches_json: PaymentTranche[];
+  taux_rs_defaut?: string | number;
+}
+
+export interface UpdatePaymentTermInput {
+  id: string;
+  code?: string;
+  libelle_fr?: string;
+  libelle_ar?: string | null;
+  mode_reglement?: PaymentMethod;
+  base_calcul_echeance?: DueDateBase;
+  nb_jours?: number;
+  fin_de_mois?: boolean;
+  nb_echeances?: number;
+  tranches_json?: PaymentTranche[];
+  taux_rs_defaut?: string | number;
+  version_lock?: number;
+}
+
+export interface UpdatePaymentTermStatusInput {
+  id: string;
+  statut: ActiveStatus;
+  version_lock?: number;
+}
+
+// ============================================================================
+// Reasons & Dunning (Lot 4 — ref_motif_action)
+// ============================================================================
+export type ReasonUsageCategory =
+  | "MOTIF_RECLAMATION"
+  | "MOTIF_SOLDE_CMD"
+  | "MOTIF_REJET"
+  | "ACTION_RECOUVREMENT"
+  | "RESULTAT_RECOUVREMENT";
+
+export type TriggerMode = "AUTOMATIQUE" | "CALENDAIRE" | "MANUEL";
+
+export interface ReasonAction {
+  id: string;
+  tenant_id: string;
+  code: string;
+  categorie_usage: ReasonUsageCategory;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  mode_declenchement: TriggerMode;
+  delai_apres_echeance_j: number | null;
+  ordre_escalade: number | null;
+  modele_message_code: string | null;
+  statut: ActiveStatus;
+  version_lock: number;
+}
+
+export interface CreateReasonActionInput {
+  code: string;
+  categorie_usage: ReasonUsageCategory;
+  libelle_fr: string;
+  libelle_ar?: string | null;
+  mode_declenchement?: TriggerMode;
+  delai_apres_echeance_j?: number | null;
+  ordre_escalade?: number | null;
+  modele_message_code?: string | null;
+}
+
+export interface UpdateReasonActionInput {
+  id: string;
+  code?: string;
+  categorie_usage?: ReasonUsageCategory;
+  libelle_fr?: string;
+  libelle_ar?: string | null;
+  mode_declenchement?: TriggerMode;
+  delai_apres_echeance_j?: number | null;
+  ordre_escalade?: number | null;
+  modele_message_code?: string | null;
+  version_lock?: number;
+}
+
+export interface UpdateReasonActionStatusInput {
+  id: string;
+  statut: ActiveStatus;
+  version_lock?: number;
+}
