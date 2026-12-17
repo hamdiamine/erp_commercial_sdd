@@ -272,6 +272,35 @@ exports.Prisma.ArticleServiceScalarFieldEnum = {
   version_lock: 'version_lock'
 };
 
+exports.Prisma.PricingScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  article_id: 'article_id',
+  secteur_zone_id: 'secteur_zone_id',
+  categorie_client_id: 'categorie_client_id',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.PricingPeriodScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  tarification_id: 'tarification_id',
+  tva_id: 'tva_id',
+  prix_unitaire_ht: 'prix_unitaire_ht',
+  date_debut: 'date_debut',
+  date_fin: 'date_fin',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -324,7 +353,9 @@ exports.Prisma.ModelName = {
   VatRate: 'VatRate',
   ArticleFamily: 'ArticleFamily',
   ArticleSubFamily: 'ArticleSubFamily',
-  ArticleService: 'ArticleService'
+  ArticleService: 'ArticleService',
+  Pricing: 'Pricing',
+  PricingPeriod: 'PricingPeriod'
 };
 
 /**

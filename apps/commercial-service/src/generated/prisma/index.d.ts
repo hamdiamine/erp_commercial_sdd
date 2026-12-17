@@ -58,6 +58,16 @@ export type ArticleSubFamily = $Result.DefaultSelection<Prisma.$ArticleSubFamily
  * 
  */
 export type ArticleService = $Result.DefaultSelection<Prisma.$ArticleServicePayload>
+/**
+ * Model Pricing
+ * 
+ */
+export type Pricing = $Result.DefaultSelection<Prisma.$PricingPayload>
+/**
+ * Model PricingPeriod
+ * 
+ */
+export type PricingPeriod = $Result.DefaultSelection<Prisma.$PricingPeriodPayload>
 
 /**
  * Enums
@@ -311,6 +321,26 @@ export class PrismaClient<
     * ```
     */
   get articleService(): Prisma.ArticleServiceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.pricing`: Exposes CRUD operations for the **Pricing** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Pricings
+    * const pricings = await prisma.pricing.findMany()
+    * ```
+    */
+  get pricing(): Prisma.PricingDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.pricingPeriod`: Exposes CRUD operations for the **PricingPeriod** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PricingPeriods
+    * const pricingPeriods = await prisma.pricingPeriod.findMany()
+    * ```
+    */
+  get pricingPeriod(): Prisma.PricingPeriodDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -760,7 +790,9 @@ export namespace Prisma {
     VatRate: 'VatRate',
     ArticleFamily: 'ArticleFamily',
     ArticleSubFamily: 'ArticleSubFamily',
-    ArticleService: 'ArticleService'
+    ArticleService: 'ArticleService',
+    Pricing: 'Pricing',
+    PricingPeriod: 'PricingPeriod'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -779,7 +811,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService"
+      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "pricing" | "pricingPeriod"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1449,6 +1481,154 @@ export namespace Prisma {
           }
         }
       }
+      Pricing: {
+        payload: Prisma.$PricingPayload<ExtArgs>
+        fields: Prisma.PricingFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PricingFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PricingFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPayload>
+          }
+          findFirst: {
+            args: Prisma.PricingFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PricingFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPayload>
+          }
+          findMany: {
+            args: Prisma.PricingFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPayload>[]
+          }
+          create: {
+            args: Prisma.PricingCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPayload>
+          }
+          createMany: {
+            args: Prisma.PricingCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PricingCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPayload>[]
+          }
+          delete: {
+            args: Prisma.PricingDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPayload>
+          }
+          update: {
+            args: Prisma.PricingUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPayload>
+          }
+          deleteMany: {
+            args: Prisma.PricingDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PricingUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PricingUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPayload>[]
+          }
+          upsert: {
+            args: Prisma.PricingUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPayload>
+          }
+          aggregate: {
+            args: Prisma.PricingAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePricing>
+          }
+          groupBy: {
+            args: Prisma.PricingGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PricingGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PricingCountArgs<ExtArgs>
+            result: $Utils.Optional<PricingCountAggregateOutputType> | number
+          }
+        }
+      }
+      PricingPeriod: {
+        payload: Prisma.$PricingPeriodPayload<ExtArgs>
+        fields: Prisma.PricingPeriodFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PricingPeriodFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPeriodPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PricingPeriodFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPeriodPayload>
+          }
+          findFirst: {
+            args: Prisma.PricingPeriodFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPeriodPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PricingPeriodFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPeriodPayload>
+          }
+          findMany: {
+            args: Prisma.PricingPeriodFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPeriodPayload>[]
+          }
+          create: {
+            args: Prisma.PricingPeriodCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPeriodPayload>
+          }
+          createMany: {
+            args: Prisma.PricingPeriodCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PricingPeriodCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPeriodPayload>[]
+          }
+          delete: {
+            args: Prisma.PricingPeriodDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPeriodPayload>
+          }
+          update: {
+            args: Prisma.PricingPeriodUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPeriodPayload>
+          }
+          deleteMany: {
+            args: Prisma.PricingPeriodDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PricingPeriodUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PricingPeriodUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPeriodPayload>[]
+          }
+          upsert: {
+            args: Prisma.PricingPeriodUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PricingPeriodPayload>
+          }
+          aggregate: {
+            args: Prisma.PricingPeriodAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePricingPeriod>
+          }
+          groupBy: {
+            args: Prisma.PricingPeriodGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PricingPeriodGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PricingPeriodCountArgs<ExtArgs>
+            result: $Utils.Optional<PricingPeriodCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1554,6 +1734,8 @@ export namespace Prisma {
     articleFamily?: ArticleFamilyOmit
     articleSubFamily?: ArticleSubFamilyOmit
     articleService?: ArticleServiceOmit
+    pricing?: PricingOmit
+    pricingPeriod?: PricingPeriodOmit
   }
 
   /* Types for Logging */
@@ -1751,10 +1933,12 @@ export namespace Prisma {
 
   export type SectorZoneCountOutputType = {
     children: number
+    pricings: number
   }
 
   export type SectorZoneCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     children?: boolean | SectorZoneCountOutputTypeCountChildrenArgs
+    pricings?: boolean | SectorZoneCountOutputTypeCountPricingsArgs
   }
 
   // Custom InputTypes
@@ -1775,6 +1959,13 @@ export namespace Prisma {
     where?: SectorZoneWhereInput
   }
 
+  /**
+   * SectorZoneCountOutputType without action
+   */
+  export type SectorZoneCountOutputTypeCountPricingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PricingWhereInput
+  }
+
 
   /**
    * Count Type VatRateCountOutputType
@@ -1782,10 +1973,12 @@ export namespace Prisma {
 
   export type VatRateCountOutputType = {
     families: number
+    pricing_periods: number
   }
 
   export type VatRateCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     families?: boolean | VatRateCountOutputTypeCountFamiliesArgs
+    pricing_periods?: boolean | VatRateCountOutputTypeCountPricing_periodsArgs
   }
 
   // Custom InputTypes
@@ -1804,6 +1997,13 @@ export namespace Prisma {
    */
   export type VatRateCountOutputTypeCountFamiliesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ArticleFamilyWhereInput
+  }
+
+  /**
+   * VatRateCountOutputType without action
+   */
+  export type VatRateCountOutputTypeCountPricing_periodsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PricingPeriodWhereInput
   }
 
 
@@ -1884,6 +2084,68 @@ export namespace Prisma {
    */
   export type ArticleSubFamilyCountOutputTypeCountArticlesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ArticleServiceWhereInput
+  }
+
+
+  /**
+   * Count Type ArticleServiceCountOutputType
+   */
+
+  export type ArticleServiceCountOutputType = {
+    pricings: number
+  }
+
+  export type ArticleServiceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    pricings?: boolean | ArticleServiceCountOutputTypeCountPricingsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ArticleServiceCountOutputType without action
+   */
+  export type ArticleServiceCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleServiceCountOutputType
+     */
+    select?: ArticleServiceCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ArticleServiceCountOutputType without action
+   */
+  export type ArticleServiceCountOutputTypeCountPricingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PricingWhereInput
+  }
+
+
+  /**
+   * Count Type PricingCountOutputType
+   */
+
+  export type PricingCountOutputType = {
+    periods: number
+  }
+
+  export type PricingCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    periods?: boolean | PricingCountOutputTypeCountPeriodsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PricingCountOutputType without action
+   */
+  export type PricingCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingCountOutputType
+     */
+    select?: PricingCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PricingCountOutputType without action
+   */
+  export type PricingCountOutputTypeCountPeriodsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PricingPeriodWhereInput
   }
 
 
@@ -7015,6 +7277,7 @@ export namespace Prisma {
     type_entite?: boolean | VocabularyDefaultArgs<ExtArgs>
     parent?: boolean | SectorZone$parentArgs<ExtArgs>
     children?: boolean | SectorZone$childrenArgs<ExtArgs>
+    pricings?: boolean | SectorZone$pricingsArgs<ExtArgs>
     _count?: boolean | SectorZoneCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["sectorZone"]>
 
@@ -7084,6 +7347,7 @@ export namespace Prisma {
     type_entite?: boolean | VocabularyDefaultArgs<ExtArgs>
     parent?: boolean | SectorZone$parentArgs<ExtArgs>
     children?: boolean | SectorZone$childrenArgs<ExtArgs>
+    pricings?: boolean | SectorZone$pricingsArgs<ExtArgs>
     _count?: boolean | SectorZoneCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SectorZoneIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7101,6 +7365,7 @@ export namespace Prisma {
       type_entite: Prisma.$VocabularyPayload<ExtArgs>
       parent: Prisma.$SectorZonePayload<ExtArgs> | null
       children: Prisma.$SectorZonePayload<ExtArgs>[]
+      pricings: Prisma.$PricingPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7516,6 +7781,7 @@ export namespace Prisma {
     type_entite<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     parent<T extends SectorZone$parentArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$parentArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     children<T extends SectorZone$childrenArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    pricings<T extends SectorZone$pricingsArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$pricingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8000,6 +8266,30 @@ export namespace Prisma {
   }
 
   /**
+   * SectorZone.pricings
+   */
+  export type SectorZone$pricingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    where?: PricingWhereInput
+    orderBy?: PricingOrderByWithRelationInput | PricingOrderByWithRelationInput[]
+    cursor?: PricingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PricingScalarFieldEnum | PricingScalarFieldEnum[]
+  }
+
+  /**
    * SectorZone without action
    */
   export type SectorZoneDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8277,6 +8567,7 @@ export namespace Prisma {
     updated_by?: boolean
     version_lock?: boolean
     families?: boolean | VatRate$familiesArgs<ExtArgs>
+    pricing_periods?: boolean | VatRate$pricing_periodsArgs<ExtArgs>
     _count?: boolean | VatRateCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["vatRate"]>
 
@@ -8328,6 +8619,7 @@ export namespace Prisma {
   export type VatRateOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "taux" | "libelle" | "libelle_ar" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["vatRate"]>
   export type VatRateInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     families?: boolean | VatRate$familiesArgs<ExtArgs>
+    pricing_periods?: boolean | VatRate$pricing_periodsArgs<ExtArgs>
     _count?: boolean | VatRateCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type VatRateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -8337,6 +8629,7 @@ export namespace Prisma {
     name: "VatRate"
     objects: {
       families: Prisma.$ArticleFamilyPayload<ExtArgs>[]
+      pricing_periods: Prisma.$PricingPeriodPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8746,6 +9039,7 @@ export namespace Prisma {
   export interface Prisma__VatRateClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     families<T extends VatRate$familiesArgs<ExtArgs> = {}>(args?: Subset<T, VatRate$familiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    pricing_periods<T extends VatRate$pricing_periodsArgs<ExtArgs> = {}>(args?: Subset<T, VatRate$pricing_periodsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9196,6 +9490,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ArticleFamilyScalarFieldEnum | ArticleFamilyScalarFieldEnum[]
+  }
+
+  /**
+   * VatRate.pricing_periods
+   */
+  export type VatRate$pricing_periodsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
+    where?: PricingPeriodWhereInput
+    orderBy?: PricingPeriodOrderByWithRelationInput | PricingPeriodOrderByWithRelationInput[]
+    cursor?: PricingPeriodWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PricingPeriodScalarFieldEnum | PricingPeriodScalarFieldEnum[]
   }
 
   /**
@@ -12140,6 +12458,8 @@ export namespace Prisma {
     type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
     unite?: boolean | VocabularyDefaultArgs<ExtArgs>
     type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
+    pricings?: boolean | ArticleService$pricingsArgs<ExtArgs>
+    _count?: boolean | ArticleServiceCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["articleService"]>
 
   export type ArticleServiceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -12225,6 +12545,8 @@ export namespace Prisma {
     type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
     unite?: boolean | VocabularyDefaultArgs<ExtArgs>
     type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
+    pricings?: boolean | ArticleService$pricingsArgs<ExtArgs>
+    _count?: boolean | ArticleServiceCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ArticleServiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
@@ -12249,6 +12571,7 @@ export namespace Prisma {
       type_article: Prisma.$VocabularyPayload<ExtArgs>
       unite: Prisma.$VocabularyPayload<ExtArgs>
       type_entite_indexation: Prisma.$VocabularyPayload<ExtArgs> | null
+      pricings: Prisma.$PricingPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -12669,6 +12992,7 @@ export namespace Prisma {
     type_article<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     unite<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     type_entite_indexation<T extends ArticleService$type_entite_indexationArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$type_entite_indexationArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    pricings<T extends ArticleService$pricingsArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$pricingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13132,6 +13456,30 @@ export namespace Prisma {
   }
 
   /**
+   * ArticleService.pricings
+   */
+  export type ArticleService$pricingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    where?: PricingWhereInput
+    orderBy?: PricingOrderByWithRelationInput | PricingOrderByWithRelationInput[]
+    cursor?: PricingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PricingScalarFieldEnum | PricingScalarFieldEnum[]
+  }
+
+  /**
    * ArticleService without action
    */
   export type ArticleServiceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13147,6 +13495,2428 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ArticleServiceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Pricing
+   */
+
+  export type AggregatePricing = {
+    _count: PricingCountAggregateOutputType | null
+    _avg: PricingAvgAggregateOutputType | null
+    _sum: PricingSumAggregateOutputType | null
+    _min: PricingMinAggregateOutputType | null
+    _max: PricingMaxAggregateOutputType | null
+  }
+
+  export type PricingAvgAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type PricingSumAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type PricingMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    article_id: string | null
+    secteur_zone_id: string | null
+    categorie_client_id: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type PricingMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    article_id: string | null
+    secteur_zone_id: string | null
+    categorie_client_id: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type PricingCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    article_id: number
+    secteur_zone_id: number
+    categorie_client_id: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type PricingAvgAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type PricingSumAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type PricingMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    article_id?: true
+    secteur_zone_id?: true
+    categorie_client_id?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type PricingMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    article_id?: true
+    secteur_zone_id?: true
+    categorie_client_id?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type PricingCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    article_id?: true
+    secteur_zone_id?: true
+    categorie_client_id?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type PricingAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Pricing to aggregate.
+     */
+    where?: PricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pricings to fetch.
+     */
+    orderBy?: PricingOrderByWithRelationInput | PricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pricings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Pricings
+    **/
+    _count?: true | PricingCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PricingAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PricingSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PricingMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PricingMaxAggregateInputType
+  }
+
+  export type GetPricingAggregateType<T extends PricingAggregateArgs> = {
+        [P in keyof T & keyof AggregatePricing]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePricing[P]>
+      : GetScalarType<T[P], AggregatePricing[P]>
+  }
+
+
+
+
+  export type PricingGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PricingWhereInput
+    orderBy?: PricingOrderByWithAggregationInput | PricingOrderByWithAggregationInput[]
+    by: PricingScalarFieldEnum[] | PricingScalarFieldEnum
+    having?: PricingScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PricingCountAggregateInputType | true
+    _avg?: PricingAvgAggregateInputType
+    _sum?: PricingSumAggregateInputType
+    _min?: PricingMinAggregateInputType
+    _max?: PricingMaxAggregateInputType
+  }
+
+  export type PricingGroupByOutputType = {
+    id: string
+    tenant_id: string
+    article_id: string
+    secteur_zone_id: string | null
+    categorie_client_id: string | null
+    statut: $Enums.ActiveStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: PricingCountAggregateOutputType | null
+    _avg: PricingAvgAggregateOutputType | null
+    _sum: PricingSumAggregateOutputType | null
+    _min: PricingMinAggregateOutputType | null
+    _max: PricingMaxAggregateOutputType | null
+  }
+
+  type GetPricingGroupByPayload<T extends PricingGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PricingGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PricingGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PricingGroupByOutputType[P]>
+            : GetScalarType<T[P], PricingGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PricingSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    article_id?: boolean
+    secteur_zone_id?: boolean
+    categorie_client_id?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+    periods?: boolean | Pricing$periodsArgs<ExtArgs>
+    _count?: boolean | PricingCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pricing"]>
+
+  export type PricingSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    article_id?: boolean
+    secteur_zone_id?: boolean
+    categorie_client_id?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+  }, ExtArgs["result"]["pricing"]>
+
+  export type PricingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    article_id?: boolean
+    secteur_zone_id?: boolean
+    categorie_client_id?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+  }, ExtArgs["result"]["pricing"]>
+
+  export type PricingSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    article_id?: boolean
+    secteur_zone_id?: boolean
+    categorie_client_id?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type PricingOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "article_id" | "secteur_zone_id" | "categorie_client_id" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["pricing"]>
+  export type PricingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+    periods?: boolean | Pricing$periodsArgs<ExtArgs>
+    _count?: boolean | PricingCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PricingIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+  }
+  export type PricingIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+  }
+
+  export type $PricingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Pricing"
+    objects: {
+      article: Prisma.$ArticleServicePayload<ExtArgs>
+      secteur_zone: Prisma.$SectorZonePayload<ExtArgs> | null
+      periods: Prisma.$PricingPeriodPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      article_id: string
+      secteur_zone_id: string | null
+      categorie_client_id: string | null
+      statut: $Enums.ActiveStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["pricing"]>
+    composites: {}
+  }
+
+  type PricingGetPayload<S extends boolean | null | undefined | PricingDefaultArgs> = $Result.GetResult<Prisma.$PricingPayload, S>
+
+  type PricingCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PricingFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PricingCountAggregateInputType | true
+    }
+
+  export interface PricingDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Pricing'], meta: { name: 'Pricing' } }
+    /**
+     * Find zero or one Pricing that matches the filter.
+     * @param {PricingFindUniqueArgs} args - Arguments to find a Pricing
+     * @example
+     * // Get one Pricing
+     * const pricing = await prisma.pricing.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PricingFindUniqueArgs>(args: SelectSubset<T, PricingFindUniqueArgs<ExtArgs>>): Prisma__PricingClient<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Pricing that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PricingFindUniqueOrThrowArgs} args - Arguments to find a Pricing
+     * @example
+     * // Get one Pricing
+     * const pricing = await prisma.pricing.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PricingFindUniqueOrThrowArgs>(args: SelectSubset<T, PricingFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PricingClient<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Pricing that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingFindFirstArgs} args - Arguments to find a Pricing
+     * @example
+     * // Get one Pricing
+     * const pricing = await prisma.pricing.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PricingFindFirstArgs>(args?: SelectSubset<T, PricingFindFirstArgs<ExtArgs>>): Prisma__PricingClient<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Pricing that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingFindFirstOrThrowArgs} args - Arguments to find a Pricing
+     * @example
+     * // Get one Pricing
+     * const pricing = await prisma.pricing.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PricingFindFirstOrThrowArgs>(args?: SelectSubset<T, PricingFindFirstOrThrowArgs<ExtArgs>>): Prisma__PricingClient<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Pricings that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Pricings
+     * const pricings = await prisma.pricing.findMany()
+     * 
+     * // Get first 10 Pricings
+     * const pricings = await prisma.pricing.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pricingWithIdOnly = await prisma.pricing.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PricingFindManyArgs>(args?: SelectSubset<T, PricingFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Pricing.
+     * @param {PricingCreateArgs} args - Arguments to create a Pricing.
+     * @example
+     * // Create one Pricing
+     * const Pricing = await prisma.pricing.create({
+     *   data: {
+     *     // ... data to create a Pricing
+     *   }
+     * })
+     * 
+     */
+    create<T extends PricingCreateArgs>(args: SelectSubset<T, PricingCreateArgs<ExtArgs>>): Prisma__PricingClient<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Pricings.
+     * @param {PricingCreateManyArgs} args - Arguments to create many Pricings.
+     * @example
+     * // Create many Pricings
+     * const pricing = await prisma.pricing.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PricingCreateManyArgs>(args?: SelectSubset<T, PricingCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Pricings and returns the data saved in the database.
+     * @param {PricingCreateManyAndReturnArgs} args - Arguments to create many Pricings.
+     * @example
+     * // Create many Pricings
+     * const pricing = await prisma.pricing.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Pricings and only return the `id`
+     * const pricingWithIdOnly = await prisma.pricing.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PricingCreateManyAndReturnArgs>(args?: SelectSubset<T, PricingCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Pricing.
+     * @param {PricingDeleteArgs} args - Arguments to delete one Pricing.
+     * @example
+     * // Delete one Pricing
+     * const Pricing = await prisma.pricing.delete({
+     *   where: {
+     *     // ... filter to delete one Pricing
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PricingDeleteArgs>(args: SelectSubset<T, PricingDeleteArgs<ExtArgs>>): Prisma__PricingClient<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Pricing.
+     * @param {PricingUpdateArgs} args - Arguments to update one Pricing.
+     * @example
+     * // Update one Pricing
+     * const pricing = await prisma.pricing.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PricingUpdateArgs>(args: SelectSubset<T, PricingUpdateArgs<ExtArgs>>): Prisma__PricingClient<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Pricings.
+     * @param {PricingDeleteManyArgs} args - Arguments to filter Pricings to delete.
+     * @example
+     * // Delete a few Pricings
+     * const { count } = await prisma.pricing.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PricingDeleteManyArgs>(args?: SelectSubset<T, PricingDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Pricings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Pricings
+     * const pricing = await prisma.pricing.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PricingUpdateManyArgs>(args: SelectSubset<T, PricingUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Pricings and returns the data updated in the database.
+     * @param {PricingUpdateManyAndReturnArgs} args - Arguments to update many Pricings.
+     * @example
+     * // Update many Pricings
+     * const pricing = await prisma.pricing.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Pricings and only return the `id`
+     * const pricingWithIdOnly = await prisma.pricing.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PricingUpdateManyAndReturnArgs>(args: SelectSubset<T, PricingUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Pricing.
+     * @param {PricingUpsertArgs} args - Arguments to update or create a Pricing.
+     * @example
+     * // Update or create a Pricing
+     * const pricing = await prisma.pricing.upsert({
+     *   create: {
+     *     // ... data to create a Pricing
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Pricing we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PricingUpsertArgs>(args: SelectSubset<T, PricingUpsertArgs<ExtArgs>>): Prisma__PricingClient<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Pricings.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingCountArgs} args - Arguments to filter Pricings to count.
+     * @example
+     * // Count the number of Pricings
+     * const count = await prisma.pricing.count({
+     *   where: {
+     *     // ... the filter for the Pricings we want to count
+     *   }
+     * })
+    **/
+    count<T extends PricingCountArgs>(
+      args?: Subset<T, PricingCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PricingCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Pricing.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PricingAggregateArgs>(args: Subset<T, PricingAggregateArgs>): Prisma.PrismaPromise<GetPricingAggregateType<T>>
+
+    /**
+     * Group by Pricing.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PricingGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PricingGroupByArgs['orderBy'] }
+        : { orderBy?: PricingGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PricingGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPricingGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Pricing model
+   */
+  readonly fields: PricingFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Pricing.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PricingClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    article<T extends ArticleServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleServiceDefaultArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    secteur_zone<T extends Pricing$secteur_zoneArgs<ExtArgs> = {}>(args?: Subset<T, Pricing$secteur_zoneArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    periods<T extends Pricing$periodsArgs<ExtArgs> = {}>(args?: Subset<T, Pricing$periodsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Pricing model
+   */
+  interface PricingFieldRefs {
+    readonly id: FieldRef<"Pricing", 'String'>
+    readonly tenant_id: FieldRef<"Pricing", 'String'>
+    readonly article_id: FieldRef<"Pricing", 'String'>
+    readonly secteur_zone_id: FieldRef<"Pricing", 'String'>
+    readonly categorie_client_id: FieldRef<"Pricing", 'String'>
+    readonly statut: FieldRef<"Pricing", 'ActiveStatus'>
+    readonly created_at: FieldRef<"Pricing", 'DateTime'>
+    readonly created_by: FieldRef<"Pricing", 'String'>
+    readonly updated_at: FieldRef<"Pricing", 'DateTime'>
+    readonly updated_by: FieldRef<"Pricing", 'String'>
+    readonly version_lock: FieldRef<"Pricing", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Pricing findUnique
+   */
+  export type PricingFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    /**
+     * Filter, which Pricing to fetch.
+     */
+    where: PricingWhereUniqueInput
+  }
+
+  /**
+   * Pricing findUniqueOrThrow
+   */
+  export type PricingFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    /**
+     * Filter, which Pricing to fetch.
+     */
+    where: PricingWhereUniqueInput
+  }
+
+  /**
+   * Pricing findFirst
+   */
+  export type PricingFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    /**
+     * Filter, which Pricing to fetch.
+     */
+    where?: PricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pricings to fetch.
+     */
+    orderBy?: PricingOrderByWithRelationInput | PricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Pricings.
+     */
+    cursor?: PricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pricings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Pricings.
+     */
+    distinct?: PricingScalarFieldEnum | PricingScalarFieldEnum[]
+  }
+
+  /**
+   * Pricing findFirstOrThrow
+   */
+  export type PricingFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    /**
+     * Filter, which Pricing to fetch.
+     */
+    where?: PricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pricings to fetch.
+     */
+    orderBy?: PricingOrderByWithRelationInput | PricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Pricings.
+     */
+    cursor?: PricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pricings.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Pricings.
+     */
+    distinct?: PricingScalarFieldEnum | PricingScalarFieldEnum[]
+  }
+
+  /**
+   * Pricing findMany
+   */
+  export type PricingFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    /**
+     * Filter, which Pricings to fetch.
+     */
+    where?: PricingWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Pricings to fetch.
+     */
+    orderBy?: PricingOrderByWithRelationInput | PricingOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Pricings.
+     */
+    cursor?: PricingWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Pricings from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Pricings.
+     */
+    skip?: number
+    distinct?: PricingScalarFieldEnum | PricingScalarFieldEnum[]
+  }
+
+  /**
+   * Pricing create
+   */
+  export type PricingCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Pricing.
+     */
+    data: XOR<PricingCreateInput, PricingUncheckedCreateInput>
+  }
+
+  /**
+   * Pricing createMany
+   */
+  export type PricingCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Pricings.
+     */
+    data: PricingCreateManyInput | PricingCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Pricing createManyAndReturn
+   */
+  export type PricingCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * The data used to create many Pricings.
+     */
+    data: PricingCreateManyInput | PricingCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Pricing update
+   */
+  export type PricingUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Pricing.
+     */
+    data: XOR<PricingUpdateInput, PricingUncheckedUpdateInput>
+    /**
+     * Choose, which Pricing to update.
+     */
+    where: PricingWhereUniqueInput
+  }
+
+  /**
+   * Pricing updateMany
+   */
+  export type PricingUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Pricings.
+     */
+    data: XOR<PricingUpdateManyMutationInput, PricingUncheckedUpdateManyInput>
+    /**
+     * Filter which Pricings to update
+     */
+    where?: PricingWhereInput
+    /**
+     * Limit how many Pricings to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Pricing updateManyAndReturn
+   */
+  export type PricingUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * The data used to update Pricings.
+     */
+    data: XOR<PricingUpdateManyMutationInput, PricingUncheckedUpdateManyInput>
+    /**
+     * Filter which Pricings to update
+     */
+    where?: PricingWhereInput
+    /**
+     * Limit how many Pricings to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Pricing upsert
+   */
+  export type PricingUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Pricing to update in case it exists.
+     */
+    where: PricingWhereUniqueInput
+    /**
+     * In case the Pricing found by the `where` argument doesn't exist, create a new Pricing with this data.
+     */
+    create: XOR<PricingCreateInput, PricingUncheckedCreateInput>
+    /**
+     * In case the Pricing was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PricingUpdateInput, PricingUncheckedUpdateInput>
+  }
+
+  /**
+   * Pricing delete
+   */
+  export type PricingDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    /**
+     * Filter which Pricing to delete.
+     */
+    where: PricingWhereUniqueInput
+  }
+
+  /**
+   * Pricing deleteMany
+   */
+  export type PricingDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Pricings to delete
+     */
+    where?: PricingWhereInput
+    /**
+     * Limit how many Pricings to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Pricing.secteur_zone
+   */
+  export type Pricing$secteur_zoneArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SectorZone
+     */
+    select?: SectorZoneSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SectorZone
+     */
+    omit?: SectorZoneOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SectorZoneInclude<ExtArgs> | null
+    where?: SectorZoneWhereInput
+  }
+
+  /**
+   * Pricing.periods
+   */
+  export type Pricing$periodsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
+    where?: PricingPeriodWhereInput
+    orderBy?: PricingPeriodOrderByWithRelationInput | PricingPeriodOrderByWithRelationInput[]
+    cursor?: PricingPeriodWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PricingPeriodScalarFieldEnum | PricingPeriodScalarFieldEnum[]
+  }
+
+  /**
+   * Pricing without action
+   */
+  export type PricingDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PricingPeriod
+   */
+
+  export type AggregatePricingPeriod = {
+    _count: PricingPeriodCountAggregateOutputType | null
+    _avg: PricingPeriodAvgAggregateOutputType | null
+    _sum: PricingPeriodSumAggregateOutputType | null
+    _min: PricingPeriodMinAggregateOutputType | null
+    _max: PricingPeriodMaxAggregateOutputType | null
+  }
+
+  export type PricingPeriodAvgAggregateOutputType = {
+    prix_unitaire_ht: Decimal | null
+    version_lock: number | null
+  }
+
+  export type PricingPeriodSumAggregateOutputType = {
+    prix_unitaire_ht: Decimal | null
+    version_lock: number | null
+  }
+
+  export type PricingPeriodMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    tarification_id: string | null
+    tva_id: string | null
+    prix_unitaire_ht: Decimal | null
+    date_debut: Date | null
+    date_fin: Date | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type PricingPeriodMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    tarification_id: string | null
+    tva_id: string | null
+    prix_unitaire_ht: Decimal | null
+    date_debut: Date | null
+    date_fin: Date | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type PricingPeriodCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    tarification_id: number
+    tva_id: number
+    prix_unitaire_ht: number
+    date_debut: number
+    date_fin: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type PricingPeriodAvgAggregateInputType = {
+    prix_unitaire_ht?: true
+    version_lock?: true
+  }
+
+  export type PricingPeriodSumAggregateInputType = {
+    prix_unitaire_ht?: true
+    version_lock?: true
+  }
+
+  export type PricingPeriodMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    tarification_id?: true
+    tva_id?: true
+    prix_unitaire_ht?: true
+    date_debut?: true
+    date_fin?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type PricingPeriodMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    tarification_id?: true
+    tva_id?: true
+    prix_unitaire_ht?: true
+    date_debut?: true
+    date_fin?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type PricingPeriodCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    tarification_id?: true
+    tva_id?: true
+    prix_unitaire_ht?: true
+    date_debut?: true
+    date_fin?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type PricingPeriodAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PricingPeriod to aggregate.
+     */
+    where?: PricingPeriodWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PricingPeriods to fetch.
+     */
+    orderBy?: PricingPeriodOrderByWithRelationInput | PricingPeriodOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PricingPeriodWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PricingPeriods from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PricingPeriods.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PricingPeriods
+    **/
+    _count?: true | PricingPeriodCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PricingPeriodAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PricingPeriodSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PricingPeriodMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PricingPeriodMaxAggregateInputType
+  }
+
+  export type GetPricingPeriodAggregateType<T extends PricingPeriodAggregateArgs> = {
+        [P in keyof T & keyof AggregatePricingPeriod]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePricingPeriod[P]>
+      : GetScalarType<T[P], AggregatePricingPeriod[P]>
+  }
+
+
+
+
+  export type PricingPeriodGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PricingPeriodWhereInput
+    orderBy?: PricingPeriodOrderByWithAggregationInput | PricingPeriodOrderByWithAggregationInput[]
+    by: PricingPeriodScalarFieldEnum[] | PricingPeriodScalarFieldEnum
+    having?: PricingPeriodScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PricingPeriodCountAggregateInputType | true
+    _avg?: PricingPeriodAvgAggregateInputType
+    _sum?: PricingPeriodSumAggregateInputType
+    _min?: PricingPeriodMinAggregateInputType
+    _max?: PricingPeriodMaxAggregateInputType
+  }
+
+  export type PricingPeriodGroupByOutputType = {
+    id: string
+    tenant_id: string
+    tarification_id: string
+    tva_id: string
+    prix_unitaire_ht: Decimal
+    date_debut: Date
+    date_fin: Date | null
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: PricingPeriodCountAggregateOutputType | null
+    _avg: PricingPeriodAvgAggregateOutputType | null
+    _sum: PricingPeriodSumAggregateOutputType | null
+    _min: PricingPeriodMinAggregateOutputType | null
+    _max: PricingPeriodMaxAggregateOutputType | null
+  }
+
+  type GetPricingPeriodGroupByPayload<T extends PricingPeriodGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PricingPeriodGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PricingPeriodGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PricingPeriodGroupByOutputType[P]>
+            : GetScalarType<T[P], PricingPeriodGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PricingPeriodSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    tarification_id?: boolean
+    tva_id?: boolean
+    prix_unitaire_ht?: boolean
+    date_debut?: boolean
+    date_fin?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    tarification?: boolean | PricingDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pricingPeriod"]>
+
+  export type PricingPeriodSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    tarification_id?: boolean
+    tva_id?: boolean
+    prix_unitaire_ht?: boolean
+    date_debut?: boolean
+    date_fin?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    tarification?: boolean | PricingDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pricingPeriod"]>
+
+  export type PricingPeriodSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    tarification_id?: boolean
+    tva_id?: boolean
+    prix_unitaire_ht?: boolean
+    date_debut?: boolean
+    date_fin?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    tarification?: boolean | PricingDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["pricingPeriod"]>
+
+  export type PricingPeriodSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    tarification_id?: boolean
+    tva_id?: boolean
+    prix_unitaire_ht?: boolean
+    date_debut?: boolean
+    date_fin?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type PricingPeriodOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "tarification_id" | "tva_id" | "prix_unitaire_ht" | "date_debut" | "date_fin" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["pricingPeriod"]>
+  export type PricingPeriodInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tarification?: boolean | PricingDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }
+  export type PricingPeriodIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tarification?: boolean | PricingDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }
+  export type PricingPeriodIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    tarification?: boolean | PricingDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }
+
+  export type $PricingPeriodPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PricingPeriod"
+    objects: {
+      tarification: Prisma.$PricingPayload<ExtArgs>
+      tva: Prisma.$VatRatePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      tarification_id: string
+      tva_id: string
+      prix_unitaire_ht: Prisma.Decimal
+      date_debut: Date
+      date_fin: Date | null
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["pricingPeriod"]>
+    composites: {}
+  }
+
+  type PricingPeriodGetPayload<S extends boolean | null | undefined | PricingPeriodDefaultArgs> = $Result.GetResult<Prisma.$PricingPeriodPayload, S>
+
+  type PricingPeriodCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PricingPeriodFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PricingPeriodCountAggregateInputType | true
+    }
+
+  export interface PricingPeriodDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PricingPeriod'], meta: { name: 'PricingPeriod' } }
+    /**
+     * Find zero or one PricingPeriod that matches the filter.
+     * @param {PricingPeriodFindUniqueArgs} args - Arguments to find a PricingPeriod
+     * @example
+     * // Get one PricingPeriod
+     * const pricingPeriod = await prisma.pricingPeriod.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PricingPeriodFindUniqueArgs>(args: SelectSubset<T, PricingPeriodFindUniqueArgs<ExtArgs>>): Prisma__PricingPeriodClient<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PricingPeriod that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PricingPeriodFindUniqueOrThrowArgs} args - Arguments to find a PricingPeriod
+     * @example
+     * // Get one PricingPeriod
+     * const pricingPeriod = await prisma.pricingPeriod.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PricingPeriodFindUniqueOrThrowArgs>(args: SelectSubset<T, PricingPeriodFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PricingPeriodClient<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PricingPeriod that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingPeriodFindFirstArgs} args - Arguments to find a PricingPeriod
+     * @example
+     * // Get one PricingPeriod
+     * const pricingPeriod = await prisma.pricingPeriod.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PricingPeriodFindFirstArgs>(args?: SelectSubset<T, PricingPeriodFindFirstArgs<ExtArgs>>): Prisma__PricingPeriodClient<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PricingPeriod that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingPeriodFindFirstOrThrowArgs} args - Arguments to find a PricingPeriod
+     * @example
+     * // Get one PricingPeriod
+     * const pricingPeriod = await prisma.pricingPeriod.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PricingPeriodFindFirstOrThrowArgs>(args?: SelectSubset<T, PricingPeriodFindFirstOrThrowArgs<ExtArgs>>): Prisma__PricingPeriodClient<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PricingPeriods that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingPeriodFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PricingPeriods
+     * const pricingPeriods = await prisma.pricingPeriod.findMany()
+     * 
+     * // Get first 10 PricingPeriods
+     * const pricingPeriods = await prisma.pricingPeriod.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const pricingPeriodWithIdOnly = await prisma.pricingPeriod.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PricingPeriodFindManyArgs>(args?: SelectSubset<T, PricingPeriodFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PricingPeriod.
+     * @param {PricingPeriodCreateArgs} args - Arguments to create a PricingPeriod.
+     * @example
+     * // Create one PricingPeriod
+     * const PricingPeriod = await prisma.pricingPeriod.create({
+     *   data: {
+     *     // ... data to create a PricingPeriod
+     *   }
+     * })
+     * 
+     */
+    create<T extends PricingPeriodCreateArgs>(args: SelectSubset<T, PricingPeriodCreateArgs<ExtArgs>>): Prisma__PricingPeriodClient<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PricingPeriods.
+     * @param {PricingPeriodCreateManyArgs} args - Arguments to create many PricingPeriods.
+     * @example
+     * // Create many PricingPeriods
+     * const pricingPeriod = await prisma.pricingPeriod.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PricingPeriodCreateManyArgs>(args?: SelectSubset<T, PricingPeriodCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PricingPeriods and returns the data saved in the database.
+     * @param {PricingPeriodCreateManyAndReturnArgs} args - Arguments to create many PricingPeriods.
+     * @example
+     * // Create many PricingPeriods
+     * const pricingPeriod = await prisma.pricingPeriod.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PricingPeriods and only return the `id`
+     * const pricingPeriodWithIdOnly = await prisma.pricingPeriod.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PricingPeriodCreateManyAndReturnArgs>(args?: SelectSubset<T, PricingPeriodCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PricingPeriod.
+     * @param {PricingPeriodDeleteArgs} args - Arguments to delete one PricingPeriod.
+     * @example
+     * // Delete one PricingPeriod
+     * const PricingPeriod = await prisma.pricingPeriod.delete({
+     *   where: {
+     *     // ... filter to delete one PricingPeriod
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PricingPeriodDeleteArgs>(args: SelectSubset<T, PricingPeriodDeleteArgs<ExtArgs>>): Prisma__PricingPeriodClient<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PricingPeriod.
+     * @param {PricingPeriodUpdateArgs} args - Arguments to update one PricingPeriod.
+     * @example
+     * // Update one PricingPeriod
+     * const pricingPeriod = await prisma.pricingPeriod.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PricingPeriodUpdateArgs>(args: SelectSubset<T, PricingPeriodUpdateArgs<ExtArgs>>): Prisma__PricingPeriodClient<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PricingPeriods.
+     * @param {PricingPeriodDeleteManyArgs} args - Arguments to filter PricingPeriods to delete.
+     * @example
+     * // Delete a few PricingPeriods
+     * const { count } = await prisma.pricingPeriod.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PricingPeriodDeleteManyArgs>(args?: SelectSubset<T, PricingPeriodDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PricingPeriods.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingPeriodUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PricingPeriods
+     * const pricingPeriod = await prisma.pricingPeriod.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PricingPeriodUpdateManyArgs>(args: SelectSubset<T, PricingPeriodUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PricingPeriods and returns the data updated in the database.
+     * @param {PricingPeriodUpdateManyAndReturnArgs} args - Arguments to update many PricingPeriods.
+     * @example
+     * // Update many PricingPeriods
+     * const pricingPeriod = await prisma.pricingPeriod.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PricingPeriods and only return the `id`
+     * const pricingPeriodWithIdOnly = await prisma.pricingPeriod.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PricingPeriodUpdateManyAndReturnArgs>(args: SelectSubset<T, PricingPeriodUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PricingPeriod.
+     * @param {PricingPeriodUpsertArgs} args - Arguments to update or create a PricingPeriod.
+     * @example
+     * // Update or create a PricingPeriod
+     * const pricingPeriod = await prisma.pricingPeriod.upsert({
+     *   create: {
+     *     // ... data to create a PricingPeriod
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PricingPeriod we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PricingPeriodUpsertArgs>(args: SelectSubset<T, PricingPeriodUpsertArgs<ExtArgs>>): Prisma__PricingPeriodClient<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PricingPeriods.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingPeriodCountArgs} args - Arguments to filter PricingPeriods to count.
+     * @example
+     * // Count the number of PricingPeriods
+     * const count = await prisma.pricingPeriod.count({
+     *   where: {
+     *     // ... the filter for the PricingPeriods we want to count
+     *   }
+     * })
+    **/
+    count<T extends PricingPeriodCountArgs>(
+      args?: Subset<T, PricingPeriodCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PricingPeriodCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PricingPeriod.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingPeriodAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PricingPeriodAggregateArgs>(args: Subset<T, PricingPeriodAggregateArgs>): Prisma.PrismaPromise<GetPricingPeriodAggregateType<T>>
+
+    /**
+     * Group by PricingPeriod.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PricingPeriodGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PricingPeriodGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PricingPeriodGroupByArgs['orderBy'] }
+        : { orderBy?: PricingPeriodGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PricingPeriodGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPricingPeriodGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PricingPeriod model
+   */
+  readonly fields: PricingPeriodFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PricingPeriod.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PricingPeriodClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    tarification<T extends PricingDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PricingDefaultArgs<ExtArgs>>): Prisma__PricingClient<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tva<T extends VatRateDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VatRateDefaultArgs<ExtArgs>>): Prisma__VatRateClient<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PricingPeriod model
+   */
+  interface PricingPeriodFieldRefs {
+    readonly id: FieldRef<"PricingPeriod", 'String'>
+    readonly tenant_id: FieldRef<"PricingPeriod", 'String'>
+    readonly tarification_id: FieldRef<"PricingPeriod", 'String'>
+    readonly tva_id: FieldRef<"PricingPeriod", 'String'>
+    readonly prix_unitaire_ht: FieldRef<"PricingPeriod", 'Decimal'>
+    readonly date_debut: FieldRef<"PricingPeriod", 'DateTime'>
+    readonly date_fin: FieldRef<"PricingPeriod", 'DateTime'>
+    readonly created_at: FieldRef<"PricingPeriod", 'DateTime'>
+    readonly created_by: FieldRef<"PricingPeriod", 'String'>
+    readonly updated_at: FieldRef<"PricingPeriod", 'DateTime'>
+    readonly updated_by: FieldRef<"PricingPeriod", 'String'>
+    readonly version_lock: FieldRef<"PricingPeriod", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PricingPeriod findUnique
+   */
+  export type PricingPeriodFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
+    /**
+     * Filter, which PricingPeriod to fetch.
+     */
+    where: PricingPeriodWhereUniqueInput
+  }
+
+  /**
+   * PricingPeriod findUniqueOrThrow
+   */
+  export type PricingPeriodFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
+    /**
+     * Filter, which PricingPeriod to fetch.
+     */
+    where: PricingPeriodWhereUniqueInput
+  }
+
+  /**
+   * PricingPeriod findFirst
+   */
+  export type PricingPeriodFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
+    /**
+     * Filter, which PricingPeriod to fetch.
+     */
+    where?: PricingPeriodWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PricingPeriods to fetch.
+     */
+    orderBy?: PricingPeriodOrderByWithRelationInput | PricingPeriodOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PricingPeriods.
+     */
+    cursor?: PricingPeriodWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PricingPeriods from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PricingPeriods.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PricingPeriods.
+     */
+    distinct?: PricingPeriodScalarFieldEnum | PricingPeriodScalarFieldEnum[]
+  }
+
+  /**
+   * PricingPeriod findFirstOrThrow
+   */
+  export type PricingPeriodFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
+    /**
+     * Filter, which PricingPeriod to fetch.
+     */
+    where?: PricingPeriodWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PricingPeriods to fetch.
+     */
+    orderBy?: PricingPeriodOrderByWithRelationInput | PricingPeriodOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PricingPeriods.
+     */
+    cursor?: PricingPeriodWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PricingPeriods from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PricingPeriods.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PricingPeriods.
+     */
+    distinct?: PricingPeriodScalarFieldEnum | PricingPeriodScalarFieldEnum[]
+  }
+
+  /**
+   * PricingPeriod findMany
+   */
+  export type PricingPeriodFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
+    /**
+     * Filter, which PricingPeriods to fetch.
+     */
+    where?: PricingPeriodWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PricingPeriods to fetch.
+     */
+    orderBy?: PricingPeriodOrderByWithRelationInput | PricingPeriodOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PricingPeriods.
+     */
+    cursor?: PricingPeriodWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PricingPeriods from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PricingPeriods.
+     */
+    skip?: number
+    distinct?: PricingPeriodScalarFieldEnum | PricingPeriodScalarFieldEnum[]
+  }
+
+  /**
+   * PricingPeriod create
+   */
+  export type PricingPeriodCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PricingPeriod.
+     */
+    data: XOR<PricingPeriodCreateInput, PricingPeriodUncheckedCreateInput>
+  }
+
+  /**
+   * PricingPeriod createMany
+   */
+  export type PricingPeriodCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PricingPeriods.
+     */
+    data: PricingPeriodCreateManyInput | PricingPeriodCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PricingPeriod createManyAndReturn
+   */
+  export type PricingPeriodCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * The data used to create many PricingPeriods.
+     */
+    data: PricingPeriodCreateManyInput | PricingPeriodCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PricingPeriod update
+   */
+  export type PricingPeriodUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PricingPeriod.
+     */
+    data: XOR<PricingPeriodUpdateInput, PricingPeriodUncheckedUpdateInput>
+    /**
+     * Choose, which PricingPeriod to update.
+     */
+    where: PricingPeriodWhereUniqueInput
+  }
+
+  /**
+   * PricingPeriod updateMany
+   */
+  export type PricingPeriodUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PricingPeriods.
+     */
+    data: XOR<PricingPeriodUpdateManyMutationInput, PricingPeriodUncheckedUpdateManyInput>
+    /**
+     * Filter which PricingPeriods to update
+     */
+    where?: PricingPeriodWhereInput
+    /**
+     * Limit how many PricingPeriods to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PricingPeriod updateManyAndReturn
+   */
+  export type PricingPeriodUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * The data used to update PricingPeriods.
+     */
+    data: XOR<PricingPeriodUpdateManyMutationInput, PricingPeriodUncheckedUpdateManyInput>
+    /**
+     * Filter which PricingPeriods to update
+     */
+    where?: PricingPeriodWhereInput
+    /**
+     * Limit how many PricingPeriods to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PricingPeriod upsert
+   */
+  export type PricingPeriodUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PricingPeriod to update in case it exists.
+     */
+    where: PricingPeriodWhereUniqueInput
+    /**
+     * In case the PricingPeriod found by the `where` argument doesn't exist, create a new PricingPeriod with this data.
+     */
+    create: XOR<PricingPeriodCreateInput, PricingPeriodUncheckedCreateInput>
+    /**
+     * In case the PricingPeriod was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PricingPeriodUpdateInput, PricingPeriodUncheckedUpdateInput>
+  }
+
+  /**
+   * PricingPeriod delete
+   */
+  export type PricingPeriodDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
+    /**
+     * Filter which PricingPeriod to delete.
+     */
+    where: PricingPeriodWhereUniqueInput
+  }
+
+  /**
+   * PricingPeriod deleteMany
+   */
+  export type PricingPeriodDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PricingPeriods to delete
+     */
+    where?: PricingPeriodWhereInput
+    /**
+     * Limit how many PricingPeriods to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PricingPeriod without action
+   */
+  export type PricingPeriodDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PricingPeriod
+     */
+    select?: PricingPeriodSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PricingPeriod
+     */
+    omit?: PricingPeriodOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingPeriodInclude<ExtArgs> | null
   }
 
 
@@ -13340,6 +16110,41 @@ export namespace Prisma {
   };
 
   export type ArticleServiceScalarFieldEnum = (typeof ArticleServiceScalarFieldEnum)[keyof typeof ArticleServiceScalarFieldEnum]
+
+
+  export const PricingScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    article_id: 'article_id',
+    secteur_zone_id: 'secteur_zone_id',
+    categorie_client_id: 'categorie_client_id',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type PricingScalarFieldEnum = (typeof PricingScalarFieldEnum)[keyof typeof PricingScalarFieldEnum]
+
+
+  export const PricingPeriodScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    tarification_id: 'tarification_id',
+    tva_id: 'tva_id',
+    prix_unitaire_ht: 'prix_unitaire_ht',
+    date_debut: 'date_debut',
+    date_fin: 'date_fin',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type PricingPeriodScalarFieldEnum = (typeof PricingPeriodScalarFieldEnum)[keyof typeof PricingPeriodScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -13927,6 +16732,7 @@ export namespace Prisma {
     type_entite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
     parent?: XOR<SectorZoneNullableScalarRelationFilter, SectorZoneWhereInput> | null
     children?: SectorZoneListRelationFilter
+    pricings?: PricingListRelationFilter
   }
 
   export type SectorZoneOrderByWithRelationInput = {
@@ -13949,6 +16755,7 @@ export namespace Prisma {
     type_entite?: VocabularyOrderByWithRelationInput
     parent?: SectorZoneOrderByWithRelationInput
     children?: SectorZoneOrderByRelationAggregateInput
+    pricings?: PricingOrderByRelationAggregateInput
   }
 
   export type SectorZoneWhereUniqueInput = Prisma.AtLeast<{
@@ -13975,6 +16782,7 @@ export namespace Prisma {
     type_entite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
     parent?: XOR<SectorZoneNullableScalarRelationFilter, SectorZoneWhereInput> | null
     children?: SectorZoneListRelationFilter
+    pricings?: PricingListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type SectorZoneOrderByWithAggregationInput = {
@@ -14040,6 +16848,7 @@ export namespace Prisma {
     updated_by?: UuidFilter<"VatRate"> | string
     version_lock?: IntFilter<"VatRate"> | number
     families?: ArticleFamilyListRelationFilter
+    pricing_periods?: PricingPeriodListRelationFilter
   }
 
   export type VatRateOrderByWithRelationInput = {
@@ -14056,6 +16865,7 @@ export namespace Prisma {
     updated_by?: SortOrder
     version_lock?: SortOrder
     families?: ArticleFamilyOrderByRelationAggregateInput
+    pricing_periods?: PricingPeriodOrderByRelationAggregateInput
   }
 
   export type VatRateWhereUniqueInput = Prisma.AtLeast<{
@@ -14076,6 +16886,7 @@ export namespace Prisma {
     updated_by?: UuidFilter<"VatRate"> | string
     version_lock?: IntFilter<"VatRate"> | number
     families?: ArticleFamilyListRelationFilter
+    pricing_periods?: PricingPeriodListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type VatRateOrderByWithAggregationInput = {
@@ -14383,6 +17194,7 @@ export namespace Prisma {
     type_article?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
     unite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
     type_entite_indexation?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+    pricings?: PricingListRelationFilter
   }
 
   export type ArticleServiceOrderByWithRelationInput = {
@@ -14410,6 +17222,7 @@ export namespace Prisma {
     type_article?: VocabularyOrderByWithRelationInput
     unite?: VocabularyOrderByWithRelationInput
     type_entite_indexation?: VocabularyOrderByWithRelationInput
+    pricings?: PricingOrderByRelationAggregateInput
   }
 
   export type ArticleServiceWhereUniqueInput = Prisma.AtLeast<{
@@ -14441,6 +17254,7 @@ export namespace Prisma {
     type_article?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
     unite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
     type_entite_indexation?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+    pricings?: PricingListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type ArticleServiceOrderByWithAggregationInput = {
@@ -14493,6 +17307,194 @@ export namespace Prisma {
     updated_at?: DateTimeWithAggregatesFilter<"ArticleService"> | Date | string
     updated_by?: UuidWithAggregatesFilter<"ArticleService"> | string
     version_lock?: IntWithAggregatesFilter<"ArticleService"> | number
+  }
+
+  export type PricingWhereInput = {
+    AND?: PricingWhereInput | PricingWhereInput[]
+    OR?: PricingWhereInput[]
+    NOT?: PricingWhereInput | PricingWhereInput[]
+    id?: UuidFilter<"Pricing"> | string
+    tenant_id?: UuidFilter<"Pricing"> | string
+    article_id?: UuidFilter<"Pricing"> | string
+    secteur_zone_id?: UuidNullableFilter<"Pricing"> | string | null
+    categorie_client_id?: UuidNullableFilter<"Pricing"> | string | null
+    statut?: EnumActiveStatusFilter<"Pricing"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"Pricing"> | Date | string
+    created_by?: UuidFilter<"Pricing"> | string
+    updated_at?: DateTimeFilter<"Pricing"> | Date | string
+    updated_by?: UuidFilter<"Pricing"> | string
+    version_lock?: IntFilter<"Pricing"> | number
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+    secteur_zone?: XOR<SectorZoneNullableScalarRelationFilter, SectorZoneWhereInput> | null
+    periods?: PricingPeriodListRelationFilter
+  }
+
+  export type PricingOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    article_id?: SortOrder
+    secteur_zone_id?: SortOrderInput | SortOrder
+    categorie_client_id?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    article?: ArticleServiceOrderByWithRelationInput
+    secteur_zone?: SectorZoneOrderByWithRelationInput
+    periods?: PricingPeriodOrderByRelationAggregateInput
+  }
+
+  export type PricingWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PricingWhereInput | PricingWhereInput[]
+    OR?: PricingWhereInput[]
+    NOT?: PricingWhereInput | PricingWhereInput[]
+    tenant_id?: UuidFilter<"Pricing"> | string
+    article_id?: UuidFilter<"Pricing"> | string
+    secteur_zone_id?: UuidNullableFilter<"Pricing"> | string | null
+    categorie_client_id?: UuidNullableFilter<"Pricing"> | string | null
+    statut?: EnumActiveStatusFilter<"Pricing"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"Pricing"> | Date | string
+    created_by?: UuidFilter<"Pricing"> | string
+    updated_at?: DateTimeFilter<"Pricing"> | Date | string
+    updated_by?: UuidFilter<"Pricing"> | string
+    version_lock?: IntFilter<"Pricing"> | number
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+    secteur_zone?: XOR<SectorZoneNullableScalarRelationFilter, SectorZoneWhereInput> | null
+    periods?: PricingPeriodListRelationFilter
+  }, "id">
+
+  export type PricingOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    article_id?: SortOrder
+    secteur_zone_id?: SortOrderInput | SortOrder
+    categorie_client_id?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: PricingCountOrderByAggregateInput
+    _avg?: PricingAvgOrderByAggregateInput
+    _max?: PricingMaxOrderByAggregateInput
+    _min?: PricingMinOrderByAggregateInput
+    _sum?: PricingSumOrderByAggregateInput
+  }
+
+  export type PricingScalarWhereWithAggregatesInput = {
+    AND?: PricingScalarWhereWithAggregatesInput | PricingScalarWhereWithAggregatesInput[]
+    OR?: PricingScalarWhereWithAggregatesInput[]
+    NOT?: PricingScalarWhereWithAggregatesInput | PricingScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"Pricing"> | string
+    tenant_id?: UuidWithAggregatesFilter<"Pricing"> | string
+    article_id?: UuidWithAggregatesFilter<"Pricing"> | string
+    secteur_zone_id?: UuidNullableWithAggregatesFilter<"Pricing"> | string | null
+    categorie_client_id?: UuidNullableWithAggregatesFilter<"Pricing"> | string | null
+    statut?: EnumActiveStatusWithAggregatesFilter<"Pricing"> | $Enums.ActiveStatus
+    created_at?: DateTimeWithAggregatesFilter<"Pricing"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"Pricing"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"Pricing"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"Pricing"> | string
+    version_lock?: IntWithAggregatesFilter<"Pricing"> | number
+  }
+
+  export type PricingPeriodWhereInput = {
+    AND?: PricingPeriodWhereInput | PricingPeriodWhereInput[]
+    OR?: PricingPeriodWhereInput[]
+    NOT?: PricingPeriodWhereInput | PricingPeriodWhereInput[]
+    id?: UuidFilter<"PricingPeriod"> | string
+    tenant_id?: UuidFilter<"PricingPeriod"> | string
+    tarification_id?: UuidFilter<"PricingPeriod"> | string
+    tva_id?: UuidFilter<"PricingPeriod"> | string
+    prix_unitaire_ht?: DecimalFilter<"PricingPeriod"> | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFilter<"PricingPeriod"> | Date | string
+    date_fin?: DateTimeNullableFilter<"PricingPeriod"> | Date | string | null
+    created_at?: DateTimeFilter<"PricingPeriod"> | Date | string
+    created_by?: UuidFilter<"PricingPeriod"> | string
+    updated_at?: DateTimeFilter<"PricingPeriod"> | Date | string
+    updated_by?: UuidFilter<"PricingPeriod"> | string
+    version_lock?: IntFilter<"PricingPeriod"> | number
+    tarification?: XOR<PricingScalarRelationFilter, PricingWhereInput>
+    tva?: XOR<VatRateScalarRelationFilter, VatRateWhereInput>
+  }
+
+  export type PricingPeriodOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    tarification_id?: SortOrder
+    tva_id?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    date_debut?: SortOrder
+    date_fin?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    tarification?: PricingOrderByWithRelationInput
+    tva?: VatRateOrderByWithRelationInput
+  }
+
+  export type PricingPeriodWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PricingPeriodWhereInput | PricingPeriodWhereInput[]
+    OR?: PricingPeriodWhereInput[]
+    NOT?: PricingPeriodWhereInput | PricingPeriodWhereInput[]
+    tenant_id?: UuidFilter<"PricingPeriod"> | string
+    tarification_id?: UuidFilter<"PricingPeriod"> | string
+    tva_id?: UuidFilter<"PricingPeriod"> | string
+    prix_unitaire_ht?: DecimalFilter<"PricingPeriod"> | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFilter<"PricingPeriod"> | Date | string
+    date_fin?: DateTimeNullableFilter<"PricingPeriod"> | Date | string | null
+    created_at?: DateTimeFilter<"PricingPeriod"> | Date | string
+    created_by?: UuidFilter<"PricingPeriod"> | string
+    updated_at?: DateTimeFilter<"PricingPeriod"> | Date | string
+    updated_by?: UuidFilter<"PricingPeriod"> | string
+    version_lock?: IntFilter<"PricingPeriod"> | number
+    tarification?: XOR<PricingScalarRelationFilter, PricingWhereInput>
+    tva?: XOR<VatRateScalarRelationFilter, VatRateWhereInput>
+  }, "id">
+
+  export type PricingPeriodOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    tarification_id?: SortOrder
+    tva_id?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    date_debut?: SortOrder
+    date_fin?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: PricingPeriodCountOrderByAggregateInput
+    _avg?: PricingPeriodAvgOrderByAggregateInput
+    _max?: PricingPeriodMaxOrderByAggregateInput
+    _min?: PricingPeriodMinOrderByAggregateInput
+    _sum?: PricingPeriodSumOrderByAggregateInput
+  }
+
+  export type PricingPeriodScalarWhereWithAggregatesInput = {
+    AND?: PricingPeriodScalarWhereWithAggregatesInput | PricingPeriodScalarWhereWithAggregatesInput[]
+    OR?: PricingPeriodScalarWhereWithAggregatesInput[]
+    NOT?: PricingPeriodScalarWhereWithAggregatesInput | PricingPeriodScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"PricingPeriod"> | string
+    tenant_id?: UuidWithAggregatesFilter<"PricingPeriod"> | string
+    tarification_id?: UuidWithAggregatesFilter<"PricingPeriod"> | string
+    tva_id?: UuidWithAggregatesFilter<"PricingPeriod"> | string
+    prix_unitaire_ht?: DecimalWithAggregatesFilter<"PricingPeriod"> | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeWithAggregatesFilter<"PricingPeriod"> | Date | string
+    date_fin?: DateTimeNullableWithAggregatesFilter<"PricingPeriod"> | Date | string | null
+    created_at?: DateTimeWithAggregatesFilter<"PricingPeriod"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"PricingPeriod"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"PricingPeriod"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"PricingPeriod"> | string
+    version_lock?: IntWithAggregatesFilter<"PricingPeriod"> | number
   }
 
   export type GeneralParameterCreateInput = {
@@ -14948,6 +17950,7 @@ export namespace Prisma {
     type_entite: VocabularyCreateNestedOneWithoutSectorsInput
     parent?: SectorZoneCreateNestedOneWithoutChildrenInput
     children?: SectorZoneCreateNestedManyWithoutParentInput
+    pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateInput = {
@@ -14968,6 +17971,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUpdateInput = {
@@ -14988,6 +17992,7 @@ export namespace Prisma {
     type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
     parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
     children?: SectorZoneUpdateManyWithoutParentNestedInput
+    pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateInput = {
@@ -15008,6 +18013,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneCreateManyInput = {
@@ -15079,6 +18085,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     families?: ArticleFamilyCreateNestedManyWithoutTva_defautInput
+    pricing_periods?: PricingPeriodCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateUncheckedCreateInput = {
@@ -15095,6 +18102,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     families?: ArticleFamilyUncheckedCreateNestedManyWithoutTva_defautInput
+    pricing_periods?: PricingPeriodUncheckedCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateUpdateInput = {
@@ -15111,6 +18119,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     families?: ArticleFamilyUpdateManyWithoutTva_defautNestedInput
+    pricing_periods?: PricingPeriodUpdateManyWithoutTvaNestedInput
   }
 
   export type VatRateUncheckedUpdateInput = {
@@ -15127,6 +18136,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     families?: ArticleFamilyUncheckedUpdateManyWithoutTva_defautNestedInput
+    pricing_periods?: PricingPeriodUncheckedUpdateManyWithoutTvaNestedInput
   }
 
   export type VatRateCreateManyInput = {
@@ -15465,6 +18475,7 @@ export namespace Prisma {
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateInput = {
@@ -15487,6 +18498,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUpdateInput = {
@@ -15509,6 +18521,7 @@ export namespace Prisma {
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateInput = {
@@ -15531,6 +18544,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceCreateManyInput = {
@@ -15587,6 +18601,209 @@ export namespace Prisma {
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PricingCreateInput = {
+    id?: string
+    tenant_id: string
+    categorie_client_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    article: ArticleServiceCreateNestedOneWithoutPricingsInput
+    secteur_zone?: SectorZoneCreateNestedOneWithoutPricingsInput
+    periods?: PricingPeriodCreateNestedManyWithoutTarificationInput
+  }
+
+  export type PricingUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    secteur_zone_id?: string | null
+    categorie_client_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    periods?: PricingPeriodUncheckedCreateNestedManyWithoutTarificationInput
+  }
+
+  export type PricingUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    article?: ArticleServiceUpdateOneRequiredWithoutPricingsNestedInput
+    secteur_zone?: SectorZoneUpdateOneWithoutPricingsNestedInput
+    periods?: PricingPeriodUpdateManyWithoutTarificationNestedInput
+  }
+
+  export type PricingUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    periods?: PricingPeriodUncheckedUpdateManyWithoutTarificationNestedInput
+  }
+
+  export type PricingCreateManyInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    secteur_zone_id?: string | null
+    categorie_client_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PricingUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PricingUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PricingPeriodCreateInput = {
+    id?: string
+    tenant_id: string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    date_debut: Date | string
+    date_fin?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    tarification: PricingCreateNestedOneWithoutPeriodsInput
+    tva: VatRateCreateNestedOneWithoutPricing_periodsInput
+  }
+
+  export type PricingPeriodUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    tarification_id: string
+    tva_id: string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    date_debut: Date | string
+    date_fin?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PricingPeriodUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    tarification?: PricingUpdateOneRequiredWithoutPeriodsNestedInput
+    tva?: VatRateUpdateOneRequiredWithoutPricing_periodsNestedInput
+  }
+
+  export type PricingPeriodUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    tarification_id?: StringFieldUpdateOperationsInput | string
+    tva_id?: StringFieldUpdateOperationsInput | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PricingPeriodCreateManyInput = {
+    id?: string
+    tenant_id: string
+    tarification_id: string
+    tva_id: string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    date_debut: Date | string
+    date_fin?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PricingPeriodUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PricingPeriodUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    tarification_id?: StringFieldUpdateOperationsInput | string
+    tva_id?: StringFieldUpdateOperationsInput | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -16119,6 +19336,16 @@ export namespace Prisma {
     isNot?: SectorZoneWhereInput | null
   }
 
+  export type PricingListRelationFilter = {
+    every?: PricingWhereInput
+    some?: PricingWhereInput
+    none?: PricingWhereInput
+  }
+
+  export type PricingOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type SectorZoneTenant_idCodeCompoundUniqueInput = {
     tenant_id: string
     code: string
@@ -16213,6 +19440,16 @@ export namespace Prisma {
     gt?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     gte?: Decimal | DecimalJsLike | number | string | DecimalFieldRefInput<$PrismaModel>
     not?: NestedDecimalFilter<$PrismaModel> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type PricingPeriodListRelationFilter = {
+    every?: PricingPeriodWhereInput
+    some?: PricingPeriodWhereInput
+    none?: PricingPeriodWhereInput
+  }
+
+  export type PricingPeriodOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type VatRateTenant_idCodeCompoundUniqueInput = {
@@ -16606,6 +19843,146 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumArticleStatusFilter<$PrismaModel>
     _max?: NestedEnumArticleStatusFilter<$PrismaModel>
+  }
+
+  export type ArticleServiceScalarRelationFilter = {
+    is?: ArticleServiceWhereInput
+    isNot?: ArticleServiceWhereInput
+  }
+
+  export type PricingCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    article_id?: SortOrder
+    secteur_zone_id?: SortOrder
+    categorie_client_id?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PricingAvgOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type PricingMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    article_id?: SortOrder
+    secteur_zone_id?: SortOrder
+    categorie_client_id?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PricingMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    article_id?: SortOrder
+    secteur_zone_id?: SortOrder
+    categorie_client_id?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PricingSumOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type DateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type PricingScalarRelationFilter = {
+    is?: PricingWhereInput
+    isNot?: PricingWhereInput
+  }
+
+  export type PricingPeriodCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    tarification_id?: SortOrder
+    tva_id?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    date_debut?: SortOrder
+    date_fin?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PricingPeriodAvgOrderByAggregateInput = {
+    prix_unitaire_ht?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PricingPeriodMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    tarification_id?: SortOrder
+    tva_id?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    date_debut?: SortOrder
+    date_fin?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PricingPeriodMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    tarification_id?: SortOrder
+    tva_id?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    date_debut?: SortOrder
+    date_fin?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PricingPeriodSumOrderByAggregateInput = {
+    prix_unitaire_ht?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type DateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -17045,11 +20422,25 @@ export namespace Prisma {
     connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
   }
 
+  export type PricingCreateNestedManyWithoutSecteur_zoneInput = {
+    create?: XOR<PricingCreateWithoutSecteur_zoneInput, PricingUncheckedCreateWithoutSecteur_zoneInput> | PricingCreateWithoutSecteur_zoneInput[] | PricingUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutSecteur_zoneInput | PricingCreateOrConnectWithoutSecteur_zoneInput[]
+    createMany?: PricingCreateManySecteur_zoneInputEnvelope
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+  }
+
   export type SectorZoneUncheckedCreateNestedManyWithoutParentInput = {
     create?: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput> | SectorZoneCreateWithoutParentInput[] | SectorZoneUncheckedCreateWithoutParentInput[]
     connectOrCreate?: SectorZoneCreateOrConnectWithoutParentInput | SectorZoneCreateOrConnectWithoutParentInput[]
     createMany?: SectorZoneCreateManyParentInputEnvelope
     connect?: SectorZoneWhereUniqueInput | SectorZoneWhereUniqueInput[]
+  }
+
+  export type PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput = {
+    create?: XOR<PricingCreateWithoutSecteur_zoneInput, PricingUncheckedCreateWithoutSecteur_zoneInput> | PricingCreateWithoutSecteur_zoneInput[] | PricingUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutSecteur_zoneInput | PricingCreateOrConnectWithoutSecteur_zoneInput[]
+    createMany?: PricingCreateManySecteur_zoneInputEnvelope
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
   }
 
   export type VocabularyUpdateOneRequiredWithoutSectorsNestedInput = {
@@ -17084,6 +20475,20 @@ export namespace Prisma {
     deleteMany?: SectorZoneScalarWhereInput | SectorZoneScalarWhereInput[]
   }
 
+  export type PricingUpdateManyWithoutSecteur_zoneNestedInput = {
+    create?: XOR<PricingCreateWithoutSecteur_zoneInput, PricingUncheckedCreateWithoutSecteur_zoneInput> | PricingCreateWithoutSecteur_zoneInput[] | PricingUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutSecteur_zoneInput | PricingCreateOrConnectWithoutSecteur_zoneInput[]
+    upsert?: PricingUpsertWithWhereUniqueWithoutSecteur_zoneInput | PricingUpsertWithWhereUniqueWithoutSecteur_zoneInput[]
+    createMany?: PricingCreateManySecteur_zoneInputEnvelope
+    set?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    disconnect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    delete?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    update?: PricingUpdateWithWhereUniqueWithoutSecteur_zoneInput | PricingUpdateWithWhereUniqueWithoutSecteur_zoneInput[]
+    updateMany?: PricingUpdateManyWithWhereWithoutSecteur_zoneInput | PricingUpdateManyWithWhereWithoutSecteur_zoneInput[]
+    deleteMany?: PricingScalarWhereInput | PricingScalarWhereInput[]
+  }
+
   export type SectorZoneUncheckedUpdateManyWithoutParentNestedInput = {
     create?: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput> | SectorZoneCreateWithoutParentInput[] | SectorZoneUncheckedCreateWithoutParentInput[]
     connectOrCreate?: SectorZoneCreateOrConnectWithoutParentInput | SectorZoneCreateOrConnectWithoutParentInput[]
@@ -17098,6 +20503,20 @@ export namespace Prisma {
     deleteMany?: SectorZoneScalarWhereInput | SectorZoneScalarWhereInput[]
   }
 
+  export type PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput = {
+    create?: XOR<PricingCreateWithoutSecteur_zoneInput, PricingUncheckedCreateWithoutSecteur_zoneInput> | PricingCreateWithoutSecteur_zoneInput[] | PricingUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutSecteur_zoneInput | PricingCreateOrConnectWithoutSecteur_zoneInput[]
+    upsert?: PricingUpsertWithWhereUniqueWithoutSecteur_zoneInput | PricingUpsertWithWhereUniqueWithoutSecteur_zoneInput[]
+    createMany?: PricingCreateManySecteur_zoneInputEnvelope
+    set?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    disconnect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    delete?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    update?: PricingUpdateWithWhereUniqueWithoutSecteur_zoneInput | PricingUpdateWithWhereUniqueWithoutSecteur_zoneInput[]
+    updateMany?: PricingUpdateManyWithWhereWithoutSecteur_zoneInput | PricingUpdateManyWithWhereWithoutSecteur_zoneInput[]
+    deleteMany?: PricingScalarWhereInput | PricingScalarWhereInput[]
+  }
+
   export type ArticleFamilyCreateNestedManyWithoutTva_defautInput = {
     create?: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput> | ArticleFamilyCreateWithoutTva_defautInput[] | ArticleFamilyUncheckedCreateWithoutTva_defautInput[]
     connectOrCreate?: ArticleFamilyCreateOrConnectWithoutTva_defautInput | ArticleFamilyCreateOrConnectWithoutTva_defautInput[]
@@ -17105,11 +20524,25 @@ export namespace Prisma {
     connect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
   }
 
+  export type PricingPeriodCreateNestedManyWithoutTvaInput = {
+    create?: XOR<PricingPeriodCreateWithoutTvaInput, PricingPeriodUncheckedCreateWithoutTvaInput> | PricingPeriodCreateWithoutTvaInput[] | PricingPeriodUncheckedCreateWithoutTvaInput[]
+    connectOrCreate?: PricingPeriodCreateOrConnectWithoutTvaInput | PricingPeriodCreateOrConnectWithoutTvaInput[]
+    createMany?: PricingPeriodCreateManyTvaInputEnvelope
+    connect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+  }
+
   export type ArticleFamilyUncheckedCreateNestedManyWithoutTva_defautInput = {
     create?: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput> | ArticleFamilyCreateWithoutTva_defautInput[] | ArticleFamilyUncheckedCreateWithoutTva_defautInput[]
     connectOrCreate?: ArticleFamilyCreateOrConnectWithoutTva_defautInput | ArticleFamilyCreateOrConnectWithoutTva_defautInput[]
     createMany?: ArticleFamilyCreateManyTva_defautInputEnvelope
     connect?: ArticleFamilyWhereUniqueInput | ArticleFamilyWhereUniqueInput[]
+  }
+
+  export type PricingPeriodUncheckedCreateNestedManyWithoutTvaInput = {
+    create?: XOR<PricingPeriodCreateWithoutTvaInput, PricingPeriodUncheckedCreateWithoutTvaInput> | PricingPeriodCreateWithoutTvaInput[] | PricingPeriodUncheckedCreateWithoutTvaInput[]
+    connectOrCreate?: PricingPeriodCreateOrConnectWithoutTvaInput | PricingPeriodCreateOrConnectWithoutTvaInput[]
+    createMany?: PricingPeriodCreateManyTvaInputEnvelope
+    connect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
   }
 
   export type DecimalFieldUpdateOperationsInput = {
@@ -17134,6 +20567,20 @@ export namespace Prisma {
     deleteMany?: ArticleFamilyScalarWhereInput | ArticleFamilyScalarWhereInput[]
   }
 
+  export type PricingPeriodUpdateManyWithoutTvaNestedInput = {
+    create?: XOR<PricingPeriodCreateWithoutTvaInput, PricingPeriodUncheckedCreateWithoutTvaInput> | PricingPeriodCreateWithoutTvaInput[] | PricingPeriodUncheckedCreateWithoutTvaInput[]
+    connectOrCreate?: PricingPeriodCreateOrConnectWithoutTvaInput | PricingPeriodCreateOrConnectWithoutTvaInput[]
+    upsert?: PricingPeriodUpsertWithWhereUniqueWithoutTvaInput | PricingPeriodUpsertWithWhereUniqueWithoutTvaInput[]
+    createMany?: PricingPeriodCreateManyTvaInputEnvelope
+    set?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    disconnect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    delete?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    connect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    update?: PricingPeriodUpdateWithWhereUniqueWithoutTvaInput | PricingPeriodUpdateWithWhereUniqueWithoutTvaInput[]
+    updateMany?: PricingPeriodUpdateManyWithWhereWithoutTvaInput | PricingPeriodUpdateManyWithWhereWithoutTvaInput[]
+    deleteMany?: PricingPeriodScalarWhereInput | PricingPeriodScalarWhereInput[]
+  }
+
   export type ArticleFamilyUncheckedUpdateManyWithoutTva_defautNestedInput = {
     create?: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput> | ArticleFamilyCreateWithoutTva_defautInput[] | ArticleFamilyUncheckedCreateWithoutTva_defautInput[]
     connectOrCreate?: ArticleFamilyCreateOrConnectWithoutTva_defautInput | ArticleFamilyCreateOrConnectWithoutTva_defautInput[]
@@ -17146,6 +20593,20 @@ export namespace Prisma {
     update?: ArticleFamilyUpdateWithWhereUniqueWithoutTva_defautInput | ArticleFamilyUpdateWithWhereUniqueWithoutTva_defautInput[]
     updateMany?: ArticleFamilyUpdateManyWithWhereWithoutTva_defautInput | ArticleFamilyUpdateManyWithWhereWithoutTva_defautInput[]
     deleteMany?: ArticleFamilyScalarWhereInput | ArticleFamilyScalarWhereInput[]
+  }
+
+  export type PricingPeriodUncheckedUpdateManyWithoutTvaNestedInput = {
+    create?: XOR<PricingPeriodCreateWithoutTvaInput, PricingPeriodUncheckedCreateWithoutTvaInput> | PricingPeriodCreateWithoutTvaInput[] | PricingPeriodUncheckedCreateWithoutTvaInput[]
+    connectOrCreate?: PricingPeriodCreateOrConnectWithoutTvaInput | PricingPeriodCreateOrConnectWithoutTvaInput[]
+    upsert?: PricingPeriodUpsertWithWhereUniqueWithoutTvaInput | PricingPeriodUpsertWithWhereUniqueWithoutTvaInput[]
+    createMany?: PricingPeriodCreateManyTvaInputEnvelope
+    set?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    disconnect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    delete?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    connect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    update?: PricingPeriodUpdateWithWhereUniqueWithoutTvaInput | PricingPeriodUpdateWithWhereUniqueWithoutTvaInput[]
+    updateMany?: PricingPeriodUpdateManyWithWhereWithoutTvaInput | PricingPeriodUpdateManyWithWhereWithoutTvaInput[]
+    deleteMany?: PricingPeriodScalarWhereInput | PricingPeriodScalarWhereInput[]
   }
 
   export type VocabularyCreateNestedOneWithoutFamily_naturesInput = {
@@ -17404,6 +20865,20 @@ export namespace Prisma {
     connect?: VocabularyWhereUniqueInput
   }
 
+  export type PricingCreateNestedManyWithoutArticleInput = {
+    create?: XOR<PricingCreateWithoutArticleInput, PricingUncheckedCreateWithoutArticleInput> | PricingCreateWithoutArticleInput[] | PricingUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutArticleInput | PricingCreateOrConnectWithoutArticleInput[]
+    createMany?: PricingCreateManyArticleInputEnvelope
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+  }
+
+  export type PricingUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<PricingCreateWithoutArticleInput, PricingUncheckedCreateWithoutArticleInput> | PricingCreateWithoutArticleInput[] | PricingUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutArticleInput | PricingCreateOrConnectWithoutArticleInput[]
+    createMany?: PricingCreateManyArticleInputEnvelope
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+  }
+
   export type EnumArticleStatusFieldUpdateOperationsInput = {
     set?: $Enums.ArticleStatus
   }
@@ -17448,6 +20923,138 @@ export namespace Prisma {
     delete?: VocabularyWhereInput | boolean
     connect?: VocabularyWhereUniqueInput
     update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutArticle_index_entitiesInput, VocabularyUpdateWithoutArticle_index_entitiesInput>, VocabularyUncheckedUpdateWithoutArticle_index_entitiesInput>
+  }
+
+  export type PricingUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<PricingCreateWithoutArticleInput, PricingUncheckedCreateWithoutArticleInput> | PricingCreateWithoutArticleInput[] | PricingUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutArticleInput | PricingCreateOrConnectWithoutArticleInput[]
+    upsert?: PricingUpsertWithWhereUniqueWithoutArticleInput | PricingUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: PricingCreateManyArticleInputEnvelope
+    set?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    disconnect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    delete?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    update?: PricingUpdateWithWhereUniqueWithoutArticleInput | PricingUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: PricingUpdateManyWithWhereWithoutArticleInput | PricingUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: PricingScalarWhereInput | PricingScalarWhereInput[]
+  }
+
+  export type PricingUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<PricingCreateWithoutArticleInput, PricingUncheckedCreateWithoutArticleInput> | PricingCreateWithoutArticleInput[] | PricingUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutArticleInput | PricingCreateOrConnectWithoutArticleInput[]
+    upsert?: PricingUpsertWithWhereUniqueWithoutArticleInput | PricingUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: PricingCreateManyArticleInputEnvelope
+    set?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    disconnect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    delete?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    update?: PricingUpdateWithWhereUniqueWithoutArticleInput | PricingUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: PricingUpdateManyWithWhereWithoutArticleInput | PricingUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: PricingScalarWhereInput | PricingScalarWhereInput[]
+  }
+
+  export type ArticleServiceCreateNestedOneWithoutPricingsInput = {
+    create?: XOR<ArticleServiceCreateWithoutPricingsInput, ArticleServiceUncheckedCreateWithoutPricingsInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutPricingsInput
+    connect?: ArticleServiceWhereUniqueInput
+  }
+
+  export type SectorZoneCreateNestedOneWithoutPricingsInput = {
+    create?: XOR<SectorZoneCreateWithoutPricingsInput, SectorZoneUncheckedCreateWithoutPricingsInput>
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutPricingsInput
+    connect?: SectorZoneWhereUniqueInput
+  }
+
+  export type PricingPeriodCreateNestedManyWithoutTarificationInput = {
+    create?: XOR<PricingPeriodCreateWithoutTarificationInput, PricingPeriodUncheckedCreateWithoutTarificationInput> | PricingPeriodCreateWithoutTarificationInput[] | PricingPeriodUncheckedCreateWithoutTarificationInput[]
+    connectOrCreate?: PricingPeriodCreateOrConnectWithoutTarificationInput | PricingPeriodCreateOrConnectWithoutTarificationInput[]
+    createMany?: PricingPeriodCreateManyTarificationInputEnvelope
+    connect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+  }
+
+  export type PricingPeriodUncheckedCreateNestedManyWithoutTarificationInput = {
+    create?: XOR<PricingPeriodCreateWithoutTarificationInput, PricingPeriodUncheckedCreateWithoutTarificationInput> | PricingPeriodCreateWithoutTarificationInput[] | PricingPeriodUncheckedCreateWithoutTarificationInput[]
+    connectOrCreate?: PricingPeriodCreateOrConnectWithoutTarificationInput | PricingPeriodCreateOrConnectWithoutTarificationInput[]
+    createMany?: PricingPeriodCreateManyTarificationInputEnvelope
+    connect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+  }
+
+  export type ArticleServiceUpdateOneRequiredWithoutPricingsNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutPricingsInput, ArticleServiceUncheckedCreateWithoutPricingsInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutPricingsInput
+    upsert?: ArticleServiceUpsertWithoutPricingsInput
+    connect?: ArticleServiceWhereUniqueInput
+    update?: XOR<XOR<ArticleServiceUpdateToOneWithWhereWithoutPricingsInput, ArticleServiceUpdateWithoutPricingsInput>, ArticleServiceUncheckedUpdateWithoutPricingsInput>
+  }
+
+  export type SectorZoneUpdateOneWithoutPricingsNestedInput = {
+    create?: XOR<SectorZoneCreateWithoutPricingsInput, SectorZoneUncheckedCreateWithoutPricingsInput>
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutPricingsInput
+    upsert?: SectorZoneUpsertWithoutPricingsInput
+    disconnect?: SectorZoneWhereInput | boolean
+    delete?: SectorZoneWhereInput | boolean
+    connect?: SectorZoneWhereUniqueInput
+    update?: XOR<XOR<SectorZoneUpdateToOneWithWhereWithoutPricingsInput, SectorZoneUpdateWithoutPricingsInput>, SectorZoneUncheckedUpdateWithoutPricingsInput>
+  }
+
+  export type PricingPeriodUpdateManyWithoutTarificationNestedInput = {
+    create?: XOR<PricingPeriodCreateWithoutTarificationInput, PricingPeriodUncheckedCreateWithoutTarificationInput> | PricingPeriodCreateWithoutTarificationInput[] | PricingPeriodUncheckedCreateWithoutTarificationInput[]
+    connectOrCreate?: PricingPeriodCreateOrConnectWithoutTarificationInput | PricingPeriodCreateOrConnectWithoutTarificationInput[]
+    upsert?: PricingPeriodUpsertWithWhereUniqueWithoutTarificationInput | PricingPeriodUpsertWithWhereUniqueWithoutTarificationInput[]
+    createMany?: PricingPeriodCreateManyTarificationInputEnvelope
+    set?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    disconnect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    delete?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    connect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    update?: PricingPeriodUpdateWithWhereUniqueWithoutTarificationInput | PricingPeriodUpdateWithWhereUniqueWithoutTarificationInput[]
+    updateMany?: PricingPeriodUpdateManyWithWhereWithoutTarificationInput | PricingPeriodUpdateManyWithWhereWithoutTarificationInput[]
+    deleteMany?: PricingPeriodScalarWhereInput | PricingPeriodScalarWhereInput[]
+  }
+
+  export type PricingPeriodUncheckedUpdateManyWithoutTarificationNestedInput = {
+    create?: XOR<PricingPeriodCreateWithoutTarificationInput, PricingPeriodUncheckedCreateWithoutTarificationInput> | PricingPeriodCreateWithoutTarificationInput[] | PricingPeriodUncheckedCreateWithoutTarificationInput[]
+    connectOrCreate?: PricingPeriodCreateOrConnectWithoutTarificationInput | PricingPeriodCreateOrConnectWithoutTarificationInput[]
+    upsert?: PricingPeriodUpsertWithWhereUniqueWithoutTarificationInput | PricingPeriodUpsertWithWhereUniqueWithoutTarificationInput[]
+    createMany?: PricingPeriodCreateManyTarificationInputEnvelope
+    set?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    disconnect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    delete?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    connect?: PricingPeriodWhereUniqueInput | PricingPeriodWhereUniqueInput[]
+    update?: PricingPeriodUpdateWithWhereUniqueWithoutTarificationInput | PricingPeriodUpdateWithWhereUniqueWithoutTarificationInput[]
+    updateMany?: PricingPeriodUpdateManyWithWhereWithoutTarificationInput | PricingPeriodUpdateManyWithWhereWithoutTarificationInput[]
+    deleteMany?: PricingPeriodScalarWhereInput | PricingPeriodScalarWhereInput[]
+  }
+
+  export type PricingCreateNestedOneWithoutPeriodsInput = {
+    create?: XOR<PricingCreateWithoutPeriodsInput, PricingUncheckedCreateWithoutPeriodsInput>
+    connectOrCreate?: PricingCreateOrConnectWithoutPeriodsInput
+    connect?: PricingWhereUniqueInput
+  }
+
+  export type VatRateCreateNestedOneWithoutPricing_periodsInput = {
+    create?: XOR<VatRateCreateWithoutPricing_periodsInput, VatRateUncheckedCreateWithoutPricing_periodsInput>
+    connectOrCreate?: VatRateCreateOrConnectWithoutPricing_periodsInput
+    connect?: VatRateWhereUniqueInput
+  }
+
+  export type NullableDateTimeFieldUpdateOperationsInput = {
+    set?: Date | string | null
+  }
+
+  export type PricingUpdateOneRequiredWithoutPeriodsNestedInput = {
+    create?: XOR<PricingCreateWithoutPeriodsInput, PricingUncheckedCreateWithoutPeriodsInput>
+    connectOrCreate?: PricingCreateOrConnectWithoutPeriodsInput
+    upsert?: PricingUpsertWithoutPeriodsInput
+    connect?: PricingWhereUniqueInput
+    update?: XOR<XOR<PricingUpdateToOneWithWhereWithoutPeriodsInput, PricingUpdateWithoutPeriodsInput>, PricingUncheckedUpdateWithoutPeriodsInput>
+  }
+
+  export type VatRateUpdateOneRequiredWithoutPricing_periodsNestedInput = {
+    create?: XOR<VatRateCreateWithoutPricing_periodsInput, VatRateUncheckedCreateWithoutPricing_periodsInput>
+    connectOrCreate?: VatRateCreateOrConnectWithoutPricing_periodsInput
+    upsert?: VatRateUpsertWithoutPricing_periodsInput
+    connect?: VatRateWhereUniqueInput
+    update?: XOR<XOR<VatRateUpdateToOneWithWhereWithoutPricing_periodsInput, VatRateUpdateWithoutPricing_periodsInput>, VatRateUncheckedUpdateWithoutPricing_periodsInput>
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -17777,6 +21384,31 @@ export namespace Prisma {
     _max?: NestedEnumArticleStatusFilter<$PrismaModel>
   }
 
+  export type NestedDateTimeNullableFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableFilter<$PrismaModel> | Date | string | null
+  }
+
+  export type NestedDateTimeNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: Date | string | DateTimeFieldRefInput<$PrismaModel> | null
+    in?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    notIn?: Date[] | string[] | ListDateTimeFieldRefInput<$PrismaModel> | null
+    lt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    lte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gt?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    gte?: Date | string | DateTimeFieldRefInput<$PrismaModel>
+    not?: NestedDateTimeNullableWithAggregatesFilter<$PrismaModel> | Date | string | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedDateTimeNullableFilter<$PrismaModel>
+    _max?: NestedDateTimeNullableFilter<$PrismaModel>
+  }
+
   export type VocabularyCreateWithoutVocabulary_typeInput = {
     id?: string
     tenant_id: string
@@ -17970,6 +21602,7 @@ export namespace Prisma {
     version_lock?: number
     parent?: SectorZoneCreateNestedOneWithoutChildrenInput
     children?: SectorZoneCreateNestedManyWithoutParentInput
+    pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutType_entiteInput = {
@@ -17989,6 +21622,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutType_entiteInput = {
@@ -18068,6 +21702,7 @@ export namespace Prisma {
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutType_articleInput = {
@@ -18089,6 +21724,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutType_articleInput = {
@@ -18120,6 +21756,7 @@ export namespace Prisma {
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutUniteInput = {
@@ -18141,6 +21778,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutUniteInput = {
@@ -18172,6 +21810,7 @@ export namespace Prisma {
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutType_entite_indexationInput = {
@@ -18193,6 +21832,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutType_entite_indexationInput = {
@@ -18712,6 +22352,7 @@ export namespace Prisma {
     version_lock?: number
     type_entite: VocabularyCreateNestedOneWithoutSectorsInput
     parent?: SectorZoneCreateNestedOneWithoutChildrenInput
+    pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutChildrenInput = {
@@ -18731,6 +22372,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutChildrenInput = {
@@ -18755,6 +22397,7 @@ export namespace Prisma {
     version_lock?: number
     type_entite: VocabularyCreateNestedOneWithoutSectorsInput
     children?: SectorZoneCreateNestedManyWithoutParentInput
+    pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutParentInput = {
@@ -18774,6 +22417,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutParentInput = {
@@ -18783,6 +22427,44 @@ export namespace Prisma {
 
   export type SectorZoneCreateManyParentInputEnvelope = {
     data: SectorZoneCreateManyParentInput | SectorZoneCreateManyParentInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PricingCreateWithoutSecteur_zoneInput = {
+    id?: string
+    tenant_id: string
+    categorie_client_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    article: ArticleServiceCreateNestedOneWithoutPricingsInput
+    periods?: PricingPeriodCreateNestedManyWithoutTarificationInput
+  }
+
+  export type PricingUncheckedCreateWithoutSecteur_zoneInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    categorie_client_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    periods?: PricingPeriodUncheckedCreateNestedManyWithoutTarificationInput
+  }
+
+  export type PricingCreateOrConnectWithoutSecteur_zoneInput = {
+    where: PricingWhereUniqueInput
+    create: XOR<PricingCreateWithoutSecteur_zoneInput, PricingUncheckedCreateWithoutSecteur_zoneInput>
+  }
+
+  export type PricingCreateManySecteur_zoneInputEnvelope = {
+    data: PricingCreateManySecteur_zoneInput | PricingCreateManySecteur_zoneInput[]
     skipDuplicates?: boolean
   }
 
@@ -18869,6 +22551,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
     parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
+    pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutChildrenInput = {
@@ -18888,6 +22571,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUpsertWithWhereUniqueWithoutParentInput = {
@@ -18904,6 +22588,39 @@ export namespace Prisma {
   export type SectorZoneUpdateManyWithWhereWithoutParentInput = {
     where: SectorZoneScalarWhereInput
     data: XOR<SectorZoneUpdateManyMutationInput, SectorZoneUncheckedUpdateManyWithoutParentInput>
+  }
+
+  export type PricingUpsertWithWhereUniqueWithoutSecteur_zoneInput = {
+    where: PricingWhereUniqueInput
+    update: XOR<PricingUpdateWithoutSecteur_zoneInput, PricingUncheckedUpdateWithoutSecteur_zoneInput>
+    create: XOR<PricingCreateWithoutSecteur_zoneInput, PricingUncheckedCreateWithoutSecteur_zoneInput>
+  }
+
+  export type PricingUpdateWithWhereUniqueWithoutSecteur_zoneInput = {
+    where: PricingWhereUniqueInput
+    data: XOR<PricingUpdateWithoutSecteur_zoneInput, PricingUncheckedUpdateWithoutSecteur_zoneInput>
+  }
+
+  export type PricingUpdateManyWithWhereWithoutSecteur_zoneInput = {
+    where: PricingScalarWhereInput
+    data: XOR<PricingUpdateManyMutationInput, PricingUncheckedUpdateManyWithoutSecteur_zoneInput>
+  }
+
+  export type PricingScalarWhereInput = {
+    AND?: PricingScalarWhereInput | PricingScalarWhereInput[]
+    OR?: PricingScalarWhereInput[]
+    NOT?: PricingScalarWhereInput | PricingScalarWhereInput[]
+    id?: UuidFilter<"Pricing"> | string
+    tenant_id?: UuidFilter<"Pricing"> | string
+    article_id?: UuidFilter<"Pricing"> | string
+    secteur_zone_id?: UuidNullableFilter<"Pricing"> | string | null
+    categorie_client_id?: UuidNullableFilter<"Pricing"> | string | null
+    statut?: EnumActiveStatusFilter<"Pricing"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"Pricing"> | Date | string
+    created_by?: UuidFilter<"Pricing"> | string
+    updated_at?: DateTimeFilter<"Pricing"> | Date | string
+    updated_by?: UuidFilter<"Pricing"> | string
+    version_lock?: IntFilter<"Pricing"> | number
   }
 
   export type ArticleFamilyCreateWithoutTva_defautInput = {
@@ -18954,6 +22671,44 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type PricingPeriodCreateWithoutTvaInput = {
+    id?: string
+    tenant_id: string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    date_debut: Date | string
+    date_fin?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    tarification: PricingCreateNestedOneWithoutPeriodsInput
+  }
+
+  export type PricingPeriodUncheckedCreateWithoutTvaInput = {
+    id?: string
+    tenant_id: string
+    tarification_id: string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    date_debut: Date | string
+    date_fin?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PricingPeriodCreateOrConnectWithoutTvaInput = {
+    where: PricingPeriodWhereUniqueInput
+    create: XOR<PricingPeriodCreateWithoutTvaInput, PricingPeriodUncheckedCreateWithoutTvaInput>
+  }
+
+  export type PricingPeriodCreateManyTvaInputEnvelope = {
+    data: PricingPeriodCreateManyTvaInput | PricingPeriodCreateManyTvaInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ArticleFamilyUpsertWithWhereUniqueWithoutTva_defautInput = {
     where: ArticleFamilyWhereUniqueInput
     update: XOR<ArticleFamilyUpdateWithoutTva_defautInput, ArticleFamilyUncheckedUpdateWithoutTva_defautInput>
@@ -18968,6 +22723,40 @@ export namespace Prisma {
   export type ArticleFamilyUpdateManyWithWhereWithoutTva_defautInput = {
     where: ArticleFamilyScalarWhereInput
     data: XOR<ArticleFamilyUpdateManyMutationInput, ArticleFamilyUncheckedUpdateManyWithoutTva_defautInput>
+  }
+
+  export type PricingPeriodUpsertWithWhereUniqueWithoutTvaInput = {
+    where: PricingPeriodWhereUniqueInput
+    update: XOR<PricingPeriodUpdateWithoutTvaInput, PricingPeriodUncheckedUpdateWithoutTvaInput>
+    create: XOR<PricingPeriodCreateWithoutTvaInput, PricingPeriodUncheckedCreateWithoutTvaInput>
+  }
+
+  export type PricingPeriodUpdateWithWhereUniqueWithoutTvaInput = {
+    where: PricingPeriodWhereUniqueInput
+    data: XOR<PricingPeriodUpdateWithoutTvaInput, PricingPeriodUncheckedUpdateWithoutTvaInput>
+  }
+
+  export type PricingPeriodUpdateManyWithWhereWithoutTvaInput = {
+    where: PricingPeriodScalarWhereInput
+    data: XOR<PricingPeriodUpdateManyMutationInput, PricingPeriodUncheckedUpdateManyWithoutTvaInput>
+  }
+
+  export type PricingPeriodScalarWhereInput = {
+    AND?: PricingPeriodScalarWhereInput | PricingPeriodScalarWhereInput[]
+    OR?: PricingPeriodScalarWhereInput[]
+    NOT?: PricingPeriodScalarWhereInput | PricingPeriodScalarWhereInput[]
+    id?: UuidFilter<"PricingPeriod"> | string
+    tenant_id?: UuidFilter<"PricingPeriod"> | string
+    tarification_id?: UuidFilter<"PricingPeriod"> | string
+    tva_id?: UuidFilter<"PricingPeriod"> | string
+    prix_unitaire_ht?: DecimalFilter<"PricingPeriod"> | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFilter<"PricingPeriod"> | Date | string
+    date_fin?: DateTimeNullableFilter<"PricingPeriod"> | Date | string | null
+    created_at?: DateTimeFilter<"PricingPeriod"> | Date | string
+    created_by?: UuidFilter<"PricingPeriod"> | string
+    updated_at?: DateTimeFilter<"PricingPeriod"> | Date | string
+    updated_by?: UuidFilter<"PricingPeriod"> | string
+    version_lock?: IntFilter<"PricingPeriod"> | number
   }
 
   export type VocabularyCreateWithoutFamily_naturesInput = {
@@ -19032,6 +22821,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    pricing_periods?: PricingPeriodCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateUncheckedCreateWithoutFamiliesInput = {
@@ -19047,6 +22837,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    pricing_periods?: PricingPeriodUncheckedCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateCreateOrConnectWithoutFamiliesInput = {
@@ -19123,6 +22914,7 @@ export namespace Prisma {
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutFamilleInput = {
@@ -19144,6 +22936,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutFamilleInput = {
@@ -19235,6 +23028,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    pricing_periods?: PricingPeriodUpdateManyWithoutTvaNestedInput
   }
 
   export type VatRateUncheckedUpdateWithoutFamiliesInput = {
@@ -19250,6 +23044,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    pricing_periods?: PricingPeriodUncheckedUpdateManyWithoutTvaNestedInput
   }
 
   export type ArticleSubFamilyUpsertWithWhereUniqueWithoutFamilleInput = {
@@ -19463,6 +23258,7 @@ export namespace Prisma {
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutSous_familleInput = {
@@ -19484,6 +23280,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutSous_familleInput = {
@@ -19863,6 +23660,44 @@ export namespace Prisma {
     create: XOR<VocabularyCreateWithoutArticle_index_entitiesInput, VocabularyUncheckedCreateWithoutArticle_index_entitiesInput>
   }
 
+  export type PricingCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    categorie_client_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    secteur_zone?: SectorZoneCreateNestedOneWithoutPricingsInput
+    periods?: PricingPeriodCreateNestedManyWithoutTarificationInput
+  }
+
+  export type PricingUncheckedCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    secteur_zone_id?: string | null
+    categorie_client_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    periods?: PricingPeriodUncheckedCreateNestedManyWithoutTarificationInput
+  }
+
+  export type PricingCreateOrConnectWithoutArticleInput = {
+    where: PricingWhereUniqueInput
+    create: XOR<PricingCreateWithoutArticleInput, PricingUncheckedCreateWithoutArticleInput>
+  }
+
+  export type PricingCreateManyArticleInputEnvelope = {
+    data: PricingCreateManyArticleInput | PricingCreateManyArticleInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ArticleFamilyUpsertWithoutArticlesInput = {
     update: XOR<ArticleFamilyUpdateWithoutArticlesInput, ArticleFamilyUncheckedUpdateWithoutArticlesInput>
     create: XOR<ArticleFamilyCreateWithoutArticlesInput, ArticleFamilyUncheckedCreateWithoutArticlesInput>
@@ -20128,6 +23963,428 @@ export namespace Prisma {
     article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
   }
 
+  export type PricingUpsertWithWhereUniqueWithoutArticleInput = {
+    where: PricingWhereUniqueInput
+    update: XOR<PricingUpdateWithoutArticleInput, PricingUncheckedUpdateWithoutArticleInput>
+    create: XOR<PricingCreateWithoutArticleInput, PricingUncheckedCreateWithoutArticleInput>
+  }
+
+  export type PricingUpdateWithWhereUniqueWithoutArticleInput = {
+    where: PricingWhereUniqueInput
+    data: XOR<PricingUpdateWithoutArticleInput, PricingUncheckedUpdateWithoutArticleInput>
+  }
+
+  export type PricingUpdateManyWithWhereWithoutArticleInput = {
+    where: PricingScalarWhereInput
+    data: XOR<PricingUpdateManyMutationInput, PricingUncheckedUpdateManyWithoutArticleInput>
+  }
+
+  export type ArticleServiceCreateWithoutPricingsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutPricingsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutPricingsInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutPricingsInput, ArticleServiceUncheckedCreateWithoutPricingsInput>
+  }
+
+  export type SectorZoneCreateWithoutPricingsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    type_entite: VocabularyCreateNestedOneWithoutSectorsInput
+    parent?: SectorZoneCreateNestedOneWithoutChildrenInput
+    children?: SectorZoneCreateNestedManyWithoutParentInput
+  }
+
+  export type SectorZoneUncheckedCreateWithoutPricingsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    type_entite_id: string
+    parent_id?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
+  }
+
+  export type SectorZoneCreateOrConnectWithoutPricingsInput = {
+    where: SectorZoneWhereUniqueInput
+    create: XOR<SectorZoneCreateWithoutPricingsInput, SectorZoneUncheckedCreateWithoutPricingsInput>
+  }
+
+  export type PricingPeriodCreateWithoutTarificationInput = {
+    id?: string
+    tenant_id: string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    date_debut: Date | string
+    date_fin?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    tva: VatRateCreateNestedOneWithoutPricing_periodsInput
+  }
+
+  export type PricingPeriodUncheckedCreateWithoutTarificationInput = {
+    id?: string
+    tenant_id: string
+    tva_id: string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    date_debut: Date | string
+    date_fin?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PricingPeriodCreateOrConnectWithoutTarificationInput = {
+    where: PricingPeriodWhereUniqueInput
+    create: XOR<PricingPeriodCreateWithoutTarificationInput, PricingPeriodUncheckedCreateWithoutTarificationInput>
+  }
+
+  export type PricingPeriodCreateManyTarificationInputEnvelope = {
+    data: PricingPeriodCreateManyTarificationInput | PricingPeriodCreateManyTarificationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleServiceUpsertWithoutPricingsInput = {
+    update: XOR<ArticleServiceUpdateWithoutPricingsInput, ArticleServiceUncheckedUpdateWithoutPricingsInput>
+    create: XOR<ArticleServiceCreateWithoutPricingsInput, ArticleServiceUncheckedCreateWithoutPricingsInput>
+    where?: ArticleServiceWhereInput
+  }
+
+  export type ArticleServiceUpdateToOneWithWhereWithoutPricingsInput = {
+    where?: ArticleServiceWhereInput
+    data: XOR<ArticleServiceUpdateWithoutPricingsInput, ArticleServiceUncheckedUpdateWithoutPricingsInput>
+  }
+
+  export type ArticleServiceUpdateWithoutPricingsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutPricingsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SectorZoneUpsertWithoutPricingsInput = {
+    update: XOR<SectorZoneUpdateWithoutPricingsInput, SectorZoneUncheckedUpdateWithoutPricingsInput>
+    create: XOR<SectorZoneCreateWithoutPricingsInput, SectorZoneUncheckedCreateWithoutPricingsInput>
+    where?: SectorZoneWhereInput
+  }
+
+  export type SectorZoneUpdateToOneWithWhereWithoutPricingsInput = {
+    where?: SectorZoneWhereInput
+    data: XOR<SectorZoneUpdateWithoutPricingsInput, SectorZoneUncheckedUpdateWithoutPricingsInput>
+  }
+
+  export type SectorZoneUpdateWithoutPricingsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
+    parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
+    children?: SectorZoneUpdateManyWithoutParentNestedInput
+  }
+
+  export type SectorZoneUncheckedUpdateWithoutPricingsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    type_entite_id?: StringFieldUpdateOperationsInput | string
+    parent_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
+  }
+
+  export type PricingPeriodUpsertWithWhereUniqueWithoutTarificationInput = {
+    where: PricingPeriodWhereUniqueInput
+    update: XOR<PricingPeriodUpdateWithoutTarificationInput, PricingPeriodUncheckedUpdateWithoutTarificationInput>
+    create: XOR<PricingPeriodCreateWithoutTarificationInput, PricingPeriodUncheckedCreateWithoutTarificationInput>
+  }
+
+  export type PricingPeriodUpdateWithWhereUniqueWithoutTarificationInput = {
+    where: PricingPeriodWhereUniqueInput
+    data: XOR<PricingPeriodUpdateWithoutTarificationInput, PricingPeriodUncheckedUpdateWithoutTarificationInput>
+  }
+
+  export type PricingPeriodUpdateManyWithWhereWithoutTarificationInput = {
+    where: PricingPeriodScalarWhereInput
+    data: XOR<PricingPeriodUpdateManyMutationInput, PricingPeriodUncheckedUpdateManyWithoutTarificationInput>
+  }
+
+  export type PricingCreateWithoutPeriodsInput = {
+    id?: string
+    tenant_id: string
+    categorie_client_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    article: ArticleServiceCreateNestedOneWithoutPricingsInput
+    secteur_zone?: SectorZoneCreateNestedOneWithoutPricingsInput
+  }
+
+  export type PricingUncheckedCreateWithoutPeriodsInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    secteur_zone_id?: string | null
+    categorie_client_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PricingCreateOrConnectWithoutPeriodsInput = {
+    where: PricingWhereUniqueInput
+    create: XOR<PricingCreateWithoutPeriodsInput, PricingUncheckedCreateWithoutPeriodsInput>
+  }
+
+  export type VatRateCreateWithoutPricing_periodsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    taux: Decimal | DecimalJsLike | number | string
+    libelle: string
+    libelle_ar?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    families?: ArticleFamilyCreateNestedManyWithoutTva_defautInput
+  }
+
+  export type VatRateUncheckedCreateWithoutPricing_periodsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    taux: Decimal | DecimalJsLike | number | string
+    libelle: string
+    libelle_ar?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    families?: ArticleFamilyUncheckedCreateNestedManyWithoutTva_defautInput
+  }
+
+  export type VatRateCreateOrConnectWithoutPricing_periodsInput = {
+    where: VatRateWhereUniqueInput
+    create: XOR<VatRateCreateWithoutPricing_periodsInput, VatRateUncheckedCreateWithoutPricing_periodsInput>
+  }
+
+  export type PricingUpsertWithoutPeriodsInput = {
+    update: XOR<PricingUpdateWithoutPeriodsInput, PricingUncheckedUpdateWithoutPeriodsInput>
+    create: XOR<PricingCreateWithoutPeriodsInput, PricingUncheckedCreateWithoutPeriodsInput>
+    where?: PricingWhereInput
+  }
+
+  export type PricingUpdateToOneWithWhereWithoutPeriodsInput = {
+    where?: PricingWhereInput
+    data: XOR<PricingUpdateWithoutPeriodsInput, PricingUncheckedUpdateWithoutPeriodsInput>
+  }
+
+  export type PricingUpdateWithoutPeriodsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    article?: ArticleServiceUpdateOneRequiredWithoutPricingsNestedInput
+    secteur_zone?: SectorZoneUpdateOneWithoutPricingsNestedInput
+  }
+
+  export type PricingUncheckedUpdateWithoutPeriodsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type VatRateUpsertWithoutPricing_periodsInput = {
+    update: XOR<VatRateUpdateWithoutPricing_periodsInput, VatRateUncheckedUpdateWithoutPricing_periodsInput>
+    create: XOR<VatRateCreateWithoutPricing_periodsInput, VatRateUncheckedCreateWithoutPricing_periodsInput>
+    where?: VatRateWhereInput
+  }
+
+  export type VatRateUpdateToOneWithWhereWithoutPricing_periodsInput = {
+    where?: VatRateWhereInput
+    data: XOR<VatRateUpdateWithoutPricing_periodsInput, VatRateUncheckedUpdateWithoutPricing_periodsInput>
+  }
+
+  export type VatRateUpdateWithoutPricing_periodsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    taux?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    libelle?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    families?: ArticleFamilyUpdateManyWithoutTva_defautNestedInput
+  }
+
+  export type VatRateUncheckedUpdateWithoutPricing_periodsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    taux?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    libelle?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    families?: ArticleFamilyUncheckedUpdateManyWithoutTva_defautNestedInput
+  }
+
   export type VocabularyCreateManyVocabulary_typeInput = {
     id?: string
     tenant_id: string
@@ -20381,6 +24638,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
     children?: SectorZoneUpdateManyWithoutParentNestedInput
+    pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutType_entiteInput = {
@@ -20400,6 +24658,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateManyWithoutType_entiteInput = {
@@ -20494,6 +24753,7 @@ export namespace Prisma {
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutType_articleInput = {
@@ -20515,6 +24775,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutType_articleInput = {
@@ -20557,6 +24818,7 @@ export namespace Prisma {
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutUniteInput = {
@@ -20578,6 +24840,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutUniteInput = {
@@ -20620,6 +24883,7 @@ export namespace Prisma {
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutType_entite_indexationInput = {
@@ -20641,6 +24905,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationInput = {
@@ -20682,6 +24947,19 @@ export namespace Prisma {
     version_lock?: number
   }
 
+  export type PricingCreateManySecteur_zoneInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    categorie_client_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
   export type SectorZoneUpdateWithoutParentInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
@@ -20699,6 +24977,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
     children?: SectorZoneUpdateManyWithoutParentNestedInput
+    pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutParentInput = {
@@ -20718,6 +24997,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateManyWithoutParentInput = {
@@ -20738,6 +25018,47 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
   }
 
+  export type PricingUpdateWithoutSecteur_zoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    article?: ArticleServiceUpdateOneRequiredWithoutPricingsNestedInput
+    periods?: PricingPeriodUpdateManyWithoutTarificationNestedInput
+  }
+
+  export type PricingUncheckedUpdateWithoutSecteur_zoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    periods?: PricingPeriodUncheckedUpdateManyWithoutTarificationNestedInput
+  }
+
+  export type PricingUncheckedUpdateManyWithoutSecteur_zoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
   export type ArticleFamilyCreateManyTva_defautInput = {
     id?: string
     tenant_id: string
@@ -20748,6 +25069,20 @@ export namespace Prisma {
     compte_produit: string
     axe_analytique_code?: string | null
     statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PricingPeriodCreateManyTvaInput = {
+    id?: string
+    tenant_id: string
+    tarification_id: string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    date_debut: Date | string
+    date_fin?: Date | string | null
     created_at?: Date | string
     created_by: string
     updated_at?: Date | string
@@ -20803,6 +25138,48 @@ export namespace Prisma {
     compte_produit?: StringFieldUpdateOperationsInput | string
     axe_analytique_code?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PricingPeriodUpdateWithoutTvaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    tarification?: PricingUpdateOneRequiredWithoutPeriodsNestedInput
+  }
+
+  export type PricingPeriodUncheckedUpdateWithoutTvaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    tarification_id?: StringFieldUpdateOperationsInput | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PricingPeriodUncheckedUpdateManyWithoutTvaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    tarification_id?: StringFieldUpdateOperationsInput | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -20926,6 +25303,7 @@ export namespace Prisma {
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutFamilleInput = {
@@ -20947,6 +25325,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutFamilleInput = {
@@ -21086,6 +25465,7 @@ export namespace Prisma {
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutSous_familleInput = {
@@ -21107,6 +25487,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutSous_familleInput = {
@@ -21123,6 +25504,116 @@ export namespace Prisma {
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PricingCreateManyArticleInput = {
+    id?: string
+    tenant_id: string
+    secteur_zone_id?: string | null
+    categorie_client_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PricingUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    secteur_zone?: SectorZoneUpdateOneWithoutPricingsNestedInput
+    periods?: PricingPeriodUpdateManyWithoutTarificationNestedInput
+  }
+
+  export type PricingUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    periods?: PricingPeriodUncheckedUpdateManyWithoutTarificationNestedInput
+  }
+
+  export type PricingUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PricingPeriodCreateManyTarificationInput = {
+    id?: string
+    tenant_id: string
+    tva_id: string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    date_debut: Date | string
+    date_fin?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PricingPeriodUpdateWithoutTarificationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    tva?: VatRateUpdateOneRequiredWithoutPricing_periodsNestedInput
+  }
+
+  export type PricingPeriodUncheckedUpdateWithoutTarificationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    tva_id?: StringFieldUpdateOperationsInput | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PricingPeriodUncheckedUpdateManyWithoutTarificationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    tva_id?: StringFieldUpdateOperationsInput | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
