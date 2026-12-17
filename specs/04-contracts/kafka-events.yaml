@@ -60,6 +60,12 @@ channels:
     x-consumers:
       - audit-service
     messages:
+      referentialCreated:
+        $ref: '#/components/messages/CommercialReferentialCreated'
+      referentialUpdated:
+        $ref: '#/components/messages/CommercialReferentialUpdated'
+      referentialStatusChanged:
+        $ref: '#/components/messages/CommercialReferentialStatusChanged'
       invoiceCreated:
         $ref: '#/components/messages/CommercialInvoiceCreated'
       invoiceValidated:
@@ -154,6 +160,24 @@ components:
       type: string
       pattern: '^-?\d+\.\d{3}$'
       description: Montant exact en Dinars Tunisiens avec 3 décimales (millimes), jamais de float binaire.
+
+    ReferentialEntityType:
+      type: string
+      enum:
+        - GENERAL_PARAMETER
+        - VOCABULARY_TYPE
+        - VOCABULARY
+        - SECTOR_ZONE
+        - ARTICLE_FAMILY
+        - ARTICLE_SUBFAMILY
+        - ARTICLE_SERVICE
+        - CUSTOMER_CATEGORY
+        - CUSTOMER
+        - PRICE_LIST
+        - PAYMENT_TERM
+        - REASON_ACTION
+        - PENALTY_FORMULA
+      description: Type d'entité référentielle concernée par l'événement d'audit.
 
   messages:
     AuthUserLoggedIn:
@@ -404,3 +428,95 @@ components:
                   paid_at:
                     type: string
                     format: date-time
+
+    CommercialReferentialCreated:
+      name: commercial.referential.created
+      title: Création d'un enregistrement de paramétrage ou référentiel
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.referential.created
+              payload:
+                type: object
+                required:
+                  - entity_type
+                  - entity_id
+                  - code
+                properties:
+                  entity_type:
+                    $ref: '#/components/schemas/ReferentialEntityType'
+                  entity_id:
+                    type: string
+                    format: uuid
+                  code:
+                    type: string
+                  summary:
+                    type: object
+                    additionalProperties: true
+
+    CommercialReferentialUpdated:
+      name: commercial.referential.updated
+      title: Modification d'un enregistrement de paramétrage ou référentiel
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.referential.updated
+              payload:
+                type: object
+                required:
+                  - entity_type
+                  - entity_id
+                  - code
+                  - changed_fields
+                properties:
+                  entity_type:
+                    $ref: '#/components/schemas/ReferentialEntityType'
+                  entity_id:
+                    type: string
+                    format: uuid
+                  code:
+                    type: string
+                  changed_fields:
+                    type: array
+                    items:
+                      type: string
+                    minItems: 1
+                  version_lock:
+                    type: integer
+
+    CommercialReferentialStatusChanged:
+      name: commercial.referential.status_changed
+      title: Changement de statut (activation/désactivation/archivage) d'un référentiel
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.referential.status_changed
+              payload:
+                type: object
+                required:
+                  - entity_type
+                  - entity_id
+                  - code
+                  - previous_status
+                  - new_status
+                properties:
+                  entity_type:
+                    $ref: '#/components/schemas/ReferentialEntityType'
+                  entity_id:
+                    type: string
+                    format: uuid
+                  code:
+                    type: string
+                  previous_status:
+                    type: string
+                  new_status:
+                    type: string

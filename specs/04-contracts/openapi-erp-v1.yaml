@@ -25,6 +25,24 @@ tags:
     description: Catalogue global des permissions système (MENU et ACTION)
   - name: Roles
     description: CRUD dynamique des rôles et matrice de permissions RBAC par tenant
+  - name: Referentials - Parameters
+    description: Paramètres généraux du tenant (lecture, filtrage et édition de valeur uniquement)
+  - name: Referentials - Vocabularies
+    description: Types de vocabulaires seedés et vocabulaires récursifs par tenant
+  - name: Referentials - Sectors
+    description: Secteurs, zones géographiques et directions régionales (TreeView récursif)
+  - name: Referentials - Catalog
+    description: Catalogue unifié des articles (Familles, Sous-Familles récursives et Articles/Services)
+  - name: Referentials - Customers
+    description: Catégories clients (profils de risque) et fiches clients (MF, encours, suspension TVA)
+  - name: Referentials - PriceLists
+    description: Fiches tarifs, grilles de remises par paliers sans chevauchement et résolution tarifaire
+  - name: Referentials - PaymentTerms
+    description: Modalités et conditions de paiement (tranches sommant à 100 %)
+  - name: Referentials - ReasonsDunning
+    description: Référentiel des motifs métier et scénarios d'escalade de relance
+  - name: Referentials - PenaltyFormulas
+    description: Formules de pénalité de retard (AST sécurisé sans eval) et simulateur
 
 security:
   - bearerAuth: []
@@ -481,6 +499,1596 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+
+  # ==========================================================================
+  # REFERENTIALS — 1. Paramètres Généraux (Édition de valeur uniquement)
+  # ==========================================================================
+  /api/referentials/parameters:
+    get:
+      tags: [Referentials - Parameters]
+      summary: Lister et filtrer les paramètres généraux du tenant courant
+      x-required-permission:
+        - referentials:read
+        - parameters:manage
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: type_valeur
+          in: query
+          schema:
+            type: string
+            enum: [STRING, INTEGER, DECIMAL_MILLIMES, PERCENT, BOOLEAN]
+      responses:
+        '200':
+          description: Liste des paramètres généraux du tenant courant
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/GeneralParameter'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/referentials/parameters/{id}:
+    get:
+      tags: [Referentials - Parameters]
+      summary: Récupérer le détail d'un paramètre général
+      x-required-permission:
+        - referentials:read
+        - parameters:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du paramètre général
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneralParameter'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Referentials - Parameters]
+      summary: Modifier uniquement la valeur d'un paramètre général (aucune création/suppression libre)
+      x-required-permission: parameters:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateGeneralParameterRequest'
+      responses:
+        '200':
+          description: Valeur du paramètre mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/GeneralParameter'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  # ==========================================================================
+  # REFERENTIALS — 2. Types de Vocabulaire & Vocabulaire Récursif
+  # ==========================================================================
+  /api/referentials/vocabulary-types:
+    get:
+      tags: [Referentials - Vocabularies]
+      summary: Lister les types de vocabulaires seedés du tenant courant
+      x-required-permission:
+        - referentials:read
+        - vocabularies:manage
+      responses:
+        '200':
+          description: Liste des types de vocabulaires
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/VocabularyType'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/referentials/vocabularies:
+    get:
+      tags: [Referentials - Vocabularies]
+      summary: Lister les vocabulaires filtrés par type_vocabulaire_id
+      x-required-permission:
+        - referentials:read
+        - vocabularies:manage
+      parameters:
+        - name: type_vocabulaire_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: statut
+          in: query
+          schema:
+            type: string
+            enum: [ACTIF, INACTIF]
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Liste des vocabulaires du type sélectionné
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Vocabulary'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Referentials - Vocabularies]
+      summary: Créer un vocabulaire racine ou fils (parent_id) dans le tenant courant
+      x-required-permission: vocabularies:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateVocabularyRequest'
+      responses:
+        '201':
+          description: Vocabulaire créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vocabulary'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/vocabularies/tree:
+    get:
+      tags: [Referentials - Vocabularies]
+      summary: Récupérer l'arborescence hiérarchique des vocabulaires d'un type
+      x-required-permission:
+        - referentials:read
+        - vocabularies:manage
+      parameters:
+        - name: type_vocabulaire_id
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Arbre hiérarchique des vocabulaires
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/VocabularyTreeNode'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/referentials/vocabularies/{id}:
+    get:
+      tags: [Referentials - Vocabularies]
+      summary: Récupérer le détail d'un vocabulaire
+      x-required-permission:
+        - referentials:read
+        - vocabularies:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du vocabulaire
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vocabulary'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Referentials - Vocabularies]
+      summary: Mettre à jour un vocabulaire (avec contrôle anti-cycle sur parent_id)
+      x-required-permission: vocabularies:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateVocabularyRequest'
+      responses:
+        '200':
+          description: Vocabulaire mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vocabulary'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/vocabularies/{id}/status:
+    patch:
+      tags: [Referentials - Vocabularies]
+      summary: Activer ou désactiver un vocabulaire
+      x-required-permission: vocabularies:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActiveStatusRequest'
+      responses:
+        '200':
+          description: Statut du vocabulaire mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Vocabulary'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  # ==========================================================================
+  # REFERENTIALS — 3. Secteurs / Zones & Directions Régionales
+  # ==========================================================================
+  /api/referentials/sectors:
+    get:
+      tags: [Referentials - Sectors]
+      summary: Lister les secteurs, zones et directions régionales du tenant courant
+      x-required-permission:
+        - referentials:read
+        - sectors:manage
+      parameters:
+        - name: type_entite
+          in: query
+          schema:
+            type: string
+            enum: [DIRECTION_CENTRALE, DIRECTION_REGIONALE, ZONE, SECTEUR]
+        - name: statut
+          in: query
+          schema:
+            type: string
+            enum: [ACTIF, INACTIF]
+        - name: search
+          in: query
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Liste des secteurs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SectorZone'
+    post:
+      tags: [Referentials - Sectors]
+      summary: Créer un secteur, une zone ou une direction régionale
+      x-required-permission: sectors:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSectorZoneRequest'
+      responses:
+        '201':
+          description: Secteur créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SectorZone'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/sectors/tree:
+    get:
+      tags: [Referentials - Sectors]
+      summary: Récupérer l'arbre hiérarchique complet des secteurs pour le TreeView
+      x-required-permission:
+        - referentials:read
+        - sectors:manage
+      responses:
+        '200':
+          description: Arbre hiérarchique des secteurs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SectorZoneTreeNode'
+
+  /api/referentials/sectors/{id}:
+    get:
+      tags: [Referentials - Sectors]
+      summary: Récupérer le détail d'un secteur
+      x-required-permission:
+        - referentials:read
+        - sectors:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du secteur
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SectorZone'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Referentials - Sectors]
+      summary: Mettre à jour un secteur (anti-cycle et immuabilité code si référencé)
+      x-required-permission: sectors:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSectorZoneRequest'
+      responses:
+        '200':
+          description: Secteur mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SectorZone'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/sectors/{id}/status:
+    patch:
+      tags: [Referentials - Sectors]
+      summary: Activer ou désactiver un secteur (pas de suppression physique si référencé)
+      x-required-permission: sectors:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActiveStatusRequest'
+      responses:
+        '200':
+          description: Statut du secteur mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SectorZone'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  # ==========================================================================
+  # REFERENTIALS — 4. Catalogue des Articles (TreeView + Familles / Sous-Familles / Articles)
+  # ==========================================================================
+  /api/referentials/catalog/tree:
+    get:
+      tags: [Referentials - Catalog]
+      summary: Récupérer l'arbre unifié Familles -> Sous-Familles -> Articles pour le TreeView Catalogue
+      x-required-permission:
+        - referentials:read
+        - products:manage
+      parameters:
+        - name: include_inactive
+          in: query
+          schema:
+            type: boolean
+            default: false
+      responses:
+        '200':
+          description: Arbre du catalogue articles
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CatalogFamilyTreeNode'
+
+  /api/referentials/article-families:
+    get:
+      tags: [Referentials - Catalog]
+      summary: Lister les familles d'articles du tenant courant
+      x-required-permission:
+        - referentials:read
+        - products:manage
+      responses:
+        '200':
+          description: Liste des familles d'articles
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ArticleFamily'
+    post:
+      tags: [Referentials - Catalog]
+      summary: Créer une famille d'articles
+      x-required-permission: products:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateArticleFamilyRequest'
+      responses:
+        '201':
+          description: Famille créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleFamily'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/article-families/{id}:
+    get:
+      tags: [Referentials - Catalog]
+      summary: Détail d'une famille d'articles
+      x-required-permission:
+        - referentials:read
+        - products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail famille
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleFamily'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Referentials - Catalog]
+      summary: Mettre à jour une famille d'articles
+      x-required-permission: products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateArticleFamilyRequest'
+      responses:
+        '200':
+          description: Famille mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleFamily'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/article-families/{id}/status:
+    patch:
+      tags: [Referentials - Catalog]
+      summary: Activer ou désactiver une famille d'articles
+      x-required-permission: products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActiveStatusRequest'
+      responses:
+        '200':
+          description: Statut famille mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleFamily'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/article-families/{id}/propagate-vat:
+    post:
+      tags: [Referentials - Catalog]
+      summary: Propager explicitement le taux de TVA par défaut de la famille aux articles actifs rattachés
+      x-required-permission: products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Nombre d'articles mis à jour
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [updated_count]
+                properties:
+                  updated_count:
+                    type: integer
+
+  /api/referentials/article-subfamilies:
+    get:
+      tags: [Referentials - Catalog]
+      summary: Lister les sous-familles d'articles (filtrables par famille_id)
+      x-required-permission:
+        - referentials:read
+        - products:manage
+      parameters:
+        - name: famille_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Liste des sous-familles
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ArticleSubFamily'
+    post:
+      tags: [Referentials - Catalog]
+      summary: Créer une sous-famille d'articles (avec parent_id récursif optionnel dans la même famille)
+      x-required-permission: products:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateArticleSubFamilyRequest'
+      responses:
+        '201':
+          description: Sous-famille créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleSubFamily'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/article-subfamilies/{id}:
+    get:
+      tags: [Referentials - Catalog]
+      summary: Détail d'une sous-famille d'articles
+      x-required-permission:
+        - referentials:read
+        - products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail sous-famille
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleSubFamily'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Referentials - Catalog]
+      summary: Mettre à jour une sous-famille (contrôle anti-cycle et cohérence famille)
+      x-required-permission: products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateArticleSubFamilyRequest'
+      responses:
+        '200':
+          description: Sous-famille mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleSubFamily'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/article-subfamilies/{id}/status:
+    patch:
+      tags: [Referentials - Catalog]
+      summary: Activer ou désactiver une sous-famille
+      x-required-permission: products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActiveStatusRequest'
+      responses:
+        '200':
+          description: Statut sous-famille mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleSubFamily'
+
+  /api/referentials/articles:
+    get:
+      tags: [Referentials - Catalog]
+      summary: Lister et rechercher les articles / prestations de services du tenant courant
+      x-required-permission:
+        - referentials:read
+        - products:manage
+      parameters:
+        - name: famille_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: sous_famille_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: statut
+          in: query
+          schema:
+            type: string
+            enum: [ACTIF, INACTIF, OBSOLETE]
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Liste paginée des articles
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ArticleService'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
+    post:
+      tags: [Referentials - Catalog]
+      summary: Créer un article ou une prestation de service
+      x-required-permission: products:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateArticleServiceRequest'
+      responses:
+        '201':
+          description: Article créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleService'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/articles/{id}:
+    get:
+      tags: [Referentials - Catalog]
+      summary: Détail d'un article / service
+      x-required-permission:
+        - referentials:read
+        - products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail article
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleService'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Referentials - Catalog]
+      summary: Mettre à jour un article / service
+      x-required-permission: products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateArticleServiceRequest'
+      responses:
+        '200':
+          description: Article mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleService'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/articles/{id}/status:
+    patch:
+      tags: [Referentials - Catalog]
+      summary: Changer le statut d'un article (ACTIF, INACTIF, OBSOLETE)
+      x-required-permission: products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [statut]
+              properties:
+                statut:
+                  type: string
+                  enum: [ACTIF, INACTIF, OBSOLETE]
+      responses:
+        '200':
+          description: Statut article mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ArticleService'
+
+  # ==========================================================================
+  # REFERENTIALS — 5 & 6. Catégories Clients & Clients
+  # ==========================================================================
+  /api/referentials/customer-categories:
+    get:
+      tags: [Referentials - Customers]
+      summary: Lister les catégories clients et profils de risque
+      x-required-permission:
+        - referentials:read
+        - customers:manage
+      responses:
+        '200':
+          description: Liste des catégories clients
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CustomerCategory'
+    post:
+      tags: [Referentials - Customers]
+      summary: Créer une catégorie client
+      x-required-permission: customers:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCustomerCategoryRequest'
+      responses:
+        '201':
+          description: Catégorie client créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerCategory'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/customer-categories/{id}:
+    get:
+      tags: [Referentials - Customers]
+      summary: Détail d'une catégorie client
+      x-required-permission:
+        - referentials:read
+        - customers:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail catégorie client
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerCategory'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Referentials - Customers]
+      summary: Mettre à jour une catégorie client
+      x-required-permission: customers:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCustomerCategoryRequest'
+      responses:
+        '200':
+          description: Catégorie mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerCategory'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/customer-categories/{id}/status:
+    patch:
+      tags: [Referentials - Customers]
+      summary: Activer ou désactiver une catégorie client
+      x-required-permission: customers:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActiveStatusRequest'
+      responses:
+        '200':
+          description: Statut catégorie mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CustomerCategory'
+
+  /api/referentials/customers:
+    get:
+      tags: [Referentials - Customers]
+      summary: Lister et filtrer les clients du tenant courant
+      x-required-permission:
+        - referentials:read
+        - customers:manage
+      parameters:
+        - name: search
+          in: query
+          schema:
+            type: string
+        - name: categorie_client_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: direction_regionale_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: statut
+          in: query
+          schema:
+            type: string
+            enum: [ACTIF, INACTIF, BLOQUE_RECOUVREMENT, CONTENTIEUX]
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Liste paginée des clients
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/Customer'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
+    post:
+      tags: [Referentials - Customers]
+      summary: Créer une fiche client (validation MF tunisien, suspension TVA, héritage catégorie)
+      x-required-permission: customers:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCustomerRequest'
+      responses:
+        '201':
+          description: Client créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/customers/{id}:
+    get:
+      tags: [Referentials - Customers]
+      summary: Détail d'une fiche client
+      x-required-permission:
+        - referentials:read
+        - customers:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail client
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Referentials - Customers]
+      summary: Mettre à jour une fiche client (encours_consomme_tnd en lecture seule)
+      x-required-permission: customers:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCustomerRequest'
+      responses:
+        '200':
+          description: Client mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/customers/{id}/status:
+    patch:
+      tags: [Referentials - Customers]
+      summary: Basculer un client entre ACTIF et INACTIF (BLOQUE_RECOUVREMENT / CONTENTIEUX interdits via CRUD)
+      x-required-permission: customers:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActiveStatusRequest'
+      responses:
+        '200':
+          description: Statut client mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/Customer'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  # ==========================================================================
+  # REFERENTIALS — 7. Fiches Tarifs & Grilles de Remises
+  # ==========================================================================
+  /api/referentials/price-lists:
+    get:
+      tags: [Referentials - PriceLists]
+      summary: Lister les fiches tarifs du tenant courant
+      x-required-permission:
+        - referentials:read
+        - price_lists:manage
+      responses:
+        '200':
+          description: Liste des fiches tarifs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PriceList'
+    post:
+      tags: [Referentials - PriceLists]
+      summary: Créer une fiche tarif avec ses paliers (contrôle anti-chevauchement ERR-TAR-001)
+      x-required-permission: price_lists:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePriceListRequest'
+      responses:
+        '201':
+          description: Fiche tarif créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/price-lists/{id}:
+    get:
+      tags: [Referentials - PriceLists]
+      summary: Détail d'une fiche tarif et de ses lignes de paliers
+      x-required-permission:
+        - referentials:read
+        - price_lists:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail fiche tarif
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceList'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Referentials - PriceLists]
+      summary: Mettre à jour une fiche tarif et ses lignes
+      x-required-permission: price_lists:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePriceListRequest'
+      responses:
+        '200':
+          description: Fiche tarif mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/referentials/price-lists/{id}/activate:
+    post:
+      tags: [Referentials - PriceLists]
+      summary: Activer une fiche tarif (exige au moins 1 ligne et aucun chevauchement)
+      x-required-permission: price_lists:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Fiche tarif activée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceList'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/referentials/price-lists/{id}/archive:
+    post:
+      tags: [Referentials - PriceLists]
+      summary: Archiver une fiche tarif
+      x-required-permission: price_lists:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Fiche tarif archivée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceList'
+
+  /api/referentials/price-lists/{id}/duplicate:
+    post:
+      tags: [Referentials - PriceLists]
+      summary: Dupliquer une fiche tarif avec nouvelles dates et révision % optionnelle (arrondi Half-Up millimes)
+      x-required-permission: price_lists:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DuplicatePriceListRequest'
+      responses:
+        '201':
+          description: Nouvelle fiche tarif dupliquée en brouillon
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PriceList'
+
+  /api/referentials/price-lists/resolve:
+    post:
+      tags: [Referentials - PriceLists]
+      summary: Résoudre le prix unitaire HT et la remise selon la priorité tarifaire RG-TAR-01
+      x-required-permission:
+        - referentials:read
+        - price_lists:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ResolvePriceRequest'
+      responses:
+        '200':
+          description: Tarif résolu
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResolvePriceResponse'
+
+  # ==========================================================================
+  # REFERENTIALS — 8. Modalités & Conditions de Paiement
+  # ==========================================================================
+  /api/referentials/payment-terms:
+    get:
+      tags: [Referentials - PaymentTerms]
+      summary: Lister les modalités de paiement du tenant courant
+      x-required-permission:
+        - referentials:read
+        - payment_terms:manage
+      responses:
+        '200':
+          description: Liste des modalités de paiement
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PaymentTerm'
+    post:
+      tags: [Referentials - PaymentTerms]
+      summary: Créer une modalité de paiement (somme des tranches = 100.00 %)
+      x-required-permission: payment_terms:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePaymentTermRequest'
+      responses:
+        '201':
+          description: Modalité créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTerm'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/payment-terms/{id}:
+    get:
+      tags: [Referentials - PaymentTerms]
+      summary: Détail d'une modalité de paiement
+      x-required-permission:
+        - referentials:read
+        - payment_terms:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail modalité
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTerm'
+    patch:
+      tags: [Referentials - PaymentTerms]
+      summary: Mettre à jour une modalité de paiement
+      x-required-permission: payment_terms:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePaymentTermRequest'
+      responses:
+        '200':
+          description: Modalité mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTerm'
+
+  /api/referentials/payment-terms/{id}/status:
+    patch:
+      tags: [Referentials - PaymentTerms]
+      summary: Activer ou désactiver une modalité de paiement
+      x-required-permission: payment_terms:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActiveStatusRequest'
+      responses:
+        '200':
+          description: Statut modalité mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaymentTerm'
+
+  # ==========================================================================
+  # REFERENTIALS — 9. Motifs & Scénarios de Relance
+  # ==========================================================================
+  /api/referentials/reasons-dunning:
+    get:
+      tags: [Referentials - ReasonsDunning]
+      summary: Lister les motifs et scénarios de relance (filtrables par categorie_usage)
+      x-required-permission:
+        - referentials:read
+        - reasons_dunning:manage
+      parameters:
+        - name: categorie_usage
+          in: query
+          schema:
+            type: string
+            enum: [MOTIF_RECLAMATION, MOTIF_SOLDE_CMD, MOTIF_REJET, ACTION_RECOUVREMENT, RESULTAT_RECOUVREMENT]
+      responses:
+        '200':
+          description: Liste des motifs / actions
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/ReasonAction'
+    post:
+      tags: [Referentials - ReasonsDunning]
+      summary: Créer un motif ou une étape de relance (unicité ordre_escalade si AUTOMATIQUE)
+      x-required-permission: reasons_dunning:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateReasonActionRequest'
+      responses:
+        '201':
+          description: Motif / action créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReasonAction'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/reasons-dunning/{id}:
+    get:
+      tags: [Referentials - ReasonsDunning]
+      summary: Détail d'un motif ou scénario de relance
+      x-required-permission:
+        - referentials:read
+        - reasons_dunning:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail motif
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReasonAction'
+    patch:
+      tags: [Referentials - ReasonsDunning]
+      summary: Mettre à jour un motif ou scénario de relance
+      x-required-permission: reasons_dunning:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateReasonActionRequest'
+      responses:
+        '200':
+          description: Motif mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReasonAction'
+
+  /api/referentials/reasons-dunning/{id}/status:
+    patch:
+      tags: [Referentials - ReasonsDunning]
+      summary: Activer ou désactiver un motif ou scénario de relance
+      x-required-permission: reasons_dunning:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActiveStatusRequest'
+      responses:
+        '200':
+          description: Statut motif mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ReasonAction'
+
+  # ==========================================================================
+  # REFERENTIALS — 10. Formules de Pénalité de Retard (AST Sécurisé + Simulateur)
+  # ==========================================================================
+  /api/referentials/penalty-formulas:
+    get:
+      tags: [Referentials - PenaltyFormulas]
+      summary: Lister les formules de pénalité de retard du tenant courant
+      x-required-permission:
+        - referentials:read
+        - penalty_formulas:manage
+      responses:
+        '200':
+          description: Liste des formules de pénalité
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PenaltyFormula'
+    post:
+      tags: [Referentials - PenaltyFormulas]
+      summary: Créer une formule de pénalité (validation AST obligatoire sans eval)
+      x-required-permission: penalty_formulas:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreatePenaltyFormulaRequest'
+      responses:
+        '201':
+          description: Formule créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PenaltyFormula'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/penalty-formulas/simulate:
+    post:
+      tags: [Referentials - PenaltyFormulas]
+      summary: Simuler l'évaluation AST sécurisée d'une formule de pénalité en millimes
+      x-required-permission:
+        - referentials:read
+        - penalty_formulas:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SimulatePenaltyFormulaRequest'
+      responses:
+        '200':
+          description: Résultat exact de la simulation en TND (3 décimales)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SimulatePenaltyFormulaResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/referentials/penalty-formulas/{id}:
+    get:
+      tags: [Referentials - PenaltyFormulas]
+      summary: Détail d'une formule de pénalité
+      x-required-permission:
+        - referentials:read
+        - penalty_formulas:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail formule
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PenaltyFormula'
+    patch:
+      tags: [Referentials - PenaltyFormulas]
+      summary: Mettre à jour une formule de pénalité (validation AST obligatoire)
+      x-required-permission: penalty_formulas:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdatePenaltyFormulaRequest'
+      responses:
+        '200':
+          description: Formule mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PenaltyFormula'
+
+  /api/referentials/penalty-formulas/{id}/status:
+    patch:
+      tags: [Referentials - PenaltyFormulas]
+      summary: Activer ou désactiver une formule de pénalité
+      x-required-permission: penalty_formulas:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateActiveStatusRequest'
+      responses:
+        '200':
+          description: Statut formule mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PenaltyFormula'
 
 components:
   securitySchemes:
@@ -973,3 +2581,1381 @@ components:
           type: array
           items:
             type: string
+
+    # ==========================================================================
+    # SCHEMAS — REFERENTIALS (Phase 1 MVP)
+    # ==========================================================================
+    TndAmountString:
+      type: string
+      pattern: '^\d+\.\d{3}$'
+      description: Montant exact en Dinars Tunisiens à 3 décimales (millimes).
+      example: '125.500'
+
+    PaginationMeta:
+      type: object
+      required: [page, limit, total]
+      properties:
+        page:
+          type: integer
+        limit:
+          type: integer
+        total:
+          type: integer
+
+    UpdateActiveStatusRequest:
+      type: object
+      additionalProperties: false
+      required: [statut]
+      properties:
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        version_lock:
+          type: integer
+          minimum: 1
+
+    GeneralParameter:
+      type: object
+      required: [id, tenant_id, code, libelle_fr, type_valeur, modifiable, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        type_valeur:
+          type: string
+          enum: [STRING, INTEGER, DECIMAL_MILLIMES, PERCENT, BOOLEAN]
+        valeur_numerique:
+          type: [string, 'null']
+        valeur_string:
+          type: [string, 'null']
+        modifiable:
+          type: boolean
+        description:
+          type: [string, 'null']
+        version_lock:
+          type: integer
+
+    UpdateGeneralParameterRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        valeur_numerique:
+          type: [string, 'null']
+        valeur_string:
+          type: [string, 'null']
+        version_lock:
+          type: integer
+          minimum: 1
+
+    VocabularyType:
+      type: object
+      required: [id, tenant_id, code, libelle_fr, is_hierarchical, is_system]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        is_hierarchical:
+          type: boolean
+        is_system:
+          type: boolean
+
+    Vocabulary:
+      type: object
+      required: [id, tenant_id, type_vocabulaire_id, code, libelle_fr, ordre_affichage, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        type_vocabulaire_id:
+          type: string
+          format: uuid
+        parent_id:
+          type: [string, 'null']
+          format: uuid
+        code:
+          type: string
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        ordre_affichage:
+          type: integer
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        version_lock:
+          type: integer
+
+    VocabularyTreeNode:
+      allOf:
+        - $ref: '#/components/schemas/Vocabulary'
+        - type: object
+          required: [children]
+          properties:
+            children:
+              type: array
+              items:
+                $ref: '#/components/schemas/VocabularyTreeNode'
+
+    CreateVocabularyRequest:
+      type: object
+      additionalProperties: false
+      required: [type_vocabulaire_id, code, libelle_fr]
+      properties:
+        type_vocabulaire_id:
+          type: string
+          format: uuid
+        parent_id:
+          type: [string, 'null']
+          format: uuid
+        code:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{2,40}$'
+        libelle_fr:
+          type: string
+          minLength: 2
+          maxLength: 150
+        libelle_ar:
+          type: [string, 'null']
+          maxLength: 150
+        ordre_affichage:
+          type: integer
+          default: 0
+
+    UpdateVocabularyRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        parent_id:
+          type: [string, 'null']
+          format: uuid
+        code:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{2,40}$'
+        libelle_fr:
+          type: string
+          minLength: 2
+          maxLength: 150
+        libelle_ar:
+          type: [string, 'null']
+          maxLength: 150
+        ordre_affichage:
+          type: integer
+        version_lock:
+          type: integer
+
+    SectorZone:
+      type: object
+      required: [id, tenant_id, code, libelle_fr, type_entite, gouvernorat, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        type_entite:
+          type: string
+          enum: [DIRECTION_CENTRALE, DIRECTION_REGIONALE, ZONE, SECTEUR]
+        gouvernorat:
+          type: string
+        parent_id:
+          type: [string, 'null']
+          format: uuid
+        responsable_user_id:
+          type: [string, 'null']
+          format: uuid
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        description:
+          type: [string, 'null']
+        version_lock:
+          type: integer
+
+    SectorZoneTreeNode:
+      allOf:
+        - $ref: '#/components/schemas/SectorZone'
+        - type: object
+          required: [children]
+          properties:
+            children:
+              type: array
+              items:
+                $ref: '#/components/schemas/SectorZoneTreeNode'
+
+    CreateSectorZoneRequest:
+      type: object
+      additionalProperties: false
+      required: [code, libelle_fr, type_entite, gouvernorat]
+      properties:
+        code:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{2,20}$'
+        libelle_fr:
+          type: string
+          minLength: 3
+          maxLength: 120
+        libelle_ar:
+          type: [string, 'null']
+          maxLength: 120
+        type_entite:
+          type: string
+          enum: [DIRECTION_CENTRALE, DIRECTION_REGIONALE, ZONE, SECTEUR]
+        gouvernorat:
+          type: string
+          maxLength: 60
+        parent_id:
+          type: [string, 'null']
+          format: uuid
+        responsable_user_id:
+          type: [string, 'null']
+          format: uuid
+        description:
+          type: [string, 'null']
+
+    UpdateSectorZoneRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        code:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{2,20}$'
+        libelle_fr:
+          type: string
+          minLength: 3
+          maxLength: 120
+        libelle_ar:
+          type: [string, 'null']
+        type_entite:
+          type: string
+          enum: [DIRECTION_CENTRALE, DIRECTION_REGIONALE, ZONE, SECTEUR]
+        gouvernorat:
+          type: string
+        parent_id:
+          type: [string, 'null']
+          format: uuid
+        responsable_user_id:
+          type: [string, 'null']
+          format: uuid
+        description:
+          type: [string, 'null']
+        version_lock:
+          type: integer
+
+    ArticleFamily:
+      type: object
+      required: [id, tenant_id, code, libelle_fr, nature, taux_tva_defaut, fodec_applicable_defaut, compte_produit, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        nature:
+          type: string
+          enum: [BIEN, SERVICE, LICENCE, FORFAIT]
+        taux_tva_defaut:
+          type: string
+        fodec_applicable_defaut:
+          type: boolean
+        compte_produit:
+          type: string
+        axe_analytique_code:
+          type: [string, 'null']
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        version_lock:
+          type: integer
+
+    CreateArticleFamilyRequest:
+      type: object
+      additionalProperties: false
+      required: [code, libelle_fr, nature, taux_tva_defaut, compte_produit]
+      properties:
+        code:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{2,20}$'
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        nature:
+          type: string
+          enum: [BIEN, SERVICE, LICENCE, FORFAIT]
+        taux_tva_defaut:
+          type: number
+          minimum: 0
+          maximum: 100
+        fodec_applicable_defaut:
+          type: boolean
+          default: false
+        compte_produit:
+          type: string
+          pattern: '^\d{6,12}$'
+        axe_analytique_code:
+          type: [string, 'null']
+
+    UpdateArticleFamilyRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        nature:
+          type: string
+          enum: [BIEN, SERVICE, LICENCE, FORFAIT]
+        taux_tva_defaut:
+          type: number
+          minimum: 0
+          maximum: 100
+        fodec_applicable_defaut:
+          type: boolean
+        compte_produit:
+          type: string
+          pattern: '^\d{6,12}$'
+        axe_analytique_code:
+          type: [string, 'null']
+        version_lock:
+          type: integer
+
+    ArticleSubFamily:
+      type: object
+      required: [id, tenant_id, code, famille_id, libelle_fr, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        famille_id:
+          type: string
+          format: uuid
+        parent_id:
+          type: [string, 'null']
+          format: uuid
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        remise_max_pct:
+          type: [string, 'null']
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        description:
+          type: [string, 'null']
+        version_lock:
+          type: integer
+
+    CreateArticleSubFamilyRequest:
+      type: object
+      additionalProperties: false
+      required: [code, famille_id, libelle_fr]
+      properties:
+        code:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{2,20}$'
+        famille_id:
+          type: string
+          format: uuid
+        parent_id:
+          type: [string, 'null']
+          format: uuid
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        remise_max_pct:
+          type: [number, 'null']
+          minimum: 0
+          maximum: 100
+        description:
+          type: [string, 'null']
+
+    UpdateArticleSubFamilyRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        parent_id:
+          type: [string, 'null']
+          format: uuid
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        remise_max_pct:
+          type: [number, 'null']
+          minimum: 0
+          maximum: 100
+        description:
+          type: [string, 'null']
+        version_lock:
+          type: integer
+
+    ArticleService:
+      type: object
+      required: [id, tenant_id, code, type_article, designation_fr, famille_id, sous_famille_id, unite_mesure, prix_unitaire_ht, vat_code, taux_tva, fodec_applicable, prix_verrouille_facture, elements_lies_ids, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        type_article:
+          type: string
+          enum: [SERVICE, LICENCE, BIEN, ELEMENT_FACTURATION]
+        designation_fr:
+          type: string
+        designation_ar:
+          type: [string, 'null']
+        famille_id:
+          type: string
+          format: uuid
+        sous_famille_id:
+          type: string
+          format: uuid
+        unite_mesure:
+          type: string
+        prix_unitaire_ht:
+          $ref: '#/components/schemas/TndAmountString'
+        vat_code:
+          type: string
+        taux_tva:
+          type: string
+        fodec_applicable:
+          type: boolean
+        prix_verrouille_facture:
+          type: boolean
+        elements_lies_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF, OBSOLETE]
+        version_lock:
+          type: integer
+
+    CatalogSubFamilyTreeNode:
+      allOf:
+        - $ref: '#/components/schemas/ArticleSubFamily'
+        - type: object
+          required: [node_type, children, articles]
+          properties:
+            node_type:
+              type: string
+              const: SUBFAMILY
+            children:
+              type: array
+              items:
+                $ref: '#/components/schemas/CatalogSubFamilyTreeNode'
+            articles:
+              type: array
+              items:
+                $ref: '#/components/schemas/ArticleService'
+
+    CatalogFamilyTreeNode:
+      allOf:
+        - $ref: '#/components/schemas/ArticleFamily'
+        - type: object
+          required: [node_type, subfamilies]
+          properties:
+            node_type:
+              type: string
+              const: FAMILY
+            subfamilies:
+              type: array
+              items:
+                $ref: '#/components/schemas/CatalogSubFamilyTreeNode'
+
+    CreateArticleServiceRequest:
+      type: object
+      additionalProperties: false
+      required: [code, type_article, designation_fr, famille_id, sous_famille_id, unite_mesure, prix_unitaire_ht, vat_code, taux_tva]
+      properties:
+        code:
+          type: string
+          pattern: '^[A-Za-z0-9_-]{2,30}$'
+        type_article:
+          type: string
+          enum: [SERVICE, LICENCE, BIEN, ELEMENT_FACTURATION]
+        designation_fr:
+          type: string
+        designation_ar:
+          type: [string, 'null']
+        famille_id:
+          type: string
+          format: uuid
+        sous_famille_id:
+          type: string
+          format: uuid
+        unite_mesure:
+          type: string
+        prix_unitaire_ht:
+          $ref: '#/components/schemas/TndAmountString'
+        vat_code:
+          type: string
+        taux_tva:
+          type: number
+          minimum: 0
+          maximum: 100
+        fodec_applicable:
+          type: boolean
+          default: false
+        prix_verrouille_facture:
+          type: boolean
+          default: true
+        elements_lies_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+          default: []
+
+    UpdateArticleServiceRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        type_article:
+          type: string
+          enum: [SERVICE, LICENCE, BIEN, ELEMENT_FACTURATION]
+        designation_fr:
+          type: string
+        designation_ar:
+          type: [string, 'null']
+        famille_id:
+          type: string
+          format: uuid
+        sous_famille_id:
+          type: string
+          format: uuid
+        unite_mesure:
+          type: string
+        prix_unitaire_ht:
+          $ref: '#/components/schemas/TndAmountString'
+        vat_code:
+          type: string
+        taux_tva:
+          type: number
+          minimum: 0
+          maximum: 100
+        fodec_applicable:
+          type: boolean
+        prix_verrouille_facture:
+          type: boolean
+        elements_lies_ids:
+          type: array
+          items:
+            type: string
+            format: uuid
+        version_lock:
+          type: integer
+
+    CustomerCategory:
+      type: object
+      required: [id, tenant_id, code, libelle_fr, niveau_risque, encours_defaut_tnd, delai_alerte_contentieux_j, blocage_auto_impaye, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        niveau_risque:
+          type: string
+          enum: [SOLVABLE, MOYENNEMENT_SOLVABLE, A_RISQUE, PONCTUEL]
+        encours_defaut_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+        remise_max_pct:
+          type: [string, 'null']
+        delai_alerte_contentieux_j:
+          type: integer
+          minimum: 1
+        blocage_auto_impaye:
+          type: boolean
+        scenario_relance_id:
+          type: [string, 'null']
+          format: uuid
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        version_lock:
+          type: integer
+
+    CreateCustomerCategoryRequest:
+      type: object
+      additionalProperties: false
+      required: [code, libelle_fr, niveau_risque, encours_defaut_tnd, delai_alerte_contentieux_j]
+      properties:
+        code:
+          type: string
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        niveau_risque:
+          type: string
+          enum: [SOLVABLE, MOYENNEMENT_SOLVABLE, A_RISQUE, PONCTUEL]
+        encours_defaut_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+        remise_max_pct:
+          type: [number, 'null']
+          minimum: 0
+          maximum: 100
+        delai_alerte_contentieux_j:
+          type: integer
+          minimum: 1
+        blocage_auto_impaye:
+          type: boolean
+          default: true
+        scenario_relance_id:
+          type: [string, 'null']
+          format: uuid
+
+    UpdateCustomerCategoryRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        niveau_risque:
+          type: string
+          enum: [SOLVABLE, MOYENNEMENT_SOLVABLE, A_RISQUE, PONCTUEL]
+        encours_defaut_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+        remise_max_pct:
+          type: [number, 'null']
+        delai_alerte_contentieux_j:
+          type: integer
+          minimum: 1
+        blocage_auto_impaye:
+          type: boolean
+        scenario_relance_id:
+          type: [string, 'null']
+          format: uuid
+        version_lock:
+          type: integer
+
+    Customer:
+      type: object
+      required: [id, tenant_id, code_client, raison_sociale, type_client, matricule_fiscal, email_facturation, telephone, adresse, categorie_client_id, niveau_risque, direction_regionale_id, commercial_user_id, encours_autorise_tnd, encours_consomme_tnd, exonere_tva, fodec_exempt, stamp_duty_exempt, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code_client:
+          type: string
+        raison_sociale:
+          type: string
+        type_client:
+          type: string
+          enum: [MORALE, PHYSIQUE, ADMINISTRATION_PUBLIQUE]
+        matricule_fiscal:
+          type: string
+        registre_rne:
+          type: [string, 'null']
+        email_facturation:
+          type: string
+          format: email
+        telephone:
+          type: string
+        adresse:
+          type: string
+        categorie_client_id:
+          type: string
+          format: uuid
+        niveau_risque:
+          type: string
+          enum: [SOLVABLE, MOYENNEMENT_SOLVABLE, A_RISQUE, PONCTUEL]
+        direction_regionale_id:
+          type: string
+          format: uuid
+        commercial_user_id:
+          type: string
+          format: uuid
+        modalite_paiement_id:
+          type: [string, 'null']
+          format: uuid
+        encours_autorise_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+        encours_consomme_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+        exonere_tva:
+          type: boolean
+        fodec_exempt:
+          type: boolean
+        stamp_duty_exempt:
+          type: boolean
+        vat_suspension_cert_number:
+          type: [string, 'null']
+        vat_suspension_po_ref:
+          type: [string, 'null']
+        vat_suspension_valid_from:
+          type: [string, 'null']
+          format: date
+        vat_suspension_valid_until:
+          type: [string, 'null']
+          format: date
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF, BLOQUE_RECOUVREMENT, CONTENTIEUX]
+        version_lock:
+          type: integer
+
+    CreateCustomerRequest:
+      type: object
+      additionalProperties: false
+      required: [raison_sociale, type_client, matricule_fiscal, email_facturation, telephone, adresse, categorie_client_id, direction_regionale_id, commercial_user_id]
+      properties:
+        code_client:
+          type: string
+        raison_sociale:
+          type: string
+        type_client:
+          type: string
+          enum: [MORALE, PHYSIQUE, ADMINISTRATION_PUBLIQUE]
+        matricule_fiscal:
+          type: string
+        registre_rne:
+          type: [string, 'null']
+        email_facturation:
+          type: string
+          format: email
+        telephone:
+          type: string
+        adresse:
+          type: string
+        categorie_client_id:
+          type: string
+          format: uuid
+        niveau_risque:
+          type: string
+          enum: [SOLVABLE, MOYENNEMENT_SOLVABLE, A_RISQUE, PONCTUEL]
+        direction_regionale_id:
+          type: string
+          format: uuid
+        commercial_user_id:
+          type: string
+          format: uuid
+        modalite_paiement_id:
+          type: [string, 'null']
+          format: uuid
+        encours_autorise_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+        exonere_tva:
+          type: boolean
+          default: false
+        fodec_exempt:
+          type: boolean
+          default: false
+        stamp_duty_exempt:
+          type: boolean
+          default: false
+        vat_suspension_cert_number:
+          type: [string, 'null']
+        vat_suspension_po_ref:
+          type: [string, 'null']
+        vat_suspension_valid_from:
+          type: [string, 'null']
+          format: date
+        vat_suspension_valid_until:
+          type: [string, 'null']
+          format: date
+
+    UpdateCustomerRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        raison_sociale:
+          type: string
+        type_client:
+          type: string
+          enum: [MORALE, PHYSIQUE, ADMINISTRATION_PUBLIQUE]
+        matricule_fiscal:
+          type: string
+        registre_rne:
+          type: [string, 'null']
+        email_facturation:
+          type: string
+          format: email
+        telephone:
+          type: string
+        adresse:
+          type: string
+        categorie_client_id:
+          type: string
+          format: uuid
+        niveau_risque:
+          type: string
+          enum: [SOLVABLE, MOYENNEMENT_SOLVABLE, A_RISQUE, PONCTUEL]
+        direction_regionale_id:
+          type: string
+          format: uuid
+        commercial_user_id:
+          type: string
+          format: uuid
+        modalite_paiement_id:
+          type: [string, 'null']
+          format: uuid
+        encours_autorise_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+        exonere_tva:
+          type: boolean
+        fodec_exempt:
+          type: boolean
+        stamp_duty_exempt:
+          type: boolean
+        vat_suspension_cert_number:
+          type: [string, 'null']
+        vat_suspension_po_ref:
+          type: [string, 'null']
+        vat_suspension_valid_from:
+          type: [string, 'null']
+          format: date
+        vat_suspension_valid_until:
+          type: [string, 'null']
+          format: date
+        version_lock:
+          type: integer
+
+    PriceListLine:
+      type: object
+      required: [article_id, qte_min, qte_max, prix_unitaire_ht, taux_remise_pct]
+      properties:
+        id:
+          type: string
+          format: uuid
+        article_id:
+          type: string
+          format: uuid
+        qte_min:
+          type: string
+        qte_max:
+          type: string
+        prix_unitaire_ht:
+          $ref: '#/components/schemas/TndAmountString'
+        taux_remise_pct:
+          type: string
+
+    PriceList:
+      type: object
+      required: [id, tenant_id, code, intitule, portee, devise, date_debut, date_fin, statut, lignes, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        intitule:
+          type: string
+        portee:
+          type: string
+          enum: [GLOBAL, CATEGORIE_CLIENT, CLIENT, CONTRAT]
+        client_id:
+          type: [string, 'null']
+          format: uuid
+        categorie_client_id:
+          type: [string, 'null']
+          format: uuid
+        devis_origine_id:
+          type: [string, 'null']
+          format: uuid
+        devise:
+          type: string
+          const: TND
+        date_debut:
+          type: string
+          format: date
+        date_fin:
+          type: string
+          format: date
+        statut:
+          type: string
+          enum: [BROUILLON, ACTIVE, ARCHIVEE]
+        lignes:
+          type: array
+          items:
+            $ref: '#/components/schemas/PriceListLine'
+        version_lock:
+          type: integer
+
+    CreatePriceListRequest:
+      type: object
+      additionalProperties: false
+      required: [code, intitule, portee, date_debut, date_fin, lignes]
+      properties:
+        code:
+          type: string
+        intitule:
+          type: string
+        portee:
+          type: string
+          enum: [GLOBAL, CATEGORIE_CLIENT, CLIENT, CONTRAT]
+        client_id:
+          type: [string, 'null']
+          format: uuid
+        categorie_client_id:
+          type: [string, 'null']
+          format: uuid
+        date_debut:
+          type: string
+          format: date
+        date_fin:
+          type: string
+          format: date
+        lignes:
+          type: array
+          items:
+            $ref: '#/components/schemas/PriceListLine'
+
+    UpdatePriceListRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        intitule:
+          type: string
+        date_debut:
+          type: string
+          format: date
+        date_fin:
+          type: string
+          format: date
+        lignes:
+          type: array
+          items:
+            $ref: '#/components/schemas/PriceListLine'
+        version_lock:
+          type: integer
+
+    DuplicatePriceListRequest:
+      type: object
+      additionalProperties: false
+      required: [code, intitule, date_debut, date_fin]
+      properties:
+        code:
+          type: string
+        intitule:
+          type: string
+        date_debut:
+          type: string
+          format: date
+        date_fin:
+          type: string
+          format: date
+        revision_pct:
+          type: number
+          default: 0
+
+    ResolvePriceRequest:
+      type: object
+      additionalProperties: false
+      required: [client_id, article_id, quantity, date]
+      properties:
+        client_id:
+          type: string
+          format: uuid
+        article_id:
+          type: string
+          format: uuid
+        quantity:
+          type: string
+        date:
+          type: string
+          format: date
+
+    ResolvePriceResponse:
+      type: object
+      required: [source, prix_unitaire_ht, taux_remise_pct]
+      properties:
+        source:
+          type: string
+          enum: [CLIENT, CONTRAT, CATEGORIE_CLIENT, GLOBAL, ARTICLE_STANDARD]
+        price_list_id:
+          type: [string, 'null']
+          format: uuid
+        prix_unitaire_ht:
+          $ref: '#/components/schemas/TndAmountString'
+        taux_remise_pct:
+          type: string
+
+    PaymentTranche:
+      type: object
+      additionalProperties: false
+      required: [pct, jours]
+      properties:
+        pct:
+          type: number
+          exclusiveMinimum: 0
+          maximum: 100
+        jours:
+          type: integer
+          minimum: 0
+
+    PaymentTerm:
+      type: object
+      required: [id, tenant_id, code, libelle_fr, mode_reglement, base_calcul_echeance, nb_jours, fin_de_mois, nb_echeances, tranches_json, taux_rs_defaut, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        mode_reglement:
+          type: string
+          enum: [ESPECES, CHEQUE, EFFET_TRAITE, VIREMENT]
+        base_calcul_echeance:
+          type: string
+          enum: [DATE_FACTURATION, DATE_CONVENTION, DATE_LIVRAISON]
+        nb_jours:
+          type: integer
+          minimum: 0
+        fin_de_mois:
+          type: boolean
+        nb_echeances:
+          type: integer
+          minimum: 1
+        tranches_json:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentTranche'
+        taux_rs_defaut:
+          type: string
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        version_lock:
+          type: integer
+
+    CreatePaymentTermRequest:
+      type: object
+      additionalProperties: false
+      required: [code, libelle_fr, mode_reglement, base_calcul_echeance, nb_jours, nb_echeances, tranches_json]
+      properties:
+        code:
+          type: string
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        mode_reglement:
+          type: string
+          enum: [ESPECES, CHEQUE, EFFET_TRAITE, VIREMENT]
+        base_calcul_echeance:
+          type: string
+          enum: [DATE_FACTURATION, DATE_CONVENTION, DATE_LIVRAISON]
+        nb_jours:
+          type: integer
+          minimum: 0
+        fin_de_mois:
+          type: boolean
+          default: false
+        nb_echeances:
+          type: integer
+          minimum: 1
+        tranches_json:
+          type: array
+          minItems: 1
+          items:
+            $ref: '#/components/schemas/PaymentTranche'
+        taux_rs_defaut:
+          type: number
+          minimum: 0
+          maximum: 100
+          default: 0
+
+    UpdatePaymentTermRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        mode_reglement:
+          type: string
+          enum: [ESPECES, CHEQUE, EFFET_TRAITE, VIREMENT]
+        base_calcul_echeance:
+          type: string
+          enum: [DATE_FACTURATION, DATE_CONVENTION, DATE_LIVRAISON]
+        nb_jours:
+          type: integer
+          minimum: 0
+        fin_de_mois:
+          type: boolean
+        nb_echeances:
+          type: integer
+          minimum: 1
+        tranches_json:
+          type: array
+          items:
+            $ref: '#/components/schemas/PaymentTranche'
+        taux_rs_defaut:
+          type: number
+        version_lock:
+          type: integer
+
+    ReasonAction:
+      type: object
+      required: [id, tenant_id, code, categorie_usage, libelle_fr, mode_declenchement, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        categorie_usage:
+          type: string
+          enum: [MOTIF_RECLAMATION, MOTIF_SOLDE_CMD, MOTIF_REJET, ACTION_RECOUVREMENT, RESULTAT_RECOUVREMENT]
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        mode_declenchement:
+          type: string
+          enum: [AUTOMATIQUE, CALENDAIRE, MANUEL]
+        delai_apres_echeance_j:
+          type: [integer, 'null']
+        ordre_escalade:
+          type: [integer, 'null']
+        modele_message_code:
+          type: [string, 'null']
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        version_lock:
+          type: integer
+
+    CreateReasonActionRequest:
+      type: object
+      additionalProperties: false
+      required: [code, categorie_usage, libelle_fr]
+      properties:
+        code:
+          type: string
+        categorie_usage:
+          type: string
+          enum: [MOTIF_RECLAMATION, MOTIF_SOLDE_CMD, MOTIF_REJET, ACTION_RECOUVREMENT, RESULTAT_RECOUVREMENT]
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        mode_declenchement:
+          type: string
+          enum: [AUTOMATIQUE, CALENDAIRE, MANUEL]
+          default: MANUEL
+        delai_apres_echeance_j:
+          type: [integer, 'null']
+          minimum: 1
+        ordre_escalade:
+          type: [integer, 'null']
+          minimum: 1
+        modele_message_code:
+          type: [string, 'null']
+
+    UpdateReasonActionRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        libelle_fr:
+          type: string
+        libelle_ar:
+          type: [string, 'null']
+        mode_declenchement:
+          type: string
+          enum: [AUTOMATIQUE, CALENDAIRE, MANUEL]
+        delai_apres_echeance_j:
+          type: [integer, 'null']
+          minimum: 1
+        ordre_escalade:
+          type: [integer, 'null']
+          minimum: 1
+        modele_message_code:
+          type: [string, 'null']
+        version_lock:
+          type: integer
+
+    PenaltyFormula:
+      type: object
+      required: [id, tenant_id, code, intitule, expression, taux_fixe_pct, plafond_pct, jours_franchise, modifiable_facture, statut, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        intitule:
+          type: string
+        expression:
+          type: string
+          maxLength: 300
+        taux_fixe_pct:
+          type: string
+        plafond_pct:
+          type: string
+        jours_franchise:
+          type: integer
+          minimum: 0
+        modifiable_facture:
+          type: boolean
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        version_lock:
+          type: integer
+
+    CreatePenaltyFormulaRequest:
+      type: object
+      additionalProperties: false
+      required: [code, intitule, expression, plafond_pct, jours_franchise]
+      properties:
+        code:
+          type: string
+        intitule:
+          type: string
+        expression:
+          type: string
+          maxLength: 300
+        taux_fixe_pct:
+          type: number
+          default: 0.1
+        plafond_pct:
+          type: number
+          minimum: 0
+          maximum: 100
+        jours_franchise:
+          type: integer
+          minimum: 0
+        modifiable_facture:
+          type: boolean
+          default: true
+
+    UpdatePenaltyFormulaRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        intitule:
+          type: string
+        expression:
+          type: string
+          maxLength: 300
+        taux_fixe_pct:
+          type: number
+        plafond_pct:
+          type: number
+          minimum: 0
+          maximum: 100
+        jours_franchise:
+          type: integer
+          minimum: 0
+        modifiable_facture:
+          type: boolean
+        version_lock:
+          type: integer
+
+    SimulatePenaltyFormulaRequest:
+      type: object
+      additionalProperties: false
+      required: [expression, montant_ht_tnd, nb_jours_retard]
+      properties:
+        expression:
+          type: string
+          maxLength: 300
+        montant_ht_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+        montant_ttc_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+        nb_jours_retard:
+          type: integer
+          minimum: 0
+        taux_fixe_pct:
+          type: number
+          default: 0.1
+        plafond_pct:
+          type: number
+          default: 5
+        jours_franchise:
+          type: integer
+          minimum: 0
+          default: 0
+
+    SimulatePenaltyFormulaResponse:
+      type: object
+      required: [penalite_tnd, nb_jours_retard_effectif]
+      properties:
+        penalite_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+        nb_jours_retard_effectif:
+          type: integer
+          minimum: 0
