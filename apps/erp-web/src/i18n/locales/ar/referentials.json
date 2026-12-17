@@ -388,5 +388,95 @@
       "updated": "تم تحديث نسبة TVA بنجاح.",
       "statusUpdated": "تم تحديث حالة نسبة TVA بنجاح."
     }
+  },
+  "pricing": {
+    "title": "التسعير",
+    "subtitle": "إدارة الأسعار المفهرسة حسب الجهة أو فئة الحرفاء والسجل التاريخي غير القابل للتعديل للفترات التسعيرية.",
+    "newButton": "+ تسعيرة جديدة",
+    "filters": {
+      "article": "المادة / الخدمة",
+      "allArticles": "جميع المواد",
+      "entity": "جهة التثمين",
+      "allEntities": "جميع الجهات",
+      "entityNotIndexed": "المادة غير مفهرسة حسب الجهة (تسعير شامل)",
+      "customerCategory": "فئة الحرفاء",
+      "allCustomerCategories": "جميع الفئات (متاحة لاحقاً مع فئات الحرفاء)",
+      "status": "الحالة",
+      "allStatuses": "جميع الحالات"
+    },
+    "columns": {
+      "article": "المادة / الخدمة",
+      "entity": "جهة التثمين",
+      "customerCategory": "فئة الحرفاء",
+      "currentPriceHt": "السعر الحالي دون أداء (د.ت)",
+      "currentVat": "نسبة TVA الحالية",
+      "currentStartDate": "تاريخ بداية الفترة الحالية",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "labels": {
+      "globalEntity": "شامل (غير مفهرس)",
+      "allCategories": "جميع الفئات",
+      "openPeriodBadge": "جارية",
+      "openDateFin": "مفتوحة",
+      "closedPeriodBadge": "مغلقة",
+      "readOnlyHistory": "سجل تاريخي للعرض فقط",
+      "currencyTnd": "د.ت"
+    },
+    "actions": {
+      "managePeriods": "إدارة الفترات / السجل التاريخي",
+      "openNewPeriod": "+ فتح فترة تسعيرية جديدة",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "createDialog": {
+      "title": "تسعيرة جديدة",
+      "description": "أنشئ بطاقة تسعير مع أول فترة تسعيرية مفتوحة.",
+      "articleLabel": "المادة / الخدمة",
+      "articlePlaceholder": "اختر مادة نشطة...",
+      "entityLabel": "جهة التثمين",
+      "entityPlaceholder": "اختر جهة...",
+      "entityGlobalHint": "هذه المادة غير مفهرسة حسب الجهة: سيكون التسعير شاملاً.",
+      "entityFilteredHint": "مصفّاة تلقائياً حسب نوع جهة التثمين المحدد في المادة.",
+      "customerCategoryLabel": "فئة الحرفاء (اختيارية)",
+      "customerCategoryUnavailable": "لا توجد فئة حرفاء متاحة حالياً (تسعير صالح لجميع الفئات)",
+      "vatLabel": "الأداء على القيمة المضافة (TVA)",
+      "vatPlaceholder": "اختر نسبة TVA...",
+      "priceHtLabel": "السعر الفردي دون أداء (د.ت — 3 أرقام بعد الفاصلة)",
+      "startDateLabel": "تاريخ البداية",
+      "submit": "إنشاء التسعيرة"
+    },
+    "periodsSheet": {
+      "title": "سجل الفترات التسعيرية",
+      "subtitle": "{{articleCode}} — {{articleName}}",
+      "currentPeriodTitle": "الفترة المفتوحة الحالية",
+      "noOpenPeriod": "لا توجد فترة مفتوحة.",
+      "closedPeriodsTitle": "الفترات المغلقة (للعرض فقط)",
+      "closedPeriodsEmpty": "لا توجد فترات مغلقة حالياً.",
+      "columns": {
+        "startDate": "تاريخ البداية",
+        "endDate": "تاريخ النهاية",
+        "priceHt": "السعر دون أداء (د.ت)",
+        "vat": "TVA"
+      },
+      "newPeriodFormTitle": "فتح فترة تسعيرية جديدة",
+      "startDateLabel": "تاريخ البداية الجديد",
+      "priceHtLabel": "السعر الجديد دون أداء (د.ت)",
+      "vatLabel": "نسبة TVA المطبقة",
+      "autoClosePreview": "سيتم إغلاق الفترة الجارية تلقائياً بتاريخ {{date}}.",
+      "invalidDatePreview": "يجب أن يكون تاريخ البداية بعد تاريخ {{currentStartDate}}.",
+      "submitNewPeriod": "فتح الفترة الجديدة"
+    },
+    "emptyTitle": "لا توجد تسعيرات",
+    "emptyDescription": "لا توجد تسعيرة مطابقة لفلاتر البحث. أنشئ تسعيرة جديدة للبدء.",
+    "status": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط"
+    },
+    "toasts": {
+      "created": "تم إنشاء التسعيرة والفترة الأولى بنجاح.",
+      "periodOpened": "تم فتح الفترة الجديدة وإغلاق الفترة السابقة تلقائياً بتاريخ J-1.",
+      "statusUpdated": "تم تحديث حالة التسعيرة بنجاح."
+    }
   }
 }

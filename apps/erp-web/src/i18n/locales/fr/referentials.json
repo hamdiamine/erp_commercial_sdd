@@ -388,5 +388,95 @@
       "updated": "TVA mise à jour avec succès.",
       "statusUpdated": "Statut de la TVA mis à jour."
     }
+  },
+  "pricing": {
+    "title": "Tarification",
+    "subtitle": "Gérez les tarifs indexés par entité ou catégorie client ainsi que l'historique immuable des périodes tarifaires.",
+    "newButton": "+ Nouveau tarif",
+    "filters": {
+      "article": "Article",
+      "allArticles": "Tous les articles",
+      "entity": "Entité d'indexation",
+      "allEntities": "Toutes les entités",
+      "entityNotIndexed": "Article non indexé par entité (tarification globale)",
+      "customerCategory": "Catégorie client",
+      "allCustomerCategories": "Toutes les catégories (disponible au lot Catégories Clients)",
+      "status": "Statut",
+      "allStatuses": "Tous les statuts"
+    },
+    "columns": {
+      "article": "Article",
+      "entity": "Entité d'indexation",
+      "customerCategory": "Catégorie Client",
+      "currentPriceHt": "Prix HT en cours (TND)",
+      "currentVat": "TVA en cours",
+      "currentStartDate": "Date début en cours",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "labels": {
+      "globalEntity": "Globale (non indexée)",
+      "allCategories": "Toutes catégories",
+      "openPeriodBadge": "En cours",
+      "openDateFin": "Ouverte",
+      "closedPeriodBadge": "Clôturée",
+      "readOnlyHistory": "Historique en lecture seule",
+      "currencyTnd": "TND"
+    },
+    "actions": {
+      "managePeriods": "Gérer les périodes / Historique",
+      "openNewPeriod": "+ Ouvrir une nouvelle période",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "createDialog": {
+      "title": "Nouveau tarif",
+      "description": "Créez une fiche tarifaire avec sa première période tarifaire ouverte.",
+      "articleLabel": "Article",
+      "articlePlaceholder": "Sélectionner un article actif...",
+      "entityLabel": "Entité d'indexation",
+      "entityPlaceholder": "Sélectionner une entité...",
+      "entityGlobalHint": "Cet article n'est pas indexé par entité : le tarif sera global.",
+      "entityFilteredHint": "Filtré automatiquement sur le type d'entité d'indexation configuré sur l'article.",
+      "customerCategoryLabel": "Catégorie client (optionnelle)",
+      "customerCategoryUnavailable": "Aucune catégorie client disponible (tarif applicable à toutes les catégories)",
+      "vatLabel": "TVA",
+      "vatPlaceholder": "Sélectionner une TVA...",
+      "priceHtLabel": "Prix unitaire HT (TND — 3 décimales)",
+      "startDateLabel": "Date de début",
+      "submit": "Créer le tarif"
+    },
+    "periodsSheet": {
+      "title": "Historique des périodes tarifaires",
+      "subtitle": "{{articleCode}} — {{articleName}}",
+      "currentPeriodTitle": "Période ouverte actuelle",
+      "noOpenPeriod": "Aucune période ouverte.",
+      "closedPeriodsTitle": "Périodes clôturées (lecture seule)",
+      "closedPeriodsEmpty": "Aucune période clôturée pour le moment.",
+      "columns": {
+        "startDate": "Date début",
+        "endDate": "Date fin",
+        "priceHt": "Prix HT (TND)",
+        "vat": "TVA"
+      },
+      "newPeriodFormTitle": "Ouvrir une nouvelle période tarifaire",
+      "startDateLabel": "Nouvelle date de début",
+      "priceHtLabel": "Nouveau prix unitaire HT (TND)",
+      "vatLabel": "TVA applicable",
+      "autoClosePreview": "La période en cours sera automatiquement clôturée au {{date}}.",
+      "invalidDatePreview": "La date de début doit être strictement postérieure au {{currentStartDate}}.",
+      "submitNewPeriod": "Ouvrir la nouvelle période"
+    },
+    "emptyTitle": "Aucune tarification configurée",
+    "emptyDescription": "Aucun tarif ne correspond aux filtres sélectionnés. Créez un nouveau tarif pour démarrer.",
+    "status": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif"
+    },
+    "toasts": {
+      "created": "Tarification et période initiale créées avec succès.",
+      "periodOpened": "Nouvelle période tarifaire ouverte et période précédente clôturée à J-1.",
+      "statusUpdated": "Statut de la tarification mis à jour."
+    }
   }
 }
