@@ -16,7 +16,7 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 | # | Module (`apps/commercial-service/src/modules/`) | Tables `commercial_db` |
 | :-: | :--- | :--- |
 | 1 | `system-parameters` | `ref_parametre_general` |
-| 2 | `vocabularies` | `ref_type_vocabulaire`, `ref_vocabulaire` |
+| 2 | `vocabularies` | `ref_type_vocabulaire`, `ref_vocabulaire`, `ref_vocabulaire_hierarchie` |
 | 3 | `sectors` | `ref_secteur_zone` |
 | 4 | `catalog` | `ref_famille_article`, `ref_sous_famille_article`, `ref_article_service` |
 | 5 | `customer-categories` | `ref_categorie_client` |
@@ -33,7 +33,7 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 ### 2.1 Isolation Multi-Tenant Stricte
 - Chaque table référentielle possède une colonne `tenant_id` (`UUID`, `NOT NULL`) en tête des contraintes d'unicité et des index composites.
 - `tenant_id` et `user_id` sont lus **exclusivement** depuis les headers internes `x-tenant-id` et `x-user-id` injectés par `apps/api-gateway`. Tout `tenant_id` envoyé dans le body ou les query params est ignoré/rejeté.
-- Toute référence étrangère (`parent_id`, `famille_id`, `sous_famille_id`, `categorie_client_id`, `direction_regionale_id`, `modalite_paiement_id`, `scenario_relance_id`, `article_id`, `client_id`, `elements_lies_ids[]`) doit impérativement appartenir au **même `tenant_id`** que l'entité en cours de création/modification. Toute référence cross-tenant retourne `404 Not Found` (sans fuite d'existence).
+- Toute référence étrangère (`parent_id`, `parent_vocabulaire_id`, `child_vocabulaire_id`, `famille_id`, `sous_famille_id`, `categorie_client_id`, `direction_regionale_id`, `modalite_paiement_id`, `scenario_relance_id`, `article_id`, `client_id`, `elements_lies_ids[]`) doit impérativement appartenir au **même `tenant_id`** que l'entité en cours de création/modification. Toute référence cross-tenant retourne `404 Not Found` (sans fuite d'existence).
 
 ### 2.2 Unicité Normalisée des Codes par Tenant
 - Tous les identifiants métier (`code`, `code_client`) sont **normalisés** côté serveur (`trim().toUpperCase()`) avant validation et persistance, garantissant une unicité **insensible à la casse** au sein d'un même `tenant_id`.
@@ -93,7 +93,7 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 | `description` | `TEXT` | Nullable |
 | Audit | `created_at`, `created_by`, `updated_at`, `updated_by`, `version_lock` | Obligatoires |
 
-### 3.3 `VocabularyType` (`ref_type_vocabulaire`) & `Vocabulary` (`ref_vocabulaire`)
+### 3.3 `VocabularyType` (`ref_type_vocabulaire`), `Vocabulary` (`ref_vocabulaire`) & `VocabularyHierarchy` (`ref_vocabulaire_hierarchie`)
 
 #### `VocabularyType` (`ref_type_vocabulaire`)
 | Champ | Type SQL / Prisma | Contraintes & Règles |
@@ -111,15 +111,31 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 | Champ | Type SQL / Prisma | Contraintes & Règles |
 | :--- | :--- | :--- |
 | `id` | `UUID` | PK |
-| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, type_vocabulaire_id)` et `(tenant_id, parent_id)` |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, type_vocabulaire_id)` |
 | `type_vocabulaire_id` | `UUID` | `NOT NULL`, FK → `ref_type_vocabulaire(id)` (`ON DELETE RESTRICT`) |
-| `parent_id` | `UUID` | Nullable, FK récursive → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) |
 | `code` | `VARCHAR(40)` | `NOT NULL`, normalisé `UPPER`, regex `^[A-Z0-9_-]{2,40}$`, unique sur `(tenant_id, type_vocabulaire_id, code)` |
 | `libelle_fr` | `VARCHAR(150)` | `NOT NULL` |
 | `libelle_ar` | `VARCHAR(150)` | Nullable |
 | `ordre_affichage` | `INT` | `NOT NULL`, défaut `0` |
 | `statut` | `ActiveStatus` | `NOT NULL`, défaut `ACTIF` |
 | Audit | Colonnes standard | Obligatoires |
+
+#### `VocabularyHierarchy` (`ref_vocabulaire_hierarchie`)
+Table d'association dédiée matérialisant la hiérarchie orientée acyclique (DAG) multi-niveaux entre vocabulaires existants d'un même tenant, indépendamment de leur `TypeVocabulaire` :
+
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, parent_vocabulaire_id)` et `(tenant_id, child_vocabulaire_id)` |
+| `parent_vocabulaire_id` | `UUID` | `NOT NULL`, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) |
+| `child_vocabulaire_id` | `UUID` | `NOT NULL`, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) |
+| `created_at` | `TIMESTAMPTZ` | `NOT NULL`, défaut `now()` |
+| `created_by` | `UUID` | `NOT NULL` |
+
+- **Contraintes d'intégrité :**
+  - Unicité stricte : `UNIQUE (tenant_id, parent_vocabulaire_id, child_vocabulaire_id)`.
+  - Interdiction d'auto-référence : `CHECK (parent_vocabulaire_id <> child_vocabulaire_id)`.
+  - Isolation `tenant_id` : père et fils doivent impérativement appartenir au même `tenant_id`.
 
 ### 3.4 `SectorZone` (`ref_secteur_zone`)
 | Champ | Type SQL / Prisma | Contraintes & Règles |
@@ -265,13 +281,24 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
   - `STRING` → chaîne non vide dans `valeur_string`.
   - `code` et `type_valeur` ne sont jamais modifiables via l'API.
 
-### 4.2 Vocabulaire & Types de Vocabulaire (`ref_type_vocabulaire`, `ref_vocabulaire`)
-- **Seed idempotent des types :** `ref_type_vocabulaire` est initialisé par tenant depuis un fichier de référence versionné (`apps/commercial-service/prisma/seeds/vocabulary-types.reference.json`) contenant les types standards (ex. `CATEGORIE_CLIENT_TAG`, `MARQUE`, `MODELE`, `UNITE_MESURE`, `GOUVERNORAT`, `TYPE_PIECE_JOINTE`, `CANAL_VENTE`). L'exécution répétée du seed est strictement idempotente (`upsert` sur `(tenant_id, code)`).
-- **CRUD Vocabulaire & Récursivité :**
-  - Chaque `Vocabulaire` appartient à un `type_vocabulaire_id` du même tenant.
-  - Si `parent_id` est renseigné : le parent doit exister dans le **même `tenant_id`**, appartenir au **même `type_vocabulaire_id`** (`ERR-VOC-TYPE-MISMATCH`), et le type doit avoir `is_hierarchical = true` (`ERR-VOC-NOT-HIERARCHICAL`).
-  - Contrôle anti-cycle obligatoire (cf. section 5).
-  - Un vocabulaire ayant des fils actifs ne peut être supprimé physiquement ; la désactivation est autorisée ou contrôlée selon l'usage.
+### 4.2 Vocabulaire, Types de Vocabulaire & Hiérarchie par Association (`ref_type_vocabulaire`, `ref_vocabulaire`, `ref_vocabulaire_hierarchie`)
+- **Seed idempotent des types :** `ref_type_vocabulaire` est initialisé par tenant depuis un fichier de référence versionné (`apps/commercial-service/prisma/seeds/vocabulary-types.reference.json`) contenant les types standards (ex. `CATEGORIE_ARTICLE`, `CATEGORIE_CLIENT_TAG`, `MARQUE`, `MODELE`, `UNITE_MESURE`, `GOUVERNORAT`, `TYPE_PIECE_JOINTE`, `CANAL_VENTE`). L'exécution répétée du seed est strictement idempotente (`upsert` sur `(tenant_id, code)`).
+- **Création indépendante par `TypeVocabulaire` :**
+  - Les vocabulaires sont créés normalement et indépendamment dans leur `TypeVocabulaire` respectif **sans renseigner de parent à la création** (aucune colonne `parent_id`).
+  - Exemple illustratif (la hiérarchie étant 100 % générique entre n'importe quels types) : des valeurs `CAT1`, `CAT2`, `CAT3` créées dans un type `CATEG` (ou des marques dans `MARQUE`) et des valeurs `CAT11`, `CAT12`, `CAT21`, `CAT22` créées dans un type `SCATEG` (ou des modèles dans `MODELE`).
+- **Hiérarchie récursive multi-niveaux par association (sans recréation) :**
+  - Un vocabulaire père peut être associé à un ou plusieurs vocabulaires fils **déjà existants**, appartenant à **n'importe quel `TypeVocabulaire`** (le plus souvent un autre type, ex. `CAT1` associé à `CAT11` et `CAT12`, ou un élément du même type).
+  - La hiérarchie est récursive **sans limite fixe de profondeur** : un fils associé (ex. `CAT11`) peut lui-même être associé à ses propres fils existants (d'un même type ou d'un autre type), et ainsi de suite.
+  - Endpoints dédiés :
+    - `GET /api/referentials/vocabularies/:id/children` : liste les fils directs associés au vocabulaire `:id` (incluant leur `TypeVocabulaire` et le compteur de leurs propres fils).
+    - `POST /api/referentials/vocabularies/:id/children` : associe un ou plusieurs vocabulaires existants (`childIds[]`) au vocabulaire `:id`.
+    - `DELETE /api/referentials/vocabularies/:id/children/:childId` : dissocie le lien dans `ref_vocabulaire_hierarchie`.
+- **Intégrité, Anti-Cycle & Dissociation non destructrice :**
+  - Père et fils doivent appartenir au **même `tenant_id`** (`404 Not Found` sinon).
+  - Interdiction d'auto-référence (`parent_vocabulaire_id != child_vocabulaire_id`) et **contrôle anti-cycle global** sur tout le graphe du tenant (cf. section 5.2) → `400 Bad Request` (`ERR-VOC-CYCLE`).
+  - Doublon de liaison `(tenant_id, parent_vocabulaire_id, child_vocabulaire_id)` → `409 Conflict` (`ERR-VOC-LINK-DUPLICATE`).
+  - **Dissociation non destructrice :** dissocier un fils supprime uniquement la ligne dans `ref_vocabulaire_hierarchie` ; le vocabulaire fils reste intact dans `ref_vocabulaire`.
+  - **Désactivation :** un vocabulaire possédant encore des fils actifs associés dans `ref_vocabulaire_hierarchie` ne peut être désactivé (`409 Conflict`, `ERR-VOC-HAS-ACTIVE-CHILDREN`) tant que ses fils actifs n'ont pas été dissociés ou désactivés.
 
 ### 4.3 Secteur / Zone Géographique & Direction Régionale (`ref_secteur_zone`)
 - **Hiérarchie récursive :** `DIRECTION_CENTRALE → DIRECTION_REGIONALE → ZONE → SECTEUR` via `parent_id` avec contrôle anti-cycle obligatoire (`ERR-SEC-002`).
@@ -372,11 +399,11 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 
 ## 5. Algorithme Anti-Cycle & Catalogue des Codes d'Erreur
 
-### 5.1 Algorithme Anti-Cycle Unifié (`Vocabulaire`, `SectorZone`, `ArticleSubFamily`)
+### 5.1 Algorithme Anti-Cycle Mono-Parent (`SectorZone`, `ArticleSubFamily`)
 Exécuté dans `<module>.service.ts` avant toute création ou mise à jour modifiant `parent_id` :
 1. Si `parent_id === null` → valide (nœud racine).
 2. Si `entityId && parent_id === entityId` → rejet `400` (auto-référence).
-3. Charger `current = parent` avec filtre strict `{ id: parent_id, tenant_id }` (et contrainte de périmètre : même `type_vocabulaire_id` pour `Vocabulaire`, même `famille_id` pour `ArticleSubFamily`). Si absent → `404 Not Found`.
+3. Charger `current = parent` avec filtre strict `{ id: parent_id, tenant_id }` (et contrainte de périmètre : même `famille_id` pour `ArticleSubFamily`). Si absent → `404 Not Found`.
 4. Initialiser `visited = new Set([entityId])`, `depth = 1`.
 5. Tant que `current.parent_id !== null` :
    - Si `visited.has(current.parent_id)` → rejet `400 Bad Request` (cycle détecté).
@@ -384,13 +411,24 @@ Exécuté dans `<module>.service.ts` avant toute création ou mise à jour modif
    - Si `depth > 10` → rejet `400 Bad Request` (`ERR-TREE-MAX-DEPTH`).
    - Charger l'ancêtre suivant filtré par `tenant_id`.
 
-### 5.2 Codes d'Erreur Métier Normatifs
+### 5.2 Algorithme Anti-Cycle sur Graphe (`Vocabulaire` via `ref_vocabulaire_hierarchie`)
+Exécuté dans `vocabularies.service.ts` avant toute association `POST /api/referentials/vocabularies/:id/children` (`parentId`, `childIds[]`) :
+1. Dédupliquer `childIds[]` et vérifier que `parentId` ainsi que chaque `childId` existent dans `ref_vocabulaire` pour `tenant_id`. Si le père ou un fils est absent ou appartient à un autre tenant → `404 Not Found` (sans fuite d'existence).
+2. Si un `childId === parentId` → rejet `400 Bad Request` (`ERR-VOC-CYCLE`, auto-référence interdite).
+3. Charger les arêtes existantes `{ parent_vocabulaire_id, child_vocabulaire_id }` du tenant depuis `ref_vocabulaire_hierarchie`.
+4. Si une arête `(parentId, childId)` existe déjà → rejet `409 Conflict` (`ERR-VOC-LINK-DUPLICATE`).
+5. Construire la liste d'adjacence orientée du graphe du tenant (`node -> children[]`) et lancer un parcours **BFS/DFS** depuis chaque `childId` candidat :
+   - Si `parentId` est atteignable depuis `childId` (ex. `A -> B -> C` et tentative d'associer `A` comme fils de `C`) → rejet `400 Bad Request` (`ERR-VOC-CYCLE`).
+   - Aucune limite fixe de profondeur n'est imposée sur la hiérarchie des vocabulaires.
+
+### 5.3 Codes d'Erreur Métier Normatifs
 | Code | HTTP | Contexte |
 | :--- | :-: | :--- |
 | `ERR-PARAM-IMMUTABLE` | `403` | Tentative de modification d'un paramètre général avec `modifiable = false` |
-| `ERR-VOC-CYCLE` | `400` | Référence circulaire sur `ref_vocabulaire.parent_id` |
-| `ERR-VOC-TYPE-MISMATCH` | `400` | Parent d'un vocabulaire appartenant à un autre `type_vocabulaire_id` |
-| `ERR-VOC-NOT-HIERARCHICAL` | `400` | Parent renseigné sur un `TypeVocabulaire` non hiérarchique |
+| `ERR-VOC-DUPLICATE` | `409` | Code vocabulaire déjà existant dans le même `TypeVocabulaire` du tenant |
+| `ERR-VOC-CYCLE` | `400` | Auto-référence ou cycle détecté dans le graphe `ref_vocabulaire_hierarchie` du tenant |
+| `ERR-VOC-LINK-DUPLICATE` | `409` | Association `(parent_vocabulaire_id, child_vocabulaire_id)` déjà existante dans le tenant |
+| `ERR-VOC-HAS-ACTIVE-CHILDREN` | `409` | Tentative de désactivation d'un vocabulaire ayant des fils actifs associés |
 | `ERR-SEC-001` | `409` | Code secteur déjà existant dans le tenant |
 | `ERR-SEC-002` | `400` | Référence circulaire sur `ref_secteur_zone.parent_id` |
 | `ERR-SEC-CODE-IMMUTABLE` | `409` | Modification de `code` sur un secteur déjà référencé |
@@ -437,6 +475,8 @@ Chaque mutation persistée dans `commercial-service` publie un événement confo
 - `commercial.referential.created`
 - `commercial.referential.updated`
 - `commercial.referential.status_changed`
+- `commercial.referential.vocabulary_children_linked`
+- `commercial.referential.vocabulary_child_unlinked`
 
 Payload normatif : `entity_type` (ex. `GENERAL_PARAMETER`, `VOCABULARY`, `SECTOR_ZONE`, `ARTICLE_FAMILY`, `ARTICLE_SUBFAMILY`, `ARTICLE_SERVICE`, `CUSTOMER_CATEGORY`, `CUSTOMER`, `PRICE_LIST`, `PAYMENT_TERM`, `REASON_ACTION`, `PENALTY_FORMULA`), `entity_id` (`UUID`), `code` (`string`), `previous_status?`, `new_status?`, `changed_fields[]`.  
 `audit-service` consomme `commercial.events` de manière asynchrone et idempotente (`UNIQUE(event_id)`). Aucun appel HTTP synchrone vers `audit-service`.
@@ -457,9 +497,12 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
 - **Édition de valeur uniquement :** bouton « Modifier la valeur » ouvrant un `Sheet` ou une édition contrôlée selon `type_valeur` (désactivé si `modifiable = false`). **Aucun bouton de création ni de suppression.**
 
 ### 7.2 Écran Vocabulaires (`/referentials/vocabularies`)
-- En-tête contenant obligatoirement un **dropdown sélecteur de `TypeVocabulaire`** (alimenté par `GET /api/referentials/vocabulary-types`).
-- À la sélection d'un type : affichage du tableau des vocabulaires du type (indiquant le parent éventuel et le niveau hiérarchique) avec CRUD complet (`+ Nouveau`, `Modifier`, `Activer/Désactiver`).
-- Sur chaque ligne (si `type.is_hierarchical === true`), un **bouton « Ajouter un fils »** pré-remplit `type_vocabulaire_id` et `parent_id` avec la ligne courante.
+- **En-tête :** dropdown sélecteur de `TypeVocabulaire` (alimenté par `GET /api/referentials/vocabulary-types`), accompagné d'une recherche texte et d'un filtre statut.
+- **Tableau CRUD du type sélectionné :** affiche les vocabulaires de ce type avec création indépendante (`+ Nouveau`, **sans champ parent**), modification (`Modifier`), activation/désactivation (`Activer/Désactiver`), et indicateur du nombre de fils associés (`children_count` en `tabular-nums`).
+- **Bouton « Gérer les fils / Hiérarchie » sur chaque ligne :** ouvre un **écran / panneau dédié aux fils du vocabulaire sélectionné** (ex. `CAT1`) :
+  - **Fil d'Ariane (Breadcrumb) récursif :** affiche le chemin courant (`CAT1 > CAT11 > ...`, chevrons `rtl:rotate-180`) permettant de descendre sans limite fixe de profondeur et de remonter directement vers n'importe quel ancêtre.
+  - **Liste des fils actuellement associés :** affiche pour chaque fils son `TypeVocabulaire` (badge), son `code` (`dir="ltr" tabular-nums`), son libellé FR/AR, son statut, un bouton **« Voir ses fils »** (navigation descendante vers les fils de ce fils) et un bouton **« Dissocier »** (supprime uniquement le lien dans `ref_vocabulaire_hierarchie`, sans supprimer le vocabulaire).
+  - **Zone d'association de fils existants (sans formulaire de recréation) :** dropdown de filtre par `TypeVocabulaire` (ex. `SCATEG`, `MODELE`, ou tout autre type), champ de recherche texte, sélection multiple (cases à cocher) des vocabulaires existants disponibles (excluant le père lui-même et les fils déjà associés) + bouton **« Associer »** (`POST /api/referentials/vocabularies/:id/children`). Les erreurs métier (ex. `ERR-VOC-CYCLE`, `ERR-VOC-LINK-DUPLICATE`) sont affichées clairement en FR/AR.
 
 ### 7.3 Écran Secteurs & Directions Régionales (`/referentials/sectors`)
 - Layout maître-détail en deux volets logiques (`start` / `end`) :

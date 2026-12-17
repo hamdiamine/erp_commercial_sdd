@@ -1,0 +1,58 @@
+[
+  {
+    "code": "UNITE_MESURE",
+    "libelle_fr": "Unités de mesure",
+    "libelle_ar": "وحدات القياس",
+    "is_hierarchical": false,
+    "is_system": true
+  },
+  {
+    "code": "MARQUE",
+    "libelle_fr": "Marques",
+    "libelle_ar": "العلامات التجارية",
+    "is_hierarchical": true,
+    "is_system": true
+  },
+  {
+    "code": "MODELE",
+    "libelle_fr": "Modèles",
+    "libelle_ar": "الموديلات",
+    "is_hierarchical": true,
+    "is_system": true
+  },
+  {
+    "code": "CATEGORIE_ARTICLE",
+    "libelle_fr": "Catégories d'articles",
+    "libelle_ar": "فئات المواد",
+    "is_hierarchical": true,
+    "is_system": true
+  },
+  {
+    "code": "CATEGORIE_CLIENT_TAG",
+    "libelle_fr": "Tags catégories clients",
+    "libelle_ar": "وسوم فئات الحرفاء",
+    "is_hierarchical": true,
+    "is_system": true
+  },
+  {
+    "code": "GOUVERNORAT",
+    "libelle_fr": "Gouvernorats",
+    "libelle_ar": "الولايات",
+    "is_hierarchical": false,
+    "is_system": true
+  },
+  {
+    "code": "TYPE_PIECE_JOINTE",
+    "libelle_fr": "Types de pièces jointes",
+    "libelle_ar": "أنواع المرفقات",
+    "is_hierarchical": false,
+    "is_system": true
+  },
+  {
+    "code": "CANAL_VENTE",
+    "libelle_fr": "Canaux de vente",
+    "libelle_ar": "قنوات البيع",
+    "is_hierarchical": true,
+    "is_system": true
+  }
+]

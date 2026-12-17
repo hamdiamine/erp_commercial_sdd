@@ -1,4 +1,8 @@
+import { execFile } from "node:child_process";
+import { promisify } from "node:util";
 import { loadRootEnv, runCommand } from "./load-env.js";
+
+const execFileAsync = promisify(execFile);
 
 const KAFKA_TOPICS = [
   "auth.events",
@@ -41,23 +45,97 @@ async function ensureKafkaTopics(): Promise<void> {
   }
 }
 
+async function resolveDemoTenantId(): Promise<string | null> {
+  if (process.env["SEED_TENANT_ID"]) {
+    return process.env["SEED_TENANT_ID"];
+  }
+  const taxId = (process.env["SEED_TENANT_TAX_ID"] ?? "1234567/A/M/000").replace(/'/g, "''");
+  try {
+    const { stdout } = await execFileAsync("docker", [
+      "compose",
+      "exec",
+      "-T",
+      "postgres",
+      "psql",
+      "-U",
+      "auth_user",
+      "-d",
+      "auth_db",
+      "-t",
+      "-A",
+      "-c",
+      `SELECT id FROM tenants WHERE tax_id = '${taxId}' LIMIT 1;`
+    ]);
+    const id = stdout.trim();
+    return id.length > 0 ? id : null;
+  } catch {
+    return null;
+  }
+}
+
+async function flushRedisRbacCache(): Promise<void> {
+  try {
+    await runCommand("docker", ["compose", "exec", "-T", "redis", "redis-cli", "FLUSHDB"], {
+      silent: true
+    });
+    console.log("[db:setup] Cache Redis RBAC purgé.");
+  } catch {
+    console.warn("[db:setup] Conteneur Redis non joignable — purge du cache ignorée.");
+  }
+}
+
 async function main(): Promise<void> {
   loadRootEnv();
+  const skipGenerate = process.argv.includes("--skip-generate");
 
-  console.log("[db:setup] 1/4 — Génération des clients Prisma...");
-  await runCommand("pnpm", ["prisma:generate"]);
+  if (skipGenerate) {
+    console.log("[db:setup] 1/5 — Génération des clients Prisma ignorée (--skip-generate).");
+  } else {
+    console.log("[db:setup] 1/5 — Génération des clients Prisma...");
+    await runCommand("pnpm", ["prisma:generate"]);
+  }
 
-  console.log("[db:setup] 2/4 — Application des migrations Prisma (auth-service, audit-service)...");
+  console.log(
+    "[db:setup] 2/5 — Application des migrations Prisma (auth-service, commercial-service, audit-service)..."
+  );
   await runCommand("pnpm", ["--filter", "@repo/auth-service", "exec", "prisma", "migrate", "deploy"]);
-  await runCommand("pnpm", ["--filter", "@repo/audit-service", "exec", "prisma", "migrate", "deploy"]);
+  await runCommand("pnpm", [
+    "--filter",
+    "@repo/commercial-service",
+    "exec",
+    "prisma",
+    "migrate",
+    "deploy"
+  ]);
+  await runCommand("pnpm", [
+    "--filter",
+    "@repo/audit-service",
+    "exec",
+    "prisma",
+    "migrate",
+    "deploy"
+  ]);
 
-  console.log("[db:setup] 3/4 — Initialisation des topics Kafka...");
+  console.log("[db:setup] 3/5 — Initialisation des topics Kafka...");
   await ensureKafkaTopics();
 
-  console.log("[db:setup] 4/4 — Exécution du seed idempotent (auth-service)...");
+  console.log("[db:setup] 4/5 — Exécution des seeds idempotents (auth-service & commercial-service)...");
   await runCommand("pnpm", ["--filter", "@repo/auth-service", "prisma:seed"]);
 
-  console.log("[db:setup] Base de données et topics prêts.");
+  const demoTenantId = await resolveDemoTenantId();
+  if (demoTenantId) {
+    process.env["SEED_TENANT_ID"] = demoTenantId;
+    await runCommand("pnpm", ["--filter", "@repo/commercial-service", "prisma:seed"]);
+  } else {
+    console.warn(
+      "[db:setup] Impossible de résoudre SEED_TENANT_ID depuis auth_db — seed commercial-service ignoré."
+    );
+  }
+
+  console.log("[db:setup] 5/5 — Purge du cache Redis RBAC...");
+  await flushRedisRbacCache();
+
+  console.log("[db:setup] Base de données, seeds et topics prêts.");
 }
 
 main().catch((error: unknown) => {

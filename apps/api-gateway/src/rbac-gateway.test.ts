@@ -44,11 +44,31 @@ describe("api-gateway — JWT, Redis RBAC & real-time Kafka invalidation", () =>
 
   // Simulated auth-service permission store & last forwarded headers
   const userPermissions = new Map<string, { is_active: boolean; permissions: string[] }>([
-    [`${tenantA}:${adminA}`, { is_active: true, permissions: ["roles:manage", "users:manage", "tenant:settings"] }],
-    [`${tenantA}:${userA}`, { is_active: true, permissions: ["menu:sales", "invoice:create", "tenant:settings"] }]
+    [
+      `${tenantA}:${adminA}`,
+      {
+        is_active: true,
+        permissions: [
+          "roles:manage",
+          "users:manage",
+          "tenant:settings",
+          "referentials:read",
+          "parameters:manage",
+          "vocabularies:manage"
+        ]
+      }
+    ],
+    [
+      `${tenantA}:${userA}`,
+      {
+        is_active: true,
+        permissions: ["menu:sales", "invoice:create", "tenant:settings", "referentials:read"]
+      }
+    ]
   ]);
 
   let lastForwardedHeaders: Record<string, string> = {};
+  let lastForwardedTarget: "auth" | "commercial" | null = null;
   let permissionsFetchCount = 0;
 
   const rbacCache = new InMemoryRbacCache();
@@ -60,6 +80,7 @@ describe("api-gateway — JWT, Redis RBAC & real-time Kafka invalidation", () =>
     },
     async forwardToAuthService(req: UpstreamForwardRequest): Promise<UpstreamForwardResponse> {
       lastForwardedHeaders = req.headers;
+      lastForwardedTarget = "auth";
 
       // Simulate PUT /api/roles/{id}/permissions removing tenant:settings
       if (req.method === "PUT" && req.url === `/api/roles/${roleFacturationId}/permissions`) {
@@ -97,6 +118,17 @@ describe("api-gateway — JWT, Redis RBAC & real-time Kafka invalidation", () =>
         statusCode: 200,
         headers: { "content-type": "application/json" },
         body: JSON.stringify({ ok: true, tenant_id: req.headers["x-tenant-id"] })
+      };
+    },
+    async forwardToCommercialService(
+      req: UpstreamForwardRequest
+    ): Promise<UpstreamForwardResponse> {
+      lastForwardedHeaders = req.headers;
+      lastForwardedTarget = "commercial";
+      return {
+        statusCode: 200,
+        headers: { "content-type": "application/json" },
+        body: JSON.stringify({ data: [], tenant_id: req.headers["x-tenant-id"] })
       };
     }
   };
@@ -199,5 +231,63 @@ describe("api-gateway — JWT, Redis RBAC & real-time Kafka invalidation", () =>
     });
     expect(blockedRes.statusCode).toBe(403);
     expect(blockedRes.json<{ code: string }>().code).toBe("FORBIDDEN");
+  });
+
+  it("routes Lot 1 referentials endpoints to commercial-service with RBAC and internal headers", async () => {
+    // Ensure userA has referentials:read (Scenario 7 mutated userA permissions above)
+    userPermissions.set(`${tenantA}:${userA}`, {
+      is_active: true,
+      permissions: ["menu:sales", "invoice:create", "referentials:read"]
+    });
+    await rbacCache.del(buildRbacCacheKey(tenantA, userA));
+
+    const paramId = crypto.randomUUID();
+
+    // Readonly user can GET parameters
+    const readRes = await app.inject({
+      method: "GET",
+      url: "/api/referentials/parameters",
+      headers: { authorization: `Bearer ${userAJwt}` }
+    });
+    expect(readRes.statusCode).toBe(200);
+    expect(lastForwardedTarget).toBe("commercial");
+    expect(lastForwardedHeaders["x-tenant-id"]).toBe(tenantA);
+    expect(lastForwardedHeaders["x-user-id"]).toBe(userA);
+
+    // Readonly user is blocked (403) on PATCH parameters & POST vocabularies
+    const blockedPatch = await app.inject({
+      method: "PATCH",
+      url: `/api/referentials/parameters/${paramId}`,
+      headers: { authorization: `Bearer ${userAJwt}` },
+      payload: { valeur_numerique: "1000.000" }
+    });
+    expect(blockedPatch.statusCode).toBe(403);
+
+    const blockedPost = await app.inject({
+      method: "POST",
+      url: "/api/referentials/vocabularies",
+      headers: { authorization: `Bearer ${userAJwt}` },
+      payload: { type_vocabulaire_id: crypto.randomUUID(), code: "TEST", libelle_fr: "Test" }
+    });
+    expect(blockedPost.statusCode).toBe(403);
+
+    // Admin with parameters:manage succeeds on PATCH
+    const adminPatch = await app.inject({
+      method: "PATCH",
+      url: `/api/referentials/parameters/${paramId}`,
+      headers: { authorization: `Bearer ${adminAJwt}` },
+      payload: { valeur_numerique: "1000.000" }
+    });
+    expect(adminPatch.statusCode).toBe(200);
+    expect(lastForwardedTarget).toBe("commercial");
+
+    // POST /api/referentials/parameters is never exposed -> 404
+    const postParam = await app.inject({
+      method: "POST",
+      url: "/api/referentials/parameters",
+      headers: { authorization: `Bearer ${adminAJwt}` },
+      payload: {}
+    });
+    expect(postParam.statusCode).toBe(404);
   });
 });

@@ -1,0 +1,62 @@
+[
+  {
+    "code": "FODEC_RATE_BPS",
+    "libelle_fr": "Taux FODEC (en points de base)",
+    "libelle_ar": "نسبة الفوداك (بنقاط الأساس)",
+    "type_valeur": "INTEGER",
+    "valeur_numerique": "100.000",
+    "valeur_string": null,
+    "modifiable": true,
+    "description": "Taux FODEC par défaut en points de base (100 = 1%)."
+  },
+  {
+    "code": "STAMP_DUTY_MILLIMES",
+    "libelle_fr": "Timbre fiscal (en millimes)",
+    "libelle_ar": "الطابع الجبائي (بالمليم)",
+    "type_valeur": "DECIMAL_MILLIMES",
+    "valeur_numerique": "1000.000",
+    "valeur_string": null,
+    "modifiable": true,
+    "description": "Montant légal du timbre fiscal tunisien en millimes (1000.000 = 1,000 TND)."
+  },
+  {
+    "code": "DEFAULT_VAT_RATE",
+    "libelle_fr": "Taux de TVA par défaut (%)",
+    "libelle_ar": "نسبة الأداء على القيمة المضافة الافتراضية (%)",
+    "type_valeur": "PERCENT",
+    "valeur_numerique": "19.000",
+    "valeur_string": null,
+    "modifiable": true,
+    "description": "Taux de TVA standard applicable par défaut en Tunisie."
+  },
+  {
+    "code": "DEFAULT_CURRENCY",
+    "libelle_fr": "Devise par défaut",
+    "libelle_ar": "العملة الافتراضية",
+    "type_valeur": "STRING",
+    "valeur_numerique": null,
+    "valeur_string": "TND",
+    "modifiable": false,
+    "description": "Code ISO de la devise principale de la société (verrouillé en V1)."
+  },
+  {
+    "code": "INVOICE_REMINDER_DAYS_BEFORE",
+    "libelle_fr": "Délai de rappel avant échéance facture (jours)",
+    "libelle_ar": "مهلة التذكير قبل استحقاق الفاتورة (أيام)",
+    "type_valeur": "INTEGER",
+    "valeur_numerique": "5.000",
+    "valeur_string": null,
+    "modifiable": true,
+    "description": "Nombre de jours avant l'échéance pour déclencher un rappel préventif."
+  },
+  {
+    "code": "ALLOW_NEGATIVE_STOCK",
+    "libelle_fr": "Autoriser le stock négatif",
+    "libelle_ar": "السماح بالمخزون السالب",
+    "type_valeur": "BOOLEAN",
+    "valeur_numerique": null,
+    "valeur_string": "false",
+    "modifiable": true,
+    "description": "Active ou désactive l'autorisation de sortie de stock au-delà du disponible."
+  }
+]

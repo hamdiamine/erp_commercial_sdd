@@ -12,6 +12,8 @@ import { setUnauthorizedHandler } from "./lib/api-client.js";
 import { CompanySettingsPage } from "./pages/company-settings-page.js";
 import { HomePage } from "./pages/home-page.js";
 import { LoginPage } from "./pages/login-page.js";
+import { ParametersPage } from "./pages/referentials/parameters-page.js";
+import { VocabulariesPage } from "./pages/referentials/vocabularies-page.js";
 import { RolesPage } from "./pages/roles-page.js";
 import { UsersPage } from "./pages/users-page.js";
 import { ThemeProvider } from "./providers/theme-provider.js";
@@ -74,6 +76,22 @@ export function App() {
                   element={
                     <ProtectedRoute permission="roles:manage">
                       <RolesPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/parameters"
+                  element={
+                    <ProtectedRoute anyOf={["referentials:read", "parameters:manage"]}>
+                      <ParametersPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/vocabularies"
+                  element={
+                    <ProtectedRoute anyOf={["referentials:read", "vocabularies:manage"]}>
+                      <VocabulariesPage />
                     </ProtectedRoute>
                   }
                 />

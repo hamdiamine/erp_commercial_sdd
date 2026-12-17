@@ -7,3 +7,85 @@ datasource db {
   provider = "postgresql"
   url      = env("COMMERCIAL_DATABASE_URL")
 }
+
+enum ActiveStatus {
+  ACTIF
+  INACTIF
+}
+
+enum GeneralParameterValueType {
+  STRING
+  INTEGER
+  DECIMAL_MILLIMES
+  PERCENT
+  BOOLEAN
+}
+
+model GeneralParameter {
+  id               String                    @id @default(uuid()) @db.Uuid
+  tenant_id        String                    @db.Uuid
+  code             String                    @db.VarChar(60)
+  libelle_fr       String                    @db.VarChar(150)
+  libelle_ar       String?                   @db.VarChar(150)
+  type_valeur      GeneralParameterValueType
+  valeur_numerique Decimal?                  @db.Decimal(18, 3)
+  valeur_string    String?                   @db.VarChar(500)
+  modifiable       Boolean                   @default(true)
+  description      String?                   @db.Text
+  created_at       DateTime                  @default(now()) @db.Timestamptz(6)
+  created_by       String                    @db.Uuid
+  updated_at       DateTime                  @updatedAt @db.Timestamptz(6)
+  updated_by       String                    @db.Uuid
+  version_lock     Int                       @default(1)
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@map("ref_parametre_general")
+}
+
+model VocabularyType {
+  id              String   @id @default(uuid()) @db.Uuid
+  tenant_id       String   @db.Uuid
+  code            String   @db.VarChar(40)
+  libelle_fr      String   @db.VarChar(120)
+  libelle_ar      String?  @db.VarChar(120)
+  is_hierarchical Boolean  @default(true)
+  is_system       Boolean  @default(true)
+  created_at      DateTime @default(now()) @db.Timestamptz(6)
+  created_by      String   @db.Uuid
+  updated_at      DateTime @updatedAt @db.Timestamptz(6)
+  updated_by      String   @db.Uuid
+  version_lock    Int      @default(1)
+
+  vocabularies Vocabulary[]
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@map("ref_type_vocabulaire")
+}
+
+model Vocabulary {
+  id                  String       @id @default(uuid()) @db.Uuid
+  tenant_id           String       @db.Uuid
+  type_vocabulaire_id String       @db.Uuid
+  parent_id           String?      @db.Uuid
+  code                String       @db.VarChar(40)
+  libelle_fr          String       @db.VarChar(150)
+  libelle_ar          String?      @db.VarChar(150)
+  ordre_affichage     Int          @default(0)
+  statut              ActiveStatus @default(ACTIF)
+  created_at          DateTime     @default(now()) @db.Timestamptz(6)
+  created_by          String       @db.Uuid
+  updated_at          DateTime     @updatedAt @db.Timestamptz(6)
+  updated_by          String       @db.Uuid
+  version_lock        Int          @default(1)
+
+  vocabulary_type VocabularyType @relation(fields: [type_vocabulaire_id], references: [id], onDelete: Restrict)
+  parent          Vocabulary?    @relation("VocabularyHierarchy", fields: [parent_id], references: [id], onDelete: Restrict)
+  children        Vocabulary[]   @relation("VocabularyHierarchy")
+
+  @@unique([tenant_id, type_vocabulaire_id, code])
+  @@index([tenant_id, type_vocabulaire_id])
+  @@index([tenant_id, parent_id])
+  @@map("ref_vocabulaire")
+}

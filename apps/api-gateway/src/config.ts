@@ -2,6 +2,7 @@ export interface GatewayConfig {
   jwtSecret: string;
   internalApiSecret: string;
   authServiceUrl: string;
+  commercialServiceUrl: string;
   redisUrl: string;
   kafkaBrokers: string[];
   rbacCacheTtlSeconds: number;
@@ -14,6 +15,7 @@ export function loadGatewayConfig(env: NodeJS.ProcessEnv = process.env): Gateway
     jwtSecret: env["JWT_SECRET"] ?? "dev-change-me-in-production-min-32-chars-secret",
     internalApiSecret: env["INTERNAL_API_SECRET"] ?? "dev-internal-gateway-secret-change-me",
     authServiceUrl: env["AUTH_SERVICE_URL"] ?? "http://localhost:3001",
+    commercialServiceUrl: env["COMMERCIAL_SERVICE_URL"] ?? "http://localhost:3002",
     redisUrl: env["REDIS_URL"] ?? "redis://localhost:6379",
     kafkaBrokers: brokersRaw
       .split(",")

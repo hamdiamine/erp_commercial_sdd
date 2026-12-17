@@ -621,14 +621,14 @@ paths:
   /api/referentials/vocabularies:
     get:
       tags: [Referentials - Vocabularies]
-      summary: Lister les vocabulaires filtrés par type_vocabulaire_id
+      summary: Lister les vocabulaires du tenant courant (filtrables par type_vocabulaire_id, statut et search)
       x-required-permission:
         - referentials:read
         - vocabularies:manage
       parameters:
         - name: type_vocabulaire_id
           in: query
-          required: true
+          required: false
           schema:
             type: string
             format: uuid
@@ -643,7 +643,7 @@ paths:
             type: string
       responses:
         '200':
-          description: Liste des vocabulaires du type sélectionné
+          description: Liste des vocabulaires correspondants
           content:
             application/json:
               schema:
@@ -660,7 +660,7 @@ paths:
           $ref: '#/components/responses/Forbidden'
     post:
       tags: [Referentials - Vocabularies]
-      summary: Créer un vocabulaire racine ou fils (parent_id) dans le tenant courant
+      summary: Créer un vocabulaire indépendant dans son TypeVocabulaire (sans parent à la création)
       x-required-permission: vocabularies:manage
       requestBody:
         required: true
@@ -686,38 +686,6 @@ paths:
         '409':
           $ref: '#/components/responses/Conflict'
 
-  /api/referentials/vocabularies/tree:
-    get:
-      tags: [Referentials - Vocabularies]
-      summary: Récupérer l'arborescence hiérarchique des vocabulaires d'un type
-      x-required-permission:
-        - referentials:read
-        - vocabularies:manage
-      parameters:
-        - name: type_vocabulaire_id
-          in: query
-          required: true
-          schema:
-            type: string
-            format: uuid
-      responses:
-        '200':
-          description: Arbre hiérarchique des vocabulaires
-          content:
-            application/json:
-              schema:
-                type: object
-                required: [data]
-                properties:
-                  data:
-                    type: array
-                    items:
-                      $ref: '#/components/schemas/VocabularyTreeNode'
-        '401':
-          $ref: '#/components/responses/Unauthorized'
-        '403':
-          $ref: '#/components/responses/Forbidden'
-
   /api/referentials/vocabularies/{id}:
     get:
       tags: [Referentials - Vocabularies]
@@ -738,7 +706,7 @@ paths:
           $ref: '#/components/responses/NotFound'
     patch:
       tags: [Referentials - Vocabularies]
-      summary: Mettre à jour un vocabulaire (avec contrôle anti-cycle sur parent_id)
+      summary: Mettre à jour un vocabulaire
       x-required-permission: vocabularies:manage
       parameters:
         - $ref: '#/components/parameters/ResourceId'
@@ -761,6 +729,93 @@ paths:
           $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
+
+  /api/referentials/vocabularies/{id}/children:
+    get:
+      tags: [Referentials - Vocabularies]
+      summary: Lister les vocabulaires fils directement associés à un vocabulaire père
+      x-required-permission:
+        - referentials:read
+        - vocabularies:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Liste des fils associés avec leur TypeVocabulaire et le compteur de leurs propres fils
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/VocabularyChildItem'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    post:
+      tags: [Referentials - Vocabularies]
+      summary: Associer un ou plusieurs vocabulaires fils existants (inter-types ou même type) avec contrôle anti-cycle
+      x-required-permission: vocabularies:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/AssociateVocabularyChildrenRequest'
+      responses:
+        '201':
+          description: Fils associés au vocabulaire père
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/VocabularyChildItem'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/vocabularies/{id}/children/{childId}:
+    delete:
+      tags: [Referentials - Vocabularies]
+      summary: Dissocier un vocabulaire fils (supprime uniquement le lien dans ref_vocabulaire_hierarchie)
+      x-required-permission: vocabularies:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: childId
+          in: path
+          required: true
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '204':
+          description: Lien hiérarchique supprimé (le vocabulaire fils n'est pas supprimé)
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
 
   /api/referentials/vocabularies/{id}/status:
     patch:
@@ -2679,7 +2734,7 @@ components:
 
     Vocabulary:
       type: object
-      required: [id, tenant_id, type_vocabulaire_id, code, libelle_fr, ordre_affichage, statut, version_lock]
+      required: [id, tenant_id, type_vocabulaire_id, code, libelle_fr, ordre_affichage, statut, children_count, version_lock]
       properties:
         id:
           type: string
@@ -2689,9 +2744,6 @@ components:
           format: uuid
         type_vocabulaire_id:
           type: string
-          format: uuid
-        parent_id:
-          type: [string, 'null']
           format: uuid
         code:
           type: string
@@ -2704,19 +2756,48 @@ components:
         statut:
           type: string
           enum: [ACTIF, INACTIF]
+        children_count:
+          type: integer
+          minimum: 0
+          description: Nombre de vocabulaires fils directement associés dans ref_vocabulaire_hierarchie
         version_lock:
           type: integer
 
-    VocabularyTreeNode:
+    VocabularyChildItem:
       allOf:
         - $ref: '#/components/schemas/Vocabulary'
         - type: object
-          required: [children]
+          required: [type_vocabulaire, linked_at]
           properties:
-            children:
-              type: array
-              items:
-                $ref: '#/components/schemas/VocabularyTreeNode'
+            type_vocabulaire:
+              type: object
+              required: [id, code, libelle_fr]
+              properties:
+                id:
+                  type: string
+                  format: uuid
+                code:
+                  type: string
+                libelle_fr:
+                  type: string
+                libelle_ar:
+                  type: [string, 'null']
+            linked_at:
+              type: string
+              format: date-time
+
+    AssociateVocabularyChildrenRequest:
+      type: object
+      additionalProperties: false
+      required: [childIds]
+      properties:
+        childIds:
+          type: array
+          minItems: 1
+          uniqueItems: true
+          items:
+            type: string
+            format: uuid
 
     CreateVocabularyRequest:
       type: object
@@ -2725,9 +2806,6 @@ components:
       properties:
         type_vocabulaire_id:
           type: string
-          format: uuid
-        parent_id:
-          type: [string, 'null']
           format: uuid
         code:
           type: string
@@ -2747,9 +2825,6 @@ components:
       type: object
       additionalProperties: false
       properties:
-        parent_id:
-          type: [string, 'null']
-          format: uuid
         code:
           type: string
           pattern: '^[A-Za-z0-9_-]{2,40}$'

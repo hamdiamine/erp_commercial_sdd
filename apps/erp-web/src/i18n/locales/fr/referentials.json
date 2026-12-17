@@ -47,5 +47,127 @@
     "toasts": {
       "created": "Exercice fiscal créé avec succès."
     }
+  },
+  "parameters": {
+    "title": "Paramètres Généraux",
+    "subtitle": "Consultez et ajustez les valeurs des paramètres système de votre société.",
+    "searchPlaceholder": "Rechercher par code ou libellé...",
+    "allTypes": "Tous les types",
+    "emptyTitle": "Aucun paramètre trouvé",
+    "emptyDescription": "Aucun paramètre général ne correspond à votre recherche.",
+    "columns": {
+      "code": "Code",
+      "label": "Libellé",
+      "type": "Type",
+      "numericValue": "Valeur numérique",
+      "stringValue": "Valeur chaîne",
+      "actions": "Actions"
+    },
+    "types": {
+      "STRING": "Chaîne",
+      "INTEGER": "Entier",
+      "DECIMAL_MILLIMES": "Décimal (Millimes)",
+      "PERCENT": "Pourcentage (%)",
+      "BOOLEAN": "Booléen"
+    },
+    "boolean": {
+      "true": "Activé (true)",
+      "false": "Désactivé (false)"
+    },
+    "lockedBadge": "Verrouillé",
+    "editButton": "Modifier",
+    "editDialogTitle": "Modifier la valeur du paramètre",
+    "editDialogDescription": "Seule la valeur du paramètre peut être modifiée. Le code et le libellé sont en lecture seule.",
+    "fields": {
+      "code": "Code",
+      "label": "Libellé",
+      "description": "Description",
+      "numericValue": "Valeur numérique",
+      "stringValue": "Valeur chaîne",
+      "booleanValue": "Valeur booléenne"
+    },
+    "toasts": {
+      "updated": "Valeur du paramètre mise à jour avec succès."
+    }
+  },
+  "vocabularies": {
+    "title": "Vocabulaires & Nomenclatures",
+    "subtitle": "Sélectionnez un type de vocabulaire pour gérer ses valeurs et associer des hiérarchies multi-niveaux.",
+    "typeSelectorLabel": "Type de vocabulaire",
+    "typeSelectorPlaceholder": "Sélectionner un type de vocabulaire...",
+    "searchPlaceholder": "Rechercher par code ou libellé...",
+    "newRootButton": "+ Nouveau vocabulaire",
+    "selectTypeTitle": "Sélectionnez un type de vocabulaire",
+    "selectTypeDescription": "Choisissez un type dans la liste déroulante ci-dessus pour afficher et gérer ses entrées.",
+    "emptyTitle": "Aucun vocabulaire",
+    "emptyDescription": "Aucune entrée n'est enregistrée pour ce type de vocabulaire.",
+    "columns": {
+      "code": "Code",
+      "label": "Libellé",
+      "children": "Fils associés",
+      "order": "Ordre",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "status": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif"
+    },
+    "actions": {
+      "manageHierarchy": "Fils / Hiérarchie",
+      "viewChildren": "Voir ses fils",
+      "dissociate": "Dissocier",
+      "edit": "Modifier",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "createRootTitle": "Nouveau vocabulaire",
+    "editTitle": "Modifier le vocabulaire",
+    "dialogDescription": "Renseignez les informations du vocabulaire. Le code est unique par type (insensible à la casse).",
+    "fields": {
+      "type": "Type de vocabulaire",
+      "code": "Code",
+      "codePlaceholder": "EX: CAT-001",
+      "libelleFr": "Libellé (FR)",
+      "libelleAr": "Libellé (AR)",
+      "ordreAffichage": "Ordre d'affichage"
+    },
+    "hierarchy": {
+      "title": "Hiérarchie des fils — {{code}}",
+      "subtitle": "Associez des vocabulaires existants (du même type ou d'un autre type) ou naviguez dans les sous-niveaux.",
+      "breadcrumbLabel": "Fil d'Ariane",
+      "currentChildrenTitle": "Fils actuellement associés ({{count}})",
+      "emptyChildrenTitle": "Aucun fils associé",
+      "emptyChildrenDescription": "Sélectionnez des vocabulaires existants ci-dessous pour les associer à {{code}}.",
+      "columns": {
+        "type": "Type",
+        "code": "Code",
+        "label": "Libellé",
+        "status": "Statut",
+        "actions": "Actions"
+      },
+      "associateSectionTitle": "Associer des fils existants",
+      "associateSectionDescription": "Filtrez par type de vocabulaire, recherchez et cochez un ou plusieurs éléments existants à associer.",
+      "filterTypeLabel": "Filtrer par type de vocabulaire",
+      "allTypesOption": "Tous les types",
+      "candidateSearchPlaceholder": "Rechercher un vocabulaire existant (code ou libellé)...",
+      "noCandidates": "Aucun vocabulaire disponible à associer pour ce filtre.",
+      "associateButton": "Associer la sélection ({{count}})",
+      "dissociateNotice": "La dissociation retire uniquement le lien hiérarchique sans supprimer le vocabulaire fils."
+    },
+    "statusDialog": {
+      "activateTitle": "Activer ce vocabulaire ?",
+      "deactivateTitle": "Désactiver ce vocabulaire ?",
+      "activateDescription": "Le vocabulaire {{code}} redeviendra disponible dans les listes de sélection.",
+      "deactivateDescription": "Le vocabulaire {{code}} ne sera plus proposé dans les nouveaux formulaires tout en restant conservé dans l'historique.",
+      "confirm": "Confirmer"
+    },
+    "toasts": {
+      "created": "Vocabulaire créé avec succès.",
+      "updated": "Vocabulaire mis à jour avec succès.",
+      "statusUpdated": "Statut du vocabulaire mis à jour.",
+      "childrenLinked": "Fils associés avec succès.",
+      "childUnlinked": "Lien hiérarchique dissocié (le vocabulaire fils a été conservé)."
+    }
   }
 }

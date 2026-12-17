@@ -47,5 +47,127 @@
     "toasts": {
       "created": "تم إنشاء السنة المالية بنجاح."
     }
+  },
+  "parameters": {
+    "title": "الإعدادات العامة",
+    "subtitle": "استعراض وتعديل قيم الإعدادات العامة للنظام الخاصة بشركتك.",
+    "searchPlaceholder": "البحث بالرمز أو التسمية...",
+    "allTypes": "جميع الأنواع",
+    "emptyTitle": "لا توجد إعدادات",
+    "emptyDescription": "لا يوجد أي إعداد عام مطابق لبحثك.",
+    "columns": {
+      "code": "الرمز",
+      "label": "التسمية",
+      "type": "النوع",
+      "numericValue": "القيمة الرقمية",
+      "stringValue": "القيمة النصية",
+      "actions": "الإجراءات"
+    },
+    "types": {
+      "STRING": "نص",
+      "INTEGER": "عدد صحيح",
+      "DECIMAL_MILLIMES": "عشري (مليم)",
+      "PERCENT": "نسبة مئوية (%)",
+      "BOOLEAN": "منطقي"
+    },
+    "boolean": {
+      "true": "مفعل (true)",
+      "false": "معطل (false)"
+    },
+    "lockedBadge": "مقفل",
+    "editButton": "تعديل",
+    "editDialogTitle": "تعديل قيمة الإعداد",
+    "editDialogDescription": "يمكن تعديل قيمة الإعداد فقط. الرمز والتسمية للعرض فقط.",
+    "fields": {
+      "code": "الرمز",
+      "label": "التسمية",
+      "description": "الوصف",
+      "numericValue": "القيمة الرقمية",
+      "stringValue": "القيمة النصية",
+      "booleanValue": "القيمة المنطقية"
+    },
+    "toasts": {
+      "updated": "تم تحديث قيمة الإعداد بنجاح."
+    }
+  },
+  "vocabularies": {
+    "title": "المفردات والتصنيفات",
+    "subtitle": "اختر نوع المفردات لإدارة عناصره وربط التسلسلات الهرمية متعددة المستويات.",
+    "typeSelectorLabel": "نوع المفردات",
+    "typeSelectorPlaceholder": "اختر نوع المفردات...",
+    "searchPlaceholder": "البحث بالرمز أو التسمية...",
+    "newRootButton": "+ مفردة جديدة",
+    "selectTypeTitle": "اختر نوع المفردات",
+    "selectTypeDescription": "يرجى اختيار نوع من القائمة المنسدلة أعلاه لعرض وإدارة العناصر.",
+    "emptyTitle": "لا توجد مفردات",
+    "emptyDescription": "لا توجد أي عناصر مسجلة لهذا النوع من المفردات.",
+    "columns": {
+      "code": "الرمز",
+      "label": "التسمية",
+      "children": "الفروع المرتبطة",
+      "order": "الترتيب",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "status": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط"
+    },
+    "actions": {
+      "manageHierarchy": "الفروع / التسلسل",
+      "viewChildren": "عرض الفروع",
+      "dissociate": "فك الارتباط",
+      "edit": "تعديل",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "createRootTitle": "مفردة جديدة",
+    "editTitle": "تعديل المفردة",
+    "dialogDescription": "أدخل بيانات المفردة. الرمز فريد ضمن نفس النوع (دون تمييز لحالة الأحرف).",
+    "fields": {
+      "type": "نوع المفردات",
+      "code": "الرمز",
+      "codePlaceholder": "مثال: CAT-001",
+      "libelleFr": "التسمية (بالفرنسية)",
+      "libelleAr": "التسمية (بالعربية)",
+      "ordreAffichage": "ترتيب العرض"
+    },
+    "hierarchy": {
+      "title": "التسلسل الهرمي للفروع — {{code}}",
+      "subtitle": "اربط مفردات موجودة (من نفس النوع أو من نوع آخر) أو تنقل عبر المستويات الفرعية.",
+      "breadcrumbLabel": "مسار التنقل",
+      "currentChildrenTitle": "الفروع المرتبطة حالياً ({{count}})",
+      "emptyChildrenTitle": "لا توجد فروع مرتبطة",
+      "emptyChildrenDescription": "اختر مفردات موجودة أدناه لربطها بالعنصر {{code}}.",
+      "columns": {
+        "type": "النوع",
+        "code": "الرمز",
+        "label": "التسمية",
+        "status": "الحالة",
+        "actions": "الإجراءات"
+      },
+      "associateSectionTitle": "ربط فروع موجودة",
+      "associateSectionDescription": "قم بالتصفية حسب نوع المفردات، ثم ابحث وحدد عنصراً أو أكثر من المفردات الموجودة لربطها.",
+      "filterTypeLabel": "تصفية حسب نوع المفردات",
+      "allTypesOption": "جميع الأنواع",
+      "candidateSearchPlaceholder": "البحث عن مفردة موجودة (بالرمز أو التسمية)...",
+      "noCandidates": "لا توجد مفردات متاحة للربط وفق هذا الفلتر.",
+      "associateButton": "ربط المحدد ({{count}})",
+      "dissociateNotice": "فك الارتباط يزيل العلاقة الهرمية فقط دون حذف المفردة الفرعية."
+    },
+    "statusDialog": {
+      "activateTitle": "تفعيل هذه المفردة؟",
+      "deactivateTitle": "تعطيل هذه المفردة؟",
+      "activateDescription": "ستصبح المفردة {{code}} متاحة مجدداً في قوائم الاختيار.",
+      "deactivateDescription": "لن تظهر المفردة {{code}} في النماذج الجديدة مع الحفاظ عليها في السجلات التاريخية.",
+      "confirm": "تأكيد"
+    },
+    "toasts": {
+      "created": "تم إنشاء المفردة بنجاح.",
+      "updated": "تم تحديث المفردة بنجاح.",
+      "statusUpdated": "تم تحديث حالة المفردة بنجاح.",
+      "childrenLinked": "تم ربط الفروع بنجاح.",
+      "childUnlinked": "تم فك الارتباط الهرمي (مع الإبقاء على المفردة الفرعية)."
+    }
   }
 }

@@ -66,6 +66,10 @@ channels:
         $ref: '#/components/messages/CommercialReferentialUpdated'
       referentialStatusChanged:
         $ref: '#/components/messages/CommercialReferentialStatusChanged'
+      vocabularyChildrenLinked:
+        $ref: '#/components/messages/CommercialReferentialVocabularyChildrenLinked'
+      vocabularyChildUnlinked:
+        $ref: '#/components/messages/CommercialReferentialVocabularyChildUnlinked'
       invoiceCreated:
         $ref: '#/components/messages/CommercialInvoiceCreated'
       invoiceValidated:
@@ -519,4 +523,62 @@ components:
                   previous_status:
                     type: string
                   new_status:
+                    type: string
+
+    CommercialReferentialVocabularyChildrenLinked:
+      name: commercial.referential.vocabulary_children_linked
+      title: Association d'un ou plusieurs vocabulaires fils à un vocabulaire père
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.referential.vocabulary_children_linked
+              payload:
+                type: object
+                required:
+                  - parent_vocabulary_id
+                  - parent_code
+                  - child_vocabulary_ids
+                properties:
+                  parent_vocabulary_id:
+                    type: string
+                    format: uuid
+                  parent_code:
+                    type: string
+                  child_vocabulary_ids:
+                    type: array
+                    minItems: 1
+                    items:
+                      type: string
+                      format: uuid
+
+    CommercialReferentialVocabularyChildUnlinked:
+      name: commercial.referential.vocabulary_child_unlinked
+      title: Dissociation d'un vocabulaire fils de son vocabulaire père
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.referential.vocabulary_child_unlinked
+              payload:
+                type: object
+                required:
+                  - parent_vocabulary_id
+                  - parent_code
+                  - child_vocabulary_id
+                  - child_code
+                properties:
+                  parent_vocabulary_id:
+                    type: string
+                    format: uuid
+                  parent_code:
+                    type: string
+                  child_vocabulary_id:
+                    type: string
+                    format: uuid
+                  child_code:
                     type: string

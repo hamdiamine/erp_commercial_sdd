@@ -121,9 +121,96 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.GeneralParameterScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  type_valeur: 'type_valeur',
+  valeur_numerique: 'valeur_numerique',
+  valeur_string: 'valeur_string',
+  modifiable: 'modifiable',
+  description: 'description',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.VocabularyTypeScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  is_hierarchical: 'is_hierarchical',
+  is_system: 'is_system',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.VocabularyScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  type_vocabulaire_id: 'type_vocabulaire_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  ordre_affichage: 'ordre_affichage',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.VocabularyHierarchyScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  parent_vocabulaire_id: 'parent_vocabulaire_id',
+  child_vocabulaire_id: 'child_vocabulaire_id',
+  created_at: 'created_at',
+  created_by: 'created_by'
+};
+
+exports.Prisma.SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+};
+
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
+};
+exports.GeneralParameterValueType = exports.$Enums.GeneralParameterValueType = {
+  STRING: 'STRING',
+  INTEGER: 'INTEGER',
+  DECIMAL_MILLIMES: 'DECIMAL_MILLIMES',
+  PERCENT: 'PERCENT',
+  BOOLEAN: 'BOOLEAN'
+};
+
+exports.ActiveStatus = exports.$Enums.ActiveStatus = {
+  ACTIF: 'ACTIF',
+  INACTIF: 'INACTIF'
+};
 
 exports.Prisma.ModelName = {
-
+  GeneralParameter: 'GeneralParameter',
+  VocabularyType: 'VocabularyType',
+  Vocabulary: 'Vocabulary',
+  VocabularyHierarchy: 'VocabularyHierarchy'
 };
 
 /**

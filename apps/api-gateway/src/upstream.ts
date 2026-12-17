@@ -20,12 +20,14 @@ export interface UpstreamClient {
     correlationId: string
   ): Promise<CachedUserPermissions | null>;
   forwardToAuthService(req: UpstreamForwardRequest): Promise<UpstreamForwardResponse>;
+  forwardToCommercialService?(req: UpstreamForwardRequest): Promise<UpstreamForwardResponse>;
 }
 
 export class HttpUpstreamClient implements UpstreamClient {
   constructor(
     private readonly authServiceUrl: string,
-    private readonly internalApiSecret: string
+    private readonly internalApiSecret: string,
+    private readonly commercialServiceUrl = "http://localhost:3002"
   ) {}
 
   async fetchUserPermissions(
@@ -65,6 +67,17 @@ export class HttpUpstreamClient implements UpstreamClient {
   }
 
   async forwardToAuthService(req: UpstreamForwardRequest): Promise<UpstreamForwardResponse> {
+    return this.forwardToBaseUrl(this.authServiceUrl, req);
+  }
+
+  async forwardToCommercialService(req: UpstreamForwardRequest): Promise<UpstreamForwardResponse> {
+    return this.forwardToBaseUrl(this.commercialServiceUrl, req);
+  }
+
+  private async forwardToBaseUrl(
+    baseUrl: string,
+    req: UpstreamForwardRequest
+  ): Promise<UpstreamForwardResponse> {
     const init: RequestInit = {
       method: req.method,
       headers: req.headers
@@ -77,7 +90,7 @@ export class HttpUpstreamClient implements UpstreamClient {
       }
     }
 
-    const res = await fetch(`${this.authServiceUrl}${req.url}`, init);
+    const res = await fetch(`${baseUrl}${req.url}`, init);
     const body = await res.text();
 
     const responseHeaders: Record<string, string | string[]> = {};

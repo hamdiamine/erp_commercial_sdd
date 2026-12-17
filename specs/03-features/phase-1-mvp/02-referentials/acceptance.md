@@ -57,20 +57,39 @@ Feature: Paramétrage Métier & Référentiels Multi-Tenant (commercial-service 
     And sur l'écran "/referentials/parameters" de "apps/erp-web", aucun bouton de création ni de suppression n'est rendu dans le DOM
 
   # --------------------------------------------------------------------------
-  # 4. Vocabulaires — Seed idempotent des types & récursivité anti-cycle
+  # 4. Vocabulaires — Création indépendante & hiérarchie multi-niveaux par association
   # --------------------------------------------------------------------------
-  Scenario: Seed idempotent des types de vocabulaires, ajout de fils récursif et contrôle anti-cycle
+  Scenario: Seed idempotent, création indépendante par TypeVocabulaire et association multi-niveaux inter-types
     When le script de seed des types de vocabulaires est exécuté une seconde fois pour "Tenant A"
     Then aucun doublon n'est créé dans "ref_type_vocabulaire"
-    When "admin-a@alpha.tn" sélectionne le type "MARQUE" dans le dropdown de "/referentials/vocabularies"
-    Then le tableau affiche uniquement les vocabulaires rattachés au type "MARQUE"
-    And chaque ligne propose un bouton "Ajouter un fils"
-    When "admin-a@alpha.tn" crée un vocabulaire racine "CAT-ELEC" puis un fils "CAT-ELEC-PC" avec "parent_id = id(CAT-ELEC)"
-    Then la réponse a le statut HTTP 201 pour les deux créations
-    When "admin-a@alpha.tn" tente de modifier "CAT-ELEC" en posant "parent_id = id(CAT-ELEC-PC)"
+    Given deux types de vocabulaires illustratifs "CATEG" et "SCATEG" (ou tout autre couple de types) existent pour "Tenant A"
+    When "admin-a@alpha.tn" crée indépendamment "CAT1", "CAT2", "CAT3" dans "CATEG" et "CAT11", "CAT12", "CAT21", "CAT22" dans "SCATEG" sans renseigner de parent
+    Then la réponse a le statut HTTP 201 pour chaque création et aucun champ "parent_id" n'est requis
+    When "admin-a@alpha.tn" appelle POST "/api/referentials/vocabularies/{id_cat1}/children" avec '{"childIds": ["{id_cat11}", "{id_cat12}"]}'
+    Then la réponse a le statut HTTP 201
+    And "commercial-service" publie l'événement "commercial.referential.vocabulary_children_linked" sur "commercial.events"
+    When "admin-a@alpha.tn" appelle GET "/api/referentials/vocabularies/{id_cat1}/children"
+    Then la réponse a le statut HTTP 200 et retourne "CAT11" et "CAT12" avec leur TypeVocabulaire "SCATEG"
+    When "admin-a@alpha.tn" associe un vocabulaire existant "CAT111" comme fils de "CAT11" via POST "/api/referentials/vocabularies/{id_cat11}/children"
+    Then la réponse a le statut HTTP 201 (hiérarchie récursive multi-niveaux sans limite fixe de profondeur)
+    And sur l'écran "/referentials/vocabularies" de "apps/erp-web", chaque ligne propose le bouton "Gérer les fils / Hiérarchie" ouvrant un panneau dédié avec fil d'Ariane, navigation descendante vers les fils d'un fils et zone de sélection multi-choix de vocabulaires existants filtrée par TypeVocabulaire sans formulaire de recréation
+
+  Scenario: Dissociation non destructrice, rejet d'auto-référence, rejet de cycle multi-niveaux et isolation tenant_id
+    Given la chaîne hiérarchique "A -> B -> C" existe dans "ref_vocabulaire_hierarchie" pour "Tenant A" (avec "CAT1 -> CAT12" également associé)
+    When "admin-a@alpha.tn" appelle DELETE "/api/referentials/vocabularies/{id_cat1}/children/{id_cat12}"
+    Then la réponse a le statut HTTP 204
+    And le lien "(CAT1, CAT12)" est supprimé de "ref_vocabulaire_hierarchie"
+    And "commercial-service" publie l'événement "commercial.referential.vocabulary_child_unlinked" sur "commercial.events"
+    And GET "/api/referentials/vocabularies/{id_cat12}" retourne toujours HTTP 200 (le vocabulaire fils n'est pas supprimé)
+    When "admin-a@alpha.tn" tente d'associer "A" comme fils de "A" via POST "/api/referentials/vocabularies/{id_a}/children" avec '{"childIds": ["{id_a}"]}'
     Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-VOC-CYCLE"
-    When "admin-a@alpha.tn" tente de créer un vocabulaire du type "UNITE_MESURE" avec "parent_id = id(CAT-ELEC)" (de type "MARQUE")
-    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-VOC-TYPE-MISMATCH"
+    When "admin-a@alpha.tn" tente d'associer "A" comme fils de "C" via POST "/api/referentials/vocabularies/{id_c}/children" avec '{"childIds": ["{id_a}"]}'
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-VOC-CYCLE"
+    When "admin-a@alpha.tn" tente d'associer à nouveau "B" comme fils de "A"
+    Then la réponse a le statut HTTP 409 Conflict avec le code erreur "ERR-VOC-LINK-DUPLICATE"
+    Given un vocabulaire "VOC-B-1" existe dans "Tenant B"
+    When "admin-a@alpha.tn" tente d'associer "VOC-B-1" comme fils de "A" ou appelle GET "/api/referentials/vocabularies/{id_voc_b_1}/children"
+    Then la réponse a le statut HTTP 404 Not Found sans fuite d'existence inter-tenants
 
   # --------------------------------------------------------------------------
   # 5. Secteurs / Zones — TreeView, anti-cycle, immuabilité code & désactivation

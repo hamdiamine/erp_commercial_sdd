@@ -7,7 +7,9 @@
     "@prisma/client": "^6.5.0",
     "@repo/domain": "workspace:*",
     "@repo/events": "workspace:*",
-    "fastify": "^5.2.1"
+    "fastify": "^5.2.1",
+    "kafkajs": "^2.2.4",
+    "zod": "^4.6.7"
   },
   "devDependencies": {
     "prisma": "^6.5.0"
@@ -17,7 +19,9 @@
     "build": "tsc -p tsconfig.json",
     "start": "node dist/server.js",
     "typecheck": "tsc -p tsconfig.json --noEmit",
-    "test": "vitest run --passWithNoTests",
-    "prisma:generate": "prisma generate"
+    "lint": "eslint .",
+    "test": "vitest run",
+    "prisma:generate": "prisma generate",
+    "prisma:seed": "tsx prisma/seed.ts"
   }
 }

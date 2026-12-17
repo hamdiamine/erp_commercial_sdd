@@ -8,6 +8,8 @@
     "companySettings": "Paramètres Société",
     "users": "Utilisateurs",
     "roles": "Rôles & Permissions",
+    "generalParameters": "Paramètres Généraux",
+    "vocabularies": "Vocabulaires",
     "settingsSection": "Administration",
     "toggleSidebar": "Réduire ou agrandir la barre latérale",
     "openMenu": "Ouvrir le menu de navigation",

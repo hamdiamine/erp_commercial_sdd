@@ -3,106 +3,207 @@ export type RouteAccess =
   | { kind: "authenticated" }
   | { kind: "permissions"; anyOf: readonly string[] };
 
+export type UpstreamTarget = "auth" | "commercial";
+
+export interface ResolvedRoute {
+  access: RouteAccess;
+  target: UpstreamTarget;
+}
+
 interface RouteRule {
   method: string;
   pattern: RegExp;
   access: RouteAccess;
+  target: UpstreamTarget;
 }
 
 const UUID_SEG = "[0-9a-fA-F-]{36}";
 
 const ROUTE_RULES: readonly RouteRule[] = [
   // Public auth endpoints
-  { method: "POST", pattern: /^\/api\/auth\/login$/, access: { kind: "public" } },
-  { method: "POST", pattern: /^\/api\/auth\/refresh$/, access: { kind: "public" } },
-  { method: "POST", pattern: /^\/api\/auth\/logout$/, access: { kind: "public" } },
+  { method: "POST", pattern: /^\/api\/auth\/login$/, access: { kind: "public" }, target: "auth" },
+  { method: "POST", pattern: /^\/api\/auth\/refresh$/, access: { kind: "public" }, target: "auth" },
+  { method: "POST", pattern: /^\/api\/auth\/logout$/, access: { kind: "public" }, target: "auth" },
 
   // Authenticated-only (no specific RBAC permission required)
-  { method: "GET", pattern: /^\/api\/auth\/me$/, access: { kind: "authenticated" } },
-  { method: "GET", pattern: /^\/api\/tenants\/current$/, access: { kind: "authenticated" } },
-  { method: "GET", pattern: /^\/api\/fiscal-years$/, access: { kind: "authenticated" } },
+  { method: "GET", pattern: /^\/api\/auth\/me$/, access: { kind: "authenticated" }, target: "auth" },
+  { method: "GET", pattern: /^\/api\/tenants\/current$/, access: { kind: "authenticated" }, target: "auth" },
+  { method: "GET", pattern: /^\/api\/fiscal-years$/, access: { kind: "authenticated" }, target: "auth" },
 
   // Tenant & Fiscal Years
   {
     method: "PATCH",
     pattern: /^\/api\/tenants\/current$/,
-    access: { kind: "permissions", anyOf: ["tenant:settings"] }
+    access: { kind: "permissions", anyOf: ["tenant:settings"] },
+    target: "auth"
   },
   {
     method: "POST",
     pattern: /^\/api\/fiscal-years$/,
-    access: { kind: "permissions", anyOf: ["fiscal_years:manage"] }
+    access: { kind: "permissions", anyOf: ["fiscal_years:manage"] },
+    target: "auth"
   },
 
   // Users
   {
     method: "GET",
     pattern: /^\/api\/users$/,
-    access: { kind: "permissions", anyOf: ["users:manage"] }
+    access: { kind: "permissions", anyOf: ["users:manage"] },
+    target: "auth"
   },
   {
     method: "POST",
     pattern: /^\/api\/users$/,
-    access: { kind: "permissions", anyOf: ["users:manage"] }
+    access: { kind: "permissions", anyOf: ["users:manage"] },
+    target: "auth"
   },
   {
     method: "PATCH",
     pattern: new RegExp(`^/api/users/${UUID_SEG}$`),
-    access: { kind: "permissions", anyOf: ["users:manage"] }
+    access: { kind: "permissions", anyOf: ["users:manage"] },
+    target: "auth"
   },
   {
     method: "PUT",
     pattern: new RegExp(`^/api/users/${UUID_SEG}/roles$`),
-    access: { kind: "permissions", anyOf: ["users:manage"] }
+    access: { kind: "permissions", anyOf: ["users:manage"] },
+    target: "auth"
   },
 
   // Permissions catalog
   {
     method: "GET",
     pattern: /^\/api\/permissions$/,
-    access: { kind: "permissions", anyOf: ["roles:manage"] }
+    access: { kind: "permissions", anyOf: ["roles:manage"] },
+    target: "auth"
   },
 
   // Roles
   {
     method: "GET",
     pattern: /^\/api\/roles$/,
-    access: { kind: "permissions", anyOf: ["roles:manage", "users:manage"] }
+    access: { kind: "permissions", anyOf: ["roles:manage", "users:manage"] },
+    target: "auth"
   },
   {
     method: "POST",
     pattern: /^\/api\/roles$/,
-    access: { kind: "permissions", anyOf: ["roles:manage"] }
+    access: { kind: "permissions", anyOf: ["roles:manage"] },
+    target: "auth"
   },
   {
     method: "GET",
     pattern: new RegExp(`^/api/roles/${UUID_SEG}$`),
-    access: { kind: "permissions", anyOf: ["roles:manage", "users:manage"] }
+    access: { kind: "permissions", anyOf: ["roles:manage", "users:manage"] },
+    target: "auth"
   },
   {
     method: "PATCH",
     pattern: new RegExp(`^/api/roles/${UUID_SEG}$`),
-    access: { kind: "permissions", anyOf: ["roles:manage"] }
+    access: { kind: "permissions", anyOf: ["roles:manage"] },
+    target: "auth"
   },
   {
     method: "PUT",
     pattern: new RegExp(`^/api/roles/${UUID_SEG}/permissions$`),
-    access: { kind: "permissions", anyOf: ["roles:manage"] }
+    access: { kind: "permissions", anyOf: ["roles:manage"] },
+    target: "auth"
   },
   {
     method: "DELETE",
     pattern: new RegExp(`^/api/roles/${UUID_SEG}$`),
-    access: { kind: "permissions", anyOf: ["roles:manage"] }
+    access: { kind: "permissions", anyOf: ["roles:manage"] },
+    target: "auth"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Referentials Lot 1 (Parameters & Vocabularies)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/parameters$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "parameters:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/parameters/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "parameters:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/parameters/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["parameters:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/vocabulary-types$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "vocabularies:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/vocabularies$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "vocabularies:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/vocabularies/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "vocabularies:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/vocabularies/${UUID_SEG}/children$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "vocabularies:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/vocabularies$/,
+    access: { kind: "permissions", anyOf: ["vocabularies:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/referentials/vocabularies/${UUID_SEG}/children$`),
+    access: { kind: "permissions", anyOf: ["vocabularies:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/vocabularies/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["vocabularies:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/vocabularies/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["vocabularies:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "DELETE",
+    pattern: new RegExp(`^/api/referentials/vocabularies/${UUID_SEG}/children/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["vocabularies:manage"] },
+    target: "commercial"
   }
 ];
 
-export function resolveRouteAccess(method: string, rawUrl: string): RouteAccess | null {
+export function resolveRoute(method: string, rawUrl: string): ResolvedRoute | null {
   const path = rawUrl.split("?")[0] ?? rawUrl;
   const upperMethod = method.toUpperCase();
   for (const rule of ROUTE_RULES) {
     if (rule.method === upperMethod && rule.pattern.test(path)) {
-      return rule.access;
+      return { access: rule.access, target: rule.target };
     }
   }
   return null;
+}
+
+export function resolveRouteAccess(method: string, rawUrl: string): RouteAccess | null {
+  return resolveRoute(method, rawUrl)?.access ?? null;
 }

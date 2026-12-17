@@ -18,6 +18,14 @@
     "SYSTEM_ROLE_PROTECTED": "Le rôle Administrateur système est protégé et ne peut être modifié ainsi.",
     "SELF_DEACTIVATION_FORBIDDEN": "Vous ne pouvez pas désactiver votre propre compte.",
     "LAST_ADMIN_PROTECTED": "Impossible de désactiver ou retirer le dernier administrateur actif.",
+    "VALIDATION_ERROR": "Les données saisies sont invalides. Vérifiez les champs du formulaire.",
+    "ERR-PARAM-IMMUTABLE": "Ce paramètre général est verrouillé et ne peut pas être modifié.",
+    "ERR-CONCURRENCY-CONFLICT": "Cet enregistrement a été modifié par un autre utilisateur. Rechargez et réessayez.",
+    "ERR-VOC-DUPLICATE": "Ce code existe déjà pour ce type de vocabulaire.",
+    "ERR-VOC-CYCLE": "Référence circulaire détectée : impossible d'associer un vocabulaire à lui-même ou à l'un de ses ancêtres.",
+    "ERR-VOC-LINK-DUPLICATE": "Un ou plusieurs vocabulaires sélectionnés sont déjà associés comme fils de cet élément.",
+    "ERR-VOC-HAS-ACTIVE-CHILDREN": "Impossible de désactiver cet élément car il possède encore des fils actifs associés.",
+    "ERR-TREE-MAX-DEPTH": "La profondeur maximale de hiérarchie (10 niveaux) est dépassée.",
     "NETWORK": "Impossible de joindre le serveur. Vérifiez votre connexion.",
     "UNKNOWN": "Une erreur inattendue s'est produite."
   }

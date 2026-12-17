@@ -6,10 +6,12 @@ import {
   CalendarRange,
   ChevronLeft,
   ChevronRight,
+  FolderTree,
   Home,
   LogOut,
   Menu,
   ShieldCheck,
+  SlidersHorizontal,
   User as UserIcon,
   Users
 } from "lucide-react";
@@ -63,6 +65,18 @@ const NAV_ITEMS: readonly NavItem[] = [
     labelKey: "nav.roles",
     icon: ShieldCheck,
     permission: "roles:manage"
+  },
+  {
+    to: "/referentials/parameters",
+    labelKey: "nav.generalParameters",
+    icon: SlidersHorizontal,
+    anyOf: ["referentials:read", "parameters:manage"]
+  },
+  {
+    to: "/referentials/vocabularies",
+    labelKey: "nav.vocabularies",
+    icon: FolderTree,
+    anyOf: ["referentials:read", "vocabularies:manage"]
   }
 ];
 

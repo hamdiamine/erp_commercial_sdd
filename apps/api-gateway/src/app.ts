@@ -10,7 +10,7 @@ import {
   type CachedUserPermissions,
   type RbacCache
 } from "./rbac-cache.js";
-import { resolveRouteAccess } from "./route-policy.js";
+import { resolveRoute } from "./route-policy.js";
 import { HttpUpstreamClient, type UpstreamClient } from "./upstream.js";
 
 export const SERVICE_NAME = "api-gateway" as const;
@@ -51,7 +51,12 @@ export function buildApp(deps: GatewayAppDeps = {}): FastifyInstance {
   const config = deps.config ?? loadGatewayConfig();
   const rbacCache = deps.rbacCache ?? new InMemoryRbacCache();
   const upstream =
-    deps.upstream ?? new HttpUpstreamClient(config.authServiceUrl, config.internalApiSecret);
+    deps.upstream ??
+    new HttpUpstreamClient(
+      config.authServiceUrl,
+      config.internalApiSecret,
+      config.commercialServiceUrl
+    );
 
   const app = Fastify({
     logger: false
@@ -91,11 +96,12 @@ export function buildApp(deps: GatewayAppDeps = {}): FastifyInstance {
       const correlationId =
         incomingCorr && UUID_REGEX.test(incomingCorr) ? incomingCorr : crypto.randomUUID();
 
-      const access = resolveRouteAccess(request.method, request.url);
-      if (!access) {
+      const resolved = resolveRoute(request.method, request.url);
+      if (!resolved) {
         const err = sendError(404, "NOT_FOUND", "Route not found", correlationId);
         return reply.status(err.statusCode).send(err.payload);
       }
+      const { access, target } = resolved;
 
       let tenantId: string | undefined;
       let userId: string | undefined;
@@ -160,12 +166,17 @@ export function buildApp(deps: GatewayAppDeps = {}): FastifyInstance {
         forwardHeaders["x-user-id"] = userId;
       }
 
-      const upstreamRes = await upstream.forwardToAuthService({
+      const forwardReq = {
         method: request.method,
         url: request.url,
         headers: forwardHeaders,
         body: request.body
-      });
+      };
+
+      const upstreamRes =
+        target === "commercial" && upstream.forwardToCommercialService
+          ? await upstream.forwardToCommercialService(forwardReq)
+          : await upstream.forwardToAuthService(forwardReq);
 
       reply.header("x-correlation-id", correlationId);
       for (const [headerName, headerValue] of Object.entries(upstreamRes.headers)) {

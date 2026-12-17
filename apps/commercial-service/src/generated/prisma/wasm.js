@@ -93,9 +93,96 @@ exports.Prisma.TransactionIsolationLevel = makeStrictEnum({
   Serializable: 'Serializable'
 });
 
+exports.Prisma.GeneralParameterScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  type_valeur: 'type_valeur',
+  valeur_numerique: 'valeur_numerique',
+  valeur_string: 'valeur_string',
+  modifiable: 'modifiable',
+  description: 'description',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.VocabularyTypeScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  is_hierarchical: 'is_hierarchical',
+  is_system: 'is_system',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.VocabularyScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  type_vocabulaire_id: 'type_vocabulaire_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  ordre_affichage: 'ordre_affichage',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.VocabularyHierarchyScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  parent_vocabulaire_id: 'parent_vocabulaire_id',
+  child_vocabulaire_id: 'child_vocabulaire_id',
+  created_at: 'created_at',
+  created_by: 'created_by'
+};
+
+exports.Prisma.SortOrder = {
+  asc: 'asc',
+  desc: 'desc'
+};
+
+exports.Prisma.QueryMode = {
+  default: 'default',
+  insensitive: 'insensitive'
+};
+
+exports.Prisma.NullsOrder = {
+  first: 'first',
+  last: 'last'
+};
+exports.ActiveStatus = exports.$Enums.ActiveStatus = {
+  ACTIF: 'ACTIF',
+  INACTIF: 'INACTIF'
+};
+
+exports.GeneralParameterValueType = exports.$Enums.GeneralParameterValueType = {
+  STRING: 'STRING',
+  INTEGER: 'INTEGER',
+  DECIMAL_MILLIMES: 'DECIMAL_MILLIMES',
+  PERCENT: 'PERCENT',
+  BOOLEAN: 'BOOLEAN'
+};
 
 exports.Prisma.ModelName = {
-
+  GeneralParameter: 'GeneralParameter',
+  VocabularyType: 'VocabularyType',
+  Vocabulary: 'Vocabulary',
+  VocabularyHierarchy: 'VocabularyHierarchy'
 };
 /**
  * Create the Client
@@ -144,13 +231,13 @@ const config = {
       }
     }
   },
-  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"COMMERCIAL_DATABASE_URL\")\n}\n",
-  "inlineSchemaHash": "8258a58a362bb7d8d1525d3c2c8fd894d5c59c93e3288356b77c45c9b5833cde",
+  "inlineSchema": "generator client {\n  provider = \"prisma-client-js\"\n  output   = \"../src/generated/prisma\"\n}\n\ndatasource db {\n  provider = \"postgresql\"\n  url      = env(\"COMMERCIAL_DATABASE_URL\")\n}\n\nenum ActiveStatus {\n  ACTIF\n  INACTIF\n}\n\nenum GeneralParameterValueType {\n  STRING\n  INTEGER\n  DECIMAL_MILLIMES\n  PERCENT\n  BOOLEAN\n}\n\nmodel GeneralParameter {\n  id               String                    @id @default(uuid()) @db.Uuid\n  tenant_id        String                    @db.Uuid\n  code             String                    @db.VarChar(60)\n  libelle_fr       String                    @db.VarChar(150)\n  libelle_ar       String?                   @db.VarChar(150)\n  type_valeur      GeneralParameterValueType\n  valeur_numerique Decimal?                  @db.Decimal(18, 3)\n  valeur_string    String?                   @db.VarChar(500)\n  modifiable       Boolean                   @default(true)\n  description      String?                   @db.Text\n  created_at       DateTime                  @default(now()) @db.Timestamptz(6)\n  created_by       String                    @db.Uuid\n  updated_at       DateTime                  @updatedAt @db.Timestamptz(6)\n  updated_by       String                    @db.Uuid\n  version_lock     Int                       @default(1)\n\n  @@unique([tenant_id, code])\n  @@index([tenant_id])\n  @@map(\"ref_parametre_general\")\n}\n\nmodel VocabularyType {\n  id              String   @id @default(uuid()) @db.Uuid\n  tenant_id       String   @db.Uuid\n  code            String   @db.VarChar(40)\n  libelle_fr      String   @db.VarChar(120)\n  libelle_ar      String?  @db.VarChar(120)\n  is_hierarchical Boolean  @default(true)\n  is_system       Boolean  @default(true)\n  created_at      DateTime @default(now()) @db.Timestamptz(6)\n  created_by      String   @db.Uuid\n  updated_at      DateTime @updatedAt @db.Timestamptz(6)\n  updated_by      String   @db.Uuid\n  version_lock    Int      @default(1)\n\n  vocabularies Vocabulary[]\n\n  @@unique([tenant_id, code])\n  @@index([tenant_id])\n  @@map(\"ref_type_vocabulaire\")\n}\n\nmodel Vocabulary {\n  id                  String       @id @default(uuid()) @db.Uuid\n  tenant_id           String       @db.Uuid\n  type_vocabulaire_id String       @db.Uuid\n  code                String       @db.VarChar(40)\n  libelle_fr          String       @db.VarChar(150)\n  libelle_ar          String?      @db.VarChar(150)\n  ordre_affichage     Int          @default(0)\n  statut              ActiveStatus @default(ACTIF)\n  created_at          DateTime     @default(now()) @db.Timestamptz(6)\n  created_by          String       @db.Uuid\n  updated_at          DateTime     @updatedAt @db.Timestamptz(6)\n  updated_by          String       @db.Uuid\n  version_lock        Int          @default(1)\n\n  vocabulary_type VocabularyType        @relation(fields: [type_vocabulaire_id], references: [id], onDelete: Restrict)\n  child_links     VocabularyHierarchy[] @relation(\"VocabularyParentLinks\")\n  parent_links    VocabularyHierarchy[] @relation(\"VocabularyChildLinks\")\n\n  @@unique([tenant_id, type_vocabulaire_id, code])\n  @@index([tenant_id, type_vocabulaire_id])\n  @@map(\"ref_vocabulaire\")\n}\n\nmodel VocabularyHierarchy {\n  id                    String   @id @default(uuid()) @db.Uuid\n  tenant_id             String   @db.Uuid\n  parent_vocabulaire_id String   @db.Uuid\n  child_vocabulaire_id  String   @db.Uuid\n  created_at            DateTime @default(now()) @db.Timestamptz(6)\n  created_by            String   @db.Uuid\n\n  parent Vocabulary @relation(\"VocabularyParentLinks\", fields: [parent_vocabulaire_id], references: [id], onDelete: Restrict)\n  child  Vocabulary @relation(\"VocabularyChildLinks\", fields: [child_vocabulaire_id], references: [id], onDelete: Restrict)\n\n  @@unique([tenant_id, parent_vocabulaire_id, child_vocabulaire_id])\n  @@index([tenant_id, parent_vocabulaire_id])\n  @@index([tenant_id, child_vocabulaire_id])\n  @@map(\"ref_vocabulaire_hierarchie\")\n}\n",
+  "inlineSchemaHash": "7710c9406196c40f83adabcfbe6ba4d4f0b643dfc63fa78a3fcf556d026f1946",
   "copyEngine": true
 }
 config.dirname = '/'
 
-config.runtimeDataModel = JSON.parse("{\"models\":{},\"enums\":{},\"types\":{}}")
+config.runtimeDataModel = JSON.parse("{\"models\":{\"GeneralParameter\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tenant_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"code\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"libelle_fr\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"libelle_ar\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type_valeur\",\"kind\":\"enum\",\"type\":\"GeneralParameterValueType\"},{\"name\":\"valeur_numerique\",\"kind\":\"scalar\",\"type\":\"Decimal\"},{\"name\":\"valeur_string\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"modifiable\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"description\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"created_by\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"updated_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updated_by\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"version_lock\",\"kind\":\"scalar\",\"type\":\"Int\"}],\"dbName\":\"ref_parametre_general\"},\"VocabularyType\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tenant_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"code\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"libelle_fr\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"libelle_ar\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"is_hierarchical\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"is_system\",\"kind\":\"scalar\",\"type\":\"Boolean\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"created_by\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"updated_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updated_by\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"version_lock\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"vocabularies\",\"kind\":\"object\",\"type\":\"Vocabulary\",\"relationName\":\"VocabularyToVocabularyType\"}],\"dbName\":\"ref_type_vocabulaire\"},\"Vocabulary\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tenant_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"type_vocabulaire_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"code\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"libelle_fr\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"libelle_ar\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"ordre_affichage\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"statut\",\"kind\":\"enum\",\"type\":\"ActiveStatus\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"created_by\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"updated_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"updated_by\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"version_lock\",\"kind\":\"scalar\",\"type\":\"Int\"},{\"name\":\"vocabulary_type\",\"kind\":\"object\",\"type\":\"VocabularyType\",\"relationName\":\"VocabularyToVocabularyType\"},{\"name\":\"child_links\",\"kind\":\"object\",\"type\":\"VocabularyHierarchy\",\"relationName\":\"VocabularyParentLinks\"},{\"name\":\"parent_links\",\"kind\":\"object\",\"type\":\"VocabularyHierarchy\",\"relationName\":\"VocabularyChildLinks\"}],\"dbName\":\"ref_vocabulaire\"},\"VocabularyHierarchy\":{\"fields\":[{\"name\":\"id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"tenant_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"parent_vocabulaire_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"child_vocabulaire_id\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"created_at\",\"kind\":\"scalar\",\"type\":\"DateTime\"},{\"name\":\"created_by\",\"kind\":\"scalar\",\"type\":\"String\"},{\"name\":\"parent\",\"kind\":\"object\",\"type\":\"Vocabulary\",\"relationName\":\"VocabularyParentLinks\"},{\"name\":\"child\",\"kind\":\"object\",\"type\":\"Vocabulary\",\"relationName\":\"VocabularyChildLinks\"}],\"dbName\":\"ref_vocabulaire_hierarchie\"}},\"enums\":{},\"types\":{}}")
 defineDmmfProperty(exports.Prisma, config.runtimeDataModel)
 config.engineWasm = {
   getRuntime: async () => require('./query_engine_bg.js'),
