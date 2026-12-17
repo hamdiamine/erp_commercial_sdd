@@ -89,8 +89,28 @@ Direction artistique : **Clean Modern SaaS** — neutres Slate froids pour le co
 
 - **Haute densité maîtrisée :** Grille d'espacement stricte `4px`/`8px` maximisant la densité d'information utile sans surcharge visuelle.
 - **Layout App Shell :**
-  - **Sidebar rétractable :** Navigation filtrée dynamiquement via `<Can permission="...">` (issue de `usePermissions()`).
+  - **Sidebar rétractable :** Navigation hiérarchique avec groupes accordéons dépliables filtrés dynamiquement via `<Can permission="..." / anyOf={[...]}>` (issu de `usePermissions()`).
   - **Topbar fixe :** Fil d'Ariane (breadcrumb), sélecteur d'exercice fiscal actif, sélecteur de langue (`FR`/`AR`), bascule de thème (`Light`/`Dark`/`System`) et menu profil utilisateur.
+
+### 4.1 Arborescence de Navigation de la Sidebar (`apps/erp-web`)
+
+La sidebar du Back-Office ERP structure les écrans d'administration et de paramétrage en menus parents accordéons dépliables :
+
+| Niveau / Groupe | Libellé FR | Libellé AR | Sous-éléments & Routes canoniques | Condition d'affichage RBAC |
+| :--- | :--- | :--- | :--- | :--- |
+| **Racine** | Accueil | الرئيسية | Tableau de bord (`/`) | Utilisateur authentifié |
+| **Menu parent (accordéon)** | **Sécurité** | **الأمان** | • **Paramètres Société** (`/settings/company`)<br>• **Utilisateurs** (`/settings/users`)<br>• **Rôles & Permissions** (`/settings/roles`) | Affiché uniquement si l'utilisateur possède au moins une permission parmi `tenant:settings`, `fiscal_years:manage`, `users:manage`, `roles:manage` |
+| **Menu parent (accordéon)** | **Paramétrage** | **الإعدادات** | • **Paramètres Généraux** (`/referentials/parameters`)<br>• **Vocabulaires** (`/referentials/vocabularies`)<br>• *Lots suivants prêts à accueillir :* Secteurs/Zones (`/referentials/sectors`), Catalogue Articles (`/referentials/catalog`), Catégories Clients (`/referentials/customer-categories`), Clients (`/referentials/customers`), Fiches Tarifs (`/referentials/price-lists`), Modalités de paiement (`/referentials/payment-terms`), Motifs/Relances (`/referentials/reasons-dunning`), Formules de pénalité (`/referentials/penalty-formulas`) | Affiché uniquement si l'utilisateur possède au moins une permission donnant accès à l'un de ses sous-éléments actifs (`referentials:read` ou une permission `*:manage` du module `REFERENTIALS`) |
+
+#### Règles RBAC, UX, RTL & Thème des Menus Parents
+- **Visibilité conditionnelle stricte :** Un menu parent (**Sécurité** ou **Paramétrage**) n'est rendu dans le DOM que si l'utilisateur dispose d'au moins une permission donnant accès à l'un de ses sous-éléments. Si aucun sous-élément n'est autorisé, le groupe parent est totalement absent du DOM. Chaque sous-élément reste individuellement filtré par sa propre permission via `<Can>`.
+- **Ouverture automatique (Deep-link) & état actif :** Si l'utilisateur accède directement à une URL enfant (ex. `/referentials/vocabularies` ou `/settings/users`), le menu parent correspondant s'ouvre automatiquement au montage/changement de route, le groupe parent reflète un état actif subtil et l'entrée enfant active est mise en surbrillance (`aria-current="page"`, `bg-primary/10 text-primary`).
+- **Mode rétracté (`collapsed`) & Mobile (`Sheet`) :** Sur desktop en mode rétracté (`w-16`), la navigation reste utilisable sans perte d'accès (dépliage de la sidebar ou menu contextuel d'accès rapide sur clic d'un groupe parent). Sur mobile, la même arborescence accordéon est rendue à l'identique dans le tiroir `Sheet` (`side="start"`).
+- **Conformité RTL (`dir="rtl"`) :**
+  - Les chevrons/icônes d'ouverture de groupe respectent le sens de lecture (`rtl:rotate-180` pour un chevron fermé latéral, ou rotation cohérente vers le bas à l'ouverture).
+  - L'alignement des libellés et l'indentation hiérarchique des sous-éléments utilisent exclusivement les propriétés logiques Tailwind (`ps-*`, `ms-*`, `pe-*`, `me-*`, `text-start`, `border-s`).
+- **Conformité Dark / Light mode :** Utilisation exclusive des tokens sémantiques du Design System (`bg-card`, `bg-muted`, `bg-primary/10`, `text-foreground`, `text-muted-foreground`, `text-primary`, `border-border`) garantissant le contraste WCAG AA dans les deux thèmes.
+- **Accessibilité (A11y) :** Chaque déclencheur de menu parent est un `<button type="button">` portant `aria-expanded` et `aria-controls`, navigable intégralement au clavier (`Tab`, `Enter`, `Space`).
 - **Productivité de saisie commerciale :**
   - Formulaires Devis / BL / Facture / Avoir optimisés au clavier (ajout/duplication rapide de lignes).
   - Calcul instantané et récapitulatif en temps réel des totaux (`Net HT`, `FODEC`, `Base TVA`, `TVA par taux`, `Timbre Fiscal`, `Total TTC`, `Montant en lettres`) délégué exclusivement à `@repo/domain`.

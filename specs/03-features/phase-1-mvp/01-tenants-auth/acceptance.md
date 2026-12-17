@@ -79,7 +79,7 @@ Feature: Socle Multi-Tenant, Authentification JWT/Refresh, RBAC temps réel et A
     When "admin-a@alpha.tn" assigne le rôle "Facturation uniquement" à "user-a@alpha.tn" via PUT "/api/users/{id_user_a}/roles"
     And "user-a@alpha.tn" se connecte sur "apps/erp-web"
     Then GET "/api/auth/me" retourne exactement les permissions ["menu:sales", "invoice:create"]
-    And dans le Front ERP, seuls le menu Ventes et le bouton de création de facture sont rendus (les menus Utilisateurs, Rôles et Paramètres Société sont absents du DOM)
+    And dans le Front ERP, seuls le menu Ventes et le bouton de création de facture sont rendus (le menu parent "Sécurité" ainsi que ses sous-éléments Paramètres Société, Utilisateurs et Rôles & Permissions sont absents du DOM)
     When "user-a@alpha.tn" tente un appel direct PATCH "/api/tenants/current" ou GET "/api/users"
     Then "api-gateway" bloque la requête avec le statut HTTP 403 Forbidden
 
@@ -116,8 +116,12 @@ Feature: Socle Multi-Tenant, Authentification JWT/Refresh, RBAC temps réel et A
     Given "user-a@alpha.tn" (sans permission "users:manage") se connecte via la page "/login"
     Then "apps/erp-web" charge "GET /api/auth/me" via TanStack React Query sans stocker les permissions dans "localStorage"
     And l'entrée de menu "Utilisateurs" et le bouton de création d'utilisateur ne sont pas rendus dans le DOM
+    And si l'utilisateur ne dispose d'aucune permission de sécurité ("tenant:settings", "fiscal_years:manage", "users:manage", "roles:manage"), le menu parent "Sécurité" (AR : "الأمان") est totalement absent du DOM
+    When un utilisateur autorisé ("admin-a@alpha.tn") navigue directement vers l'URL "/settings/users"
+    Then le menu parent "Sécurité" s'ouvre automatiquement dans la sidebar et l'élément "Utilisateurs" est actif ("aria-current='page'")
     When l'utilisateur bascule la langue sur "Arabe (ar)" dans la Topbar
     Then la balise "<html>" porte les attributs 'lang="ar"' et 'dir="rtl"'
+    And le menu parent "Sécurité" affiche le libellé "الأمان" avec un chevron et une indentation logique conformes au RTL
     And les champs structurés (MF, RIB) restent encapsulés avec 'dir="ltr"' et "tabular-nums"
     When l'utilisateur active le thème "Sombre" dans la Topbar
     Then la balise "<html>" porte la classe "dark"

@@ -5,6 +5,10 @@
   },
   "nav": {
     "home": "Tableau de bord",
+    "groups": {
+      "security": "Sécurité",
+      "settings": "Paramétrage"
+    },
     "companySettings": "Paramètres Société",
     "users": "Utilisateurs",
     "roles": "Rôles & Permissions",

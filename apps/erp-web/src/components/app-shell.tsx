@@ -2,18 +2,13 @@ import * as React from "react";
 import { Link, Outlet, useLocation, useNavigate } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
-  Building2,
   CalendarRange,
+  ChevronDown,
   ChevronLeft,
   ChevronRight,
-  FolderTree,
-  Home,
   LogOut,
   Menu,
-  ShieldCheck,
-  SlidersHorizontal,
-  User as UserIcon,
-  Users
+  User as UserIcon
 } from "lucide-react";
 import {
   Badge,
@@ -33,104 +28,236 @@ import {
   SheetTrigger,
   cn
 } from "@repo/ui";
-import { Can } from "../features/auth/can.js";
 import { useLogoutMutation, usePermissions } from "../features/auth/use-permissions.js";
 import { useFiscalYearsQuery } from "../features/company/hooks.js";
 import { LanguageThemeControls } from "./language-theme-controls.js";
+import {
+  SIDEBAR_NAV_ENTRIES,
+  filterNavEntriesByPermissions,
+  findActiveNavContext,
+  isNavItemActive,
+  type NavEntry,
+  type NavGroupItem,
+  type NavLeafItem
+} from "./sidebar-nav.js";
 
-interface NavItem {
-  to: string;
-  labelKey: string;
-  icon: React.ComponentType<{ className?: string }>;
-  permission?: string;
-  anyOf?: readonly string[];
-}
-
-const NAV_ITEMS: readonly NavItem[] = [
-  { to: "/", labelKey: "nav.home", icon: Home },
-  {
-    to: "/settings/company",
-    labelKey: "nav.companySettings",
-    icon: Building2,
-    anyOf: ["tenant:settings", "fiscal_years:manage"]
-  },
-  {
-    to: "/settings/users",
-    labelKey: "nav.users",
-    icon: Users,
-    permission: "users:manage"
-  },
-  {
-    to: "/settings/roles",
-    labelKey: "nav.roles",
-    icon: ShieldCheck,
-    permission: "roles:manage"
-  },
-  {
-    to: "/referentials/parameters",
-    labelKey: "nav.generalParameters",
-    icon: SlidersHorizontal,
-    anyOf: ["referentials:read", "parameters:manage"]
-  },
-  {
-    to: "/referentials/vocabularies",
-    labelKey: "nav.vocabularies",
-    icon: FolderTree,
-    anyOf: ["referentials:read", "vocabularies:manage"]
-  }
-];
-
-function SidebarNav({
+function SidebarLeafLink({
+  item,
+  active,
   collapsed,
+  isChild,
   onNavigate
 }: {
+  item: NavLeafItem;
+  active: boolean;
   collapsed: boolean;
+  isChild?: boolean;
+  onNavigate?: () => void;
+}) {
+  const { t } = useTranslation("common");
+  const Icon = item.icon;
+  const label = t(item.labelKey);
+
+  return (
+    <Link
+      to={item.to}
+      {...(onNavigate ? { onClick: onNavigate } : {})}
+      aria-current={active ? "page" : undefined}
+      title={collapsed ? label : undefined}
+      aria-label={collapsed ? label : undefined}
+      className={cn(
+        "flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+        active
+          ? "bg-primary/10 text-primary"
+          : "text-muted-foreground hover:bg-muted hover:text-foreground",
+        isChild && "py-1.5 text-sm",
+        collapsed && "justify-center px-0"
+      )}
+    >
+      <Icon className="h-4 w-4 shrink-0" />
+      {!collapsed && <span className="truncate text-start">{label}</span>}
+    </Link>
+  );
+}
+
+function SidebarCollapsedGroup({
+  group,
+  pathname,
+  onNavigate
+}: {
+  group: NavGroupItem;
+  pathname: string;
+  onNavigate?: () => void;
+}) {
+  const { t } = useTranslation("common");
+  const navigate = useNavigate();
+  const Icon = group.icon;
+  const groupLabel = t(group.labelKey);
+  const hasActiveChild = group.children.some((child) => isNavItemActive(child.to, pathname));
+
+  return (
+    <DropdownMenu>
+      <DropdownMenuTrigger asChild>
+        <button
+          type="button"
+          title={groupLabel}
+          aria-label={groupLabel}
+          className={cn(
+            "flex w-full items-center justify-center rounded-md px-0 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+            hasActiveChild
+              ? "bg-primary/10 text-primary"
+              : "text-muted-foreground hover:bg-muted hover:text-foreground"
+          )}
+        >
+          <Icon className="h-4 w-4 shrink-0" />
+        </button>
+      </DropdownMenuTrigger>
+      <DropdownMenuContent align="start" sideOffset={8} className="w-56">
+        <DropdownMenuLabel className="text-start text-xs font-semibold text-muted-foreground">
+          {groupLabel}
+        </DropdownMenuLabel>
+        <DropdownMenuSeparator />
+        {group.children.map((child) => {
+          const ChildIcon = child.icon;
+          const active = isNavItemActive(child.to, pathname);
+          return (
+            <DropdownMenuItem
+              key={child.to}
+              onSelect={() => {
+                navigate(child.to);
+                onNavigate?.();
+              }}
+              className={cn(
+                "flex items-center gap-2 text-start",
+                active && "bg-primary/10 font-medium text-primary focus:bg-primary/15 focus:text-primary"
+              )}
+            >
+              <ChildIcon className="h-4 w-4 shrink-0" />
+              <span className="truncate">{t(child.labelKey)}</span>
+            </DropdownMenuItem>
+          );
+        })}
+      </DropdownMenuContent>
+    </DropdownMenu>
+  );
+}
+
+function SidebarNav({
+  entries,
+  collapsed,
+  idPrefix,
+  onNavigate
+}: {
+  entries: readonly NavEntry[];
+  collapsed: boolean;
+  idPrefix: string;
   onNavigate?: () => void;
 }) {
   const { t } = useTranslation("common");
   const location = useLocation();
 
+  const activeGroupId = React.useMemo(
+    () => findActiveNavContext(entries, location.pathname)?.group?.id ?? null,
+    [entries, location.pathname]
+  );
+
+  const [openGroups, setOpenGroups] = React.useState<Record<string, boolean>>(() =>
+    activeGroupId ? { [activeGroupId]: true } : {}
+  );
+
+  React.useEffect(() => {
+    if (!activeGroupId) {
+      return;
+    }
+    setOpenGroups((prev) => (prev[activeGroupId] ? prev : { ...prev, [activeGroupId]: true }));
+  }, [activeGroupId]);
+
+  const toggleGroup = (groupId: string) => {
+    setOpenGroups((prev) => ({
+      ...prev,
+      [groupId]: !prev[groupId]
+    }));
+  };
+
   return (
-    <nav aria-label={t("app.name")} className="flex-1 space-y-1 p-2">
-      {NAV_ITEMS.map((item) => {
-        const Icon = item.icon;
-        const active =
-          item.to === "/"
-            ? location.pathname === "/"
-            : location.pathname.startsWith(item.to);
-
-        const link = (
-          <Link
-            key={item.to}
-            to={item.to}
-            {...(onNavigate ? { onClick: onNavigate } : {})}
-            aria-current={active ? "page" : undefined}
-            className={cn(
-              "flex w-full items-center gap-3 rounded-md px-3 py-2 text-sm font-medium transition-colors",
-              active
-                ? "bg-primary/10 text-primary"
-                : "text-muted-foreground hover:bg-muted hover:text-foreground",
-              collapsed && "justify-center px-0"
-            )}
-          >
-            <Icon className="h-4 w-4 shrink-0" />
-            {!collapsed && <span className="truncate text-start">{t(item.labelKey)}</span>}
-          </Link>
-        );
-
-        if (item.permission || item.anyOf) {
+    <nav aria-label={t("app.name")} className="flex-1 space-y-1 overflow-y-auto p-2">
+      {entries.map((entry) => {
+        if (entry.kind === "item") {
           return (
-            <Can
-              key={item.to}
-              {...(item.permission ? { permission: item.permission } : {})}
-              {...(item.anyOf ? { anyOf: item.anyOf } : {})}
-            >
-              {link}
-            </Can>
+            <SidebarLeafLink
+              key={entry.to}
+              item={entry}
+              active={isNavItemActive(entry.to, location.pathname)}
+              collapsed={collapsed}
+              {...(onNavigate ? { onNavigate } : {})}
+            />
           );
         }
 
-        return link;
+        if (collapsed) {
+          return (
+            <SidebarCollapsedGroup
+              key={entry.id}
+              group={entry}
+              pathname={location.pathname}
+              {...(onNavigate ? { onNavigate } : {})}
+            />
+          );
+        }
+
+        const GroupIcon = entry.icon;
+        const isOpen = Boolean(openGroups[entry.id]);
+        const hasActiveChild = entry.children.some((child) =>
+          isNavItemActive(child.to, location.pathname)
+        );
+        const panelId = `${idPrefix}-nav-group-${entry.id}`;
+
+        return (
+          <div key={entry.id} className="space-y-1">
+            <button
+              type="button"
+              aria-expanded={isOpen}
+              aria-controls={panelId}
+              onClick={() => toggleGroup(entry.id)}
+              className={cn(
+                "flex w-full items-center justify-between gap-2 rounded-md px-3 py-2 text-sm font-medium transition-colors focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                hasActiveChild
+                  ? "bg-muted/80 text-foreground"
+                  : "text-muted-foreground hover:bg-muted hover:text-foreground"
+              )}
+            >
+              <span className="flex min-w-0 items-center gap-3">
+                <GroupIcon
+                  className={cn("h-4 w-4 shrink-0", hasActiveChild && "text-primary")}
+                />
+                <span className="truncate text-start">{t(entry.labelKey)}</span>
+              </span>
+              {isOpen ? (
+                <ChevronDown className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-150" />
+              ) : (
+                <ChevronRight className="h-4 w-4 shrink-0 text-muted-foreground transition-transform duration-150 rtl:rotate-180" />
+              )}
+            </button>
+
+            {isOpen && (
+              <div
+                id={panelId}
+                className="ms-4 space-y-1 border-s border-border ps-3"
+              >
+                {entry.children.map((child) => (
+                  <SidebarLeafLink
+                    key={child.to}
+                    item={child}
+                    active={isNavItemActive(child.to, location.pathname)}
+                    collapsed={false}
+                    isChild
+                    {...(onNavigate ? { onNavigate } : {})}
+                  />
+                ))}
+              </div>
+            )}
+          </div>
+        );
       })}
     </nav>
   );
@@ -143,9 +270,14 @@ export function AppShell() {
   const [collapsed, setCollapsed] = React.useState(false);
   const [mobileOpen, setMobileOpen] = React.useState(false);
 
-  const { user, tenant } = usePermissions();
+  const { user, tenant, permissions } = usePermissions();
   const fiscalYearsQuery = useFiscalYearsQuery(Boolean(user));
   const logoutMutation = useLogoutMutation();
+
+  const visibleNavEntries = React.useMemo(
+    () => filterNavEntriesByPermissions(SIDEBAR_NAV_ENTRIES, new Set(permissions)),
+    [permissions]
+  );
 
   const defaultFiscalYear = React.useMemo(
     () =>
@@ -155,8 +287,9 @@ export function AppShell() {
     [fiscalYearsQuery.data]
   );
 
-  const currentNav = NAV_ITEMS.find((item) =>
-    item.to === "/" ? location.pathname === "/" : location.pathname.startsWith(item.to)
+  const activeNav = React.useMemo(
+    () => findActiveNavContext(SIDEBAR_NAV_ENTRIES, location.pathname),
+    [location.pathname]
   );
 
   const handleLogout = async () => {
@@ -199,7 +332,7 @@ export function AppShell() {
         </div>
 
         <Separator />
-        <SidebarNav collapsed={collapsed} />
+        <SidebarNav entries={visibleNavEntries} collapsed={collapsed} idPrefix="desktop" />
       </aside>
 
       {/* Main Content Area */}
@@ -226,13 +359,28 @@ export function AppShell() {
                   <SheetDescription>{t("common:app.subtitle")}</SheetDescription>
                 </SheetHeader>
                 <Separator className="my-4" />
-                <SidebarNav collapsed={false} onNavigate={() => setMobileOpen(false)} />
+                <SidebarNav
+                  entries={visibleNavEntries}
+                  collapsed={false}
+                  idPrefix="mobile"
+                  onNavigate={() => setMobileOpen(false)}
+                />
               </SheetContent>
             </Sheet>
 
-            <span className="truncate text-sm font-medium text-foreground">
-              {currentNav ? t(`common:${currentNav.labelKey}`) : t("common:nav.home")}
-            </span>
+            <div className="flex min-w-0 items-center gap-1.5 text-sm">
+              {activeNav?.group && (
+                <>
+                  <span className="hidden truncate text-muted-foreground sm:inline">
+                    {t(`common:${activeNav.group.labelKey}`)}
+                  </span>
+                  <ChevronRight className="hidden h-3.5 w-3.5 shrink-0 text-muted-foreground rtl:rotate-180 sm:inline" />
+                </>
+              )}
+              <span className="truncate font-medium text-foreground">
+                {activeNav ? t(`common:${activeNav.item.labelKey}`) : t("common:nav.home")}
+              </span>
+            </div>
           </div>
 
           <div className="flex items-center gap-2">

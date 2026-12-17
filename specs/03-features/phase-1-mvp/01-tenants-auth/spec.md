@@ -167,11 +167,16 @@ Toutes les entités rattachées à une société portent une colonne `tenant_id`
 
 Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.agent/rules/06-ui-i18n-theming.md) (zéro texte en dur, propriétés logiques Tailwind, tokens sémantiques, isolation `dir="ltr"` + `tabular-nums`, 4 états UI).
 
-### 4.1 Authentification & Hook `usePermissions()`
+### 4.1 Authentification, Navigation Sidebar (« Sécurité ») & Hook `usePermissions()`
 - Access Token conservé uniquement en mémoire (React state / client HTTP). **Interdiction** de stocker l'Access Token ou `permissions[]` dans `localStorage` ou `sessionStorage`.
 - Refresh automatique silencieux sur `401` via `POST /api/auth/refresh` (cookie `HttpOnly` envoyé avec `credentials: "include"`).
 - `usePermissions()` s'appuie sur TanStack React Query (`queryKey: ["auth", "me"]` → `GET /api/auth/me`).
-- Composant déclaratif `<Can permission="..." fallback={null}>` filtrant l'affichage des entrées de sidebar et des boutons d'action.
+- Composant déclaratif `<Can permission="..." / anyOf={[...]} fallback={null}>` filtrant l'affichage des menus parents, des sous-entrées de sidebar et des boutons d'action.
+- **Rattachement Sidebar — Menu parent « Sécurité »** (FR : *Sécurité* / AR : *الأمان*, conformément à [design-system.md](../../../01-architecture/design-system.md#41-arborescence-de-navigation-de-la-sidebar-appserp-web)) :
+  - Regroupe dans un menu accordéon dépliable : **Paramètres Société** (`/settings/company`), **Utilisateurs** (`/settings/users`) et **Rôles & Permissions** (`/settings/roles`).
+  - **Visibilité RBAC :** Le menu parent « Sécurité » n'est affiché dans la sidebar que si l'utilisateur possède au moins une permission parmi `tenant:settings`, `fiscal_years:manage`, `users:manage`, `roles:manage`.
+  - **Ouverture automatique (Deep-link) :** Une navigation directe vers `/settings/company`, `/settings/users` ou `/settings/roles` déplie automatiquement le menu parent « Sécurité » et met en surbrillance l'entrée active (`aria-current="page"`).
+  - **RTL & Thème :** Chevrons directionnels conformes RTL, indentation logique (`ps-*`/`ms-*`/`border-s`) et tokens sémantiques Clair/Sombre.
 
 ### 4.2 Page `/login`
 - Carte centrée conforme au Design System avec switch **FR / AR** et toggle **Clair / Sombre / Système** dans l'en-tête.
@@ -180,18 +185,18 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
 - Redirection vers `/` après connexion réussie et synchronisation de la langue utilisateur (`preferred_language`).
 
 ### 4.3 Écran Paramètres Société & Exercices Fiscaux (`/settings/company`)
-- Accessible via la sidebar uniquement si `<Can permission="tenant:settings">` ou `<Can permission="fiscal_years:manage">`.
+- Sous-élément du menu parent **« Sécurité »**, accessible dans la sidebar uniquement si `<Can anyOf={["tenant:settings", "fiscal_years:manage"]}>`.
 - **Section Société :** Formulaire d'édition raison sociale, MF (`dir="ltr" tabular-nums`), RNE (`dir="ltr" tabular-nums`), RIB (`dir="ltr" tabular-nums`), adresse, logo.
 - **Section Exercices Fiscaux :** Tableau listant les exercices (`label`, `start_date`, `end_date`, badge statut `OPEN` Emerald / `CLOSED` secondaire, badge exercice par défaut) + dialogue de création d'exercice fiscal.
 - Implémente les 4 états : *Loading (Skeleton)*, *Empty State*, *Error State (Réessayer)*, *Success*.
 
 ### 4.4 Écran Gestion des Utilisateurs (`/settings/users`)
-- Entrée de menu et bouton « Nouvel utilisateur » protégés par `<Can permission="users:manage">`.
+- Sous-élément du menu parent **« Sécurité »** ; entrée de menu et bouton « Nouvel utilisateur » protégés par `<Can permission="users:manage">`.
 - Tableau `@tanstack/react-table` (nom, email en `dir="ltr"`, rôles attribués en `Badge`, statut actif/inactif), tiroir `Sheet` de création/édition et d'attribution dynamique des rôles du tenant.
 - Notifications non bloquantes via `Sonner` après chaque mutation.
 
 ### 4.5 Écran Matrice Rôles & Permissions (`/settings/roles`)
-- Protégé par `<Can permission="roles:manage">`.
+- Sous-élément du menu parent **« Sécurité »**, protégé par `<Can permission="roles:manage">`.
 - Barre d'actions incluant le bouton **« Créer un rôle »** (dialogue nom + description), édition du nom/description et suppression des rôles non-système (avec `AlertDialog` de confirmation ; bouton désactivé/protégé pour `is_system = true`).
 - **Matrice interactive groupée par `module`** (`AUTH`, `REFERENTIALS`, `SALES`, `SETTINGS`) :
   - Distinction visuelle claire entre les permissions de type **`MENU`** (accès navigation) et **`ACTION`** (opérations métier).

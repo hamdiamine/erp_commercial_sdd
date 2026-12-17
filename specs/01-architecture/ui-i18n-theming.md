@@ -15,7 +15,7 @@
 ### Back-Office ERP (`apps/erp-web` — React 19)
 - **Bibliothèque :** `i18next` + `react-i18next`.
 - **Découpage par namespaces :**
-  - `common` : actions génériques, navigation, pagination, états vides/erreurs.
+  - `common` : actions génériques, navigation (incluant les menus parents de la sidebar : *Sécurité* / *الأمان*, *Paramétrage* / *الإعدادات*), pagination, états vides/erreurs.
   - `auth` : connexion, sessions, profils, rôles et permissions.
   - `sales` : devis, bons de livraison, factures, avoirs, règlements.
   - `referentials` : clients, articles, catégories, paramètres société.
@@ -52,5 +52,6 @@
 
 ### Adaptation RTL des Composants & Icônes
 - Mise en page construite exclusivement avec les propriétés logiques Tailwind (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`, `rounded-s-*`, `rounded-e-*`).
-- **Miroir directionnel :** Toute icône porteuse de sens spatial (flèches de navigation, chevrons, icône retour, icône déconnexion/ouverture latérale) applique `rtl:rotate-180`.
+- **Miroir directionnel :** Toute icône porteuse de sens spatial (flèches de navigation, chevrons d'ouverture/fermeture d'accordéons de sidebar, icône retour, icône déconnexion/ouverture latérale) applique `rtl:rotate-180` (ou une rotation cohérente entre l'état replié et déplié).
+- **Indentation hiérarchique (Sidebar / TreeView) :** Les sous-éléments des menus accordéons (**Sécurité**, **Paramétrage**) et des arborescences utilisent exclusivement des marges/bordures logiques (`ms-*`, `ps-*`, `border-s`) et un alignement `text-start` afin de s'inverser proprement en mode arabe (`dir="rtl"`).
 - Les composants Radix (`Sheet`, `DropdownMenu`, `Popover`, `Select`) reçoivent la direction active via `<DirectionProvider dir={dir}>` afin d'inverser automatiquement les animations et alignements.

@@ -1,0 +1,166 @@
+import type * as React from "react";
+import {
+  Building2,
+  FolderTree,
+  Home,
+  Settings2,
+  Shield,
+  ShieldCheck,
+  SlidersHorizontal,
+  Users
+} from "lucide-react";
+
+export type NavIcon = React.ComponentType<{ className?: string }>;
+
+export interface NavLeafItem {
+  readonly kind: "item";
+  readonly to: string;
+  readonly labelKey: string;
+  readonly icon: NavIcon;
+  readonly permission?: string;
+  readonly anyOf?: readonly string[];
+}
+
+export interface NavGroupItem {
+  readonly kind: "group";
+  readonly id: string;
+  readonly labelKey: string;
+  readonly icon: NavIcon;
+  readonly children: readonly NavLeafItem[];
+}
+
+export type NavEntry = NavLeafItem | NavGroupItem;
+
+export interface ActiveNavContext {
+  readonly group: NavGroupItem | null;
+  readonly item: NavLeafItem;
+}
+
+export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
+  {
+    kind: "item",
+    to: "/",
+    labelKey: "nav.home",
+    icon: Home
+  },
+  {
+    kind: "group",
+    id: "security",
+    labelKey: "nav.groups.security",
+    icon: Shield,
+    children: [
+      {
+        kind: "item",
+        to: "/settings/company",
+        labelKey: "nav.companySettings",
+        icon: Building2,
+        anyOf: ["tenant:settings", "fiscal_years:manage"]
+      },
+      {
+        kind: "item",
+        to: "/settings/users",
+        labelKey: "nav.users",
+        icon: Users,
+        permission: "users:manage"
+      },
+      {
+        kind: "item",
+        to: "/settings/roles",
+        labelKey: "nav.roles",
+        icon: ShieldCheck,
+        permission: "roles:manage"
+      }
+    ]
+  },
+  {
+    kind: "group",
+    id: "settings",
+    labelKey: "nav.groups.settings",
+    icon: Settings2,
+    children: [
+      {
+        kind: "item",
+        to: "/referentials/parameters",
+        labelKey: "nav.generalParameters",
+        icon: SlidersHorizontal,
+        anyOf: ["referentials:read", "parameters:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/vocabularies",
+        labelKey: "nav.vocabularies",
+        icon: FolderTree,
+        anyOf: ["referentials:read", "vocabularies:manage"]
+      }
+    ]
+  }
+];
+
+export function isNavItemActive(to: string, pathname: string): boolean {
+  if (to === "/") {
+    return pathname === "/";
+  }
+  return pathname === to || pathname.startsWith(`${to}/`);
+}
+
+export function isNavItemAuthorized(
+  item: Pick<NavLeafItem, "permission" | "anyOf">,
+  permissions: ReadonlySet<string>
+): boolean {
+  if (item.permission) {
+    return permissions.has(item.permission);
+  }
+  if (item.anyOf && item.anyOf.length > 0) {
+    return item.anyOf.some((code) => permissions.has(code));
+  }
+  return true;
+}
+
+export function filterNavEntriesByPermissions(
+  entries: readonly NavEntry[],
+  permissions: ReadonlySet<string>
+): NavEntry[] {
+  const result: NavEntry[] = [];
+
+  for (const entry of entries) {
+    if (entry.kind === "item") {
+      if (isNavItemAuthorized(entry, permissions)) {
+        result.push(entry);
+      }
+      continue;
+    }
+
+    const visibleChildren = entry.children.filter((child) =>
+      isNavItemAuthorized(child, permissions)
+    );
+    if (visibleChildren.length > 0) {
+      result.push({
+        ...entry,
+        children: visibleChildren
+      });
+    }
+  }
+
+  return result;
+}
+
+export function findActiveNavContext(
+  entries: readonly NavEntry[],
+  pathname: string
+): ActiveNavContext | null {
+  for (const entry of entries) {
+    if (entry.kind === "item") {
+      if (isNavItemActive(entry.to, pathname)) {
+        return { group: null, item: entry };
+      }
+      continue;
+    }
+
+    const activeChild = entry.children.find((child) => isNavItemActive(child.to, pathname));
+    if (activeChild) {
+      return { group: entry, item: activeChild };
+    }
+  }
+
+  return null;
+}

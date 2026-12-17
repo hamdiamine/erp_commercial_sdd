@@ -196,7 +196,11 @@ Feature: Paramétrage Métier & Référentiels Multi-Tenant (commercial-service 
     When "admin-a@alpha.tn" crée un article "SRV-AUDIT"
     Then "commercial-service" publie un événement "commercial.referential.created" conforme à "kafka-events.yaml" sur "commercial.events"
     And "audit-service" persiste une entrée unique dans "audit_logs" pour cet "event_id" (idempotence garantie en cas de redelivery)
+    When "admin-a@alpha.tn" navigue directement vers "/referentials/vocabularies" dans "apps/erp-web"
+    Then le menu parent "Paramétrage" s'ouvre automatiquement dans la sidebar et l'élément "Vocabulaires" est actif ("aria-current='page'")
+    And pour un utilisateur sans aucune permission de référentiel ("referentials:read" ni aucune permission "*:manage" du module "REFERENTIALS"), le menu parent "Paramétrage" (AR : "الإعدادات") est totalement absent du DOM
     When "admin-a@alpha.tn" bascule "apps/erp-web" en langue "Arabe (ar)" sur l'écran "/referentials/customers"
     Then la balise "<html>" porte 'lang="ar"' et 'dir="rtl"'
+    And le menu parent "Paramétrage" affiche le libellé "الإعدادات" avec un chevron et une indentation logique conformes au RTL
     And les codes clients, Matricules Fiscaux, RNE, montants en TND, emails et téléphones restent encapsulés en 'dir="ltr"' avec "tabular-nums"
 ```

@@ -490,13 +490,22 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
 - Propriétés logiques Tailwind exclusives (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`), icônes directionnelles `rtl:rotate-180`.
 - Encapsulation `dir="ltr"` + `tabular-nums` sur tous les codes, montants TND (3 décimales), taux, MF, RNE, emails et téléphones.
 - Tokens sémantiques Clair / Sombre exclusivement + 4 états UI obligatoires (*Loading Skeleton*, *Empty State*, *Error State + Réessayer*, *Success*).
-- Protection UX par `<Can permission="...">` (en complément du contrôle serveur `api-gateway`).
+- Protection UX par `<Can permission="..." / anyOf={[...]}>` (en complément du contrôle serveur `api-gateway`).
+- **Rattachement Sidebar — Menu parent « Paramétrage »** (FR : *Paramétrage* / AR : *الإعدادات*, conformément à [design-system.md](../../../01-architecture/design-system.md#41-arborescence-de-navigation-de-la-sidebar-appserp-web)) :
+  - Tous les écrans référentiels ci-dessous sont regroupés dans le menu parent accordéon dépliable **« Paramétrage »** :
+    - **Actifs dès le premier lot :** **Paramètres Généraux** (`/referentials/parameters`) et **Vocabulaires** (`/referentials/vocabularies`).
+    - **Prêts à accueillir les lots suivants :** Secteurs/Zones (`/referentials/sectors`), Catalogue Articles (`/referentials/catalog`), Catégories Clients (`/referentials/customer-categories`), Clients (`/referentials/customers`), Fiches Tarifs (`/referentials/price-lists`), Modalités de paiement (`/referentials/payment-terms`), Motifs/Relances (`/referentials/reasons-dunning`), Formules de pénalité (`/referentials/penalty-formulas`).
+  - **Visibilité RBAC :** Le menu parent « Paramétrage » n'est affiché dans la sidebar que si l'utilisateur dispose d'au moins une permission donnant accès à l'un de ses sous-éléments actifs (`referentials:read` ou une permission `*:manage` correspondante).
+  - **Ouverture automatique (Deep-link) :** Une navigation directe vers une URL enfant (ex. `/referentials/vocabularies`, `/referentials/parameters`, ...) déplie automatiquement le menu parent « Paramétrage » et met en surbrillance l'entrée active (`aria-current="page"`).
+  - **RTL & Thème :** Chevrons directionnels conformes RTL, indentation logique (`ps-*`/`ms-*`/`border-s`) et tokens sémantiques Clair/Sombre.
 
 ### 7.1 Écran Paramètres Généraux (`/referentials/parameters`)
+- Sous-élément du menu parent **« Paramétrage »**, accessible si `<Can anyOf={["referentials:read", "parameters:manage"]}>`.
 - DataTable `@tanstack/react-table` avec recherche plein texte et filtre par `type_valeur`.
 - **Édition de valeur uniquement :** bouton « Modifier la valeur » ouvrant un `Sheet` ou une édition contrôlée selon `type_valeur` (désactivé si `modifiable = false`). **Aucun bouton de création ni de suppression.**
 
 ### 7.2 Écran Vocabulaires (`/referentials/vocabularies`)
+- Sous-élément du menu parent **« Paramétrage »**, accessible si `<Can anyOf={["referentials:read", "vocabularies:manage"]}>`.
 - **En-tête :** dropdown sélecteur de `TypeVocabulaire` (alimenté par `GET /api/referentials/vocabulary-types`), accompagné d'une recherche texte et d'un filtre statut.
 - **Tableau CRUD du type sélectionné :** affiche les vocabulaires de ce type avec création indépendante (`+ Nouveau`, **sans champ parent**), modification (`Modifier`), activation/désactivation (`Activer/Désactiver`), et indicateur du nombre de fils associés (`children_count` en `tabular-nums`).
 - **Bouton « Gérer les fils / Hiérarchie » sur chaque ligne :** ouvre un **écran / panneau dédié aux fils du vocabulaire sélectionné** (ex. `CAT1`) :
