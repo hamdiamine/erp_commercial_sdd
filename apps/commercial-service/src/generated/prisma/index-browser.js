@@ -341,6 +341,108 @@ exports.Prisma.ReasonActionScalarFieldEnum = {
   version_lock: 'version_lock'
 };
 
+exports.Prisma.CustomerCategoryScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  niveau_risque: 'niveau_risque',
+  encours_defaut_tnd: 'encours_defaut_tnd',
+  remise_max_pct: 'remise_max_pct',
+  delai_alerte_contentieux_j: 'delai_alerte_contentieux_j',
+  blocage_auto_impaye: 'blocage_auto_impaye',
+  scenario_relance_id: 'scenario_relance_id',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.CustomerScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code_client: 'code_client',
+  raison_sociale: 'raison_sociale',
+  type_client: 'type_client',
+  matricule_fiscal: 'matricule_fiscal',
+  registre_rne: 'registre_rne',
+  email_facturation: 'email_facturation',
+  telephone: 'telephone',
+  adresse: 'adresse',
+  categorie_client_id: 'categorie_client_id',
+  niveau_risque: 'niveau_risque',
+  secteur_zone_id: 'secteur_zone_id',
+  commercial_user_id: 'commercial_user_id',
+  modalite_paiement_id: 'modalite_paiement_id',
+  encours_autorise_tnd: 'encours_autorise_tnd',
+  encours_consomme_tnd: 'encours_consomme_tnd',
+  exonere_tva: 'exonere_tva',
+  fodec_exempt: 'fodec_exempt',
+  stamp_duty_exempt: 'stamp_duty_exempt',
+  vat_suspension_cert_number: 'vat_suspension_cert_number',
+  vat_suspension_po_ref: 'vat_suspension_po_ref',
+  vat_suspension_valid_from: 'vat_suspension_valid_from',
+  vat_suspension_valid_until: 'vat_suspension_valid_until',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.PriceListScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  intitule: 'intitule',
+  portee: 'portee',
+  client_id: 'client_id',
+  categorie_client_id: 'categorie_client_id',
+  devis_origine_id: 'devis_origine_id',
+  devise: 'devise',
+  date_debut: 'date_debut',
+  date_fin: 'date_fin',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.PriceListLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  fiche_tarif_id: 'fiche_tarif_id',
+  article_id: 'article_id',
+  qte_min: 'qte_min',
+  qte_max: 'qte_max',
+  prix_unitaire_ht: 'prix_unitaire_ht',
+  taux_remise_pct: 'taux_remise_pct'
+};
+
+exports.Prisma.PenaltyFormulaScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  intitule: 'intitule',
+  expression: 'expression',
+  taux_fixe_pct: 'taux_fixe_pct',
+  plafond_pct: 'plafond_pct',
+  jours_franchise: 'jours_franchise',
+  modifiable_facture: 'modifiable_facture',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -411,6 +513,39 @@ exports.TriggerMode = exports.$Enums.TriggerMode = {
   MANUEL: 'MANUEL'
 };
 
+exports.RiskLevel = exports.$Enums.RiskLevel = {
+  SOLVABLE: 'SOLVABLE',
+  MOYENNEMENT_SOLVABLE: 'MOYENNEMENT_SOLVABLE',
+  A_RISQUE: 'A_RISQUE',
+  PONCTUEL: 'PONCTUEL'
+};
+
+exports.CustomerType = exports.$Enums.CustomerType = {
+  MORALE: 'MORALE',
+  PHYSIQUE: 'PHYSIQUE',
+  ADMINISTRATION_PUBLIQUE: 'ADMINISTRATION_PUBLIQUE'
+};
+
+exports.CustomerStatus = exports.$Enums.CustomerStatus = {
+  ACTIF: 'ACTIF',
+  INACTIF: 'INACTIF',
+  BLOQUE_RECOUVREMENT: 'BLOQUE_RECOUVREMENT',
+  CONTENTIEUX: 'CONTENTIEUX'
+};
+
+exports.PriceListScope = exports.$Enums.PriceListScope = {
+  GLOBAL: 'GLOBAL',
+  CATEGORIE_CLIENT: 'CATEGORIE_CLIENT',
+  CLIENT: 'CLIENT',
+  CONTRAT: 'CONTRAT'
+};
+
+exports.PriceListStatus = exports.$Enums.PriceListStatus = {
+  BROUILLON: 'BROUILLON',
+  ACTIVE: 'ACTIVE',
+  ARCHIVEE: 'ARCHIVEE'
+};
+
 exports.Prisma.ModelName = {
   GeneralParameter: 'GeneralParameter',
   VocabularyType: 'VocabularyType',
@@ -424,7 +559,12 @@ exports.Prisma.ModelName = {
   Pricing: 'Pricing',
   PricingPeriod: 'PricingPeriod',
   PaymentTerm: 'PaymentTerm',
-  ReasonAction: 'ReasonAction'
+  ReasonAction: 'ReasonAction',
+  CustomerCategory: 'CustomerCategory',
+  Customer: 'Customer',
+  PriceList: 'PriceList',
+  PriceListLine: 'PriceListLine',
+  PenaltyFormula: 'PenaltyFormula'
 };
 
 /**

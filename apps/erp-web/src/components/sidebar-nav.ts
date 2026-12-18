@@ -1,10 +1,13 @@
 import type * as React from "react";
 import {
+  BadgePercent,
   BellRing,
   Building2,
+  Calculator,
   CreditCard,
   FolderTree,
   Home,
+  Layers,
   MapPin,
   Package,
   Percent,
@@ -139,6 +142,34 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
         labelKey: "nav.reasonsDunning",
         icon: BellRing,
         anyOf: ["referentials:read", "reasons_dunning:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/customer-categories",
+        labelKey: "nav.customerCategories",
+        icon: Layers,
+        anyOf: ["referentials:read", "customers:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/customers",
+        labelKey: "nav.customers",
+        icon: Users,
+        anyOf: ["referentials:read", "customers:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/price-lists",
+        labelKey: "nav.priceLists",
+        icon: BadgePercent,
+        anyOf: ["referentials:read", "price_lists:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/penalty-formulas",
+        labelKey: "nav.penaltyFormulas",
+        icon: Calculator,
+        anyOf: ["referentials:read", "penalty_formulas:manage"]
       }
     ]
   }

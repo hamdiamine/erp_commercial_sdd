@@ -4,10 +4,14 @@ import path from "node:path";
 import { fileURLToPath } from "node:url";
 import {
   PrismaClient,
+  type CustomerType,
   type DueDateBase,
   type GeneralParameterValueType,
   type PaymentMethod,
+  type PriceListScope,
+  type PriceListStatus,
   type ReasonUsageCategory,
+  type RiskLevel,
   type TriggerMode
 } from "../src/generated/prisma/index.js";
 
@@ -475,6 +479,266 @@ const DEFAULT_REASONS_DUNNING: readonly DefaultReasonActionSeedRecord[] = [
   }
 ];
 
+export interface DefaultCustomerCategorySeedRecord {
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  niveau_risque: RiskLevel;
+  encours_defaut_tnd: string;
+  remise_max_pct: string | null;
+  delai_alerte_contentieux_j: number;
+  blocage_auto_impaye: boolean;
+  scenario_relance_code: string | null;
+}
+
+const DEFAULT_CUSTOMER_CATEGORIES: readonly DefaultCustomerCategorySeedRecord[] = [
+  {
+    code: "CAT-GC",
+    libelle_fr: "Grands Comptes & Corporate",
+    libelle_ar: "الحسابات الكبرى والمؤسسات",
+    niveau_risque: "SOLVABLE",
+    encours_defaut_tnd: "150000.000",
+    remise_max_pct: "15.00",
+    delai_alerte_contentieux_j: 90,
+    blocage_auto_impaye: false,
+    scenario_relance_code: "AREC-REL1"
+  },
+  {
+    code: "CAT-PME",
+    libelle_fr: "PME & Entreprises",
+    libelle_ar: "المؤسسات الصغرى والمتوسطة",
+    niveau_risque: "MOYENNEMENT_SOLVABLE",
+    encours_defaut_tnd: "50000.000",
+    remise_max_pct: "10.00",
+    delai_alerte_contentieux_j: 60,
+    blocage_auto_impaye: true,
+    scenario_relance_code: "AREC-REL1"
+  },
+  {
+    code: "CAT-RISQ",
+    libelle_fr: "Clients sous surveillance",
+    libelle_ar: "حرفاء تحت المراقبة",
+    niveau_risque: "A_RISQUE",
+    encours_defaut_tnd: "5000.000",
+    remise_max_pct: "5.00",
+    delai_alerte_contentieux_j: 30,
+    blocage_auto_impaye: true,
+    scenario_relance_code: "AREC-REL2"
+  },
+  {
+    code: "CAT-PONC",
+    libelle_fr: "Clients ponctuels / Comptant",
+    libelle_ar: "حرفاء عرضيون / نقدي",
+    niveau_risque: "PONCTUEL",
+    encours_defaut_tnd: "0.000",
+    remise_max_pct: "2.00",
+    delai_alerte_contentieux_j: 15,
+    blocage_auto_impaye: true,
+    scenario_relance_code: null
+  }
+];
+
+export interface DemoCustomerSeedRecord {
+  code_client: string;
+  raison_sociale: string;
+  type_client: CustomerType;
+  matricule_fiscal: string;
+  registre_rne: string | null;
+  email_facturation: string;
+  telephone: string;
+  adresse: string;
+  categorie_code: string;
+  secteur_code: string;
+  modalite_code: string | null;
+  encours_autorise_tnd: string;
+  exonere_tva: boolean;
+  fodec_exempt: boolean;
+  stamp_duty_exempt: boolean;
+  vat_suspension_cert_number: string | null;
+  vat_suspension_po_ref: string | null;
+  vat_suspension_valid_from: string | null;
+  vat_suspension_valid_until: string | null;
+}
+
+const DEMO_CUSTOMERS: readonly DemoCustomerSeedRecord[] = [
+  {
+    code_client: "CL-00001",
+    raison_sociale: "Carthage Industries SARL",
+    type_client: "MORALE",
+    matricule_fiscal: "1234567/A/M/000",
+    registre_rne: "B01123452020",
+    email_facturation: "facturation@carthage-industries.tn",
+    telephone: "+216 71 234 567",
+    adresse: "Zone Industrielle Charguia II, 2035 Ariana, Tunisie",
+    categorie_code: "CAT-PME",
+    secteur_code: "SEC-TUN-01",
+    modalite_code: "MOD-VIR45",
+    encours_autorise_tnd: "50000.000",
+    exonere_tva: false,
+    fodec_exempt: false,
+    stamp_duty_exempt: false,
+    vat_suspension_cert_number: null,
+    vat_suspension_po_ref: null,
+    vat_suspension_valid_from: null,
+    vat_suspension_valid_until: null
+  },
+  {
+    code_client: "CL-00002",
+    raison_sociale: "Tunisie Export Tech SA",
+    type_client: "MORALE",
+    matricule_fiscal: "1456789B/A/M/000",
+    registre_rne: "B01987652021",
+    email_facturation: "compta@tunisie-export-tech.tn",
+    telephone: "+216 71 890 123",
+    adresse: "Les Berges du Lac II, 1053 Tunis, Tunisie",
+    categorie_code: "CAT-GC",
+    secteur_code: "DR-TUN",
+    modalite_code: "MOD-CHQ30FM",
+    encours_autorise_tnd: "150000.000",
+    exonere_tva: true,
+    fodec_exempt: true,
+    stamp_duty_exempt: false,
+    vat_suspension_cert_number: "ATT-TVA-2026-0042",
+    vat_suspension_po_ref: "BCV-2026-118",
+    vat_suspension_valid_from: "2026-01-01",
+    vat_suspension_valid_until: "2026-12-31"
+  },
+  {
+    code_client: "CL-00003",
+    raison_sociale: "Sami Ben Ali",
+    type_client: "PHYSIQUE",
+    matricule_fiscal: "08451236",
+    registre_rne: null,
+    email_facturation: "sami.benali@example.tn",
+    telephone: "+216 98 112 233",
+    adresse: "Avenue Habib Bourguiba, 3000 Sfax, Tunisie",
+    categorie_code: "CAT-PONC",
+    secteur_code: "DR-SFAX",
+    modalite_code: "MOD-COMPTANT",
+    encours_autorise_tnd: "0.000",
+    exonere_tva: false,
+    fodec_exempt: false,
+    stamp_duty_exempt: false,
+    vat_suspension_cert_number: null,
+    vat_suspension_po_ref: null,
+    vat_suspension_valid_from: null,
+    vat_suspension_valid_until: null
+  }
+];
+
+export interface DemoPriceListLineSeedRecord {
+  article_code: string;
+  qte_min: string;
+  qte_max: string;
+  prix_unitaire_ht: string;
+  taux_remise_pct: string;
+}
+
+export interface DemoPriceListSeedRecord {
+  code: string;
+  intitule: string;
+  portee: PriceListScope;
+  categorie_client_code: string | null;
+  devise: string;
+  date_debut: string;
+  date_fin: string;
+  statut: PriceListStatus;
+  lignes: readonly DemoPriceListLineSeedRecord[];
+}
+
+const DEMO_PRICE_LISTS: readonly DemoPriceListSeedRecord[] = [
+  {
+    code: "TAR-2026-STD",
+    intitule: "Tarif Standard Global 2026",
+    portee: "GLOBAL",
+    categorie_client_code: null,
+    devise: "TND",
+    date_debut: "2026-01-01",
+    date_fin: "2026-12-31",
+    statut: "ACTIVE",
+    lignes: [
+      {
+        article_code: "SRV-AUD-01",
+        qte_min: "1.000",
+        qte_max: "5.000",
+        prix_unitaire_ht: "450.000",
+        taux_remise_pct: "0.00"
+      },
+      {
+        article_code: "SRV-AUD-01",
+        qte_min: "6.000",
+        qte_max: "20.000",
+        prix_unitaire_ht: "420.000",
+        taux_remise_pct: "5.00"
+      },
+      {
+        article_code: "MAT-SRV-01",
+        qte_min: "1.000",
+        qte_max: "10.000",
+        prix_unitaire_ht: "6500.000",
+        taux_remise_pct: "0.00"
+      }
+    ]
+  },
+  {
+    code: "TAR-PUB-2026",
+    intitule: "Grille Secteur Public 2026",
+    portee: "CATEGORIE_CLIENT",
+    categorie_client_code: "CAT-PUB",
+    devise: "TND",
+    date_debut: "2026-01-01",
+    date_fin: "2026-12-31",
+    statut: "ACTIVE",
+    lignes: [
+      {
+        article_code: "SRV-AUD-01",
+        qte_min: "1.000",
+        qte_max: "10.000",
+        prix_unitaire_ht: "410.000",
+        taux_remise_pct: "3.00"
+      },
+      {
+        article_code: "SRV-SEC-01",
+        qte_min: "1.000",
+        qte_max: "5.000",
+        prix_unitaire_ht: "3200.000",
+        taux_remise_pct: "5.00"
+      }
+    ]
+  }
+];
+
+export interface DefaultPenaltyFormulaSeedRecord {
+  code: string;
+  intitule: string;
+  expression: string;
+  taux_fixe_pct: string;
+  plafond_pct: string;
+  jours_franchise: number;
+  modifiable_facture: boolean;
+}
+
+const DEFAULT_PENALTY_FORMULAS: readonly DefaultPenaltyFormulaSeedRecord[] = [
+  {
+    code: "PEN-PUB-01",
+    intitule: "Pénalité Marchés Publics (0,1 %/jour plafonnée à 5 %)",
+    expression: "MIN(MONTANT_HT * 0.001 * NB_JOURS_RETARD, MONTANT_HT * 0.05)",
+    taux_fixe_pct: "0.1000",
+    plafond_pct: "5.00",
+    jours_franchise: 0,
+    modifiable_facture: true
+  },
+  {
+    code: "PEN-FORF",
+    intitule: "Pénalité Forfaitaire + 10 TND/jour",
+    expression: "50 + 10 * NB_JOURS_RETARD",
+    taux_fixe_pct: "0.0000",
+    plafond_pct: "10.00",
+    jours_franchise: 5,
+    modifiable_facture: true
+  }
+];
+
 export async function seedTenantReferentials(
   prisma: PrismaClient,
   tenantId: string,
@@ -490,6 +754,10 @@ export async function seedTenantReferentials(
   demoArticlesCount: number;
   paymentTermsCount: number;
   reasonsDunningCount: number;
+  customerCategoriesCount: number;
+  demoCustomersCount: number;
+  demoPriceListsCount: number;
+  penaltyFormulasCount: number;
 }> {
   const vocabularyTypes = loadVocabularyTypeReferenceData();
   const generalParameters = loadGeneralParameterReferenceData();
@@ -757,6 +1025,7 @@ export async function seedTenantReferentials(
       subFamilyByCode.set(normalizedCode, createdSubFamily);
     }
 
+    const articleIdByCode = new Map<string, string>();
     for (const article of DEMO_ARTICLES) {
       const normalizedCode = article.code.trim().toUpperCase();
       const familleId = familyIdByCode.get(article.famille_code.trim().toUpperCase());
@@ -771,7 +1040,7 @@ export async function seedTenantReferentials(
         : null;
       if (!familleId || !subFamilyEntry || !typeArticleId || !uniteId) continue;
 
-      await tx.articleService.upsert({
+      const upsertedArticle = await tx.articleService.upsert({
         where: {
           tenant_id_code: {
             tenant_id: tenantId,
@@ -795,13 +1064,16 @@ export async function seedTenantReferentials(
           statut: "ACTIF",
           created_by: actorUserId,
           updated_by: actorUserId
-        }
+        },
+        select: { id: true }
       });
+      articleIdByCode.set(normalizedCode, upsertedArticle.id);
     }
 
+    const paymentTermIdByCode = new Map<string, string>();
     for (const term of DEFAULT_PAYMENT_TERMS) {
       const normalizedCode = term.code.trim().toUpperCase();
-      await tx.paymentTerm.upsert({
+      const upsertedTerm = await tx.paymentTerm.upsert({
         where: {
           tenant_id_code: {
             tenant_id: tenantId,
@@ -824,13 +1096,16 @@ export async function seedTenantReferentials(
           statut: "ACTIF",
           created_by: actorUserId,
           updated_by: actorUserId
-        }
+        },
+        select: { id: true }
       });
+      paymentTermIdByCode.set(normalizedCode, upsertedTerm.id);
     }
 
+    const reasonActionIdByCode = new Map<string, string>();
     for (const item of DEFAULT_REASONS_DUNNING) {
       const normalizedCode = item.code.trim().toUpperCase();
-      await tx.reasonAction.upsert({
+      const upsertedReason = await tx.reasonAction.upsert({
         where: {
           tenant_id_code: {
             tenant_id: tenantId,
@@ -851,6 +1126,171 @@ export async function seedTenantReferentials(
           statut: "ACTIF",
           created_by: actorUserId,
           updated_by: actorUserId
+        },
+        select: { id: true }
+      });
+      reasonActionIdByCode.set(normalizedCode, upsertedReason.id);
+    }
+
+    const customerCategoryByCode = new Map<string, { id: string; niveau_risque: RiskLevel }>();
+    for (const cat of DEFAULT_CUSTOMER_CATEGORIES) {
+      const normalizedCode = cat.code.trim().toUpperCase();
+      const scenarioId = cat.scenario_relance_code
+        ? (reasonActionIdByCode.get(cat.scenario_relance_code.trim().toUpperCase()) ?? null)
+        : null;
+      const upsertedCat = await tx.customerCategory.upsert({
+        where: {
+          tenant_id_code: {
+            tenant_id: tenantId,
+            code: normalizedCode
+          }
+        },
+        update: {},
+        create: {
+          tenant_id: tenantId,
+          code: normalizedCode,
+          libelle_fr: cat.libelle_fr,
+          libelle_ar: cat.libelle_ar,
+          niveau_risque: cat.niveau_risque,
+          encours_defaut_tnd: cat.encours_defaut_tnd,
+          remise_max_pct: cat.remise_max_pct,
+          delai_alerte_contentieux_j: cat.delai_alerte_contentieux_j,
+          blocage_auto_impaye: cat.blocage_auto_impaye,
+          scenario_relance_id: scenarioId,
+          statut: "ACTIF",
+          created_by: actorUserId,
+          updated_by: actorUserId
+        },
+        select: { id: true, niveau_risque: true }
+      });
+      customerCategoryByCode.set(normalizedCode, upsertedCat);
+    }
+
+    for (const cust of DEMO_CUSTOMERS) {
+      const normalizedCode = cust.code_client.trim().toUpperCase();
+      const catEntry = customerCategoryByCode.get(cust.categorie_code.trim().toUpperCase());
+      const sectorEntry = sectorByCode.get(cust.secteur_code.trim().toUpperCase());
+      if (!catEntry || !sectorEntry) continue;
+
+      const modaliteId = cust.modalite_code
+        ? (paymentTermIdByCode.get(cust.modalite_code.trim().toUpperCase()) ?? null)
+        : null;
+
+      await tx.customer.upsert({
+        where: {
+          tenant_id_code_client: {
+            tenant_id: tenantId,
+            code_client: normalizedCode
+          }
+        },
+        update: {},
+        create: {
+          tenant_id: tenantId,
+          code_client: normalizedCode,
+          raison_sociale: cust.raison_sociale,
+          type_client: cust.type_client,
+          matricule_fiscal: cust.matricule_fiscal.trim().toUpperCase(),
+          registre_rne: cust.registre_rne,
+          email_facturation: cust.email_facturation,
+          telephone: cust.telephone,
+          adresse: cust.adresse,
+          categorie_client_id: catEntry.id,
+          niveau_risque: catEntry.niveau_risque,
+          secteur_zone_id: sectorEntry.id,
+          commercial_user_id: actorUserId,
+          modalite_paiement_id: modaliteId,
+          encours_autorise_tnd: cust.encours_autorise_tnd,
+          encours_consomme_tnd: "0.000",
+          exonere_tva: cust.exonere_tva,
+          fodec_exempt: cust.fodec_exempt,
+          stamp_duty_exempt: cust.stamp_duty_exempt,
+          vat_suspension_cert_number: cust.vat_suspension_cert_number,
+          vat_suspension_po_ref: cust.vat_suspension_po_ref,
+          vat_suspension_valid_from: cust.vat_suspension_valid_from
+            ? new Date(`${cust.vat_suspension_valid_from}T00:00:00.000Z`)
+            : null,
+          vat_suspension_valid_until: cust.vat_suspension_valid_until
+            ? new Date(`${cust.vat_suspension_valid_until}T00:00:00.000Z`)
+            : null,
+          statut: "ACTIF",
+          created_by: actorUserId,
+          updated_by: actorUserId
+        }
+      });
+    }
+
+    for (const pl of DEMO_PRICE_LISTS) {
+      const normalizedCode = pl.code.trim().toUpperCase();
+      const categoryId = pl.categorie_client_code
+        ? (customerCategoryByCode.get(pl.categorie_client_code.trim().toUpperCase())?.id ?? null)
+        : null;
+      if (pl.portee === "CATEGORIE_CLIENT" && !categoryId) continue;
+
+      const resolvedLines = pl.lignes
+        .map((line) => {
+          const articleId = articleIdByCode.get(line.article_code.trim().toUpperCase());
+          if (!articleId) return null;
+          return {
+            tenant_id: tenantId,
+            article_id: articleId,
+            qte_min: line.qte_min,
+            qte_max: line.qte_max,
+            prix_unitaire_ht: line.prix_unitaire_ht,
+            taux_remise_pct: line.taux_remise_pct
+          };
+        })
+        .filter((l): l is NonNullable<typeof l> => l !== null);
+
+      await tx.priceList.upsert({
+        where: {
+          tenant_id_code: {
+            tenant_id: tenantId,
+            code: normalizedCode
+          }
+        },
+        update: {},
+        create: {
+          tenant_id: tenantId,
+          code: normalizedCode,
+          intitule: pl.intitule,
+          portee: pl.portee,
+          client_id: null,
+          categorie_client_id: categoryId,
+          devise: pl.devise,
+          date_debut: new Date(`${pl.date_debut}T00:00:00.000Z`),
+          date_fin: new Date(`${pl.date_fin}T00:00:00.000Z`),
+          statut: pl.statut,
+          created_by: actorUserId,
+          updated_by: actorUserId,
+          lignes: {
+            create: resolvedLines
+          }
+        }
+      });
+    }
+
+    for (const formula of DEFAULT_PENALTY_FORMULAS) {
+      const normalizedCode = formula.code.trim().toUpperCase();
+      await tx.penaltyFormula.upsert({
+        where: {
+          tenant_id_code: {
+            tenant_id: tenantId,
+            code: normalizedCode
+          }
+        },
+        update: {},
+        create: {
+          tenant_id: tenantId,
+          code: normalizedCode,
+          intitule: formula.intitule,
+          expression: formula.expression,
+          taux_fixe_pct: formula.taux_fixe_pct,
+          plafond_pct: formula.plafond_pct,
+          jours_franchise: formula.jours_franchise,
+          modifiable_facture: formula.modifiable_facture,
+          statut: "ACTIF",
+          created_by: actorUserId,
+          updated_by: actorUserId
         }
       });
     }
@@ -866,7 +1306,11 @@ export async function seedTenantReferentials(
     demoArticleSubFamiliesCount: DEMO_ARTICLE_SUBFAMILIES.length,
     demoArticlesCount: DEMO_ARTICLES.length,
     paymentTermsCount: DEFAULT_PAYMENT_TERMS.length,
-    reasonsDunningCount: DEFAULT_REASONS_DUNNING.length
+    reasonsDunningCount: DEFAULT_REASONS_DUNNING.length,
+    customerCategoriesCount: DEFAULT_CUSTOMER_CATEGORIES.length,
+    demoCustomersCount: DEMO_CUSTOMERS.length,
+    demoPriceListsCount: DEMO_PRICE_LISTS.length,
+    penaltyFormulasCount: DEFAULT_PENALTY_FORMULAS.length
   };
 }
 
@@ -891,6 +1335,10 @@ async function main(): Promise<void> {
     console.log(`  Articles / Services    : ${String(result.demoArticlesCount)}`);
     console.log(`  Modalités de paiement  : ${String(result.paymentTermsCount)}`);
     console.log(`  Motifs & Relances      : ${String(result.reasonsDunningCount)}`);
+    console.log(`  Catégories clients     : ${String(result.customerCategoriesCount)}`);
+    console.log(`  Clients de démo        : ${String(result.demoCustomersCount)}`);
+    console.log(`  Fiches tarifs de démo  : ${String(result.demoPriceListsCount)}`);
+    console.log(`  Formules de pénalité   : ${String(result.penaltyFormulasCount)}`);
     console.log("============================================================");
   } finally {
     await prisma.$disconnect();

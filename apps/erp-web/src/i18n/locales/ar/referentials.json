@@ -439,6 +439,8 @@
       "entityGlobalHint": "هذه المادة غير مفهرسة حسب الجهة: سيكون التسعير شاملاً.",
       "entityFilteredHint": "مصفّاة تلقائياً حسب نوع جهة التثمين المحدد في المادة.",
       "customerCategoryLabel": "فئة الحرفاء (اختيارية)",
+      "customerCategoryAll": "جميع فئات الحرفاء",
+      "customerCategoryPlaceholder": "جميع الفئات (تسعير قياسي)",
       "customerCategoryUnavailable": "لا توجد فئة حرفاء متاحة حالياً (تسعير صالح لجميع الفئات)",
       "vatLabel": "الأداء على القيمة المضافة (TVA)",
       "vatPlaceholder": "اختر نسبة TVA...",
@@ -625,6 +627,341 @@
       "created": "تم إنشاء السبب / الإجراء بنجاح.",
       "updated": "تم تحديث السبب / الإجراء بنجاح.",
       "statusUpdated": "تم تحديث الحالة بنجاح."
+    }
+  },
+  "customerCategories": {
+    "title": "فئات الحرفاء وملفات المخاطر",
+    "subtitle": "تحديد مستويات الملاءة المالية وسقوف الجاري الافتراضية والتخفيضات القصوى وسيناريوهات التذكير.",
+    "newButton": "+ فئة جديدة",
+    "searchPlaceholder": "بحث بالرمز أو التسمية...",
+    "allRisks": "جميع مستويات المخاطر",
+    "allStatuses": "جميع الحالات",
+    "columns": {
+      "code": "الرمز",
+      "label": "التسمية",
+      "riskLevel": "مستوى المخاطر",
+      "defaultCredit": "السقف الافتراضي (د.ت)",
+      "maxDiscount": "التخفيض الأقصى",
+      "alertDelay": "تنبيه النزاع",
+      "autoBlock": "تجميد تلقائي",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "riskLevels": {
+      "SOLVABLE": "مليء",
+      "MOYENNEMENT_SOLVABLE": "متوسط الملاءة",
+      "A_RISQUE": "عالي المخاطر",
+      "PONCTUEL": "عرضي"
+    },
+    "daysSuffix": "{{days}} يوم",
+    "yes": "نعم",
+    "no": "لا",
+    "sheet": {
+      "createTitle": "فئة حرفاء جديدة",
+      "editTitle": "تعديل فئة الحرفاء",
+      "description": "تُطبق السقوف الافتراضية على الحرفاء الجدد فقط دون تعديل البطاقات الحالية.",
+      "codeLabel": "الرمز",
+      "codePlaceholder": "مثال: CAT-PME",
+      "labelFrLabel": "التسمية (بالفرنسية)",
+      "labelFrPlaceholder": "Ex. PME & Entreprises",
+      "labelArLabel": "التسمية (بالعربية)",
+      "labelArPlaceholder": "مثال: المؤسسات الصغرى والمتوسطة",
+      "riskLevelLabel": "مستوى المخاطر",
+      "defaultCreditLabel": "سقف الجاري الافتراضي (د.ت — 3 أرقام)",
+      "maxDiscountLabel": "نسبة التخفيض القصوى (%)",
+      "alertDelayLabel": "مهلة التنبيه للنزاع (أيام >= 1)",
+      "autoBlockLabel": "التجميد التلقائي عند عدم الخلاص",
+      "autoBlockHint": "يجمد تلقائياً الطلبات والفواتير الجديدة عند تجاوز أجل الاستحقاق.",
+      "scenarioLabel": "سيناريو التذكير المرتبط (اختياري)",
+      "scenarioNone": "بدون سيناريو افتراضي"
+    },
+    "statusConfirm": {
+      "activateTitle": "تفعيل الفئة « {{code}} »؟",
+      "deactivateTitle": "تعطيل الفئة « {{code}} »؟",
+      "activateDescription": "ستصبح هذه الفئة متاحة مجدداً للحرفاء والتسعيرات الجديدة.",
+      "deactivateDescription": "سيتم إخفاء هذه الفئة من الإدخالات الجديدة مع الإبقاء على الحرفاء الحاليين."
+    },
+    "actions": {
+      "edit": "تعديل",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "emptyTitle": "لا توجد فئات حرفاء",
+    "emptyDescription": "لا توجد فئة مطابقة لمعايير البحث. أنشئ فئة حرفاء جديدة.",
+    "status": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط"
+    },
+    "toasts": {
+      "created": "تم إنشاء فئة الحرفاء بنجاح.",
+      "updated": "تم تحديث فئة الحرفاء بنجاح.",
+      "statusUpdated": "تم تحديث حالة الفئة بنجاح."
+    }
+  },
+  "customers": {
+    "title": "الحرفاء",
+    "subtitle": "إدارة سجل الحرفاء والمعرّفات الجبائية التونسية وشهادات توقيف العمل بـ TVA وسقوف الجاري.",
+    "newButton": "+ حريف جديد",
+    "searchPlaceholder": "بحث بالرمز أو الاسم أو المعرّف الجبائي أو البريد...",
+    "allCategories": "جميع الفئات",
+    "allSectors": "جميع القطاعات",
+    "allStatuses": "جميع الحالات",
+    "columns": {
+      "code": "الرمز",
+      "name": "الاسم / الشركة",
+      "taxId": "المعرّف الجبائي / ب.ت.و",
+      "category": "الفئة والمخاطر",
+      "sector": "القطاع",
+      "credit": "الجاري (المسموح / المستهلك)",
+      "fiscal": "الجبائية",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "types": {
+      "MORALE": "ذات معنوية",
+      "PHYSIQUE": "شخص طبيعي",
+      "ADMINISTRATION_PUBLIQUE": "إدارة عمومية"
+    },
+    "statuses": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط",
+      "BLOQUE_RECOUVREMENT": "مجمّد للاستخلاص",
+      "CONTENTIEUX": "نزاع قضائي"
+    },
+    "badges": {
+      "vatSuspended": "توقيف TVA",
+      "fodecExempt": "معفى FODEC",
+      "stampExempt": "معفى طابع جبائي",
+      "workflowLocked": "مقفل عبر المسار"
+    },
+    "tabs": {
+      "identityFiscal": "الهوية والجبائية",
+      "financial": "المالية والجاري",
+      "contacts": "الاتصال والعنوان"
+    },
+    "sheet": {
+      "createTitle": "حريف جديد",
+      "editTitle": "تعديل بطاقة الحريف",
+      "description": "تغذي الإعدادات الجبائية (توقيف TVA، FODEC، الطابع الجبائي) مباشرة المحرك الجبائي التونسي.",
+      "codeLabel": "رمز الحريف (اختياري — يُولّد تلقائياً)",
+      "codePlaceholder": "مثال: CL-00001",
+      "typeLabel": "نوع الحريف",
+      "nameLabel": "الاسم التجاري / الاسم الكامل",
+      "namePlaceholder": "مثال: شركة قرطاج للصناعة",
+      "taxIdLabel": "المعرّف الجبائي (أو ب.ت.و 8 أرقام)",
+      "taxIdPlaceholder": "1234567/A/M/000",
+      "rneLabel": "السجل الوطني للمؤسسات RNE (اختياري)",
+      "rnePlaceholder": "مثال: B01123452020",
+      "fiscalSectionTitle": "النظام الجبائي التونسي (@repo/fiscal-tn)",
+      "vatExemptLabel": "توقيف / إعفاء من الأداء على القيمة المضافة",
+      "vatExemptHint": "يتطلب شهادة توقيف عمل سارية المفعول (الرقم وفترة الصلاحية).",
+      "fodecExemptLabel": "معفى من FODEC",
+      "fodecExemptHint": "مستقل عن توقيف العمل بـ TVA.",
+      "stampExemptLabel": "معفى من معلوم الطابع الجبائي",
+      "stampExemptHint": "مستقل عن توقيف العمل بـ TVA.",
+      "certNumberLabel": "رقم شهادة توقيف العمل بـ TVA",
+      "certNumberPlaceholder": "مثال: ATT-2026-0458",
+      "poRefLabel": "مرجع طلب التزود المؤشر عليه (اختياري)",
+      "poRefPlaceholder": "مثال: BCV-2026-118",
+      "validFromLabel": "صالحة من",
+      "validUntilLabel": "صالحة إلى",
+      "categoryLabel": "فئة الحرفاء",
+      "categoryPlaceholder": "اختر فئة...",
+      "riskLevelLabel": "مستوى المخاطر",
+      "sectorLabel": "القطاع / المنطقة الجغرافية",
+      "sectorPlaceholder": "اختر قطاعاً...",
+      "paymentTermLabel": "شرط الدفع الافتراضي (اختياري)",
+      "paymentTermNone": "بدون شرط دفع افتراضي",
+      "commercialUserLabel": "معرّف المكلّف التجاري (UUID)",
+      "creditAuthorizedLabel": "الجاري المسموح به (د.ت — 3 أرقام)",
+      "creditConsumedLabel": "الجاري المستهلك (د.ت — للعرض فقط)",
+      "creditConsumedHint": "يُحسب تلقائياً من المحرك التجاري ولا يمكن تعديله يدوياً.",
+      "emailLabel": "البريد الإلكتروني للفوترة",
+      "emailPlaceholder": "facturation@entreprise.tn",
+      "phoneLabel": "الهاتف",
+      "phonePlaceholder": "+216 71 234 567",
+      "addressLabel": "العنوان الكامل",
+      "addressPlaceholder": "النهج، الترقيم البريدي، المدينة، تونس"
+    },
+    "statusConfirm": {
+      "activateTitle": "تفعيل الحريف « {{code}} »؟",
+      "deactivateTitle": "تعطيل الحريف « {{code}} »؟",
+      "activateDescription": "سيعود الحريف نشطاً للعروض ووصلات التسليم والفواتير.",
+      "deactivateDescription": "سيتم تعطيل الحريف دون حذف فعلي للحفاظ على سجله التجاري."
+    },
+    "actions": {
+      "edit": "تعديل",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "emptyTitle": "لا يوجد حرفاء",
+    "emptyDescription": "لا يوجد حريف مطابق لفلاتر البحث. أنشئ بطاقة حريف جديدة.",
+    "toasts": {
+      "created": "تم إنشاء الحريف بنجاح.",
+      "updated": "تم تحديث بطاقة الحريف بنجاح.",
+      "statusUpdated": "تم تحديث حالة الحريف بنجاح."
+    }
+  },
+  "priceLists": {
+    "title": "جداول الأسعار والتخفيضات",
+    "subtitle": "ضبط جداول الأسعار والتخفيضات حسب شرائح الكميات دون تداخل.",
+    "createButton": "+ جدول أسعار جديد",
+    "filters": {
+      "searchPlaceholder": "بحث بالرمز أو التسمية...",
+      "allScopes": "جميع النطاقات",
+      "allStatuses": "جميع الحالات",
+      "scopeLabel": "النطاق",
+      "statusLabel": "الحالة"
+    },
+    "scopes": {
+      "GLOBAL": "عام (جميع الحرفاء)",
+      "CATEGORIE_CLIENT": "فئة حرفاء",
+      "CLIENT": "حريف محدد",
+      "CONTRAT": "عقد / اتفاقية"
+    },
+    "statuses": {
+      "BROUILLON": "مسودة",
+      "ACTIVE": "نشط",
+      "ARCHIVEE": "مؤرشف"
+    },
+    "columns": {
+      "code": "الرمز",
+      "intitule": "التسمية",
+      "target": "الهدف",
+      "validity": "الصلاحية",
+      "linesCount": "السطور",
+      "statut": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "targetAll": "جميع الحرفاء",
+    "actions": {
+      "edit": "تعديل",
+      "duplicate": "استنساخ",
+      "activate": "تفعيل",
+      "archive": "أرشفة",
+      "addLine": "+ إضافة سطر",
+      "removeLine": "حذف السطر"
+    },
+    "dialog": {
+      "createTitle": "جدول أسعار جديد",
+      "editTitle": "تعديل جدول الأسعار {{code}}",
+      "headerSection": "معطيات جدول الأسعار",
+      "linesSection": "سطور التسعير وشرائح الكميات",
+      "linesHint": "يجب ألا تتداخل شرائح الكميات [الكمية الدنيا، الكمية القصوى] لنفس المادة (ERR-TAR-001).",
+      "noLines": "لا توجد سطور تسعير. أضف سطراً واحداً على الأقل لتفعيل هذا الجدول.",
+      "overlapWarning": "تم اكتشاف تداخل في الشرائح الكمية (ERR-TAR-001): تحقق من الكمية الدنيا والقصوى لنفس المادة."
+    },
+    "duplicateDialog": {
+      "title": "استنساخ جدول الأسعار {{code}}",
+      "description": "إنشاء جدول أسعار جديد كمسودة بتواريخ جديدة ومراجعة سعرية اختيارية (التقريب لأقرب مليم).",
+      "newCode": "الرمز الجديد",
+      "newIntitule": "التسمية الجديدة",
+      "dateDebut": "تاريخ البداية",
+      "dateFin": "تاريخ النهاية",
+      "revisionPct": "نسبة المراجعة السعرية (%)",
+      "revisionHint": "مثال: 5 لزيادة 5%، -2.5 لتخفيض 2.5%، 0 للإبقاء على نفس الأسعار.",
+      "confirm": "استنساخ كمسودة"
+    },
+    "fields": {
+      "code": "الرمز",
+      "codePlaceholder": "مثال: TAR-2026-VIP",
+      "intitule": "التسمية",
+      "intitulePlaceholder": "مثال: جدول كبار الحرفاء 2026",
+      "portee": "النطاق",
+      "client": "الحريف المستهدف",
+      "clientPlaceholder": "اختر حريفاً",
+      "category": "فئة الحرفاء المستهدفة",
+      "categoryPlaceholder": "اختر فئة",
+      "devise": "العملة",
+      "dateDebut": "تاريخ البداية",
+      "dateFin": "تاريخ النهاية",
+      "statut": "الحالة",
+      "article": "المادة / الخدمة",
+      "articlePlaceholder": "اختر مادة",
+      "qteMin": "الكمية الدنيا",
+      "qteMax": "الكمية القصوى",
+      "prixHt": "السعر بدون أداء (TND)",
+      "remisePct": "التخفيض (%)"
+    },
+    "emptyTitle": "لا توجد جداول أسعار",
+    "emptyDescription": "لا يوجد جدول أسعار مطابق لفلاتر البحث. أنشئ أول جدول أسعار.",
+    "toasts": {
+      "created": "تم إنشاء جدول الأسعار بنجاح.",
+      "updated": "تم تحديث جدول الأسعار بنجاح.",
+      "activated": "تم تفعيل جدول الأسعار بنجاح.",
+      "archived": "تمت أرشفة جدول الأسعار.",
+      "duplicated": "تم استنساخ جدول الأسعار كمسودة بنجاح."
+    }
+  },
+  "penaltyFormulas": {
+    "title": "صيغ غرامات التأخير",
+    "subtitle": "إعداد صيغ رياضية آمنة (محلل AST بدون eval) واختبارها فورياً.",
+    "createButton": "+ صيغة جديدة",
+    "filters": {
+      "searchPlaceholder": "بحث بالرمز أو التسمية...",
+      "allStatuses": "جميع الحالات",
+      "statusLabel": "الحالة"
+    },
+    "columns": {
+      "code": "الرمز",
+      "intitule": "التسمية",
+      "expression": "الصيغة الرياضية",
+      "plafond": "السقف (%)",
+      "franchise": "أيام الإعفاء",
+      "modifiable": "قابل للتعديل بالفاتورة",
+      "statut": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "yes": "نعم",
+    "no": "لا",
+    "daysSuffix": "يوم",
+    "actions": {
+      "edit": "تعديل",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "dialog": {
+      "createTitle": "صيغة غرامة تأخير جديدة",
+      "editTitle": "تعديل الصيغة {{code}}",
+      "whitelistLabel": "المتغيرات والدوال المسموح بها (انقر للإدراج)",
+      "variablesGroup": "المتغيرات",
+      "functionsGroup": "الدوال"
+    },
+    "fields": {
+      "code": "الرمز",
+      "codePlaceholder": "مثال: PEN-PUB-02",
+      "intitule": "التسمية",
+      "intitulePlaceholder": "مثال: غرامة قياسية 0.1% يومياً",
+      "expression": "الصيغة الرياضية",
+      "expressionPlaceholder": "MIN(MONTANT_HT * 0.001 * NB_JOURS_RETARD, MONTANT_HT * 0.05)",
+      "tauxFixe": "النسبة الثابتة (%)",
+      "plafond": "السقف (%)",
+      "franchise": "أيام الإعفاء",
+      "modifiableFacture": "السماح بالتعديل اليدوي على الفاتورة"
+    },
+    "simulator": {
+      "title": "اختبار الصيغة",
+      "subtitle": "تقييم آمن عبر محلل AST على الخادم (دون حفظ).",
+      "montantHt": "MONTANT_HT (TND)",
+      "montantTtc": "MONTANT_TTC (TND)",
+      "nbJoursRetard": "NB_JOURS_RETARD",
+      "runButton": "محاكاة",
+      "running": "جاري الحساب...",
+      "resultLabel": "الغرامة المحسوبة",
+      "effectiveDays": "أيام التأخير الفعلية بعد الإعفاء: {{days}} يوم"
+    },
+    "statusConfirm": {
+      "activateTitle": "تفعيل الصيغة « {{code}} »؟",
+      "deactivateTitle": "تعطيل الصيغة « {{code}} »؟",
+      "activateDescription": "ستعود هذه الصيغة متاحة للاختيار في العقود والفواتير.",
+      "deactivateDescription": "سيتم تعطيل الصيغة دون حذف فعلي للحفاظ على السجل."
+    },
+    "emptyTitle": "لا توجد صيغ غرامات",
+    "emptyDescription": "لا توجد صيغة مطابقة لفلاتر البحث. أنشئ أول صيغة غرامة تأخير.",
+    "toasts": {
+      "created": "تم إنشاء صيغة الغرامة بنجاح.",
+      "updated": "تم تحديث صيغة الغرامة بنجاح.",
+      "statusUpdated": "تم تحديث حالة الصيغة بنجاح."
     }
   }
 }

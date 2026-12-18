@@ -11,6 +11,7 @@ import type {
   OpenPricingPeriodRepoInput,
   OpenPricingPeriodRepoResult,
   PricingArticleSummaryRecord,
+  PricingCustomerCategorySummaryRecord,
   PricingDetailRecord,
   PricingPeriodRecord,
   PricingRecord,
@@ -45,6 +46,10 @@ const SEC_DR_B = "70000000-0000-4000-8000-000000000003";
 class InMemoryPricingRepository implements PricingRepository {
   private readonly articles = new Map<string, { tenantId: string; rec: PricingArticleSummaryRecord }>();
   private readonly sectors = new Map<string, { tenantId: string; rec: PricingSectorSummaryRecord }>();
+  private readonly customerCategories = new Map<
+    string,
+    { tenantId: string; rec: PricingCustomerCategorySummaryRecord }
+  >();
   private readonly vats = new Map<string, PricingVatSummaryRecord>();
   private readonly pricings = new Map<
     string,
@@ -175,6 +180,9 @@ class InMemoryPricingRepository implements PricingRepository {
     const articleEntry = this.articles.get(header.article_id);
     if (!articleEntry) return null;
     const sectorEntry = header.secteur_zone_id ? this.sectors.get(header.secteur_zone_id) : null;
+    const categoryEntry = header.categorie_client_id
+      ? this.customerCategories.get(header.categorie_client_id)
+      : null;
     const periods = Array.from(this.periods.values())
       .filter((p) => p.tarification_id === id && p.tenant_id === header.tenant_id)
       .sort((a, b) => b.date_debut.localeCompare(a.date_debut));
@@ -184,6 +192,7 @@ class InMemoryPricingRepository implements PricingRepository {
       ...header,
       article: articleEntry.rec,
       secteur_zone: sectorEntry ? sectorEntry.rec : null,
+      categorie_client: categoryEntry ? categoryEntry.rec : null,
       current_period,
       periods
     };
@@ -256,6 +265,15 @@ class InMemoryPricingRepository implements PricingRepository {
     sectorId: string
   ): Promise<PricingSectorSummaryRecord | null> {
     const entry = this.sectors.get(sectorId);
+    if (!entry || entry.tenantId !== tenantId) return null;
+    return entry.rec;
+  }
+
+  async findCustomerCategoryByIdAndTenant(
+    tenantId: string,
+    categoryId: string
+  ): Promise<PricingCustomerCategorySummaryRecord | null> {
+    const entry = this.customerCategories.get(categoryId);
     if (!entry || entry.tenantId !== tenantId) return null;
     return entry.rec;
   }

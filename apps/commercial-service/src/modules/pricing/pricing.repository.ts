@@ -21,6 +21,14 @@ export interface PricingSectorSummaryRecord {
   statut: ActiveStatus;
 }
 
+export interface PricingCustomerCategorySummaryRecord {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  statut: ActiveStatus;
+}
+
 export interface PricingVatSummaryRecord {
   id: string;
   tenant_id: string;
@@ -58,6 +66,7 @@ export interface PricingRecord {
   updated_at: Date;
   article: PricingArticleSummaryRecord;
   secteur_zone: PricingSectorSummaryRecord | null;
+  categorie_client: PricingCustomerCategorySummaryRecord | null;
   current_period: PricingPeriodRecord | null;
 }
 
@@ -114,6 +123,10 @@ export interface PricingRepository {
     tenantId: string,
     sectorId: string
   ): Promise<PricingSectorSummaryRecord | null>;
+  findCustomerCategoryByIdAndTenant(
+    tenantId: string,
+    categoryId: string
+  ): Promise<PricingCustomerCategorySummaryRecord | null>;
   findVatByIdAndTenant(tenantId: string, vatId: string): Promise<PricingVatSummaryRecord | null>;
   createWithInitialPeriod(
     tenantId: string,
@@ -227,6 +240,15 @@ const PRICING_INCLUDE = {
       statut: true
     }
   },
+  categorie_client: {
+    select: {
+      id: true,
+      code: true,
+      libelle_fr: true,
+      libelle_ar: true,
+      statut: true
+    }
+  },
   periods: {
     include: {
       tva: true
@@ -271,6 +293,15 @@ function mapPricing(row: PrismaPricingRow): PricingDetailRecord {
           libelle_ar: row.secteur_zone.libelle_ar,
           type_entite_id: row.secteur_zone.type_entite_id,
           statut: row.secteur_zone.statut
+        }
+      : null,
+    categorie_client: row.categorie_client
+      ? {
+          id: row.categorie_client.id,
+          code: row.categorie_client.code,
+          libelle_fr: row.categorie_client.libelle_fr,
+          libelle_ar: row.categorie_client.libelle_ar,
+          statut: row.categorie_client.statut
         }
       : null,
     current_period: currentPeriod,
@@ -389,6 +420,22 @@ export class PrismaPricingRepository implements PricingRepository {
         libelle_fr: true,
         libelle_ar: true,
         type_entite_id: true,
+        statut: true
+      }
+    });
+  }
+
+  async findCustomerCategoryByIdAndTenant(
+    tenantId: string,
+    categoryId: string
+  ): Promise<PricingCustomerCategorySummaryRecord | null> {
+    return this.prisma.customerCategory.findFirst({
+      where: { id: categoryId, tenant_id: tenantId },
+      select: {
+        id: true,
+        code: true,
+        libelle_fr: true,
+        libelle_ar: true,
         statut: true
       }
     });

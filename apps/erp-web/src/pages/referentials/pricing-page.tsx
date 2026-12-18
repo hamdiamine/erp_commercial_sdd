@@ -30,6 +30,7 @@ import {
 import { EmptyState, ErrorState } from "../../components/page-states.js";
 import { Can } from "../../features/auth/can.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
+import { useCustomerCategoriesQuery } from "../../features/referentials/customer-categories-hooks.js";
 import {
   useCreatePricingMutation,
   usePricingFamiliesQuery,
@@ -69,6 +70,7 @@ export function PricingPage() {
   // Filters
   const [articleFilter, setArticleFilter] = React.useState("");
   const [sectorFilter, setSectorFilter] = React.useState("");
+  const [customerCategoryFilter, setCustomerCategoryFilter] = React.useState("");
   const [statusFilter, setStatusFilter] = React.useState<ActiveStatus | "">("");
 
   // Dialog & Drawer states
@@ -81,11 +83,16 @@ export function PricingPage() {
   const articlesQuery = useCatalogItemsListQuery("ACTIF");
   const familiesQuery = usePricingFamiliesQuery();
   const sectorsQuery = useSectorsListQuery({ statut: "ACTIF" });
+  const customerCategoriesQuery = useCustomerCategoriesQuery({ statut: "ACTIF" });
   const vatQuery = useVatRatesQuery({ statut: "ACTIF" });
 
   const articles = React.useMemo(() => articlesQuery.data ?? [], [articlesQuery.data]);
   const families = React.useMemo(() => familiesQuery.data ?? [], [familiesQuery.data]);
   const sectors = React.useMemo(() => sectorsQuery.data ?? [], [sectorsQuery.data]);
+  const customerCategories = React.useMemo(
+    () => customerCategoriesQuery.data ?? [],
+    [customerCategoriesQuery.data]
+  );
   const activeVatRates = React.useMemo(() => vatQuery.data ?? [], [vatQuery.data]);
 
   const familyDefaultVatMap = React.useMemo(() => {
@@ -121,6 +128,7 @@ export function PricingPage() {
   const pricingQuery = usePricingListQuery({
     ...(articleFilter ? { articleId: articleFilter } : {}),
     ...(sectorFilter ? { secteurZoneId: sectorFilter } : {}),
+    ...(customerCategoryFilter ? { categorieClientId: customerCategoryFilter } : {}),
     ...(statusFilter ? { statut: statusFilter } : {})
   });
 
@@ -300,18 +308,23 @@ export function PricingPage() {
               </select>
             </div>
 
-            {/* Customer category filter (ready for Customer Categories lot) */}
+            {/* Customer category filter */}
             <div className="space-y-1.5">
               <Label htmlFor="filter-customer-category">
                 {t("referentials:pricing.filters.customerCategory")}
               </Label>
               <select
                 id="filter-customer-category"
-                disabled
-                value=""
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background disabled:cursor-not-allowed disabled:opacity-60"
+                value={customerCategoryFilter}
+                onChange={(e) => setCustomerCategoryFilter(e.target.value)}
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="">{t("referentials:pricing.filters.allCustomerCategories")}</option>
+                {customerCategories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.code} — {isAr && cat.libelle_ar ? cat.libelle_ar : cat.libelle_fr}
+                  </option>
+                ))}
               </select>
             </div>
 
@@ -400,7 +413,18 @@ export function PricingPage() {
                           )}
                         </TableCell>
                         <TableCell>
-                          {item.categorie_client_id ? (
+                          {item.categorie_client ? (
+                            <div className="flex flex-col">
+                              <span dir="ltr" className="font-mono text-xs text-muted-foreground">
+                                {item.categorie_client.code}
+                              </span>
+                              <span className="text-sm">
+                                {isAr && item.categorie_client.libelle_ar
+                                  ? item.categorie_client.libelle_ar
+                                  : item.categorie_client.libelle_fr}
+                              </span>
+                            </div>
+                          ) : item.categorie_client_id ? (
                             <span dir="ltr" className="font-mono text-xs">
                               {item.categorie_client_id.slice(0, 8)}
                             </span>
@@ -533,20 +557,24 @@ export function PricingPage() {
               </p>
             </div>
 
-            {/* Customer category (optional, ready for Lot Catégories Clients) */}
+            {/* Customer category (optional) */}
             <div className="space-y-1.5">
               <Label htmlFor="create-pricing-category">
                 {t("referentials:pricing.createDialog.customerCategoryLabel")}
               </Label>
               <select
                 id="create-pricing-category"
-                disabled
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background disabled:cursor-not-allowed disabled:opacity-60"
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 {...form.register("categorie_client_id")}
               >
                 <option value="">
-                  {t("referentials:pricing.createDialog.customerCategoryUnavailable")}
+                  {t("referentials:pricing.createDialog.customerCategoryPlaceholder")}
                 </option>
+                {customerCategories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.code} — {isAr && cat.libelle_ar ? cat.libelle_ar : cat.libelle_fr}
+                  </option>
+                ))}
               </select>
             </div>
 

@@ -439,6 +439,8 @@
       "entityGlobalHint": "Cet article n'est pas indexé par entité : le tarif sera global.",
       "entityFilteredHint": "Filtré automatiquement sur le type d'entité d'indexation configuré sur l'article.",
       "customerCategoryLabel": "Catégorie client (optionnelle)",
+      "customerCategoryAll": "Toutes les catégories clients",
+      "customerCategoryPlaceholder": "Toutes catégories (tarif standard)",
       "customerCategoryUnavailable": "Aucune catégorie client disponible (tarif applicable à toutes les catégories)",
       "vatLabel": "TVA",
       "vatPlaceholder": "Sélectionner une TVA...",
@@ -625,6 +627,341 @@
       "created": "Motif / action créé avec succès.",
       "updated": "Motif / action mis à jour avec succès.",
       "statusUpdated": "Statut mis à jour."
+    }
+  },
+  "customerCategories": {
+    "title": "Catégories Clients & Profils de Risque",
+    "subtitle": "Définissez les profils de solvabilité, plafonds d'encours par défaut, remises maximales et scénarios de relance.",
+    "newButton": "+ Nouvelle catégorie",
+    "searchPlaceholder": "Rechercher par code ou libellé...",
+    "allRisks": "Tous les niveaux de risque",
+    "allStatuses": "Tous les statuts",
+    "columns": {
+      "code": "Code",
+      "label": "Libellé",
+      "riskLevel": "Niveau de risque",
+      "defaultCredit": "Encours défaut (TND)",
+      "maxDiscount": "Remise max",
+      "alertDelay": "Alerte contentieux",
+      "autoBlock": "Blocage auto",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "riskLevels": {
+      "SOLVABLE": "Solvable",
+      "MOYENNEMENT_SOLVABLE": "Moyennement solvable",
+      "A_RISQUE": "À risque",
+      "PONCTUEL": "Ponctuel"
+    },
+    "daysSuffix": "{{days}} j",
+    "yes": "Oui",
+    "no": "Non",
+    "sheet": {
+      "createTitle": "Nouvelle catégorie client",
+      "editTitle": "Modifier la catégorie client",
+      "description": "Les plafonds par défaut s'appliquent aux nouveaux clients sans surcharger les fiches existantes.",
+      "codeLabel": "Code",
+      "codePlaceholder": "Ex. CAT-PME",
+      "labelFrLabel": "Libellé (FR)",
+      "labelFrPlaceholder": "Ex. PME & Entreprises",
+      "labelArLabel": "Libellé (AR)",
+      "labelArPlaceholder": "مثال: المؤسسات الصغرى والمتوسطة",
+      "riskLevelLabel": "Niveau de risque",
+      "defaultCreditLabel": "Encours par défaut (TND — 3 décimales)",
+      "maxDiscountLabel": "Remise maximale autorisée (%)",
+      "alertDelayLabel": "Délai d'alerte contentieux (jours >= 1)",
+      "autoBlockLabel": "Blocage automatique sur impayé",
+      "autoBlockHint": "Bloque automatiquement les nouvelles commandes/factures en cas de dépassement d'échéance.",
+      "scenarioLabel": "Scénario de relance associé (optionnel)",
+      "scenarioNone": "Aucun scénario par défaut"
+    },
+    "statusConfirm": {
+      "activateTitle": "Activer la catégorie « {{code}} » ?",
+      "deactivateTitle": "Désactiver la catégorie « {{code}} » ?",
+      "activateDescription": "Cette catégorie redeviendra sélectionnable pour les nouveaux clients et tarifs.",
+      "deactivateDescription": "Cette catégorie sera masquée des nouvelles saisies tout en conservant les clients existants."
+    },
+    "actions": {
+      "edit": "Modifier",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "emptyTitle": "Aucune catégorie client trouvée",
+    "emptyDescription": "Aucune catégorie ne correspond à vos critères. Créez une nouvelle catégorie client.",
+    "status": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif"
+    },
+    "toasts": {
+      "created": "Catégorie client créée avec succès.",
+      "updated": "Catégorie client mise à jour avec succès.",
+      "statusUpdated": "Statut de la catégorie mis à jour."
+    }
+  },
+  "customers": {
+    "title": "Clients",
+    "subtitle": "Gérez le référentiel clients, les matricules fiscaux tunisiens, la suspension TVA et les plafonds d'encours.",
+    "newButton": "+ Nouveau client",
+    "searchPlaceholder": "Rechercher par code, raison sociale, MF, e-mail...",
+    "allCategories": "Toutes les catégories",
+    "allSectors": "Tous les secteurs",
+    "allStatuses": "Tous les statuts",
+    "columns": {
+      "code": "Code",
+      "name": "Raison sociale",
+      "taxId": "MF / CIN",
+      "category": "Catégorie & Risque",
+      "sector": "Secteur",
+      "credit": "Encours (Autorisé / Consommé)",
+      "fiscal": "Fiscalité",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "types": {
+      "MORALE": "Personne morale",
+      "PHYSIQUE": "Personne physique",
+      "ADMINISTRATION_PUBLIQUE": "Administration publique"
+    },
+    "statuses": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif",
+      "BLOQUE_RECOUVREMENT": "Bloqué recouvrement",
+      "CONTENTIEUX": "Contentieux"
+    },
+    "badges": {
+      "vatSuspended": "TVA suspendue",
+      "fodecExempt": "Exo. FODEC",
+      "stampExempt": "Exo. Timbre",
+      "workflowLocked": "Verrouillé workflow"
+    },
+    "tabs": {
+      "identityFiscal": "Identité & Fiscalité",
+      "financial": "Financier & Encours",
+      "contacts": "Contacts & Adresse"
+    },
+    "sheet": {
+      "createTitle": "Nouveau client",
+      "editTitle": "Modifier la fiche client",
+      "description": "Les paramètres fiscaux (suspension TVA, FODEC, timbre) alimentent directement le moteur fiscal tunisien.",
+      "codeLabel": "Code client (optionnel — auto-généré si vide)",
+      "codePlaceholder": "Ex. CL-00001",
+      "typeLabel": "Type de client",
+      "nameLabel": "Raison sociale / Nom complet",
+      "namePlaceholder": "Ex. Carthage Industries SARL",
+      "taxIdLabel": "Matricule Fiscal (ou CIN 8 chiffres)",
+      "taxIdPlaceholder": "1234567/A/M/000",
+      "rneLabel": "Registre RNE (optionnel)",
+      "rnePlaceholder": "Ex. B01123452020",
+      "fiscalSectionTitle": "Régime fiscal tunisien (@repo/fiscal-tn)",
+      "vatExemptLabel": "Suspension / Exonération de TVA",
+      "vatExemptHint": "Nécessite une attestation de suspension TVA valide (numéro et période).",
+      "fodecExemptLabel": "Exonéré de FODEC",
+      "fodecExemptHint": "Indépendant de la suspension de TVA.",
+      "stampExemptLabel": "Exonéré de Timbre Fiscal",
+      "stampExemptHint": "Indépendant de la suspension de TVA.",
+      "certNumberLabel": "Numéro d'attestation de suspension TVA",
+      "certNumberPlaceholder": "Ex. ATT-2026-0458",
+      "poRefLabel": "Référence bon de commande visé (optionnel)",
+      "poRefPlaceholder": "Ex. BCV-2026-118",
+      "validFromLabel": "Valide du",
+      "validUntilLabel": "Valide jusqu'au",
+      "categoryLabel": "Catégorie client",
+      "categoryPlaceholder": "Sélectionner une catégorie...",
+      "riskLevelLabel": "Niveau de risque",
+      "sectorLabel": "Secteur / Zone géographique",
+      "sectorPlaceholder": "Sélectionner un secteur...",
+      "paymentTermLabel": "Modalité de paiement par défaut (optionnelle)",
+      "paymentTermNone": "Aucune modalité par défaut",
+      "commercialUserLabel": "Identifiant commercial (UUID)",
+      "creditAuthorizedLabel": "Encours autorisé (TND — 3 décimales)",
+      "creditConsumedLabel": "Encours consommé (TND — lecture seule)",
+      "creditConsumedHint": "Calculé automatiquement par le moteur commercial ; non modifiable manuellement.",
+      "emailLabel": "E-mail de facturation",
+      "emailPlaceholder": "facturation@entreprise.tn",
+      "phoneLabel": "Téléphone",
+      "phonePlaceholder": "+216 71 234 567",
+      "addressLabel": "Adresse complète",
+      "addressPlaceholder": "Rue, code postal, ville, Tunisie"
+    },
+    "statusConfirm": {
+      "activateTitle": "Activer le client « {{code}} » ?",
+      "deactivateTitle": "Désactiver le client « {{code}} » ?",
+      "activateDescription": "Le client redeviendra actif pour les devis, bons de livraison et factures.",
+      "deactivateDescription": "Le client sera désactivé sans suppression physique afin de préserver son historique commercial."
+    },
+    "actions": {
+      "edit": "Modifier",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "emptyTitle": "Aucun client trouvé",
+    "emptyDescription": "Aucun client ne correspond à vos filtres. Créez une nouvelle fiche client.",
+    "toasts": {
+      "created": "Client créé avec succès.",
+      "updated": "Fiche client mise à jour avec succès.",
+      "statusUpdated": "Statut du client mis à jour."
+    }
+  },
+  "priceLists": {
+    "title": "Fiches Tarifs & Grilles de Remises",
+    "subtitle": "Définissez vos grilles tarifaires et remises par paliers de quantités sans chevauchement.",
+    "createButton": "+ Nouvelle fiche tarif",
+    "filters": {
+      "searchPlaceholder": "Rechercher par code ou intitulé...",
+      "allScopes": "Toutes les portées",
+      "allStatuses": "Tous les statuts",
+      "scopeLabel": "Portée",
+      "statusLabel": "Statut"
+    },
+    "scopes": {
+      "GLOBAL": "Globale (Tous les clients)",
+      "CATEGORIE_CLIENT": "Catégorie client",
+      "CLIENT": "Client spécifique",
+      "CONTRAT": "Contrat / Convention"
+    },
+    "statuses": {
+      "BROUILLON": "Brouillon",
+      "ACTIVE": "Active",
+      "ARCHIVEE": "Archivée"
+    },
+    "columns": {
+      "code": "Code",
+      "intitule": "Intitulé",
+      "target": "Cible",
+      "validity": "Validité",
+      "linesCount": "Lignes",
+      "statut": "Statut",
+      "actions": "Actions"
+    },
+    "targetAll": "Tous les clients",
+    "actions": {
+      "edit": "Modifier",
+      "duplicate": "Dupliquer",
+      "activate": "Activer",
+      "archive": "Archiver",
+      "addLine": "+ Ajouter ligne",
+      "removeLine": "Supprimer la ligne"
+    },
+    "dialog": {
+      "createTitle": "Nouvelle fiche tarif",
+      "editTitle": "Modifier la fiche tarif {{code}}",
+      "headerSection": "En-tête de la fiche tarif",
+      "linesSection": "Lignes tarifaires & paliers de quantités",
+      "linesHint": "Les paliers [Qté min, Qté max] d'un même article ne doivent pas se chevaucher (ERR-TAR-001).",
+      "noLines": "Aucune ligne tarifaire. Ajoutez au moins une ligne pour pouvoir activer cette fiche.",
+      "overlapWarning": "Chevauchement de paliers détecté (ERR-TAR-001) : vérifiez les quantités min/max pour le même article."
+    },
+    "duplicateDialog": {
+      "title": "Dupliquer la fiche tarif {{code}}",
+      "description": "Créez une nouvelle fiche tarif en brouillon avec de nouvelles dates et une révision tarifaire optionnelle (arrondi Half-Up au millime).",
+      "newCode": "Nouveau code",
+      "newIntitule": "Nouvel intitulé",
+      "dateDebut": "Date début",
+      "dateFin": "Date fin",
+      "revisionPct": "Révision tarifaire (%)",
+      "revisionHint": "Ex. 5 pour +5 %, -2.5 pour -2,5 %, 0 pour conserver les prix identiques.",
+      "confirm": "Dupliquer en brouillon"
+    },
+    "fields": {
+      "code": "Code",
+      "codePlaceholder": "Ex. TAR-2026-VIP",
+      "intitule": "Intitulé",
+      "intitulePlaceholder": "Ex. Grille VIP 2026",
+      "portee": "Portée",
+      "client": "Client cible",
+      "clientPlaceholder": "Sélectionner un client",
+      "category": "Catégorie client cible",
+      "categoryPlaceholder": "Sélectionner une catégorie",
+      "devise": "Devise",
+      "dateDebut": "Date début",
+      "dateFin": "Date fin",
+      "statut": "Statut",
+      "article": "Article / Service",
+      "articlePlaceholder": "Sélectionner un article",
+      "qteMin": "Qté min",
+      "qteMax": "Qté max",
+      "prixHt": "Prix HT (TND)",
+      "remisePct": "Remise (%)"
+    },
+    "emptyTitle": "Aucune fiche tarif trouvée",
+    "emptyDescription": "Aucune fiche tarif ne correspond à vos filtres. Créez votre première grille tarifaire.",
+    "toasts": {
+      "created": "Fiche tarif créée avec succès.",
+      "updated": "Fiche tarif mise à jour avec succès.",
+      "activated": "Fiche tarif activée avec succès.",
+      "archived": "Fiche tarif archivée.",
+      "duplicated": "Fiche tarif dupliquée en brouillon avec succès."
+    }
+  },
+  "penaltyFormulas": {
+    "title": "Formules de Pénalité de Retard",
+    "subtitle": "Configurez vos formules mathématiques sécurisées (parseur AST sans eval) et testez-les en temps réel.",
+    "createButton": "+ Nouvelle formule",
+    "filters": {
+      "searchPlaceholder": "Rechercher par code ou intitulé...",
+      "allStatuses": "Tous les statuts",
+      "statusLabel": "Statut"
+    },
+    "columns": {
+      "code": "Code",
+      "intitule": "Intitulé",
+      "expression": "Expression",
+      "plafond": "Plafond (%)",
+      "franchise": "Franchise (j)",
+      "modifiable": "Modifiable facture",
+      "statut": "Statut",
+      "actions": "Actions"
+    },
+    "yes": "Oui",
+    "no": "Non",
+    "daysSuffix": "j",
+    "actions": {
+      "edit": "Modifier",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "dialog": {
+      "createTitle": "Nouvelle formule de pénalité",
+      "editTitle": "Modifier la formule {{code}}",
+      "whitelistLabel": "Variables et fonctions autorisées (cliquer pour insérer)",
+      "variablesGroup": "Variables",
+      "functionsGroup": "Fonctions"
+    },
+    "fields": {
+      "code": "Code",
+      "codePlaceholder": "Ex. PEN-PUB-02",
+      "intitule": "Intitulé",
+      "intitulePlaceholder": "Ex. Pénalité standard 0,1 %/jour",
+      "expression": "Expression mathématique",
+      "expressionPlaceholder": "MIN(MONTANT_HT * 0.001 * NB_JOURS_RETARD, MONTANT_HT * 0.05)",
+      "tauxFixe": "Taux fixe (%)",
+      "plafond": "Plafond (%)",
+      "franchise": "Jours de franchise",
+      "modifiableFacture": "Autoriser la surcharge manuelle sur facture"
+    },
+    "simulator": {
+      "title": "Tester la formule",
+      "subtitle": "Évaluation sécurisée via AST côté serveur (zéro persistance).",
+      "montantHt": "MONTANT_HT (TND)",
+      "montantTtc": "MONTANT_TTC (TND)",
+      "nbJoursRetard": "NB_JOURS_RETARD",
+      "runButton": "Simuler",
+      "running": "Calcul...",
+      "resultLabel": "Pénalité calculée",
+      "effectiveDays": "Jours effectifs après franchise : {{days}} j"
+    },
+    "statusConfirm": {
+      "activateTitle": "Activer la formule « {{code}} » ?",
+      "deactivateTitle": "Désactiver la formule « {{code}} » ?",
+      "activateDescription": "Cette formule redeviendra sélectionnable dans les contrats et factures.",
+      "deactivateDescription": "Cette formule sera désactivée sans suppression physique afin de préserver l'historique."
+    },
+    "emptyTitle": "Aucune formule de pénalité trouvée",
+    "emptyDescription": "Aucune formule ne correspond à vos filtres. Créez votre première formule de pénalité.",
+    "toasts": {
+      "created": "Formule de pénalité créée avec succès.",
+      "updated": "Formule de pénalité mise à jour avec succès.",
+      "statusUpdated": "Statut de la formule mis à jour."
     }
   }
 }

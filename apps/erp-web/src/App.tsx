@@ -19,6 +19,10 @@ import { CatalogPage } from "./pages/referentials/catalog-page.js";
 import { PricingPage } from "./pages/referentials/pricing-page.js";
 import { PaymentTermsPage } from "./pages/referentials/payment-terms-page.js";
 import { ReasonsDunningPage } from "./pages/referentials/reasons-dunning-page.js";
+import { CustomerCategoriesPage } from "./pages/referentials/customer-categories-page.js";
+import { CustomersPage } from "./pages/referentials/customers-page.js";
+import { PriceListsPage } from "./pages/referentials/price-lists-page.js";
+import { PenaltyFormulasPage } from "./pages/referentials/penalty-formulas-page.js";
 import { VocabulariesPage } from "./pages/referentials/vocabularies-page.js";
 import { RolesPage } from "./pages/roles-page.js";
 import { UsersPage } from "./pages/users-page.js";
@@ -146,6 +150,38 @@ export function App() {
                   element={
                     <ProtectedRoute anyOf={["referentials:read", "reasons_dunning:manage"]}>
                       <ReasonsDunningPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/customer-categories"
+                  element={
+                    <ProtectedRoute anyOf={["referentials:read", "customers:manage"]}>
+                      <CustomerCategoriesPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/customers"
+                  element={
+                    <ProtectedRoute anyOf={["referentials:read", "customers:manage"]}>
+                      <CustomersPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/price-lists"
+                  element={
+                    <ProtectedRoute anyOf={["referentials:read", "price_lists:manage"]}>
+                      <PriceListsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/penalty-formulas"
+                  element={
+                    <ProtectedRoute anyOf={["referentials:read", "penalty_formulas:manage"]}>
+                      <PenaltyFormulasPage />
                     </ProtectedRoute>
                   }
                 />

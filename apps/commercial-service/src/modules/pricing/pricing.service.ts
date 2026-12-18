@@ -65,6 +65,12 @@ export interface PricingDto {
     libelle_ar: string | null;
     type_entite_id: string;
   } | null;
+  categorie_client: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
   current_period: PricingPeriodDto | null;
 }
 
@@ -127,6 +133,14 @@ function toPricingDto(record: PricingRecord): PricingDto {
           libelle_fr: record.secteur_zone.libelle_fr,
           libelle_ar: record.secteur_zone.libelle_ar,
           type_entite_id: record.secteur_zone.type_entite_id
+        }
+      : null,
+    categorie_client: record.categorie_client
+      ? {
+          id: record.categorie_client.id,
+          code: record.categorie_client.code,
+          libelle_fr: record.categorie_client.libelle_fr,
+          libelle_ar: record.categorie_client.libelle_ar
         }
       : null,
     current_period: record.current_period ? toPeriodDto(record.current_period) : null
@@ -213,6 +227,20 @@ export class PricingService {
           "ERR-TAR-INDEX-ENTITY-MISMATCH",
           "Sector entity type does not match the article indexation entity type"
         );
+      }
+    }
+
+    // 2b. Validate customer category if provided (same tenant & active)
+    if (categorieClientId !== null) {
+      const category = await this.repository.findCustomerCategoryByIdAndTenant(
+        ctx.tenantId,
+        categorieClientId
+      );
+      if (!category) {
+        throw new AppError(404, "NOT_FOUND", "Customer category not found");
+      }
+      if (category.statut !== "ACTIF") {
+        throw new AppError(400, "ERR-CLI-INVALID-CATEGORY", "Customer category must be active");
       }
     }
 

@@ -78,6 +78,31 @@ export type PaymentTerm = $Result.DefaultSelection<Prisma.$PaymentTermPayload>
  * 
  */
 export type ReasonAction = $Result.DefaultSelection<Prisma.$ReasonActionPayload>
+/**
+ * Model CustomerCategory
+ * 
+ */
+export type CustomerCategory = $Result.DefaultSelection<Prisma.$CustomerCategoryPayload>
+/**
+ * Model Customer
+ * 
+ */
+export type Customer = $Result.DefaultSelection<Prisma.$CustomerPayload>
+/**
+ * Model PriceList
+ * 
+ */
+export type PriceList = $Result.DefaultSelection<Prisma.$PriceListPayload>
+/**
+ * Model PriceListLine
+ * 
+ */
+export type PriceListLine = $Result.DefaultSelection<Prisma.$PriceListLinePayload>
+/**
+ * Model PenaltyFormula
+ * 
+ */
+export type PenaltyFormula = $Result.DefaultSelection<Prisma.$PenaltyFormulaPayload>
 
 /**
  * Enums
@@ -149,6 +174,54 @@ export const TriggerMode: {
 
 export type TriggerMode = (typeof TriggerMode)[keyof typeof TriggerMode]
 
+
+export const RiskLevel: {
+  SOLVABLE: 'SOLVABLE',
+  MOYENNEMENT_SOLVABLE: 'MOYENNEMENT_SOLVABLE',
+  A_RISQUE: 'A_RISQUE',
+  PONCTUEL: 'PONCTUEL'
+};
+
+export type RiskLevel = (typeof RiskLevel)[keyof typeof RiskLevel]
+
+
+export const CustomerType: {
+  MORALE: 'MORALE',
+  PHYSIQUE: 'PHYSIQUE',
+  ADMINISTRATION_PUBLIQUE: 'ADMINISTRATION_PUBLIQUE'
+};
+
+export type CustomerType = (typeof CustomerType)[keyof typeof CustomerType]
+
+
+export const CustomerStatus: {
+  ACTIF: 'ACTIF',
+  INACTIF: 'INACTIF',
+  BLOQUE_RECOUVREMENT: 'BLOQUE_RECOUVREMENT',
+  CONTENTIEUX: 'CONTENTIEUX'
+};
+
+export type CustomerStatus = (typeof CustomerStatus)[keyof typeof CustomerStatus]
+
+
+export const PriceListScope: {
+  GLOBAL: 'GLOBAL',
+  CATEGORIE_CLIENT: 'CATEGORIE_CLIENT',
+  CLIENT: 'CLIENT',
+  CONTRAT: 'CONTRAT'
+};
+
+export type PriceListScope = (typeof PriceListScope)[keyof typeof PriceListScope]
+
+
+export const PriceListStatus: {
+  BROUILLON: 'BROUILLON',
+  ACTIVE: 'ACTIVE',
+  ARCHIVEE: 'ARCHIVEE'
+};
+
+export type PriceListStatus = (typeof PriceListStatus)[keyof typeof PriceListStatus]
+
 }
 
 export type ActiveStatus = $Enums.ActiveStatus
@@ -178,6 +251,26 @@ export const ReasonUsageCategory: typeof $Enums.ReasonUsageCategory
 export type TriggerMode = $Enums.TriggerMode
 
 export const TriggerMode: typeof $Enums.TriggerMode
+
+export type RiskLevel = $Enums.RiskLevel
+
+export const RiskLevel: typeof $Enums.RiskLevel
+
+export type CustomerType = $Enums.CustomerType
+
+export const CustomerType: typeof $Enums.CustomerType
+
+export type CustomerStatus = $Enums.CustomerStatus
+
+export const CustomerStatus: typeof $Enums.CustomerStatus
+
+export type PriceListScope = $Enums.PriceListScope
+
+export const PriceListScope: typeof $Enums.PriceListScope
+
+export type PriceListStatus = $Enums.PriceListStatus
+
+export const PriceListStatus: typeof $Enums.PriceListStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -426,6 +519,56 @@ export class PrismaClient<
     * ```
     */
   get reasonAction(): Prisma.ReasonActionDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.customerCategory`: Exposes CRUD operations for the **CustomerCategory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CustomerCategories
+    * const customerCategories = await prisma.customerCategory.findMany()
+    * ```
+    */
+  get customerCategory(): Prisma.CustomerCategoryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.customer`: Exposes CRUD operations for the **Customer** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Customers
+    * const customers = await prisma.customer.findMany()
+    * ```
+    */
+  get customer(): Prisma.CustomerDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.priceList`: Exposes CRUD operations for the **PriceList** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PriceLists
+    * const priceLists = await prisma.priceList.findMany()
+    * ```
+    */
+  get priceList(): Prisma.PriceListDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.priceListLine`: Exposes CRUD operations for the **PriceListLine** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PriceListLines
+    * const priceListLines = await prisma.priceListLine.findMany()
+    * ```
+    */
+  get priceListLine(): Prisma.PriceListLineDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.penaltyFormula`: Exposes CRUD operations for the **PenaltyFormula** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PenaltyFormulas
+    * const penaltyFormulas = await prisma.penaltyFormula.findMany()
+    * ```
+    */
+  get penaltyFormula(): Prisma.PenaltyFormulaDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -879,7 +1022,12 @@ export namespace Prisma {
     Pricing: 'Pricing',
     PricingPeriod: 'PricingPeriod',
     PaymentTerm: 'PaymentTerm',
-    ReasonAction: 'ReasonAction'
+    ReasonAction: 'ReasonAction',
+    CustomerCategory: 'CustomerCategory',
+    Customer: 'Customer',
+    PriceList: 'PriceList',
+    PriceListLine: 'PriceListLine',
+    PenaltyFormula: 'PenaltyFormula'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -898,7 +1046,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction"
+      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction" | "customerCategory" | "customer" | "priceList" | "priceListLine" | "penaltyFormula"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -1864,6 +2012,376 @@ export namespace Prisma {
           }
         }
       }
+      CustomerCategory: {
+        payload: Prisma.$CustomerCategoryPayload<ExtArgs>
+        fields: Prisma.CustomerCategoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CustomerCategoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerCategoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CustomerCategoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerCategoryPayload>
+          }
+          findFirst: {
+            args: Prisma.CustomerCategoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerCategoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CustomerCategoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerCategoryPayload>
+          }
+          findMany: {
+            args: Prisma.CustomerCategoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerCategoryPayload>[]
+          }
+          create: {
+            args: Prisma.CustomerCategoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerCategoryPayload>
+          }
+          createMany: {
+            args: Prisma.CustomerCategoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CustomerCategoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerCategoryPayload>[]
+          }
+          delete: {
+            args: Prisma.CustomerCategoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerCategoryPayload>
+          }
+          update: {
+            args: Prisma.CustomerCategoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerCategoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.CustomerCategoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CustomerCategoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CustomerCategoryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerCategoryPayload>[]
+          }
+          upsert: {
+            args: Prisma.CustomerCategoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerCategoryPayload>
+          }
+          aggregate: {
+            args: Prisma.CustomerCategoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCustomerCategory>
+          }
+          groupBy: {
+            args: Prisma.CustomerCategoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CustomerCategoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CustomerCategoryCountArgs<ExtArgs>
+            result: $Utils.Optional<CustomerCategoryCountAggregateOutputType> | number
+          }
+        }
+      }
+      Customer: {
+        payload: Prisma.$CustomerPayload<ExtArgs>
+        fields: Prisma.CustomerFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CustomerFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CustomerFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerPayload>
+          }
+          findFirst: {
+            args: Prisma.CustomerFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CustomerFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerPayload>
+          }
+          findMany: {
+            args: Prisma.CustomerFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerPayload>[]
+          }
+          create: {
+            args: Prisma.CustomerCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerPayload>
+          }
+          createMany: {
+            args: Prisma.CustomerCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CustomerCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerPayload>[]
+          }
+          delete: {
+            args: Prisma.CustomerDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerPayload>
+          }
+          update: {
+            args: Prisma.CustomerUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerPayload>
+          }
+          deleteMany: {
+            args: Prisma.CustomerDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CustomerUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CustomerUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerPayload>[]
+          }
+          upsert: {
+            args: Prisma.CustomerUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CustomerPayload>
+          }
+          aggregate: {
+            args: Prisma.CustomerAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCustomer>
+          }
+          groupBy: {
+            args: Prisma.CustomerGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CustomerGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CustomerCountArgs<ExtArgs>
+            result: $Utils.Optional<CustomerCountAggregateOutputType> | number
+          }
+        }
+      }
+      PriceList: {
+        payload: Prisma.$PriceListPayload<ExtArgs>
+        fields: Prisma.PriceListFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PriceListFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PriceListFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListPayload>
+          }
+          findFirst: {
+            args: Prisma.PriceListFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PriceListFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListPayload>
+          }
+          findMany: {
+            args: Prisma.PriceListFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListPayload>[]
+          }
+          create: {
+            args: Prisma.PriceListCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListPayload>
+          }
+          createMany: {
+            args: Prisma.PriceListCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PriceListCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListPayload>[]
+          }
+          delete: {
+            args: Prisma.PriceListDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListPayload>
+          }
+          update: {
+            args: Prisma.PriceListUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListPayload>
+          }
+          deleteMany: {
+            args: Prisma.PriceListDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PriceListUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PriceListUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListPayload>[]
+          }
+          upsert: {
+            args: Prisma.PriceListUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListPayload>
+          }
+          aggregate: {
+            args: Prisma.PriceListAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePriceList>
+          }
+          groupBy: {
+            args: Prisma.PriceListGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PriceListGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PriceListCountArgs<ExtArgs>
+            result: $Utils.Optional<PriceListCountAggregateOutputType> | number
+          }
+        }
+      }
+      PriceListLine: {
+        payload: Prisma.$PriceListLinePayload<ExtArgs>
+        fields: Prisma.PriceListLineFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PriceListLineFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListLinePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PriceListLineFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListLinePayload>
+          }
+          findFirst: {
+            args: Prisma.PriceListLineFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListLinePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PriceListLineFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListLinePayload>
+          }
+          findMany: {
+            args: Prisma.PriceListLineFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListLinePayload>[]
+          }
+          create: {
+            args: Prisma.PriceListLineCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListLinePayload>
+          }
+          createMany: {
+            args: Prisma.PriceListLineCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PriceListLineCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListLinePayload>[]
+          }
+          delete: {
+            args: Prisma.PriceListLineDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListLinePayload>
+          }
+          update: {
+            args: Prisma.PriceListLineUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListLinePayload>
+          }
+          deleteMany: {
+            args: Prisma.PriceListLineDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PriceListLineUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PriceListLineUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListLinePayload>[]
+          }
+          upsert: {
+            args: Prisma.PriceListLineUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PriceListLinePayload>
+          }
+          aggregate: {
+            args: Prisma.PriceListLineAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePriceListLine>
+          }
+          groupBy: {
+            args: Prisma.PriceListLineGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PriceListLineGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PriceListLineCountArgs<ExtArgs>
+            result: $Utils.Optional<PriceListLineCountAggregateOutputType> | number
+          }
+        }
+      }
+      PenaltyFormula: {
+        payload: Prisma.$PenaltyFormulaPayload<ExtArgs>
+        fields: Prisma.PenaltyFormulaFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PenaltyFormulaFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenaltyFormulaPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PenaltyFormulaFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenaltyFormulaPayload>
+          }
+          findFirst: {
+            args: Prisma.PenaltyFormulaFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenaltyFormulaPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PenaltyFormulaFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenaltyFormulaPayload>
+          }
+          findMany: {
+            args: Prisma.PenaltyFormulaFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenaltyFormulaPayload>[]
+          }
+          create: {
+            args: Prisma.PenaltyFormulaCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenaltyFormulaPayload>
+          }
+          createMany: {
+            args: Prisma.PenaltyFormulaCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PenaltyFormulaCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenaltyFormulaPayload>[]
+          }
+          delete: {
+            args: Prisma.PenaltyFormulaDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenaltyFormulaPayload>
+          }
+          update: {
+            args: Prisma.PenaltyFormulaUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenaltyFormulaPayload>
+          }
+          deleteMany: {
+            args: Prisma.PenaltyFormulaDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PenaltyFormulaUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PenaltyFormulaUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenaltyFormulaPayload>[]
+          }
+          upsert: {
+            args: Prisma.PenaltyFormulaUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PenaltyFormulaPayload>
+          }
+          aggregate: {
+            args: Prisma.PenaltyFormulaAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePenaltyFormula>
+          }
+          groupBy: {
+            args: Prisma.PenaltyFormulaGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PenaltyFormulaGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PenaltyFormulaCountArgs<ExtArgs>
+            result: $Utils.Optional<PenaltyFormulaCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -1973,6 +2491,11 @@ export namespace Prisma {
     pricingPeriod?: PricingPeriodOmit
     paymentTerm?: PaymentTermOmit
     reasonAction?: ReasonActionOmit
+    customerCategory?: CustomerCategoryOmit
+    customer?: CustomerOmit
+    priceList?: PriceListOmit
+    priceListLine?: PriceListLineOmit
+    penaltyFormula?: PenaltyFormulaOmit
   }
 
   /* Types for Logging */
@@ -2171,11 +2694,13 @@ export namespace Prisma {
   export type SectorZoneCountOutputType = {
     children: number
     pricings: number
+    customers: number
   }
 
   export type SectorZoneCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     children?: boolean | SectorZoneCountOutputTypeCountChildrenArgs
     pricings?: boolean | SectorZoneCountOutputTypeCountPricingsArgs
+    customers?: boolean | SectorZoneCountOutputTypeCountCustomersArgs
   }
 
   // Custom InputTypes
@@ -2201,6 +2726,13 @@ export namespace Prisma {
    */
   export type SectorZoneCountOutputTypeCountPricingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PricingWhereInput
+  }
+
+  /**
+   * SectorZoneCountOutputType without action
+   */
+  export type SectorZoneCountOutputTypeCountCustomersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerWhereInput
   }
 
 
@@ -2330,10 +2862,12 @@ export namespace Prisma {
 
   export type ArticleServiceCountOutputType = {
     pricings: number
+    price_list_lines: number
   }
 
   export type ArticleServiceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     pricings?: boolean | ArticleServiceCountOutputTypeCountPricingsArgs
+    price_list_lines?: boolean | ArticleServiceCountOutputTypeCountPrice_list_linesArgs
   }
 
   // Custom InputTypes
@@ -2352,6 +2886,13 @@ export namespace Prisma {
    */
   export type ArticleServiceCountOutputTypeCountPricingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PricingWhereInput
+  }
+
+  /**
+   * ArticleServiceCountOutputType without action
+   */
+  export type ArticleServiceCountOutputTypeCountPrice_list_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PriceListLineWhereInput
   }
 
 
@@ -2383,6 +2924,179 @@ export namespace Prisma {
    */
   export type PricingCountOutputTypeCountPeriodsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: PricingPeriodWhereInput
+  }
+
+
+  /**
+   * Count Type PaymentTermCountOutputType
+   */
+
+  export type PaymentTermCountOutputType = {
+    customers: number
+  }
+
+  export type PaymentTermCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    customers?: boolean | PaymentTermCountOutputTypeCountCustomersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PaymentTermCountOutputType without action
+   */
+  export type PaymentTermCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTermCountOutputType
+     */
+    select?: PaymentTermCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PaymentTermCountOutputType without action
+   */
+  export type PaymentTermCountOutputTypeCountCustomersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerWhereInput
+  }
+
+
+  /**
+   * Count Type ReasonActionCountOutputType
+   */
+
+  export type ReasonActionCountOutputType = {
+    customer_categories: number
+  }
+
+  export type ReasonActionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    customer_categories?: boolean | ReasonActionCountOutputTypeCountCustomer_categoriesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * ReasonActionCountOutputType without action
+   */
+  export type ReasonActionCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonActionCountOutputType
+     */
+    select?: ReasonActionCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ReasonActionCountOutputType without action
+   */
+  export type ReasonActionCountOutputTypeCountCustomer_categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerCategoryWhereInput
+  }
+
+
+  /**
+   * Count Type CustomerCategoryCountOutputType
+   */
+
+  export type CustomerCategoryCountOutputType = {
+    customers: number
+    pricings: number
+    price_lists: number
+  }
+
+  export type CustomerCategoryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    customers?: boolean | CustomerCategoryCountOutputTypeCountCustomersArgs
+    pricings?: boolean | CustomerCategoryCountOutputTypeCountPricingsArgs
+    price_lists?: boolean | CustomerCategoryCountOutputTypeCountPrice_listsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CustomerCategoryCountOutputType without action
+   */
+  export type CustomerCategoryCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategoryCountOutputType
+     */
+    select?: CustomerCategoryCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CustomerCategoryCountOutputType without action
+   */
+  export type CustomerCategoryCountOutputTypeCountCustomersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerWhereInput
+  }
+
+  /**
+   * CustomerCategoryCountOutputType without action
+   */
+  export type CustomerCategoryCountOutputTypeCountPricingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PricingWhereInput
+  }
+
+  /**
+   * CustomerCategoryCountOutputType without action
+   */
+  export type CustomerCategoryCountOutputTypeCountPrice_listsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PriceListWhereInput
+  }
+
+
+  /**
+   * Count Type CustomerCountOutputType
+   */
+
+  export type CustomerCountOutputType = {
+    price_lists: number
+  }
+
+  export type CustomerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    price_lists?: boolean | CustomerCountOutputTypeCountPrice_listsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CustomerCountOutputType without action
+   */
+  export type CustomerCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCountOutputType
+     */
+    select?: CustomerCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CustomerCountOutputType without action
+   */
+  export type CustomerCountOutputTypeCountPrice_listsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PriceListWhereInput
+  }
+
+
+  /**
+   * Count Type PriceListCountOutputType
+   */
+
+  export type PriceListCountOutputType = {
+    lignes: number
+  }
+
+  export type PriceListCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lignes?: boolean | PriceListCountOutputTypeCountLignesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PriceListCountOutputType without action
+   */
+  export type PriceListCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListCountOutputType
+     */
+    select?: PriceListCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PriceListCountOutputType without action
+   */
+  export type PriceListCountOutputTypeCountLignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PriceListLineWhereInput
   }
 
 
@@ -7515,6 +8229,7 @@ export namespace Prisma {
     parent?: boolean | SectorZone$parentArgs<ExtArgs>
     children?: boolean | SectorZone$childrenArgs<ExtArgs>
     pricings?: boolean | SectorZone$pricingsArgs<ExtArgs>
+    customers?: boolean | SectorZone$customersArgs<ExtArgs>
     _count?: boolean | SectorZoneCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["sectorZone"]>
 
@@ -7585,6 +8300,7 @@ export namespace Prisma {
     parent?: boolean | SectorZone$parentArgs<ExtArgs>
     children?: boolean | SectorZone$childrenArgs<ExtArgs>
     pricings?: boolean | SectorZone$pricingsArgs<ExtArgs>
+    customers?: boolean | SectorZone$customersArgs<ExtArgs>
     _count?: boolean | SectorZoneCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SectorZoneIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -7603,6 +8319,7 @@ export namespace Prisma {
       parent: Prisma.$SectorZonePayload<ExtArgs> | null
       children: Prisma.$SectorZonePayload<ExtArgs>[]
       pricings: Prisma.$PricingPayload<ExtArgs>[]
+      customers: Prisma.$CustomerPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -8019,6 +8736,7 @@ export namespace Prisma {
     parent<T extends SectorZone$parentArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$parentArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     children<T extends SectorZone$childrenArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pricings<T extends SectorZone$pricingsArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$pricingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    customers<T extends SectorZone$customersArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$customersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8524,6 +9242,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: PricingScalarFieldEnum | PricingScalarFieldEnum[]
+  }
+
+  /**
+   * SectorZone.customers
+   */
+  export type SectorZone$customersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    where?: CustomerWhereInput
+    orderBy?: CustomerOrderByWithRelationInput | CustomerOrderByWithRelationInput[]
+    cursor?: CustomerWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CustomerScalarFieldEnum | CustomerScalarFieldEnum[]
   }
 
   /**
@@ -12696,6 +13438,7 @@ export namespace Prisma {
     unite?: boolean | VocabularyDefaultArgs<ExtArgs>
     type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
     pricings?: boolean | ArticleService$pricingsArgs<ExtArgs>
+    price_list_lines?: boolean | ArticleService$price_list_linesArgs<ExtArgs>
     _count?: boolean | ArticleServiceCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["articleService"]>
 
@@ -12783,6 +13526,7 @@ export namespace Prisma {
     unite?: boolean | VocabularyDefaultArgs<ExtArgs>
     type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
     pricings?: boolean | ArticleService$pricingsArgs<ExtArgs>
+    price_list_lines?: boolean | ArticleService$price_list_linesArgs<ExtArgs>
     _count?: boolean | ArticleServiceCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ArticleServiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -12809,6 +13553,7 @@ export namespace Prisma {
       unite: Prisma.$VocabularyPayload<ExtArgs>
       type_entite_indexation: Prisma.$VocabularyPayload<ExtArgs> | null
       pricings: Prisma.$PricingPayload<ExtArgs>[]
+      price_list_lines: Prisma.$PriceListLinePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -13230,6 +13975,7 @@ export namespace Prisma {
     unite<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     type_entite_indexation<T extends ArticleService$type_entite_indexationArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$type_entite_indexationArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     pricings<T extends ArticleService$pricingsArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$pricingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    price_list_lines<T extends ArticleService$price_list_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$price_list_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -13717,6 +14463,30 @@ export namespace Prisma {
   }
 
   /**
+   * ArticleService.price_list_lines
+   */
+  export type ArticleService$price_list_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+    where?: PriceListLineWhereInput
+    orderBy?: PriceListLineOrderByWithRelationInput | PriceListLineOrderByWithRelationInput[]
+    cursor?: PriceListLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PriceListLineScalarFieldEnum | PriceListLineScalarFieldEnum[]
+  }
+
+  /**
    * ArticleService without action
    */
   export type ArticleServiceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -13983,6 +14753,7 @@ export namespace Prisma {
     version_lock?: boolean
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
     secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+    categorie_client?: boolean | Pricing$categorie_clientArgs<ExtArgs>
     periods?: boolean | Pricing$periodsArgs<ExtArgs>
     _count?: boolean | PricingCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["pricing"]>
@@ -14001,6 +14772,7 @@ export namespace Prisma {
     version_lock?: boolean
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
     secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+    categorie_client?: boolean | Pricing$categorie_clientArgs<ExtArgs>
   }, ExtArgs["result"]["pricing"]>
 
   export type PricingSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -14017,6 +14789,7 @@ export namespace Prisma {
     version_lock?: boolean
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
     secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+    categorie_client?: boolean | Pricing$categorie_clientArgs<ExtArgs>
   }, ExtArgs["result"]["pricing"]>
 
   export type PricingSelectScalar = {
@@ -14037,16 +14810,19 @@ export namespace Prisma {
   export type PricingInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
     secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+    categorie_client?: boolean | Pricing$categorie_clientArgs<ExtArgs>
     periods?: boolean | Pricing$periodsArgs<ExtArgs>
     _count?: boolean | PricingCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PricingIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
     secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+    categorie_client?: boolean | Pricing$categorie_clientArgs<ExtArgs>
   }
   export type PricingIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
     secteur_zone?: boolean | Pricing$secteur_zoneArgs<ExtArgs>
+    categorie_client?: boolean | Pricing$categorie_clientArgs<ExtArgs>
   }
 
   export type $PricingPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14054,6 +14830,7 @@ export namespace Prisma {
     objects: {
       article: Prisma.$ArticleServicePayload<ExtArgs>
       secteur_zone: Prisma.$SectorZonePayload<ExtArgs> | null
+      categorie_client: Prisma.$CustomerCategoryPayload<ExtArgs> | null
       periods: Prisma.$PricingPeriodPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
@@ -14464,6 +15241,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     article<T extends ArticleServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleServiceDefaultArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     secteur_zone<T extends Pricing$secteur_zoneArgs<ExtArgs> = {}>(args?: Subset<T, Pricing$secteur_zoneArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    categorie_client<T extends Pricing$categorie_clientArgs<ExtArgs> = {}>(args?: Subset<T, Pricing$categorie_clientArgs<ExtArgs>>): Prisma__CustomerCategoryClient<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     periods<T extends Pricing$periodsArgs<ExtArgs> = {}>(args?: Subset<T, Pricing$periodsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
@@ -14917,6 +15695,25 @@ export namespace Prisma {
      */
     include?: SectorZoneInclude<ExtArgs> | null
     where?: SectorZoneWhereInput
+  }
+
+  /**
+   * Pricing.categorie_client
+   */
+  export type Pricing$categorie_clientArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    where?: CustomerCategoryWhereInput
   }
 
   /**
@@ -16467,6 +17264,8 @@ export namespace Prisma {
     updated_at?: boolean
     updated_by?: boolean
     version_lock?: boolean
+    customers?: boolean | PaymentTerm$customersArgs<ExtArgs>
+    _count?: boolean | PaymentTermCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["paymentTerm"]>
 
   export type PaymentTermSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -16533,10 +17332,18 @@ export namespace Prisma {
   }
 
   export type PaymentTermOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "libelle_fr" | "libelle_ar" | "mode_reglement" | "base_calcul_echeance" | "nb_jours" | "fin_de_mois" | "nb_echeances" | "tranches_json" | "taux_rs_defaut" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["paymentTerm"]>
+  export type PaymentTermInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    customers?: boolean | PaymentTerm$customersArgs<ExtArgs>
+    _count?: boolean | PaymentTermCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PaymentTermIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type PaymentTermIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $PaymentTermPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "PaymentTerm"
-    objects: {}
+    objects: {
+      customers: Prisma.$CustomerPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       tenant_id: string
@@ -16950,6 +17757,7 @@ export namespace Prisma {
    */
   export interface Prisma__PaymentTermClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    customers<T extends PaymentTerm$customersArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTerm$customersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -17014,6 +17822,10 @@ export namespace Prisma {
      */
     omit?: PaymentTermOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
+    /**
      * Filter, which PaymentTerm to fetch.
      */
     where: PaymentTermWhereUniqueInput
@@ -17032,6 +17844,10 @@ export namespace Prisma {
      */
     omit?: PaymentTermOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
+    /**
      * Filter, which PaymentTerm to fetch.
      */
     where: PaymentTermWhereUniqueInput
@@ -17049,6 +17865,10 @@ export namespace Prisma {
      * Omit specific fields from the PaymentTerm
      */
     omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
     /**
      * Filter, which PaymentTerm to fetch.
      */
@@ -17098,6 +17918,10 @@ export namespace Prisma {
      */
     omit?: PaymentTermOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
+    /**
      * Filter, which PaymentTerm to fetch.
      */
     where?: PaymentTermWhereInput
@@ -17146,6 +17970,10 @@ export namespace Prisma {
      */
     omit?: PaymentTermOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
+    /**
      * Filter, which PaymentTerms to fetch.
      */
     where?: PaymentTermWhereInput
@@ -17188,6 +18016,10 @@ export namespace Prisma {
      * Omit specific fields from the PaymentTerm
      */
     omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
     /**
      * The data needed to create a PaymentTerm.
      */
@@ -17236,6 +18068,10 @@ export namespace Prisma {
      * Omit specific fields from the PaymentTerm
      */
     omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
     /**
      * The data needed to update a PaymentTerm.
      */
@@ -17303,6 +18139,10 @@ export namespace Prisma {
      */
     omit?: PaymentTermOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
+    /**
      * The filter to search for the PaymentTerm to update in case it exists.
      */
     where: PaymentTermWhereUniqueInput
@@ -17329,6 +18169,10 @@ export namespace Prisma {
      */
     omit?: PaymentTermOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
+    /**
      * Filter which PaymentTerm to delete.
      */
     where: PaymentTermWhereUniqueInput
@@ -17349,6 +18193,30 @@ export namespace Prisma {
   }
 
   /**
+   * PaymentTerm.customers
+   */
+  export type PaymentTerm$customersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    where?: CustomerWhereInput
+    orderBy?: CustomerOrderByWithRelationInput | CustomerOrderByWithRelationInput[]
+    cursor?: CustomerWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CustomerScalarFieldEnum | CustomerScalarFieldEnum[]
+  }
+
+  /**
    * PaymentTerm without action
    */
   export type PaymentTermDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17360,6 +18228,10 @@ export namespace Prisma {
      * Omit specific fields from the PaymentTerm
      */
     omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
   }
 
 
@@ -17657,6 +18529,8 @@ export namespace Prisma {
     updated_at?: boolean
     updated_by?: boolean
     version_lock?: boolean
+    customer_categories?: boolean | ReasonAction$customer_categoriesArgs<ExtArgs>
+    _count?: boolean | ReasonActionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["reasonAction"]>
 
   export type ReasonActionSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -17717,10 +18591,18 @@ export namespace Prisma {
   }
 
   export type ReasonActionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "categorie_usage" | "libelle_fr" | "libelle_ar" | "mode_declenchement" | "delai_apres_echeance_j" | "ordre_escalade" | "modele_message_code" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["reasonAction"]>
+  export type ReasonActionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    customer_categories?: boolean | ReasonAction$customer_categoriesArgs<ExtArgs>
+    _count?: boolean | ReasonActionCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type ReasonActionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type ReasonActionIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $ReasonActionPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "ReasonAction"
-    objects: {}
+    objects: {
+      customer_categories: Prisma.$CustomerCategoryPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       tenant_id: string
@@ -18132,6 +19014,7 @@ export namespace Prisma {
    */
   export interface Prisma__ReasonActionClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    customer_categories<T extends ReasonAction$customer_categoriesArgs<ExtArgs> = {}>(args?: Subset<T, ReasonAction$customer_categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18194,6 +19077,10 @@ export namespace Prisma {
      */
     omit?: ReasonActionOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
+    /**
      * Filter, which ReasonAction to fetch.
      */
     where: ReasonActionWhereUniqueInput
@@ -18212,6 +19099,10 @@ export namespace Prisma {
      */
     omit?: ReasonActionOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
+    /**
      * Filter, which ReasonAction to fetch.
      */
     where: ReasonActionWhereUniqueInput
@@ -18229,6 +19120,10 @@ export namespace Prisma {
      * Omit specific fields from the ReasonAction
      */
     omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
     /**
      * Filter, which ReasonAction to fetch.
      */
@@ -18278,6 +19173,10 @@ export namespace Prisma {
      */
     omit?: ReasonActionOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
+    /**
      * Filter, which ReasonAction to fetch.
      */
     where?: ReasonActionWhereInput
@@ -18326,6 +19225,10 @@ export namespace Prisma {
      */
     omit?: ReasonActionOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
+    /**
      * Filter, which ReasonActions to fetch.
      */
     where?: ReasonActionWhereInput
@@ -18368,6 +19271,10 @@ export namespace Prisma {
      * Omit specific fields from the ReasonAction
      */
     omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
     /**
      * The data needed to create a ReasonAction.
      */
@@ -18416,6 +19323,10 @@ export namespace Prisma {
      * Omit specific fields from the ReasonAction
      */
     omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
     /**
      * The data needed to update a ReasonAction.
      */
@@ -18483,6 +19394,10 @@ export namespace Prisma {
      */
     omit?: ReasonActionOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
+    /**
      * The filter to search for the ReasonAction to update in case it exists.
      */
     where: ReasonActionWhereUniqueInput
@@ -18509,6 +19424,10 @@ export namespace Prisma {
      */
     omit?: ReasonActionOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
+    /**
      * Filter which ReasonAction to delete.
      */
     where: ReasonActionWhereUniqueInput
@@ -18529,6 +19448,30 @@ export namespace Prisma {
   }
 
   /**
+   * ReasonAction.customer_categories
+   */
+  export type ReasonAction$customer_categoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    where?: CustomerCategoryWhereInput
+    orderBy?: CustomerCategoryOrderByWithRelationInput | CustomerCategoryOrderByWithRelationInput[]
+    cursor?: CustomerCategoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CustomerCategoryScalarFieldEnum | CustomerCategoryScalarFieldEnum[]
+  }
+
+  /**
    * ReasonAction without action
    */
   export type ReasonActionDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18540,6 +19483,6511 @@ export namespace Prisma {
      * Omit specific fields from the ReasonAction
      */
     omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CustomerCategory
+   */
+
+  export type AggregateCustomerCategory = {
+    _count: CustomerCategoryCountAggregateOutputType | null
+    _avg: CustomerCategoryAvgAggregateOutputType | null
+    _sum: CustomerCategorySumAggregateOutputType | null
+    _min: CustomerCategoryMinAggregateOutputType | null
+    _max: CustomerCategoryMaxAggregateOutputType | null
+  }
+
+  export type CustomerCategoryAvgAggregateOutputType = {
+    encours_defaut_tnd: Decimal | null
+    remise_max_pct: Decimal | null
+    delai_alerte_contentieux_j: number | null
+    version_lock: number | null
+  }
+
+  export type CustomerCategorySumAggregateOutputType = {
+    encours_defaut_tnd: Decimal | null
+    remise_max_pct: Decimal | null
+    delai_alerte_contentieux_j: number | null
+    version_lock: number | null
+  }
+
+  export type CustomerCategoryMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    niveau_risque: $Enums.RiskLevel | null
+    encours_defaut_tnd: Decimal | null
+    remise_max_pct: Decimal | null
+    delai_alerte_contentieux_j: number | null
+    blocage_auto_impaye: boolean | null
+    scenario_relance_id: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type CustomerCategoryMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    niveau_risque: $Enums.RiskLevel | null
+    encours_defaut_tnd: Decimal | null
+    remise_max_pct: Decimal | null
+    delai_alerte_contentieux_j: number | null
+    blocage_auto_impaye: boolean | null
+    scenario_relance_id: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type CustomerCategoryCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    libelle_fr: number
+    libelle_ar: number
+    niveau_risque: number
+    encours_defaut_tnd: number
+    remise_max_pct: number
+    delai_alerte_contentieux_j: number
+    blocage_auto_impaye: number
+    scenario_relance_id: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type CustomerCategoryAvgAggregateInputType = {
+    encours_defaut_tnd?: true
+    remise_max_pct?: true
+    delai_alerte_contentieux_j?: true
+    version_lock?: true
+  }
+
+  export type CustomerCategorySumAggregateInputType = {
+    encours_defaut_tnd?: true
+    remise_max_pct?: true
+    delai_alerte_contentieux_j?: true
+    version_lock?: true
+  }
+
+  export type CustomerCategoryMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    niveau_risque?: true
+    encours_defaut_tnd?: true
+    remise_max_pct?: true
+    delai_alerte_contentieux_j?: true
+    blocage_auto_impaye?: true
+    scenario_relance_id?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type CustomerCategoryMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    niveau_risque?: true
+    encours_defaut_tnd?: true
+    remise_max_pct?: true
+    delai_alerte_contentieux_j?: true
+    blocage_auto_impaye?: true
+    scenario_relance_id?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type CustomerCategoryCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    niveau_risque?: true
+    encours_defaut_tnd?: true
+    remise_max_pct?: true
+    delai_alerte_contentieux_j?: true
+    blocage_auto_impaye?: true
+    scenario_relance_id?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type CustomerCategoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CustomerCategory to aggregate.
+     */
+    where?: CustomerCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerCategories to fetch.
+     */
+    orderBy?: CustomerCategoryOrderByWithRelationInput | CustomerCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CustomerCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CustomerCategories
+    **/
+    _count?: true | CustomerCategoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CustomerCategoryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CustomerCategorySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CustomerCategoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CustomerCategoryMaxAggregateInputType
+  }
+
+  export type GetCustomerCategoryAggregateType<T extends CustomerCategoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateCustomerCategory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCustomerCategory[P]>
+      : GetScalarType<T[P], AggregateCustomerCategory[P]>
+  }
+
+
+
+
+  export type CustomerCategoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerCategoryWhereInput
+    orderBy?: CustomerCategoryOrderByWithAggregationInput | CustomerCategoryOrderByWithAggregationInput[]
+    by: CustomerCategoryScalarFieldEnum[] | CustomerCategoryScalarFieldEnum
+    having?: CustomerCategoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CustomerCategoryCountAggregateInputType | true
+    _avg?: CustomerCategoryAvgAggregateInputType
+    _sum?: CustomerCategorySumAggregateInputType
+    _min?: CustomerCategoryMinAggregateInputType
+    _max?: CustomerCategoryMaxAggregateInputType
+  }
+
+  export type CustomerCategoryGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar: string | null
+    niveau_risque: $Enums.RiskLevel
+    encours_defaut_tnd: Decimal
+    remise_max_pct: Decimal | null
+    delai_alerte_contentieux_j: number
+    blocage_auto_impaye: boolean
+    scenario_relance_id: string | null
+    statut: $Enums.ActiveStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: CustomerCategoryCountAggregateOutputType | null
+    _avg: CustomerCategoryAvgAggregateOutputType | null
+    _sum: CustomerCategorySumAggregateOutputType | null
+    _min: CustomerCategoryMinAggregateOutputType | null
+    _max: CustomerCategoryMaxAggregateOutputType | null
+  }
+
+  type GetCustomerCategoryGroupByPayload<T extends CustomerCategoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CustomerCategoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CustomerCategoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CustomerCategoryGroupByOutputType[P]>
+            : GetScalarType<T[P], CustomerCategoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CustomerCategorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    niveau_risque?: boolean
+    encours_defaut_tnd?: boolean
+    remise_max_pct?: boolean
+    delai_alerte_contentieux_j?: boolean
+    blocage_auto_impaye?: boolean
+    scenario_relance_id?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    scenario_relance?: boolean | CustomerCategory$scenario_relanceArgs<ExtArgs>
+    customers?: boolean | CustomerCategory$customersArgs<ExtArgs>
+    pricings?: boolean | CustomerCategory$pricingsArgs<ExtArgs>
+    price_lists?: boolean | CustomerCategory$price_listsArgs<ExtArgs>
+    _count?: boolean | CustomerCategoryCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["customerCategory"]>
+
+  export type CustomerCategorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    niveau_risque?: boolean
+    encours_defaut_tnd?: boolean
+    remise_max_pct?: boolean
+    delai_alerte_contentieux_j?: boolean
+    blocage_auto_impaye?: boolean
+    scenario_relance_id?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    scenario_relance?: boolean | CustomerCategory$scenario_relanceArgs<ExtArgs>
+  }, ExtArgs["result"]["customerCategory"]>
+
+  export type CustomerCategorySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    niveau_risque?: boolean
+    encours_defaut_tnd?: boolean
+    remise_max_pct?: boolean
+    delai_alerte_contentieux_j?: boolean
+    blocage_auto_impaye?: boolean
+    scenario_relance_id?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    scenario_relance?: boolean | CustomerCategory$scenario_relanceArgs<ExtArgs>
+  }, ExtArgs["result"]["customerCategory"]>
+
+  export type CustomerCategorySelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    niveau_risque?: boolean
+    encours_defaut_tnd?: boolean
+    remise_max_pct?: boolean
+    delai_alerte_contentieux_j?: boolean
+    blocage_auto_impaye?: boolean
+    scenario_relance_id?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type CustomerCategoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "libelle_fr" | "libelle_ar" | "niveau_risque" | "encours_defaut_tnd" | "remise_max_pct" | "delai_alerte_contentieux_j" | "blocage_auto_impaye" | "scenario_relance_id" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["customerCategory"]>
+  export type CustomerCategoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    scenario_relance?: boolean | CustomerCategory$scenario_relanceArgs<ExtArgs>
+    customers?: boolean | CustomerCategory$customersArgs<ExtArgs>
+    pricings?: boolean | CustomerCategory$pricingsArgs<ExtArgs>
+    price_lists?: boolean | CustomerCategory$price_listsArgs<ExtArgs>
+    _count?: boolean | CustomerCategoryCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CustomerCategoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    scenario_relance?: boolean | CustomerCategory$scenario_relanceArgs<ExtArgs>
+  }
+  export type CustomerCategoryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    scenario_relance?: boolean | CustomerCategory$scenario_relanceArgs<ExtArgs>
+  }
+
+  export type $CustomerCategoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CustomerCategory"
+    objects: {
+      scenario_relance: Prisma.$ReasonActionPayload<ExtArgs> | null
+      customers: Prisma.$CustomerPayload<ExtArgs>[]
+      pricings: Prisma.$PricingPayload<ExtArgs>[]
+      price_lists: Prisma.$PriceListPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      libelle_fr: string
+      libelle_ar: string | null
+      niveau_risque: $Enums.RiskLevel
+      encours_defaut_tnd: Prisma.Decimal
+      remise_max_pct: Prisma.Decimal | null
+      delai_alerte_contentieux_j: number
+      blocage_auto_impaye: boolean
+      scenario_relance_id: string | null
+      statut: $Enums.ActiveStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["customerCategory"]>
+    composites: {}
+  }
+
+  type CustomerCategoryGetPayload<S extends boolean | null | undefined | CustomerCategoryDefaultArgs> = $Result.GetResult<Prisma.$CustomerCategoryPayload, S>
+
+  type CustomerCategoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CustomerCategoryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CustomerCategoryCountAggregateInputType | true
+    }
+
+  export interface CustomerCategoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CustomerCategory'], meta: { name: 'CustomerCategory' } }
+    /**
+     * Find zero or one CustomerCategory that matches the filter.
+     * @param {CustomerCategoryFindUniqueArgs} args - Arguments to find a CustomerCategory
+     * @example
+     * // Get one CustomerCategory
+     * const customerCategory = await prisma.customerCategory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CustomerCategoryFindUniqueArgs>(args: SelectSubset<T, CustomerCategoryFindUniqueArgs<ExtArgs>>): Prisma__CustomerCategoryClient<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CustomerCategory that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CustomerCategoryFindUniqueOrThrowArgs} args - Arguments to find a CustomerCategory
+     * @example
+     * // Get one CustomerCategory
+     * const customerCategory = await prisma.customerCategory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CustomerCategoryFindUniqueOrThrowArgs>(args: SelectSubset<T, CustomerCategoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CustomerCategoryClient<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CustomerCategory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerCategoryFindFirstArgs} args - Arguments to find a CustomerCategory
+     * @example
+     * // Get one CustomerCategory
+     * const customerCategory = await prisma.customerCategory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CustomerCategoryFindFirstArgs>(args?: SelectSubset<T, CustomerCategoryFindFirstArgs<ExtArgs>>): Prisma__CustomerCategoryClient<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CustomerCategory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerCategoryFindFirstOrThrowArgs} args - Arguments to find a CustomerCategory
+     * @example
+     * // Get one CustomerCategory
+     * const customerCategory = await prisma.customerCategory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CustomerCategoryFindFirstOrThrowArgs>(args?: SelectSubset<T, CustomerCategoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__CustomerCategoryClient<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CustomerCategories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerCategoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CustomerCategories
+     * const customerCategories = await prisma.customerCategory.findMany()
+     * 
+     * // Get first 10 CustomerCategories
+     * const customerCategories = await prisma.customerCategory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const customerCategoryWithIdOnly = await prisma.customerCategory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CustomerCategoryFindManyArgs>(args?: SelectSubset<T, CustomerCategoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CustomerCategory.
+     * @param {CustomerCategoryCreateArgs} args - Arguments to create a CustomerCategory.
+     * @example
+     * // Create one CustomerCategory
+     * const CustomerCategory = await prisma.customerCategory.create({
+     *   data: {
+     *     // ... data to create a CustomerCategory
+     *   }
+     * })
+     * 
+     */
+    create<T extends CustomerCategoryCreateArgs>(args: SelectSubset<T, CustomerCategoryCreateArgs<ExtArgs>>): Prisma__CustomerCategoryClient<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CustomerCategories.
+     * @param {CustomerCategoryCreateManyArgs} args - Arguments to create many CustomerCategories.
+     * @example
+     * // Create many CustomerCategories
+     * const customerCategory = await prisma.customerCategory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CustomerCategoryCreateManyArgs>(args?: SelectSubset<T, CustomerCategoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CustomerCategories and returns the data saved in the database.
+     * @param {CustomerCategoryCreateManyAndReturnArgs} args - Arguments to create many CustomerCategories.
+     * @example
+     * // Create many CustomerCategories
+     * const customerCategory = await prisma.customerCategory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CustomerCategories and only return the `id`
+     * const customerCategoryWithIdOnly = await prisma.customerCategory.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CustomerCategoryCreateManyAndReturnArgs>(args?: SelectSubset<T, CustomerCategoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CustomerCategory.
+     * @param {CustomerCategoryDeleteArgs} args - Arguments to delete one CustomerCategory.
+     * @example
+     * // Delete one CustomerCategory
+     * const CustomerCategory = await prisma.customerCategory.delete({
+     *   where: {
+     *     // ... filter to delete one CustomerCategory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CustomerCategoryDeleteArgs>(args: SelectSubset<T, CustomerCategoryDeleteArgs<ExtArgs>>): Prisma__CustomerCategoryClient<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CustomerCategory.
+     * @param {CustomerCategoryUpdateArgs} args - Arguments to update one CustomerCategory.
+     * @example
+     * // Update one CustomerCategory
+     * const customerCategory = await prisma.customerCategory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CustomerCategoryUpdateArgs>(args: SelectSubset<T, CustomerCategoryUpdateArgs<ExtArgs>>): Prisma__CustomerCategoryClient<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CustomerCategories.
+     * @param {CustomerCategoryDeleteManyArgs} args - Arguments to filter CustomerCategories to delete.
+     * @example
+     * // Delete a few CustomerCategories
+     * const { count } = await prisma.customerCategory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CustomerCategoryDeleteManyArgs>(args?: SelectSubset<T, CustomerCategoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CustomerCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerCategoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CustomerCategories
+     * const customerCategory = await prisma.customerCategory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CustomerCategoryUpdateManyArgs>(args: SelectSubset<T, CustomerCategoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CustomerCategories and returns the data updated in the database.
+     * @param {CustomerCategoryUpdateManyAndReturnArgs} args - Arguments to update many CustomerCategories.
+     * @example
+     * // Update many CustomerCategories
+     * const customerCategory = await prisma.customerCategory.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CustomerCategories and only return the `id`
+     * const customerCategoryWithIdOnly = await prisma.customerCategory.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CustomerCategoryUpdateManyAndReturnArgs>(args: SelectSubset<T, CustomerCategoryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CustomerCategory.
+     * @param {CustomerCategoryUpsertArgs} args - Arguments to update or create a CustomerCategory.
+     * @example
+     * // Update or create a CustomerCategory
+     * const customerCategory = await prisma.customerCategory.upsert({
+     *   create: {
+     *     // ... data to create a CustomerCategory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CustomerCategory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CustomerCategoryUpsertArgs>(args: SelectSubset<T, CustomerCategoryUpsertArgs<ExtArgs>>): Prisma__CustomerCategoryClient<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CustomerCategories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerCategoryCountArgs} args - Arguments to filter CustomerCategories to count.
+     * @example
+     * // Count the number of CustomerCategories
+     * const count = await prisma.customerCategory.count({
+     *   where: {
+     *     // ... the filter for the CustomerCategories we want to count
+     *   }
+     * })
+    **/
+    count<T extends CustomerCategoryCountArgs>(
+      args?: Subset<T, CustomerCategoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CustomerCategoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CustomerCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerCategoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CustomerCategoryAggregateArgs>(args: Subset<T, CustomerCategoryAggregateArgs>): Prisma.PrismaPromise<GetCustomerCategoryAggregateType<T>>
+
+    /**
+     * Group by CustomerCategory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerCategoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CustomerCategoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CustomerCategoryGroupByArgs['orderBy'] }
+        : { orderBy?: CustomerCategoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CustomerCategoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCustomerCategoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CustomerCategory model
+   */
+  readonly fields: CustomerCategoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CustomerCategory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CustomerCategoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    scenario_relance<T extends CustomerCategory$scenario_relanceArgs<ExtArgs> = {}>(args?: Subset<T, CustomerCategory$scenario_relanceArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    customers<T extends CustomerCategory$customersArgs<ExtArgs> = {}>(args?: Subset<T, CustomerCategory$customersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    pricings<T extends CustomerCategory$pricingsArgs<ExtArgs> = {}>(args?: Subset<T, CustomerCategory$pricingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    price_lists<T extends CustomerCategory$price_listsArgs<ExtArgs> = {}>(args?: Subset<T, CustomerCategory$price_listsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CustomerCategory model
+   */
+  interface CustomerCategoryFieldRefs {
+    readonly id: FieldRef<"CustomerCategory", 'String'>
+    readonly tenant_id: FieldRef<"CustomerCategory", 'String'>
+    readonly code: FieldRef<"CustomerCategory", 'String'>
+    readonly libelle_fr: FieldRef<"CustomerCategory", 'String'>
+    readonly libelle_ar: FieldRef<"CustomerCategory", 'String'>
+    readonly niveau_risque: FieldRef<"CustomerCategory", 'RiskLevel'>
+    readonly encours_defaut_tnd: FieldRef<"CustomerCategory", 'Decimal'>
+    readonly remise_max_pct: FieldRef<"CustomerCategory", 'Decimal'>
+    readonly delai_alerte_contentieux_j: FieldRef<"CustomerCategory", 'Int'>
+    readonly blocage_auto_impaye: FieldRef<"CustomerCategory", 'Boolean'>
+    readonly scenario_relance_id: FieldRef<"CustomerCategory", 'String'>
+    readonly statut: FieldRef<"CustomerCategory", 'ActiveStatus'>
+    readonly created_at: FieldRef<"CustomerCategory", 'DateTime'>
+    readonly created_by: FieldRef<"CustomerCategory", 'String'>
+    readonly updated_at: FieldRef<"CustomerCategory", 'DateTime'>
+    readonly updated_by: FieldRef<"CustomerCategory", 'String'>
+    readonly version_lock: FieldRef<"CustomerCategory", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CustomerCategory findUnique
+   */
+  export type CustomerCategoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerCategory to fetch.
+     */
+    where: CustomerCategoryWhereUniqueInput
+  }
+
+  /**
+   * CustomerCategory findUniqueOrThrow
+   */
+  export type CustomerCategoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerCategory to fetch.
+     */
+    where: CustomerCategoryWhereUniqueInput
+  }
+
+  /**
+   * CustomerCategory findFirst
+   */
+  export type CustomerCategoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerCategory to fetch.
+     */
+    where?: CustomerCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerCategories to fetch.
+     */
+    orderBy?: CustomerCategoryOrderByWithRelationInput | CustomerCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CustomerCategories.
+     */
+    cursor?: CustomerCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomerCategories.
+     */
+    distinct?: CustomerCategoryScalarFieldEnum | CustomerCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerCategory findFirstOrThrow
+   */
+  export type CustomerCategoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerCategory to fetch.
+     */
+    where?: CustomerCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerCategories to fetch.
+     */
+    orderBy?: CustomerCategoryOrderByWithRelationInput | CustomerCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CustomerCategories.
+     */
+    cursor?: CustomerCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerCategories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CustomerCategories.
+     */
+    distinct?: CustomerCategoryScalarFieldEnum | CustomerCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerCategory findMany
+   */
+  export type CustomerCategoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    /**
+     * Filter, which CustomerCategories to fetch.
+     */
+    where?: CustomerCategoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CustomerCategories to fetch.
+     */
+    orderBy?: CustomerCategoryOrderByWithRelationInput | CustomerCategoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CustomerCategories.
+     */
+    cursor?: CustomerCategoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CustomerCategories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CustomerCategories.
+     */
+    skip?: number
+    distinct?: CustomerCategoryScalarFieldEnum | CustomerCategoryScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerCategory create
+   */
+  export type CustomerCategoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CustomerCategory.
+     */
+    data: XOR<CustomerCategoryCreateInput, CustomerCategoryUncheckedCreateInput>
+  }
+
+  /**
+   * CustomerCategory createMany
+   */
+  export type CustomerCategoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CustomerCategories.
+     */
+    data: CustomerCategoryCreateManyInput | CustomerCategoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CustomerCategory createManyAndReturn
+   */
+  export type CustomerCategoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * The data used to create many CustomerCategories.
+     */
+    data: CustomerCategoryCreateManyInput | CustomerCategoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CustomerCategory update
+   */
+  export type CustomerCategoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CustomerCategory.
+     */
+    data: XOR<CustomerCategoryUpdateInput, CustomerCategoryUncheckedUpdateInput>
+    /**
+     * Choose, which CustomerCategory to update.
+     */
+    where: CustomerCategoryWhereUniqueInput
+  }
+
+  /**
+   * CustomerCategory updateMany
+   */
+  export type CustomerCategoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CustomerCategories.
+     */
+    data: XOR<CustomerCategoryUpdateManyMutationInput, CustomerCategoryUncheckedUpdateManyInput>
+    /**
+     * Filter which CustomerCategories to update
+     */
+    where?: CustomerCategoryWhereInput
+    /**
+     * Limit how many CustomerCategories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CustomerCategory updateManyAndReturn
+   */
+  export type CustomerCategoryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * The data used to update CustomerCategories.
+     */
+    data: XOR<CustomerCategoryUpdateManyMutationInput, CustomerCategoryUncheckedUpdateManyInput>
+    /**
+     * Filter which CustomerCategories to update
+     */
+    where?: CustomerCategoryWhereInput
+    /**
+     * Limit how many CustomerCategories to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CustomerCategory upsert
+   */
+  export type CustomerCategoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CustomerCategory to update in case it exists.
+     */
+    where: CustomerCategoryWhereUniqueInput
+    /**
+     * In case the CustomerCategory found by the `where` argument doesn't exist, create a new CustomerCategory with this data.
+     */
+    create: XOR<CustomerCategoryCreateInput, CustomerCategoryUncheckedCreateInput>
+    /**
+     * In case the CustomerCategory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CustomerCategoryUpdateInput, CustomerCategoryUncheckedUpdateInput>
+  }
+
+  /**
+   * CustomerCategory delete
+   */
+  export type CustomerCategoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    /**
+     * Filter which CustomerCategory to delete.
+     */
+    where: CustomerCategoryWhereUniqueInput
+  }
+
+  /**
+   * CustomerCategory deleteMany
+   */
+  export type CustomerCategoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CustomerCategories to delete
+     */
+    where?: CustomerCategoryWhereInput
+    /**
+     * Limit how many CustomerCategories to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CustomerCategory.scenario_relance
+   */
+  export type CustomerCategory$scenario_relanceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
+    where?: ReasonActionWhereInput
+  }
+
+  /**
+   * CustomerCategory.customers
+   */
+  export type CustomerCategory$customersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    where?: CustomerWhereInput
+    orderBy?: CustomerOrderByWithRelationInput | CustomerOrderByWithRelationInput[]
+    cursor?: CustomerWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CustomerScalarFieldEnum | CustomerScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerCategory.pricings
+   */
+  export type CustomerCategory$pricingsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Pricing
+     */
+    select?: PricingSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Pricing
+     */
+    omit?: PricingOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PricingInclude<ExtArgs> | null
+    where?: PricingWhereInput
+    orderBy?: PricingOrderByWithRelationInput | PricingOrderByWithRelationInput[]
+    cursor?: PricingWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PricingScalarFieldEnum | PricingScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerCategory.price_lists
+   */
+  export type CustomerCategory$price_listsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+    where?: PriceListWhereInput
+    orderBy?: PriceListOrderByWithRelationInput | PriceListOrderByWithRelationInput[]
+    cursor?: PriceListWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PriceListScalarFieldEnum | PriceListScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerCategory without action
+   */
+  export type CustomerCategoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Customer
+   */
+
+  export type AggregateCustomer = {
+    _count: CustomerCountAggregateOutputType | null
+    _avg: CustomerAvgAggregateOutputType | null
+    _sum: CustomerSumAggregateOutputType | null
+    _min: CustomerMinAggregateOutputType | null
+    _max: CustomerMaxAggregateOutputType | null
+  }
+
+  export type CustomerAvgAggregateOutputType = {
+    encours_autorise_tnd: Decimal | null
+    encours_consomme_tnd: Decimal | null
+    version_lock: number | null
+  }
+
+  export type CustomerSumAggregateOutputType = {
+    encours_autorise_tnd: Decimal | null
+    encours_consomme_tnd: Decimal | null
+    version_lock: number | null
+  }
+
+  export type CustomerMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code_client: string | null
+    raison_sociale: string | null
+    type_client: $Enums.CustomerType | null
+    matricule_fiscal: string | null
+    registre_rne: string | null
+    email_facturation: string | null
+    telephone: string | null
+    adresse: string | null
+    categorie_client_id: string | null
+    niveau_risque: $Enums.RiskLevel | null
+    secteur_zone_id: string | null
+    commercial_user_id: string | null
+    modalite_paiement_id: string | null
+    encours_autorise_tnd: Decimal | null
+    encours_consomme_tnd: Decimal | null
+    exonere_tva: boolean | null
+    fodec_exempt: boolean | null
+    stamp_duty_exempt: boolean | null
+    vat_suspension_cert_number: string | null
+    vat_suspension_po_ref: string | null
+    vat_suspension_valid_from: Date | null
+    vat_suspension_valid_until: Date | null
+    statut: $Enums.CustomerStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type CustomerMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code_client: string | null
+    raison_sociale: string | null
+    type_client: $Enums.CustomerType | null
+    matricule_fiscal: string | null
+    registre_rne: string | null
+    email_facturation: string | null
+    telephone: string | null
+    adresse: string | null
+    categorie_client_id: string | null
+    niveau_risque: $Enums.RiskLevel | null
+    secteur_zone_id: string | null
+    commercial_user_id: string | null
+    modalite_paiement_id: string | null
+    encours_autorise_tnd: Decimal | null
+    encours_consomme_tnd: Decimal | null
+    exonere_tva: boolean | null
+    fodec_exempt: boolean | null
+    stamp_duty_exempt: boolean | null
+    vat_suspension_cert_number: string | null
+    vat_suspension_po_ref: string | null
+    vat_suspension_valid_from: Date | null
+    vat_suspension_valid_until: Date | null
+    statut: $Enums.CustomerStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type CustomerCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code_client: number
+    raison_sociale: number
+    type_client: number
+    matricule_fiscal: number
+    registre_rne: number
+    email_facturation: number
+    telephone: number
+    adresse: number
+    categorie_client_id: number
+    niveau_risque: number
+    secteur_zone_id: number
+    commercial_user_id: number
+    modalite_paiement_id: number
+    encours_autorise_tnd: number
+    encours_consomme_tnd: number
+    exonere_tva: number
+    fodec_exempt: number
+    stamp_duty_exempt: number
+    vat_suspension_cert_number: number
+    vat_suspension_po_ref: number
+    vat_suspension_valid_from: number
+    vat_suspension_valid_until: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type CustomerAvgAggregateInputType = {
+    encours_autorise_tnd?: true
+    encours_consomme_tnd?: true
+    version_lock?: true
+  }
+
+  export type CustomerSumAggregateInputType = {
+    encours_autorise_tnd?: true
+    encours_consomme_tnd?: true
+    version_lock?: true
+  }
+
+  export type CustomerMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code_client?: true
+    raison_sociale?: true
+    type_client?: true
+    matricule_fiscal?: true
+    registre_rne?: true
+    email_facturation?: true
+    telephone?: true
+    adresse?: true
+    categorie_client_id?: true
+    niveau_risque?: true
+    secteur_zone_id?: true
+    commercial_user_id?: true
+    modalite_paiement_id?: true
+    encours_autorise_tnd?: true
+    encours_consomme_tnd?: true
+    exonere_tva?: true
+    fodec_exempt?: true
+    stamp_duty_exempt?: true
+    vat_suspension_cert_number?: true
+    vat_suspension_po_ref?: true
+    vat_suspension_valid_from?: true
+    vat_suspension_valid_until?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type CustomerMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code_client?: true
+    raison_sociale?: true
+    type_client?: true
+    matricule_fiscal?: true
+    registre_rne?: true
+    email_facturation?: true
+    telephone?: true
+    adresse?: true
+    categorie_client_id?: true
+    niveau_risque?: true
+    secteur_zone_id?: true
+    commercial_user_id?: true
+    modalite_paiement_id?: true
+    encours_autorise_tnd?: true
+    encours_consomme_tnd?: true
+    exonere_tva?: true
+    fodec_exempt?: true
+    stamp_duty_exempt?: true
+    vat_suspension_cert_number?: true
+    vat_suspension_po_ref?: true
+    vat_suspension_valid_from?: true
+    vat_suspension_valid_until?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type CustomerCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code_client?: true
+    raison_sociale?: true
+    type_client?: true
+    matricule_fiscal?: true
+    registre_rne?: true
+    email_facturation?: true
+    telephone?: true
+    adresse?: true
+    categorie_client_id?: true
+    niveau_risque?: true
+    secteur_zone_id?: true
+    commercial_user_id?: true
+    modalite_paiement_id?: true
+    encours_autorise_tnd?: true
+    encours_consomme_tnd?: true
+    exonere_tva?: true
+    fodec_exempt?: true
+    stamp_duty_exempt?: true
+    vat_suspension_cert_number?: true
+    vat_suspension_po_ref?: true
+    vat_suspension_valid_from?: true
+    vat_suspension_valid_until?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type CustomerAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Customer to aggregate.
+     */
+    where?: CustomerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Customers to fetch.
+     */
+    orderBy?: CustomerOrderByWithRelationInput | CustomerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CustomerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Customers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Customers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Customers
+    **/
+    _count?: true | CustomerCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CustomerAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CustomerSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CustomerMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CustomerMaxAggregateInputType
+  }
+
+  export type GetCustomerAggregateType<T extends CustomerAggregateArgs> = {
+        [P in keyof T & keyof AggregateCustomer]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCustomer[P]>
+      : GetScalarType<T[P], AggregateCustomer[P]>
+  }
+
+
+
+
+  export type CustomerGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CustomerWhereInput
+    orderBy?: CustomerOrderByWithAggregationInput | CustomerOrderByWithAggregationInput[]
+    by: CustomerScalarFieldEnum[] | CustomerScalarFieldEnum
+    having?: CustomerScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CustomerCountAggregateInputType | true
+    _avg?: CustomerAvgAggregateInputType
+    _sum?: CustomerSumAggregateInputType
+    _min?: CustomerMinAggregateInputType
+    _max?: CustomerMaxAggregateInputType
+  }
+
+  export type CustomerGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    categorie_client_id: string
+    niveau_risque: $Enums.RiskLevel
+    secteur_zone_id: string
+    commercial_user_id: string
+    modalite_paiement_id: string | null
+    encours_autorise_tnd: Decimal
+    encours_consomme_tnd: Decimal
+    exonere_tva: boolean
+    fodec_exempt: boolean
+    stamp_duty_exempt: boolean
+    vat_suspension_cert_number: string | null
+    vat_suspension_po_ref: string | null
+    vat_suspension_valid_from: Date | null
+    vat_suspension_valid_until: Date | null
+    statut: $Enums.CustomerStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: CustomerCountAggregateOutputType | null
+    _avg: CustomerAvgAggregateOutputType | null
+    _sum: CustomerSumAggregateOutputType | null
+    _min: CustomerMinAggregateOutputType | null
+    _max: CustomerMaxAggregateOutputType | null
+  }
+
+  type GetCustomerGroupByPayload<T extends CustomerGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CustomerGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CustomerGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CustomerGroupByOutputType[P]>
+            : GetScalarType<T[P], CustomerGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CustomerSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code_client?: boolean
+    raison_sociale?: boolean
+    type_client?: boolean
+    matricule_fiscal?: boolean
+    registre_rne?: boolean
+    email_facturation?: boolean
+    telephone?: boolean
+    adresse?: boolean
+    categorie_client_id?: boolean
+    niveau_risque?: boolean
+    secteur_zone_id?: boolean
+    commercial_user_id?: boolean
+    modalite_paiement_id?: boolean
+    encours_autorise_tnd?: boolean
+    encours_consomme_tnd?: boolean
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: boolean
+    vat_suspension_po_ref?: boolean
+    vat_suspension_valid_from?: boolean
+    vat_suspension_valid_until?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    categorie_client?: boolean | CustomerCategoryDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | Customer$modalite_paiementArgs<ExtArgs>
+    price_lists?: boolean | Customer$price_listsArgs<ExtArgs>
+    _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["customer"]>
+
+  export type CustomerSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code_client?: boolean
+    raison_sociale?: boolean
+    type_client?: boolean
+    matricule_fiscal?: boolean
+    registre_rne?: boolean
+    email_facturation?: boolean
+    telephone?: boolean
+    adresse?: boolean
+    categorie_client_id?: boolean
+    niveau_risque?: boolean
+    secteur_zone_id?: boolean
+    commercial_user_id?: boolean
+    modalite_paiement_id?: boolean
+    encours_autorise_tnd?: boolean
+    encours_consomme_tnd?: boolean
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: boolean
+    vat_suspension_po_ref?: boolean
+    vat_suspension_valid_from?: boolean
+    vat_suspension_valid_until?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    categorie_client?: boolean | CustomerCategoryDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | Customer$modalite_paiementArgs<ExtArgs>
+  }, ExtArgs["result"]["customer"]>
+
+  export type CustomerSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code_client?: boolean
+    raison_sociale?: boolean
+    type_client?: boolean
+    matricule_fiscal?: boolean
+    registre_rne?: boolean
+    email_facturation?: boolean
+    telephone?: boolean
+    adresse?: boolean
+    categorie_client_id?: boolean
+    niveau_risque?: boolean
+    secteur_zone_id?: boolean
+    commercial_user_id?: boolean
+    modalite_paiement_id?: boolean
+    encours_autorise_tnd?: boolean
+    encours_consomme_tnd?: boolean
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: boolean
+    vat_suspension_po_ref?: boolean
+    vat_suspension_valid_from?: boolean
+    vat_suspension_valid_until?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    categorie_client?: boolean | CustomerCategoryDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | Customer$modalite_paiementArgs<ExtArgs>
+  }, ExtArgs["result"]["customer"]>
+
+  export type CustomerSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code_client?: boolean
+    raison_sociale?: boolean
+    type_client?: boolean
+    matricule_fiscal?: boolean
+    registre_rne?: boolean
+    email_facturation?: boolean
+    telephone?: boolean
+    adresse?: boolean
+    categorie_client_id?: boolean
+    niveau_risque?: boolean
+    secteur_zone_id?: boolean
+    commercial_user_id?: boolean
+    modalite_paiement_id?: boolean
+    encours_autorise_tnd?: boolean
+    encours_consomme_tnd?: boolean
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: boolean
+    vat_suspension_po_ref?: boolean
+    vat_suspension_valid_from?: boolean
+    vat_suspension_valid_until?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type CustomerOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code_client" | "raison_sociale" | "type_client" | "matricule_fiscal" | "registre_rne" | "email_facturation" | "telephone" | "adresse" | "categorie_client_id" | "niveau_risque" | "secteur_zone_id" | "commercial_user_id" | "modalite_paiement_id" | "encours_autorise_tnd" | "encours_consomme_tnd" | "exonere_tva" | "fodec_exempt" | "stamp_duty_exempt" | "vat_suspension_cert_number" | "vat_suspension_po_ref" | "vat_suspension_valid_from" | "vat_suspension_valid_until" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["customer"]>
+  export type CustomerInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    categorie_client?: boolean | CustomerCategoryDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | Customer$modalite_paiementArgs<ExtArgs>
+    price_lists?: boolean | Customer$price_listsArgs<ExtArgs>
+    _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CustomerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    categorie_client?: boolean | CustomerCategoryDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | Customer$modalite_paiementArgs<ExtArgs>
+  }
+  export type CustomerIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    categorie_client?: boolean | CustomerCategoryDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | Customer$modalite_paiementArgs<ExtArgs>
+  }
+
+  export type $CustomerPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Customer"
+    objects: {
+      categorie_client: Prisma.$CustomerCategoryPayload<ExtArgs>
+      secteur_zone: Prisma.$SectorZonePayload<ExtArgs>
+      modalite_paiement: Prisma.$PaymentTermPayload<ExtArgs> | null
+      price_lists: Prisma.$PriceListPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code_client: string
+      raison_sociale: string
+      type_client: $Enums.CustomerType
+      matricule_fiscal: string
+      registre_rne: string | null
+      email_facturation: string
+      telephone: string
+      adresse: string
+      categorie_client_id: string
+      niveau_risque: $Enums.RiskLevel
+      secteur_zone_id: string
+      commercial_user_id: string
+      modalite_paiement_id: string | null
+      encours_autorise_tnd: Prisma.Decimal
+      encours_consomme_tnd: Prisma.Decimal
+      exonere_tva: boolean
+      fodec_exempt: boolean
+      stamp_duty_exempt: boolean
+      vat_suspension_cert_number: string | null
+      vat_suspension_po_ref: string | null
+      vat_suspension_valid_from: Date | null
+      vat_suspension_valid_until: Date | null
+      statut: $Enums.CustomerStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["customer"]>
+    composites: {}
+  }
+
+  type CustomerGetPayload<S extends boolean | null | undefined | CustomerDefaultArgs> = $Result.GetResult<Prisma.$CustomerPayload, S>
+
+  type CustomerCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CustomerFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CustomerCountAggregateInputType | true
+    }
+
+  export interface CustomerDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Customer'], meta: { name: 'Customer' } }
+    /**
+     * Find zero or one Customer that matches the filter.
+     * @param {CustomerFindUniqueArgs} args - Arguments to find a Customer
+     * @example
+     * // Get one Customer
+     * const customer = await prisma.customer.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CustomerFindUniqueArgs>(args: SelectSubset<T, CustomerFindUniqueArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Customer that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CustomerFindUniqueOrThrowArgs} args - Arguments to find a Customer
+     * @example
+     * // Get one Customer
+     * const customer = await prisma.customer.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CustomerFindUniqueOrThrowArgs>(args: SelectSubset<T, CustomerFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Customer that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerFindFirstArgs} args - Arguments to find a Customer
+     * @example
+     * // Get one Customer
+     * const customer = await prisma.customer.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CustomerFindFirstArgs>(args?: SelectSubset<T, CustomerFindFirstArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Customer that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerFindFirstOrThrowArgs} args - Arguments to find a Customer
+     * @example
+     * // Get one Customer
+     * const customer = await prisma.customer.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CustomerFindFirstOrThrowArgs>(args?: SelectSubset<T, CustomerFindFirstOrThrowArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Customers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Customers
+     * const customers = await prisma.customer.findMany()
+     * 
+     * // Get first 10 Customers
+     * const customers = await prisma.customer.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const customerWithIdOnly = await prisma.customer.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CustomerFindManyArgs>(args?: SelectSubset<T, CustomerFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Customer.
+     * @param {CustomerCreateArgs} args - Arguments to create a Customer.
+     * @example
+     * // Create one Customer
+     * const Customer = await prisma.customer.create({
+     *   data: {
+     *     // ... data to create a Customer
+     *   }
+     * })
+     * 
+     */
+    create<T extends CustomerCreateArgs>(args: SelectSubset<T, CustomerCreateArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Customers.
+     * @param {CustomerCreateManyArgs} args - Arguments to create many Customers.
+     * @example
+     * // Create many Customers
+     * const customer = await prisma.customer.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CustomerCreateManyArgs>(args?: SelectSubset<T, CustomerCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Customers and returns the data saved in the database.
+     * @param {CustomerCreateManyAndReturnArgs} args - Arguments to create many Customers.
+     * @example
+     * // Create many Customers
+     * const customer = await prisma.customer.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Customers and only return the `id`
+     * const customerWithIdOnly = await prisma.customer.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CustomerCreateManyAndReturnArgs>(args?: SelectSubset<T, CustomerCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Customer.
+     * @param {CustomerDeleteArgs} args - Arguments to delete one Customer.
+     * @example
+     * // Delete one Customer
+     * const Customer = await prisma.customer.delete({
+     *   where: {
+     *     // ... filter to delete one Customer
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CustomerDeleteArgs>(args: SelectSubset<T, CustomerDeleteArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Customer.
+     * @param {CustomerUpdateArgs} args - Arguments to update one Customer.
+     * @example
+     * // Update one Customer
+     * const customer = await prisma.customer.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CustomerUpdateArgs>(args: SelectSubset<T, CustomerUpdateArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Customers.
+     * @param {CustomerDeleteManyArgs} args - Arguments to filter Customers to delete.
+     * @example
+     * // Delete a few Customers
+     * const { count } = await prisma.customer.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CustomerDeleteManyArgs>(args?: SelectSubset<T, CustomerDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Customers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Customers
+     * const customer = await prisma.customer.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CustomerUpdateManyArgs>(args: SelectSubset<T, CustomerUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Customers and returns the data updated in the database.
+     * @param {CustomerUpdateManyAndReturnArgs} args - Arguments to update many Customers.
+     * @example
+     * // Update many Customers
+     * const customer = await prisma.customer.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Customers and only return the `id`
+     * const customerWithIdOnly = await prisma.customer.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CustomerUpdateManyAndReturnArgs>(args: SelectSubset<T, CustomerUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Customer.
+     * @param {CustomerUpsertArgs} args - Arguments to update or create a Customer.
+     * @example
+     * // Update or create a Customer
+     * const customer = await prisma.customer.upsert({
+     *   create: {
+     *     // ... data to create a Customer
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Customer we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CustomerUpsertArgs>(args: SelectSubset<T, CustomerUpsertArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Customers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerCountArgs} args - Arguments to filter Customers to count.
+     * @example
+     * // Count the number of Customers
+     * const count = await prisma.customer.count({
+     *   where: {
+     *     // ... the filter for the Customers we want to count
+     *   }
+     * })
+    **/
+    count<T extends CustomerCountArgs>(
+      args?: Subset<T, CustomerCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CustomerCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Customer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CustomerAggregateArgs>(args: Subset<T, CustomerAggregateArgs>): Prisma.PrismaPromise<GetCustomerAggregateType<T>>
+
+    /**
+     * Group by Customer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CustomerGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CustomerGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CustomerGroupByArgs['orderBy'] }
+        : { orderBy?: CustomerGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CustomerGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCustomerGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Customer model
+   */
+  readonly fields: CustomerFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Customer.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CustomerClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    categorie_client<T extends CustomerCategoryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerCategoryDefaultArgs<ExtArgs>>): Prisma__CustomerCategoryClient<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    secteur_zone<T extends SectorZoneDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SectorZoneDefaultArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    modalite_paiement<T extends Customer$modalite_paiementArgs<ExtArgs> = {}>(args?: Subset<T, Customer$modalite_paiementArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    price_lists<T extends Customer$price_listsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$price_listsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Customer model
+   */
+  interface CustomerFieldRefs {
+    readonly id: FieldRef<"Customer", 'String'>
+    readonly tenant_id: FieldRef<"Customer", 'String'>
+    readonly code_client: FieldRef<"Customer", 'String'>
+    readonly raison_sociale: FieldRef<"Customer", 'String'>
+    readonly type_client: FieldRef<"Customer", 'CustomerType'>
+    readonly matricule_fiscal: FieldRef<"Customer", 'String'>
+    readonly registre_rne: FieldRef<"Customer", 'String'>
+    readonly email_facturation: FieldRef<"Customer", 'String'>
+    readonly telephone: FieldRef<"Customer", 'String'>
+    readonly adresse: FieldRef<"Customer", 'String'>
+    readonly categorie_client_id: FieldRef<"Customer", 'String'>
+    readonly niveau_risque: FieldRef<"Customer", 'RiskLevel'>
+    readonly secteur_zone_id: FieldRef<"Customer", 'String'>
+    readonly commercial_user_id: FieldRef<"Customer", 'String'>
+    readonly modalite_paiement_id: FieldRef<"Customer", 'String'>
+    readonly encours_autorise_tnd: FieldRef<"Customer", 'Decimal'>
+    readonly encours_consomme_tnd: FieldRef<"Customer", 'Decimal'>
+    readonly exonere_tva: FieldRef<"Customer", 'Boolean'>
+    readonly fodec_exempt: FieldRef<"Customer", 'Boolean'>
+    readonly stamp_duty_exempt: FieldRef<"Customer", 'Boolean'>
+    readonly vat_suspension_cert_number: FieldRef<"Customer", 'String'>
+    readonly vat_suspension_po_ref: FieldRef<"Customer", 'String'>
+    readonly vat_suspension_valid_from: FieldRef<"Customer", 'DateTime'>
+    readonly vat_suspension_valid_until: FieldRef<"Customer", 'DateTime'>
+    readonly statut: FieldRef<"Customer", 'CustomerStatus'>
+    readonly created_at: FieldRef<"Customer", 'DateTime'>
+    readonly created_by: FieldRef<"Customer", 'String'>
+    readonly updated_at: FieldRef<"Customer", 'DateTime'>
+    readonly updated_by: FieldRef<"Customer", 'String'>
+    readonly version_lock: FieldRef<"Customer", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Customer findUnique
+   */
+  export type CustomerFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    /**
+     * Filter, which Customer to fetch.
+     */
+    where: CustomerWhereUniqueInput
+  }
+
+  /**
+   * Customer findUniqueOrThrow
+   */
+  export type CustomerFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    /**
+     * Filter, which Customer to fetch.
+     */
+    where: CustomerWhereUniqueInput
+  }
+
+  /**
+   * Customer findFirst
+   */
+  export type CustomerFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    /**
+     * Filter, which Customer to fetch.
+     */
+    where?: CustomerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Customers to fetch.
+     */
+    orderBy?: CustomerOrderByWithRelationInput | CustomerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Customers.
+     */
+    cursor?: CustomerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Customers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Customers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Customers.
+     */
+    distinct?: CustomerScalarFieldEnum | CustomerScalarFieldEnum[]
+  }
+
+  /**
+   * Customer findFirstOrThrow
+   */
+  export type CustomerFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    /**
+     * Filter, which Customer to fetch.
+     */
+    where?: CustomerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Customers to fetch.
+     */
+    orderBy?: CustomerOrderByWithRelationInput | CustomerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Customers.
+     */
+    cursor?: CustomerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Customers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Customers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Customers.
+     */
+    distinct?: CustomerScalarFieldEnum | CustomerScalarFieldEnum[]
+  }
+
+  /**
+   * Customer findMany
+   */
+  export type CustomerFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    /**
+     * Filter, which Customers to fetch.
+     */
+    where?: CustomerWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Customers to fetch.
+     */
+    orderBy?: CustomerOrderByWithRelationInput | CustomerOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Customers.
+     */
+    cursor?: CustomerWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Customers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Customers.
+     */
+    skip?: number
+    distinct?: CustomerScalarFieldEnum | CustomerScalarFieldEnum[]
+  }
+
+  /**
+   * Customer create
+   */
+  export type CustomerCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Customer.
+     */
+    data: XOR<CustomerCreateInput, CustomerUncheckedCreateInput>
+  }
+
+  /**
+   * Customer createMany
+   */
+  export type CustomerCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Customers.
+     */
+    data: CustomerCreateManyInput | CustomerCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Customer createManyAndReturn
+   */
+  export type CustomerCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * The data used to create many Customers.
+     */
+    data: CustomerCreateManyInput | CustomerCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Customer update
+   */
+  export type CustomerUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Customer.
+     */
+    data: XOR<CustomerUpdateInput, CustomerUncheckedUpdateInput>
+    /**
+     * Choose, which Customer to update.
+     */
+    where: CustomerWhereUniqueInput
+  }
+
+  /**
+   * Customer updateMany
+   */
+  export type CustomerUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Customers.
+     */
+    data: XOR<CustomerUpdateManyMutationInput, CustomerUncheckedUpdateManyInput>
+    /**
+     * Filter which Customers to update
+     */
+    where?: CustomerWhereInput
+    /**
+     * Limit how many Customers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Customer updateManyAndReturn
+   */
+  export type CustomerUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * The data used to update Customers.
+     */
+    data: XOR<CustomerUpdateManyMutationInput, CustomerUncheckedUpdateManyInput>
+    /**
+     * Filter which Customers to update
+     */
+    where?: CustomerWhereInput
+    /**
+     * Limit how many Customers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Customer upsert
+   */
+  export type CustomerUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Customer to update in case it exists.
+     */
+    where: CustomerWhereUniqueInput
+    /**
+     * In case the Customer found by the `where` argument doesn't exist, create a new Customer with this data.
+     */
+    create: XOR<CustomerCreateInput, CustomerUncheckedCreateInput>
+    /**
+     * In case the Customer was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CustomerUpdateInput, CustomerUncheckedUpdateInput>
+  }
+
+  /**
+   * Customer delete
+   */
+  export type CustomerDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    /**
+     * Filter which Customer to delete.
+     */
+    where: CustomerWhereUniqueInput
+  }
+
+  /**
+   * Customer deleteMany
+   */
+  export type CustomerDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Customers to delete
+     */
+    where?: CustomerWhereInput
+    /**
+     * Limit how many Customers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Customer.modalite_paiement
+   */
+  export type Customer$modalite_paiementArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
+    where?: PaymentTermWhereInput
+  }
+
+  /**
+   * Customer.price_lists
+   */
+  export type Customer$price_listsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+    where?: PriceListWhereInput
+    orderBy?: PriceListOrderByWithRelationInput | PriceListOrderByWithRelationInput[]
+    cursor?: PriceListWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PriceListScalarFieldEnum | PriceListScalarFieldEnum[]
+  }
+
+  /**
+   * Customer without action
+   */
+  export type CustomerDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PriceList
+   */
+
+  export type AggregatePriceList = {
+    _count: PriceListCountAggregateOutputType | null
+    _avg: PriceListAvgAggregateOutputType | null
+    _sum: PriceListSumAggregateOutputType | null
+    _min: PriceListMinAggregateOutputType | null
+    _max: PriceListMaxAggregateOutputType | null
+  }
+
+  export type PriceListAvgAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type PriceListSumAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type PriceListMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    intitule: string | null
+    portee: $Enums.PriceListScope | null
+    client_id: string | null
+    categorie_client_id: string | null
+    devis_origine_id: string | null
+    devise: string | null
+    date_debut: Date | null
+    date_fin: Date | null
+    statut: $Enums.PriceListStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type PriceListMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    intitule: string | null
+    portee: $Enums.PriceListScope | null
+    client_id: string | null
+    categorie_client_id: string | null
+    devis_origine_id: string | null
+    devise: string | null
+    date_debut: Date | null
+    date_fin: Date | null
+    statut: $Enums.PriceListStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type PriceListCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    intitule: number
+    portee: number
+    client_id: number
+    categorie_client_id: number
+    devis_origine_id: number
+    devise: number
+    date_debut: number
+    date_fin: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type PriceListAvgAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type PriceListSumAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type PriceListMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    intitule?: true
+    portee?: true
+    client_id?: true
+    categorie_client_id?: true
+    devis_origine_id?: true
+    devise?: true
+    date_debut?: true
+    date_fin?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type PriceListMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    intitule?: true
+    portee?: true
+    client_id?: true
+    categorie_client_id?: true
+    devis_origine_id?: true
+    devise?: true
+    date_debut?: true
+    date_fin?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type PriceListCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    intitule?: true
+    portee?: true
+    client_id?: true
+    categorie_client_id?: true
+    devis_origine_id?: true
+    devise?: true
+    date_debut?: true
+    date_fin?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type PriceListAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PriceList to aggregate.
+     */
+    where?: PriceListWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PriceLists to fetch.
+     */
+    orderBy?: PriceListOrderByWithRelationInput | PriceListOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PriceListWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PriceLists from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PriceLists.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PriceLists
+    **/
+    _count?: true | PriceListCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PriceListAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PriceListSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PriceListMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PriceListMaxAggregateInputType
+  }
+
+  export type GetPriceListAggregateType<T extends PriceListAggregateArgs> = {
+        [P in keyof T & keyof AggregatePriceList]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePriceList[P]>
+      : GetScalarType<T[P], AggregatePriceList[P]>
+  }
+
+
+
+
+  export type PriceListGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PriceListWhereInput
+    orderBy?: PriceListOrderByWithAggregationInput | PriceListOrderByWithAggregationInput[]
+    by: PriceListScalarFieldEnum[] | PriceListScalarFieldEnum
+    having?: PriceListScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PriceListCountAggregateInputType | true
+    _avg?: PriceListAvgAggregateInputType
+    _sum?: PriceListSumAggregateInputType
+    _min?: PriceListMinAggregateInputType
+    _max?: PriceListMaxAggregateInputType
+  }
+
+  export type PriceListGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    client_id: string | null
+    categorie_client_id: string | null
+    devis_origine_id: string | null
+    devise: string
+    date_debut: Date
+    date_fin: Date
+    statut: $Enums.PriceListStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: PriceListCountAggregateOutputType | null
+    _avg: PriceListAvgAggregateOutputType | null
+    _sum: PriceListSumAggregateOutputType | null
+    _min: PriceListMinAggregateOutputType | null
+    _max: PriceListMaxAggregateOutputType | null
+  }
+
+  type GetPriceListGroupByPayload<T extends PriceListGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PriceListGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PriceListGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PriceListGroupByOutputType[P]>
+            : GetScalarType<T[P], PriceListGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PriceListSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    intitule?: boolean
+    portee?: boolean
+    client_id?: boolean
+    categorie_client_id?: boolean
+    devis_origine_id?: boolean
+    devise?: boolean
+    date_debut?: boolean
+    date_fin?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    client?: boolean | PriceList$clientArgs<ExtArgs>
+    categorie_client?: boolean | PriceList$categorie_clientArgs<ExtArgs>
+    lignes?: boolean | PriceList$lignesArgs<ExtArgs>
+    _count?: boolean | PriceListCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["priceList"]>
+
+  export type PriceListSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    intitule?: boolean
+    portee?: boolean
+    client_id?: boolean
+    categorie_client_id?: boolean
+    devis_origine_id?: boolean
+    devise?: boolean
+    date_debut?: boolean
+    date_fin?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    client?: boolean | PriceList$clientArgs<ExtArgs>
+    categorie_client?: boolean | PriceList$categorie_clientArgs<ExtArgs>
+  }, ExtArgs["result"]["priceList"]>
+
+  export type PriceListSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    intitule?: boolean
+    portee?: boolean
+    client_id?: boolean
+    categorie_client_id?: boolean
+    devis_origine_id?: boolean
+    devise?: boolean
+    date_debut?: boolean
+    date_fin?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    client?: boolean | PriceList$clientArgs<ExtArgs>
+    categorie_client?: boolean | PriceList$categorie_clientArgs<ExtArgs>
+  }, ExtArgs["result"]["priceList"]>
+
+  export type PriceListSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    intitule?: boolean
+    portee?: boolean
+    client_id?: boolean
+    categorie_client_id?: boolean
+    devis_origine_id?: boolean
+    devise?: boolean
+    date_debut?: boolean
+    date_fin?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type PriceListOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "intitule" | "portee" | "client_id" | "categorie_client_id" | "devis_origine_id" | "devise" | "date_debut" | "date_fin" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["priceList"]>
+  export type PriceListInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | PriceList$clientArgs<ExtArgs>
+    categorie_client?: boolean | PriceList$categorie_clientArgs<ExtArgs>
+    lignes?: boolean | PriceList$lignesArgs<ExtArgs>
+    _count?: boolean | PriceListCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PriceListIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | PriceList$clientArgs<ExtArgs>
+    categorie_client?: boolean | PriceList$categorie_clientArgs<ExtArgs>
+  }
+  export type PriceListIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    client?: boolean | PriceList$clientArgs<ExtArgs>
+    categorie_client?: boolean | PriceList$categorie_clientArgs<ExtArgs>
+  }
+
+  export type $PriceListPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PriceList"
+    objects: {
+      client: Prisma.$CustomerPayload<ExtArgs> | null
+      categorie_client: Prisma.$CustomerCategoryPayload<ExtArgs> | null
+      lignes: Prisma.$PriceListLinePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      intitule: string
+      portee: $Enums.PriceListScope
+      client_id: string | null
+      categorie_client_id: string | null
+      devis_origine_id: string | null
+      devise: string
+      date_debut: Date
+      date_fin: Date
+      statut: $Enums.PriceListStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["priceList"]>
+    composites: {}
+  }
+
+  type PriceListGetPayload<S extends boolean | null | undefined | PriceListDefaultArgs> = $Result.GetResult<Prisma.$PriceListPayload, S>
+
+  type PriceListCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PriceListFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PriceListCountAggregateInputType | true
+    }
+
+  export interface PriceListDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PriceList'], meta: { name: 'PriceList' } }
+    /**
+     * Find zero or one PriceList that matches the filter.
+     * @param {PriceListFindUniqueArgs} args - Arguments to find a PriceList
+     * @example
+     * // Get one PriceList
+     * const priceList = await prisma.priceList.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PriceListFindUniqueArgs>(args: SelectSubset<T, PriceListFindUniqueArgs<ExtArgs>>): Prisma__PriceListClient<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PriceList that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PriceListFindUniqueOrThrowArgs} args - Arguments to find a PriceList
+     * @example
+     * // Get one PriceList
+     * const priceList = await prisma.priceList.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PriceListFindUniqueOrThrowArgs>(args: SelectSubset<T, PriceListFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PriceListClient<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PriceList that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListFindFirstArgs} args - Arguments to find a PriceList
+     * @example
+     * // Get one PriceList
+     * const priceList = await prisma.priceList.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PriceListFindFirstArgs>(args?: SelectSubset<T, PriceListFindFirstArgs<ExtArgs>>): Prisma__PriceListClient<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PriceList that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListFindFirstOrThrowArgs} args - Arguments to find a PriceList
+     * @example
+     * // Get one PriceList
+     * const priceList = await prisma.priceList.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PriceListFindFirstOrThrowArgs>(args?: SelectSubset<T, PriceListFindFirstOrThrowArgs<ExtArgs>>): Prisma__PriceListClient<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PriceLists that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PriceLists
+     * const priceLists = await prisma.priceList.findMany()
+     * 
+     * // Get first 10 PriceLists
+     * const priceLists = await prisma.priceList.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const priceListWithIdOnly = await prisma.priceList.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PriceListFindManyArgs>(args?: SelectSubset<T, PriceListFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PriceList.
+     * @param {PriceListCreateArgs} args - Arguments to create a PriceList.
+     * @example
+     * // Create one PriceList
+     * const PriceList = await prisma.priceList.create({
+     *   data: {
+     *     // ... data to create a PriceList
+     *   }
+     * })
+     * 
+     */
+    create<T extends PriceListCreateArgs>(args: SelectSubset<T, PriceListCreateArgs<ExtArgs>>): Prisma__PriceListClient<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PriceLists.
+     * @param {PriceListCreateManyArgs} args - Arguments to create many PriceLists.
+     * @example
+     * // Create many PriceLists
+     * const priceList = await prisma.priceList.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PriceListCreateManyArgs>(args?: SelectSubset<T, PriceListCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PriceLists and returns the data saved in the database.
+     * @param {PriceListCreateManyAndReturnArgs} args - Arguments to create many PriceLists.
+     * @example
+     * // Create many PriceLists
+     * const priceList = await prisma.priceList.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PriceLists and only return the `id`
+     * const priceListWithIdOnly = await prisma.priceList.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PriceListCreateManyAndReturnArgs>(args?: SelectSubset<T, PriceListCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PriceList.
+     * @param {PriceListDeleteArgs} args - Arguments to delete one PriceList.
+     * @example
+     * // Delete one PriceList
+     * const PriceList = await prisma.priceList.delete({
+     *   where: {
+     *     // ... filter to delete one PriceList
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PriceListDeleteArgs>(args: SelectSubset<T, PriceListDeleteArgs<ExtArgs>>): Prisma__PriceListClient<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PriceList.
+     * @param {PriceListUpdateArgs} args - Arguments to update one PriceList.
+     * @example
+     * // Update one PriceList
+     * const priceList = await prisma.priceList.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PriceListUpdateArgs>(args: SelectSubset<T, PriceListUpdateArgs<ExtArgs>>): Prisma__PriceListClient<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PriceLists.
+     * @param {PriceListDeleteManyArgs} args - Arguments to filter PriceLists to delete.
+     * @example
+     * // Delete a few PriceLists
+     * const { count } = await prisma.priceList.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PriceListDeleteManyArgs>(args?: SelectSubset<T, PriceListDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PriceLists.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PriceLists
+     * const priceList = await prisma.priceList.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PriceListUpdateManyArgs>(args: SelectSubset<T, PriceListUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PriceLists and returns the data updated in the database.
+     * @param {PriceListUpdateManyAndReturnArgs} args - Arguments to update many PriceLists.
+     * @example
+     * // Update many PriceLists
+     * const priceList = await prisma.priceList.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PriceLists and only return the `id`
+     * const priceListWithIdOnly = await prisma.priceList.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PriceListUpdateManyAndReturnArgs>(args: SelectSubset<T, PriceListUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PriceList.
+     * @param {PriceListUpsertArgs} args - Arguments to update or create a PriceList.
+     * @example
+     * // Update or create a PriceList
+     * const priceList = await prisma.priceList.upsert({
+     *   create: {
+     *     // ... data to create a PriceList
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PriceList we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PriceListUpsertArgs>(args: SelectSubset<T, PriceListUpsertArgs<ExtArgs>>): Prisma__PriceListClient<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PriceLists.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListCountArgs} args - Arguments to filter PriceLists to count.
+     * @example
+     * // Count the number of PriceLists
+     * const count = await prisma.priceList.count({
+     *   where: {
+     *     // ... the filter for the PriceLists we want to count
+     *   }
+     * })
+    **/
+    count<T extends PriceListCountArgs>(
+      args?: Subset<T, PriceListCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PriceListCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PriceList.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PriceListAggregateArgs>(args: Subset<T, PriceListAggregateArgs>): Prisma.PrismaPromise<GetPriceListAggregateType<T>>
+
+    /**
+     * Group by PriceList.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PriceListGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PriceListGroupByArgs['orderBy'] }
+        : { orderBy?: PriceListGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PriceListGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPriceListGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PriceList model
+   */
+  readonly fields: PriceListFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PriceList.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PriceListClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    client<T extends PriceList$clientArgs<ExtArgs> = {}>(args?: Subset<T, PriceList$clientArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    categorie_client<T extends PriceList$categorie_clientArgs<ExtArgs> = {}>(args?: Subset<T, PriceList$categorie_clientArgs<ExtArgs>>): Prisma__CustomerCategoryClient<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    lignes<T extends PriceList$lignesArgs<ExtArgs> = {}>(args?: Subset<T, PriceList$lignesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PriceList model
+   */
+  interface PriceListFieldRefs {
+    readonly id: FieldRef<"PriceList", 'String'>
+    readonly tenant_id: FieldRef<"PriceList", 'String'>
+    readonly code: FieldRef<"PriceList", 'String'>
+    readonly intitule: FieldRef<"PriceList", 'String'>
+    readonly portee: FieldRef<"PriceList", 'PriceListScope'>
+    readonly client_id: FieldRef<"PriceList", 'String'>
+    readonly categorie_client_id: FieldRef<"PriceList", 'String'>
+    readonly devis_origine_id: FieldRef<"PriceList", 'String'>
+    readonly devise: FieldRef<"PriceList", 'String'>
+    readonly date_debut: FieldRef<"PriceList", 'DateTime'>
+    readonly date_fin: FieldRef<"PriceList", 'DateTime'>
+    readonly statut: FieldRef<"PriceList", 'PriceListStatus'>
+    readonly created_at: FieldRef<"PriceList", 'DateTime'>
+    readonly created_by: FieldRef<"PriceList", 'String'>
+    readonly updated_at: FieldRef<"PriceList", 'DateTime'>
+    readonly updated_by: FieldRef<"PriceList", 'String'>
+    readonly version_lock: FieldRef<"PriceList", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PriceList findUnique
+   */
+  export type PriceListFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+    /**
+     * Filter, which PriceList to fetch.
+     */
+    where: PriceListWhereUniqueInput
+  }
+
+  /**
+   * PriceList findUniqueOrThrow
+   */
+  export type PriceListFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+    /**
+     * Filter, which PriceList to fetch.
+     */
+    where: PriceListWhereUniqueInput
+  }
+
+  /**
+   * PriceList findFirst
+   */
+  export type PriceListFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+    /**
+     * Filter, which PriceList to fetch.
+     */
+    where?: PriceListWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PriceLists to fetch.
+     */
+    orderBy?: PriceListOrderByWithRelationInput | PriceListOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PriceLists.
+     */
+    cursor?: PriceListWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PriceLists from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PriceLists.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PriceLists.
+     */
+    distinct?: PriceListScalarFieldEnum | PriceListScalarFieldEnum[]
+  }
+
+  /**
+   * PriceList findFirstOrThrow
+   */
+  export type PriceListFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+    /**
+     * Filter, which PriceList to fetch.
+     */
+    where?: PriceListWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PriceLists to fetch.
+     */
+    orderBy?: PriceListOrderByWithRelationInput | PriceListOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PriceLists.
+     */
+    cursor?: PriceListWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PriceLists from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PriceLists.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PriceLists.
+     */
+    distinct?: PriceListScalarFieldEnum | PriceListScalarFieldEnum[]
+  }
+
+  /**
+   * PriceList findMany
+   */
+  export type PriceListFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+    /**
+     * Filter, which PriceLists to fetch.
+     */
+    where?: PriceListWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PriceLists to fetch.
+     */
+    orderBy?: PriceListOrderByWithRelationInput | PriceListOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PriceLists.
+     */
+    cursor?: PriceListWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PriceLists from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PriceLists.
+     */
+    skip?: number
+    distinct?: PriceListScalarFieldEnum | PriceListScalarFieldEnum[]
+  }
+
+  /**
+   * PriceList create
+   */
+  export type PriceListCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PriceList.
+     */
+    data: XOR<PriceListCreateInput, PriceListUncheckedCreateInput>
+  }
+
+  /**
+   * PriceList createMany
+   */
+  export type PriceListCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PriceLists.
+     */
+    data: PriceListCreateManyInput | PriceListCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PriceList createManyAndReturn
+   */
+  export type PriceListCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * The data used to create many PriceLists.
+     */
+    data: PriceListCreateManyInput | PriceListCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PriceList update
+   */
+  export type PriceListUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PriceList.
+     */
+    data: XOR<PriceListUpdateInput, PriceListUncheckedUpdateInput>
+    /**
+     * Choose, which PriceList to update.
+     */
+    where: PriceListWhereUniqueInput
+  }
+
+  /**
+   * PriceList updateMany
+   */
+  export type PriceListUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PriceLists.
+     */
+    data: XOR<PriceListUpdateManyMutationInput, PriceListUncheckedUpdateManyInput>
+    /**
+     * Filter which PriceLists to update
+     */
+    where?: PriceListWhereInput
+    /**
+     * Limit how many PriceLists to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PriceList updateManyAndReturn
+   */
+  export type PriceListUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * The data used to update PriceLists.
+     */
+    data: XOR<PriceListUpdateManyMutationInput, PriceListUncheckedUpdateManyInput>
+    /**
+     * Filter which PriceLists to update
+     */
+    where?: PriceListWhereInput
+    /**
+     * Limit how many PriceLists to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PriceList upsert
+   */
+  export type PriceListUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PriceList to update in case it exists.
+     */
+    where: PriceListWhereUniqueInput
+    /**
+     * In case the PriceList found by the `where` argument doesn't exist, create a new PriceList with this data.
+     */
+    create: XOR<PriceListCreateInput, PriceListUncheckedCreateInput>
+    /**
+     * In case the PriceList was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PriceListUpdateInput, PriceListUncheckedUpdateInput>
+  }
+
+  /**
+   * PriceList delete
+   */
+  export type PriceListDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+    /**
+     * Filter which PriceList to delete.
+     */
+    where: PriceListWhereUniqueInput
+  }
+
+  /**
+   * PriceList deleteMany
+   */
+  export type PriceListDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PriceLists to delete
+     */
+    where?: PriceListWhereInput
+    /**
+     * Limit how many PriceLists to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PriceList.client
+   */
+  export type PriceList$clientArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Customer
+     */
+    select?: CustomerSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Customer
+     */
+    omit?: CustomerOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerInclude<ExtArgs> | null
+    where?: CustomerWhereInput
+  }
+
+  /**
+   * PriceList.categorie_client
+   */
+  export type PriceList$categorie_clientArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CustomerCategory
+     */
+    select?: CustomerCategorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CustomerCategory
+     */
+    omit?: CustomerCategoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CustomerCategoryInclude<ExtArgs> | null
+    where?: CustomerCategoryWhereInput
+  }
+
+  /**
+   * PriceList.lignes
+   */
+  export type PriceList$lignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+    where?: PriceListLineWhereInput
+    orderBy?: PriceListLineOrderByWithRelationInput | PriceListLineOrderByWithRelationInput[]
+    cursor?: PriceListLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PriceListLineScalarFieldEnum | PriceListLineScalarFieldEnum[]
+  }
+
+  /**
+   * PriceList without action
+   */
+  export type PriceListDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceList
+     */
+    select?: PriceListSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceList
+     */
+    omit?: PriceListOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PriceListLine
+   */
+
+  export type AggregatePriceListLine = {
+    _count: PriceListLineCountAggregateOutputType | null
+    _avg: PriceListLineAvgAggregateOutputType | null
+    _sum: PriceListLineSumAggregateOutputType | null
+    _min: PriceListLineMinAggregateOutputType | null
+    _max: PriceListLineMaxAggregateOutputType | null
+  }
+
+  export type PriceListLineAvgAggregateOutputType = {
+    qte_min: Decimal | null
+    qte_max: Decimal | null
+    prix_unitaire_ht: Decimal | null
+    taux_remise_pct: Decimal | null
+  }
+
+  export type PriceListLineSumAggregateOutputType = {
+    qte_min: Decimal | null
+    qte_max: Decimal | null
+    prix_unitaire_ht: Decimal | null
+    taux_remise_pct: Decimal | null
+  }
+
+  export type PriceListLineMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    fiche_tarif_id: string | null
+    article_id: string | null
+    qte_min: Decimal | null
+    qte_max: Decimal | null
+    prix_unitaire_ht: Decimal | null
+    taux_remise_pct: Decimal | null
+  }
+
+  export type PriceListLineMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    fiche_tarif_id: string | null
+    article_id: string | null
+    qte_min: Decimal | null
+    qte_max: Decimal | null
+    prix_unitaire_ht: Decimal | null
+    taux_remise_pct: Decimal | null
+  }
+
+  export type PriceListLineCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    fiche_tarif_id: number
+    article_id: number
+    qte_min: number
+    qte_max: number
+    prix_unitaire_ht: number
+    taux_remise_pct: number
+    _all: number
+  }
+
+
+  export type PriceListLineAvgAggregateInputType = {
+    qte_min?: true
+    qte_max?: true
+    prix_unitaire_ht?: true
+    taux_remise_pct?: true
+  }
+
+  export type PriceListLineSumAggregateInputType = {
+    qte_min?: true
+    qte_max?: true
+    prix_unitaire_ht?: true
+    taux_remise_pct?: true
+  }
+
+  export type PriceListLineMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    fiche_tarif_id?: true
+    article_id?: true
+    qte_min?: true
+    qte_max?: true
+    prix_unitaire_ht?: true
+    taux_remise_pct?: true
+  }
+
+  export type PriceListLineMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    fiche_tarif_id?: true
+    article_id?: true
+    qte_min?: true
+    qte_max?: true
+    prix_unitaire_ht?: true
+    taux_remise_pct?: true
+  }
+
+  export type PriceListLineCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    fiche_tarif_id?: true
+    article_id?: true
+    qte_min?: true
+    qte_max?: true
+    prix_unitaire_ht?: true
+    taux_remise_pct?: true
+    _all?: true
+  }
+
+  export type PriceListLineAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PriceListLine to aggregate.
+     */
+    where?: PriceListLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PriceListLines to fetch.
+     */
+    orderBy?: PriceListLineOrderByWithRelationInput | PriceListLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PriceListLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PriceListLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PriceListLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PriceListLines
+    **/
+    _count?: true | PriceListLineCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PriceListLineAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PriceListLineSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PriceListLineMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PriceListLineMaxAggregateInputType
+  }
+
+  export type GetPriceListLineAggregateType<T extends PriceListLineAggregateArgs> = {
+        [P in keyof T & keyof AggregatePriceListLine]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePriceListLine[P]>
+      : GetScalarType<T[P], AggregatePriceListLine[P]>
+  }
+
+
+
+
+  export type PriceListLineGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PriceListLineWhereInput
+    orderBy?: PriceListLineOrderByWithAggregationInput | PriceListLineOrderByWithAggregationInput[]
+    by: PriceListLineScalarFieldEnum[] | PriceListLineScalarFieldEnum
+    having?: PriceListLineScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PriceListLineCountAggregateInputType | true
+    _avg?: PriceListLineAvgAggregateInputType
+    _sum?: PriceListLineSumAggregateInputType
+    _min?: PriceListLineMinAggregateInputType
+    _max?: PriceListLineMaxAggregateInputType
+  }
+
+  export type PriceListLineGroupByOutputType = {
+    id: string
+    tenant_id: string
+    fiche_tarif_id: string
+    article_id: string
+    qte_min: Decimal
+    qte_max: Decimal
+    prix_unitaire_ht: Decimal
+    taux_remise_pct: Decimal
+    _count: PriceListLineCountAggregateOutputType | null
+    _avg: PriceListLineAvgAggregateOutputType | null
+    _sum: PriceListLineSumAggregateOutputType | null
+    _min: PriceListLineMinAggregateOutputType | null
+    _max: PriceListLineMaxAggregateOutputType | null
+  }
+
+  type GetPriceListLineGroupByPayload<T extends PriceListLineGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PriceListLineGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PriceListLineGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PriceListLineGroupByOutputType[P]>
+            : GetScalarType<T[P], PriceListLineGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PriceListLineSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    fiche_tarif_id?: boolean
+    article_id?: boolean
+    qte_min?: boolean
+    qte_max?: boolean
+    prix_unitaire_ht?: boolean
+    taux_remise_pct?: boolean
+    fiche_tarif?: boolean | PriceListDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["priceListLine"]>
+
+  export type PriceListLineSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    fiche_tarif_id?: boolean
+    article_id?: boolean
+    qte_min?: boolean
+    qte_max?: boolean
+    prix_unitaire_ht?: boolean
+    taux_remise_pct?: boolean
+    fiche_tarif?: boolean | PriceListDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["priceListLine"]>
+
+  export type PriceListLineSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    fiche_tarif_id?: boolean
+    article_id?: boolean
+    qte_min?: boolean
+    qte_max?: boolean
+    prix_unitaire_ht?: boolean
+    taux_remise_pct?: boolean
+    fiche_tarif?: boolean | PriceListDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["priceListLine"]>
+
+  export type PriceListLineSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    fiche_tarif_id?: boolean
+    article_id?: boolean
+    qte_min?: boolean
+    qte_max?: boolean
+    prix_unitaire_ht?: boolean
+    taux_remise_pct?: boolean
+  }
+
+  export type PriceListLineOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "fiche_tarif_id" | "article_id" | "qte_min" | "qte_max" | "prix_unitaire_ht" | "taux_remise_pct", ExtArgs["result"]["priceListLine"]>
+  export type PriceListLineInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    fiche_tarif?: boolean | PriceListDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type PriceListLineIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    fiche_tarif?: boolean | PriceListDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type PriceListLineIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    fiche_tarif?: boolean | PriceListDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+
+  export type $PriceListLinePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PriceListLine"
+    objects: {
+      fiche_tarif: Prisma.$PriceListPayload<ExtArgs>
+      article: Prisma.$ArticleServicePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      fiche_tarif_id: string
+      article_id: string
+      qte_min: Prisma.Decimal
+      qte_max: Prisma.Decimal
+      prix_unitaire_ht: Prisma.Decimal
+      taux_remise_pct: Prisma.Decimal
+    }, ExtArgs["result"]["priceListLine"]>
+    composites: {}
+  }
+
+  type PriceListLineGetPayload<S extends boolean | null | undefined | PriceListLineDefaultArgs> = $Result.GetResult<Prisma.$PriceListLinePayload, S>
+
+  type PriceListLineCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PriceListLineFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PriceListLineCountAggregateInputType | true
+    }
+
+  export interface PriceListLineDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PriceListLine'], meta: { name: 'PriceListLine' } }
+    /**
+     * Find zero or one PriceListLine that matches the filter.
+     * @param {PriceListLineFindUniqueArgs} args - Arguments to find a PriceListLine
+     * @example
+     * // Get one PriceListLine
+     * const priceListLine = await prisma.priceListLine.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PriceListLineFindUniqueArgs>(args: SelectSubset<T, PriceListLineFindUniqueArgs<ExtArgs>>): Prisma__PriceListLineClient<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PriceListLine that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PriceListLineFindUniqueOrThrowArgs} args - Arguments to find a PriceListLine
+     * @example
+     * // Get one PriceListLine
+     * const priceListLine = await prisma.priceListLine.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PriceListLineFindUniqueOrThrowArgs>(args: SelectSubset<T, PriceListLineFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PriceListLineClient<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PriceListLine that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListLineFindFirstArgs} args - Arguments to find a PriceListLine
+     * @example
+     * // Get one PriceListLine
+     * const priceListLine = await prisma.priceListLine.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PriceListLineFindFirstArgs>(args?: SelectSubset<T, PriceListLineFindFirstArgs<ExtArgs>>): Prisma__PriceListLineClient<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PriceListLine that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListLineFindFirstOrThrowArgs} args - Arguments to find a PriceListLine
+     * @example
+     * // Get one PriceListLine
+     * const priceListLine = await prisma.priceListLine.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PriceListLineFindFirstOrThrowArgs>(args?: SelectSubset<T, PriceListLineFindFirstOrThrowArgs<ExtArgs>>): Prisma__PriceListLineClient<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PriceListLines that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListLineFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PriceListLines
+     * const priceListLines = await prisma.priceListLine.findMany()
+     * 
+     * // Get first 10 PriceListLines
+     * const priceListLines = await prisma.priceListLine.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const priceListLineWithIdOnly = await prisma.priceListLine.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PriceListLineFindManyArgs>(args?: SelectSubset<T, PriceListLineFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PriceListLine.
+     * @param {PriceListLineCreateArgs} args - Arguments to create a PriceListLine.
+     * @example
+     * // Create one PriceListLine
+     * const PriceListLine = await prisma.priceListLine.create({
+     *   data: {
+     *     // ... data to create a PriceListLine
+     *   }
+     * })
+     * 
+     */
+    create<T extends PriceListLineCreateArgs>(args: SelectSubset<T, PriceListLineCreateArgs<ExtArgs>>): Prisma__PriceListLineClient<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PriceListLines.
+     * @param {PriceListLineCreateManyArgs} args - Arguments to create many PriceListLines.
+     * @example
+     * // Create many PriceListLines
+     * const priceListLine = await prisma.priceListLine.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PriceListLineCreateManyArgs>(args?: SelectSubset<T, PriceListLineCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PriceListLines and returns the data saved in the database.
+     * @param {PriceListLineCreateManyAndReturnArgs} args - Arguments to create many PriceListLines.
+     * @example
+     * // Create many PriceListLines
+     * const priceListLine = await prisma.priceListLine.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PriceListLines and only return the `id`
+     * const priceListLineWithIdOnly = await prisma.priceListLine.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PriceListLineCreateManyAndReturnArgs>(args?: SelectSubset<T, PriceListLineCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PriceListLine.
+     * @param {PriceListLineDeleteArgs} args - Arguments to delete one PriceListLine.
+     * @example
+     * // Delete one PriceListLine
+     * const PriceListLine = await prisma.priceListLine.delete({
+     *   where: {
+     *     // ... filter to delete one PriceListLine
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PriceListLineDeleteArgs>(args: SelectSubset<T, PriceListLineDeleteArgs<ExtArgs>>): Prisma__PriceListLineClient<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PriceListLine.
+     * @param {PriceListLineUpdateArgs} args - Arguments to update one PriceListLine.
+     * @example
+     * // Update one PriceListLine
+     * const priceListLine = await prisma.priceListLine.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PriceListLineUpdateArgs>(args: SelectSubset<T, PriceListLineUpdateArgs<ExtArgs>>): Prisma__PriceListLineClient<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PriceListLines.
+     * @param {PriceListLineDeleteManyArgs} args - Arguments to filter PriceListLines to delete.
+     * @example
+     * // Delete a few PriceListLines
+     * const { count } = await prisma.priceListLine.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PriceListLineDeleteManyArgs>(args?: SelectSubset<T, PriceListLineDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PriceListLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListLineUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PriceListLines
+     * const priceListLine = await prisma.priceListLine.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PriceListLineUpdateManyArgs>(args: SelectSubset<T, PriceListLineUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PriceListLines and returns the data updated in the database.
+     * @param {PriceListLineUpdateManyAndReturnArgs} args - Arguments to update many PriceListLines.
+     * @example
+     * // Update many PriceListLines
+     * const priceListLine = await prisma.priceListLine.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PriceListLines and only return the `id`
+     * const priceListLineWithIdOnly = await prisma.priceListLine.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PriceListLineUpdateManyAndReturnArgs>(args: SelectSubset<T, PriceListLineUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PriceListLine.
+     * @param {PriceListLineUpsertArgs} args - Arguments to update or create a PriceListLine.
+     * @example
+     * // Update or create a PriceListLine
+     * const priceListLine = await prisma.priceListLine.upsert({
+     *   create: {
+     *     // ... data to create a PriceListLine
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PriceListLine we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PriceListLineUpsertArgs>(args: SelectSubset<T, PriceListLineUpsertArgs<ExtArgs>>): Prisma__PriceListLineClient<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PriceListLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListLineCountArgs} args - Arguments to filter PriceListLines to count.
+     * @example
+     * // Count the number of PriceListLines
+     * const count = await prisma.priceListLine.count({
+     *   where: {
+     *     // ... the filter for the PriceListLines we want to count
+     *   }
+     * })
+    **/
+    count<T extends PriceListLineCountArgs>(
+      args?: Subset<T, PriceListLineCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PriceListLineCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PriceListLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListLineAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PriceListLineAggregateArgs>(args: Subset<T, PriceListLineAggregateArgs>): Prisma.PrismaPromise<GetPriceListLineAggregateType<T>>
+
+    /**
+     * Group by PriceListLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PriceListLineGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PriceListLineGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PriceListLineGroupByArgs['orderBy'] }
+        : { orderBy?: PriceListLineGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PriceListLineGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPriceListLineGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PriceListLine model
+   */
+  readonly fields: PriceListLineFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PriceListLine.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PriceListLineClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    fiche_tarif<T extends PriceListDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PriceListDefaultArgs<ExtArgs>>): Prisma__PriceListClient<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    article<T extends ArticleServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleServiceDefaultArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PriceListLine model
+   */
+  interface PriceListLineFieldRefs {
+    readonly id: FieldRef<"PriceListLine", 'String'>
+    readonly tenant_id: FieldRef<"PriceListLine", 'String'>
+    readonly fiche_tarif_id: FieldRef<"PriceListLine", 'String'>
+    readonly article_id: FieldRef<"PriceListLine", 'String'>
+    readonly qte_min: FieldRef<"PriceListLine", 'Decimal'>
+    readonly qte_max: FieldRef<"PriceListLine", 'Decimal'>
+    readonly prix_unitaire_ht: FieldRef<"PriceListLine", 'Decimal'>
+    readonly taux_remise_pct: FieldRef<"PriceListLine", 'Decimal'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PriceListLine findUnique
+   */
+  export type PriceListLineFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+    /**
+     * Filter, which PriceListLine to fetch.
+     */
+    where: PriceListLineWhereUniqueInput
+  }
+
+  /**
+   * PriceListLine findUniqueOrThrow
+   */
+  export type PriceListLineFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+    /**
+     * Filter, which PriceListLine to fetch.
+     */
+    where: PriceListLineWhereUniqueInput
+  }
+
+  /**
+   * PriceListLine findFirst
+   */
+  export type PriceListLineFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+    /**
+     * Filter, which PriceListLine to fetch.
+     */
+    where?: PriceListLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PriceListLines to fetch.
+     */
+    orderBy?: PriceListLineOrderByWithRelationInput | PriceListLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PriceListLines.
+     */
+    cursor?: PriceListLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PriceListLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PriceListLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PriceListLines.
+     */
+    distinct?: PriceListLineScalarFieldEnum | PriceListLineScalarFieldEnum[]
+  }
+
+  /**
+   * PriceListLine findFirstOrThrow
+   */
+  export type PriceListLineFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+    /**
+     * Filter, which PriceListLine to fetch.
+     */
+    where?: PriceListLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PriceListLines to fetch.
+     */
+    orderBy?: PriceListLineOrderByWithRelationInput | PriceListLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PriceListLines.
+     */
+    cursor?: PriceListLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PriceListLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PriceListLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PriceListLines.
+     */
+    distinct?: PriceListLineScalarFieldEnum | PriceListLineScalarFieldEnum[]
+  }
+
+  /**
+   * PriceListLine findMany
+   */
+  export type PriceListLineFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+    /**
+     * Filter, which PriceListLines to fetch.
+     */
+    where?: PriceListLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PriceListLines to fetch.
+     */
+    orderBy?: PriceListLineOrderByWithRelationInput | PriceListLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PriceListLines.
+     */
+    cursor?: PriceListLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PriceListLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PriceListLines.
+     */
+    skip?: number
+    distinct?: PriceListLineScalarFieldEnum | PriceListLineScalarFieldEnum[]
+  }
+
+  /**
+   * PriceListLine create
+   */
+  export type PriceListLineCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PriceListLine.
+     */
+    data: XOR<PriceListLineCreateInput, PriceListLineUncheckedCreateInput>
+  }
+
+  /**
+   * PriceListLine createMany
+   */
+  export type PriceListLineCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PriceListLines.
+     */
+    data: PriceListLineCreateManyInput | PriceListLineCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PriceListLine createManyAndReturn
+   */
+  export type PriceListLineCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * The data used to create many PriceListLines.
+     */
+    data: PriceListLineCreateManyInput | PriceListLineCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PriceListLine update
+   */
+  export type PriceListLineUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PriceListLine.
+     */
+    data: XOR<PriceListLineUpdateInput, PriceListLineUncheckedUpdateInput>
+    /**
+     * Choose, which PriceListLine to update.
+     */
+    where: PriceListLineWhereUniqueInput
+  }
+
+  /**
+   * PriceListLine updateMany
+   */
+  export type PriceListLineUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PriceListLines.
+     */
+    data: XOR<PriceListLineUpdateManyMutationInput, PriceListLineUncheckedUpdateManyInput>
+    /**
+     * Filter which PriceListLines to update
+     */
+    where?: PriceListLineWhereInput
+    /**
+     * Limit how many PriceListLines to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PriceListLine updateManyAndReturn
+   */
+  export type PriceListLineUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * The data used to update PriceListLines.
+     */
+    data: XOR<PriceListLineUpdateManyMutationInput, PriceListLineUncheckedUpdateManyInput>
+    /**
+     * Filter which PriceListLines to update
+     */
+    where?: PriceListLineWhereInput
+    /**
+     * Limit how many PriceListLines to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PriceListLine upsert
+   */
+  export type PriceListLineUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PriceListLine to update in case it exists.
+     */
+    where: PriceListLineWhereUniqueInput
+    /**
+     * In case the PriceListLine found by the `where` argument doesn't exist, create a new PriceListLine with this data.
+     */
+    create: XOR<PriceListLineCreateInput, PriceListLineUncheckedCreateInput>
+    /**
+     * In case the PriceListLine was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PriceListLineUpdateInput, PriceListLineUncheckedUpdateInput>
+  }
+
+  /**
+   * PriceListLine delete
+   */
+  export type PriceListLineDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+    /**
+     * Filter which PriceListLine to delete.
+     */
+    where: PriceListLineWhereUniqueInput
+  }
+
+  /**
+   * PriceListLine deleteMany
+   */
+  export type PriceListLineDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PriceListLines to delete
+     */
+    where?: PriceListLineWhereInput
+    /**
+     * Limit how many PriceListLines to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PriceListLine without action
+   */
+  export type PriceListLineDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PriceListLine
+     */
+    select?: PriceListLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PriceListLine
+     */
+    omit?: PriceListLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PriceListLineInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PenaltyFormula
+   */
+
+  export type AggregatePenaltyFormula = {
+    _count: PenaltyFormulaCountAggregateOutputType | null
+    _avg: PenaltyFormulaAvgAggregateOutputType | null
+    _sum: PenaltyFormulaSumAggregateOutputType | null
+    _min: PenaltyFormulaMinAggregateOutputType | null
+    _max: PenaltyFormulaMaxAggregateOutputType | null
+  }
+
+  export type PenaltyFormulaAvgAggregateOutputType = {
+    taux_fixe_pct: Decimal | null
+    plafond_pct: Decimal | null
+    jours_franchise: number | null
+    version_lock: number | null
+  }
+
+  export type PenaltyFormulaSumAggregateOutputType = {
+    taux_fixe_pct: Decimal | null
+    plafond_pct: Decimal | null
+    jours_franchise: number | null
+    version_lock: number | null
+  }
+
+  export type PenaltyFormulaMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    intitule: string | null
+    expression: string | null
+    taux_fixe_pct: Decimal | null
+    plafond_pct: Decimal | null
+    jours_franchise: number | null
+    modifiable_facture: boolean | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type PenaltyFormulaMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    intitule: string | null
+    expression: string | null
+    taux_fixe_pct: Decimal | null
+    plafond_pct: Decimal | null
+    jours_franchise: number | null
+    modifiable_facture: boolean | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type PenaltyFormulaCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    intitule: number
+    expression: number
+    taux_fixe_pct: number
+    plafond_pct: number
+    jours_franchise: number
+    modifiable_facture: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type PenaltyFormulaAvgAggregateInputType = {
+    taux_fixe_pct?: true
+    plafond_pct?: true
+    jours_franchise?: true
+    version_lock?: true
+  }
+
+  export type PenaltyFormulaSumAggregateInputType = {
+    taux_fixe_pct?: true
+    plafond_pct?: true
+    jours_franchise?: true
+    version_lock?: true
+  }
+
+  export type PenaltyFormulaMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    intitule?: true
+    expression?: true
+    taux_fixe_pct?: true
+    plafond_pct?: true
+    jours_franchise?: true
+    modifiable_facture?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type PenaltyFormulaMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    intitule?: true
+    expression?: true
+    taux_fixe_pct?: true
+    plafond_pct?: true
+    jours_franchise?: true
+    modifiable_facture?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type PenaltyFormulaCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    intitule?: true
+    expression?: true
+    taux_fixe_pct?: true
+    plafond_pct?: true
+    jours_franchise?: true
+    modifiable_facture?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type PenaltyFormulaAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PenaltyFormula to aggregate.
+     */
+    where?: PenaltyFormulaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PenaltyFormulas to fetch.
+     */
+    orderBy?: PenaltyFormulaOrderByWithRelationInput | PenaltyFormulaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PenaltyFormulaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PenaltyFormulas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PenaltyFormulas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PenaltyFormulas
+    **/
+    _count?: true | PenaltyFormulaCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PenaltyFormulaAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PenaltyFormulaSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PenaltyFormulaMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PenaltyFormulaMaxAggregateInputType
+  }
+
+  export type GetPenaltyFormulaAggregateType<T extends PenaltyFormulaAggregateArgs> = {
+        [P in keyof T & keyof AggregatePenaltyFormula]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePenaltyFormula[P]>
+      : GetScalarType<T[P], AggregatePenaltyFormula[P]>
+  }
+
+
+
+
+  export type PenaltyFormulaGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PenaltyFormulaWhereInput
+    orderBy?: PenaltyFormulaOrderByWithAggregationInput | PenaltyFormulaOrderByWithAggregationInput[]
+    by: PenaltyFormulaScalarFieldEnum[] | PenaltyFormulaScalarFieldEnum
+    having?: PenaltyFormulaScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PenaltyFormulaCountAggregateInputType | true
+    _avg?: PenaltyFormulaAvgAggregateInputType
+    _sum?: PenaltyFormulaSumAggregateInputType
+    _min?: PenaltyFormulaMinAggregateInputType
+    _max?: PenaltyFormulaMaxAggregateInputType
+  }
+
+  export type PenaltyFormulaGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    intitule: string
+    expression: string
+    taux_fixe_pct: Decimal
+    plafond_pct: Decimal
+    jours_franchise: number
+    modifiable_facture: boolean
+    statut: $Enums.ActiveStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: PenaltyFormulaCountAggregateOutputType | null
+    _avg: PenaltyFormulaAvgAggregateOutputType | null
+    _sum: PenaltyFormulaSumAggregateOutputType | null
+    _min: PenaltyFormulaMinAggregateOutputType | null
+    _max: PenaltyFormulaMaxAggregateOutputType | null
+  }
+
+  type GetPenaltyFormulaGroupByPayload<T extends PenaltyFormulaGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PenaltyFormulaGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PenaltyFormulaGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PenaltyFormulaGroupByOutputType[P]>
+            : GetScalarType<T[P], PenaltyFormulaGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PenaltyFormulaSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    intitule?: boolean
+    expression?: boolean
+    taux_fixe_pct?: boolean
+    plafond_pct?: boolean
+    jours_franchise?: boolean
+    modifiable_facture?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["penaltyFormula"]>
+
+  export type PenaltyFormulaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    intitule?: boolean
+    expression?: boolean
+    taux_fixe_pct?: boolean
+    plafond_pct?: boolean
+    jours_franchise?: boolean
+    modifiable_facture?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["penaltyFormula"]>
+
+  export type PenaltyFormulaSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    intitule?: boolean
+    expression?: boolean
+    taux_fixe_pct?: boolean
+    plafond_pct?: boolean
+    jours_franchise?: boolean
+    modifiable_facture?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["penaltyFormula"]>
+
+  export type PenaltyFormulaSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    intitule?: boolean
+    expression?: boolean
+    taux_fixe_pct?: boolean
+    plafond_pct?: boolean
+    jours_franchise?: boolean
+    modifiable_facture?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type PenaltyFormulaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "intitule" | "expression" | "taux_fixe_pct" | "plafond_pct" | "jours_franchise" | "modifiable_facture" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["penaltyFormula"]>
+
+  export type $PenaltyFormulaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PenaltyFormula"
+    objects: {}
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      intitule: string
+      expression: string
+      taux_fixe_pct: Prisma.Decimal
+      plafond_pct: Prisma.Decimal
+      jours_franchise: number
+      modifiable_facture: boolean
+      statut: $Enums.ActiveStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["penaltyFormula"]>
+    composites: {}
+  }
+
+  type PenaltyFormulaGetPayload<S extends boolean | null | undefined | PenaltyFormulaDefaultArgs> = $Result.GetResult<Prisma.$PenaltyFormulaPayload, S>
+
+  type PenaltyFormulaCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PenaltyFormulaFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PenaltyFormulaCountAggregateInputType | true
+    }
+
+  export interface PenaltyFormulaDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PenaltyFormula'], meta: { name: 'PenaltyFormula' } }
+    /**
+     * Find zero or one PenaltyFormula that matches the filter.
+     * @param {PenaltyFormulaFindUniqueArgs} args - Arguments to find a PenaltyFormula
+     * @example
+     * // Get one PenaltyFormula
+     * const penaltyFormula = await prisma.penaltyFormula.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PenaltyFormulaFindUniqueArgs>(args: SelectSubset<T, PenaltyFormulaFindUniqueArgs<ExtArgs>>): Prisma__PenaltyFormulaClient<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PenaltyFormula that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PenaltyFormulaFindUniqueOrThrowArgs} args - Arguments to find a PenaltyFormula
+     * @example
+     * // Get one PenaltyFormula
+     * const penaltyFormula = await prisma.penaltyFormula.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PenaltyFormulaFindUniqueOrThrowArgs>(args: SelectSubset<T, PenaltyFormulaFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PenaltyFormulaClient<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PenaltyFormula that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenaltyFormulaFindFirstArgs} args - Arguments to find a PenaltyFormula
+     * @example
+     * // Get one PenaltyFormula
+     * const penaltyFormula = await prisma.penaltyFormula.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PenaltyFormulaFindFirstArgs>(args?: SelectSubset<T, PenaltyFormulaFindFirstArgs<ExtArgs>>): Prisma__PenaltyFormulaClient<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PenaltyFormula that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenaltyFormulaFindFirstOrThrowArgs} args - Arguments to find a PenaltyFormula
+     * @example
+     * // Get one PenaltyFormula
+     * const penaltyFormula = await prisma.penaltyFormula.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PenaltyFormulaFindFirstOrThrowArgs>(args?: SelectSubset<T, PenaltyFormulaFindFirstOrThrowArgs<ExtArgs>>): Prisma__PenaltyFormulaClient<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PenaltyFormulas that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenaltyFormulaFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PenaltyFormulas
+     * const penaltyFormulas = await prisma.penaltyFormula.findMany()
+     * 
+     * // Get first 10 PenaltyFormulas
+     * const penaltyFormulas = await prisma.penaltyFormula.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const penaltyFormulaWithIdOnly = await prisma.penaltyFormula.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PenaltyFormulaFindManyArgs>(args?: SelectSubset<T, PenaltyFormulaFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PenaltyFormula.
+     * @param {PenaltyFormulaCreateArgs} args - Arguments to create a PenaltyFormula.
+     * @example
+     * // Create one PenaltyFormula
+     * const PenaltyFormula = await prisma.penaltyFormula.create({
+     *   data: {
+     *     // ... data to create a PenaltyFormula
+     *   }
+     * })
+     * 
+     */
+    create<T extends PenaltyFormulaCreateArgs>(args: SelectSubset<T, PenaltyFormulaCreateArgs<ExtArgs>>): Prisma__PenaltyFormulaClient<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PenaltyFormulas.
+     * @param {PenaltyFormulaCreateManyArgs} args - Arguments to create many PenaltyFormulas.
+     * @example
+     * // Create many PenaltyFormulas
+     * const penaltyFormula = await prisma.penaltyFormula.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PenaltyFormulaCreateManyArgs>(args?: SelectSubset<T, PenaltyFormulaCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PenaltyFormulas and returns the data saved in the database.
+     * @param {PenaltyFormulaCreateManyAndReturnArgs} args - Arguments to create many PenaltyFormulas.
+     * @example
+     * // Create many PenaltyFormulas
+     * const penaltyFormula = await prisma.penaltyFormula.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PenaltyFormulas and only return the `id`
+     * const penaltyFormulaWithIdOnly = await prisma.penaltyFormula.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PenaltyFormulaCreateManyAndReturnArgs>(args?: SelectSubset<T, PenaltyFormulaCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PenaltyFormula.
+     * @param {PenaltyFormulaDeleteArgs} args - Arguments to delete one PenaltyFormula.
+     * @example
+     * // Delete one PenaltyFormula
+     * const PenaltyFormula = await prisma.penaltyFormula.delete({
+     *   where: {
+     *     // ... filter to delete one PenaltyFormula
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PenaltyFormulaDeleteArgs>(args: SelectSubset<T, PenaltyFormulaDeleteArgs<ExtArgs>>): Prisma__PenaltyFormulaClient<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PenaltyFormula.
+     * @param {PenaltyFormulaUpdateArgs} args - Arguments to update one PenaltyFormula.
+     * @example
+     * // Update one PenaltyFormula
+     * const penaltyFormula = await prisma.penaltyFormula.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PenaltyFormulaUpdateArgs>(args: SelectSubset<T, PenaltyFormulaUpdateArgs<ExtArgs>>): Prisma__PenaltyFormulaClient<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PenaltyFormulas.
+     * @param {PenaltyFormulaDeleteManyArgs} args - Arguments to filter PenaltyFormulas to delete.
+     * @example
+     * // Delete a few PenaltyFormulas
+     * const { count } = await prisma.penaltyFormula.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PenaltyFormulaDeleteManyArgs>(args?: SelectSubset<T, PenaltyFormulaDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PenaltyFormulas.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenaltyFormulaUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PenaltyFormulas
+     * const penaltyFormula = await prisma.penaltyFormula.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PenaltyFormulaUpdateManyArgs>(args: SelectSubset<T, PenaltyFormulaUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PenaltyFormulas and returns the data updated in the database.
+     * @param {PenaltyFormulaUpdateManyAndReturnArgs} args - Arguments to update many PenaltyFormulas.
+     * @example
+     * // Update many PenaltyFormulas
+     * const penaltyFormula = await prisma.penaltyFormula.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PenaltyFormulas and only return the `id`
+     * const penaltyFormulaWithIdOnly = await prisma.penaltyFormula.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PenaltyFormulaUpdateManyAndReturnArgs>(args: SelectSubset<T, PenaltyFormulaUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PenaltyFormula.
+     * @param {PenaltyFormulaUpsertArgs} args - Arguments to update or create a PenaltyFormula.
+     * @example
+     * // Update or create a PenaltyFormula
+     * const penaltyFormula = await prisma.penaltyFormula.upsert({
+     *   create: {
+     *     // ... data to create a PenaltyFormula
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PenaltyFormula we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PenaltyFormulaUpsertArgs>(args: SelectSubset<T, PenaltyFormulaUpsertArgs<ExtArgs>>): Prisma__PenaltyFormulaClient<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PenaltyFormulas.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenaltyFormulaCountArgs} args - Arguments to filter PenaltyFormulas to count.
+     * @example
+     * // Count the number of PenaltyFormulas
+     * const count = await prisma.penaltyFormula.count({
+     *   where: {
+     *     // ... the filter for the PenaltyFormulas we want to count
+     *   }
+     * })
+    **/
+    count<T extends PenaltyFormulaCountArgs>(
+      args?: Subset<T, PenaltyFormulaCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PenaltyFormulaCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PenaltyFormula.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenaltyFormulaAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PenaltyFormulaAggregateArgs>(args: Subset<T, PenaltyFormulaAggregateArgs>): Prisma.PrismaPromise<GetPenaltyFormulaAggregateType<T>>
+
+    /**
+     * Group by PenaltyFormula.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PenaltyFormulaGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PenaltyFormulaGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PenaltyFormulaGroupByArgs['orderBy'] }
+        : { orderBy?: PenaltyFormulaGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PenaltyFormulaGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPenaltyFormulaGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PenaltyFormula model
+   */
+  readonly fields: PenaltyFormulaFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PenaltyFormula.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PenaltyFormulaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PenaltyFormula model
+   */
+  interface PenaltyFormulaFieldRefs {
+    readonly id: FieldRef<"PenaltyFormula", 'String'>
+    readonly tenant_id: FieldRef<"PenaltyFormula", 'String'>
+    readonly code: FieldRef<"PenaltyFormula", 'String'>
+    readonly intitule: FieldRef<"PenaltyFormula", 'String'>
+    readonly expression: FieldRef<"PenaltyFormula", 'String'>
+    readonly taux_fixe_pct: FieldRef<"PenaltyFormula", 'Decimal'>
+    readonly plafond_pct: FieldRef<"PenaltyFormula", 'Decimal'>
+    readonly jours_franchise: FieldRef<"PenaltyFormula", 'Int'>
+    readonly modifiable_facture: FieldRef<"PenaltyFormula", 'Boolean'>
+    readonly statut: FieldRef<"PenaltyFormula", 'ActiveStatus'>
+    readonly created_at: FieldRef<"PenaltyFormula", 'DateTime'>
+    readonly created_by: FieldRef<"PenaltyFormula", 'String'>
+    readonly updated_at: FieldRef<"PenaltyFormula", 'DateTime'>
+    readonly updated_by: FieldRef<"PenaltyFormula", 'String'>
+    readonly version_lock: FieldRef<"PenaltyFormula", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PenaltyFormula findUnique
+   */
+  export type PenaltyFormulaFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * Filter, which PenaltyFormula to fetch.
+     */
+    where: PenaltyFormulaWhereUniqueInput
+  }
+
+  /**
+   * PenaltyFormula findUniqueOrThrow
+   */
+  export type PenaltyFormulaFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * Filter, which PenaltyFormula to fetch.
+     */
+    where: PenaltyFormulaWhereUniqueInput
+  }
+
+  /**
+   * PenaltyFormula findFirst
+   */
+  export type PenaltyFormulaFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * Filter, which PenaltyFormula to fetch.
+     */
+    where?: PenaltyFormulaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PenaltyFormulas to fetch.
+     */
+    orderBy?: PenaltyFormulaOrderByWithRelationInput | PenaltyFormulaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PenaltyFormulas.
+     */
+    cursor?: PenaltyFormulaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PenaltyFormulas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PenaltyFormulas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PenaltyFormulas.
+     */
+    distinct?: PenaltyFormulaScalarFieldEnum | PenaltyFormulaScalarFieldEnum[]
+  }
+
+  /**
+   * PenaltyFormula findFirstOrThrow
+   */
+  export type PenaltyFormulaFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * Filter, which PenaltyFormula to fetch.
+     */
+    where?: PenaltyFormulaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PenaltyFormulas to fetch.
+     */
+    orderBy?: PenaltyFormulaOrderByWithRelationInput | PenaltyFormulaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PenaltyFormulas.
+     */
+    cursor?: PenaltyFormulaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PenaltyFormulas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PenaltyFormulas.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PenaltyFormulas.
+     */
+    distinct?: PenaltyFormulaScalarFieldEnum | PenaltyFormulaScalarFieldEnum[]
+  }
+
+  /**
+   * PenaltyFormula findMany
+   */
+  export type PenaltyFormulaFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * Filter, which PenaltyFormulas to fetch.
+     */
+    where?: PenaltyFormulaWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PenaltyFormulas to fetch.
+     */
+    orderBy?: PenaltyFormulaOrderByWithRelationInput | PenaltyFormulaOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PenaltyFormulas.
+     */
+    cursor?: PenaltyFormulaWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PenaltyFormulas from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PenaltyFormulas.
+     */
+    skip?: number
+    distinct?: PenaltyFormulaScalarFieldEnum | PenaltyFormulaScalarFieldEnum[]
+  }
+
+  /**
+   * PenaltyFormula create
+   */
+  export type PenaltyFormulaCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * The data needed to create a PenaltyFormula.
+     */
+    data: XOR<PenaltyFormulaCreateInput, PenaltyFormulaUncheckedCreateInput>
+  }
+
+  /**
+   * PenaltyFormula createMany
+   */
+  export type PenaltyFormulaCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PenaltyFormulas.
+     */
+    data: PenaltyFormulaCreateManyInput | PenaltyFormulaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PenaltyFormula createManyAndReturn
+   */
+  export type PenaltyFormulaCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * The data used to create many PenaltyFormulas.
+     */
+    data: PenaltyFormulaCreateManyInput | PenaltyFormulaCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PenaltyFormula update
+   */
+  export type PenaltyFormulaUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * The data needed to update a PenaltyFormula.
+     */
+    data: XOR<PenaltyFormulaUpdateInput, PenaltyFormulaUncheckedUpdateInput>
+    /**
+     * Choose, which PenaltyFormula to update.
+     */
+    where: PenaltyFormulaWhereUniqueInput
+  }
+
+  /**
+   * PenaltyFormula updateMany
+   */
+  export type PenaltyFormulaUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PenaltyFormulas.
+     */
+    data: XOR<PenaltyFormulaUpdateManyMutationInput, PenaltyFormulaUncheckedUpdateManyInput>
+    /**
+     * Filter which PenaltyFormulas to update
+     */
+    where?: PenaltyFormulaWhereInput
+    /**
+     * Limit how many PenaltyFormulas to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PenaltyFormula updateManyAndReturn
+   */
+  export type PenaltyFormulaUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * The data used to update PenaltyFormulas.
+     */
+    data: XOR<PenaltyFormulaUpdateManyMutationInput, PenaltyFormulaUncheckedUpdateManyInput>
+    /**
+     * Filter which PenaltyFormulas to update
+     */
+    where?: PenaltyFormulaWhereInput
+    /**
+     * Limit how many PenaltyFormulas to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PenaltyFormula upsert
+   */
+  export type PenaltyFormulaUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * The filter to search for the PenaltyFormula to update in case it exists.
+     */
+    where: PenaltyFormulaWhereUniqueInput
+    /**
+     * In case the PenaltyFormula found by the `where` argument doesn't exist, create a new PenaltyFormula with this data.
+     */
+    create: XOR<PenaltyFormulaCreateInput, PenaltyFormulaUncheckedCreateInput>
+    /**
+     * In case the PenaltyFormula was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PenaltyFormulaUpdateInput, PenaltyFormulaUncheckedUpdateInput>
+  }
+
+  /**
+   * PenaltyFormula delete
+   */
+  export type PenaltyFormulaDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * Filter which PenaltyFormula to delete.
+     */
+    where: PenaltyFormulaWhereUniqueInput
+  }
+
+  /**
+   * PenaltyFormula deleteMany
+   */
+  export type PenaltyFormulaDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PenaltyFormulas to delete
+     */
+    where?: PenaltyFormulaWhereInput
+    /**
+     * Limit how many PenaltyFormulas to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PenaltyFormula without action
+   */
+  export type PenaltyFormulaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
   }
 
 
@@ -18816,6 +26264,123 @@ export namespace Prisma {
   export type ReasonActionScalarFieldEnum = (typeof ReasonActionScalarFieldEnum)[keyof typeof ReasonActionScalarFieldEnum]
 
 
+  export const CustomerCategoryScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    libelle_fr: 'libelle_fr',
+    libelle_ar: 'libelle_ar',
+    niveau_risque: 'niveau_risque',
+    encours_defaut_tnd: 'encours_defaut_tnd',
+    remise_max_pct: 'remise_max_pct',
+    delai_alerte_contentieux_j: 'delai_alerte_contentieux_j',
+    blocage_auto_impaye: 'blocage_auto_impaye',
+    scenario_relance_id: 'scenario_relance_id',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type CustomerCategoryScalarFieldEnum = (typeof CustomerCategoryScalarFieldEnum)[keyof typeof CustomerCategoryScalarFieldEnum]
+
+
+  export const CustomerScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code_client: 'code_client',
+    raison_sociale: 'raison_sociale',
+    type_client: 'type_client',
+    matricule_fiscal: 'matricule_fiscal',
+    registre_rne: 'registre_rne',
+    email_facturation: 'email_facturation',
+    telephone: 'telephone',
+    adresse: 'adresse',
+    categorie_client_id: 'categorie_client_id',
+    niveau_risque: 'niveau_risque',
+    secteur_zone_id: 'secteur_zone_id',
+    commercial_user_id: 'commercial_user_id',
+    modalite_paiement_id: 'modalite_paiement_id',
+    encours_autorise_tnd: 'encours_autorise_tnd',
+    encours_consomme_tnd: 'encours_consomme_tnd',
+    exonere_tva: 'exonere_tva',
+    fodec_exempt: 'fodec_exempt',
+    stamp_duty_exempt: 'stamp_duty_exempt',
+    vat_suspension_cert_number: 'vat_suspension_cert_number',
+    vat_suspension_po_ref: 'vat_suspension_po_ref',
+    vat_suspension_valid_from: 'vat_suspension_valid_from',
+    vat_suspension_valid_until: 'vat_suspension_valid_until',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type CustomerScalarFieldEnum = (typeof CustomerScalarFieldEnum)[keyof typeof CustomerScalarFieldEnum]
+
+
+  export const PriceListScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    intitule: 'intitule',
+    portee: 'portee',
+    client_id: 'client_id',
+    categorie_client_id: 'categorie_client_id',
+    devis_origine_id: 'devis_origine_id',
+    devise: 'devise',
+    date_debut: 'date_debut',
+    date_fin: 'date_fin',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type PriceListScalarFieldEnum = (typeof PriceListScalarFieldEnum)[keyof typeof PriceListScalarFieldEnum]
+
+
+  export const PriceListLineScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    fiche_tarif_id: 'fiche_tarif_id',
+    article_id: 'article_id',
+    qte_min: 'qte_min',
+    qte_max: 'qte_max',
+    prix_unitaire_ht: 'prix_unitaire_ht',
+    taux_remise_pct: 'taux_remise_pct'
+  };
+
+  export type PriceListLineScalarFieldEnum = (typeof PriceListLineScalarFieldEnum)[keyof typeof PriceListLineScalarFieldEnum]
+
+
+  export const PenaltyFormulaScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    intitule: 'intitule',
+    expression: 'expression',
+    taux_fixe_pct: 'taux_fixe_pct',
+    plafond_pct: 'plafond_pct',
+    jours_franchise: 'jours_franchise',
+    modifiable_facture: 'modifiable_facture',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type PenaltyFormulaScalarFieldEnum = (typeof PenaltyFormulaScalarFieldEnum)[keyof typeof PenaltyFormulaScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -19033,6 +26598,76 @@ export namespace Prisma {
    * Reference to a field of type 'TriggerMode[]'
    */
   export type ListEnumTriggerModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'TriggerMode[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'RiskLevel'
+   */
+  export type EnumRiskLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RiskLevel'>
+    
+
+
+  /**
+   * Reference to a field of type 'RiskLevel[]'
+   */
+  export type ListEnumRiskLevelFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RiskLevel[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CustomerType'
+   */
+  export type EnumCustomerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerType'>
+    
+
+
+  /**
+   * Reference to a field of type 'CustomerType[]'
+   */
+  export type ListEnumCustomerTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'CustomerStatus'
+   */
+  export type EnumCustomerStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'CustomerStatus[]'
+   */
+  export type ListEnumCustomerStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'CustomerStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PriceListScope'
+   */
+  export type EnumPriceListScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PriceListScope'>
+    
+
+
+  /**
+   * Reference to a field of type 'PriceListScope[]'
+   */
+  export type ListEnumPriceListScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PriceListScope[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'PriceListStatus'
+   */
+  export type EnumPriceListStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PriceListStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'PriceListStatus[]'
+   */
+  export type ListEnumPriceListStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'PriceListStatus[]'>
     
 
 
@@ -19458,6 +27093,7 @@ export namespace Prisma {
     parent?: XOR<SectorZoneNullableScalarRelationFilter, SectorZoneWhereInput> | null
     children?: SectorZoneListRelationFilter
     pricings?: PricingListRelationFilter
+    customers?: CustomerListRelationFilter
   }
 
   export type SectorZoneOrderByWithRelationInput = {
@@ -19481,6 +27117,7 @@ export namespace Prisma {
     parent?: SectorZoneOrderByWithRelationInput
     children?: SectorZoneOrderByRelationAggregateInput
     pricings?: PricingOrderByRelationAggregateInput
+    customers?: CustomerOrderByRelationAggregateInput
   }
 
   export type SectorZoneWhereUniqueInput = Prisma.AtLeast<{
@@ -19508,6 +27145,7 @@ export namespace Prisma {
     parent?: XOR<SectorZoneNullableScalarRelationFilter, SectorZoneWhereInput> | null
     children?: SectorZoneListRelationFilter
     pricings?: PricingListRelationFilter
+    customers?: CustomerListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type SectorZoneOrderByWithAggregationInput = {
@@ -19920,6 +27558,7 @@ export namespace Prisma {
     unite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
     type_entite_indexation?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
     pricings?: PricingListRelationFilter
+    price_list_lines?: PriceListLineListRelationFilter
   }
 
   export type ArticleServiceOrderByWithRelationInput = {
@@ -19948,6 +27587,7 @@ export namespace Prisma {
     unite?: VocabularyOrderByWithRelationInput
     type_entite_indexation?: VocabularyOrderByWithRelationInput
     pricings?: PricingOrderByRelationAggregateInput
+    price_list_lines?: PriceListLineOrderByRelationAggregateInput
   }
 
   export type ArticleServiceWhereUniqueInput = Prisma.AtLeast<{
@@ -19980,6 +27620,7 @@ export namespace Prisma {
     unite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
     type_entite_indexation?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
     pricings?: PricingListRelationFilter
+    price_list_lines?: PriceListLineListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type ArticleServiceOrderByWithAggregationInput = {
@@ -20051,6 +27692,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"Pricing"> | number
     article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
     secteur_zone?: XOR<SectorZoneNullableScalarRelationFilter, SectorZoneWhereInput> | null
+    categorie_client?: XOR<CustomerCategoryNullableScalarRelationFilter, CustomerCategoryWhereInput> | null
     periods?: PricingPeriodListRelationFilter
   }
 
@@ -20068,6 +27710,7 @@ export namespace Prisma {
     version_lock?: SortOrder
     article?: ArticleServiceOrderByWithRelationInput
     secteur_zone?: SectorZoneOrderByWithRelationInput
+    categorie_client?: CustomerCategoryOrderByWithRelationInput
     periods?: PricingPeriodOrderByRelationAggregateInput
   }
 
@@ -20088,6 +27731,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"Pricing"> | number
     article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
     secteur_zone?: XOR<SectorZoneNullableScalarRelationFilter, SectorZoneWhereInput> | null
+    categorie_client?: XOR<CustomerCategoryNullableScalarRelationFilter, CustomerCategoryWhereInput> | null
     periods?: PricingPeriodListRelationFilter
   }, "id">
 
@@ -20244,6 +27888,7 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"PaymentTerm"> | Date | string
     updated_by?: UuidFilter<"PaymentTerm"> | string
     version_lock?: IntFilter<"PaymentTerm"> | number
+    customers?: CustomerListRelationFilter
   }
 
   export type PaymentTermOrderByWithRelationInput = {
@@ -20265,6 +27910,7 @@ export namespace Prisma {
     updated_at?: SortOrder
     updated_by?: SortOrder
     version_lock?: SortOrder
+    customers?: CustomerOrderByRelationAggregateInput
   }
 
   export type PaymentTermWhereUniqueInput = Prisma.AtLeast<{
@@ -20290,6 +27936,7 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"PaymentTerm"> | Date | string
     updated_by?: UuidFilter<"PaymentTerm"> | string
     version_lock?: IntFilter<"PaymentTerm"> | number
+    customers?: CustomerListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type PaymentTermOrderByWithAggregationInput = {
@@ -20362,6 +28009,7 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"ReasonAction"> | Date | string
     updated_by?: UuidFilter<"ReasonAction"> | string
     version_lock?: IntFilter<"ReasonAction"> | number
+    customer_categories?: CustomerCategoryListRelationFilter
   }
 
   export type ReasonActionOrderByWithRelationInput = {
@@ -20381,6 +28029,7 @@ export namespace Prisma {
     updated_at?: SortOrder
     updated_by?: SortOrder
     version_lock?: SortOrder
+    customer_categories?: CustomerCategoryOrderByRelationAggregateInput
   }
 
   export type ReasonActionWhereUniqueInput = Prisma.AtLeast<{
@@ -20404,6 +28053,7 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"ReasonAction"> | Date | string
     updated_by?: UuidFilter<"ReasonAction"> | string
     version_lock?: IntFilter<"ReasonAction"> | number
+    customer_categories?: CustomerCategoryListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type ReasonActionOrderByWithAggregationInput = {
@@ -20450,6 +28100,629 @@ export namespace Prisma {
     updated_at?: DateTimeWithAggregatesFilter<"ReasonAction"> | Date | string
     updated_by?: UuidWithAggregatesFilter<"ReasonAction"> | string
     version_lock?: IntWithAggregatesFilter<"ReasonAction"> | number
+  }
+
+  export type CustomerCategoryWhereInput = {
+    AND?: CustomerCategoryWhereInput | CustomerCategoryWhereInput[]
+    OR?: CustomerCategoryWhereInput[]
+    NOT?: CustomerCategoryWhereInput | CustomerCategoryWhereInput[]
+    id?: UuidFilter<"CustomerCategory"> | string
+    tenant_id?: UuidFilter<"CustomerCategory"> | string
+    code?: StringFilter<"CustomerCategory"> | string
+    libelle_fr?: StringFilter<"CustomerCategory"> | string
+    libelle_ar?: StringNullableFilter<"CustomerCategory"> | string | null
+    niveau_risque?: EnumRiskLevelFilter<"CustomerCategory"> | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFilter<"CustomerCategory"> | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: DecimalNullableFilter<"CustomerCategory"> | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFilter<"CustomerCategory"> | number
+    blocage_auto_impaye?: BoolFilter<"CustomerCategory"> | boolean
+    scenario_relance_id?: UuidNullableFilter<"CustomerCategory"> | string | null
+    statut?: EnumActiveStatusFilter<"CustomerCategory"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"CustomerCategory"> | Date | string
+    created_by?: UuidFilter<"CustomerCategory"> | string
+    updated_at?: DateTimeFilter<"CustomerCategory"> | Date | string
+    updated_by?: UuidFilter<"CustomerCategory"> | string
+    version_lock?: IntFilter<"CustomerCategory"> | number
+    scenario_relance?: XOR<ReasonActionNullableScalarRelationFilter, ReasonActionWhereInput> | null
+    customers?: CustomerListRelationFilter
+    pricings?: PricingListRelationFilter
+    price_lists?: PriceListListRelationFilter
+  }
+
+  export type CustomerCategoryOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    niveau_risque?: SortOrder
+    encours_defaut_tnd?: SortOrder
+    remise_max_pct?: SortOrderInput | SortOrder
+    delai_alerte_contentieux_j?: SortOrder
+    blocage_auto_impaye?: SortOrder
+    scenario_relance_id?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    scenario_relance?: ReasonActionOrderByWithRelationInput
+    customers?: CustomerOrderByRelationAggregateInput
+    pricings?: PricingOrderByRelationAggregateInput
+    price_lists?: PriceListOrderByRelationAggregateInput
+  }
+
+  export type CustomerCategoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: CustomerCategoryTenant_idCodeCompoundUniqueInput
+    AND?: CustomerCategoryWhereInput | CustomerCategoryWhereInput[]
+    OR?: CustomerCategoryWhereInput[]
+    NOT?: CustomerCategoryWhereInput | CustomerCategoryWhereInput[]
+    tenant_id?: UuidFilter<"CustomerCategory"> | string
+    code?: StringFilter<"CustomerCategory"> | string
+    libelle_fr?: StringFilter<"CustomerCategory"> | string
+    libelle_ar?: StringNullableFilter<"CustomerCategory"> | string | null
+    niveau_risque?: EnumRiskLevelFilter<"CustomerCategory"> | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFilter<"CustomerCategory"> | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: DecimalNullableFilter<"CustomerCategory"> | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFilter<"CustomerCategory"> | number
+    blocage_auto_impaye?: BoolFilter<"CustomerCategory"> | boolean
+    scenario_relance_id?: UuidNullableFilter<"CustomerCategory"> | string | null
+    statut?: EnumActiveStatusFilter<"CustomerCategory"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"CustomerCategory"> | Date | string
+    created_by?: UuidFilter<"CustomerCategory"> | string
+    updated_at?: DateTimeFilter<"CustomerCategory"> | Date | string
+    updated_by?: UuidFilter<"CustomerCategory"> | string
+    version_lock?: IntFilter<"CustomerCategory"> | number
+    scenario_relance?: XOR<ReasonActionNullableScalarRelationFilter, ReasonActionWhereInput> | null
+    customers?: CustomerListRelationFilter
+    pricings?: PricingListRelationFilter
+    price_lists?: PriceListListRelationFilter
+  }, "id" | "tenant_id_code">
+
+  export type CustomerCategoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    niveau_risque?: SortOrder
+    encours_defaut_tnd?: SortOrder
+    remise_max_pct?: SortOrderInput | SortOrder
+    delai_alerte_contentieux_j?: SortOrder
+    blocage_auto_impaye?: SortOrder
+    scenario_relance_id?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: CustomerCategoryCountOrderByAggregateInput
+    _avg?: CustomerCategoryAvgOrderByAggregateInput
+    _max?: CustomerCategoryMaxOrderByAggregateInput
+    _min?: CustomerCategoryMinOrderByAggregateInput
+    _sum?: CustomerCategorySumOrderByAggregateInput
+  }
+
+  export type CustomerCategoryScalarWhereWithAggregatesInput = {
+    AND?: CustomerCategoryScalarWhereWithAggregatesInput | CustomerCategoryScalarWhereWithAggregatesInput[]
+    OR?: CustomerCategoryScalarWhereWithAggregatesInput[]
+    NOT?: CustomerCategoryScalarWhereWithAggregatesInput | CustomerCategoryScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"CustomerCategory"> | string
+    tenant_id?: UuidWithAggregatesFilter<"CustomerCategory"> | string
+    code?: StringWithAggregatesFilter<"CustomerCategory"> | string
+    libelle_fr?: StringWithAggregatesFilter<"CustomerCategory"> | string
+    libelle_ar?: StringNullableWithAggregatesFilter<"CustomerCategory"> | string | null
+    niveau_risque?: EnumRiskLevelWithAggregatesFilter<"CustomerCategory"> | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalWithAggregatesFilter<"CustomerCategory"> | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: DecimalNullableWithAggregatesFilter<"CustomerCategory"> | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntWithAggregatesFilter<"CustomerCategory"> | number
+    blocage_auto_impaye?: BoolWithAggregatesFilter<"CustomerCategory"> | boolean
+    scenario_relance_id?: UuidNullableWithAggregatesFilter<"CustomerCategory"> | string | null
+    statut?: EnumActiveStatusWithAggregatesFilter<"CustomerCategory"> | $Enums.ActiveStatus
+    created_at?: DateTimeWithAggregatesFilter<"CustomerCategory"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"CustomerCategory"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"CustomerCategory"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"CustomerCategory"> | string
+    version_lock?: IntWithAggregatesFilter<"CustomerCategory"> | number
+  }
+
+  export type CustomerWhereInput = {
+    AND?: CustomerWhereInput | CustomerWhereInput[]
+    OR?: CustomerWhereInput[]
+    NOT?: CustomerWhereInput | CustomerWhereInput[]
+    id?: UuidFilter<"Customer"> | string
+    tenant_id?: UuidFilter<"Customer"> | string
+    code_client?: StringFilter<"Customer"> | string
+    raison_sociale?: StringFilter<"Customer"> | string
+    type_client?: EnumCustomerTypeFilter<"Customer"> | $Enums.CustomerType
+    matricule_fiscal?: StringFilter<"Customer"> | string
+    registre_rne?: StringNullableFilter<"Customer"> | string | null
+    email_facturation?: StringFilter<"Customer"> | string
+    telephone?: StringFilter<"Customer"> | string
+    adresse?: StringFilter<"Customer"> | string
+    categorie_client_id?: UuidFilter<"Customer"> | string
+    niveau_risque?: EnumRiskLevelFilter<"Customer"> | $Enums.RiskLevel
+    secteur_zone_id?: UuidFilter<"Customer"> | string
+    commercial_user_id?: UuidFilter<"Customer"> | string
+    modalite_paiement_id?: UuidNullableFilter<"Customer"> | string | null
+    encours_autorise_tnd?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFilter<"Customer"> | boolean
+    fodec_exempt?: BoolFilter<"Customer"> | boolean
+    stamp_duty_exempt?: BoolFilter<"Customer"> | boolean
+    vat_suspension_cert_number?: StringNullableFilter<"Customer"> | string | null
+    vat_suspension_po_ref?: StringNullableFilter<"Customer"> | string | null
+    vat_suspension_valid_from?: DateTimeNullableFilter<"Customer"> | Date | string | null
+    vat_suspension_valid_until?: DateTimeNullableFilter<"Customer"> | Date | string | null
+    statut?: EnumCustomerStatusFilter<"Customer"> | $Enums.CustomerStatus
+    created_at?: DateTimeFilter<"Customer"> | Date | string
+    created_by?: UuidFilter<"Customer"> | string
+    updated_at?: DateTimeFilter<"Customer"> | Date | string
+    updated_by?: UuidFilter<"Customer"> | string
+    version_lock?: IntFilter<"Customer"> | number
+    categorie_client?: XOR<CustomerCategoryScalarRelationFilter, CustomerCategoryWhereInput>
+    secteur_zone?: XOR<SectorZoneScalarRelationFilter, SectorZoneWhereInput>
+    modalite_paiement?: XOR<PaymentTermNullableScalarRelationFilter, PaymentTermWhereInput> | null
+    price_lists?: PriceListListRelationFilter
+  }
+
+  export type CustomerOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code_client?: SortOrder
+    raison_sociale?: SortOrder
+    type_client?: SortOrder
+    matricule_fiscal?: SortOrder
+    registre_rne?: SortOrderInput | SortOrder
+    email_facturation?: SortOrder
+    telephone?: SortOrder
+    adresse?: SortOrder
+    categorie_client_id?: SortOrder
+    niveau_risque?: SortOrder
+    secteur_zone_id?: SortOrder
+    commercial_user_id?: SortOrder
+    modalite_paiement_id?: SortOrderInput | SortOrder
+    encours_autorise_tnd?: SortOrder
+    encours_consomme_tnd?: SortOrder
+    exonere_tva?: SortOrder
+    fodec_exempt?: SortOrder
+    stamp_duty_exempt?: SortOrder
+    vat_suspension_cert_number?: SortOrderInput | SortOrder
+    vat_suspension_po_ref?: SortOrderInput | SortOrder
+    vat_suspension_valid_from?: SortOrderInput | SortOrder
+    vat_suspension_valid_until?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    categorie_client?: CustomerCategoryOrderByWithRelationInput
+    secteur_zone?: SectorZoneOrderByWithRelationInput
+    modalite_paiement?: PaymentTermOrderByWithRelationInput
+    price_lists?: PriceListOrderByRelationAggregateInput
+  }
+
+  export type CustomerWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code_client?: CustomerTenant_idCode_clientCompoundUniqueInput
+    AND?: CustomerWhereInput | CustomerWhereInput[]
+    OR?: CustomerWhereInput[]
+    NOT?: CustomerWhereInput | CustomerWhereInput[]
+    tenant_id?: UuidFilter<"Customer"> | string
+    code_client?: StringFilter<"Customer"> | string
+    raison_sociale?: StringFilter<"Customer"> | string
+    type_client?: EnumCustomerTypeFilter<"Customer"> | $Enums.CustomerType
+    matricule_fiscal?: StringFilter<"Customer"> | string
+    registre_rne?: StringNullableFilter<"Customer"> | string | null
+    email_facturation?: StringFilter<"Customer"> | string
+    telephone?: StringFilter<"Customer"> | string
+    adresse?: StringFilter<"Customer"> | string
+    categorie_client_id?: UuidFilter<"Customer"> | string
+    niveau_risque?: EnumRiskLevelFilter<"Customer"> | $Enums.RiskLevel
+    secteur_zone_id?: UuidFilter<"Customer"> | string
+    commercial_user_id?: UuidFilter<"Customer"> | string
+    modalite_paiement_id?: UuidNullableFilter<"Customer"> | string | null
+    encours_autorise_tnd?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFilter<"Customer"> | boolean
+    fodec_exempt?: BoolFilter<"Customer"> | boolean
+    stamp_duty_exempt?: BoolFilter<"Customer"> | boolean
+    vat_suspension_cert_number?: StringNullableFilter<"Customer"> | string | null
+    vat_suspension_po_ref?: StringNullableFilter<"Customer"> | string | null
+    vat_suspension_valid_from?: DateTimeNullableFilter<"Customer"> | Date | string | null
+    vat_suspension_valid_until?: DateTimeNullableFilter<"Customer"> | Date | string | null
+    statut?: EnumCustomerStatusFilter<"Customer"> | $Enums.CustomerStatus
+    created_at?: DateTimeFilter<"Customer"> | Date | string
+    created_by?: UuidFilter<"Customer"> | string
+    updated_at?: DateTimeFilter<"Customer"> | Date | string
+    updated_by?: UuidFilter<"Customer"> | string
+    version_lock?: IntFilter<"Customer"> | number
+    categorie_client?: XOR<CustomerCategoryScalarRelationFilter, CustomerCategoryWhereInput>
+    secteur_zone?: XOR<SectorZoneScalarRelationFilter, SectorZoneWhereInput>
+    modalite_paiement?: XOR<PaymentTermNullableScalarRelationFilter, PaymentTermWhereInput> | null
+    price_lists?: PriceListListRelationFilter
+  }, "id" | "tenant_id_code_client">
+
+  export type CustomerOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code_client?: SortOrder
+    raison_sociale?: SortOrder
+    type_client?: SortOrder
+    matricule_fiscal?: SortOrder
+    registre_rne?: SortOrderInput | SortOrder
+    email_facturation?: SortOrder
+    telephone?: SortOrder
+    adresse?: SortOrder
+    categorie_client_id?: SortOrder
+    niveau_risque?: SortOrder
+    secteur_zone_id?: SortOrder
+    commercial_user_id?: SortOrder
+    modalite_paiement_id?: SortOrderInput | SortOrder
+    encours_autorise_tnd?: SortOrder
+    encours_consomme_tnd?: SortOrder
+    exonere_tva?: SortOrder
+    fodec_exempt?: SortOrder
+    stamp_duty_exempt?: SortOrder
+    vat_suspension_cert_number?: SortOrderInput | SortOrder
+    vat_suspension_po_ref?: SortOrderInput | SortOrder
+    vat_suspension_valid_from?: SortOrderInput | SortOrder
+    vat_suspension_valid_until?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: CustomerCountOrderByAggregateInput
+    _avg?: CustomerAvgOrderByAggregateInput
+    _max?: CustomerMaxOrderByAggregateInput
+    _min?: CustomerMinOrderByAggregateInput
+    _sum?: CustomerSumOrderByAggregateInput
+  }
+
+  export type CustomerScalarWhereWithAggregatesInput = {
+    AND?: CustomerScalarWhereWithAggregatesInput | CustomerScalarWhereWithAggregatesInput[]
+    OR?: CustomerScalarWhereWithAggregatesInput[]
+    NOT?: CustomerScalarWhereWithAggregatesInput | CustomerScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"Customer"> | string
+    tenant_id?: UuidWithAggregatesFilter<"Customer"> | string
+    code_client?: StringWithAggregatesFilter<"Customer"> | string
+    raison_sociale?: StringWithAggregatesFilter<"Customer"> | string
+    type_client?: EnumCustomerTypeWithAggregatesFilter<"Customer"> | $Enums.CustomerType
+    matricule_fiscal?: StringWithAggregatesFilter<"Customer"> | string
+    registre_rne?: StringNullableWithAggregatesFilter<"Customer"> | string | null
+    email_facturation?: StringWithAggregatesFilter<"Customer"> | string
+    telephone?: StringWithAggregatesFilter<"Customer"> | string
+    adresse?: StringWithAggregatesFilter<"Customer"> | string
+    categorie_client_id?: UuidWithAggregatesFilter<"Customer"> | string
+    niveau_risque?: EnumRiskLevelWithAggregatesFilter<"Customer"> | $Enums.RiskLevel
+    secteur_zone_id?: UuidWithAggregatesFilter<"Customer"> | string
+    commercial_user_id?: UuidWithAggregatesFilter<"Customer"> | string
+    modalite_paiement_id?: UuidNullableWithAggregatesFilter<"Customer"> | string | null
+    encours_autorise_tnd?: DecimalWithAggregatesFilter<"Customer"> | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalWithAggregatesFilter<"Customer"> | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolWithAggregatesFilter<"Customer"> | boolean
+    fodec_exempt?: BoolWithAggregatesFilter<"Customer"> | boolean
+    stamp_duty_exempt?: BoolWithAggregatesFilter<"Customer"> | boolean
+    vat_suspension_cert_number?: StringNullableWithAggregatesFilter<"Customer"> | string | null
+    vat_suspension_po_ref?: StringNullableWithAggregatesFilter<"Customer"> | string | null
+    vat_suspension_valid_from?: DateTimeNullableWithAggregatesFilter<"Customer"> | Date | string | null
+    vat_suspension_valid_until?: DateTimeNullableWithAggregatesFilter<"Customer"> | Date | string | null
+    statut?: EnumCustomerStatusWithAggregatesFilter<"Customer"> | $Enums.CustomerStatus
+    created_at?: DateTimeWithAggregatesFilter<"Customer"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"Customer"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"Customer"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"Customer"> | string
+    version_lock?: IntWithAggregatesFilter<"Customer"> | number
+  }
+
+  export type PriceListWhereInput = {
+    AND?: PriceListWhereInput | PriceListWhereInput[]
+    OR?: PriceListWhereInput[]
+    NOT?: PriceListWhereInput | PriceListWhereInput[]
+    id?: UuidFilter<"PriceList"> | string
+    tenant_id?: UuidFilter<"PriceList"> | string
+    code?: StringFilter<"PriceList"> | string
+    intitule?: StringFilter<"PriceList"> | string
+    portee?: EnumPriceListScopeFilter<"PriceList"> | $Enums.PriceListScope
+    client_id?: UuidNullableFilter<"PriceList"> | string | null
+    categorie_client_id?: UuidNullableFilter<"PriceList"> | string | null
+    devis_origine_id?: UuidNullableFilter<"PriceList"> | string | null
+    devise?: StringFilter<"PriceList"> | string
+    date_debut?: DateTimeFilter<"PriceList"> | Date | string
+    date_fin?: DateTimeFilter<"PriceList"> | Date | string
+    statut?: EnumPriceListStatusFilter<"PriceList"> | $Enums.PriceListStatus
+    created_at?: DateTimeFilter<"PriceList"> | Date | string
+    created_by?: UuidFilter<"PriceList"> | string
+    updated_at?: DateTimeFilter<"PriceList"> | Date | string
+    updated_by?: UuidFilter<"PriceList"> | string
+    version_lock?: IntFilter<"PriceList"> | number
+    client?: XOR<CustomerNullableScalarRelationFilter, CustomerWhereInput> | null
+    categorie_client?: XOR<CustomerCategoryNullableScalarRelationFilter, CustomerCategoryWhereInput> | null
+    lignes?: PriceListLineListRelationFilter
+  }
+
+  export type PriceListOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    intitule?: SortOrder
+    portee?: SortOrder
+    client_id?: SortOrderInput | SortOrder
+    categorie_client_id?: SortOrderInput | SortOrder
+    devis_origine_id?: SortOrderInput | SortOrder
+    devise?: SortOrder
+    date_debut?: SortOrder
+    date_fin?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    client?: CustomerOrderByWithRelationInput
+    categorie_client?: CustomerCategoryOrderByWithRelationInput
+    lignes?: PriceListLineOrderByRelationAggregateInput
+  }
+
+  export type PriceListWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: PriceListTenant_idCodeCompoundUniqueInput
+    AND?: PriceListWhereInput | PriceListWhereInput[]
+    OR?: PriceListWhereInput[]
+    NOT?: PriceListWhereInput | PriceListWhereInput[]
+    tenant_id?: UuidFilter<"PriceList"> | string
+    code?: StringFilter<"PriceList"> | string
+    intitule?: StringFilter<"PriceList"> | string
+    portee?: EnumPriceListScopeFilter<"PriceList"> | $Enums.PriceListScope
+    client_id?: UuidNullableFilter<"PriceList"> | string | null
+    categorie_client_id?: UuidNullableFilter<"PriceList"> | string | null
+    devis_origine_id?: UuidNullableFilter<"PriceList"> | string | null
+    devise?: StringFilter<"PriceList"> | string
+    date_debut?: DateTimeFilter<"PriceList"> | Date | string
+    date_fin?: DateTimeFilter<"PriceList"> | Date | string
+    statut?: EnumPriceListStatusFilter<"PriceList"> | $Enums.PriceListStatus
+    created_at?: DateTimeFilter<"PriceList"> | Date | string
+    created_by?: UuidFilter<"PriceList"> | string
+    updated_at?: DateTimeFilter<"PriceList"> | Date | string
+    updated_by?: UuidFilter<"PriceList"> | string
+    version_lock?: IntFilter<"PriceList"> | number
+    client?: XOR<CustomerNullableScalarRelationFilter, CustomerWhereInput> | null
+    categorie_client?: XOR<CustomerCategoryNullableScalarRelationFilter, CustomerCategoryWhereInput> | null
+    lignes?: PriceListLineListRelationFilter
+  }, "id" | "tenant_id_code">
+
+  export type PriceListOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    intitule?: SortOrder
+    portee?: SortOrder
+    client_id?: SortOrderInput | SortOrder
+    categorie_client_id?: SortOrderInput | SortOrder
+    devis_origine_id?: SortOrderInput | SortOrder
+    devise?: SortOrder
+    date_debut?: SortOrder
+    date_fin?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: PriceListCountOrderByAggregateInput
+    _avg?: PriceListAvgOrderByAggregateInput
+    _max?: PriceListMaxOrderByAggregateInput
+    _min?: PriceListMinOrderByAggregateInput
+    _sum?: PriceListSumOrderByAggregateInput
+  }
+
+  export type PriceListScalarWhereWithAggregatesInput = {
+    AND?: PriceListScalarWhereWithAggregatesInput | PriceListScalarWhereWithAggregatesInput[]
+    OR?: PriceListScalarWhereWithAggregatesInput[]
+    NOT?: PriceListScalarWhereWithAggregatesInput | PriceListScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"PriceList"> | string
+    tenant_id?: UuidWithAggregatesFilter<"PriceList"> | string
+    code?: StringWithAggregatesFilter<"PriceList"> | string
+    intitule?: StringWithAggregatesFilter<"PriceList"> | string
+    portee?: EnumPriceListScopeWithAggregatesFilter<"PriceList"> | $Enums.PriceListScope
+    client_id?: UuidNullableWithAggregatesFilter<"PriceList"> | string | null
+    categorie_client_id?: UuidNullableWithAggregatesFilter<"PriceList"> | string | null
+    devis_origine_id?: UuidNullableWithAggregatesFilter<"PriceList"> | string | null
+    devise?: StringWithAggregatesFilter<"PriceList"> | string
+    date_debut?: DateTimeWithAggregatesFilter<"PriceList"> | Date | string
+    date_fin?: DateTimeWithAggregatesFilter<"PriceList"> | Date | string
+    statut?: EnumPriceListStatusWithAggregatesFilter<"PriceList"> | $Enums.PriceListStatus
+    created_at?: DateTimeWithAggregatesFilter<"PriceList"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"PriceList"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"PriceList"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"PriceList"> | string
+    version_lock?: IntWithAggregatesFilter<"PriceList"> | number
+  }
+
+  export type PriceListLineWhereInput = {
+    AND?: PriceListLineWhereInput | PriceListLineWhereInput[]
+    OR?: PriceListLineWhereInput[]
+    NOT?: PriceListLineWhereInput | PriceListLineWhereInput[]
+    id?: UuidFilter<"PriceListLine"> | string
+    tenant_id?: UuidFilter<"PriceListLine"> | string
+    fiche_tarif_id?: UuidFilter<"PriceListLine"> | string
+    article_id?: UuidFilter<"PriceListLine"> | string
+    qte_min?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    fiche_tarif?: XOR<PriceListScalarRelationFilter, PriceListWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }
+
+  export type PriceListLineOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    fiche_tarif_id?: SortOrder
+    article_id?: SortOrder
+    qte_min?: SortOrder
+    qte_max?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    taux_remise_pct?: SortOrder
+    fiche_tarif?: PriceListOrderByWithRelationInput
+    article?: ArticleServiceOrderByWithRelationInput
+  }
+
+  export type PriceListLineWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PriceListLineWhereInput | PriceListLineWhereInput[]
+    OR?: PriceListLineWhereInput[]
+    NOT?: PriceListLineWhereInput | PriceListLineWhereInput[]
+    tenant_id?: UuidFilter<"PriceListLine"> | string
+    fiche_tarif_id?: UuidFilter<"PriceListLine"> | string
+    article_id?: UuidFilter<"PriceListLine"> | string
+    qte_min?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    fiche_tarif?: XOR<PriceListScalarRelationFilter, PriceListWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }, "id">
+
+  export type PriceListLineOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    fiche_tarif_id?: SortOrder
+    article_id?: SortOrder
+    qte_min?: SortOrder
+    qte_max?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    taux_remise_pct?: SortOrder
+    _count?: PriceListLineCountOrderByAggregateInput
+    _avg?: PriceListLineAvgOrderByAggregateInput
+    _max?: PriceListLineMaxOrderByAggregateInput
+    _min?: PriceListLineMinOrderByAggregateInput
+    _sum?: PriceListLineSumOrderByAggregateInput
+  }
+
+  export type PriceListLineScalarWhereWithAggregatesInput = {
+    AND?: PriceListLineScalarWhereWithAggregatesInput | PriceListLineScalarWhereWithAggregatesInput[]
+    OR?: PriceListLineScalarWhereWithAggregatesInput[]
+    NOT?: PriceListLineScalarWhereWithAggregatesInput | PriceListLineScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"PriceListLine"> | string
+    tenant_id?: UuidWithAggregatesFilter<"PriceListLine"> | string
+    fiche_tarif_id?: UuidWithAggregatesFilter<"PriceListLine"> | string
+    article_id?: UuidWithAggregatesFilter<"PriceListLine"> | string
+    qte_min?: DecimalWithAggregatesFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalWithAggregatesFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalWithAggregatesFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalWithAggregatesFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type PenaltyFormulaWhereInput = {
+    AND?: PenaltyFormulaWhereInput | PenaltyFormulaWhereInput[]
+    OR?: PenaltyFormulaWhereInput[]
+    NOT?: PenaltyFormulaWhereInput | PenaltyFormulaWhereInput[]
+    id?: UuidFilter<"PenaltyFormula"> | string
+    tenant_id?: UuidFilter<"PenaltyFormula"> | string
+    code?: StringFilter<"PenaltyFormula"> | string
+    intitule?: StringFilter<"PenaltyFormula"> | string
+    expression?: StringFilter<"PenaltyFormula"> | string
+    taux_fixe_pct?: DecimalFilter<"PenaltyFormula"> | Decimal | DecimalJsLike | number | string
+    plafond_pct?: DecimalFilter<"PenaltyFormula"> | Decimal | DecimalJsLike | number | string
+    jours_franchise?: IntFilter<"PenaltyFormula"> | number
+    modifiable_facture?: BoolFilter<"PenaltyFormula"> | boolean
+    statut?: EnumActiveStatusFilter<"PenaltyFormula"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"PenaltyFormula"> | Date | string
+    created_by?: UuidFilter<"PenaltyFormula"> | string
+    updated_at?: DateTimeFilter<"PenaltyFormula"> | Date | string
+    updated_by?: UuidFilter<"PenaltyFormula"> | string
+    version_lock?: IntFilter<"PenaltyFormula"> | number
+  }
+
+  export type PenaltyFormulaOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    intitule?: SortOrder
+    expression?: SortOrder
+    taux_fixe_pct?: SortOrder
+    plafond_pct?: SortOrder
+    jours_franchise?: SortOrder
+    modifiable_facture?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PenaltyFormulaWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: PenaltyFormulaTenant_idCodeCompoundUniqueInput
+    AND?: PenaltyFormulaWhereInput | PenaltyFormulaWhereInput[]
+    OR?: PenaltyFormulaWhereInput[]
+    NOT?: PenaltyFormulaWhereInput | PenaltyFormulaWhereInput[]
+    tenant_id?: UuidFilter<"PenaltyFormula"> | string
+    code?: StringFilter<"PenaltyFormula"> | string
+    intitule?: StringFilter<"PenaltyFormula"> | string
+    expression?: StringFilter<"PenaltyFormula"> | string
+    taux_fixe_pct?: DecimalFilter<"PenaltyFormula"> | Decimal | DecimalJsLike | number | string
+    plafond_pct?: DecimalFilter<"PenaltyFormula"> | Decimal | DecimalJsLike | number | string
+    jours_franchise?: IntFilter<"PenaltyFormula"> | number
+    modifiable_facture?: BoolFilter<"PenaltyFormula"> | boolean
+    statut?: EnumActiveStatusFilter<"PenaltyFormula"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"PenaltyFormula"> | Date | string
+    created_by?: UuidFilter<"PenaltyFormula"> | string
+    updated_at?: DateTimeFilter<"PenaltyFormula"> | Date | string
+    updated_by?: UuidFilter<"PenaltyFormula"> | string
+    version_lock?: IntFilter<"PenaltyFormula"> | number
+  }, "id" | "tenant_id_code">
+
+  export type PenaltyFormulaOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    intitule?: SortOrder
+    expression?: SortOrder
+    taux_fixe_pct?: SortOrder
+    plafond_pct?: SortOrder
+    jours_franchise?: SortOrder
+    modifiable_facture?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: PenaltyFormulaCountOrderByAggregateInput
+    _avg?: PenaltyFormulaAvgOrderByAggregateInput
+    _max?: PenaltyFormulaMaxOrderByAggregateInput
+    _min?: PenaltyFormulaMinOrderByAggregateInput
+    _sum?: PenaltyFormulaSumOrderByAggregateInput
+  }
+
+  export type PenaltyFormulaScalarWhereWithAggregatesInput = {
+    AND?: PenaltyFormulaScalarWhereWithAggregatesInput | PenaltyFormulaScalarWhereWithAggregatesInput[]
+    OR?: PenaltyFormulaScalarWhereWithAggregatesInput[]
+    NOT?: PenaltyFormulaScalarWhereWithAggregatesInput | PenaltyFormulaScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"PenaltyFormula"> | string
+    tenant_id?: UuidWithAggregatesFilter<"PenaltyFormula"> | string
+    code?: StringWithAggregatesFilter<"PenaltyFormula"> | string
+    intitule?: StringWithAggregatesFilter<"PenaltyFormula"> | string
+    expression?: StringWithAggregatesFilter<"PenaltyFormula"> | string
+    taux_fixe_pct?: DecimalWithAggregatesFilter<"PenaltyFormula"> | Decimal | DecimalJsLike | number | string
+    plafond_pct?: DecimalWithAggregatesFilter<"PenaltyFormula"> | Decimal | DecimalJsLike | number | string
+    jours_franchise?: IntWithAggregatesFilter<"PenaltyFormula"> | number
+    modifiable_facture?: BoolWithAggregatesFilter<"PenaltyFormula"> | boolean
+    statut?: EnumActiveStatusWithAggregatesFilter<"PenaltyFormula"> | $Enums.ActiveStatus
+    created_at?: DateTimeWithAggregatesFilter<"PenaltyFormula"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"PenaltyFormula"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"PenaltyFormula"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"PenaltyFormula"> | string
+    version_lock?: IntWithAggregatesFilter<"PenaltyFormula"> | number
   }
 
   export type GeneralParameterCreateInput = {
@@ -20906,6 +29179,7 @@ export namespace Prisma {
     parent?: SectorZoneCreateNestedOneWithoutChildrenInput
     children?: SectorZoneCreateNestedManyWithoutParentInput
     pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
+    customers?: CustomerCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateInput = {
@@ -20927,6 +29201,7 @@ export namespace Prisma {
     version_lock?: number
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
     pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUpdateInput = {
@@ -20948,6 +29223,7 @@ export namespace Prisma {
     parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
     children?: SectorZoneUpdateManyWithoutParentNestedInput
     pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
+    customers?: CustomerUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateInput = {
@@ -20969,6 +29245,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneCreateManyInput = {
@@ -21431,6 +29708,7 @@ export namespace Prisma {
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateInput = {
@@ -21454,6 +29732,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUpdateInput = {
@@ -21477,6 +29756,7 @@ export namespace Prisma {
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateInput = {
@@ -21500,6 +29780,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceCreateManyInput = {
@@ -21566,7 +29847,6 @@ export namespace Prisma {
   export type PricingCreateInput = {
     id?: string
     tenant_id: string
-    categorie_client_id?: string | null
     statut?: $Enums.ActiveStatus
     created_at?: Date | string
     created_by: string
@@ -21575,6 +29855,7 @@ export namespace Prisma {
     version_lock?: number
     article: ArticleServiceCreateNestedOneWithoutPricingsInput
     secteur_zone?: SectorZoneCreateNestedOneWithoutPricingsInput
+    categorie_client?: CustomerCategoryCreateNestedOneWithoutPricingsInput
     periods?: PricingPeriodCreateNestedManyWithoutTarificationInput
   }
 
@@ -21596,7 +29877,6 @@ export namespace Prisma {
   export type PricingUpdateInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
-    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -21605,6 +29885,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     article?: ArticleServiceUpdateOneRequiredWithoutPricingsNestedInput
     secteur_zone?: SectorZoneUpdateOneWithoutPricingsNestedInput
+    categorie_client?: CustomerCategoryUpdateOneWithoutPricingsNestedInput
     periods?: PricingPeriodUpdateManyWithoutTarificationNestedInput
   }
 
@@ -21640,7 +29921,6 @@ export namespace Prisma {
   export type PricingUpdateManyMutationInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
-    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -21785,6 +30065,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    customers?: CustomerCreateNestedManyWithoutModalite_paiementInput
   }
 
   export type PaymentTermUncheckedCreateInput = {
@@ -21806,6 +30087,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    customers?: CustomerUncheckedCreateNestedManyWithoutModalite_paiementInput
   }
 
   export type PaymentTermUpdateInput = {
@@ -21827,6 +30109,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    customers?: CustomerUpdateManyWithoutModalite_paiementNestedInput
   }
 
   export type PaymentTermUncheckedUpdateInput = {
@@ -21848,6 +30131,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    customers?: CustomerUncheckedUpdateManyWithoutModalite_paiementNestedInput
   }
 
   export type PaymentTermCreateManyInput = {
@@ -21930,6 +30214,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    customer_categories?: CustomerCategoryCreateNestedManyWithoutScenario_relanceInput
   }
 
   export type ReasonActionUncheckedCreateInput = {
@@ -21949,6 +30234,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    customer_categories?: CustomerCategoryUncheckedCreateNestedManyWithoutScenario_relanceInput
   }
 
   export type ReasonActionUpdateInput = {
@@ -21968,6 +30254,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    customer_categories?: CustomerCategoryUpdateManyWithoutScenario_relanceNestedInput
   }
 
   export type ReasonActionUncheckedUpdateInput = {
@@ -21987,6 +30274,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    customer_categories?: CustomerCategoryUncheckedUpdateManyWithoutScenario_relanceNestedInput
   }
 
   export type ReasonActionCreateManyInput = {
@@ -22038,6 +30326,732 @@ export namespace Prisma {
     delai_apres_echeance_j?: NullableIntFieldUpdateOperationsInput | number | null
     ordre_escalade?: NullableIntFieldUpdateOperationsInput | number | null
     modele_message_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CustomerCategoryCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    scenario_relance?: ReasonActionCreateNestedOneWithoutCustomer_categoriesInput
+    customers?: CustomerCreateNestedManyWithoutCategorie_clientInput
+    pricings?: PricingCreateNestedManyWithoutCategorie_clientInput
+    price_lists?: PriceListCreateNestedManyWithoutCategorie_clientInput
+  }
+
+  export type CustomerCategoryUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    scenario_relance_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    customers?: CustomerUncheckedCreateNestedManyWithoutCategorie_clientInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutCategorie_clientInput
+    price_lists?: PriceListUncheckedCreateNestedManyWithoutCategorie_clientInput
+  }
+
+  export type CustomerCategoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    scenario_relance?: ReasonActionUpdateOneWithoutCustomer_categoriesNestedInput
+    customers?: CustomerUpdateManyWithoutCategorie_clientNestedInput
+    pricings?: PricingUpdateManyWithoutCategorie_clientNestedInput
+    price_lists?: PriceListUpdateManyWithoutCategorie_clientNestedInput
+  }
+
+  export type CustomerCategoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    scenario_relance_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    customers?: CustomerUncheckedUpdateManyWithoutCategorie_clientNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutCategorie_clientNestedInput
+    price_lists?: PriceListUncheckedUpdateManyWithoutCategorie_clientNestedInput
+  }
+
+  export type CustomerCategoryCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    scenario_relance_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type CustomerCategoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CustomerCategoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    scenario_relance_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CustomerCreateInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    niveau_risque: $Enums.RiskLevel
+    commercial_user_id: string
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    categorie_client: CustomerCategoryCreateNestedOneWithoutCustomersInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutCustomersInput
+    modalite_paiement?: PaymentTermCreateNestedOneWithoutCustomersInput
+    price_lists?: PriceListCreateNestedManyWithoutClientInput
+  }
+
+  export type CustomerUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    categorie_client_id: string
+    niveau_risque: $Enums.RiskLevel
+    secteur_zone_id: string
+    commercial_user_id: string
+    modalite_paiement_id?: string | null
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    price_lists?: PriceListUncheckedCreateNestedManyWithoutClientInput
+  }
+
+  export type CustomerUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    categorie_client?: CustomerCategoryUpdateOneRequiredWithoutCustomersNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutCustomersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneWithoutCustomersNestedInput
+    price_lists?: PriceListUpdateManyWithoutClientNestedInput
+  }
+
+  export type CustomerUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: NullableStringFieldUpdateOperationsInput | string | null
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    price_lists?: PriceListUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type CustomerCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    categorie_client_id: string
+    niveau_risque: $Enums.RiskLevel
+    secteur_zone_id: string
+    commercial_user_id: string
+    modalite_paiement_id?: string | null
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type CustomerUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CustomerUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: NullableStringFieldUpdateOperationsInput | string | null
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PriceListCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    devis_origine_id?: string | null
+    devise?: string
+    date_debut: Date | string
+    date_fin: Date | string
+    statut?: $Enums.PriceListStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    client?: CustomerCreateNestedOneWithoutPrice_listsInput
+    categorie_client?: CustomerCategoryCreateNestedOneWithoutPrice_listsInput
+    lignes?: PriceListLineCreateNestedManyWithoutFiche_tarifInput
+  }
+
+  export type PriceListUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    client_id?: string | null
+    categorie_client_id?: string | null
+    devis_origine_id?: string | null
+    devise?: string
+    date_debut: Date | string
+    date_fin: Date | string
+    statut?: $Enums.PriceListStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: PriceListLineUncheckedCreateNestedManyWithoutFiche_tarifInput
+  }
+
+  export type PriceListUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    client?: CustomerUpdateOneWithoutPrice_listsNestedInput
+    categorie_client?: CustomerCategoryUpdateOneWithoutPrice_listsNestedInput
+    lignes?: PriceListLineUpdateManyWithoutFiche_tarifNestedInput
+  }
+
+  export type PriceListUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: PriceListLineUncheckedUpdateManyWithoutFiche_tarifNestedInput
+  }
+
+  export type PriceListCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    client_id?: string | null
+    categorie_client_id?: string | null
+    devis_origine_id?: string | null
+    devise?: string
+    date_debut: Date | string
+    date_fin: Date | string
+    statut?: $Enums.PriceListStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PriceListUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PriceListUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PriceListLineCreateInput = {
+    id?: string
+    tenant_id: string
+    qte_min?: Decimal | DecimalJsLike | number | string
+    qte_max?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    fiche_tarif: PriceListCreateNestedOneWithoutLignesInput
+    article: ArticleServiceCreateNestedOneWithoutPrice_list_linesInput
+  }
+
+  export type PriceListLineUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    fiche_tarif_id: string
+    article_id: string
+    qte_min?: Decimal | DecimalJsLike | number | string
+    qte_max?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type PriceListLineUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    qte_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    fiche_tarif?: PriceListUpdateOneRequiredWithoutLignesNestedInput
+    article?: ArticleServiceUpdateOneRequiredWithoutPrice_list_linesNestedInput
+  }
+
+  export type PriceListLineUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    fiche_tarif_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type PriceListLineCreateManyInput = {
+    id?: string
+    tenant_id: string
+    fiche_tarif_id: string
+    article_id: string
+    qte_min?: Decimal | DecimalJsLike | number | string
+    qte_max?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type PriceListLineUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    qte_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type PriceListLineUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    fiche_tarif_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type PenaltyFormulaCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    expression: string
+    taux_fixe_pct?: Decimal | DecimalJsLike | number | string
+    plafond_pct?: Decimal | DecimalJsLike | number | string
+    jours_franchise?: number
+    modifiable_facture?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PenaltyFormulaUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    expression: string
+    taux_fixe_pct?: Decimal | DecimalJsLike | number | string
+    plafond_pct?: Decimal | DecimalJsLike | number | string
+    jours_franchise?: number
+    modifiable_facture?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PenaltyFormulaUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    expression?: StringFieldUpdateOperationsInput | string
+    taux_fixe_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    plafond_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    jours_franchise?: IntFieldUpdateOperationsInput | number
+    modifiable_facture?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PenaltyFormulaUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    expression?: StringFieldUpdateOperationsInput | string
+    taux_fixe_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    plafond_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    jours_franchise?: IntFieldUpdateOperationsInput | number
+    modifiable_facture?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PenaltyFormulaCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    expression: string
+    taux_fixe_pct?: Decimal | DecimalJsLike | number | string
+    plafond_pct?: Decimal | DecimalJsLike | number | string
+    jours_franchise?: number
+    modifiable_facture?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PenaltyFormulaUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    expression?: StringFieldUpdateOperationsInput | string
+    taux_fixe_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    plafond_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    jours_franchise?: IntFieldUpdateOperationsInput | number
+    modifiable_facture?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PenaltyFormulaUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    expression?: StringFieldUpdateOperationsInput | string
+    taux_fixe_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    plafond_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    jours_franchise?: IntFieldUpdateOperationsInput | number
+    modifiable_facture?: BoolFieldUpdateOperationsInput | boolean
     statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -22577,7 +31591,17 @@ export namespace Prisma {
     none?: PricingWhereInput
   }
 
+  export type CustomerListRelationFilter = {
+    every?: CustomerWhereInput
+    some?: CustomerWhereInput
+    none?: CustomerWhereInput
+  }
+
   export type PricingOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CustomerOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -22967,6 +31991,16 @@ export namespace Prisma {
     isNot?: VocabularyWhereInput | null
   }
 
+  export type PriceListLineListRelationFilter = {
+    every?: PriceListLineWhereInput
+    some?: PriceListLineWhereInput
+    none?: PriceListLineWhereInput
+  }
+
+  export type PriceListLineOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ArticleServiceTenant_idCodeCompoundUniqueInput = {
     tenant_id: string
     code: string
@@ -23083,6 +32117,11 @@ export namespace Prisma {
   export type ArticleServiceScalarRelationFilter = {
     is?: ArticleServiceWhereInput
     isNot?: ArticleServiceWhereInput
+  }
+
+  export type CustomerCategoryNullableScalarRelationFilter = {
+    is?: CustomerCategoryWhereInput | null
+    isNot?: CustomerCategoryWhereInput | null
   }
 
   export type PricingCountOrderByAggregateInput = {
@@ -23359,6 +32398,16 @@ export namespace Prisma {
     not?: NestedIntNullableFilter<$PrismaModel> | number | null
   }
 
+  export type CustomerCategoryListRelationFilter = {
+    every?: CustomerCategoryWhereInput
+    some?: CustomerCategoryWhereInput
+    none?: CustomerCategoryWhereInput
+  }
+
+  export type CustomerCategoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type ReasonActionTenant_idCodeCompoundUniqueInput = {
     tenant_id: string
     code: string
@@ -23467,6 +32516,519 @@ export namespace Prisma {
     _sum?: NestedIntNullableFilter<$PrismaModel>
     _min?: NestedIntNullableFilter<$PrismaModel>
     _max?: NestedIntNullableFilter<$PrismaModel>
+  }
+
+  export type EnumRiskLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.RiskLevel | EnumRiskLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.RiskLevel[] | ListEnumRiskLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RiskLevel[] | ListEnumRiskLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumRiskLevelFilter<$PrismaModel> | $Enums.RiskLevel
+  }
+
+  export type ReasonActionNullableScalarRelationFilter = {
+    is?: ReasonActionWhereInput | null
+    isNot?: ReasonActionWhereInput | null
+  }
+
+  export type PriceListListRelationFilter = {
+    every?: PriceListWhereInput
+    some?: PriceListWhereInput
+    none?: PriceListWhereInput
+  }
+
+  export type PriceListOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CustomerCategoryTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type CustomerCategoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    niveau_risque?: SortOrder
+    encours_defaut_tnd?: SortOrder
+    remise_max_pct?: SortOrder
+    delai_alerte_contentieux_j?: SortOrder
+    blocage_auto_impaye?: SortOrder
+    scenario_relance_id?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type CustomerCategoryAvgOrderByAggregateInput = {
+    encours_defaut_tnd?: SortOrder
+    remise_max_pct?: SortOrder
+    delai_alerte_contentieux_j?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type CustomerCategoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    niveau_risque?: SortOrder
+    encours_defaut_tnd?: SortOrder
+    remise_max_pct?: SortOrder
+    delai_alerte_contentieux_j?: SortOrder
+    blocage_auto_impaye?: SortOrder
+    scenario_relance_id?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type CustomerCategoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    niveau_risque?: SortOrder
+    encours_defaut_tnd?: SortOrder
+    remise_max_pct?: SortOrder
+    delai_alerte_contentieux_j?: SortOrder
+    blocage_auto_impaye?: SortOrder
+    scenario_relance_id?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type CustomerCategorySumOrderByAggregateInput = {
+    encours_defaut_tnd?: SortOrder
+    remise_max_pct?: SortOrder
+    delai_alerte_contentieux_j?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type EnumRiskLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RiskLevel | EnumRiskLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.RiskLevel[] | ListEnumRiskLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RiskLevel[] | ListEnumRiskLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumRiskLevelWithAggregatesFilter<$PrismaModel> | $Enums.RiskLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRiskLevelFilter<$PrismaModel>
+    _max?: NestedEnumRiskLevelFilter<$PrismaModel>
+  }
+
+  export type EnumCustomerTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CustomerType | EnumCustomerTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CustomerType[] | ListEnumCustomerTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CustomerType[] | ListEnumCustomerTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCustomerTypeFilter<$PrismaModel> | $Enums.CustomerType
+  }
+
+  export type EnumCustomerStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CustomerStatus | EnumCustomerStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CustomerStatus[] | ListEnumCustomerStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CustomerStatus[] | ListEnumCustomerStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCustomerStatusFilter<$PrismaModel> | $Enums.CustomerStatus
+  }
+
+  export type CustomerCategoryScalarRelationFilter = {
+    is?: CustomerCategoryWhereInput
+    isNot?: CustomerCategoryWhereInput
+  }
+
+  export type SectorZoneScalarRelationFilter = {
+    is?: SectorZoneWhereInput
+    isNot?: SectorZoneWhereInput
+  }
+
+  export type PaymentTermNullableScalarRelationFilter = {
+    is?: PaymentTermWhereInput | null
+    isNot?: PaymentTermWhereInput | null
+  }
+
+  export type CustomerTenant_idCode_clientCompoundUniqueInput = {
+    tenant_id: string
+    code_client: string
+  }
+
+  export type CustomerCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code_client?: SortOrder
+    raison_sociale?: SortOrder
+    type_client?: SortOrder
+    matricule_fiscal?: SortOrder
+    registre_rne?: SortOrder
+    email_facturation?: SortOrder
+    telephone?: SortOrder
+    adresse?: SortOrder
+    categorie_client_id?: SortOrder
+    niveau_risque?: SortOrder
+    secteur_zone_id?: SortOrder
+    commercial_user_id?: SortOrder
+    modalite_paiement_id?: SortOrder
+    encours_autorise_tnd?: SortOrder
+    encours_consomme_tnd?: SortOrder
+    exonere_tva?: SortOrder
+    fodec_exempt?: SortOrder
+    stamp_duty_exempt?: SortOrder
+    vat_suspension_cert_number?: SortOrder
+    vat_suspension_po_ref?: SortOrder
+    vat_suspension_valid_from?: SortOrder
+    vat_suspension_valid_until?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type CustomerAvgOrderByAggregateInput = {
+    encours_autorise_tnd?: SortOrder
+    encours_consomme_tnd?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type CustomerMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code_client?: SortOrder
+    raison_sociale?: SortOrder
+    type_client?: SortOrder
+    matricule_fiscal?: SortOrder
+    registre_rne?: SortOrder
+    email_facturation?: SortOrder
+    telephone?: SortOrder
+    adresse?: SortOrder
+    categorie_client_id?: SortOrder
+    niveau_risque?: SortOrder
+    secteur_zone_id?: SortOrder
+    commercial_user_id?: SortOrder
+    modalite_paiement_id?: SortOrder
+    encours_autorise_tnd?: SortOrder
+    encours_consomme_tnd?: SortOrder
+    exonere_tva?: SortOrder
+    fodec_exempt?: SortOrder
+    stamp_duty_exempt?: SortOrder
+    vat_suspension_cert_number?: SortOrder
+    vat_suspension_po_ref?: SortOrder
+    vat_suspension_valid_from?: SortOrder
+    vat_suspension_valid_until?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type CustomerMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code_client?: SortOrder
+    raison_sociale?: SortOrder
+    type_client?: SortOrder
+    matricule_fiscal?: SortOrder
+    registre_rne?: SortOrder
+    email_facturation?: SortOrder
+    telephone?: SortOrder
+    adresse?: SortOrder
+    categorie_client_id?: SortOrder
+    niveau_risque?: SortOrder
+    secteur_zone_id?: SortOrder
+    commercial_user_id?: SortOrder
+    modalite_paiement_id?: SortOrder
+    encours_autorise_tnd?: SortOrder
+    encours_consomme_tnd?: SortOrder
+    exonere_tva?: SortOrder
+    fodec_exempt?: SortOrder
+    stamp_duty_exempt?: SortOrder
+    vat_suspension_cert_number?: SortOrder
+    vat_suspension_po_ref?: SortOrder
+    vat_suspension_valid_from?: SortOrder
+    vat_suspension_valid_until?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type CustomerSumOrderByAggregateInput = {
+    encours_autorise_tnd?: SortOrder
+    encours_consomme_tnd?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type EnumCustomerTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CustomerType | EnumCustomerTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CustomerType[] | ListEnumCustomerTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CustomerType[] | ListEnumCustomerTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCustomerTypeWithAggregatesFilter<$PrismaModel> | $Enums.CustomerType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCustomerTypeFilter<$PrismaModel>
+    _max?: NestedEnumCustomerTypeFilter<$PrismaModel>
+  }
+
+  export type EnumCustomerStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CustomerStatus | EnumCustomerStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CustomerStatus[] | ListEnumCustomerStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CustomerStatus[] | ListEnumCustomerStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCustomerStatusWithAggregatesFilter<$PrismaModel> | $Enums.CustomerStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCustomerStatusFilter<$PrismaModel>
+    _max?: NestedEnumCustomerStatusFilter<$PrismaModel>
+  }
+
+  export type EnumPriceListScopeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceListScope | EnumPriceListScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.PriceListScope[] | ListEnumPriceListScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PriceListScope[] | ListEnumPriceListScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPriceListScopeFilter<$PrismaModel> | $Enums.PriceListScope
+  }
+
+  export type EnumPriceListStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceListStatus | EnumPriceListStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PriceListStatus[] | ListEnumPriceListStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PriceListStatus[] | ListEnumPriceListStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPriceListStatusFilter<$PrismaModel> | $Enums.PriceListStatus
+  }
+
+  export type CustomerNullableScalarRelationFilter = {
+    is?: CustomerWhereInput | null
+    isNot?: CustomerWhereInput | null
+  }
+
+  export type PriceListTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type PriceListCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    intitule?: SortOrder
+    portee?: SortOrder
+    client_id?: SortOrder
+    categorie_client_id?: SortOrder
+    devis_origine_id?: SortOrder
+    devise?: SortOrder
+    date_debut?: SortOrder
+    date_fin?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PriceListAvgOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type PriceListMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    intitule?: SortOrder
+    portee?: SortOrder
+    client_id?: SortOrder
+    categorie_client_id?: SortOrder
+    devis_origine_id?: SortOrder
+    devise?: SortOrder
+    date_debut?: SortOrder
+    date_fin?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PriceListMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    intitule?: SortOrder
+    portee?: SortOrder
+    client_id?: SortOrder
+    categorie_client_id?: SortOrder
+    devis_origine_id?: SortOrder
+    devise?: SortOrder
+    date_debut?: SortOrder
+    date_fin?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PriceListSumOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type EnumPriceListScopeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceListScope | EnumPriceListScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.PriceListScope[] | ListEnumPriceListScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PriceListScope[] | ListEnumPriceListScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPriceListScopeWithAggregatesFilter<$PrismaModel> | $Enums.PriceListScope
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPriceListScopeFilter<$PrismaModel>
+    _max?: NestedEnumPriceListScopeFilter<$PrismaModel>
+  }
+
+  export type EnumPriceListStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceListStatus | EnumPriceListStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PriceListStatus[] | ListEnumPriceListStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PriceListStatus[] | ListEnumPriceListStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPriceListStatusWithAggregatesFilter<$PrismaModel> | $Enums.PriceListStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPriceListStatusFilter<$PrismaModel>
+    _max?: NestedEnumPriceListStatusFilter<$PrismaModel>
+  }
+
+  export type PriceListScalarRelationFilter = {
+    is?: PriceListWhereInput
+    isNot?: PriceListWhereInput
+  }
+
+  export type PriceListLineCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    fiche_tarif_id?: SortOrder
+    article_id?: SortOrder
+    qte_min?: SortOrder
+    qte_max?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    taux_remise_pct?: SortOrder
+  }
+
+  export type PriceListLineAvgOrderByAggregateInput = {
+    qte_min?: SortOrder
+    qte_max?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    taux_remise_pct?: SortOrder
+  }
+
+  export type PriceListLineMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    fiche_tarif_id?: SortOrder
+    article_id?: SortOrder
+    qte_min?: SortOrder
+    qte_max?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    taux_remise_pct?: SortOrder
+  }
+
+  export type PriceListLineMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    fiche_tarif_id?: SortOrder
+    article_id?: SortOrder
+    qte_min?: SortOrder
+    qte_max?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    taux_remise_pct?: SortOrder
+  }
+
+  export type PriceListLineSumOrderByAggregateInput = {
+    qte_min?: SortOrder
+    qte_max?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    taux_remise_pct?: SortOrder
+  }
+
+  export type PenaltyFormulaTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type PenaltyFormulaCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    intitule?: SortOrder
+    expression?: SortOrder
+    taux_fixe_pct?: SortOrder
+    plafond_pct?: SortOrder
+    jours_franchise?: SortOrder
+    modifiable_facture?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PenaltyFormulaAvgOrderByAggregateInput = {
+    taux_fixe_pct?: SortOrder
+    plafond_pct?: SortOrder
+    jours_franchise?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PenaltyFormulaMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    intitule?: SortOrder
+    expression?: SortOrder
+    taux_fixe_pct?: SortOrder
+    plafond_pct?: SortOrder
+    jours_franchise?: SortOrder
+    modifiable_facture?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PenaltyFormulaMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    intitule?: SortOrder
+    expression?: SortOrder
+    taux_fixe_pct?: SortOrder
+    plafond_pct?: SortOrder
+    jours_franchise?: SortOrder
+    modifiable_facture?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type PenaltyFormulaSumOrderByAggregateInput = {
+    taux_fixe_pct?: SortOrder
+    plafond_pct?: SortOrder
+    jours_franchise?: SortOrder
+    version_lock?: SortOrder
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -23913,6 +33475,13 @@ export namespace Prisma {
     connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
   }
 
+  export type CustomerCreateNestedManyWithoutSecteur_zoneInput = {
+    create?: XOR<CustomerCreateWithoutSecteur_zoneInput, CustomerUncheckedCreateWithoutSecteur_zoneInput> | CustomerCreateWithoutSecteur_zoneInput[] | CustomerUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutSecteur_zoneInput | CustomerCreateOrConnectWithoutSecteur_zoneInput[]
+    createMany?: CustomerCreateManySecteur_zoneInputEnvelope
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+  }
+
   export type SectorZoneUncheckedCreateNestedManyWithoutParentInput = {
     create?: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput> | SectorZoneCreateWithoutParentInput[] | SectorZoneUncheckedCreateWithoutParentInput[]
     connectOrCreate?: SectorZoneCreateOrConnectWithoutParentInput | SectorZoneCreateOrConnectWithoutParentInput[]
@@ -23925,6 +33494,13 @@ export namespace Prisma {
     connectOrCreate?: PricingCreateOrConnectWithoutSecteur_zoneInput | PricingCreateOrConnectWithoutSecteur_zoneInput[]
     createMany?: PricingCreateManySecteur_zoneInputEnvelope
     connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+  }
+
+  export type CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput = {
+    create?: XOR<CustomerCreateWithoutSecteur_zoneInput, CustomerUncheckedCreateWithoutSecteur_zoneInput> | CustomerCreateWithoutSecteur_zoneInput[] | CustomerUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutSecteur_zoneInput | CustomerCreateOrConnectWithoutSecteur_zoneInput[]
+    createMany?: CustomerCreateManySecteur_zoneInputEnvelope
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
   }
 
   export type VocabularyUpdateOneRequiredWithoutSectorsNestedInput = {
@@ -23973,6 +33549,20 @@ export namespace Prisma {
     deleteMany?: PricingScalarWhereInput | PricingScalarWhereInput[]
   }
 
+  export type CustomerUpdateManyWithoutSecteur_zoneNestedInput = {
+    create?: XOR<CustomerCreateWithoutSecteur_zoneInput, CustomerUncheckedCreateWithoutSecteur_zoneInput> | CustomerCreateWithoutSecteur_zoneInput[] | CustomerUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutSecteur_zoneInput | CustomerCreateOrConnectWithoutSecteur_zoneInput[]
+    upsert?: CustomerUpsertWithWhereUniqueWithoutSecteur_zoneInput | CustomerUpsertWithWhereUniqueWithoutSecteur_zoneInput[]
+    createMany?: CustomerCreateManySecteur_zoneInputEnvelope
+    set?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    disconnect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    delete?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    update?: CustomerUpdateWithWhereUniqueWithoutSecteur_zoneInput | CustomerUpdateWithWhereUniqueWithoutSecteur_zoneInput[]
+    updateMany?: CustomerUpdateManyWithWhereWithoutSecteur_zoneInput | CustomerUpdateManyWithWhereWithoutSecteur_zoneInput[]
+    deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+  }
+
   export type SectorZoneUncheckedUpdateManyWithoutParentNestedInput = {
     create?: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput> | SectorZoneCreateWithoutParentInput[] | SectorZoneUncheckedCreateWithoutParentInput[]
     connectOrCreate?: SectorZoneCreateOrConnectWithoutParentInput | SectorZoneCreateOrConnectWithoutParentInput[]
@@ -23999,6 +33589,20 @@ export namespace Prisma {
     update?: PricingUpdateWithWhereUniqueWithoutSecteur_zoneInput | PricingUpdateWithWhereUniqueWithoutSecteur_zoneInput[]
     updateMany?: PricingUpdateManyWithWhereWithoutSecteur_zoneInput | PricingUpdateManyWithWhereWithoutSecteur_zoneInput[]
     deleteMany?: PricingScalarWhereInput | PricingScalarWhereInput[]
+  }
+
+  export type CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput = {
+    create?: XOR<CustomerCreateWithoutSecteur_zoneInput, CustomerUncheckedCreateWithoutSecteur_zoneInput> | CustomerCreateWithoutSecteur_zoneInput[] | CustomerUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutSecteur_zoneInput | CustomerCreateOrConnectWithoutSecteur_zoneInput[]
+    upsert?: CustomerUpsertWithWhereUniqueWithoutSecteur_zoneInput | CustomerUpsertWithWhereUniqueWithoutSecteur_zoneInput[]
+    createMany?: CustomerCreateManySecteur_zoneInputEnvelope
+    set?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    disconnect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    delete?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    update?: CustomerUpdateWithWhereUniqueWithoutSecteur_zoneInput | CustomerUpdateWithWhereUniqueWithoutSecteur_zoneInput[]
+    updateMany?: CustomerUpdateManyWithWhereWithoutSecteur_zoneInput | CustomerUpdateManyWithWhereWithoutSecteur_zoneInput[]
+    deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
   }
 
   export type ArticleFamilyCreateNestedManyWithoutTva_defautInput = {
@@ -24356,11 +33960,25 @@ export namespace Prisma {
     connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
   }
 
+  export type PriceListLineCreateNestedManyWithoutArticleInput = {
+    create?: XOR<PriceListLineCreateWithoutArticleInput, PriceListLineUncheckedCreateWithoutArticleInput> | PriceListLineCreateWithoutArticleInput[] | PriceListLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: PriceListLineCreateOrConnectWithoutArticleInput | PriceListLineCreateOrConnectWithoutArticleInput[]
+    createMany?: PriceListLineCreateManyArticleInputEnvelope
+    connect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+  }
+
   export type PricingUncheckedCreateNestedManyWithoutArticleInput = {
     create?: XOR<PricingCreateWithoutArticleInput, PricingUncheckedCreateWithoutArticleInput> | PricingCreateWithoutArticleInput[] | PricingUncheckedCreateWithoutArticleInput[]
     connectOrCreate?: PricingCreateOrConnectWithoutArticleInput | PricingCreateOrConnectWithoutArticleInput[]
     createMany?: PricingCreateManyArticleInputEnvelope
     connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+  }
+
+  export type PriceListLineUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<PriceListLineCreateWithoutArticleInput, PriceListLineUncheckedCreateWithoutArticleInput> | PriceListLineCreateWithoutArticleInput[] | PriceListLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: PriceListLineCreateOrConnectWithoutArticleInput | PriceListLineCreateOrConnectWithoutArticleInput[]
+    createMany?: PriceListLineCreateManyArticleInputEnvelope
+    connect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
   }
 
   export type EnumArticleStatusFieldUpdateOperationsInput = {
@@ -24423,6 +34041,20 @@ export namespace Prisma {
     deleteMany?: PricingScalarWhereInput | PricingScalarWhereInput[]
   }
 
+  export type PriceListLineUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<PriceListLineCreateWithoutArticleInput, PriceListLineUncheckedCreateWithoutArticleInput> | PriceListLineCreateWithoutArticleInput[] | PriceListLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: PriceListLineCreateOrConnectWithoutArticleInput | PriceListLineCreateOrConnectWithoutArticleInput[]
+    upsert?: PriceListLineUpsertWithWhereUniqueWithoutArticleInput | PriceListLineUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: PriceListLineCreateManyArticleInputEnvelope
+    set?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    disconnect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    delete?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    connect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    update?: PriceListLineUpdateWithWhereUniqueWithoutArticleInput | PriceListLineUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: PriceListLineUpdateManyWithWhereWithoutArticleInput | PriceListLineUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: PriceListLineScalarWhereInput | PriceListLineScalarWhereInput[]
+  }
+
   export type PricingUncheckedUpdateManyWithoutArticleNestedInput = {
     create?: XOR<PricingCreateWithoutArticleInput, PricingUncheckedCreateWithoutArticleInput> | PricingCreateWithoutArticleInput[] | PricingUncheckedCreateWithoutArticleInput[]
     connectOrCreate?: PricingCreateOrConnectWithoutArticleInput | PricingCreateOrConnectWithoutArticleInput[]
@@ -24437,6 +34069,20 @@ export namespace Prisma {
     deleteMany?: PricingScalarWhereInput | PricingScalarWhereInput[]
   }
 
+  export type PriceListLineUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<PriceListLineCreateWithoutArticleInput, PriceListLineUncheckedCreateWithoutArticleInput> | PriceListLineCreateWithoutArticleInput[] | PriceListLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: PriceListLineCreateOrConnectWithoutArticleInput | PriceListLineCreateOrConnectWithoutArticleInput[]
+    upsert?: PriceListLineUpsertWithWhereUniqueWithoutArticleInput | PriceListLineUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: PriceListLineCreateManyArticleInputEnvelope
+    set?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    disconnect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    delete?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    connect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    update?: PriceListLineUpdateWithWhereUniqueWithoutArticleInput | PriceListLineUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: PriceListLineUpdateManyWithWhereWithoutArticleInput | PriceListLineUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: PriceListLineScalarWhereInput | PriceListLineScalarWhereInput[]
+  }
+
   export type ArticleServiceCreateNestedOneWithoutPricingsInput = {
     create?: XOR<ArticleServiceCreateWithoutPricingsInput, ArticleServiceUncheckedCreateWithoutPricingsInput>
     connectOrCreate?: ArticleServiceCreateOrConnectWithoutPricingsInput
@@ -24447,6 +34093,12 @@ export namespace Prisma {
     create?: XOR<SectorZoneCreateWithoutPricingsInput, SectorZoneUncheckedCreateWithoutPricingsInput>
     connectOrCreate?: SectorZoneCreateOrConnectWithoutPricingsInput
     connect?: SectorZoneWhereUniqueInput
+  }
+
+  export type CustomerCategoryCreateNestedOneWithoutPricingsInput = {
+    create?: XOR<CustomerCategoryCreateWithoutPricingsInput, CustomerCategoryUncheckedCreateWithoutPricingsInput>
+    connectOrCreate?: CustomerCategoryCreateOrConnectWithoutPricingsInput
+    connect?: CustomerCategoryWhereUniqueInput
   }
 
   export type PricingPeriodCreateNestedManyWithoutTarificationInput = {
@@ -24479,6 +34131,16 @@ export namespace Prisma {
     delete?: SectorZoneWhereInput | boolean
     connect?: SectorZoneWhereUniqueInput
     update?: XOR<XOR<SectorZoneUpdateToOneWithWhereWithoutPricingsInput, SectorZoneUpdateWithoutPricingsInput>, SectorZoneUncheckedUpdateWithoutPricingsInput>
+  }
+
+  export type CustomerCategoryUpdateOneWithoutPricingsNestedInput = {
+    create?: XOR<CustomerCategoryCreateWithoutPricingsInput, CustomerCategoryUncheckedCreateWithoutPricingsInput>
+    connectOrCreate?: CustomerCategoryCreateOrConnectWithoutPricingsInput
+    upsert?: CustomerCategoryUpsertWithoutPricingsInput
+    disconnect?: CustomerCategoryWhereInput | boolean
+    delete?: CustomerCategoryWhereInput | boolean
+    connect?: CustomerCategoryWhereUniqueInput
+    update?: XOR<XOR<CustomerCategoryUpdateToOneWithWhereWithoutPricingsInput, CustomerCategoryUpdateWithoutPricingsInput>, CustomerCategoryUncheckedUpdateWithoutPricingsInput>
   }
 
   export type PricingPeriodUpdateManyWithoutTarificationNestedInput = {
@@ -24541,12 +34203,68 @@ export namespace Prisma {
     update?: XOR<XOR<VatRateUpdateToOneWithWhereWithoutPricing_periodsInput, VatRateUpdateWithoutPricing_periodsInput>, VatRateUncheckedUpdateWithoutPricing_periodsInput>
   }
 
+  export type CustomerCreateNestedManyWithoutModalite_paiementInput = {
+    create?: XOR<CustomerCreateWithoutModalite_paiementInput, CustomerUncheckedCreateWithoutModalite_paiementInput> | CustomerCreateWithoutModalite_paiementInput[] | CustomerUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutModalite_paiementInput | CustomerCreateOrConnectWithoutModalite_paiementInput[]
+    createMany?: CustomerCreateManyModalite_paiementInputEnvelope
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+  }
+
+  export type CustomerUncheckedCreateNestedManyWithoutModalite_paiementInput = {
+    create?: XOR<CustomerCreateWithoutModalite_paiementInput, CustomerUncheckedCreateWithoutModalite_paiementInput> | CustomerCreateWithoutModalite_paiementInput[] | CustomerUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutModalite_paiementInput | CustomerCreateOrConnectWithoutModalite_paiementInput[]
+    createMany?: CustomerCreateManyModalite_paiementInputEnvelope
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+  }
+
   export type EnumPaymentMethodFieldUpdateOperationsInput = {
     set?: $Enums.PaymentMethod
   }
 
   export type EnumDueDateBaseFieldUpdateOperationsInput = {
     set?: $Enums.DueDateBase
+  }
+
+  export type CustomerUpdateManyWithoutModalite_paiementNestedInput = {
+    create?: XOR<CustomerCreateWithoutModalite_paiementInput, CustomerUncheckedCreateWithoutModalite_paiementInput> | CustomerCreateWithoutModalite_paiementInput[] | CustomerUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutModalite_paiementInput | CustomerCreateOrConnectWithoutModalite_paiementInput[]
+    upsert?: CustomerUpsertWithWhereUniqueWithoutModalite_paiementInput | CustomerUpsertWithWhereUniqueWithoutModalite_paiementInput[]
+    createMany?: CustomerCreateManyModalite_paiementInputEnvelope
+    set?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    disconnect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    delete?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    update?: CustomerUpdateWithWhereUniqueWithoutModalite_paiementInput | CustomerUpdateWithWhereUniqueWithoutModalite_paiementInput[]
+    updateMany?: CustomerUpdateManyWithWhereWithoutModalite_paiementInput | CustomerUpdateManyWithWhereWithoutModalite_paiementInput[]
+    deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+  }
+
+  export type CustomerUncheckedUpdateManyWithoutModalite_paiementNestedInput = {
+    create?: XOR<CustomerCreateWithoutModalite_paiementInput, CustomerUncheckedCreateWithoutModalite_paiementInput> | CustomerCreateWithoutModalite_paiementInput[] | CustomerUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutModalite_paiementInput | CustomerCreateOrConnectWithoutModalite_paiementInput[]
+    upsert?: CustomerUpsertWithWhereUniqueWithoutModalite_paiementInput | CustomerUpsertWithWhereUniqueWithoutModalite_paiementInput[]
+    createMany?: CustomerCreateManyModalite_paiementInputEnvelope
+    set?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    disconnect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    delete?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    update?: CustomerUpdateWithWhereUniqueWithoutModalite_paiementInput | CustomerUpdateWithWhereUniqueWithoutModalite_paiementInput[]
+    updateMany?: CustomerUpdateManyWithWhereWithoutModalite_paiementInput | CustomerUpdateManyWithWhereWithoutModalite_paiementInput[]
+    deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+  }
+
+  export type CustomerCategoryCreateNestedManyWithoutScenario_relanceInput = {
+    create?: XOR<CustomerCategoryCreateWithoutScenario_relanceInput, CustomerCategoryUncheckedCreateWithoutScenario_relanceInput> | CustomerCategoryCreateWithoutScenario_relanceInput[] | CustomerCategoryUncheckedCreateWithoutScenario_relanceInput[]
+    connectOrCreate?: CustomerCategoryCreateOrConnectWithoutScenario_relanceInput | CustomerCategoryCreateOrConnectWithoutScenario_relanceInput[]
+    createMany?: CustomerCategoryCreateManyScenario_relanceInputEnvelope
+    connect?: CustomerCategoryWhereUniqueInput | CustomerCategoryWhereUniqueInput[]
+  }
+
+  export type CustomerCategoryUncheckedCreateNestedManyWithoutScenario_relanceInput = {
+    create?: XOR<CustomerCategoryCreateWithoutScenario_relanceInput, CustomerCategoryUncheckedCreateWithoutScenario_relanceInput> | CustomerCategoryCreateWithoutScenario_relanceInput[] | CustomerCategoryUncheckedCreateWithoutScenario_relanceInput[]
+    connectOrCreate?: CustomerCategoryCreateOrConnectWithoutScenario_relanceInput | CustomerCategoryCreateOrConnectWithoutScenario_relanceInput[]
+    createMany?: CustomerCategoryCreateManyScenario_relanceInputEnvelope
+    connect?: CustomerCategoryWhereUniqueInput | CustomerCategoryWhereUniqueInput[]
   }
 
   export type EnumReasonUsageCategoryFieldUpdateOperationsInput = {
@@ -24563,6 +34281,384 @@ export namespace Prisma {
     decrement?: number
     multiply?: number
     divide?: number
+  }
+
+  export type CustomerCategoryUpdateManyWithoutScenario_relanceNestedInput = {
+    create?: XOR<CustomerCategoryCreateWithoutScenario_relanceInput, CustomerCategoryUncheckedCreateWithoutScenario_relanceInput> | CustomerCategoryCreateWithoutScenario_relanceInput[] | CustomerCategoryUncheckedCreateWithoutScenario_relanceInput[]
+    connectOrCreate?: CustomerCategoryCreateOrConnectWithoutScenario_relanceInput | CustomerCategoryCreateOrConnectWithoutScenario_relanceInput[]
+    upsert?: CustomerCategoryUpsertWithWhereUniqueWithoutScenario_relanceInput | CustomerCategoryUpsertWithWhereUniqueWithoutScenario_relanceInput[]
+    createMany?: CustomerCategoryCreateManyScenario_relanceInputEnvelope
+    set?: CustomerCategoryWhereUniqueInput | CustomerCategoryWhereUniqueInput[]
+    disconnect?: CustomerCategoryWhereUniqueInput | CustomerCategoryWhereUniqueInput[]
+    delete?: CustomerCategoryWhereUniqueInput | CustomerCategoryWhereUniqueInput[]
+    connect?: CustomerCategoryWhereUniqueInput | CustomerCategoryWhereUniqueInput[]
+    update?: CustomerCategoryUpdateWithWhereUniqueWithoutScenario_relanceInput | CustomerCategoryUpdateWithWhereUniqueWithoutScenario_relanceInput[]
+    updateMany?: CustomerCategoryUpdateManyWithWhereWithoutScenario_relanceInput | CustomerCategoryUpdateManyWithWhereWithoutScenario_relanceInput[]
+    deleteMany?: CustomerCategoryScalarWhereInput | CustomerCategoryScalarWhereInput[]
+  }
+
+  export type CustomerCategoryUncheckedUpdateManyWithoutScenario_relanceNestedInput = {
+    create?: XOR<CustomerCategoryCreateWithoutScenario_relanceInput, CustomerCategoryUncheckedCreateWithoutScenario_relanceInput> | CustomerCategoryCreateWithoutScenario_relanceInput[] | CustomerCategoryUncheckedCreateWithoutScenario_relanceInput[]
+    connectOrCreate?: CustomerCategoryCreateOrConnectWithoutScenario_relanceInput | CustomerCategoryCreateOrConnectWithoutScenario_relanceInput[]
+    upsert?: CustomerCategoryUpsertWithWhereUniqueWithoutScenario_relanceInput | CustomerCategoryUpsertWithWhereUniqueWithoutScenario_relanceInput[]
+    createMany?: CustomerCategoryCreateManyScenario_relanceInputEnvelope
+    set?: CustomerCategoryWhereUniqueInput | CustomerCategoryWhereUniqueInput[]
+    disconnect?: CustomerCategoryWhereUniqueInput | CustomerCategoryWhereUniqueInput[]
+    delete?: CustomerCategoryWhereUniqueInput | CustomerCategoryWhereUniqueInput[]
+    connect?: CustomerCategoryWhereUniqueInput | CustomerCategoryWhereUniqueInput[]
+    update?: CustomerCategoryUpdateWithWhereUniqueWithoutScenario_relanceInput | CustomerCategoryUpdateWithWhereUniqueWithoutScenario_relanceInput[]
+    updateMany?: CustomerCategoryUpdateManyWithWhereWithoutScenario_relanceInput | CustomerCategoryUpdateManyWithWhereWithoutScenario_relanceInput[]
+    deleteMany?: CustomerCategoryScalarWhereInput | CustomerCategoryScalarWhereInput[]
+  }
+
+  export type ReasonActionCreateNestedOneWithoutCustomer_categoriesInput = {
+    create?: XOR<ReasonActionCreateWithoutCustomer_categoriesInput, ReasonActionUncheckedCreateWithoutCustomer_categoriesInput>
+    connectOrCreate?: ReasonActionCreateOrConnectWithoutCustomer_categoriesInput
+    connect?: ReasonActionWhereUniqueInput
+  }
+
+  export type CustomerCreateNestedManyWithoutCategorie_clientInput = {
+    create?: XOR<CustomerCreateWithoutCategorie_clientInput, CustomerUncheckedCreateWithoutCategorie_clientInput> | CustomerCreateWithoutCategorie_clientInput[] | CustomerUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutCategorie_clientInput | CustomerCreateOrConnectWithoutCategorie_clientInput[]
+    createMany?: CustomerCreateManyCategorie_clientInputEnvelope
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+  }
+
+  export type PricingCreateNestedManyWithoutCategorie_clientInput = {
+    create?: XOR<PricingCreateWithoutCategorie_clientInput, PricingUncheckedCreateWithoutCategorie_clientInput> | PricingCreateWithoutCategorie_clientInput[] | PricingUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutCategorie_clientInput | PricingCreateOrConnectWithoutCategorie_clientInput[]
+    createMany?: PricingCreateManyCategorie_clientInputEnvelope
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+  }
+
+  export type PriceListCreateNestedManyWithoutCategorie_clientInput = {
+    create?: XOR<PriceListCreateWithoutCategorie_clientInput, PriceListUncheckedCreateWithoutCategorie_clientInput> | PriceListCreateWithoutCategorie_clientInput[] | PriceListUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: PriceListCreateOrConnectWithoutCategorie_clientInput | PriceListCreateOrConnectWithoutCategorie_clientInput[]
+    createMany?: PriceListCreateManyCategorie_clientInputEnvelope
+    connect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+  }
+
+  export type CustomerUncheckedCreateNestedManyWithoutCategorie_clientInput = {
+    create?: XOR<CustomerCreateWithoutCategorie_clientInput, CustomerUncheckedCreateWithoutCategorie_clientInput> | CustomerCreateWithoutCategorie_clientInput[] | CustomerUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutCategorie_clientInput | CustomerCreateOrConnectWithoutCategorie_clientInput[]
+    createMany?: CustomerCreateManyCategorie_clientInputEnvelope
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+  }
+
+  export type PricingUncheckedCreateNestedManyWithoutCategorie_clientInput = {
+    create?: XOR<PricingCreateWithoutCategorie_clientInput, PricingUncheckedCreateWithoutCategorie_clientInput> | PricingCreateWithoutCategorie_clientInput[] | PricingUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutCategorie_clientInput | PricingCreateOrConnectWithoutCategorie_clientInput[]
+    createMany?: PricingCreateManyCategorie_clientInputEnvelope
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+  }
+
+  export type PriceListUncheckedCreateNestedManyWithoutCategorie_clientInput = {
+    create?: XOR<PriceListCreateWithoutCategorie_clientInput, PriceListUncheckedCreateWithoutCategorie_clientInput> | PriceListCreateWithoutCategorie_clientInput[] | PriceListUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: PriceListCreateOrConnectWithoutCategorie_clientInput | PriceListCreateOrConnectWithoutCategorie_clientInput[]
+    createMany?: PriceListCreateManyCategorie_clientInputEnvelope
+    connect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+  }
+
+  export type EnumRiskLevelFieldUpdateOperationsInput = {
+    set?: $Enums.RiskLevel
+  }
+
+  export type ReasonActionUpdateOneWithoutCustomer_categoriesNestedInput = {
+    create?: XOR<ReasonActionCreateWithoutCustomer_categoriesInput, ReasonActionUncheckedCreateWithoutCustomer_categoriesInput>
+    connectOrCreate?: ReasonActionCreateOrConnectWithoutCustomer_categoriesInput
+    upsert?: ReasonActionUpsertWithoutCustomer_categoriesInput
+    disconnect?: ReasonActionWhereInput | boolean
+    delete?: ReasonActionWhereInput | boolean
+    connect?: ReasonActionWhereUniqueInput
+    update?: XOR<XOR<ReasonActionUpdateToOneWithWhereWithoutCustomer_categoriesInput, ReasonActionUpdateWithoutCustomer_categoriesInput>, ReasonActionUncheckedUpdateWithoutCustomer_categoriesInput>
+  }
+
+  export type CustomerUpdateManyWithoutCategorie_clientNestedInput = {
+    create?: XOR<CustomerCreateWithoutCategorie_clientInput, CustomerUncheckedCreateWithoutCategorie_clientInput> | CustomerCreateWithoutCategorie_clientInput[] | CustomerUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutCategorie_clientInput | CustomerCreateOrConnectWithoutCategorie_clientInput[]
+    upsert?: CustomerUpsertWithWhereUniqueWithoutCategorie_clientInput | CustomerUpsertWithWhereUniqueWithoutCategorie_clientInput[]
+    createMany?: CustomerCreateManyCategorie_clientInputEnvelope
+    set?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    disconnect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    delete?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    update?: CustomerUpdateWithWhereUniqueWithoutCategorie_clientInput | CustomerUpdateWithWhereUniqueWithoutCategorie_clientInput[]
+    updateMany?: CustomerUpdateManyWithWhereWithoutCategorie_clientInput | CustomerUpdateManyWithWhereWithoutCategorie_clientInput[]
+    deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+  }
+
+  export type PricingUpdateManyWithoutCategorie_clientNestedInput = {
+    create?: XOR<PricingCreateWithoutCategorie_clientInput, PricingUncheckedCreateWithoutCategorie_clientInput> | PricingCreateWithoutCategorie_clientInput[] | PricingUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutCategorie_clientInput | PricingCreateOrConnectWithoutCategorie_clientInput[]
+    upsert?: PricingUpsertWithWhereUniqueWithoutCategorie_clientInput | PricingUpsertWithWhereUniqueWithoutCategorie_clientInput[]
+    createMany?: PricingCreateManyCategorie_clientInputEnvelope
+    set?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    disconnect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    delete?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    update?: PricingUpdateWithWhereUniqueWithoutCategorie_clientInput | PricingUpdateWithWhereUniqueWithoutCategorie_clientInput[]
+    updateMany?: PricingUpdateManyWithWhereWithoutCategorie_clientInput | PricingUpdateManyWithWhereWithoutCategorie_clientInput[]
+    deleteMany?: PricingScalarWhereInput | PricingScalarWhereInput[]
+  }
+
+  export type PriceListUpdateManyWithoutCategorie_clientNestedInput = {
+    create?: XOR<PriceListCreateWithoutCategorie_clientInput, PriceListUncheckedCreateWithoutCategorie_clientInput> | PriceListCreateWithoutCategorie_clientInput[] | PriceListUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: PriceListCreateOrConnectWithoutCategorie_clientInput | PriceListCreateOrConnectWithoutCategorie_clientInput[]
+    upsert?: PriceListUpsertWithWhereUniqueWithoutCategorie_clientInput | PriceListUpsertWithWhereUniqueWithoutCategorie_clientInput[]
+    createMany?: PriceListCreateManyCategorie_clientInputEnvelope
+    set?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    disconnect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    delete?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    connect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    update?: PriceListUpdateWithWhereUniqueWithoutCategorie_clientInput | PriceListUpdateWithWhereUniqueWithoutCategorie_clientInput[]
+    updateMany?: PriceListUpdateManyWithWhereWithoutCategorie_clientInput | PriceListUpdateManyWithWhereWithoutCategorie_clientInput[]
+    deleteMany?: PriceListScalarWhereInput | PriceListScalarWhereInput[]
+  }
+
+  export type CustomerUncheckedUpdateManyWithoutCategorie_clientNestedInput = {
+    create?: XOR<CustomerCreateWithoutCategorie_clientInput, CustomerUncheckedCreateWithoutCategorie_clientInput> | CustomerCreateWithoutCategorie_clientInput[] | CustomerUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: CustomerCreateOrConnectWithoutCategorie_clientInput | CustomerCreateOrConnectWithoutCategorie_clientInput[]
+    upsert?: CustomerUpsertWithWhereUniqueWithoutCategorie_clientInput | CustomerUpsertWithWhereUniqueWithoutCategorie_clientInput[]
+    createMany?: CustomerCreateManyCategorie_clientInputEnvelope
+    set?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    disconnect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    delete?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+    update?: CustomerUpdateWithWhereUniqueWithoutCategorie_clientInput | CustomerUpdateWithWhereUniqueWithoutCategorie_clientInput[]
+    updateMany?: CustomerUpdateManyWithWhereWithoutCategorie_clientInput | CustomerUpdateManyWithWhereWithoutCategorie_clientInput[]
+    deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+  }
+
+  export type PricingUncheckedUpdateManyWithoutCategorie_clientNestedInput = {
+    create?: XOR<PricingCreateWithoutCategorie_clientInput, PricingUncheckedCreateWithoutCategorie_clientInput> | PricingCreateWithoutCategorie_clientInput[] | PricingUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: PricingCreateOrConnectWithoutCategorie_clientInput | PricingCreateOrConnectWithoutCategorie_clientInput[]
+    upsert?: PricingUpsertWithWhereUniqueWithoutCategorie_clientInput | PricingUpsertWithWhereUniqueWithoutCategorie_clientInput[]
+    createMany?: PricingCreateManyCategorie_clientInputEnvelope
+    set?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    disconnect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    delete?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    connect?: PricingWhereUniqueInput | PricingWhereUniqueInput[]
+    update?: PricingUpdateWithWhereUniqueWithoutCategorie_clientInput | PricingUpdateWithWhereUniqueWithoutCategorie_clientInput[]
+    updateMany?: PricingUpdateManyWithWhereWithoutCategorie_clientInput | PricingUpdateManyWithWhereWithoutCategorie_clientInput[]
+    deleteMany?: PricingScalarWhereInput | PricingScalarWhereInput[]
+  }
+
+  export type PriceListUncheckedUpdateManyWithoutCategorie_clientNestedInput = {
+    create?: XOR<PriceListCreateWithoutCategorie_clientInput, PriceListUncheckedCreateWithoutCategorie_clientInput> | PriceListCreateWithoutCategorie_clientInput[] | PriceListUncheckedCreateWithoutCategorie_clientInput[]
+    connectOrCreate?: PriceListCreateOrConnectWithoutCategorie_clientInput | PriceListCreateOrConnectWithoutCategorie_clientInput[]
+    upsert?: PriceListUpsertWithWhereUniqueWithoutCategorie_clientInput | PriceListUpsertWithWhereUniqueWithoutCategorie_clientInput[]
+    createMany?: PriceListCreateManyCategorie_clientInputEnvelope
+    set?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    disconnect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    delete?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    connect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    update?: PriceListUpdateWithWhereUniqueWithoutCategorie_clientInput | PriceListUpdateWithWhereUniqueWithoutCategorie_clientInput[]
+    updateMany?: PriceListUpdateManyWithWhereWithoutCategorie_clientInput | PriceListUpdateManyWithWhereWithoutCategorie_clientInput[]
+    deleteMany?: PriceListScalarWhereInput | PriceListScalarWhereInput[]
+  }
+
+  export type CustomerCategoryCreateNestedOneWithoutCustomersInput = {
+    create?: XOR<CustomerCategoryCreateWithoutCustomersInput, CustomerCategoryUncheckedCreateWithoutCustomersInput>
+    connectOrCreate?: CustomerCategoryCreateOrConnectWithoutCustomersInput
+    connect?: CustomerCategoryWhereUniqueInput
+  }
+
+  export type SectorZoneCreateNestedOneWithoutCustomersInput = {
+    create?: XOR<SectorZoneCreateWithoutCustomersInput, SectorZoneUncheckedCreateWithoutCustomersInput>
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutCustomersInput
+    connect?: SectorZoneWhereUniqueInput
+  }
+
+  export type PaymentTermCreateNestedOneWithoutCustomersInput = {
+    create?: XOR<PaymentTermCreateWithoutCustomersInput, PaymentTermUncheckedCreateWithoutCustomersInput>
+    connectOrCreate?: PaymentTermCreateOrConnectWithoutCustomersInput
+    connect?: PaymentTermWhereUniqueInput
+  }
+
+  export type PriceListCreateNestedManyWithoutClientInput = {
+    create?: XOR<PriceListCreateWithoutClientInput, PriceListUncheckedCreateWithoutClientInput> | PriceListCreateWithoutClientInput[] | PriceListUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: PriceListCreateOrConnectWithoutClientInput | PriceListCreateOrConnectWithoutClientInput[]
+    createMany?: PriceListCreateManyClientInputEnvelope
+    connect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+  }
+
+  export type PriceListUncheckedCreateNestedManyWithoutClientInput = {
+    create?: XOR<PriceListCreateWithoutClientInput, PriceListUncheckedCreateWithoutClientInput> | PriceListCreateWithoutClientInput[] | PriceListUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: PriceListCreateOrConnectWithoutClientInput | PriceListCreateOrConnectWithoutClientInput[]
+    createMany?: PriceListCreateManyClientInputEnvelope
+    connect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+  }
+
+  export type EnumCustomerTypeFieldUpdateOperationsInput = {
+    set?: $Enums.CustomerType
+  }
+
+  export type EnumCustomerStatusFieldUpdateOperationsInput = {
+    set?: $Enums.CustomerStatus
+  }
+
+  export type CustomerCategoryUpdateOneRequiredWithoutCustomersNestedInput = {
+    create?: XOR<CustomerCategoryCreateWithoutCustomersInput, CustomerCategoryUncheckedCreateWithoutCustomersInput>
+    connectOrCreate?: CustomerCategoryCreateOrConnectWithoutCustomersInput
+    upsert?: CustomerCategoryUpsertWithoutCustomersInput
+    connect?: CustomerCategoryWhereUniqueInput
+    update?: XOR<XOR<CustomerCategoryUpdateToOneWithWhereWithoutCustomersInput, CustomerCategoryUpdateWithoutCustomersInput>, CustomerCategoryUncheckedUpdateWithoutCustomersInput>
+  }
+
+  export type SectorZoneUpdateOneRequiredWithoutCustomersNestedInput = {
+    create?: XOR<SectorZoneCreateWithoutCustomersInput, SectorZoneUncheckedCreateWithoutCustomersInput>
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutCustomersInput
+    upsert?: SectorZoneUpsertWithoutCustomersInput
+    connect?: SectorZoneWhereUniqueInput
+    update?: XOR<XOR<SectorZoneUpdateToOneWithWhereWithoutCustomersInput, SectorZoneUpdateWithoutCustomersInput>, SectorZoneUncheckedUpdateWithoutCustomersInput>
+  }
+
+  export type PaymentTermUpdateOneWithoutCustomersNestedInput = {
+    create?: XOR<PaymentTermCreateWithoutCustomersInput, PaymentTermUncheckedCreateWithoutCustomersInput>
+    connectOrCreate?: PaymentTermCreateOrConnectWithoutCustomersInput
+    upsert?: PaymentTermUpsertWithoutCustomersInput
+    disconnect?: PaymentTermWhereInput | boolean
+    delete?: PaymentTermWhereInput | boolean
+    connect?: PaymentTermWhereUniqueInput
+    update?: XOR<XOR<PaymentTermUpdateToOneWithWhereWithoutCustomersInput, PaymentTermUpdateWithoutCustomersInput>, PaymentTermUncheckedUpdateWithoutCustomersInput>
+  }
+
+  export type PriceListUpdateManyWithoutClientNestedInput = {
+    create?: XOR<PriceListCreateWithoutClientInput, PriceListUncheckedCreateWithoutClientInput> | PriceListCreateWithoutClientInput[] | PriceListUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: PriceListCreateOrConnectWithoutClientInput | PriceListCreateOrConnectWithoutClientInput[]
+    upsert?: PriceListUpsertWithWhereUniqueWithoutClientInput | PriceListUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: PriceListCreateManyClientInputEnvelope
+    set?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    disconnect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    delete?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    connect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    update?: PriceListUpdateWithWhereUniqueWithoutClientInput | PriceListUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: PriceListUpdateManyWithWhereWithoutClientInput | PriceListUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: PriceListScalarWhereInput | PriceListScalarWhereInput[]
+  }
+
+  export type PriceListUncheckedUpdateManyWithoutClientNestedInput = {
+    create?: XOR<PriceListCreateWithoutClientInput, PriceListUncheckedCreateWithoutClientInput> | PriceListCreateWithoutClientInput[] | PriceListUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: PriceListCreateOrConnectWithoutClientInput | PriceListCreateOrConnectWithoutClientInput[]
+    upsert?: PriceListUpsertWithWhereUniqueWithoutClientInput | PriceListUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: PriceListCreateManyClientInputEnvelope
+    set?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    disconnect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    delete?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    connect?: PriceListWhereUniqueInput | PriceListWhereUniqueInput[]
+    update?: PriceListUpdateWithWhereUniqueWithoutClientInput | PriceListUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: PriceListUpdateManyWithWhereWithoutClientInput | PriceListUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: PriceListScalarWhereInput | PriceListScalarWhereInput[]
+  }
+
+  export type CustomerCreateNestedOneWithoutPrice_listsInput = {
+    create?: XOR<CustomerCreateWithoutPrice_listsInput, CustomerUncheckedCreateWithoutPrice_listsInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutPrice_listsInput
+    connect?: CustomerWhereUniqueInput
+  }
+
+  export type CustomerCategoryCreateNestedOneWithoutPrice_listsInput = {
+    create?: XOR<CustomerCategoryCreateWithoutPrice_listsInput, CustomerCategoryUncheckedCreateWithoutPrice_listsInput>
+    connectOrCreate?: CustomerCategoryCreateOrConnectWithoutPrice_listsInput
+    connect?: CustomerCategoryWhereUniqueInput
+  }
+
+  export type PriceListLineCreateNestedManyWithoutFiche_tarifInput = {
+    create?: XOR<PriceListLineCreateWithoutFiche_tarifInput, PriceListLineUncheckedCreateWithoutFiche_tarifInput> | PriceListLineCreateWithoutFiche_tarifInput[] | PriceListLineUncheckedCreateWithoutFiche_tarifInput[]
+    connectOrCreate?: PriceListLineCreateOrConnectWithoutFiche_tarifInput | PriceListLineCreateOrConnectWithoutFiche_tarifInput[]
+    createMany?: PriceListLineCreateManyFiche_tarifInputEnvelope
+    connect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+  }
+
+  export type PriceListLineUncheckedCreateNestedManyWithoutFiche_tarifInput = {
+    create?: XOR<PriceListLineCreateWithoutFiche_tarifInput, PriceListLineUncheckedCreateWithoutFiche_tarifInput> | PriceListLineCreateWithoutFiche_tarifInput[] | PriceListLineUncheckedCreateWithoutFiche_tarifInput[]
+    connectOrCreate?: PriceListLineCreateOrConnectWithoutFiche_tarifInput | PriceListLineCreateOrConnectWithoutFiche_tarifInput[]
+    createMany?: PriceListLineCreateManyFiche_tarifInputEnvelope
+    connect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+  }
+
+  export type EnumPriceListScopeFieldUpdateOperationsInput = {
+    set?: $Enums.PriceListScope
+  }
+
+  export type EnumPriceListStatusFieldUpdateOperationsInput = {
+    set?: $Enums.PriceListStatus
+  }
+
+  export type CustomerUpdateOneWithoutPrice_listsNestedInput = {
+    create?: XOR<CustomerCreateWithoutPrice_listsInput, CustomerUncheckedCreateWithoutPrice_listsInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutPrice_listsInput
+    upsert?: CustomerUpsertWithoutPrice_listsInput
+    disconnect?: CustomerWhereInput | boolean
+    delete?: CustomerWhereInput | boolean
+    connect?: CustomerWhereUniqueInput
+    update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutPrice_listsInput, CustomerUpdateWithoutPrice_listsInput>, CustomerUncheckedUpdateWithoutPrice_listsInput>
+  }
+
+  export type CustomerCategoryUpdateOneWithoutPrice_listsNestedInput = {
+    create?: XOR<CustomerCategoryCreateWithoutPrice_listsInput, CustomerCategoryUncheckedCreateWithoutPrice_listsInput>
+    connectOrCreate?: CustomerCategoryCreateOrConnectWithoutPrice_listsInput
+    upsert?: CustomerCategoryUpsertWithoutPrice_listsInput
+    disconnect?: CustomerCategoryWhereInput | boolean
+    delete?: CustomerCategoryWhereInput | boolean
+    connect?: CustomerCategoryWhereUniqueInput
+    update?: XOR<XOR<CustomerCategoryUpdateToOneWithWhereWithoutPrice_listsInput, CustomerCategoryUpdateWithoutPrice_listsInput>, CustomerCategoryUncheckedUpdateWithoutPrice_listsInput>
+  }
+
+  export type PriceListLineUpdateManyWithoutFiche_tarifNestedInput = {
+    create?: XOR<PriceListLineCreateWithoutFiche_tarifInput, PriceListLineUncheckedCreateWithoutFiche_tarifInput> | PriceListLineCreateWithoutFiche_tarifInput[] | PriceListLineUncheckedCreateWithoutFiche_tarifInput[]
+    connectOrCreate?: PriceListLineCreateOrConnectWithoutFiche_tarifInput | PriceListLineCreateOrConnectWithoutFiche_tarifInput[]
+    upsert?: PriceListLineUpsertWithWhereUniqueWithoutFiche_tarifInput | PriceListLineUpsertWithWhereUniqueWithoutFiche_tarifInput[]
+    createMany?: PriceListLineCreateManyFiche_tarifInputEnvelope
+    set?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    disconnect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    delete?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    connect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    update?: PriceListLineUpdateWithWhereUniqueWithoutFiche_tarifInput | PriceListLineUpdateWithWhereUniqueWithoutFiche_tarifInput[]
+    updateMany?: PriceListLineUpdateManyWithWhereWithoutFiche_tarifInput | PriceListLineUpdateManyWithWhereWithoutFiche_tarifInput[]
+    deleteMany?: PriceListLineScalarWhereInput | PriceListLineScalarWhereInput[]
+  }
+
+  export type PriceListLineUncheckedUpdateManyWithoutFiche_tarifNestedInput = {
+    create?: XOR<PriceListLineCreateWithoutFiche_tarifInput, PriceListLineUncheckedCreateWithoutFiche_tarifInput> | PriceListLineCreateWithoutFiche_tarifInput[] | PriceListLineUncheckedCreateWithoutFiche_tarifInput[]
+    connectOrCreate?: PriceListLineCreateOrConnectWithoutFiche_tarifInput | PriceListLineCreateOrConnectWithoutFiche_tarifInput[]
+    upsert?: PriceListLineUpsertWithWhereUniqueWithoutFiche_tarifInput | PriceListLineUpsertWithWhereUniqueWithoutFiche_tarifInput[]
+    createMany?: PriceListLineCreateManyFiche_tarifInputEnvelope
+    set?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    disconnect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    delete?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    connect?: PriceListLineWhereUniqueInput | PriceListLineWhereUniqueInput[]
+    update?: PriceListLineUpdateWithWhereUniqueWithoutFiche_tarifInput | PriceListLineUpdateWithWhereUniqueWithoutFiche_tarifInput[]
+    updateMany?: PriceListLineUpdateManyWithWhereWithoutFiche_tarifInput | PriceListLineUpdateManyWithWhereWithoutFiche_tarifInput[]
+    deleteMany?: PriceListLineScalarWhereInput | PriceListLineScalarWhereInput[]
+  }
+
+  export type PriceListCreateNestedOneWithoutLignesInput = {
+    create?: XOR<PriceListCreateWithoutLignesInput, PriceListUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: PriceListCreateOrConnectWithoutLignesInput
+    connect?: PriceListWhereUniqueInput
+  }
+
+  export type ArticleServiceCreateNestedOneWithoutPrice_list_linesInput = {
+    create?: XOR<ArticleServiceCreateWithoutPrice_list_linesInput, ArticleServiceUncheckedCreateWithoutPrice_list_linesInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutPrice_list_linesInput
+    connect?: ArticleServiceWhereUniqueInput
+  }
+
+  export type PriceListUpdateOneRequiredWithoutLignesNestedInput = {
+    create?: XOR<PriceListCreateWithoutLignesInput, PriceListUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: PriceListCreateOrConnectWithoutLignesInput
+    upsert?: PriceListUpsertWithoutLignesInput
+    connect?: PriceListWhereUniqueInput
+    update?: XOR<XOR<PriceListUpdateToOneWithWhereWithoutLignesInput, PriceListUpdateWithoutLignesInput>, PriceListUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type ArticleServiceUpdateOneRequiredWithoutPrice_list_linesNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutPrice_list_linesInput, ArticleServiceUncheckedCreateWithoutPrice_list_linesInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutPrice_list_linesInput
+    upsert?: ArticleServiceUpsertWithoutPrice_list_linesInput
+    connect?: ArticleServiceWhereUniqueInput
+    update?: XOR<XOR<ArticleServiceUpdateToOneWithWhereWithoutPrice_list_linesInput, ArticleServiceUpdateWithoutPrice_list_linesInput>, ArticleServiceUncheckedUpdateWithoutPrice_list_linesInput>
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -25012,6 +35108,91 @@ export namespace Prisma {
     not?: NestedFloatNullableFilter<$PrismaModel> | number | null
   }
 
+  export type NestedEnumRiskLevelFilter<$PrismaModel = never> = {
+    equals?: $Enums.RiskLevel | EnumRiskLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.RiskLevel[] | ListEnumRiskLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RiskLevel[] | ListEnumRiskLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumRiskLevelFilter<$PrismaModel> | $Enums.RiskLevel
+  }
+
+  export type NestedEnumRiskLevelWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RiskLevel | EnumRiskLevelFieldRefInput<$PrismaModel>
+    in?: $Enums.RiskLevel[] | ListEnumRiskLevelFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RiskLevel[] | ListEnumRiskLevelFieldRefInput<$PrismaModel>
+    not?: NestedEnumRiskLevelWithAggregatesFilter<$PrismaModel> | $Enums.RiskLevel
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRiskLevelFilter<$PrismaModel>
+    _max?: NestedEnumRiskLevelFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCustomerTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.CustomerType | EnumCustomerTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CustomerType[] | ListEnumCustomerTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CustomerType[] | ListEnumCustomerTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCustomerTypeFilter<$PrismaModel> | $Enums.CustomerType
+  }
+
+  export type NestedEnumCustomerStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.CustomerStatus | EnumCustomerStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CustomerStatus[] | ListEnumCustomerStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CustomerStatus[] | ListEnumCustomerStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCustomerStatusFilter<$PrismaModel> | $Enums.CustomerStatus
+  }
+
+  export type NestedEnumCustomerTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CustomerType | EnumCustomerTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.CustomerType[] | ListEnumCustomerTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CustomerType[] | ListEnumCustomerTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumCustomerTypeWithAggregatesFilter<$PrismaModel> | $Enums.CustomerType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCustomerTypeFilter<$PrismaModel>
+    _max?: NestedEnumCustomerTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumCustomerStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.CustomerStatus | EnumCustomerStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.CustomerStatus[] | ListEnumCustomerStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.CustomerStatus[] | ListEnumCustomerStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumCustomerStatusWithAggregatesFilter<$PrismaModel> | $Enums.CustomerStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumCustomerStatusFilter<$PrismaModel>
+    _max?: NestedEnumCustomerStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPriceListScopeFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceListScope | EnumPriceListScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.PriceListScope[] | ListEnumPriceListScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PriceListScope[] | ListEnumPriceListScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPriceListScopeFilter<$PrismaModel> | $Enums.PriceListScope
+  }
+
+  export type NestedEnumPriceListStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceListStatus | EnumPriceListStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PriceListStatus[] | ListEnumPriceListStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PriceListStatus[] | ListEnumPriceListStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPriceListStatusFilter<$PrismaModel> | $Enums.PriceListStatus
+  }
+
+  export type NestedEnumPriceListScopeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceListScope | EnumPriceListScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.PriceListScope[] | ListEnumPriceListScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PriceListScope[] | ListEnumPriceListScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumPriceListScopeWithAggregatesFilter<$PrismaModel> | $Enums.PriceListScope
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPriceListScopeFilter<$PrismaModel>
+    _max?: NestedEnumPriceListScopeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumPriceListStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.PriceListStatus | EnumPriceListStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.PriceListStatus[] | ListEnumPriceListStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.PriceListStatus[] | ListEnumPriceListStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumPriceListStatusWithAggregatesFilter<$PrismaModel> | $Enums.PriceListStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumPriceListStatusFilter<$PrismaModel>
+    _max?: NestedEnumPriceListStatusFilter<$PrismaModel>
+  }
+
   export type VocabularyCreateWithoutVocabulary_typeInput = {
     id?: string
     tenant_id: string
@@ -25206,6 +35387,7 @@ export namespace Prisma {
     parent?: SectorZoneCreateNestedOneWithoutChildrenInput
     children?: SectorZoneCreateNestedManyWithoutParentInput
     pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
+    customers?: CustomerCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutType_entiteInput = {
@@ -25226,6 +35408,7 @@ export namespace Prisma {
     version_lock?: number
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
     pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutType_entiteInput = {
@@ -25306,6 +35489,7 @@ export namespace Prisma {
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutType_articleInput = {
@@ -25328,6 +35512,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutType_articleInput = {
@@ -25360,6 +35545,7 @@ export namespace Prisma {
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutUniteInput = {
@@ -25382,6 +35568,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutUniteInput = {
@@ -25414,6 +35601,7 @@ export namespace Prisma {
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutType_entite_indexationInput = {
@@ -25436,6 +35624,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutType_entite_indexationInput = {
@@ -25956,6 +36145,7 @@ export namespace Prisma {
     type_entite: VocabularyCreateNestedOneWithoutSectorsInput
     parent?: SectorZoneCreateNestedOneWithoutChildrenInput
     pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
+    customers?: CustomerCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutChildrenInput = {
@@ -25976,6 +36166,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutChildrenInput = {
@@ -26001,6 +36192,7 @@ export namespace Prisma {
     type_entite: VocabularyCreateNestedOneWithoutSectorsInput
     children?: SectorZoneCreateNestedManyWithoutParentInput
     pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
+    customers?: CustomerCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutParentInput = {
@@ -26021,6 +36213,7 @@ export namespace Prisma {
     version_lock?: number
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
     pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutParentInput = {
@@ -26036,7 +36229,6 @@ export namespace Prisma {
   export type PricingCreateWithoutSecteur_zoneInput = {
     id?: string
     tenant_id: string
-    categorie_client_id?: string | null
     statut?: $Enums.ActiveStatus
     created_at?: Date | string
     created_by: string
@@ -26044,6 +36236,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     article: ArticleServiceCreateNestedOneWithoutPricingsInput
+    categorie_client?: CustomerCategoryCreateNestedOneWithoutPricingsInput
     periods?: PricingPeriodCreateNestedManyWithoutTarificationInput
   }
 
@@ -26068,6 +36261,82 @@ export namespace Prisma {
 
   export type PricingCreateManySecteur_zoneInputEnvelope = {
     data: PricingCreateManySecteur_zoneInput | PricingCreateManySecteur_zoneInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CustomerCreateWithoutSecteur_zoneInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    niveau_risque: $Enums.RiskLevel
+    commercial_user_id: string
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    categorie_client: CustomerCategoryCreateNestedOneWithoutCustomersInput
+    modalite_paiement?: PaymentTermCreateNestedOneWithoutCustomersInput
+    price_lists?: PriceListCreateNestedManyWithoutClientInput
+  }
+
+  export type CustomerUncheckedCreateWithoutSecteur_zoneInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    categorie_client_id: string
+    niveau_risque: $Enums.RiskLevel
+    commercial_user_id: string
+    modalite_paiement_id?: string | null
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    price_lists?: PriceListUncheckedCreateNestedManyWithoutClientInput
+  }
+
+  export type CustomerCreateOrConnectWithoutSecteur_zoneInput = {
+    where: CustomerWhereUniqueInput
+    create: XOR<CustomerCreateWithoutSecteur_zoneInput, CustomerUncheckedCreateWithoutSecteur_zoneInput>
+  }
+
+  export type CustomerCreateManySecteur_zoneInputEnvelope = {
+    data: CustomerCreateManySecteur_zoneInput | CustomerCreateManySecteur_zoneInput[]
     skipDuplicates?: boolean
   }
 
@@ -26155,6 +36424,7 @@ export namespace Prisma {
     type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
     parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
     pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
+    customers?: CustomerUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutChildrenInput = {
@@ -26175,6 +36445,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUpsertWithWhereUniqueWithoutParentInput = {
@@ -26224,6 +36495,58 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"Pricing"> | Date | string
     updated_by?: UuidFilter<"Pricing"> | string
     version_lock?: IntFilter<"Pricing"> | number
+  }
+
+  export type CustomerUpsertWithWhereUniqueWithoutSecteur_zoneInput = {
+    where: CustomerWhereUniqueInput
+    update: XOR<CustomerUpdateWithoutSecteur_zoneInput, CustomerUncheckedUpdateWithoutSecteur_zoneInput>
+    create: XOR<CustomerCreateWithoutSecteur_zoneInput, CustomerUncheckedCreateWithoutSecteur_zoneInput>
+  }
+
+  export type CustomerUpdateWithWhereUniqueWithoutSecteur_zoneInput = {
+    where: CustomerWhereUniqueInput
+    data: XOR<CustomerUpdateWithoutSecteur_zoneInput, CustomerUncheckedUpdateWithoutSecteur_zoneInput>
+  }
+
+  export type CustomerUpdateManyWithWhereWithoutSecteur_zoneInput = {
+    where: CustomerScalarWhereInput
+    data: XOR<CustomerUpdateManyMutationInput, CustomerUncheckedUpdateManyWithoutSecteur_zoneInput>
+  }
+
+  export type CustomerScalarWhereInput = {
+    AND?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+    OR?: CustomerScalarWhereInput[]
+    NOT?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+    id?: UuidFilter<"Customer"> | string
+    tenant_id?: UuidFilter<"Customer"> | string
+    code_client?: StringFilter<"Customer"> | string
+    raison_sociale?: StringFilter<"Customer"> | string
+    type_client?: EnumCustomerTypeFilter<"Customer"> | $Enums.CustomerType
+    matricule_fiscal?: StringFilter<"Customer"> | string
+    registre_rne?: StringNullableFilter<"Customer"> | string | null
+    email_facturation?: StringFilter<"Customer"> | string
+    telephone?: StringFilter<"Customer"> | string
+    adresse?: StringFilter<"Customer"> | string
+    categorie_client_id?: UuidFilter<"Customer"> | string
+    niveau_risque?: EnumRiskLevelFilter<"Customer"> | $Enums.RiskLevel
+    secteur_zone_id?: UuidFilter<"Customer"> | string
+    commercial_user_id?: UuidFilter<"Customer"> | string
+    modalite_paiement_id?: UuidNullableFilter<"Customer"> | string | null
+    encours_autorise_tnd?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFilter<"Customer"> | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFilter<"Customer"> | boolean
+    fodec_exempt?: BoolFilter<"Customer"> | boolean
+    stamp_duty_exempt?: BoolFilter<"Customer"> | boolean
+    vat_suspension_cert_number?: StringNullableFilter<"Customer"> | string | null
+    vat_suspension_po_ref?: StringNullableFilter<"Customer"> | string | null
+    vat_suspension_valid_from?: DateTimeNullableFilter<"Customer"> | Date | string | null
+    vat_suspension_valid_until?: DateTimeNullableFilter<"Customer"> | Date | string | null
+    statut?: EnumCustomerStatusFilter<"Customer"> | $Enums.CustomerStatus
+    created_at?: DateTimeFilter<"Customer"> | Date | string
+    created_by?: UuidFilter<"Customer"> | string
+    updated_at?: DateTimeFilter<"Customer"> | Date | string
+    updated_by?: UuidFilter<"Customer"> | string
+    version_lock?: IntFilter<"Customer"> | number
   }
 
   export type ArticleFamilyCreateWithoutTva_defautInput = {
@@ -26518,6 +36841,7 @@ export namespace Prisma {
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutFamilleInput = {
@@ -26540,6 +36864,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutFamilleInput = {
@@ -26862,6 +37187,7 @@ export namespace Prisma {
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutSous_familleInput = {
@@ -26884,6 +37210,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutSous_familleInput = {
@@ -27266,7 +37593,6 @@ export namespace Prisma {
   export type PricingCreateWithoutArticleInput = {
     id?: string
     tenant_id: string
-    categorie_client_id?: string | null
     statut?: $Enums.ActiveStatus
     created_at?: Date | string
     created_by: string
@@ -27274,6 +37600,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     secteur_zone?: SectorZoneCreateNestedOneWithoutPricingsInput
+    categorie_client?: CustomerCategoryCreateNestedOneWithoutPricingsInput
     periods?: PricingPeriodCreateNestedManyWithoutTarificationInput
   }
 
@@ -27298,6 +37625,36 @@ export namespace Prisma {
 
   export type PricingCreateManyArticleInputEnvelope = {
     data: PricingCreateManyArticleInput | PricingCreateManyArticleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PriceListLineCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    qte_min?: Decimal | DecimalJsLike | number | string
+    qte_max?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    fiche_tarif: PriceListCreateNestedOneWithoutLignesInput
+  }
+
+  export type PriceListLineUncheckedCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    fiche_tarif_id: string
+    qte_min?: Decimal | DecimalJsLike | number | string
+    qte_max?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type PriceListLineCreateOrConnectWithoutArticleInput = {
+    where: PriceListLineWhereUniqueInput
+    create: XOR<PriceListLineCreateWithoutArticleInput, PriceListLineUncheckedCreateWithoutArticleInput>
+  }
+
+  export type PriceListLineCreateManyArticleInputEnvelope = {
+    data: PriceListLineCreateManyArticleInput | PriceListLineCreateManyArticleInput[]
     skipDuplicates?: boolean
   }
 
@@ -27582,6 +37939,36 @@ export namespace Prisma {
     data: XOR<PricingUpdateManyMutationInput, PricingUncheckedUpdateManyWithoutArticleInput>
   }
 
+  export type PriceListLineUpsertWithWhereUniqueWithoutArticleInput = {
+    where: PriceListLineWhereUniqueInput
+    update: XOR<PriceListLineUpdateWithoutArticleInput, PriceListLineUncheckedUpdateWithoutArticleInput>
+    create: XOR<PriceListLineCreateWithoutArticleInput, PriceListLineUncheckedCreateWithoutArticleInput>
+  }
+
+  export type PriceListLineUpdateWithWhereUniqueWithoutArticleInput = {
+    where: PriceListLineWhereUniqueInput
+    data: XOR<PriceListLineUpdateWithoutArticleInput, PriceListLineUncheckedUpdateWithoutArticleInput>
+  }
+
+  export type PriceListLineUpdateManyWithWhereWithoutArticleInput = {
+    where: PriceListLineScalarWhereInput
+    data: XOR<PriceListLineUpdateManyMutationInput, PriceListLineUncheckedUpdateManyWithoutArticleInput>
+  }
+
+  export type PriceListLineScalarWhereInput = {
+    AND?: PriceListLineScalarWhereInput | PriceListLineScalarWhereInput[]
+    OR?: PriceListLineScalarWhereInput[]
+    NOT?: PriceListLineScalarWhereInput | PriceListLineScalarWhereInput[]
+    id?: UuidFilter<"PriceListLine"> | string
+    tenant_id?: UuidFilter<"PriceListLine"> | string
+    fiche_tarif_id?: UuidFilter<"PriceListLine"> | string
+    article_id?: UuidFilter<"PriceListLine"> | string
+    qte_min?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFilter<"PriceListLine"> | Decimal | DecimalJsLike | number | string
+  }
+
   export type ArticleServiceCreateWithoutPricingsInput = {
     id?: string
     tenant_id: string
@@ -27602,6 +37989,7 @@ export namespace Prisma {
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutPricingsInput = {
@@ -27624,6 +38012,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutPricingsInput = {
@@ -27649,6 +38038,7 @@ export namespace Prisma {
     type_entite: VocabularyCreateNestedOneWithoutSectorsInput
     parent?: SectorZoneCreateNestedOneWithoutChildrenInput
     children?: SectorZoneCreateNestedManyWithoutParentInput
+    customers?: CustomerCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutPricingsInput = {
@@ -27669,11 +38059,61 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutPricingsInput = {
     where: SectorZoneWhereUniqueInput
     create: XOR<SectorZoneCreateWithoutPricingsInput, SectorZoneUncheckedCreateWithoutPricingsInput>
+  }
+
+  export type CustomerCategoryCreateWithoutPricingsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    scenario_relance?: ReasonActionCreateNestedOneWithoutCustomer_categoriesInput
+    customers?: CustomerCreateNestedManyWithoutCategorie_clientInput
+    price_lists?: PriceListCreateNestedManyWithoutCategorie_clientInput
+  }
+
+  export type CustomerCategoryUncheckedCreateWithoutPricingsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    scenario_relance_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    customers?: CustomerUncheckedCreateNestedManyWithoutCategorie_clientInput
+    price_lists?: PriceListUncheckedCreateNestedManyWithoutCategorie_clientInput
+  }
+
+  export type CustomerCategoryCreateOrConnectWithoutPricingsInput = {
+    where: CustomerCategoryWhereUniqueInput
+    create: XOR<CustomerCategoryCreateWithoutPricingsInput, CustomerCategoryUncheckedCreateWithoutPricingsInput>
   }
 
   export type PricingPeriodCreateWithoutTarificationInput = {
@@ -27745,6 +38185,7 @@ export namespace Prisma {
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutPricingsInput = {
@@ -27767,6 +38208,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type SectorZoneUpsertWithoutPricingsInput = {
@@ -27798,6 +38240,7 @@ export namespace Prisma {
     type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
     parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
     children?: SectorZoneUpdateManyWithoutParentNestedInput
+    customers?: CustomerUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutPricingsInput = {
@@ -27818,6 +38261,62 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+  }
+
+  export type CustomerCategoryUpsertWithoutPricingsInput = {
+    update: XOR<CustomerCategoryUpdateWithoutPricingsInput, CustomerCategoryUncheckedUpdateWithoutPricingsInput>
+    create: XOR<CustomerCategoryCreateWithoutPricingsInput, CustomerCategoryUncheckedCreateWithoutPricingsInput>
+    where?: CustomerCategoryWhereInput
+  }
+
+  export type CustomerCategoryUpdateToOneWithWhereWithoutPricingsInput = {
+    where?: CustomerCategoryWhereInput
+    data: XOR<CustomerCategoryUpdateWithoutPricingsInput, CustomerCategoryUncheckedUpdateWithoutPricingsInput>
+  }
+
+  export type CustomerCategoryUpdateWithoutPricingsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    scenario_relance?: ReasonActionUpdateOneWithoutCustomer_categoriesNestedInput
+    customers?: CustomerUpdateManyWithoutCategorie_clientNestedInput
+    price_lists?: PriceListUpdateManyWithoutCategorie_clientNestedInput
+  }
+
+  export type CustomerCategoryUncheckedUpdateWithoutPricingsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    scenario_relance_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    customers?: CustomerUncheckedUpdateManyWithoutCategorie_clientNestedInput
+    price_lists?: PriceListUncheckedUpdateManyWithoutCategorie_clientNestedInput
   }
 
   export type PricingPeriodUpsertWithWhereUniqueWithoutTarificationInput = {
@@ -27839,7 +38338,6 @@ export namespace Prisma {
   export type PricingCreateWithoutPeriodsInput = {
     id?: string
     tenant_id: string
-    categorie_client_id?: string | null
     statut?: $Enums.ActiveStatus
     created_at?: Date | string
     created_by: string
@@ -27848,6 +38346,7 @@ export namespace Prisma {
     version_lock?: number
     article: ArticleServiceCreateNestedOneWithoutPricingsInput
     secteur_zone?: SectorZoneCreateNestedOneWithoutPricingsInput
+    categorie_client?: CustomerCategoryCreateNestedOneWithoutPricingsInput
   }
 
   export type PricingUncheckedCreateWithoutPeriodsInput = {
@@ -27920,7 +38419,6 @@ export namespace Prisma {
   export type PricingUpdateWithoutPeriodsInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
-    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -27929,6 +38427,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     article?: ArticleServiceUpdateOneRequiredWithoutPricingsNestedInput
     secteur_zone?: SectorZoneUpdateOneWithoutPricingsNestedInput
+    categorie_client?: CustomerCategoryUpdateOneWithoutPricingsNestedInput
   }
 
   export type PricingUncheckedUpdateWithoutPeriodsInput = {
@@ -27986,6 +38485,1390 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     families?: ArticleFamilyUncheckedUpdateManyWithoutTva_defautNestedInput
+  }
+
+  export type CustomerCreateWithoutModalite_paiementInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    niveau_risque: $Enums.RiskLevel
+    commercial_user_id: string
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    categorie_client: CustomerCategoryCreateNestedOneWithoutCustomersInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutCustomersInput
+    price_lists?: PriceListCreateNestedManyWithoutClientInput
+  }
+
+  export type CustomerUncheckedCreateWithoutModalite_paiementInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    categorie_client_id: string
+    niveau_risque: $Enums.RiskLevel
+    secteur_zone_id: string
+    commercial_user_id: string
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    price_lists?: PriceListUncheckedCreateNestedManyWithoutClientInput
+  }
+
+  export type CustomerCreateOrConnectWithoutModalite_paiementInput = {
+    where: CustomerWhereUniqueInput
+    create: XOR<CustomerCreateWithoutModalite_paiementInput, CustomerUncheckedCreateWithoutModalite_paiementInput>
+  }
+
+  export type CustomerCreateManyModalite_paiementInputEnvelope = {
+    data: CustomerCreateManyModalite_paiementInput | CustomerCreateManyModalite_paiementInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CustomerUpsertWithWhereUniqueWithoutModalite_paiementInput = {
+    where: CustomerWhereUniqueInput
+    update: XOR<CustomerUpdateWithoutModalite_paiementInput, CustomerUncheckedUpdateWithoutModalite_paiementInput>
+    create: XOR<CustomerCreateWithoutModalite_paiementInput, CustomerUncheckedCreateWithoutModalite_paiementInput>
+  }
+
+  export type CustomerUpdateWithWhereUniqueWithoutModalite_paiementInput = {
+    where: CustomerWhereUniqueInput
+    data: XOR<CustomerUpdateWithoutModalite_paiementInput, CustomerUncheckedUpdateWithoutModalite_paiementInput>
+  }
+
+  export type CustomerUpdateManyWithWhereWithoutModalite_paiementInput = {
+    where: CustomerScalarWhereInput
+    data: XOR<CustomerUpdateManyMutationInput, CustomerUncheckedUpdateManyWithoutModalite_paiementInput>
+  }
+
+  export type CustomerCategoryCreateWithoutScenario_relanceInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    customers?: CustomerCreateNestedManyWithoutCategorie_clientInput
+    pricings?: PricingCreateNestedManyWithoutCategorie_clientInput
+    price_lists?: PriceListCreateNestedManyWithoutCategorie_clientInput
+  }
+
+  export type CustomerCategoryUncheckedCreateWithoutScenario_relanceInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    customers?: CustomerUncheckedCreateNestedManyWithoutCategorie_clientInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutCategorie_clientInput
+    price_lists?: PriceListUncheckedCreateNestedManyWithoutCategorie_clientInput
+  }
+
+  export type CustomerCategoryCreateOrConnectWithoutScenario_relanceInput = {
+    where: CustomerCategoryWhereUniqueInput
+    create: XOR<CustomerCategoryCreateWithoutScenario_relanceInput, CustomerCategoryUncheckedCreateWithoutScenario_relanceInput>
+  }
+
+  export type CustomerCategoryCreateManyScenario_relanceInputEnvelope = {
+    data: CustomerCategoryCreateManyScenario_relanceInput | CustomerCategoryCreateManyScenario_relanceInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CustomerCategoryUpsertWithWhereUniqueWithoutScenario_relanceInput = {
+    where: CustomerCategoryWhereUniqueInput
+    update: XOR<CustomerCategoryUpdateWithoutScenario_relanceInput, CustomerCategoryUncheckedUpdateWithoutScenario_relanceInput>
+    create: XOR<CustomerCategoryCreateWithoutScenario_relanceInput, CustomerCategoryUncheckedCreateWithoutScenario_relanceInput>
+  }
+
+  export type CustomerCategoryUpdateWithWhereUniqueWithoutScenario_relanceInput = {
+    where: CustomerCategoryWhereUniqueInput
+    data: XOR<CustomerCategoryUpdateWithoutScenario_relanceInput, CustomerCategoryUncheckedUpdateWithoutScenario_relanceInput>
+  }
+
+  export type CustomerCategoryUpdateManyWithWhereWithoutScenario_relanceInput = {
+    where: CustomerCategoryScalarWhereInput
+    data: XOR<CustomerCategoryUpdateManyMutationInput, CustomerCategoryUncheckedUpdateManyWithoutScenario_relanceInput>
+  }
+
+  export type CustomerCategoryScalarWhereInput = {
+    AND?: CustomerCategoryScalarWhereInput | CustomerCategoryScalarWhereInput[]
+    OR?: CustomerCategoryScalarWhereInput[]
+    NOT?: CustomerCategoryScalarWhereInput | CustomerCategoryScalarWhereInput[]
+    id?: UuidFilter<"CustomerCategory"> | string
+    tenant_id?: UuidFilter<"CustomerCategory"> | string
+    code?: StringFilter<"CustomerCategory"> | string
+    libelle_fr?: StringFilter<"CustomerCategory"> | string
+    libelle_ar?: StringNullableFilter<"CustomerCategory"> | string | null
+    niveau_risque?: EnumRiskLevelFilter<"CustomerCategory"> | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFilter<"CustomerCategory"> | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: DecimalNullableFilter<"CustomerCategory"> | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFilter<"CustomerCategory"> | number
+    blocage_auto_impaye?: BoolFilter<"CustomerCategory"> | boolean
+    scenario_relance_id?: UuidNullableFilter<"CustomerCategory"> | string | null
+    statut?: EnumActiveStatusFilter<"CustomerCategory"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"CustomerCategory"> | Date | string
+    created_by?: UuidFilter<"CustomerCategory"> | string
+    updated_at?: DateTimeFilter<"CustomerCategory"> | Date | string
+    updated_by?: UuidFilter<"CustomerCategory"> | string
+    version_lock?: IntFilter<"CustomerCategory"> | number
+  }
+
+  export type ReasonActionCreateWithoutCustomer_categoriesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    categorie_usage: $Enums.ReasonUsageCategory
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_declenchement?: $Enums.TriggerMode
+    delai_apres_echeance_j?: number | null
+    ordre_escalade?: number | null
+    modele_message_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ReasonActionUncheckedCreateWithoutCustomer_categoriesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    categorie_usage: $Enums.ReasonUsageCategory
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_declenchement?: $Enums.TriggerMode
+    delai_apres_echeance_j?: number | null
+    ordre_escalade?: number | null
+    modele_message_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ReasonActionCreateOrConnectWithoutCustomer_categoriesInput = {
+    where: ReasonActionWhereUniqueInput
+    create: XOR<ReasonActionCreateWithoutCustomer_categoriesInput, ReasonActionUncheckedCreateWithoutCustomer_categoriesInput>
+  }
+
+  export type CustomerCreateWithoutCategorie_clientInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    niveau_risque: $Enums.RiskLevel
+    commercial_user_id: string
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    secteur_zone: SectorZoneCreateNestedOneWithoutCustomersInput
+    modalite_paiement?: PaymentTermCreateNestedOneWithoutCustomersInput
+    price_lists?: PriceListCreateNestedManyWithoutClientInput
+  }
+
+  export type CustomerUncheckedCreateWithoutCategorie_clientInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    niveau_risque: $Enums.RiskLevel
+    secteur_zone_id: string
+    commercial_user_id: string
+    modalite_paiement_id?: string | null
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    price_lists?: PriceListUncheckedCreateNestedManyWithoutClientInput
+  }
+
+  export type CustomerCreateOrConnectWithoutCategorie_clientInput = {
+    where: CustomerWhereUniqueInput
+    create: XOR<CustomerCreateWithoutCategorie_clientInput, CustomerUncheckedCreateWithoutCategorie_clientInput>
+  }
+
+  export type CustomerCreateManyCategorie_clientInputEnvelope = {
+    data: CustomerCreateManyCategorie_clientInput | CustomerCreateManyCategorie_clientInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PricingCreateWithoutCategorie_clientInput = {
+    id?: string
+    tenant_id: string
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    article: ArticleServiceCreateNestedOneWithoutPricingsInput
+    secteur_zone?: SectorZoneCreateNestedOneWithoutPricingsInput
+    periods?: PricingPeriodCreateNestedManyWithoutTarificationInput
+  }
+
+  export type PricingUncheckedCreateWithoutCategorie_clientInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    secteur_zone_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    periods?: PricingPeriodUncheckedCreateNestedManyWithoutTarificationInput
+  }
+
+  export type PricingCreateOrConnectWithoutCategorie_clientInput = {
+    where: PricingWhereUniqueInput
+    create: XOR<PricingCreateWithoutCategorie_clientInput, PricingUncheckedCreateWithoutCategorie_clientInput>
+  }
+
+  export type PricingCreateManyCategorie_clientInputEnvelope = {
+    data: PricingCreateManyCategorie_clientInput | PricingCreateManyCategorie_clientInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PriceListCreateWithoutCategorie_clientInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    devis_origine_id?: string | null
+    devise?: string
+    date_debut: Date | string
+    date_fin: Date | string
+    statut?: $Enums.PriceListStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    client?: CustomerCreateNestedOneWithoutPrice_listsInput
+    lignes?: PriceListLineCreateNestedManyWithoutFiche_tarifInput
+  }
+
+  export type PriceListUncheckedCreateWithoutCategorie_clientInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    client_id?: string | null
+    devis_origine_id?: string | null
+    devise?: string
+    date_debut: Date | string
+    date_fin: Date | string
+    statut?: $Enums.PriceListStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: PriceListLineUncheckedCreateNestedManyWithoutFiche_tarifInput
+  }
+
+  export type PriceListCreateOrConnectWithoutCategorie_clientInput = {
+    where: PriceListWhereUniqueInput
+    create: XOR<PriceListCreateWithoutCategorie_clientInput, PriceListUncheckedCreateWithoutCategorie_clientInput>
+  }
+
+  export type PriceListCreateManyCategorie_clientInputEnvelope = {
+    data: PriceListCreateManyCategorie_clientInput | PriceListCreateManyCategorie_clientInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ReasonActionUpsertWithoutCustomer_categoriesInput = {
+    update: XOR<ReasonActionUpdateWithoutCustomer_categoriesInput, ReasonActionUncheckedUpdateWithoutCustomer_categoriesInput>
+    create: XOR<ReasonActionCreateWithoutCustomer_categoriesInput, ReasonActionUncheckedCreateWithoutCustomer_categoriesInput>
+    where?: ReasonActionWhereInput
+  }
+
+  export type ReasonActionUpdateToOneWithWhereWithoutCustomer_categoriesInput = {
+    where?: ReasonActionWhereInput
+    data: XOR<ReasonActionUpdateWithoutCustomer_categoriesInput, ReasonActionUncheckedUpdateWithoutCustomer_categoriesInput>
+  }
+
+  export type ReasonActionUpdateWithoutCustomer_categoriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    categorie_usage?: EnumReasonUsageCategoryFieldUpdateOperationsInput | $Enums.ReasonUsageCategory
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_declenchement?: EnumTriggerModeFieldUpdateOperationsInput | $Enums.TriggerMode
+    delai_apres_echeance_j?: NullableIntFieldUpdateOperationsInput | number | null
+    ordre_escalade?: NullableIntFieldUpdateOperationsInput | number | null
+    modele_message_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ReasonActionUncheckedUpdateWithoutCustomer_categoriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    categorie_usage?: EnumReasonUsageCategoryFieldUpdateOperationsInput | $Enums.ReasonUsageCategory
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_declenchement?: EnumTriggerModeFieldUpdateOperationsInput | $Enums.TriggerMode
+    delai_apres_echeance_j?: NullableIntFieldUpdateOperationsInput | number | null
+    ordre_escalade?: NullableIntFieldUpdateOperationsInput | number | null
+    modele_message_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CustomerUpsertWithWhereUniqueWithoutCategorie_clientInput = {
+    where: CustomerWhereUniqueInput
+    update: XOR<CustomerUpdateWithoutCategorie_clientInput, CustomerUncheckedUpdateWithoutCategorie_clientInput>
+    create: XOR<CustomerCreateWithoutCategorie_clientInput, CustomerUncheckedCreateWithoutCategorie_clientInput>
+  }
+
+  export type CustomerUpdateWithWhereUniqueWithoutCategorie_clientInput = {
+    where: CustomerWhereUniqueInput
+    data: XOR<CustomerUpdateWithoutCategorie_clientInput, CustomerUncheckedUpdateWithoutCategorie_clientInput>
+  }
+
+  export type CustomerUpdateManyWithWhereWithoutCategorie_clientInput = {
+    where: CustomerScalarWhereInput
+    data: XOR<CustomerUpdateManyMutationInput, CustomerUncheckedUpdateManyWithoutCategorie_clientInput>
+  }
+
+  export type PricingUpsertWithWhereUniqueWithoutCategorie_clientInput = {
+    where: PricingWhereUniqueInput
+    update: XOR<PricingUpdateWithoutCategorie_clientInput, PricingUncheckedUpdateWithoutCategorie_clientInput>
+    create: XOR<PricingCreateWithoutCategorie_clientInput, PricingUncheckedCreateWithoutCategorie_clientInput>
+  }
+
+  export type PricingUpdateWithWhereUniqueWithoutCategorie_clientInput = {
+    where: PricingWhereUniqueInput
+    data: XOR<PricingUpdateWithoutCategorie_clientInput, PricingUncheckedUpdateWithoutCategorie_clientInput>
+  }
+
+  export type PricingUpdateManyWithWhereWithoutCategorie_clientInput = {
+    where: PricingScalarWhereInput
+    data: XOR<PricingUpdateManyMutationInput, PricingUncheckedUpdateManyWithoutCategorie_clientInput>
+  }
+
+  export type PriceListUpsertWithWhereUniqueWithoutCategorie_clientInput = {
+    where: PriceListWhereUniqueInput
+    update: XOR<PriceListUpdateWithoutCategorie_clientInput, PriceListUncheckedUpdateWithoutCategorie_clientInput>
+    create: XOR<PriceListCreateWithoutCategorie_clientInput, PriceListUncheckedCreateWithoutCategorie_clientInput>
+  }
+
+  export type PriceListUpdateWithWhereUniqueWithoutCategorie_clientInput = {
+    where: PriceListWhereUniqueInput
+    data: XOR<PriceListUpdateWithoutCategorie_clientInput, PriceListUncheckedUpdateWithoutCategorie_clientInput>
+  }
+
+  export type PriceListUpdateManyWithWhereWithoutCategorie_clientInput = {
+    where: PriceListScalarWhereInput
+    data: XOR<PriceListUpdateManyMutationInput, PriceListUncheckedUpdateManyWithoutCategorie_clientInput>
+  }
+
+  export type PriceListScalarWhereInput = {
+    AND?: PriceListScalarWhereInput | PriceListScalarWhereInput[]
+    OR?: PriceListScalarWhereInput[]
+    NOT?: PriceListScalarWhereInput | PriceListScalarWhereInput[]
+    id?: UuidFilter<"PriceList"> | string
+    tenant_id?: UuidFilter<"PriceList"> | string
+    code?: StringFilter<"PriceList"> | string
+    intitule?: StringFilter<"PriceList"> | string
+    portee?: EnumPriceListScopeFilter<"PriceList"> | $Enums.PriceListScope
+    client_id?: UuidNullableFilter<"PriceList"> | string | null
+    categorie_client_id?: UuidNullableFilter<"PriceList"> | string | null
+    devis_origine_id?: UuidNullableFilter<"PriceList"> | string | null
+    devise?: StringFilter<"PriceList"> | string
+    date_debut?: DateTimeFilter<"PriceList"> | Date | string
+    date_fin?: DateTimeFilter<"PriceList"> | Date | string
+    statut?: EnumPriceListStatusFilter<"PriceList"> | $Enums.PriceListStatus
+    created_at?: DateTimeFilter<"PriceList"> | Date | string
+    created_by?: UuidFilter<"PriceList"> | string
+    updated_at?: DateTimeFilter<"PriceList"> | Date | string
+    updated_by?: UuidFilter<"PriceList"> | string
+    version_lock?: IntFilter<"PriceList"> | number
+  }
+
+  export type CustomerCategoryCreateWithoutCustomersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    scenario_relance?: ReasonActionCreateNestedOneWithoutCustomer_categoriesInput
+    pricings?: PricingCreateNestedManyWithoutCategorie_clientInput
+    price_lists?: PriceListCreateNestedManyWithoutCategorie_clientInput
+  }
+
+  export type CustomerCategoryUncheckedCreateWithoutCustomersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    scenario_relance_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    pricings?: PricingUncheckedCreateNestedManyWithoutCategorie_clientInput
+    price_lists?: PriceListUncheckedCreateNestedManyWithoutCategorie_clientInput
+  }
+
+  export type CustomerCategoryCreateOrConnectWithoutCustomersInput = {
+    where: CustomerCategoryWhereUniqueInput
+    create: XOR<CustomerCategoryCreateWithoutCustomersInput, CustomerCategoryUncheckedCreateWithoutCustomersInput>
+  }
+
+  export type SectorZoneCreateWithoutCustomersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    type_entite: VocabularyCreateNestedOneWithoutSectorsInput
+    parent?: SectorZoneCreateNestedOneWithoutChildrenInput
+    children?: SectorZoneCreateNestedManyWithoutParentInput
+    pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
+  }
+
+  export type SectorZoneUncheckedCreateWithoutCustomersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    type_entite_id: string
+    parent_id?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
+  }
+
+  export type SectorZoneCreateOrConnectWithoutCustomersInput = {
+    where: SectorZoneWhereUniqueInput
+    create: XOR<SectorZoneCreateWithoutCustomersInput, SectorZoneUncheckedCreateWithoutCustomersInput>
+  }
+
+  export type PaymentTermCreateWithoutCustomersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_reglement: $Enums.PaymentMethod
+    base_calcul_echeance: $Enums.DueDateBase
+    nb_jours: number
+    fin_de_mois?: boolean
+    nb_echeances: number
+    tranches_json: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: Decimal | DecimalJsLike | number | string
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PaymentTermUncheckedCreateWithoutCustomersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_reglement: $Enums.PaymentMethod
+    base_calcul_echeance: $Enums.DueDateBase
+    nb_jours: number
+    fin_de_mois?: boolean
+    nb_echeances: number
+    tranches_json: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: Decimal | DecimalJsLike | number | string
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PaymentTermCreateOrConnectWithoutCustomersInput = {
+    where: PaymentTermWhereUniqueInput
+    create: XOR<PaymentTermCreateWithoutCustomersInput, PaymentTermUncheckedCreateWithoutCustomersInput>
+  }
+
+  export type PriceListCreateWithoutClientInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    devis_origine_id?: string | null
+    devise?: string
+    date_debut: Date | string
+    date_fin: Date | string
+    statut?: $Enums.PriceListStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    categorie_client?: CustomerCategoryCreateNestedOneWithoutPrice_listsInput
+    lignes?: PriceListLineCreateNestedManyWithoutFiche_tarifInput
+  }
+
+  export type PriceListUncheckedCreateWithoutClientInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    categorie_client_id?: string | null
+    devis_origine_id?: string | null
+    devise?: string
+    date_debut: Date | string
+    date_fin: Date | string
+    statut?: $Enums.PriceListStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: PriceListLineUncheckedCreateNestedManyWithoutFiche_tarifInput
+  }
+
+  export type PriceListCreateOrConnectWithoutClientInput = {
+    where: PriceListWhereUniqueInput
+    create: XOR<PriceListCreateWithoutClientInput, PriceListUncheckedCreateWithoutClientInput>
+  }
+
+  export type PriceListCreateManyClientInputEnvelope = {
+    data: PriceListCreateManyClientInput | PriceListCreateManyClientInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CustomerCategoryUpsertWithoutCustomersInput = {
+    update: XOR<CustomerCategoryUpdateWithoutCustomersInput, CustomerCategoryUncheckedUpdateWithoutCustomersInput>
+    create: XOR<CustomerCategoryCreateWithoutCustomersInput, CustomerCategoryUncheckedCreateWithoutCustomersInput>
+    where?: CustomerCategoryWhereInput
+  }
+
+  export type CustomerCategoryUpdateToOneWithWhereWithoutCustomersInput = {
+    where?: CustomerCategoryWhereInput
+    data: XOR<CustomerCategoryUpdateWithoutCustomersInput, CustomerCategoryUncheckedUpdateWithoutCustomersInput>
+  }
+
+  export type CustomerCategoryUpdateWithoutCustomersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    scenario_relance?: ReasonActionUpdateOneWithoutCustomer_categoriesNestedInput
+    pricings?: PricingUpdateManyWithoutCategorie_clientNestedInput
+    price_lists?: PriceListUpdateManyWithoutCategorie_clientNestedInput
+  }
+
+  export type CustomerCategoryUncheckedUpdateWithoutCustomersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    scenario_relance_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    pricings?: PricingUncheckedUpdateManyWithoutCategorie_clientNestedInput
+    price_lists?: PriceListUncheckedUpdateManyWithoutCategorie_clientNestedInput
+  }
+
+  export type SectorZoneUpsertWithoutCustomersInput = {
+    update: XOR<SectorZoneUpdateWithoutCustomersInput, SectorZoneUncheckedUpdateWithoutCustomersInput>
+    create: XOR<SectorZoneCreateWithoutCustomersInput, SectorZoneUncheckedCreateWithoutCustomersInput>
+    where?: SectorZoneWhereInput
+  }
+
+  export type SectorZoneUpdateToOneWithWhereWithoutCustomersInput = {
+    where?: SectorZoneWhereInput
+    data: XOR<SectorZoneUpdateWithoutCustomersInput, SectorZoneUncheckedUpdateWithoutCustomersInput>
+  }
+
+  export type SectorZoneUpdateWithoutCustomersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
+    parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
+    children?: SectorZoneUpdateManyWithoutParentNestedInput
+    pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
+  }
+
+  export type SectorZoneUncheckedUpdateWithoutCustomersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    type_entite_id?: StringFieldUpdateOperationsInput | string
+    parent_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+  }
+
+  export type PaymentTermUpsertWithoutCustomersInput = {
+    update: XOR<PaymentTermUpdateWithoutCustomersInput, PaymentTermUncheckedUpdateWithoutCustomersInput>
+    create: XOR<PaymentTermCreateWithoutCustomersInput, PaymentTermUncheckedCreateWithoutCustomersInput>
+    where?: PaymentTermWhereInput
+  }
+
+  export type PaymentTermUpdateToOneWithWhereWithoutCustomersInput = {
+    where?: PaymentTermWhereInput
+    data: XOR<PaymentTermUpdateWithoutCustomersInput, PaymentTermUncheckedUpdateWithoutCustomersInput>
+  }
+
+  export type PaymentTermUpdateWithoutCustomersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFieldUpdateOperationsInput | $Enums.DueDateBase
+    nb_jours?: IntFieldUpdateOperationsInput | number
+    fin_de_mois?: BoolFieldUpdateOperationsInput | boolean
+    nb_echeances?: IntFieldUpdateOperationsInput | number
+    tranches_json?: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PaymentTermUncheckedUpdateWithoutCustomersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFieldUpdateOperationsInput | $Enums.DueDateBase
+    nb_jours?: IntFieldUpdateOperationsInput | number
+    fin_de_mois?: BoolFieldUpdateOperationsInput | boolean
+    nb_echeances?: IntFieldUpdateOperationsInput | number
+    tranches_json?: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PriceListUpsertWithWhereUniqueWithoutClientInput = {
+    where: PriceListWhereUniqueInput
+    update: XOR<PriceListUpdateWithoutClientInput, PriceListUncheckedUpdateWithoutClientInput>
+    create: XOR<PriceListCreateWithoutClientInput, PriceListUncheckedCreateWithoutClientInput>
+  }
+
+  export type PriceListUpdateWithWhereUniqueWithoutClientInput = {
+    where: PriceListWhereUniqueInput
+    data: XOR<PriceListUpdateWithoutClientInput, PriceListUncheckedUpdateWithoutClientInput>
+  }
+
+  export type PriceListUpdateManyWithWhereWithoutClientInput = {
+    where: PriceListScalarWhereInput
+    data: XOR<PriceListUpdateManyMutationInput, PriceListUncheckedUpdateManyWithoutClientInput>
+  }
+
+  export type CustomerCreateWithoutPrice_listsInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    niveau_risque: $Enums.RiskLevel
+    commercial_user_id: string
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    categorie_client: CustomerCategoryCreateNestedOneWithoutCustomersInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutCustomersInput
+    modalite_paiement?: PaymentTermCreateNestedOneWithoutCustomersInput
+  }
+
+  export type CustomerUncheckedCreateWithoutPrice_listsInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    categorie_client_id: string
+    niveau_risque: $Enums.RiskLevel
+    secteur_zone_id: string
+    commercial_user_id: string
+    modalite_paiement_id?: string | null
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type CustomerCreateOrConnectWithoutPrice_listsInput = {
+    where: CustomerWhereUniqueInput
+    create: XOR<CustomerCreateWithoutPrice_listsInput, CustomerUncheckedCreateWithoutPrice_listsInput>
+  }
+
+  export type CustomerCategoryCreateWithoutPrice_listsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    scenario_relance?: ReasonActionCreateNestedOneWithoutCustomer_categoriesInput
+    customers?: CustomerCreateNestedManyWithoutCategorie_clientInput
+    pricings?: PricingCreateNestedManyWithoutCategorie_clientInput
+  }
+
+  export type CustomerCategoryUncheckedCreateWithoutPrice_listsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    scenario_relance_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    customers?: CustomerUncheckedCreateNestedManyWithoutCategorie_clientInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutCategorie_clientInput
+  }
+
+  export type CustomerCategoryCreateOrConnectWithoutPrice_listsInput = {
+    where: CustomerCategoryWhereUniqueInput
+    create: XOR<CustomerCategoryCreateWithoutPrice_listsInput, CustomerCategoryUncheckedCreateWithoutPrice_listsInput>
+  }
+
+  export type PriceListLineCreateWithoutFiche_tarifInput = {
+    id?: string
+    tenant_id: string
+    qte_min?: Decimal | DecimalJsLike | number | string
+    qte_max?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    article: ArticleServiceCreateNestedOneWithoutPrice_list_linesInput
+  }
+
+  export type PriceListLineUncheckedCreateWithoutFiche_tarifInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    qte_min?: Decimal | DecimalJsLike | number | string
+    qte_max?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type PriceListLineCreateOrConnectWithoutFiche_tarifInput = {
+    where: PriceListLineWhereUniqueInput
+    create: XOR<PriceListLineCreateWithoutFiche_tarifInput, PriceListLineUncheckedCreateWithoutFiche_tarifInput>
+  }
+
+  export type PriceListLineCreateManyFiche_tarifInputEnvelope = {
+    data: PriceListLineCreateManyFiche_tarifInput | PriceListLineCreateManyFiche_tarifInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CustomerUpsertWithoutPrice_listsInput = {
+    update: XOR<CustomerUpdateWithoutPrice_listsInput, CustomerUncheckedUpdateWithoutPrice_listsInput>
+    create: XOR<CustomerCreateWithoutPrice_listsInput, CustomerUncheckedCreateWithoutPrice_listsInput>
+    where?: CustomerWhereInput
+  }
+
+  export type CustomerUpdateToOneWithWhereWithoutPrice_listsInput = {
+    where?: CustomerWhereInput
+    data: XOR<CustomerUpdateWithoutPrice_listsInput, CustomerUncheckedUpdateWithoutPrice_listsInput>
+  }
+
+  export type CustomerUpdateWithoutPrice_listsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    categorie_client?: CustomerCategoryUpdateOneRequiredWithoutCustomersNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutCustomersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneWithoutCustomersNestedInput
+  }
+
+  export type CustomerUncheckedUpdateWithoutPrice_listsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: NullableStringFieldUpdateOperationsInput | string | null
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CustomerCategoryUpsertWithoutPrice_listsInput = {
+    update: XOR<CustomerCategoryUpdateWithoutPrice_listsInput, CustomerCategoryUncheckedUpdateWithoutPrice_listsInput>
+    create: XOR<CustomerCategoryCreateWithoutPrice_listsInput, CustomerCategoryUncheckedCreateWithoutPrice_listsInput>
+    where?: CustomerCategoryWhereInput
+  }
+
+  export type CustomerCategoryUpdateToOneWithWhereWithoutPrice_listsInput = {
+    where?: CustomerCategoryWhereInput
+    data: XOR<CustomerCategoryUpdateWithoutPrice_listsInput, CustomerCategoryUncheckedUpdateWithoutPrice_listsInput>
+  }
+
+  export type CustomerCategoryUpdateWithoutPrice_listsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    scenario_relance?: ReasonActionUpdateOneWithoutCustomer_categoriesNestedInput
+    customers?: CustomerUpdateManyWithoutCategorie_clientNestedInput
+    pricings?: PricingUpdateManyWithoutCategorie_clientNestedInput
+  }
+
+  export type CustomerCategoryUncheckedUpdateWithoutPrice_listsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    scenario_relance_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    customers?: CustomerUncheckedUpdateManyWithoutCategorie_clientNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutCategorie_clientNestedInput
+  }
+
+  export type PriceListLineUpsertWithWhereUniqueWithoutFiche_tarifInput = {
+    where: PriceListLineWhereUniqueInput
+    update: XOR<PriceListLineUpdateWithoutFiche_tarifInput, PriceListLineUncheckedUpdateWithoutFiche_tarifInput>
+    create: XOR<PriceListLineCreateWithoutFiche_tarifInput, PriceListLineUncheckedCreateWithoutFiche_tarifInput>
+  }
+
+  export type PriceListLineUpdateWithWhereUniqueWithoutFiche_tarifInput = {
+    where: PriceListLineWhereUniqueInput
+    data: XOR<PriceListLineUpdateWithoutFiche_tarifInput, PriceListLineUncheckedUpdateWithoutFiche_tarifInput>
+  }
+
+  export type PriceListLineUpdateManyWithWhereWithoutFiche_tarifInput = {
+    where: PriceListLineScalarWhereInput
+    data: XOR<PriceListLineUpdateManyMutationInput, PriceListLineUncheckedUpdateManyWithoutFiche_tarifInput>
+  }
+
+  export type PriceListCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    devis_origine_id?: string | null
+    devise?: string
+    date_debut: Date | string
+    date_fin: Date | string
+    statut?: $Enums.PriceListStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    client?: CustomerCreateNestedOneWithoutPrice_listsInput
+    categorie_client?: CustomerCategoryCreateNestedOneWithoutPrice_listsInput
+  }
+
+  export type PriceListUncheckedCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    client_id?: string | null
+    categorie_client_id?: string | null
+    devis_origine_id?: string | null
+    devise?: string
+    date_debut: Date | string
+    date_fin: Date | string
+    statut?: $Enums.PriceListStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PriceListCreateOrConnectWithoutLignesInput = {
+    where: PriceListWhereUniqueInput
+    create: XOR<PriceListCreateWithoutLignesInput, PriceListUncheckedCreateWithoutLignesInput>
+  }
+
+  export type ArticleServiceCreateWithoutPrice_list_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutPrice_list_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutPrice_list_linesInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutPrice_list_linesInput, ArticleServiceUncheckedCreateWithoutPrice_list_linesInput>
+  }
+
+  export type PriceListUpsertWithoutLignesInput = {
+    update: XOR<PriceListUpdateWithoutLignesInput, PriceListUncheckedUpdateWithoutLignesInput>
+    create: XOR<PriceListCreateWithoutLignesInput, PriceListUncheckedCreateWithoutLignesInput>
+    where?: PriceListWhereInput
+  }
+
+  export type PriceListUpdateToOneWithWhereWithoutLignesInput = {
+    where?: PriceListWhereInput
+    data: XOR<PriceListUpdateWithoutLignesInput, PriceListUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type PriceListUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    client?: CustomerUpdateOneWithoutPrice_listsNestedInput
+    categorie_client?: CustomerCategoryUpdateOneWithoutPrice_listsNestedInput
+  }
+
+  export type PriceListUncheckedUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUpsertWithoutPrice_list_linesInput = {
+    update: XOR<ArticleServiceUpdateWithoutPrice_list_linesInput, ArticleServiceUncheckedUpdateWithoutPrice_list_linesInput>
+    create: XOR<ArticleServiceCreateWithoutPrice_list_linesInput, ArticleServiceUncheckedCreateWithoutPrice_list_linesInput>
+    where?: ArticleServiceWhereInput
+  }
+
+  export type ArticleServiceUpdateToOneWithWhereWithoutPrice_list_linesInput = {
+    where?: ArticleServiceWhereInput
+    data: XOR<ArticleServiceUpdateWithoutPrice_list_linesInput, ArticleServiceUncheckedUpdateWithoutPrice_list_linesInput>
+  }
+
+  export type ArticleServiceUpdateWithoutPrice_list_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutPrice_list_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VocabularyCreateManyVocabulary_typeInput = {
@@ -28242,6 +40125,7 @@ export namespace Prisma {
     parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
     children?: SectorZoneUpdateManyWithoutParentNestedInput
     pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
+    customers?: CustomerUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutType_entiteInput = {
@@ -28262,6 +40146,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateManyWithoutType_entiteInput = {
@@ -28357,6 +40242,7 @@ export namespace Prisma {
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutType_articleInput = {
@@ -28379,6 +40265,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutType_articleInput = {
@@ -28422,6 +40309,7 @@ export namespace Prisma {
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutUniteInput = {
@@ -28444,6 +40332,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutUniteInput = {
@@ -28487,6 +40376,7 @@ export namespace Prisma {
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutType_entite_indexationInput = {
@@ -28509,6 +40399,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationInput = {
@@ -28563,6 +40454,38 @@ export namespace Prisma {
     version_lock?: number
   }
 
+  export type CustomerCreateManySecteur_zoneInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    categorie_client_id: string
+    niveau_risque: $Enums.RiskLevel
+    commercial_user_id: string
+    modalite_paiement_id?: string | null
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
   export type SectorZoneUpdateWithoutParentInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
@@ -28581,6 +40504,7 @@ export namespace Prisma {
     type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
     children?: SectorZoneUpdateManyWithoutParentNestedInput
     pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
+    customers?: CustomerUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutParentInput = {
@@ -28601,6 +40525,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateManyWithoutParentInput = {
@@ -28624,7 +40549,6 @@ export namespace Prisma {
   export type PricingUpdateWithoutSecteur_zoneInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
-    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -28632,6 +40556,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     article?: ArticleServiceUpdateOneRequiredWithoutPricingsNestedInput
+    categorie_client?: CustomerCategoryUpdateOneWithoutPricingsNestedInput
     periods?: PricingPeriodUpdateManyWithoutTarificationNestedInput
   }
 
@@ -28655,6 +40580,104 @@ export namespace Prisma {
     article_id?: StringFieldUpdateOperationsInput | string
     categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CustomerUpdateWithoutSecteur_zoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    categorie_client?: CustomerCategoryUpdateOneRequiredWithoutCustomersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneWithoutCustomersNestedInput
+    price_lists?: PriceListUpdateManyWithoutClientNestedInput
+  }
+
+  export type CustomerUncheckedUpdateWithoutSecteur_zoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: NullableStringFieldUpdateOperationsInput | string | null
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    price_lists?: PriceListUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type CustomerUncheckedUpdateManyWithoutSecteur_zoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: NullableStringFieldUpdateOperationsInput | string | null
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -28907,6 +40930,7 @@ export namespace Prisma {
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutFamilleInput = {
@@ -28929,6 +40953,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutFamilleInput = {
@@ -29069,6 +41094,7 @@ export namespace Prisma {
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutSous_familleInput = {
@@ -29091,6 +41117,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutSous_familleInput = {
@@ -29127,10 +41154,19 @@ export namespace Prisma {
     version_lock?: number
   }
 
+  export type PriceListLineCreateManyArticleInput = {
+    id?: string
+    tenant_id: string
+    fiche_tarif_id: string
+    qte_min?: Decimal | DecimalJsLike | number | string
+    qte_max?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+  }
+
   export type PricingUpdateWithoutArticleInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
-    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
     statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -29138,6 +41174,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     secteur_zone?: SectorZoneUpdateOneWithoutPricingsNestedInput
+    categorie_client?: CustomerCategoryUpdateOneWithoutPricingsNestedInput
     periods?: PricingPeriodUpdateManyWithoutTarificationNestedInput
   }
 
@@ -29166,6 +41203,36 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PriceListLineUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    qte_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    fiche_tarif?: PriceListUpdateOneRequiredWithoutLignesNestedInput
+  }
+
+  export type PriceListLineUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    fiche_tarif_id?: StringFieldUpdateOperationsInput | string
+    qte_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type PriceListLineUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    fiche_tarif_id?: StringFieldUpdateOperationsInput | string
+    qte_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
   export type PricingPeriodCreateManyTarificationInput = {
@@ -29222,6 +41289,598 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CustomerCreateManyModalite_paiementInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    categorie_client_id: string
+    niveau_risque: $Enums.RiskLevel
+    secteur_zone_id: string
+    commercial_user_id: string
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type CustomerUpdateWithoutModalite_paiementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    categorie_client?: CustomerCategoryUpdateOneRequiredWithoutCustomersNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutCustomersNestedInput
+    price_lists?: PriceListUpdateManyWithoutClientNestedInput
+  }
+
+  export type CustomerUncheckedUpdateWithoutModalite_paiementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    price_lists?: PriceListUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type CustomerUncheckedUpdateManyWithoutModalite_paiementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CustomerCategoryCreateManyScenario_relanceInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    niveau_risque?: $Enums.RiskLevel
+    encours_defaut_tnd?: Decimal | DecimalJsLike | number | string
+    remise_max_pct?: Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: number
+    blocage_auto_impaye?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type CustomerCategoryUpdateWithoutScenario_relanceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    customers?: CustomerUpdateManyWithoutCategorie_clientNestedInput
+    pricings?: PricingUpdateManyWithoutCategorie_clientNestedInput
+    price_lists?: PriceListUpdateManyWithoutCategorie_clientNestedInput
+  }
+
+  export type CustomerCategoryUncheckedUpdateWithoutScenario_relanceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    customers?: CustomerUncheckedUpdateManyWithoutCategorie_clientNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutCategorie_clientNestedInput
+    price_lists?: PriceListUncheckedUpdateManyWithoutCategorie_clientNestedInput
+  }
+
+  export type CustomerCategoryUncheckedUpdateManyWithoutScenario_relanceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    encours_defaut_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_max_pct?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    delai_alerte_contentieux_j?: IntFieldUpdateOperationsInput | number
+    blocage_auto_impaye?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CustomerCreateManyCategorie_clientInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    niveau_risque: $Enums.RiskLevel
+    secteur_zone_id: string
+    commercial_user_id: string
+    modalite_paiement_id?: string | null
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PricingCreateManyCategorie_clientInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    secteur_zone_id?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PriceListCreateManyCategorie_clientInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    client_id?: string | null
+    devis_origine_id?: string | null
+    devise?: string
+    date_debut: Date | string
+    date_fin: Date | string
+    statut?: $Enums.PriceListStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type CustomerUpdateWithoutCategorie_clientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutCustomersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneWithoutCustomersNestedInput
+    price_lists?: PriceListUpdateManyWithoutClientNestedInput
+  }
+
+  export type CustomerUncheckedUpdateWithoutCategorie_clientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: NullableStringFieldUpdateOperationsInput | string | null
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    price_lists?: PriceListUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type CustomerUncheckedUpdateManyWithoutCategorie_clientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: NullableStringFieldUpdateOperationsInput | string | null
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PricingUpdateWithoutCategorie_clientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    article?: ArticleServiceUpdateOneRequiredWithoutPricingsNestedInput
+    secteur_zone?: SectorZoneUpdateOneWithoutPricingsNestedInput
+    periods?: PricingPeriodUpdateManyWithoutTarificationNestedInput
+  }
+
+  export type PricingUncheckedUpdateWithoutCategorie_clientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    periods?: PricingPeriodUncheckedUpdateManyWithoutTarificationNestedInput
+  }
+
+  export type PricingUncheckedUpdateManyWithoutCategorie_clientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PriceListUpdateWithoutCategorie_clientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    client?: CustomerUpdateOneWithoutPrice_listsNestedInput
+    lignes?: PriceListLineUpdateManyWithoutFiche_tarifNestedInput
+  }
+
+  export type PriceListUncheckedUpdateWithoutCategorie_clientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: PriceListLineUncheckedUpdateManyWithoutFiche_tarifNestedInput
+  }
+
+  export type PriceListUncheckedUpdateManyWithoutCategorie_clientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PriceListCreateManyClientInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    portee: $Enums.PriceListScope
+    categorie_client_id?: string | null
+    devis_origine_id?: string | null
+    devise?: string
+    date_debut: Date | string
+    date_fin: Date | string
+    statut?: $Enums.PriceListStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PriceListUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    categorie_client?: CustomerCategoryUpdateOneWithoutPrice_listsNestedInput
+    lignes?: PriceListLineUpdateManyWithoutFiche_tarifNestedInput
+  }
+
+  export type PriceListUncheckedUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: PriceListLineUncheckedUpdateManyWithoutFiche_tarifNestedInput
+  }
+
+  export type PriceListUncheckedUpdateManyWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    portee?: EnumPriceListScopeFieldUpdateOperationsInput | $Enums.PriceListScope
+    categorie_client_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devis_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    devise?: StringFieldUpdateOperationsInput | string
+    date_debut?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_fin?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumPriceListStatusFieldUpdateOperationsInput | $Enums.PriceListStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PriceListLineCreateManyFiche_tarifInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    qte_min?: Decimal | DecimalJsLike | number | string
+    qte_max?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type PriceListLineUpdateWithoutFiche_tarifInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    qte_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    article?: ArticleServiceUpdateOneRequiredWithoutPrice_list_linesNestedInput
+  }
+
+  export type PriceListLineUncheckedUpdateWithoutFiche_tarifInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type PriceListLineUncheckedUpdateManyWithoutFiche_tarifInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_min?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_max?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
 

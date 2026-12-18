@@ -54,6 +54,39 @@ enum TriggerMode {
   MANUEL
 }
 
+enum RiskLevel {
+  SOLVABLE
+  MOYENNEMENT_SOLVABLE
+  A_RISQUE
+  PONCTUEL
+}
+
+enum CustomerType {
+  MORALE
+  PHYSIQUE
+  ADMINISTRATION_PUBLIQUE
+}
+
+enum CustomerStatus {
+  ACTIF
+  INACTIF
+  BLOQUE_RECOUVREMENT
+  CONTENTIEUX
+}
+
+enum PriceListScope {
+  GLOBAL
+  CATEGORIE_CLIENT
+  CLIENT
+  CONTRAT
+}
+
+enum PriceListStatus {
+  BROUILLON
+  ACTIVE
+  ARCHIVEE
+}
+
 model GeneralParameter {
   id               String                    @id @default(uuid()) @db.Uuid
   tenant_id        String                    @db.Uuid
@@ -165,6 +198,7 @@ model SectorZone {
   parent      SectorZone?  @relation("SectorZoneHierarchy", fields: [parent_id], references: [id], onDelete: Restrict)
   children    SectorZone[] @relation("SectorZoneHierarchy")
   pricings    Pricing[]
+  customers   Customer[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -283,6 +317,7 @@ model ArticleService {
   unite                  Vocabulary       @relation("ArticleUnitVocabulary", fields: [unite_id], references: [id], onDelete: Restrict)
   type_entite_indexation Vocabulary?      @relation("ArticleIndexEntityTypeVocabulary", fields: [type_entite_indexation_id], references: [id], onDelete: Restrict)
   pricings               Pricing[]
+  price_list_lines       PriceListLine[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -307,9 +342,10 @@ model Pricing {
   updated_by          String       @db.Uuid
   version_lock        Int          @default(1)
 
-  article      ArticleService  @relation(fields: [article_id], references: [id], onDelete: Restrict)
-  secteur_zone SectorZone?     @relation(fields: [secteur_zone_id], references: [id], onDelete: Restrict)
-  periods      PricingPeriod[]
+  article          ArticleService    @relation(fields: [article_id], references: [id], onDelete: Restrict)
+  secteur_zone     SectorZone?       @relation(fields: [secteur_zone_id], references: [id], onDelete: Restrict)
+  categorie_client CustomerCategory? @relation(fields: [categorie_client_id], references: [id], onDelete: Restrict)
+  periods          PricingPeriod[]
 
   @@index([tenant_id])
   @@index([tenant_id, article_id])
@@ -360,6 +396,8 @@ model PaymentTerm {
   updated_by           String        @db.Uuid
   version_lock         Int           @default(1)
 
+  customers Customer[]
+
   @@unique([tenant_id, code])
   @@index([tenant_id])
   @@index([tenant_id, mode_reglement])
@@ -385,8 +423,161 @@ model ReasonAction {
   updated_by             String              @db.Uuid
   version_lock           Int                 @default(1)
 
+  customer_categories CustomerCategory[]
+
   @@unique([tenant_id, code])
   @@index([tenant_id])
   @@index([tenant_id, categorie_usage])
   @@map("ref_motif_action")
+}
+
+model CustomerCategory {
+  id                         String       @id @default(uuid()) @db.Uuid
+  tenant_id                  String       @db.Uuid
+  code                       String       @db.VarChar(20)
+  libelle_fr                 String       @db.VarChar(100)
+  libelle_ar                 String?      @db.VarChar(100)
+  niveau_risque              RiskLevel    @default(MOYENNEMENT_SOLVABLE)
+  encours_defaut_tnd         Decimal      @default(0.000) @db.Decimal(15, 3)
+  remise_max_pct             Decimal?     @default(10.00) @db.Decimal(5, 2)
+  delai_alerte_contentieux_j Int          @default(60)
+  blocage_auto_impaye        Boolean      @default(true)
+  scenario_relance_id        String?      @db.Uuid
+  statut                     ActiveStatus @default(ACTIF)
+  created_at                 DateTime     @default(now()) @db.Timestamptz(6)
+  created_by                 String       @db.Uuid
+  updated_at                 DateTime     @updatedAt @db.Timestamptz(6)
+  updated_by                 String       @db.Uuid
+  version_lock               Int          @default(1)
+
+  scenario_relance ReasonAction? @relation(fields: [scenario_relance_id], references: [id], onDelete: Restrict)
+  customers        Customer[]
+  pricings         Pricing[]
+  price_lists      PriceList[]
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, niveau_risque])
+  @@index([tenant_id, scenario_relance_id])
+  @@map("ref_categorie_client")
+}
+
+model Customer {
+  id                         String         @id @default(uuid()) @db.Uuid
+  tenant_id                  String         @db.Uuid
+  code_client                String         @db.VarChar(20)
+  raison_sociale             String         @db.VarChar(200)
+  type_client                CustomerType   @default(MORALE)
+  matricule_fiscal           String         @db.VarChar(30)
+  registre_rne               String?        @db.VarChar(40)
+  email_facturation          String         @db.VarChar(150)
+  telephone                  String         @db.VarChar(30)
+  adresse                    String         @db.Text
+  categorie_client_id        String         @db.Uuid
+  niveau_risque              RiskLevel
+  secteur_zone_id            String         @db.Uuid
+  commercial_user_id         String         @db.Uuid
+  modalite_paiement_id       String?        @db.Uuid
+  encours_autorise_tnd       Decimal        @default(0.000) @db.Decimal(15, 3)
+  encours_consomme_tnd       Decimal        @default(0.000) @db.Decimal(15, 3)
+  exonere_tva                Boolean        @default(false)
+  fodec_exempt               Boolean        @default(false)
+  stamp_duty_exempt          Boolean        @default(false)
+  vat_suspension_cert_number String?        @db.VarChar(80)
+  vat_suspension_po_ref      String?        @db.VarChar(80)
+  vat_suspension_valid_from  DateTime?      @db.Date
+  vat_suspension_valid_until DateTime?      @db.Date
+  statut                     CustomerStatus @default(ACTIF)
+  created_at                 DateTime       @default(now()) @db.Timestamptz(6)
+  created_by                 String         @db.Uuid
+  updated_at                 DateTime       @updatedAt @db.Timestamptz(6)
+  updated_by                 String         @db.Uuid
+  version_lock               Int            @default(1)
+
+  categorie_client  CustomerCategory @relation(fields: [categorie_client_id], references: [id], onDelete: Restrict)
+  secteur_zone      SectorZone       @relation(fields: [secteur_zone_id], references: [id], onDelete: Restrict)
+  modalite_paiement PaymentTerm?     @relation(fields: [modalite_paiement_id], references: [id], onDelete: Restrict)
+  price_lists       PriceList[]
+
+  @@unique([tenant_id, code_client])
+  @@index([tenant_id])
+  @@index([tenant_id, matricule_fiscal])
+  @@index([tenant_id, categorie_client_id])
+  @@index([tenant_id, secteur_zone_id])
+  @@index([tenant_id, statut])
+  @@map("ref_client")
+}
+
+model PriceList {
+  id                  String          @id @default(uuid()) @db.Uuid
+  tenant_id           String          @db.Uuid
+  code                String          @db.VarChar(30)
+  intitule            String          @db.VarChar(150)
+  portee              PriceListScope
+  client_id           String?         @db.Uuid
+  categorie_client_id String?         @db.Uuid
+  devis_origine_id    String?         @db.Uuid
+  devise              String          @default("TND") @db.Char(3)
+  date_debut          DateTime        @db.Date
+  date_fin            DateTime        @db.Date
+  statut              PriceListStatus @default(BROUILLON)
+  created_at          DateTime        @default(now()) @db.Timestamptz(6)
+  created_by          String          @db.Uuid
+  updated_at          DateTime        @updatedAt @db.Timestamptz(6)
+  updated_by          String          @db.Uuid
+  version_lock        Int             @default(1)
+
+  client           Customer?         @relation(fields: [client_id], references: [id], onDelete: Restrict)
+  categorie_client CustomerCategory? @relation(fields: [categorie_client_id], references: [id], onDelete: Restrict)
+  lignes           PriceListLine[]
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, portee])
+  @@index([tenant_id, client_id])
+  @@index([tenant_id, categorie_client_id])
+  @@index([tenant_id, statut])
+  @@map("ref_fiche_tarif")
+}
+
+model PriceListLine {
+  id               String  @id @default(uuid()) @db.Uuid
+  tenant_id        String  @db.Uuid
+  fiche_tarif_id   String  @db.Uuid
+  article_id       String  @db.Uuid
+  qte_min          Decimal @default(1.000) @db.Decimal(12, 3)
+  qte_max          Decimal @default(999999.000) @db.Decimal(12, 3)
+  prix_unitaire_ht Decimal @db.Decimal(15, 3)
+  taux_remise_pct  Decimal @default(0.00) @db.Decimal(5, 2)
+
+  fiche_tarif PriceList      @relation(fields: [fiche_tarif_id], references: [id], onDelete: Cascade)
+  article     ArticleService @relation(fields: [article_id], references: [id], onDelete: Restrict)
+
+  @@index([tenant_id, fiche_tarif_id])
+  @@index([tenant_id, fiche_tarif_id, article_id])
+  @@index([tenant_id, article_id])
+  @@map("ref_fiche_tarif_ligne")
+}
+
+model PenaltyFormula {
+  id                 String       @id @default(uuid()) @db.Uuid
+  tenant_id          String       @db.Uuid
+  code               String       @db.VarChar(30)
+  intitule           String       @db.VarChar(120)
+  expression         String       @db.VarChar(300)
+  taux_fixe_pct      Decimal      @default(0.1000) @db.Decimal(6, 4)
+  plafond_pct        Decimal      @default(5.00) @db.Decimal(5, 2)
+  jours_franchise    Int          @default(0)
+  modifiable_facture Boolean      @default(true)
+  statut             ActiveStatus @default(ACTIF)
+  created_at         DateTime     @default(now()) @db.Timestamptz(6)
+  created_by         String       @db.Uuid
+  updated_at         DateTime     @updatedAt @db.Timestamptz(6)
+  updated_by         String       @db.Uuid
+  version_lock       Int          @default(1)
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, statut])
+  @@map("ref_formule_penalite")
 }

@@ -34,6 +34,7 @@ export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
   { code: "price_lists:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.priceListsManage" },
   { code: "payment_terms:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.paymentTermsManage" },
   { code: "reasons_dunning:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.reasonsDunningManage" },
+  { code: "penalty_formulas:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.penaltyFormulasManage" },
 
   // Module SALES
   { code: "menu:sales", type: "MENU", module: "SALES", label_key: "permissions.sales.menuSales" },

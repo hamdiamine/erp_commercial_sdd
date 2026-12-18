@@ -377,6 +377,13 @@ export interface PricingSectorSummary {
   type_entite_id: string;
 }
 
+export interface PricingCustomerCategorySummary {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+}
+
 export interface PricingPeriod {
   id: string;
   tenant_id: string;
@@ -399,6 +406,7 @@ export interface PricingItem {
   version_lock: number;
   article: PricingArticleSummary;
   secteur_zone: PricingSectorSummary | null;
+  categorie_client: PricingCustomerCategorySummary | null;
   current_period: PricingPeriod | null;
 }
 
@@ -545,4 +553,353 @@ export interface UpdateReasonActionStatusInput {
   id: string;
   statut: ActiveStatus;
   version_lock?: number;
+}
+
+// ============================================================================
+// Customer Categories & Customers (Lot 5 — ref_categorie_client & ref_client)
+// ============================================================================
+export type RiskLevel = "SOLVABLE" | "MOYENNEMENT_SOLVABLE" | "A_RISQUE" | "PONCTUEL";
+export type CustomerType = "MORALE" | "PHYSIQUE" | "ADMINISTRATION_PUBLIQUE";
+export type CustomerStatus = "ACTIF" | "INACTIF" | "BLOQUE_RECOUVREMENT" | "CONTENTIEUX";
+
+export interface ScenarioRelanceSummary {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  categorie_usage: ReasonUsageCategory;
+  statut: ActiveStatus;
+}
+
+export interface CustomerCategory {
+  id: string;
+  tenant_id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  niveau_risque: RiskLevel;
+  encours_defaut_tnd: string;
+  remise_max_pct: string | null;
+  delai_alerte_contentieux_j: number;
+  blocage_auto_impaye: boolean;
+  scenario_relance_id: string | null;
+  scenario_relance: ScenarioRelanceSummary | null;
+  statut: ActiveStatus;
+  version_lock: number;
+}
+
+export interface CreateCustomerCategoryInput {
+  code: string;
+  libelle_fr: string;
+  libelle_ar?: string | null;
+  niveau_risque: RiskLevel;
+  encours_defaut_tnd: string;
+  remise_max_pct?: string | number | null;
+  delai_alerte_contentieux_j: number;
+  blocage_auto_impaye: boolean;
+  scenario_relance_id?: string | null;
+}
+
+export interface UpdateCustomerCategoryInput {
+  id: string;
+  code?: string;
+  libelle_fr?: string;
+  libelle_ar?: string | null;
+  niveau_risque?: RiskLevel;
+  encours_defaut_tnd?: string;
+  remise_max_pct?: string | number | null;
+  delai_alerte_contentieux_j?: number;
+  blocage_auto_impaye?: boolean;
+  scenario_relance_id?: string | null;
+  version_lock?: number;
+}
+
+export interface UpdateCustomerCategoryStatusInput {
+  id: string;
+  statut: ActiveStatus;
+  version_lock?: number;
+}
+
+export interface CustomerCategorySummary {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  niveau_risque: RiskLevel;
+  encours_defaut_tnd: string;
+  statut: ActiveStatus;
+}
+
+export interface CustomerSectorSummary {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  statut: ActiveStatus;
+}
+
+export interface CustomerPaymentTermSummary {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  statut: ActiveStatus;
+}
+
+export interface Customer {
+  id: string;
+  tenant_id: string;
+  code_client: string;
+  raison_sociale: string;
+  type_client: CustomerType;
+  matricule_fiscal: string;
+  registre_rne: string | null;
+  email_facturation: string;
+  telephone: string;
+  adresse: string;
+  categorie_client_id: string;
+  categorie_client: CustomerCategorySummary;
+  niveau_risque: RiskLevel;
+  secteur_zone_id: string;
+  secteur_zone: CustomerSectorSummary;
+  commercial_user_id: string;
+  modalite_paiement_id: string | null;
+  modalite_paiement: CustomerPaymentTermSummary | null;
+  encours_autorise_tnd: string;
+  encours_consomme_tnd: string;
+  exonere_tva: boolean;
+  fodec_exempt: boolean;
+  stamp_duty_exempt: boolean;
+  vat_suspension_cert_number: string | null;
+  vat_suspension_po_ref: string | null;
+  vat_suspension_valid_from: string | null;
+  vat_suspension_valid_until: string | null;
+  statut: CustomerStatus;
+  version_lock: number;
+}
+
+export interface PaginationMeta {
+  page: number;
+  limit: number;
+  total: number;
+  total_pages: number;
+}
+
+export interface PaginatedCustomersResponse {
+  data: Customer[];
+  meta: PaginationMeta;
+}
+
+export interface CreateCustomerInput {
+  code_client?: string;
+  raison_sociale: string;
+  type_client: CustomerType;
+  matricule_fiscal: string;
+  registre_rne?: string | null;
+  email_facturation: string;
+  telephone: string;
+  adresse: string;
+  categorie_client_id: string;
+  niveau_risque?: RiskLevel;
+  secteur_zone_id: string;
+  commercial_user_id: string;
+  modalite_paiement_id?: string | null;
+  encours_autorise_tnd?: string;
+  exonere_tva: boolean;
+  fodec_exempt: boolean;
+  stamp_duty_exempt: boolean;
+  vat_suspension_cert_number?: string | null;
+  vat_suspension_po_ref?: string | null;
+  vat_suspension_valid_from?: string | null;
+  vat_suspension_valid_until?: string | null;
+}
+
+export interface UpdateCustomerInput {
+  id: string;
+  raison_sociale?: string;
+  type_client?: CustomerType;
+  matricule_fiscal?: string;
+  registre_rne?: string | null;
+  email_facturation?: string;
+  telephone?: string;
+  adresse?: string;
+  categorie_client_id?: string;
+  niveau_risque?: RiskLevel;
+  secteur_zone_id?: string;
+  commercial_user_id?: string;
+  modalite_paiement_id?: string | null;
+  encours_autorise_tnd?: string;
+  exonere_tva?: boolean;
+  fodec_exempt?: boolean;
+  stamp_duty_exempt?: boolean;
+  vat_suspension_cert_number?: string | null;
+  vat_suspension_po_ref?: string | null;
+  vat_suspension_valid_from?: string | null;
+  vat_suspension_valid_until?: string | null;
+  version_lock?: number;
+}
+
+export interface UpdateCustomerStatusInput {
+  id: string;
+  statut: ActiveStatus;
+  version_lock?: number;
+}
+
+// ============================================================================
+// Lot 6 — Price Lists (ref_fiche_tarif, ref_fiche_tarif_ligne)
+// ============================================================================
+
+export type PriceListScope = "GLOBAL" | "CATEGORIE_CLIENT" | "CLIENT" | "CONTRAT";
+export type PriceListStatus = "BROUILLON" | "ACTIVE" | "ARCHIVEE";
+
+export interface PriceListLineArticleSummary {
+  id: string;
+  code: string;
+  designation_fr: string;
+  designation_ar: string | null;
+}
+
+export interface PriceListLine {
+  id?: string;
+  article_id: string;
+  qte_min: string;
+  qte_max: string;
+  prix_unitaire_ht: string;
+  taux_remise_pct: string;
+  article?: PriceListLineArticleSummary;
+}
+
+export interface PriceListClientSummary {
+  id: string;
+  code_client: string;
+  raison_sociale: string;
+}
+
+export interface PriceListCategorySummary {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+}
+
+export interface PriceList {
+  id: string;
+  tenant_id: string;
+  code: string;
+  intitule: string;
+  portee: PriceListScope;
+  client_id: string | null;
+  categorie_client_id: string | null;
+  devis_origine_id: string | null;
+  devise: string;
+  date_debut: string;
+  date_fin: string;
+  statut: PriceListStatus;
+  client?: PriceListClientSummary | null;
+  categorie_client?: PriceListCategorySummary | null;
+  lignes: PriceListLine[];
+  version_lock: number;
+}
+
+export interface PriceListLineInput {
+  article_id: string;
+  qte_min: string;
+  qte_max: string;
+  prix_unitaire_ht: string;
+  taux_remise_pct: string;
+}
+
+export interface CreatePriceListInput {
+  code: string;
+  intitule: string;
+  portee: PriceListScope;
+  client_id?: string | null;
+  categorie_client_id?: string | null;
+  devise?: "TND";
+  date_debut: string;
+  date_fin: string;
+  statut?: PriceListStatus;
+  lignes: PriceListLineInput[];
+}
+
+export interface UpdatePriceListInput {
+  id: string;
+  intitule?: string;
+  portee?: PriceListScope;
+  client_id?: string | null;
+  categorie_client_id?: string | null;
+  devise?: "TND";
+  date_debut?: string;
+  date_fin?: string;
+  statut?: PriceListStatus;
+  lignes?: PriceListLineInput[];
+  version_lock?: number;
+}
+
+export interface DuplicatePriceListInput {
+  id: string;
+  code: string;
+  intitule: string;
+  date_debut: string;
+  date_fin: string;
+  revision_pct?: number;
+}
+
+// ============================================================================
+// Lot 6 — Penalty Formulas (ref_formule_penalite)
+// ============================================================================
+
+export interface PenaltyFormula {
+  id: string;
+  tenant_id: string;
+  code: string;
+  intitule: string;
+  expression: string;
+  taux_fixe_pct: string;
+  plafond_pct: string;
+  jours_franchise: number;
+  modifiable_facture: boolean;
+  statut: ActiveStatus;
+  version_lock: number;
+}
+
+export interface CreatePenaltyFormulaInput {
+  code: string;
+  intitule: string;
+  expression: string;
+  taux_fixe_pct?: number;
+  plafond_pct: number;
+  jours_franchise: number;
+  modifiable_facture?: boolean;
+}
+
+export interface UpdatePenaltyFormulaInput {
+  id: string;
+  intitule?: string;
+  expression?: string;
+  taux_fixe_pct?: number;
+  plafond_pct?: number;
+  jours_franchise?: number;
+  modifiable_facture?: boolean;
+  version_lock?: number;
+}
+
+export interface UpdatePenaltyFormulaStatusInput {
+  id: string;
+  statut: ActiveStatus;
+}
+
+export interface SimulatePenaltyFormulaInput {
+  expression: string;
+  montant_ht_tnd: string;
+  montant_ttc_tnd?: string;
+  nb_jours_retard: number;
+  taux_fixe_pct?: number;
+  plafond_pct?: number;
+  jours_franchise?: number;
+}
+
+export interface SimulatePenaltyFormulaResponse {
+  penalite_tnd: string;
+  nb_jours_retard_effectif: number;
 }

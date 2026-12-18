@@ -204,7 +204,10 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/sectors$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "sectors:manage", "price_lists:manage"] },
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "sectors:manage", "price_lists:manage", "customers:manage"]
+    },
     target: "commercial"
   },
   {
@@ -421,7 +424,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/payment-terms$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "payment_terms:manage"] },
+    access: { kind: "permissions", anyOf: ["referentials:read", "payment_terms:manage", "customers:manage"] },
     target: "commercial"
   },
   {
@@ -451,7 +454,10 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/reasons-dunning$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "reasons_dunning:manage"] },
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "reasons_dunning:manage", "customers:manage"]
+    },
     target: "commercial"
   },
   {
@@ -476,6 +482,164 @@ const ROUTE_RULES: readonly RouteRule[] = [
     method: "PATCH",
     pattern: new RegExp(`^/api/referentials/reasons-dunning/${UUID_SEG}/status$`),
     access: { kind: "permissions", anyOf: ["reasons_dunning:manage"] },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Referentials Lot 5 (Customer Categories & Customers)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/customer-categories$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "customers:manage", "price_lists:manage"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/customer-categories/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "customers:manage", "price_lists:manage"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/customer-categories$/,
+    access: { kind: "permissions", anyOf: ["customers:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/customer-categories/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["customers:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/customer-categories/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["customers:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/customers$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/customers/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/customers$/,
+    access: { kind: "permissions", anyOf: ["customers:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/customers/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["customers:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/customers/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["customers:manage"] },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Referentials Lot 6 (Price Lists & Penalty Formulas)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/price-lists$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "price_lists:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/price-lists/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "price_lists:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/price-lists$/,
+    access: { kind: "permissions", anyOf: ["price_lists:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/price-lists/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["price_lists:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/referentials/price-lists/${UUID_SEG}/activate$`),
+    access: { kind: "permissions", anyOf: ["price_lists:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/referentials/price-lists/${UUID_SEG}/archive$`),
+    access: { kind: "permissions", anyOf: ["price_lists:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/referentials/price-lists/${UUID_SEG}/duplicate$`),
+    access: { kind: "permissions", anyOf: ["price_lists:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/price-lists\/resolve$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "price_lists:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/penalty-formulas$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "penalty_formulas:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/penalty-formulas/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["referentials:read", "penalty_formulas:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/penalty-formulas$/,
+    access: { kind: "permissions", anyOf: ["penalty_formulas:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/penalty-formulas/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["penalty_formulas:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/penalty-formulas/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["penalty_formulas:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/penalty-formulas\/simulate$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "penalty_formulas:manage"] },
     target: "commercial"
   }
 ];

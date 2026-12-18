@@ -48,7 +48,16 @@ describe("sidebar-nav RBAC filtering & active group resolution", () => {
     expect(settingsGroup?.children.map((c) => c.to)).toEqual([
       "/referentials/parameters",
       "/referentials/vocabularies",
-      "/referentials/sectors"
+      "/referentials/sectors",
+      "/referentials/vat",
+      "/referentials/catalog",
+      "/referentials/pricing",
+      "/referentials/payment-terms",
+      "/referentials/reasons-dunning",
+      "/referentials/customer-categories",
+      "/referentials/customers",
+      "/referentials/price-lists",
+      "/referentials/penalty-formulas"
     ]);
   });
 
@@ -90,6 +99,13 @@ describe("sidebar-nav RBAC filtering & active group resolution", () => {
     );
     expect(settingsContext?.group?.id).toBe("settings");
     expect(settingsContext?.item.to).toBe("/referentials/vocabularies");
+
+    const customersContext = findActiveNavContext(
+      SIDEBAR_NAV_ENTRIES,
+      "/referentials/customers"
+    );
+    expect(customersContext?.group?.id).toBe("settings");
+    expect(customersContext?.item.to).toBe("/referentials/customers");
 
     const homeContext = findActiveNavContext(SIDEBAR_NAV_ENTRIES, "/");
     expect(homeContext?.group).toBeNull();

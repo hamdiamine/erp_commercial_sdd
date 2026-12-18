@@ -61,6 +61,34 @@ import {
 } from "./modules/reasons-dunning/reasons-dunning.repository.js";
 import { registerReasonsDunningRoutes } from "./modules/reasons-dunning/reasons-dunning.route.js";
 import { ReasonsDunningService } from "./modules/reasons-dunning/reasons-dunning.service.js";
+import { CustomerCategoriesController } from "./modules/customer-categories/customer-categories.controller.js";
+import {
+  PrismaCustomerCategoriesRepository,
+  type CustomerCategoriesRepository
+} from "./modules/customer-categories/customer-categories.repository.js";
+import { registerCustomerCategoriesRoutes } from "./modules/customer-categories/customer-categories.route.js";
+import { CustomerCategoriesService } from "./modules/customer-categories/customer-categories.service.js";
+import { CustomersController } from "./modules/customers/customers.controller.js";
+import {
+  PrismaCustomersRepository,
+  type CustomersRepository
+} from "./modules/customers/customers.repository.js";
+import { registerCustomersRoutes } from "./modules/customers/customers.route.js";
+import { CustomersService } from "./modules/customers/customers.service.js";
+import { PriceListsController } from "./modules/price-lists/price-lists.controller.js";
+import {
+  PrismaPriceListsRepository,
+  type PriceListsRepository
+} from "./modules/price-lists/price-lists.repository.js";
+import { registerPriceListsRoutes } from "./modules/price-lists/price-lists.route.js";
+import { PriceListsService } from "./modules/price-lists/price-lists.service.js";
+import { PenaltyFormulasController } from "./modules/penalty-formulas/penalty-formulas.controller.js";
+import {
+  PrismaPenaltyFormulasRepository,
+  type PenaltyFormulasRepository
+} from "./modules/penalty-formulas/penalty-formulas.repository.js";
+import { registerPenaltyFormulasRoutes } from "./modules/penalty-formulas/penalty-formulas.route.js";
+import { PenaltyFormulasService } from "./modules/penalty-formulas/penalty-formulas.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -75,6 +103,10 @@ export interface CommercialAppDeps {
   pricingRepository?: PricingRepository;
   paymentTermsRepository?: PaymentTermsRepository;
   reasonsDunningRepository?: ReasonsDunningRepository;
+  customerCategoriesRepository?: CustomerCategoriesRepository;
+  customersRepository?: CustomersRepository;
+  priceListsRepository?: PriceListsRepository;
+  penaltyFormulasRepository?: PenaltyFormulasRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -101,6 +133,14 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.paymentTermsRepository ?? new PrismaPaymentTermsRepository(prisma);
   const reasonsDunningRepository =
     deps.reasonsDunningRepository ?? new PrismaReasonsDunningRepository(prisma);
+  const customerCategoriesRepository =
+    deps.customerCategoriesRepository ?? new PrismaCustomerCategoriesRepository(prisma);
+  const customersRepository =
+    deps.customersRepository ?? new PrismaCustomersRepository(prisma);
+  const priceListsRepository =
+    deps.priceListsRepository ?? new PrismaPriceListsRepository(prisma);
+  const penaltyFormulasRepository =
+    deps.penaltyFormulasRepository ?? new PrismaPenaltyFormulasRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -129,6 +169,24 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   const reasonsDunningService = new ReasonsDunningService(reasonsDunningRepository, eventPublisher);
   const reasonsDunningController = new ReasonsDunningController(reasonsDunningService);
 
+  const customerCategoriesService = new CustomerCategoriesService(
+    customerCategoriesRepository,
+    eventPublisher
+  );
+  const customerCategoriesController = new CustomerCategoriesController(customerCategoriesService);
+
+  const customersService = new CustomersService(customersRepository, eventPublisher);
+  const customersController = new CustomersController(customersService);
+
+  const priceListsService = new PriceListsService(priceListsRepository, eventPublisher);
+  const priceListsController = new PriceListsController(priceListsService);
+
+  const penaltyFormulasService = new PenaltyFormulasService(
+    penaltyFormulasRepository,
+    eventPublisher
+  );
+  const penaltyFormulasController = new PenaltyFormulasController(penaltyFormulasService);
+
   const app = Fastify({
     logger: false
   });
@@ -151,6 +209,10 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerPricingRoutes(app, pricingController);
   registerPaymentTermsRoutes(app, paymentTermsController);
   registerReasonsDunningRoutes(app, reasonsDunningController);
+  registerCustomerCategoriesRoutes(app, customerCategoriesController);
+  registerCustomersRoutes(app, customersController);
+  registerPriceListsRoutes(app, priceListsController);
+  registerPenaltyFormulasRoutes(app, penaltyFormulasController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();
