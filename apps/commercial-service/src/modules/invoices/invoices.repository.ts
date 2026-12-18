@@ -1,0 +1,1403 @@
+import crypto from "node:crypto";
+import type {
+  InvoiceStatus,
+  LineDiscountType,
+  OrderStatus,
+  PaymentScheduleStatus,
+  PaymentSettlementStatus,
+  Prisma,
+  PrismaClient,
+  TariffSource
+} from "../../generated/prisma/index.js";
+import type { PaymentTranche } from "../payment-terms/payment-terms.schema.js";
+import type { QuoteVatRateRecord } from "../quotes/quotes.repository.js";
+
+export interface InvoiceCustomerSummaryRecord {
+  id: string;
+  code_client: string;
+  raison_sociale: string;
+  type_client: string;
+  matricule_fiscal: string;
+  registre_rne: string | null;
+  adresse: string;
+  email_facturation: string;
+  telephone: string;
+  categorie_client_id: string;
+  secteur_zone_id: string;
+  modalite_paiement_id: string | null;
+  statut: string;
+  encours_autorise_tnd: string;
+  encours_consomme_tnd: string;
+  exonere_tva: boolean;
+  fodec_exempt: boolean;
+  stamp_duty_exempt: boolean;
+  vat_suspension_cert_number: string | null;
+  vat_suspension_po_ref: string | null;
+  vat_suspension_valid_from: Date | null;
+  vat_suspension_valid_until: Date | null;
+}
+
+export interface InvoiceFiscalParamsRecord {
+  fodecRateBps: number;
+  stampDutyMillimes: number;
+  invoiceNumberFormat: string;
+}
+
+export interface InvoicePaymentTermRecord {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  nb_jours: number;
+  fin_de_mois: boolean;
+  nb_echeances: number;
+  tranches_json: PaymentTranche[];
+}
+
+export interface InvoicePenaltyFormulaRecord {
+  id: string;
+  code: string;
+  intitule: string;
+  expression: string;
+  taux_fixe_pct: string;
+  plafond_pct: string;
+  jours_franchise: number;
+  modifiable_facture: boolean;
+}
+
+export interface InvoiceTenantSnapshot {
+  company_name: string;
+  tax_id: string;
+  rne_number: string | null;
+  bank_rib: string | null;
+  address: string;
+  phone: string | null;
+  email: string | null;
+}
+
+export interface InvoiceLineRecord {
+  id: string;
+  tenant_id: string;
+  facture_id: string;
+  commande_ligne_id: string | null;
+  ordre: number;
+  article_id: string;
+  code_article_snapshot: string;
+  designation_snapshot_fr: string;
+  designation_snapshot_ar: string | null;
+  designation_complementaire: string | null;
+  unite_code_snapshot: string;
+  quantite: string;
+  prix_unitaire_ht: string;
+  prix_verrouille: boolean;
+  tarif_source: TariffSource;
+  tarif_source_id: string | null;
+  discount_type: LineDiscountType;
+  taux_remise_pct: string;
+  remise_fixe_tnd: string;
+  remise_depasse_plafond: boolean;
+  soumis_fodec: boolean;
+  tva_id: string;
+  tva_code_snapshot: string;
+  taux_tva_theorique: string;
+  taux_tva_effectif: string;
+  brut_ht: string;
+  montant_remise: string;
+  net_ht: string;
+  montant_fodec: string;
+  base_tva: string;
+  montant_tva: string;
+  montant_ttc: string;
+}
+
+export interface PaymentScheduleRecord {
+  id: string;
+  tenant_id: string;
+  facture_id: string;
+  numero_tranche: number;
+  pourcentage: string;
+  date_echeance: Date;
+  montant_tnd: string;
+  montant_regle_tnd: string;
+  statut: PaymentScheduleStatus;
+}
+
+export interface InvoiceRecord {
+  id: string;
+  tenant_id: string;
+  reference_facture: string;
+  has_legal_number: boolean;
+  exercice_comptable: number;
+  commande_id: string | null;
+  client_id: string;
+  secteur_zone_id: string;
+  modalite_paiement_id: string;
+  formule_penalite_id: string | null;
+  date_facture: Date;
+  date_echeance: Date;
+  nb_jours_retard_penalite: number;
+  penalite_calculee_tnd: string;
+  penalite_appliquee_tnd: string;
+  penalite_surchargee: boolean;
+  penalite_motif_surcharge: string | null;
+  montant_brut_ht: string;
+  total_remise: string;
+  montant_ht: string;
+  montant_fodec: string;
+  total_base_tva: string;
+  montant_tva: string;
+  total_tva_suspendue: string;
+  timbre_fiscal_applique: boolean;
+  timbre_fiscal: string;
+  montant_ttc: string;
+  net_a_payer_ttc: string;
+  reliquat_tnd: string;
+  vat_suspension_applied: boolean;
+  vat_suspension_cert_snapshot: string | null;
+  vat_suspension_po_snapshot: string | null;
+  montant_lettres_fr: string | null;
+  montant_lettres_ar: string | null;
+  ventilation_tva_json: unknown;
+  client_snapshot_json: unknown;
+  tenant_snapshot_json: unknown;
+  notes: string | null;
+  statut_facture: InvoiceStatus;
+  statut_reglement: PaymentSettlementStatus;
+  validated_by: string | null;
+  validated_at: Date | null;
+  motif_annulation_validation: string | null;
+  created_at: Date;
+  created_by: string;
+  updated_at: Date;
+  updated_by: string;
+  version_lock: number;
+  commande?: {
+    id: string;
+    numero_commande: string;
+    statut: OrderStatus;
+  } | null;
+  client?: InvoiceCustomerSummaryRecord;
+  modalite_paiement?: InvoicePaymentTermRecord;
+  formule_penalite?: InvoicePenaltyFormulaRecord | null;
+  lignes: InvoiceLineRecord[];
+  echeancier: PaymentScheduleRecord[];
+}
+
+export interface InvoiceLineWriteData {
+  commande_ligne_id: string | null;
+  ordre: number;
+  article_id: string;
+  code_article_snapshot: string;
+  designation_snapshot_fr: string;
+  designation_snapshot_ar: string | null;
+  designation_complementaire: string | null;
+  unite_code_snapshot: string;
+  quantite: string;
+  prix_unitaire_ht: string;
+  prix_verrouille: boolean;
+  tarif_source: TariffSource;
+  tarif_source_id: string | null;
+  discount_type: LineDiscountType;
+  taux_remise_pct: string;
+  remise_fixe_tnd: string;
+  remise_depasse_plafond: boolean;
+  soumis_fodec: boolean;
+  tva_id: string;
+  tva_code_snapshot: string;
+  taux_tva_theorique: string;
+  taux_tva_effectif: string;
+  brut_ht: string;
+  montant_remise: string;
+  net_ht: string;
+  montant_fodec: string;
+  base_tva: string;
+  montant_tva: string;
+  montant_ttc: string;
+}
+
+export interface PaymentScheduleWriteData {
+  numero_tranche: number;
+  pourcentage: string;
+  date_echeance: Date;
+  montant_tnd: string;
+}
+
+export interface OrderForInvoicingLine {
+  id: string;
+  ordre: number;
+  article_id: string;
+  code_article_snapshot: string;
+  designation_snapshot_fr: string;
+  designation_snapshot_ar: string | null;
+  designation_complementaire: string | null;
+  unite_code_snapshot: string;
+  qte_commandee: string;
+  qte_facturee: string;
+  qte_soldee: string;
+  prix_unitaire_ht: string;
+  tarif_source: TariffSource;
+  tarif_source_id: string | null;
+  discount_type: LineDiscountType;
+  taux_remise_pct: string;
+  remise_fixe_tnd: string;
+  remise_depasse_plafond: boolean;
+  soumis_fodec: boolean;
+  tva_id: string;
+  montant_ttc: string;
+}
+
+export interface OrderForInvoicingRecord {
+  id: string;
+  tenant_id: string;
+  numero_commande: string;
+  client_id: string;
+  secteur_zone_id: string;
+  modalite_paiement_id: string;
+  formule_penalite_id: string | null;
+  statut: OrderStatus;
+  lignes: OrderForInvoicingLine[];
+}
+
+export interface InvoiceArticleMeta {
+  id: string;
+  prix_verrouille_facture: boolean;
+  elements_lies_ids: string[];
+}
+
+export interface InvoiceKpisRecord {
+  en_cours_count: number;
+  en_validation_count: number;
+  ca_valide_mois_ttc: string;
+  reliquat_impaye_echu_tnd: string;
+}
+
+export interface ListInvoicesParams {
+  tenantId: string;
+  page: number;
+  limit: number;
+  search?: string | undefined;
+  statutFacture?: InvoiceStatus | undefined;
+  statutReglement?: PaymentSettlementStatus | undefined;
+  clientId?: string | undefined;
+  secteurZoneId?: string | undefined;
+  dateFrom?: Date | undefined;
+  dateTo?: Date | undefined;
+  echuesUniquement?: boolean | undefined;
+  todayIso: string;
+  monthStartDate: Date;
+  monthEndDate: Date;
+}
+
+export interface CreateInvoiceData {
+  tenant_id: string;
+  reference_facture: string;
+  exercice_comptable: number;
+  commande_id: string | null;
+  client_id: string;
+  secteur_zone_id: string;
+  modalite_paiement_id: string;
+  formule_penalite_id: string | null;
+  date_facture: Date;
+  date_echeance: Date;
+  nb_jours_retard_penalite: number;
+  penalite_calculee_tnd: string;
+  penalite_appliquee_tnd: string;
+  penalite_surchargee: boolean;
+  penalite_motif_surcharge: string | null;
+  montant_brut_ht: string;
+  total_remise: string;
+  montant_ht: string;
+  montant_fodec: string;
+  total_base_tva: string;
+  montant_tva: string;
+  total_tva_suspendue: string;
+  timbre_fiscal_applique: boolean;
+  timbre_fiscal: string;
+  montant_ttc: string;
+  net_a_payer_ttc: string;
+  vat_suspension_applied: boolean;
+  vat_suspension_cert_snapshot: string | null;
+  vat_suspension_po_snapshot: string | null;
+  montant_lettres_fr: string;
+  montant_lettres_ar: string;
+  ventilation_tva_json: unknown;
+  client_snapshot_json: unknown;
+  tenant_snapshot_json: unknown;
+  notes: string | null;
+  user_id: string;
+  lignes: InvoiceLineWriteData[];
+}
+
+export interface UpdateInvoiceData {
+  exercice_comptable: number;
+  modalite_paiement_id: string;
+  formule_penalite_id: string | null;
+  date_facture: Date;
+  date_echeance: Date;
+  nb_jours_retard_penalite: number;
+  penalite_calculee_tnd: string;
+  penalite_appliquee_tnd: string;
+  penalite_surchargee: boolean;
+  penalite_motif_surcharge: string | null;
+  montant_brut_ht: string;
+  total_remise: string;
+  montant_ht: string;
+  montant_fodec: string;
+  total_base_tva: string;
+  montant_tva: string;
+  total_tva_suspendue: string;
+  timbre_fiscal_applique: boolean;
+  timbre_fiscal: string;
+  montant_ttc: string;
+  net_a_payer_ttc: string;
+  vat_suspension_applied: boolean;
+  vat_suspension_cert_snapshot: string | null;
+  vat_suspension_po_snapshot: string | null;
+  montant_lettres_fr: string;
+  montant_lettres_ar: string;
+  ventilation_tva_json: unknown;
+  client_snapshot_json: unknown;
+  notes: string | null;
+  user_id: string;
+  lignes: InvoiceLineWriteData[];
+}
+
+export interface ValidateInvoiceAtomicParams {
+  tenantId: string;
+  invoiceId: string;
+  exerciceComptable: number;
+  numberFormat: string;
+  userId: string;
+  validatedAt: Date;
+  montant_brut_ht: string;
+  total_remise: string;
+  montant_ht: string;
+  montant_fodec: string;
+  total_base_tva: string;
+  montant_tva: string;
+  total_tva_suspendue: string;
+  timbre_fiscal_applique: boolean;
+  timbre_fiscal: string;
+  montant_ttc: string;
+  net_a_payer_ttc: string;
+  net_a_payer_millimes: bigint;
+  date_echeance: Date;
+  vat_suspension_applied: boolean;
+  vat_suspension_cert_snapshot: string | null;
+  vat_suspension_po_snapshot: string | null;
+  montant_lettres_fr: string;
+  montant_lettres_ar: string;
+  ventilation_tva_json: unknown;
+  client_snapshot_json: unknown;
+  tenant_snapshot_json: unknown;
+  lignes: InvoiceLineWriteData[];
+  echeancier: PaymentScheduleWriteData[];
+  orderLineQuantities: Array<{ commande_ligne_id: string; quantite_milli: bigint }>;
+  invoicedOrderTtcMillimes: bigint;
+}
+
+export interface CancelValidationAtomicParams {
+  tenantId: string;
+  invoiceId: string;
+  userId: string;
+  motif: string;
+  net_a_payer_millimes: bigint;
+  orderLineQuantities: Array<{ commande_ligne_id: string; quantite_milli: bigint }>;
+  invoicedOrderTtcMillimes: bigint;
+}
+
+export interface InvoicesRepository {
+  list(params: ListInvoicesParams): Promise<{
+    items: InvoiceRecord[];
+    total: number;
+    kpis: InvoiceKpisRecord;
+  }>;
+  findById(tenantId: string, id: string): Promise<InvoiceRecord | null>;
+  findCustomerById(tenantId: string, clientId: string): Promise<InvoiceCustomerSummaryRecord | null>;
+  findPaymentTermById(
+    tenantId: string,
+    paymentTermId: string
+  ): Promise<InvoicePaymentTermRecord | null>;
+  findPenaltyFormulaById(
+    tenantId: string,
+    formulaId: string
+  ): Promise<InvoicePenaltyFormulaRecord | null>;
+  findOrderForInvoicing(tenantId: string, orderId: string): Promise<OrderForInvoicingRecord | null>;
+  findArticlesMeta(tenantId: string, articleIds: string[]): Promise<Map<string, InvoiceArticleMeta>>;
+  findVatRateById(tenantId: string, vatId: string): Promise<QuoteVatRateRecord | null>;
+  getTenantFiscalParams(tenantId: string): Promise<InvoiceFiscalParamsRecord>;
+  getTenantCompanySnapshot(tenantId: string): Promise<InvoiceTenantSnapshot>;
+  create(data: CreateInvoiceData): Promise<InvoiceRecord>;
+  update(tenantId: string, id: string, data: UpdateInvoiceData): Promise<InvoiceRecord>;
+  updateStatus(
+    tenantId: string,
+    id: string,
+    statut: InvoiceStatus,
+    userId: string
+  ): Promise<InvoiceRecord>;
+  validateAtomic(params: ValidateInvoiceAtomicParams): Promise<InvoiceRecord>;
+  cancelValidationAtomic(params: CancelValidationAtomicParams): Promise<InvoiceRecord>;
+}
+
+// ============================================================================
+// Decimal & formatting helpers (BigInt exact)
+// ============================================================================
+
+export function tndStringToMillimesBigInt(raw: string): bigint {
+  const trimmed = raw.trim();
+  const isNeg = trimmed.startsWith("-");
+  const clean = isNeg ? trimmed.slice(1) : trimmed;
+  const [intPart = "0", fracPart = ""] = clean.split(".");
+  const padded = fracPart.padEnd(3, "0").slice(0, 3);
+  const abs = BigInt(intPart) * 1000n + BigInt(padded);
+  return isNeg ? -abs : abs;
+}
+
+export function millimesBigIntToTndString(millimes: bigint): string {
+  const isNeg = millimes < 0n;
+  const abs = isNeg ? -millimes : millimes;
+  const intPart = abs / 1000n;
+  const fracPart = (abs % 1000n).toString().padStart(3, "0");
+  return `${isNeg ? "-" : ""}${intPart.toString()}.${fracPart}`;
+}
+
+export function formatInvoiceNumber(format: string, exercice: number, seq: number): string {
+  const seqStr = String(seq).padStart(5, "0");
+  return format
+    .replace(/\{YYYY\}/g, String(exercice))
+    .replace(/\{SEQ5\}/g, seqStr);
+}
+
+// ============================================================================
+// Prisma Implementation
+// ============================================================================
+
+const invoiceInclude = {
+  commande: {
+    select: {
+      id: true,
+      numero_commande: true,
+      statut: true
+    }
+  },
+  client: {
+    select: {
+      id: true,
+      code_client: true,
+      raison_sociale: true,
+      type_client: true,
+      matricule_fiscal: true,
+      registre_rne: true,
+      adresse: true,
+      email_facturation: true,
+      telephone: true,
+      categorie_client_id: true,
+      secteur_zone_id: true,
+      modalite_paiement_id: true,
+      statut: true,
+      encours_autorise_tnd: true,
+      encours_consomme_tnd: true,
+      exonere_tva: true,
+      fodec_exempt: true,
+      stamp_duty_exempt: true,
+      vat_suspension_cert_number: true,
+      vat_suspension_po_ref: true,
+      vat_suspension_valid_from: true,
+      vat_suspension_valid_until: true
+    }
+  },
+  modalite_paiement: {
+    select: {
+      id: true,
+      code: true,
+      libelle_fr: true,
+      libelle_ar: true,
+      nb_jours: true,
+      fin_de_mois: true,
+      nb_echeances: true,
+      tranches_json: true
+    }
+  },
+  formule_penalite: {
+    select: {
+      id: true,
+      code: true,
+      intitule: true,
+      expression: true,
+      taux_fixe_pct: true,
+      plafond_pct: true,
+      jours_franchise: true,
+      modifiable_facture: true
+    }
+  },
+  lignes: {
+    orderBy: { ordre: "asc" as const }
+  },
+  echeancier: {
+    orderBy: { numero_tranche: "asc" as const }
+  }
+} satisfies Prisma.SalesInvoiceInclude;
+
+type PrismaInvoiceWithRelations = Prisma.SalesInvoiceGetPayload<{
+  include: typeof invoiceInclude;
+}>;
+
+function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
+  return {
+    id: row.id,
+    tenant_id: row.tenant_id,
+    reference_facture: row.reference_facture,
+    has_legal_number: row.has_legal_number,
+    exercice_comptable: row.exercice_comptable,
+    commande_id: row.commande_id,
+    client_id: row.client_id,
+    secteur_zone_id: row.secteur_zone_id,
+    modalite_paiement_id: row.modalite_paiement_id,
+    formule_penalite_id: row.formule_penalite_id,
+    date_facture: row.date_facture,
+    date_echeance: row.date_echeance,
+    nb_jours_retard_penalite: row.nb_jours_retard_penalite,
+    penalite_calculee_tnd: row.penalite_calculee_tnd.toFixed(3),
+    penalite_appliquee_tnd: row.penalite_appliquee_tnd.toFixed(3),
+    penalite_surchargee: row.penalite_surchargee,
+    penalite_motif_surcharge: row.penalite_motif_surcharge,
+    montant_brut_ht: row.montant_brut_ht.toFixed(3),
+    total_remise: row.total_remise.toFixed(3),
+    montant_ht: row.montant_ht.toFixed(3),
+    montant_fodec: row.montant_fodec.toFixed(3),
+    total_base_tva: row.total_base_tva.toFixed(3),
+    montant_tva: row.montant_tva.toFixed(3),
+    total_tva_suspendue: row.total_tva_suspendue.toFixed(3),
+    timbre_fiscal_applique: row.timbre_fiscal_applique,
+    timbre_fiscal: row.timbre_fiscal.toFixed(3),
+    montant_ttc: row.montant_ttc.toFixed(3),
+    net_a_payer_ttc: row.net_a_payer_ttc.toFixed(3),
+    reliquat_tnd: row.reliquat_tnd.toFixed(3),
+    vat_suspension_applied: row.vat_suspension_applied,
+    vat_suspension_cert_snapshot: row.vat_suspension_cert_snapshot,
+    vat_suspension_po_snapshot: row.vat_suspension_po_snapshot,
+    montant_lettres_fr: row.montant_lettres_fr,
+    montant_lettres_ar: row.montant_lettres_ar,
+    ventilation_tva_json: row.ventilation_tva_json,
+    client_snapshot_json: row.client_snapshot_json,
+    tenant_snapshot_json: row.tenant_snapshot_json,
+    notes: row.notes,
+    statut_facture: row.statut_facture,
+    statut_reglement: row.statut_reglement,
+    validated_by: row.validated_by,
+    validated_at: row.validated_at,
+    motif_annulation_validation: row.motif_annulation_validation,
+    created_at: row.created_at,
+    created_by: row.created_by,
+    updated_at: row.updated_at,
+    updated_by: row.updated_by,
+    version_lock: row.version_lock,
+    commande: row.commande,
+    client: {
+      id: row.client.id,
+      code_client: row.client.code_client,
+      raison_sociale: row.client.raison_sociale,
+      type_client: row.client.type_client,
+      matricule_fiscal: row.client.matricule_fiscal,
+      registre_rne: row.client.registre_rne,
+      adresse: row.client.adresse,
+      email_facturation: row.client.email_facturation,
+      telephone: row.client.telephone,
+      categorie_client_id: row.client.categorie_client_id,
+      secteur_zone_id: row.client.secteur_zone_id,
+      modalite_paiement_id: row.client.modalite_paiement_id,
+      statut: row.client.statut,
+      encours_autorise_tnd: row.client.encours_autorise_tnd.toFixed(3),
+      encours_consomme_tnd: row.client.encours_consomme_tnd.toFixed(3),
+      exonere_tva: row.client.exonere_tva,
+      fodec_exempt: row.client.fodec_exempt,
+      stamp_duty_exempt: row.client.stamp_duty_exempt,
+      vat_suspension_cert_number: row.client.vat_suspension_cert_number,
+      vat_suspension_po_ref: row.client.vat_suspension_po_ref,
+      vat_suspension_valid_from: row.client.vat_suspension_valid_from,
+      vat_suspension_valid_until: row.client.vat_suspension_valid_until
+    },
+    modalite_paiement: {
+      id: row.modalite_paiement.id,
+      code: row.modalite_paiement.code,
+      libelle_fr: row.modalite_paiement.libelle_fr,
+      libelle_ar: row.modalite_paiement.libelle_ar,
+      nb_jours: row.modalite_paiement.nb_jours,
+      fin_de_mois: row.modalite_paiement.fin_de_mois,
+      nb_echeances: row.modalite_paiement.nb_echeances,
+      tranches_json: Array.isArray(row.modalite_paiement.tranches_json)
+        ? (row.modalite_paiement.tranches_json as unknown as PaymentTranche[])
+        : []
+    },
+    formule_penalite: row.formule_penalite
+      ? {
+          id: row.formule_penalite.id,
+          code: row.formule_penalite.code,
+          intitule: row.formule_penalite.intitule,
+          expression: row.formule_penalite.expression,
+          taux_fixe_pct: row.formule_penalite.taux_fixe_pct.toFixed(4),
+          plafond_pct: row.formule_penalite.plafond_pct.toFixed(2),
+          jours_franchise: row.formule_penalite.jours_franchise,
+          modifiable_facture: row.formule_penalite.modifiable_facture
+        }
+      : null,
+    lignes: row.lignes.map((line) => ({
+      id: line.id,
+      tenant_id: line.tenant_id,
+      facture_id: line.facture_id,
+      commande_ligne_id: line.commande_ligne_id,
+      ordre: line.ordre,
+      article_id: line.article_id,
+      code_article_snapshot: line.code_article_snapshot,
+      designation_snapshot_fr: line.designation_snapshot_fr,
+      designation_snapshot_ar: line.designation_snapshot_ar,
+      designation_complementaire: line.designation_complementaire,
+      unite_code_snapshot: line.unite_code_snapshot,
+      quantite: line.quantite.toFixed(3),
+      prix_unitaire_ht: line.prix_unitaire_ht.toFixed(3),
+      prix_verrouille: line.prix_verrouille,
+      tarif_source: line.tarif_source,
+      tarif_source_id: line.tarif_source_id,
+      discount_type: line.discount_type,
+      taux_remise_pct: line.taux_remise_pct.toFixed(2),
+      remise_fixe_tnd: line.remise_fixe_tnd.toFixed(3),
+      remise_depasse_plafond: line.remise_depasse_plafond,
+      soumis_fodec: line.soumis_fodec,
+      tva_id: line.tva_id,
+      tva_code_snapshot: line.tva_code_snapshot,
+      taux_tva_theorique: line.taux_tva_theorique.toFixed(2),
+      taux_tva_effectif: line.taux_tva_effectif.toFixed(2),
+      brut_ht: line.brut_ht.toFixed(3),
+      montant_remise: line.montant_remise.toFixed(3),
+      net_ht: line.net_ht.toFixed(3),
+      montant_fodec: line.montant_fodec.toFixed(3),
+      base_tva: line.base_tva.toFixed(3),
+      montant_tva: line.montant_tva.toFixed(3),
+      montant_ttc: line.montant_ttc.toFixed(3)
+    })),
+    echeancier: row.echeancier.map((item) => ({
+      id: item.id,
+      tenant_id: item.tenant_id,
+      facture_id: item.facture_id,
+      numero_tranche: item.numero_tranche,
+      pourcentage: item.pourcentage.toFixed(2),
+      date_echeance: item.date_echeance,
+      montant_tnd: item.montant_tnd.toFixed(3),
+      montant_regle_tnd: item.montant_regle_tnd.toFixed(3),
+      statut: item.statut
+    }))
+  };
+}
+
+export class PrismaInvoicesRepository implements InvoicesRepository {
+  constructor(private readonly db: PrismaClient) {}
+
+  async list(params: ListInvoicesParams): Promise<{
+    items: InvoiceRecord[];
+    total: number;
+    kpis: InvoiceKpisRecord;
+  }> {
+    const todayDate = new Date(`${params.todayIso}T00:00:00.000Z`);
+    const where: Prisma.SalesInvoiceWhereInput = {
+      tenant_id: params.tenantId
+    };
+
+    if (params.statutFacture) {
+      where.statut_facture = params.statutFacture;
+    }
+    if (params.statutReglement) {
+      where.statut_reglement = params.statutReglement;
+    }
+    if (params.clientId) {
+      where.client_id = params.clientId;
+    }
+    if (params.secteurZoneId) {
+      where.secteur_zone_id = params.secteurZoneId;
+    }
+    if (params.dateFrom || params.dateTo) {
+      where.date_facture = {
+        ...(params.dateFrom ? { gte: params.dateFrom } : {}),
+        ...(params.dateTo ? { lte: params.dateTo } : {})
+      };
+    }
+    if (params.echuesUniquement) {
+      where.statut_facture = "VALIDEE";
+      where.statut_reglement = { in: ["NON_REGLEE", "REGLEE_PARTIELLEMENT"] };
+      where.date_echeance = { lt: todayDate };
+    }
+    if (params.search && params.search.trim().length > 0) {
+      const q = params.search.trim();
+      where.OR = [
+        { reference_facture: { contains: q, mode: "insensitive" } },
+        { client: { raison_sociale: { contains: q, mode: "insensitive" } } },
+        { client: { code_client: { contains: q, mode: "insensitive" } } },
+        { client: { matricule_fiscal: { contains: q, mode: "insensitive" } } }
+      ];
+    }
+
+    const skip = (params.page - 1) * params.limit;
+
+    const [
+      rows,
+      total,
+      enCoursCount,
+      enValidationCount,
+      caValideAgg,
+      impayeEchuAgg
+    ] = await Promise.all([
+      this.db.salesInvoice.findMany({
+        where,
+        include: invoiceInclude,
+        orderBy: [{ created_at: "desc" }],
+        skip,
+        take: params.limit
+      }),
+      this.db.salesInvoice.count({ where }),
+      this.db.salesInvoice.count({
+        where: { tenant_id: params.tenantId, statut_facture: "EN_COURS" }
+      }),
+      this.db.salesInvoice.count({
+        where: { tenant_id: params.tenantId, statut_facture: "EN_VALIDATION" }
+      }),
+      this.db.salesInvoice.aggregate({
+        where: {
+          tenant_id: params.tenantId,
+          statut_facture: "VALIDEE",
+          date_facture: {
+            gte: params.monthStartDate,
+            lte: params.monthEndDate
+          }
+        },
+        _sum: { net_a_payer_ttc: true }
+      }),
+      this.db.salesInvoice.aggregate({
+        where: {
+          tenant_id: params.tenantId,
+          statut_facture: "VALIDEE",
+          statut_reglement: { in: ["NON_REGLEE", "REGLEE_PARTIELLEMENT"] },
+          date_echeance: { lt: todayDate }
+        },
+        _sum: { reliquat_tnd: true }
+      })
+    ]);
+
+    return {
+      items: rows.map(mapInvoice),
+      total,
+      kpis: {
+        en_cours_count: enCoursCount,
+        en_validation_count: enValidationCount,
+        ca_valide_mois_ttc: caValideAgg._sum.net_a_payer_ttc?.toFixed(3) ?? "0.000",
+        reliquat_impaye_echu_tnd: impayeEchuAgg._sum.reliquat_tnd?.toFixed(3) ?? "0.000"
+      }
+    };
+  }
+
+  async findById(tenantId: string, id: string): Promise<InvoiceRecord | null> {
+    const row = await this.db.salesInvoice.findFirst({
+      where: { id, tenant_id: tenantId },
+      include: invoiceInclude
+    });
+    return row ? mapInvoice(row) : null;
+  }
+
+  async findCustomerById(
+    tenantId: string,
+    clientId: string
+  ): Promise<InvoiceCustomerSummaryRecord | null> {
+    const row = await this.db.customer.findFirst({
+      where: { id: clientId, tenant_id: tenantId }
+    });
+    if (!row) return null;
+    return {
+      id: row.id,
+      code_client: row.code_client,
+      raison_sociale: row.raison_sociale,
+      type_client: row.type_client,
+      matricule_fiscal: row.matricule_fiscal,
+      registre_rne: row.registre_rne,
+      adresse: row.adresse,
+      email_facturation: row.email_facturation,
+      telephone: row.telephone,
+      categorie_client_id: row.categorie_client_id,
+      secteur_zone_id: row.secteur_zone_id,
+      modalite_paiement_id: row.modalite_paiement_id,
+      statut: row.statut,
+      encours_autorise_tnd: row.encours_autorise_tnd.toFixed(3),
+      encours_consomme_tnd: row.encours_consomme_tnd.toFixed(3),
+      exonere_tva: row.exonere_tva,
+      fodec_exempt: row.fodec_exempt,
+      stamp_duty_exempt: row.stamp_duty_exempt,
+      vat_suspension_cert_number: row.vat_suspension_cert_number,
+      vat_suspension_po_ref: row.vat_suspension_po_ref,
+      vat_suspension_valid_from: row.vat_suspension_valid_from,
+      vat_suspension_valid_until: row.vat_suspension_valid_until
+    };
+  }
+
+  async findPaymentTermById(
+    tenantId: string,
+    paymentTermId: string
+  ): Promise<InvoicePaymentTermRecord | null> {
+    const row = await this.db.paymentTerm.findFirst({
+      where: { id: paymentTermId, tenant_id: tenantId }
+    });
+    if (!row) return null;
+    return {
+      id: row.id,
+      code: row.code,
+      libelle_fr: row.libelle_fr,
+      libelle_ar: row.libelle_ar,
+      nb_jours: row.nb_jours,
+      fin_de_mois: row.fin_de_mois,
+      nb_echeances: row.nb_echeances,
+      tranches_json: Array.isArray(row.tranches_json)
+        ? (row.tranches_json as unknown as PaymentTranche[])
+        : []
+    };
+  }
+
+  async findPenaltyFormulaById(
+    tenantId: string,
+    formulaId: string
+  ): Promise<InvoicePenaltyFormulaRecord | null> {
+    const row = await this.db.penaltyFormula.findFirst({
+      where: { id: formulaId, tenant_id: tenantId }
+    });
+    if (!row) return null;
+    return {
+      id: row.id,
+      code: row.code,
+      intitule: row.intitule,
+      expression: row.expression,
+      taux_fixe_pct: row.taux_fixe_pct.toFixed(4),
+      plafond_pct: row.plafond_pct.toFixed(2),
+      jours_franchise: row.jours_franchise,
+      modifiable_facture: row.modifiable_facture
+    };
+  }
+
+  async findOrderForInvoicing(
+    tenantId: string,
+    orderId: string
+  ): Promise<OrderForInvoicingRecord | null> {
+    const row = await this.db.salesOrder.findFirst({
+      where: { id: orderId, tenant_id: tenantId },
+      include: {
+        lignes: { orderBy: { ordre: "asc" } }
+      }
+    });
+    if (!row) return null;
+    return {
+      id: row.id,
+      tenant_id: row.tenant_id,
+      numero_commande: row.numero_commande,
+      client_id: row.client_id,
+      secteur_zone_id: row.secteur_zone_id,
+      modalite_paiement_id: row.modalite_paiement_id,
+      formule_penalite_id: row.formule_penalite_id,
+      statut: row.statut,
+      lignes: row.lignes.map((line) => ({
+        id: line.id,
+        ordre: line.ordre,
+        article_id: line.article_id,
+        code_article_snapshot: line.code_article_snapshot,
+        designation_snapshot_fr: line.designation_snapshot_fr,
+        designation_snapshot_ar: line.designation_snapshot_ar,
+        designation_complementaire: line.designation_complementaire,
+        unite_code_snapshot: line.unite_code_snapshot,
+        qte_commandee: line.qte_commandee.toFixed(3),
+        qte_facturee: line.qte_facturee.toFixed(3),
+        qte_soldee: line.qte_soldee.toFixed(3),
+        prix_unitaire_ht: line.prix_unitaire_ht.toFixed(3),
+        tarif_source: line.tarif_source,
+        tarif_source_id: line.tarif_source_id,
+        discount_type: line.discount_type,
+        taux_remise_pct: line.taux_remise_pct.toFixed(2),
+        remise_fixe_tnd: line.remise_fixe_tnd.toFixed(3),
+        remise_depasse_plafond: line.remise_depasse_plafond,
+        soumis_fodec: line.soumis_fodec,
+        tva_id: line.tva_id,
+        montant_ttc: line.montant_ttc.toFixed(3)
+      }))
+    };
+  }
+
+  async findArticlesMeta(
+    tenantId: string,
+    articleIds: string[]
+  ): Promise<Map<string, InvoiceArticleMeta>> {
+    const map = new Map<string, InvoiceArticleMeta>();
+    if (articleIds.length === 0) return map;
+    const rows = await this.db.articleService.findMany({
+      where: { tenant_id: tenantId, id: { in: articleIds } },
+      select: {
+        id: true,
+        prix_verrouille_facture: true,
+        elements_lies_ids: true
+      }
+    });
+    for (const row of rows) {
+      map.set(row.id, {
+        id: row.id,
+        prix_verrouille_facture: row.prix_verrouille_facture,
+        elements_lies_ids: Array.isArray(row.elements_lies_ids)
+          ? row.elements_lies_ids.filter((x): x is string => typeof x === "string")
+          : []
+      });
+    }
+    return map;
+  }
+
+  async findVatRateById(tenantId: string, vatId: string): Promise<QuoteVatRateRecord | null> {
+    const row = await this.db.vatRate.findFirst({
+      where: { id: vatId, tenant_id: tenantId }
+    });
+    if (!row) return null;
+    return {
+      id: row.id,
+      code: row.code,
+      taux: row.taux.toFixed(2)
+    };
+  }
+
+  async getTenantFiscalParams(tenantId: string): Promise<InvoiceFiscalParamsRecord> {
+    const rows = await this.db.generalParameter.findMany({
+      where: {
+        tenant_id: tenantId,
+        code: {
+          in: [
+            "FODEC_RATE_BPS",
+            "TAUX_FODEC",
+            "STAMP_DUTY_MILLIMES",
+            "TIMBRE_FISCAL_TND",
+            "INVOICE_NUMBER_FORMAT"
+          ]
+        }
+      }
+    });
+
+    let fodecRateBps = 100;
+    let stampDutyMillimes = 1000;
+    let invoiceNumberFormat = "FAC-{YYYY}-{SEQ5}";
+
+    for (const row of rows) {
+      if (row.code === "FODEC_RATE_BPS" && row.valeur_numerique !== null) {
+        fodecRateBps = Math.round(Number(row.valeur_numerique));
+      } else if (row.code === "TAUX_FODEC" && row.valeur_numerique !== null) {
+        fodecRateBps = Math.round(Number(row.valeur_numerique) * 100);
+      } else if (row.code === "STAMP_DUTY_MILLIMES" && row.valeur_numerique !== null) {
+        stampDutyMillimes = Math.round(Number(row.valeur_numerique));
+      } else if (row.code === "TIMBRE_FISCAL_TND" && row.valeur_numerique !== null) {
+        stampDutyMillimes = Number(tndStringToMillimesBigInt(row.valeur_numerique.toFixed(3)));
+      } else if (
+        row.code === "INVOICE_NUMBER_FORMAT" &&
+        row.valeur_string &&
+        row.valeur_string.trim().length > 0
+      ) {
+        invoiceNumberFormat = row.valeur_string.trim();
+      }
+    }
+
+    return { fodecRateBps, stampDutyMillimes, invoiceNumberFormat };
+  }
+
+  async getTenantCompanySnapshot(tenantId: string): Promise<InvoiceTenantSnapshot> {
+    const rows = await this.db.generalParameter.findMany({
+      where: {
+        tenant_id: tenantId,
+        code: {
+          in: [
+            "COMPANY_NAME",
+            "COMPANY_TAX_ID",
+            "COMPANY_RNE",
+            "COMPANY_RIB",
+            "COMPANY_ADDRESS",
+            "COMPANY_PHONE",
+            "COMPANY_EMAIL"
+          ]
+        }
+      }
+    });
+
+    const map = new Map<string, string>();
+    for (const row of rows) {
+      if (row.valeur_string && row.valeur_string.trim().length > 0) {
+        map.set(row.code, row.valeur_string.trim());
+      }
+    }
+
+    return {
+      company_name: map.get("COMPANY_NAME") ?? "Société Émettrice",
+      tax_id: map.get("COMPANY_TAX_ID") ?? "0000000/A/M/000",
+      rne_number: map.get("COMPANY_RNE") ?? null,
+      bank_rib: map.get("COMPANY_RIB") ?? null,
+      address: map.get("COMPANY_ADDRESS") ?? "Tunis, Tunisie",
+      phone: map.get("COMPANY_PHONE") ?? null,
+      email: map.get("COMPANY_EMAIL") ?? null
+    };
+  }
+
+  async create(data: CreateInvoiceData): Promise<InvoiceRecord> {
+    const created = await this.db.salesInvoice.create({
+      data: {
+        tenant_id: data.tenant_id,
+        reference_facture: data.reference_facture,
+        has_legal_number: false,
+        exercice_comptable: data.exercice_comptable,
+        commande_id: data.commande_id,
+        client_id: data.client_id,
+        secteur_zone_id: data.secteur_zone_id,
+        modalite_paiement_id: data.modalite_paiement_id,
+        formule_penalite_id: data.formule_penalite_id,
+        date_facture: data.date_facture,
+        date_echeance: data.date_echeance,
+        nb_jours_retard_penalite: data.nb_jours_retard_penalite,
+        penalite_calculee_tnd: data.penalite_calculee_tnd,
+        penalite_appliquee_tnd: data.penalite_appliquee_tnd,
+        penalite_surchargee: data.penalite_surchargee,
+        penalite_motif_surcharge: data.penalite_motif_surcharge,
+        montant_brut_ht: data.montant_brut_ht,
+        total_remise: data.total_remise,
+        montant_ht: data.montant_ht,
+        montant_fodec: data.montant_fodec,
+        total_base_tva: data.total_base_tva,
+        montant_tva: data.montant_tva,
+        total_tva_suspendue: data.total_tva_suspendue,
+        timbre_fiscal_applique: data.timbre_fiscal_applique,
+        timbre_fiscal: data.timbre_fiscal,
+        montant_ttc: data.montant_ttc,
+        net_a_payer_ttc: data.net_a_payer_ttc,
+        reliquat_tnd: "0.000",
+        vat_suspension_applied: data.vat_suspension_applied,
+        vat_suspension_cert_snapshot: data.vat_suspension_cert_snapshot,
+        vat_suspension_po_snapshot: data.vat_suspension_po_snapshot,
+        montant_lettres_fr: data.montant_lettres_fr,
+        montant_lettres_ar: data.montant_lettres_ar,
+        ventilation_tva_json: data.ventilation_tva_json as Prisma.InputJsonValue,
+        client_snapshot_json: data.client_snapshot_json as Prisma.InputJsonValue,
+        tenant_snapshot_json: data.tenant_snapshot_json as Prisma.InputJsonValue,
+        notes: data.notes,
+        statut_facture: "EN_COURS",
+        statut_reglement: "NON_REGLEE",
+        created_by: data.user_id,
+        updated_by: data.user_id,
+        lignes: {
+          create: data.lignes.map((line) => ({
+            tenant_id: data.tenant_id,
+            commande_ligne_id: line.commande_ligne_id,
+            ordre: line.ordre,
+            article_id: line.article_id,
+            code_article_snapshot: line.code_article_snapshot,
+            designation_snapshot_fr: line.designation_snapshot_fr,
+            designation_snapshot_ar: line.designation_snapshot_ar,
+            designation_complementaire: line.designation_complementaire,
+            unite_code_snapshot: line.unite_code_snapshot,
+            quantite: line.quantite,
+            prix_unitaire_ht: line.prix_unitaire_ht,
+            prix_verrouille: line.prix_verrouille,
+            tarif_source: line.tarif_source,
+            tarif_source_id: line.tarif_source_id,
+            discount_type: line.discount_type,
+            taux_remise_pct: line.taux_remise_pct,
+            remise_fixe_tnd: line.remise_fixe_tnd,
+            remise_depasse_plafond: line.remise_depasse_plafond,
+            soumis_fodec: line.soumis_fodec,
+            tva_id: line.tva_id,
+            tva_code_snapshot: line.tva_code_snapshot,
+            taux_tva_theorique: line.taux_tva_theorique,
+            taux_tva_effectif: line.taux_tva_effectif,
+            brut_ht: line.brut_ht,
+            montant_remise: line.montant_remise,
+            net_ht: line.net_ht,
+            montant_fodec: line.montant_fodec,
+            base_tva: line.base_tva,
+            montant_tva: line.montant_tva,
+            montant_ttc: line.montant_ttc
+          }))
+        }
+      },
+      include: invoiceInclude
+    });
+
+    return mapInvoice(created);
+  }
+
+  async update(tenantId: string, id: string, data: UpdateInvoiceData): Promise<InvoiceRecord> {
+    return this.db.$transaction(async (tx) => {
+      await tx.salesInvoiceLine.deleteMany({
+        where: { tenant_id: tenantId, facture_id: id }
+      });
+
+      const updated = await tx.salesInvoice.update({
+        where: { id },
+        data: {
+          exercice_comptable: data.exercice_comptable,
+          modalite_paiement_id: data.modalite_paiement_id,
+          formule_penalite_id: data.formule_penalite_id,
+          date_facture: data.date_facture,
+          date_echeance: data.date_echeance,
+          nb_jours_retard_penalite: data.nb_jours_retard_penalite,
+          penalite_calculee_tnd: data.penalite_calculee_tnd,
+          penalite_appliquee_tnd: data.penalite_appliquee_tnd,
+          penalite_surchargee: data.penalite_surchargee,
+          penalite_motif_surcharge: data.penalite_motif_surcharge,
+          montant_brut_ht: data.montant_brut_ht,
+          total_remise: data.total_remise,
+          montant_ht: data.montant_ht,
+          montant_fodec: data.montant_fodec,
+          total_base_tva: data.total_base_tva,
+          montant_tva: data.montant_tva,
+          total_tva_suspendue: data.total_tva_suspendue,
+          timbre_fiscal_applique: data.timbre_fiscal_applique,
+          timbre_fiscal: data.timbre_fiscal,
+          montant_ttc: data.montant_ttc,
+          net_a_payer_ttc: data.net_a_payer_ttc,
+          vat_suspension_applied: data.vat_suspension_applied,
+          vat_suspension_cert_snapshot: data.vat_suspension_cert_snapshot,
+          vat_suspension_po_snapshot: data.vat_suspension_po_snapshot,
+          montant_lettres_fr: data.montant_lettres_fr,
+          montant_lettres_ar: data.montant_lettres_ar,
+          ventilation_tva_json: data.ventilation_tva_json as Prisma.InputJsonValue,
+          client_snapshot_json: data.client_snapshot_json as Prisma.InputJsonValue,
+          notes: data.notes,
+          updated_by: data.user_id,
+          version_lock: { increment: 1 },
+          lignes: {
+            create: data.lignes.map((line) => ({
+              tenant_id: tenantId,
+              commande_ligne_id: line.commande_ligne_id,
+              ordre: line.ordre,
+              article_id: line.article_id,
+              code_article_snapshot: line.code_article_snapshot,
+              designation_snapshot_fr: line.designation_snapshot_fr,
+              designation_snapshot_ar: line.designation_snapshot_ar,
+              designation_complementaire: line.designation_complementaire,
+              unite_code_snapshot: line.unite_code_snapshot,
+              quantite: line.quantite,
+              prix_unitaire_ht: line.prix_unitaire_ht,
+              prix_verrouille: line.prix_verrouille,
+              tarif_source: line.tarif_source,
+              tarif_source_id: line.tarif_source_id,
+              discount_type: line.discount_type,
+              taux_remise_pct: line.taux_remise_pct,
+              remise_fixe_tnd: line.remise_fixe_tnd,
+              remise_depasse_plafond: line.remise_depasse_plafond,
+              soumis_fodec: line.soumis_fodec,
+              tva_id: line.tva_id,
+              tva_code_snapshot: line.tva_code_snapshot,
+              taux_tva_theorique: line.taux_tva_theorique,
+              taux_tva_effectif: line.taux_tva_effectif,
+              brut_ht: line.brut_ht,
+              montant_remise: line.montant_remise,
+              net_ht: line.net_ht,
+              montant_fodec: line.montant_fodec,
+              base_tva: line.base_tva,
+              montant_tva: line.montant_tva,
+              montant_ttc: line.montant_ttc
+            }))
+          }
+        },
+        include: invoiceInclude
+      });
+
+      return mapInvoice(updated);
+    });
+  }
+
+  async updateStatus(
+    tenantId: string,
+    id: string,
+    statut: InvoiceStatus,
+    userId: string
+  ): Promise<InvoiceRecord> {
+    const updated = await this.db.salesInvoice.update({
+      where: { id, tenant_id: tenantId },
+      data: {
+        statut_facture: statut,
+        updated_by: userId,
+        version_lock: { increment: 1 }
+      },
+      include: invoiceInclude
+    });
+    return mapInvoice(updated);
+  }
+
+  async validateAtomic(params: ValidateInvoiceAtomicParams): Promise<InvoiceRecord> {
+    return this.db.$transaction(async (tx) => {
+      const existing = await tx.salesInvoice.findFirstOrThrow({
+        where: { id: params.invoiceId, tenant_id: params.tenantId }
+      });
+
+      let referenceFacture = existing.reference_facture;
+      if (!existing.has_legal_number) {
+        const seqRows = await tx.$queryRaw<Array<{ dernier_numero: number }>>`
+          INSERT INTO "com_sequence_document" ("id", "tenant_id", "document_type", "exercice", "dernier_numero", "updated_at")
+          VALUES (${crypto.randomUUID()}::uuid, ${params.tenantId}::uuid, 'INVOICE'::"SalesDocumentType", ${params.exerciceComptable}, 1, NOW())
+          ON CONFLICT ("tenant_id", "document_type", "exercice")
+          DO UPDATE SET
+            "dernier_numero" = "com_sequence_document"."dernier_numero" + 1,
+            "updated_at" = NOW()
+          RETURNING "dernier_numero"
+        `;
+        const nextSeq = seqRows[0]?.dernier_numero ?? 1;
+        referenceFacture = formatInvoiceNumber(
+          params.numberFormat,
+          params.exerciceComptable,
+          nextSeq
+        );
+      }
+
+      // Update order lines qte_facturee if linked to an order
+      for (const item of params.orderLineQuantities) {
+        const orderLine = await tx.salesOrderLine.findFirst({
+          where: { id: item.commande_ligne_id, tenant_id: params.tenantId }
+        });
+        if (orderLine) {
+          const currentFacturee = tndStringToMillimesBigInt(orderLine.qte_facturee.toFixed(3));
+          const nextFacturee = currentFacturee + item.quantite_milli;
+          await tx.salesOrderLine.update({
+            where: { id: orderLine.id },
+            data: { qte_facturee: millimesBigIntToTndString(nextFacturee) }
+          });
+        }
+      }
+
+      // Lock customer & update encours without double counting
+      const lockedClients = await tx.$queryRaw<Array<{ encours_consomme_tnd: string }>>`
+        SELECT "encours_consomme_tnd"::text
+        FROM "ref_client"
+        WHERE "id" = ${existing.client_id}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+        FOR UPDATE
+      `;
+      const currentEncours = tndStringToMillimesBigInt(
+        lockedClients[0]?.encours_consomme_tnd ?? "0.000"
+      );
+      const rawNextEncours =
+        currentEncours + params.net_a_payer_millimes - params.invoicedOrderTtcMillimes;
+      const nextEncours = rawNextEncours < 0n ? 0n : rawNextEncours;
+
+      await tx.customer.update({
+        where: { id: existing.client_id },
+        data: { encours_consomme_tnd: millimesBigIntToTndString(nextEncours) }
+      });
+
+      // Recreate payment schedule atomically
+      await tx.paymentSchedule.deleteMany({
+        where: { tenant_id: params.tenantId, facture_id: params.invoiceId }
+      });
+
+      const updated = await tx.salesInvoice.update({
+        where: { id: params.invoiceId },
+        data: {
+          reference_facture: referenceFacture,
+          has_legal_number: true,
+          date_echeance: params.date_echeance,
+          montant_brut_ht: params.montant_brut_ht,
+          total_remise: params.total_remise,
+          montant_ht: params.montant_ht,
+          montant_fodec: params.montant_fodec,
+          total_base_tva: params.total_base_tva,
+          montant_tva: params.montant_tva,
+          total_tva_suspendue: params.total_tva_suspendue,
+          timbre_fiscal_applique: params.timbre_fiscal_applique,
+          timbre_fiscal: params.timbre_fiscal,
+          montant_ttc: params.montant_ttc,
+          net_a_payer_ttc: params.net_a_payer_ttc,
+          reliquat_tnd: params.net_a_payer_ttc,
+          vat_suspension_applied: params.vat_suspension_applied,
+          vat_suspension_cert_snapshot: params.vat_suspension_cert_snapshot,
+          vat_suspension_po_snapshot: params.vat_suspension_po_snapshot,
+          montant_lettres_fr: params.montant_lettres_fr,
+          montant_lettres_ar: params.montant_lettres_ar,
+          ventilation_tva_json: params.ventilation_tva_json as Prisma.InputJsonValue,
+          client_snapshot_json: params.client_snapshot_json as Prisma.InputJsonValue,
+          tenant_snapshot_json: params.tenant_snapshot_json as Prisma.InputJsonValue,
+          statut_facture: "VALIDEE",
+          statut_reglement: "NON_REGLEE",
+          validated_by: params.userId,
+          validated_at: params.validatedAt,
+          motif_annulation_validation: null,
+          updated_by: params.userId,
+          version_lock: { increment: 1 },
+          echeancier: {
+            create: params.echeancier.map((tranche) => ({
+              tenant_id: params.tenantId,
+              numero_tranche: tranche.numero_tranche,
+              pourcentage: tranche.pourcentage,
+              date_echeance: tranche.date_echeance,
+              montant_tnd: tranche.montant_tnd,
+              montant_regle_tnd: "0.000",
+              statut: "EN_ATTENTE"
+            }))
+          }
+        },
+        include: invoiceInclude
+      });
+
+      return mapInvoice(updated);
+    });
+  }
+
+  async cancelValidationAtomic(params: CancelValidationAtomicParams): Promise<InvoiceRecord> {
+    return this.db.$transaction(async (tx) => {
+      const existing = await tx.salesInvoice.findFirstOrThrow({
+        where: { id: params.invoiceId, tenant_id: params.tenantId }
+      });
+
+      for (const item of params.orderLineQuantities) {
+        const orderLine = await tx.salesOrderLine.findFirst({
+          where: { id: item.commande_ligne_id, tenant_id: params.tenantId }
+        });
+        if (orderLine) {
+          const currentFacturee = tndStringToMillimesBigInt(orderLine.qte_facturee.toFixed(3));
+          const nextFacturee =
+            currentFacturee > item.quantite_milli ? currentFacturee - item.quantite_milli : 0n;
+          await tx.salesOrderLine.update({
+            where: { id: orderLine.id },
+            data: { qte_facturee: millimesBigIntToTndString(nextFacturee) }
+          });
+        }
+      }
+
+      const lockedClients = await tx.$queryRaw<Array<{ encours_consomme_tnd: string }>>`
+        SELECT "encours_consomme_tnd"::text
+        FROM "ref_client"
+        WHERE "id" = ${existing.client_id}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+        FOR UPDATE
+      `;
+      const currentEncours = tndStringToMillimesBigInt(
+        lockedClients[0]?.encours_consomme_tnd ?? "0.000"
+      );
+      const rawNextEncours =
+        currentEncours - params.net_a_payer_millimes + params.invoicedOrderTtcMillimes;
+      const nextEncours = rawNextEncours < 0n ? 0n : rawNextEncours;
+
+      await tx.customer.update({
+        where: { id: existing.client_id },
+        data: { encours_consomme_tnd: millimesBigIntToTndString(nextEncours) }
+      });
+
+      await tx.paymentSchedule.deleteMany({
+        where: { tenant_id: params.tenantId, facture_id: params.invoiceId }
+      });
+
+      const updated = await tx.salesInvoice.update({
+        where: { id: params.invoiceId },
+        data: {
+          statut_facture: "EN_COURS",
+          statut_reglement: "NON_REGLEE",
+          reliquat_tnd: "0.000",
+          validated_by: null,
+          validated_at: null,
+          motif_annulation_validation: params.motif,
+          updated_by: params.userId,
+          version_lock: { increment: 1 }
+        },
+        include: invoiceInclude
+      });
+
+      return mapInvoice(updated);
+    });
+  }
+}

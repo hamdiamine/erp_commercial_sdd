@@ -122,7 +122,10 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/parameters$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "parameters:manage", "sales:read"] },
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "parameters:manage", "sales:read", "sales.invoices.read", "sales.invoices.write"]
+    },
     target: "commercial"
   },
   {
@@ -249,7 +252,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/vat$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "taxes:manage", "products:manage", "price_lists:manage", "sales:read"]
+      anyOf: ["referentials:read", "taxes:manage", "products:manage", "price_lists:manage", "sales:read", "sales.invoices.read", "sales.invoices.write"]
     },
     target: "commercial"
   },
@@ -355,7 +358,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/catalog\/items$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "products:manage", "price_lists:manage", "sales:read"]
+      anyOf: ["referentials:read", "products:manage", "price_lists:manage", "sales:read", "sales.invoices.read", "sales.invoices.write"]
     },
     target: "commercial"
   },
@@ -432,7 +435,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/payment-terms$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "payment_terms:manage", "customers:manage", "sales:read"]
+      anyOf: ["referentials:read", "payment_terms:manage", "customers:manage", "sales:read", "sales.invoices.read", "sales.invoices.write"]
     },
     target: "commercial"
   },
@@ -536,13 +539,13 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/customers$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage", "sales:read"] },
+    access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage", "sales:read", "sales.invoices.read", "sales.invoices.write"] },
     target: "commercial"
   },
   {
     method: "GET",
     pattern: new RegExp(`^/api/referentials/customers/${UUID_SEG}$`),
-    access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage", "sales:read"] },
+    access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage", "sales:read", "sales.invoices.read", "sales.invoices.write"] },
     target: "commercial"
   },
   {
@@ -620,7 +623,17 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/penalty-formulas$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "penalty_formulas:manage", "sales:read", "order:create", "sales.orders.read", "sales.orders.write"]
+      anyOf: [
+        "referentials:read",
+        "penalty_formulas:manage",
+        "sales:read",
+        "order:create",
+        "sales.orders.read",
+        "sales.orders.write",
+        "invoice:create",
+        "sales.invoices.read",
+        "sales.invoices.write"
+      ]
     },
     target: "commercial"
   },
@@ -661,7 +674,10 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "POST",
     pattern: /^\/api\/sales\/pricing\/resolve$/,
-    access: { kind: "permissions", anyOf: ["sales:read", "quote:create"] },
+    access: {
+      kind: "permissions",
+      anyOf: ["sales:read", "quote:create", "order:create", "sales.orders.write", "invoice:create", "sales.invoices.write"]
+    },
     target: "commercial"
   },
   {
@@ -818,6 +834,103 @@ const ROUTE_RULES: readonly RouteRule[] = [
     access: {
       kind: "permissions",
       anyOf: ["sales:read", "sales.orders.read", "order:create", "sales.orders.write"]
+    },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Sales Flow Lot 3 (Invoices)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/sales\/invoices$/,
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.invoices.read",
+        "invoice:create",
+        "sales.invoices.write",
+        "invoice:validate",
+        "sales.invoices.validate"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/sales\/invoices$/,
+    access: { kind: "permissions", anyOf: ["invoice:create", "sales.invoices.write"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/invoices/from-order/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["invoice:create", "sales.invoices.write"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/orders/${UUID_SEG}/create-invoice$`),
+    access: { kind: "permissions", anyOf: ["invoice:create", "sales.invoices.write"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/sales/invoices/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.invoices.read",
+        "invoice:create",
+        "sales.invoices.write",
+        "invoice:validate",
+        "sales.invoices.validate"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/sales/invoices/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["invoice:create", "sales.invoices.write"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/invoices/${UUID_SEG}/submit$`),
+    access: { kind: "permissions", anyOf: ["invoice:create", "sales.invoices.write"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/invoices/${UUID_SEG}/validate$`),
+    access: { kind: "permissions", anyOf: ["invoice:validate", "sales.invoices.validate"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/invoices/${UUID_SEG}/cancel-validation$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["invoice:cancel_validation", "invoice:validate", "sales.invoices.validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/sales/invoices/${UUID_SEG}/pdf$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.invoices.read",
+        "invoice:create",
+        "sales.invoices.write",
+        "invoice:validate",
+        "sales.invoices.validate"
+      ]
     },
     target: "commercial"
   }

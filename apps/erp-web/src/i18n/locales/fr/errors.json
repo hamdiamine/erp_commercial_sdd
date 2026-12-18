@@ -84,6 +84,12 @@
     "ERR-CMD-001": "Création refusée : ce client est bloqué en recouvrement, en contentieux ou inactif.",
     "ERR-CMD-002": "Impossible de convertir un devis expiré en commande.",
     "ERR-CMD-SELF-APPROVE-FORBIDDEN": "Séparation des tâches : vous ne pouvez pas valider votre propre demande d'annulation.",
+    "ERR-CMD-CREDIT-BLOCKED": "Impossible de facturer cette commande tant qu'elle est bloquée pour dépassement d'encours.",
+    "ERR-CMD-OVER-INVOICING": "La quantité à facturer dépasse le reliquat facturable restant sur la commande.",
+    "ERR-FAC-PRICE-LOCKED": "Le prix unitaire HT de cet article est verrouillé en facturation et ne peut pas être modifié.",
+    "ERR-FAC-PENALTY-LOCKED": "La surcharge manuelle de la pénalité n'est pas autorisée par cette formule.",
+    "ERR-FAC-IMMUTABLE": "Cette facture n'est plus modifiable dans son statut actuel (immuabilité légale).",
+    "ERR-FAC-IMMUTABLE-USE-CREDIT-NOTE": "Annulation de validation impossible (règlement ou avoir existant) : veuillez émettre une Facture d'Avoir.",
     "NETWORK": "Impossible de joindre le serveur. Vérifiez votre connexion.",
     "UNKNOWN": "Une erreur inattendue s'est produite."
   }

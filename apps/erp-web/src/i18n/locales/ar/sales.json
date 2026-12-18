@@ -248,7 +248,8 @@
       "requestCancel": "طلب الإلغاء",
       "validateCancel": "قرار الإلغاء",
       "decideCancel": "الموافقة / رفض الإلغاء",
-      "previewPdf": "معاينة PDF"
+      "previewPdf": "معاينة PDF",
+      "invoice": "فوترة"
     },
     "alerts": {
       "creditBlockedTitle": "الطلب مجمد بسبب تجاوز سقف الديون",
@@ -315,6 +316,150 @@
       "cancelRequested": "تم تقديم طلب إلغاء للطلب {{numero}}.",
       "cancelApproved": "تم إلغاء الطلب {{numero}} وتحرير السقف.",
       "cancelRefused": "تم رفض طلب الإلغاء واسترجاع الطلب {{numero}}."
+    }
+  },
+  "invoices": {
+    "title": "فواتير الحرفاء",
+    "subtitle": "الفوترة القانونية التونسية، الترقيم التسلسلي المتصل، جدولة الخلاص ومتابعة المستحقات.",
+    "newInvoice": "+ فاتورة جديدة",
+    "searchPlaceholder": "البحث بالمرجع أو الحريف أو المعرّف الجبائي...",
+    "kpis": {
+      "inProgress": "قيد الإعداد",
+      "toValidate": "للمصادقة",
+      "monthValidatedCa": "رقم المعاملات المصادق عليه للشهر",
+      "monthValidatedHint": "فواتير مصادق عليها TTC",
+      "overdueUnpaid": "مستحقات متأخرة غير مستخلصة",
+      "overdueHint": "المتبقي المتجاوز لتاريخ الاستحقاق"
+    },
+    "tabs": {
+      "ALL": "الكل",
+      "EN_COURS": "قيد الإعداد",
+      "EN_VALIDATION": "للمصادقة",
+      "VALIDEE": "مصادق عليها",
+      "UNPAID_OVERDUE": "غير مستخلصة / متأخرة",
+      "PAID": "مستخلصة"
+    },
+    "filters": {
+      "dateFrom": "من تاريخ",
+      "dateTo": "إلى تاريخ"
+    },
+    "statuses": {
+      "EN_COURS": "قيد الإعداد",
+      "EN_VALIDATION": "للمصادقة",
+      "VALIDEE": "مصادق عليها",
+      "ANNULEE": "ملغاة"
+    },
+    "settlements": {
+      "NON_REGLEE": "غير مستخلصة",
+      "REGLEE_PARTIELLEMENT": "مستخلصة جزئياً",
+      "REGLEE_TOTALEMENT": "مستخلصة كلياً",
+      "OVERDUE": "متأخرة"
+    },
+    "scheduleStatuses": {
+      "EN_ATTENTE": "في الانتظار",
+      "REGLEE_PARTIELLEMENT": "جزئياً",
+      "REGLEE": "مستخلص"
+    },
+    "table": {
+      "reference": "المرجع",
+      "fromOrder": "طلب",
+      "client": "الحريف / المعرّف الجبائي",
+      "dates": "التاريخ / الاستحقاق",
+      "totalAndBalance": "المجموع TTC / المتبقي",
+      "reliquat": "المتبقي",
+      "status": "الحالة"
+    },
+    "actions": {
+      "openControl": "فتح / مراقبة",
+      "save": "حفظ",
+      "submit": "إرسال للمصادقة",
+      "validate": "مصادقة",
+      "validateInvoice": "المصادقة على الفاتورة",
+      "cancelValidation": "إلغاء المصادقة",
+      "previewPdf": "معاينة PDF"
+    },
+    "header": {
+      "clientSection": "الحريف والنظام الجبائي",
+      "termsAndPenalty": "التواريخ وشروط الدفع وغرامة التأخير",
+      "dateFacture": "تاريخ الفاتورة",
+      "dateEcheance": "تاريخ الاستحقاق",
+      "vatStandard": "أداء عادي (TVA)",
+      "vatSuspended": "توقيف العمل بالأداء ({{cert}})",
+      "fodecExempt": "معفى من FODEC",
+      "stampExempt": "معفى من الطابع الجبائي"
+    },
+    "penalty": {
+      "formula": "صيغة غرامة التأخير",
+      "none": "بدون غرامة",
+      "delayDays": "أيام التأخير",
+      "calculated": "الغرامة المحتسبة (AST)",
+      "appliedOverride": "الغرامة المطبقة (د.ت)",
+      "overrideReason": "سبب التعديل",
+      "overrideReasonPlaceholder": "تبرير إجباري...",
+      "lockedByFormula": "المبلغ مقفل حسب الصيغة (غير قابل للتعديل في الفاتورة)."
+    },
+    "lines": {
+      "priceLocked": "سعر مقفل",
+      "priceLockedTooltip": "سعر الوحدة دون أداء مقفل في بطاقة المادة ولا يمكن تغييره."
+    },
+    "schedule": {
+      "title": "جدولة الخلاص (الأقساط)",
+      "tranche": "القسط",
+      "dueDate": "تاريخ الاستحقاق",
+      "amount": "المبلغ د.ت",
+      "empty": "اختر شرط الدفع لمعاينة جدولة الأقساط."
+    },
+    "summary": {
+      "title": "الملخص الجبائي (@repo/fiscal-tn)",
+      "stampDuty": "الطابع الجبائي",
+      "penalty": "غرامة التأخير",
+      "netToPayTtc": "الصافي للدفع TTC",
+      "amountInWordsLabel": "أوقفت هذه الفاتورة على مبلغ:"
+    },
+    "alerts": {
+      "vatSuspensionExpired": "تنبيه: شهادة توقيف العمل بالأداء على القيمة المضافة للحريف منتهية الصلاحية في تاريخ الفاتورة. سيتم تطبيق الأداء العادي.",
+      "lastCancelReason": "آخر سبب لإلغاء المصادقة:"
+    },
+    "modals": {
+      "validate": {
+        "title": "تأكيد المصادقة القانونية",
+        "description": "تمنح المصادقة رقماً قانونياً متسلسلاً بدون انقطاع للفاتورة {{reference}} وتثبّت المبالغ وتنشئ جدول الأقساط.",
+        "scheduleTitle": "جدول الأقساط الذي سيتم تثبيته",
+        "confirm": "المصادقة النهائية"
+      },
+      "cancelValidation": {
+        "title": "إلغاء المصادقة على الفاتورة",
+        "description": "ستعود الفاتورة {{reference}} إلى حالة قيد الإعداد وسيتم حذف جدول الأقساط (ممكن فقط قبل أي خلاص أو إشعار دائن).",
+        "motifLabel": "سبب الإلغاء",
+        "motifPlaceholder": "اشرح سبب إلغاء المصادقة (10 أحرف على الأقل)...",
+        "minLengthHint": "10 أحرف على الأقل مطلوبة للتدقيق.",
+        "confirm": "تأكيد الإلغاء"
+      },
+      "fromOrder": {
+        "title": "فوترة طلب الحريف",
+        "description": "فوترة كلية أو جزئية من الطلب {{numero}} ({{client}}).",
+        "remainingQty": "المتبقي للفوترة",
+        "invoiceQty": "الكمية للفوترة",
+        "overflowWarning": "كمية مدخلة تتجاوز المتبقي القابل للفوترة.",
+        "confirm": "إنشاء الفاتورة"
+      }
+    },
+    "pdfSheet": {
+      "title": "معاينة PDF القانونية — {{reference}}",
+      "description": "فاتورة قانونية تونسية تتضمن تفصيل الأداء وFODEC والطابع الجبائي وجدول الأقساط والمبلغ بالحروف.",
+      "loading": "جاري توليد ملف PDF القانوني...",
+      "error": "تعذر تحميل معاينة PDF."
+    },
+    "empty": {
+      "title": "لا توجد فواتير",
+      "description": "أنشئ فاتورة مباشرة جديدة أو قم بفوترة طلب حريف."
+    },
+    "toasts": {
+      "created": "تم إنشاء الفاتورة {{reference}} بنجاح.",
+      "updated": "تم حفظ الفاتورة {{reference}}.",
+      "submitted": "تم إرسال الفاتورة للمصادقة.",
+      "validated": "تمت المصادقة على الفاتورة تحت المرجع القانوني {{reference}}.",
+      "validationCancelled": "تم إلغاء المصادقة وعادت الفاتورة إلى قيد الإعداد."
     }
   }
 }

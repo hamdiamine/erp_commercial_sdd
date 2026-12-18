@@ -54,6 +54,9 @@ export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
   { code: "invoice:create", type: "ACTION", module: "SALES", label_key: "permissions.sales.invoiceCreate" },
   { code: "invoice:validate", type: "ACTION", module: "SALES", label_key: "permissions.sales.invoiceValidate" },
   { code: "invoice:cancel_validation", type: "ACTION", module: "SALES", label_key: "permissions.sales.invoiceCancelValidation" },
+  { code: "sales.invoices.read", type: "ACTION", module: "SALES", label_key: "permissions.sales.invoicesRead" },
+  { code: "sales.invoices.write", type: "ACTION", module: "SALES", label_key: "permissions.sales.invoicesWrite" },
+  { code: "sales.invoices.validate", type: "ACTION", module: "SALES", label_key: "permissions.sales.invoicesValidate" },
   { code: "credit_note:create", type: "ACTION", module: "SALES", label_key: "permissions.sales.creditNoteCreate" },
   { code: "credit_note:validate", type: "ACTION", module: "SALES", label_key: "permissions.sales.creditNoteValidate" },
   { code: "payment:record", type: "ACTION", module: "SALES", label_key: "permissions.sales.paymentRecord" }

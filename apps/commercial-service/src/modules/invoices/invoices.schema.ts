@@ -1,0 +1,143 @@
+import { z } from "zod";
+import { quoteLineInputSchema } from "../quotes/quotes.schema.js";
+
+const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+const DECIMAL_3_REGEX = /^\d+(\.\d{1,3})?$/;
+
+export const invoiceStatusEnumSchema = z.enum([
+  "EN_COURS",
+  "EN_VALIDATION",
+  "VALIDEE",
+  "ANNULEE"
+]);
+
+export const paymentSettlementStatusEnumSchema = z.enum([
+  "NON_REGLEE",
+  "REGLEE_PARTIELLEMENT",
+  "REGLEE_TOTALEMENT"
+]);
+
+export const invoiceIdParamsSchema = z.object({
+  id: z.string().uuid()
+});
+
+export const fromOrderParamsSchema = z.object({
+  orderId: z.string().uuid()
+});
+
+const booleanQuerySchema = z
+  .union([z.boolean(), z.enum(["true", "false", "1", "0"])])
+  .transform((v) => v === true || v === "true" || v === "1")
+  .optional();
+
+export const listInvoicesQuerySchema = z.object({
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(20),
+  q: z.string().trim().max(120).optional(),
+  search: z.string().trim().max(120).optional(),
+  statutFacture: invoiceStatusEnumSchema.optional(),
+  statut_facture: invoiceStatusEnumSchema.optional(),
+  statutReglement: paymentSettlementStatusEnumSchema.optional(),
+  statut_reglement: paymentSettlementStatusEnumSchema.optional(),
+  clientId: z.string().uuid().optional(),
+  client_id: z.string().uuid().optional(),
+  secteurZoneId: z.string().uuid().optional(),
+  secteur_zone_id: z.string().uuid().optional(),
+  dateFrom: z.string().regex(ISO_DATE_REGEX).optional(),
+  date_from: z.string().regex(ISO_DATE_REGEX).optional(),
+  dateTo: z.string().regex(ISO_DATE_REGEX).optional(),
+  date_to: z.string().regex(ISO_DATE_REGEX).optional(),
+  echuesUniquement: booleanQuerySchema,
+  echues_uniquement: booleanQuerySchema
+});
+
+export const invoiceLineInputSchema = quoteLineInputSchema.extend({
+  commande_ligne_id: z.string().uuid().nullable().optional(),
+  include_linked_elements: z.boolean().optional()
+});
+
+export const createInvoiceBodySchema = z
+  .object({
+    client_id: z.string().uuid(),
+    date_facture: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD"),
+    modalite_paiement_id: z.string().uuid(),
+    formule_penalite_id: z.string().uuid().nullable().optional(),
+    nb_jours_retard_penalite: z.coerce.number().int().min(0).max(3650).default(0),
+    penalite_appliquee_tnd: z
+      .string()
+      .regex(DECIMAL_3_REGEX, "Format TND attendu (3 décimales max)")
+      .optional(),
+    penalite_motif_surcharge: z.string().trim().max(1000).nullable().optional(),
+    notes: z.string().trim().max(4000).nullable().optional(),
+    lignes: z
+      .array(invoiceLineInputSchema)
+      .min(1, "Une facture doit contenir au moins une ligne")
+  })
+  .strict();
+
+export const invoiceFromOrderLineSelectionSchema = z
+  .object({
+    commande_ligne_id: z.string().uuid(),
+    quantite: z.string().regex(DECIMAL_3_REGEX, "Format quantité invalide"),
+    designation_complementaire: z.string().trim().max(300).nullable().optional()
+  })
+  .strict();
+
+export const createInvoiceFromOrderBodySchema = z
+  .object({
+    date_facture: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD").optional(),
+    modalite_paiement_id: z.string().uuid().optional(),
+    formule_penalite_id: z.string().uuid().nullable().optional(),
+    nb_jours_retard_penalite: z.coerce.number().int().min(0).max(3650).optional(),
+    penalite_appliquee_tnd: z
+      .string()
+      .regex(DECIMAL_3_REGEX, "Format TND attendu (3 décimales max)")
+      .optional(),
+    penalite_motif_surcharge: z.string().trim().max(1000).nullable().optional(),
+    notes: z.string().trim().max(4000).nullable().optional(),
+    lignes: z.array(invoiceFromOrderLineSelectionSchema).min(1).optional()
+  })
+  .strict()
+  .optional();
+
+export const updateInvoiceBodySchema = z
+  .object({
+    date_facture: z.string().regex(ISO_DATE_REGEX).optional(),
+    modalite_paiement_id: z.string().uuid().optional(),
+    formule_penalite_id: z.string().uuid().nullable().optional(),
+    nb_jours_retard_penalite: z.coerce.number().int().min(0).max(3650).optional(),
+    penalite_appliquee_tnd: z
+      .string()
+      .regex(DECIMAL_3_REGEX, "Format TND attendu (3 décimales max)")
+      .nullable()
+      .optional(),
+    penalite_motif_surcharge: z.string().trim().max(1000).nullable().optional(),
+    notes: z.string().trim().max(4000).nullable().optional(),
+    lignes: z.array(invoiceLineInputSchema).min(1).optional(),
+    version_lock: z.number().int().min(1).optional()
+  })
+  .strict();
+
+export const cancelValidationBodySchema = z
+  .object({
+    motif_annulation_validation: z
+      .string()
+      .trim()
+      .min(10, "Le motif d'annulation de validation doit contenir au moins 10 caractères")
+      .max(1000)
+  })
+  .strict();
+
+export const invoicePdfQuerySchema = z.object({
+  lang: z.enum(["fr", "ar"]).default("fr")
+});
+
+export type InvoiceIdParams = z.infer<typeof invoiceIdParamsSchema>;
+export type FromOrderParams = z.infer<typeof fromOrderParamsSchema>;
+export type ListInvoicesQuery = z.infer<typeof listInvoicesQuerySchema>;
+export type InvoiceLineInput = z.infer<typeof invoiceLineInputSchema>;
+export type CreateInvoiceBody = z.infer<typeof createInvoiceBodySchema>;
+export type CreateInvoiceFromOrderBody = z.infer<typeof createInvoiceFromOrderBodySchema>;
+export type UpdateInvoiceBody = z.infer<typeof updateInvoiceBodySchema>;
+export type CancelValidationBody = z.infer<typeof cancelValidationBodySchema>;
+export type InvoicePdfQuery = z.infer<typeof invoicePdfQuerySchema>;

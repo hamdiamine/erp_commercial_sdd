@@ -32,6 +32,7 @@ import { useLogoutMutation, usePermissions } from "../features/auth/use-permissi
 import { useFiscalYearsQuery } from "../features/company/hooks.js";
 import { useQuotesPendingBadgeQuery } from "../features/sales/quotes-hooks.js";
 import { useOrdersAlertBadgeQuery } from "../features/sales/orders-hooks.js";
+import { useInvoicesPendingBadgeQuery } from "../features/sales/invoices-hooks.js";
 import { LanguageThemeControls } from "./language-theme-controls.js";
 import {
   SIDEBAR_NAV_ENTRIES,
@@ -167,7 +168,7 @@ function SidebarNav({
   entries: readonly NavEntry[];
   collapsed: boolean;
   idPrefix: string;
-  badges?: Partial<Record<"quotesPending" | "ordersAlerts", number>>;
+  badges?: Partial<Record<"quotesPending" | "ordersAlerts" | "invoicesPending", number>>;
   onNavigate?: () => void;
 }) {
   const { t } = useTranslation("common");
@@ -310,12 +311,23 @@ export function AppShell() {
       permissions.includes("order:create") ||
       permissions.includes("sales.orders.write"));
   const ordersAlertBadgeQuery = useOrdersAlertBadgeQuery(canSeeSalesOrders);
+  const canSeeSalesInvoices =
+    Boolean(user) &&
+    permissions.includes("menu:sales") &&
+    (permissions.includes("sales:read") ||
+      permissions.includes("sales.invoices.read") ||
+      permissions.includes("invoice:create") ||
+      permissions.includes("sales.invoices.write") ||
+      permissions.includes("invoice:validate") ||
+      permissions.includes("sales.invoices.validate"));
+  const pendingInvoicesBadgeQuery = useInvoicesPendingBadgeQuery(canSeeSalesInvoices);
   const sidebarBadges = React.useMemo(
     () => ({
       quotesPending: pendingQuotesBadgeQuery.data ?? 0,
-      ordersAlerts: ordersAlertBadgeQuery.data ?? 0
+      ordersAlerts: ordersAlertBadgeQuery.data ?? 0,
+      invoicesPending: pendingInvoicesBadgeQuery.data ?? 0
     }),
-    [pendingQuotesBadgeQuery.data, ordersAlertBadgeQuery.data]
+    [pendingQuotesBadgeQuery.data, ordersAlertBadgeQuery.data, pendingInvoicesBadgeQuery.data]
   );
   const logoutMutation = useLogoutMutation();
 

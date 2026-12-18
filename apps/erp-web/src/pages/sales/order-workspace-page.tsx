@@ -15,6 +15,7 @@ import {
   Check,
   CheckCircle2,
   Copy,
+  FileSpreadsheet,
   FileText,
   Info,
   Loader2,
@@ -49,6 +50,8 @@ import { usePaymentTermsQuery } from "../../features/referentials/payment-terms-
 import { usePenaltyFormulasQuery } from "../../features/referentials/penalty-formulas-hooks.js";
 import type { ArticleService, Customer } from "../../features/referentials/types.js";
 import { useVatRatesQuery } from "../../features/referentials/vat-hooks.js";
+import { CreateInvoiceFromOrderDialog } from "../../features/sales/components/invoice-modals.js";
+import { useCreateInvoiceFromOrderMutation } from "../../features/sales/invoices-hooks.js";
 import {
   OrderCancelDecideDialog,
   OrderCancelRequestDialog,
@@ -68,6 +71,7 @@ import {
 } from "../../features/sales/orders-hooks.js";
 import { resolveSalesPricingApi } from "../../features/sales/quotes-hooks.js";
 import type {
+  CreateInvoiceFromOrderPayload,
   OrderStatus,
   SalesQuoteLinePayload,
   TariffSource
@@ -233,6 +237,24 @@ export function OrderWorkspacePage() {
   const [requestCancelOpen, setRequestCancelOpen] = React.useState(false);
   const [decideCancelOpen, setDecideCancelOpen] = React.useState(false);
   const [pdfOpen, setPdfOpen] = React.useState(false);
+  const [invoiceModalOpen, setInvoiceModalOpen] = React.useState(false);
+  const createInvoiceFromOrderMutation = useCreateInvoiceFromOrderMutation();
+
+  const handleConfirmCreateInvoice = async (
+    orderId: string,
+    payload: CreateInvoiceFromOrderPayload
+  ) => {
+    try {
+      const created = await createInvoiceFromOrderMutation.mutateAsync({ orderId, payload });
+      toast.success(
+        t("sales:invoices.toasts.created", { reference: created.reference_facture })
+      );
+      setInvoiceModalOpen(false);
+      navigate(`/sales/invoices/${created.id}`);
+    } catch (error) {
+      toast.error(t(getApiErrorTranslationKey(error)));
+    }
+  };
 
   const articleTriggerRefs = React.useRef<Record<string, HTMLButtonElement | null>>({});
 
@@ -666,6 +688,27 @@ export function OrderWorkspacePage() {
                 >
                   <Unlock className="h-4 w-4" />
                   <span>{t("sales:orders.actions.unblockFull")}</span>
+                </Button>
+              </Can>
+            )}
+
+            {order &&
+              (order.statut === "EN_COURS" ||
+                order.statut === "LIVREE_PARTIELLEMENT" ||
+                order.statut === "LIVREE") &&
+              order.lignes.some(
+                (l) =>
+                  Number(l.qte_commandee) - Number(l.qte_facturee) - Number(l.qte_soldee) > 0
+              ) && (
+              <Can anyOf={["invoice:create", "sales.invoices.write"]}>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => setInvoiceModalOpen(true)}
+                  className="gap-1.5"
+                >
+                  <FileSpreadsheet className="h-4 w-4" />
+                  <span>{t("sales:orders.actions.invoice")}</span>
                 </Button>
               </Can>
             )}
@@ -1333,6 +1376,13 @@ export function OrderWorkspacePage() {
             onOpenChange={setPdfOpen}
             orderId={order.id}
             numeroCommande={order.numero_commande}
+          />
+          <CreateInvoiceFromOrderDialog
+            open={invoiceModalOpen}
+            onOpenChange={setInvoiceModalOpen}
+            order={order}
+            isPending={createInvoiceFromOrderMutation.isPending}
+            onConfirm={handleConfirmCreateInvoice}
           />
         </>
       )}

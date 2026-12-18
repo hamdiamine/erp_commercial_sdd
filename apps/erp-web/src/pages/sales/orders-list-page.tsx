@@ -12,6 +12,7 @@ import {
   ClipboardList,
   Clock,
   ExternalLink,
+  FileSpreadsheet,
   FileText,
   Plus,
   Search,
@@ -36,8 +37,11 @@ import {
   TableRow,
   cn
 } from "@repo/ui";
+import { toast } from "sonner";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
 import { Can } from "../../features/auth/can.js";
+import { CreateInvoiceFromOrderDialog } from "../../features/sales/components/invoice-modals.js";
+import { useCreateInvoiceFromOrderMutation } from "../../features/sales/invoices-hooks.js";
 import {
   OrderCancelDecideDialog,
   OrderPdfPreviewSheet,
@@ -45,7 +49,12 @@ import {
 } from "../../features/sales/components/order-modals.js";
 import { OrderStatusBadge } from "../../features/sales/components/order-status-badge.js";
 import { useOrdersListQuery } from "../../features/sales/orders-hooks.js";
-import type { OrderStatus, SalesOrderDto } from "../../features/sales/types.js";
+import type {
+  CreateInvoiceFromOrderPayload,
+  OrderStatus,
+  SalesOrderDto
+} from "../../features/sales/types.js";
+import { getApiErrorTranslationKey } from "../../lib/api-client.js";
 
 type OrderFilterTab =
   | "ALL"
@@ -69,6 +78,24 @@ export function OrdersListPage() {
   const [unblockTarget, setUnblockTarget] = React.useState<SalesOrderDto | null>(null);
   const [decideCancelTarget, setDecideCancelTarget] = React.useState<SalesOrderDto | null>(null);
   const [pdfTarget, setPdfTarget] = React.useState<SalesOrderDto | null>(null);
+  const [invoiceTarget, setInvoiceTarget] = React.useState<SalesOrderDto | null>(null);
+  const createInvoiceFromOrderMutation = useCreateInvoiceFromOrderMutation();
+
+  const handleConfirmCreateInvoice = async (
+    orderId: string,
+    payload: CreateInvoiceFromOrderPayload
+  ) => {
+    try {
+      const created = await createInvoiceFromOrderMutation.mutateAsync({ orderId, payload });
+      toast.success(
+        t("sales:invoices.toasts.created", { reference: created.reference_facture })
+      );
+      setInvoiceTarget(null);
+      navigate(`/sales/invoices/${created.id}`);
+    } catch (error) {
+      toast.error(t(getApiErrorTranslationKey(error)));
+    }
+  };
 
   React.useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -246,6 +273,27 @@ export function OrdersListPage() {
                   </Button>
                 </Can>
               )}
+
+              {(o.statut === "EN_COURS" ||
+                o.statut === "LIVREE_PARTIELLEMENT" ||
+                o.statut === "LIVREE") &&
+                o.lignes.some(
+                  (l) =>
+                    Number(l.qte_commandee) - Number(l.qte_facturee) - Number(l.qte_soldee) > 0
+                ) && (
+                  <Can anyOf={["invoice:create", "sales.invoices.write"]}>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => setInvoiceTarget(o)}
+                      className="h-8 gap-1 px-2 text-xs"
+                    >
+                      <FileSpreadsheet className="h-3.5 w-3.5" />
+                      <span>{t("sales:orders.actions.invoice")}</span>
+                    </Button>
+                  </Can>
+                )}
             </div>
           );
         }
@@ -579,6 +627,16 @@ export function OrdersListPage() {
         }}
         orderId={pdfTarget?.id ?? null}
         numeroCommande={pdfTarget?.numero_commande ?? ""}
+      />
+
+      <CreateInvoiceFromOrderDialog
+        open={Boolean(invoiceTarget)}
+        onOpenChange={(open) => {
+          if (!open) setInvoiceTarget(null);
+        }}
+        order={invoiceTarget}
+        isPending={createInvoiceFromOrderMutation.isPending}
+        onConfirm={handleConfirmCreateInvoice}
       />
     </div>
   );

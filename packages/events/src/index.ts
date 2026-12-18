@@ -336,6 +336,18 @@ export const commercialInvoiceValidatedEventSchema = baseEventEnvelopeSchema.ext
   })
 });
 
+export const commercialInvoiceValidationCancelledEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.invoice.validation_cancelled"),
+  payload: z.object({
+    invoice_id: z.string().uuid(),
+    invoice_number: z.string().min(1),
+    customer_id: z.string().uuid(),
+    total_ttc: tndAmountStringSchema,
+    motif_rejet_id: z.string().uuid().nullable().optional(),
+    commentaire: z.string().nullable().optional()
+  })
+});
+
 export const commercialCreditNoteCreatedEventSchema = baseEventEnvelopeSchema.extend({
   event_type: z.literal("commercial.credit_note.created"),
   payload: z.object({
@@ -379,6 +391,7 @@ export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialOrderCancelledEventSchema,
   commercialInvoiceCreatedEventSchema,
   commercialInvoiceValidatedEventSchema,
+  commercialInvoiceValidationCancelledEventSchema,
   commercialCreditNoteCreatedEventSchema,
   commercialPaymentRecordedEventSchema
 ]);
@@ -418,6 +431,9 @@ export type CommercialOrderClosedEvent = z.infer<typeof commercialOrderClosedEve
 export type CommercialOrderCancelledEvent = z.infer<typeof commercialOrderCancelledEventSchema>;
 export type CommercialInvoiceCreatedEvent = z.infer<typeof commercialInvoiceCreatedEventSchema>;
 export type CommercialInvoiceValidatedEvent = z.infer<typeof commercialInvoiceValidatedEventSchema>;
+export type CommercialInvoiceValidationCancelledEvent = z.infer<
+  typeof commercialInvoiceValidationCancelledEventSchema
+>;
 export type CommercialCreditNoteCreatedEvent = z.infer<typeof commercialCreditNoteCreatedEventSchema>;
 export type CommercialPaymentRecordedEvent = z.infer<typeof commercialPaymentRecordedEventSchema>;
 export type CommercialEvent = z.infer<typeof commercialEventSchema>;
@@ -446,6 +462,7 @@ export const kafkaEventSchema = z.discriminatedUnion("event_type", [
   commercialOrderCancelledEventSchema,
   commercialInvoiceCreatedEventSchema,
   commercialInvoiceValidatedEventSchema,
+  commercialInvoiceValidationCancelledEventSchema,
   commercialCreditNoteCreatedEventSchema,
   commercialPaymentRecordedEventSchema
 ]);

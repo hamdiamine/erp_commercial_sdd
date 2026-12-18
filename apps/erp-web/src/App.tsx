@@ -28,6 +28,8 @@ import { QuotesListPage } from "./pages/sales/quotes-list-page.js";
 import { QuoteWorkspacePage } from "./pages/sales/quote-workspace-page.js";
 import { OrdersListPage } from "./pages/sales/orders-list-page.js";
 import { OrderWorkspacePage } from "./pages/sales/order-workspace-page.js";
+import { InvoicesListPage } from "./pages/sales/invoices-list-page.js";
+import { InvoiceWorkspacePage } from "./pages/sales/invoice-workspace-page.js";
 import { RolesPage } from "./pages/roles-page.js";
 import { UsersPage } from "./pages/users-page.js";
 import { ThemeProvider } from "./providers/theme-provider.js";
@@ -136,6 +138,48 @@ export function App() {
                       ]}
                     >
                       <OrderWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/invoices"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "sales:read",
+                        "sales.invoices.read",
+                        "invoice:create",
+                        "sales.invoices.write",
+                        "invoice:validate",
+                        "sales.invoices.validate"
+                      ]}
+                    >
+                      <InvoicesListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/invoices/new"
+                  element={
+                    <ProtectedRoute anyOf={["invoice:create", "sales.invoices.write"]}>
+                      <InvoiceWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/invoices/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "sales:read",
+                        "sales.invoices.read",
+                        "invoice:create",
+                        "sales.invoices.write",
+                        "invoice:validate",
+                        "sales.invoices.validate"
+                      ]}
+                    >
+                      <InvoiceWorkspacePage />
                     </ProtectedRoute>
                   }
                 />

@@ -409,3 +409,235 @@ export interface UpdateSalesOrderPayload {
   lignes?: SalesQuoteLinePayload[];
   version_lock?: number;
 }
+
+// ============================================================================
+// Sales Invoices (Lot 3)
+// ============================================================================
+
+export type InvoiceStatus = "EN_COURS" | "EN_VALIDATION" | "VALIDEE" | "ANNULEE";
+
+export type PaymentSettlementStatus =
+  | "NON_REGLEE"
+  | "REGLEE_PARTIELLEMENT"
+  | "REGLEE_TOTALEMENT";
+
+export type PaymentScheduleStatus = "EN_ATTENTE" | "REGLEE_PARTIELLEMENT" | "REGLEE";
+
+export interface SalesInvoiceLineDto {
+  id: string;
+  commande_ligne_id: string | null;
+  ordre: number;
+  article_id: string;
+  code_article_snapshot: string;
+  designation_snapshot_fr: string;
+  designation_snapshot_ar: string | null;
+  designation_complementaire: string | null;
+  unite_code_snapshot: string;
+  quantite: string;
+  prix_unitaire_ht: string;
+  prix_verrouille: boolean;
+  tarif_source: TariffSource;
+  tarif_source_id: string | null;
+  discount_type: LineDiscountType;
+  taux_remise_pct: string;
+  remise_fixe_tnd: string;
+  remise_depasse_plafond: boolean;
+  soumis_fodec: boolean;
+  tva_id: string;
+  tva_code_snapshot: string;
+  taux_tva_theorique: string;
+  taux_tva_effectif: string;
+  brut_ht: string;
+  montant_remise: string;
+  net_ht: string;
+  montant_fodec: string;
+  base_tva: string;
+  montant_tva: string;
+  montant_ttc: string;
+}
+
+export interface PaymentScheduleDto {
+  id: string;
+  numero_tranche: number;
+  pourcentage: string;
+  date_echeance: string;
+  montant_tnd: string;
+  montant_regle_tnd: string;
+  statut: PaymentScheduleStatus;
+}
+
+export interface InvoicePaymentTermSummary {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  nb_jours: number;
+  fin_de_mois: boolean;
+  nb_echeances: number;
+  tranches_json: Array<{ pct: number; jours: number }>;
+}
+
+export interface InvoicePenaltyFormulaSummary {
+  id: string;
+  code: string;
+  intitule: string;
+  expression: string;
+  taux_fixe_pct: string;
+  plafond_pct: string;
+  jours_franchise: number;
+  modifiable_facture: boolean;
+}
+
+export interface SalesInvoiceDto {
+  id: string;
+  tenant_id: string;
+  reference_facture: string;
+  has_legal_number: boolean;
+  exercice_comptable: number;
+  commande_id: string | null;
+  client_id: string;
+  secteur_zone_id: string;
+  modalite_paiement_id: string;
+  formule_penalite_id: string | null;
+  date_facture: string;
+  date_echeance: string;
+  est_echue: boolean;
+  nb_jours_retard_penalite: number;
+  penalite_calculee_tnd: string;
+  penalite_appliquee_tnd: string;
+  penalite_surchargee: boolean;
+  penalite_motif_surcharge: string | null;
+  montant_brut_ht: string;
+  total_remise: string;
+  montant_ht: string;
+  montant_fodec: string;
+  total_base_tva: string;
+  montant_tva: string;
+  total_tva_suspendue: string;
+  timbre_fiscal_applique: boolean;
+  timbre_fiscal: string;
+  montant_ttc: string;
+  net_a_payer_ttc: string;
+  reliquat_tnd: string;
+  vat_suspension_applied: boolean;
+  vat_suspension_cert_snapshot: string | null;
+  vat_suspension_po_snapshot: string | null;
+  montant_lettres_fr: string | null;
+  montant_lettres_ar: string | null;
+  ventilation_tva: VatBreakdownItemDto[];
+  client_snapshot: {
+    code_client: string;
+    raison_sociale: string;
+    matricule_fiscal: string;
+    registre_rne: string | null;
+    adresse: string;
+    telephone: string;
+    email_facturation: string;
+    exonere_tva: boolean;
+    fodec_exempt: boolean;
+    stamp_duty_exempt: boolean;
+    vat_suspension_cert_number: string | null;
+    vat_suspension_po_ref: string | null;
+    vat_suspension_valid_from: string | null;
+    vat_suspension_valid_until: string | null;
+  };
+  notes: string | null;
+  statut_facture: InvoiceStatus;
+  statut_reglement: PaymentSettlementStatus;
+  validated_by: string | null;
+  validated_at: string | null;
+  motif_annulation_validation: string | null;
+  created_at: string;
+  created_by: string;
+  updated_at: string;
+  updated_by: string;
+  version_lock: number;
+  commande?: {
+    id: string;
+    numero_commande: string;
+    statut: OrderStatus;
+  } | null;
+  client?: {
+    id: string;
+    code_client: string;
+    raison_sociale: string;
+    matricule_fiscal: string;
+    adresse: string;
+    telephone: string;
+    email_facturation: string;
+    statut: string;
+    encours_autorise_tnd: string;
+    encours_consomme_tnd: string;
+    exonere_tva: boolean;
+    fodec_exempt: boolean;
+    stamp_duty_exempt: boolean;
+    vat_suspension_cert_number: string | null;
+    vat_suspension_po_ref: string | null;
+    vat_suspension_valid_from: string | null;
+    vat_suspension_valid_until: string | null;
+  };
+  modalite_paiement?: InvoicePaymentTermSummary;
+  formule_penalite?: InvoicePenaltyFormulaSummary | null;
+  lignes: SalesInvoiceLineDto[];
+  echeancier: PaymentScheduleDto[];
+}
+
+export interface SalesInvoiceKpisDto {
+  en_cours_count: number;
+  en_validation_count: number;
+  ca_valide_mois_ttc: string;
+  reliquat_impaye_echu_tnd: string;
+}
+
+export interface PaginatedSalesInvoicesResponse {
+  data: SalesInvoiceDto[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    total_pages: number;
+  };
+  kpis: SalesInvoiceKpisDto;
+}
+
+export interface SalesInvoiceLinePayload extends SalesQuoteLinePayload {
+  commande_ligne_id?: string | null;
+  include_linked_elements?: boolean;
+}
+
+export interface CreateSalesInvoicePayload {
+  client_id: string;
+  date_facture: string;
+  modalite_paiement_id: string;
+  formule_penalite_id?: string | null;
+  nb_jours_retard_penalite?: number;
+  penalite_appliquee_tnd?: string;
+  penalite_motif_surcharge?: string | null;
+  notes?: string | null;
+  lignes: SalesInvoiceLinePayload[];
+}
+
+export interface CreateInvoiceFromOrderPayload {
+  date_facture?: string;
+  modalite_paiement_id?: string;
+  formule_penalite_id?: string | null;
+  nb_jours_retard_penalite?: number;
+  notes?: string | null;
+  lignes?: Array<{
+    commande_ligne_id: string;
+    quantite: string;
+    designation_complementaire?: string | null;
+  }>;
+}
+
+export interface UpdateSalesInvoicePayload {
+  date_facture?: string;
+  modalite_paiement_id?: string;
+  formule_penalite_id?: string | null;
+  nb_jours_retard_penalite?: number;
+  penalite_appliquee_tnd?: string | null;
+  penalite_motif_surcharge?: string | null;
+  notes?: string | null;
+  lignes?: SalesInvoiceLinePayload[];
+  version_lock?: number;
+}

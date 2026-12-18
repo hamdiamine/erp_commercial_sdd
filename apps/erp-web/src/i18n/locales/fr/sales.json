@@ -248,7 +248,8 @@
       "requestCancel": "Demander annulation",
       "validateCancel": "Valider annulation",
       "decideCancel": "Valider / Refuser annulation",
-      "previewPdf": "Aperçu PDF"
+      "previewPdf": "Aperçu PDF",
+      "invoice": "Facturer"
     },
     "alerts": {
       "creditBlockedTitle": "Commande bloquée pour dépassement d'encours",
@@ -315,6 +316,150 @@
       "cancelRequested": "Demande d'annulation soumise pour {{numero}}.",
       "cancelApproved": "Commande {{numero}} annulée et encours libéré.",
       "cancelRefused": "Demande d'annulation refusée ; commande {{numero}} restaurée."
+    }
+  },
+  "invoices": {
+    "title": "Factures Clients",
+    "subtitle": "Facturation légale tunisienne, numérotation sans trou, échéanciers et suivi des impayés.",
+    "newInvoice": "+ Nouvelle Facture",
+    "searchPlaceholder": "Rechercher par Référence, Client ou Matricule Fiscal...",
+    "kpis": {
+      "inProgress": "En cours",
+      "toValidate": "À valider",
+      "monthValidatedCa": "CA Validé du mois",
+      "monthValidatedHint": "Factures validées TTC",
+      "overdueUnpaid": "Impayés échus",
+      "overdueHint": "Reliquat dépassant l'échéance"
+    },
+    "tabs": {
+      "ALL": "Toutes",
+      "EN_COURS": "En cours",
+      "EN_VALIDATION": "À valider",
+      "VALIDEE": "Validées",
+      "UNPAID_OVERDUE": "Non réglées / Échues",
+      "PAID": "Réglées"
+    },
+    "filters": {
+      "dateFrom": "Date début",
+      "dateTo": "Date fin"
+    },
+    "statuses": {
+      "EN_COURS": "En cours",
+      "EN_VALIDATION": "À valider",
+      "VALIDEE": "Validée",
+      "ANNULEE": "Annulée"
+    },
+    "settlements": {
+      "NON_REGLEE": "Non réglée",
+      "REGLEE_PARTIELLEMENT": "Partielle",
+      "REGLEE_TOTALEMENT": "Réglée",
+      "OVERDUE": "Échue"
+    },
+    "scheduleStatuses": {
+      "EN_ATTENTE": "En attente",
+      "REGLEE_PARTIELLEMENT": "Partielle",
+      "REGLEE": "Réglée"
+    },
+    "table": {
+      "reference": "Référence",
+      "fromOrder": "Commande",
+      "client": "Client / MF",
+      "dates": "Date / Échéance",
+      "totalAndBalance": "Total TTC / Reliquat",
+      "reliquat": "Reliquat",
+      "status": "Statuts"
+    },
+    "actions": {
+      "openControl": "Ouvrir / Contrôler",
+      "save": "Enregistrer",
+      "submit": "Soumettre à validation",
+      "validate": "Valider",
+      "validateInvoice": "Valider la facture",
+      "cancelValidation": "Annuler validation",
+      "previewPdf": "Aperçu PDF"
+    },
+    "header": {
+      "clientSection": "Client & Régime Fiscal",
+      "termsAndPenalty": "Dates, Modalité & Pénalité de retard",
+      "dateFacture": "Date facture",
+      "dateEcheance": "Échéance globale",
+      "vatStandard": "TVA Standard",
+      "vatSuspended": "Suspension TVA ({{cert}})",
+      "fodecExempt": "Exonéré FODEC",
+      "stampExempt": "Exonéré Timbre"
+    },
+    "penalty": {
+      "formula": "Formule de pénalité de retard",
+      "none": "Aucune pénalité",
+      "delayDays": "Jours retard",
+      "calculated": "Pénalité calculée (AST)",
+      "appliedOverride": "Pénalité appliquée (TND)",
+      "overrideReason": "Motif de surcharge",
+      "overrideReasonPlaceholder": "Justification obligatoire...",
+      "lockedByFormula": "Montant verrouillé par la formule (non modifiable en facture)."
+    },
+    "lines": {
+      "priceLocked": "Prix verrouillé",
+      "priceLockedTooltip": "Prix unitaire HT verrouillé par la fiche article (prix_verrouille_facture = true)."
+    },
+    "schedule": {
+      "title": "Échéancier de paiement",
+      "tranche": "Tranche",
+      "dueDate": "Date d'échéance",
+      "amount": "Montant TND",
+      "empty": "Sélectionnez une modalité de paiement pour prévisualiser l'échéancier."
+    },
+    "summary": {
+      "title": "Récapitulatif Fiscal (@repo/fiscal-tn)",
+      "stampDuty": "Timbre Fiscal",
+      "penalty": "Pénalité de retard",
+      "netToPayTtc": "Net à Payer TTC",
+      "amountInWordsLabel": "Arrêté à la somme de :"
+    },
+    "alerts": {
+      "vatSuspensionExpired": "Attention : l'attestation de suspension de TVA du client est expirée à la date de facture. La TVA standard sera appliquée.",
+      "lastCancelReason": "Dernier motif d'annulation de validation :"
+    },
+    "modals": {
+      "validate": {
+        "title": "Confirmer la validation légale",
+        "description": "La validation attribue un numéro légal continu sans trou à la facture {{reference}}, fige les montants et génère l'échéancier de paiement.",
+        "scheduleTitle": "Échéancier qui sera figé",
+        "confirm": "Valider définitivement"
+      },
+      "cancelValidation": {
+        "title": "Annuler la validation de la facture",
+        "description": "La facture {{reference}} repassera au statut En cours et son échéancier sera supprimé (possible uniquement avant tout règlement ou avoir).",
+        "motifLabel": "Motif d'annulation",
+        "motifPlaceholder": "Expliquez la raison de l'annulation de validation (min. 10 caractères)...",
+        "minLengthHint": "Minimum 10 caractères requis pour la traçabilité d'audit.",
+        "confirm": "Confirmer l'annulation"
+      },
+      "fromOrder": {
+        "title": "Facturer la commande client",
+        "description": "Facturation totale ou partielle depuis la commande {{numero}} ({{client}}).",
+        "remainingQty": "Reliquat facturable",
+        "invoiceQty": "Qté à facturer",
+        "overflowWarning": "Une quantité saisie dépasse le reliquat facturable de la ligne.",
+        "confirm": "Générer la facture"
+      }
+    },
+    "pdfSheet": {
+      "title": "Aperçu PDF Légal — {{reference}}",
+      "description": "Facture légale tunisienne avec ventilation TVA, FODEC, timbre fiscal, échéancier et montant en toutes lettres.",
+      "loading": "Génération du PDF légal en cours...",
+      "error": "Impossible de charger l'aperçu PDF."
+    },
+    "empty": {
+      "title": "Aucune facture trouvée",
+      "description": "Créez une nouvelle facture directe ou facturez une commande client."
+    },
+    "toasts": {
+      "created": "Facture {{reference}} créée avec succès.",
+      "updated": "Facture {{reference}} enregistrée.",
+      "submitted": "Facture soumise à validation.",
+      "validated": "Facture validée sous la référence légale {{reference}}.",
+      "validationCancelled": "Validation annulée : la facture est repassée En cours."
     }
   }
 }

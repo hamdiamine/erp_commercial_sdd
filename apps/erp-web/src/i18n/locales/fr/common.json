@@ -12,6 +12,7 @@
     },
     "quotes": "Devis Clients",
     "orders": "Commandes Clients",
+    "invoices": "Factures Clients",
     "companySettings": "Paramètres Société",
     "users": "Utilisateurs",
     "roles": "Rôles & Permissions",
@@ -55,6 +56,13 @@
     "retry": "Réessayer",
     "close": "Fermer",
     "search": "Rechercher...",
+    "previous": "Précédent",
+    "next": "Suivant",
+    "back": "Retour",
+    "actions": "Actions"
+  },
+  "pagination": {
+    "pageOf": "Page {{page}} sur {{totalPages}}",
     "previous": "Précédent",
     "next": "Suivant"
   },
