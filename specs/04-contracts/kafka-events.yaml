@@ -72,12 +72,38 @@ channels:
         $ref: '#/components/messages/CommercialReferentialVocabularyChildUnlinked'
       pricingPeriodOpened:
         $ref: '#/components/messages/CommercialReferentialPricingPeriodOpened'
+      quoteCreated:
+        $ref: '#/components/messages/CommercialQuoteCreated'
+      quoteSubmitted:
+        $ref: '#/components/messages/CommercialQuoteSubmitted'
+      quoteValidated:
+        $ref: '#/components/messages/CommercialQuoteValidated'
+      quoteRejected:
+        $ref: '#/components/messages/CommercialQuoteRejected'
+      quoteExpired:
+        $ref: '#/components/messages/CommercialQuoteExpired'
+      quoteConverted:
+        $ref: '#/components/messages/CommercialQuoteConverted'
+      orderCreated:
+        $ref: '#/components/messages/CommercialOrderCreated'
+      orderCreditBlocked:
+        $ref: '#/components/messages/CommercialOrderCreditBlocked'
+      orderCreditUnblocked:
+        $ref: '#/components/messages/CommercialOrderCreditUnblocked'
+      orderClosed:
+        $ref: '#/components/messages/CommercialOrderClosed'
+      orderCancelled:
+        $ref: '#/components/messages/CommercialOrderCancelled'
       invoiceCreated:
         $ref: '#/components/messages/CommercialInvoiceCreated'
       invoiceValidated:
         $ref: '#/components/messages/CommercialInvoiceValidated'
+      invoiceValidationCancelled:
+        $ref: '#/components/messages/CommercialInvoiceValidationCancelled'
       creditNoteCreated:
         $ref: '#/components/messages/CommercialCreditNoteCreated'
+      creditNoteValidated:
+        $ref: '#/components/messages/CommercialCreditNoteValidated'
       paymentRecorded:
         $ref: '#/components/messages/CommercialPaymentRecorded'
 
@@ -637,3 +663,289 @@ components:
                   taux_tva:
                     type: string
                     pattern: '^\d{1,3}\.\d{2}$'
+
+    CommercialQuoteCreated:
+      name: commercial.quote.created
+      title: Création ou révision (vN+1) d'un devis client
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.quote.created
+              payload:
+                type: object
+                required: [quote_id, numero_devis, version_num, customer_id, total_ttc, alerte_encours]
+                properties:
+                  quote_id: { type: string, format: uuid }
+                  numero_devis: { type: string }
+                  version_num: { type: integer, minimum: 1 }
+                  customer_id: { type: string, format: uuid }
+                  total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+                  alerte_encours: { type: boolean }
+
+    CommercialQuoteSubmitted:
+      name: commercial.quote.submitted
+      title: Soumission d'un devis client dans le circuit de validation
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.quote.submitted
+              payload:
+                type: object
+                required: [quote_id, numero_devis, version_num, customer_id, total_ttc]
+                properties:
+                  quote_id: { type: string, format: uuid }
+                  numero_devis: { type: string }
+                  version_num: { type: integer }
+                  customer_id: { type: string, format: uuid }
+                  total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+
+    CommercialQuoteValidated:
+      name: commercial.quote.validated
+      title: Validation d'un devis client (avec génération optionnelle de fiche tarifaire)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.quote.validated
+              payload:
+                type: object
+                required: [quote_id, numero_devis, version_num, customer_id, total_ttc, validated_at]
+                properties:
+                  quote_id: { type: string, format: uuid }
+                  numero_devis: { type: string }
+                  version_num: { type: integer }
+                  customer_id: { type: string, format: uuid }
+                  total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+                  fiche_tarif_generee_id: { type: string, format: uuid, nullable: true }
+                  validated_at: { type: string, format: date-time }
+
+    CommercialQuoteRejected:
+      name: commercial.quote.rejected
+      title: Rejet d'un devis client avec motif
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.quote.rejected
+              payload:
+                type: object
+                required: [quote_id, numero_devis, version_num, customer_id]
+                properties:
+                  quote_id: { type: string, format: uuid }
+                  numero_devis: { type: string }
+                  version_num: { type: integer }
+                  customer_id: { type: string, format: uuid }
+                  motif_rejet_id: { type: string, format: uuid, nullable: true }
+                  commentaire: { type: string, nullable: true }
+
+    CommercialQuoteExpired:
+      name: commercial.quote.expired
+      title: Expiration automatique d'un devis valide dépassant date_expiration
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.quote.expired
+              payload:
+                type: object
+                required: [quote_id, numero_devis, date_expiration]
+                properties:
+                  quote_id: { type: string, format: uuid }
+                  numero_devis: { type: string }
+                  date_expiration: { type: string, format: date }
+
+    CommercialQuoteConverted:
+      name: commercial.quote.converted
+      title: Conversion d'un devis valide en commande client
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.quote.converted
+              payload:
+                type: object
+                required: [quote_id, numero_devis, order_id, numero_commande, customer_id]
+                properties:
+                  quote_id: { type: string, format: uuid }
+                  numero_devis: { type: string }
+                  order_id: { type: string, format: uuid }
+                  numero_commande: { type: string }
+                  customer_id: { type: string, format: uuid }
+
+    CommercialOrderCreated:
+      name: commercial.order.created
+      title: Création d'une commande client (directe ou par conversion devis)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.order.created
+              payload:
+                type: object
+                required: [order_id, numero_commande, customer_id, total_ttc, statut, has_duplicate_articles]
+                properties:
+                  order_id: { type: string, format: uuid }
+                  numero_commande: { type: string }
+                  source_quote_id: { type: string, format: uuid, nullable: true }
+                  customer_id: { type: string, format: uuid }
+                  total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+                  statut: { type: string }
+                  has_duplicate_articles: { type: boolean }
+
+    CommercialOrderCreditBlocked:
+      name: commercial.order.credit_blocked
+      title: Blocage automatique d'une commande client pour dépassement d'encours autorisé
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.order.credit_blocked
+              payload:
+                type: object
+                required: [order_id, numero_commande, customer_id, encours_autorise_tnd, encours_consomme_tnd, depassement_tnd]
+                properties:
+                  order_id: { type: string, format: uuid }
+                  numero_commande: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  encours_autorise_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  encours_consomme_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  depassement_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    CommercialOrderCreditUnblocked:
+      name: commercial.order.credit_unblocked
+      title: Déblocage manuel tracé d'une commande bloquée pour encours
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.order.credit_unblocked
+              payload:
+                type: object
+                required: [order_id, numero_commande, customer_id, motif_deblocage, unblocked_at]
+                properties:
+                  order_id: { type: string, format: uuid }
+                  numero_commande: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  motif_deblocage: { type: string }
+                  unblocked_at: { type: string, format: date-time }
+
+    CommercialOrderClosed:
+      name: commercial.order.closed
+      title: Solde / apurement manuel motivé d'une commande client
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.order.closed
+              payload:
+                type: object
+                required: [order_id, numero_commande, customer_id, motif_solde_annul_id]
+                properties:
+                  order_id: { type: string, format: uuid }
+                  numero_commande: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  motif_solde_annul_id: { type: string, format: uuid }
+                  commentaire: { type: string, nullable: true }
+
+    CommercialOrderCancelled:
+      name: commercial.order.cancelled
+      title: Annulation validée hiérarchiquement d'une commande client
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.order.cancelled
+              payload:
+                type: object
+                required: [order_id, numero_commande, customer_id, motif_solde_annul_id, requested_by, approved_by]
+                properties:
+                  order_id: { type: string, format: uuid }
+                  numero_commande: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  motif_solde_annul_id: { type: string, format: uuid }
+                  requested_by: { type: string, format: uuid }
+                  approved_by: { type: string, format: uuid }
+
+    CommercialInvoiceValidationCancelled:
+      name: commercial.invoice.validation_cancelled
+      title: Annulation contrôlée de la validation d'une facture avant tout règlement ou avoir
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.invoice.validation_cancelled
+              payload:
+                type: object
+                required: [invoice_id, invoice_number, customer_id, total_ttc]
+                properties:
+                  invoice_id: { type: string, format: uuid }
+                  invoice_number: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+                  motif_rejet_id: { type: string, format: uuid, nullable: true }
+                  commentaire: { type: string, nullable: true }
+
+    CommercialCreditNoteValidated:
+      name: commercial.credit_note.validated
+      title: Validation définitive et lettrage multi-factures d'une facture d'avoir
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.credit_note.validated
+              payload:
+                type: object
+                required:
+                  - credit_note_id
+                  - credit_note_number
+                  - customer_id
+                  - type_avoir
+                  - total_ttc
+                  - refund_stamp_duty
+                  - allocations
+                  - validated_at
+                properties:
+                  credit_note_id: { type: string, format: uuid }
+                  credit_note_number: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  type_avoir: { type: string, enum: [FULL, PARTIAL] }
+                  total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+                  refund_stamp_duty: { type: boolean }
+                  allocations:
+                    type: array
+                    minItems: 1
+                    items:
+                      type: object
+                      required: [facture_id, montant_affecte_tnd]
+                      properties:
+                        facture_id: { type: string, format: uuid }
+                        montant_affecte_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  validated_at: { type: string, format: date-time }

@@ -47,6 +47,16 @@ tags:
     description: Référentiel des motifs métier et scénarios d'escalade de relance
   - name: Referentials - PenaltyFormulas
     description: Formules de pénalité de retard (AST sécurisé sans eval) et simulateur
+  - name: Sales - Pricing
+    description: Résolution tarifaire et fiscale déterministe à la date_document (Fiches Tarifs, Tarification historisée, path entité, TVA/FODEC/plafond remise)
+  - name: Sales - Quotes
+    description: Gestion des Devis Clients (versioning v1..vN, validation/rejet, conversion fiche tarif et commande, PDF)
+  - name: Sales - Orders
+    description: Gestion des Commandes Clients (encours, déblocage tracé, détection doublons, solde et annulation hiérarchique)
+  - name: Sales - Invoices
+    description: Gestion des Factures Clients (numérotation sans trou, verrouillage prix, pénalités AST, échéancier, immuabilité, PDF légal TN)
+  - name: Sales - CreditNotes
+    description: Gestion des Avoirs Clients (FULL/PARTIAL, multi-factures, timbre fiscal, lettrage)
 
 security:
   - bearerAuth: []
@@ -2417,6 +2427,830 @@ paths:
               schema:
                 $ref: '#/components/schemas/PenaltyFormula'
 
+  /api/sales/pricing/resolve:
+    post:
+      tags: [Sales - Pricing]
+      summary: Résoudre le tarif unitaire HT, la remise, la TVA, le FODEC, le plafond de remise et les éléments liés pour un couple (client, article, date_document, quantité)
+      x-required-permission: sales:read
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/SalesPricingResolveRequest'
+      responses:
+        '200':
+          description: Résolution tarifaire et fiscale déterministe
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesPricingResolveResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/sales/quotes:
+    get:
+      tags: [Sales - Quotes]
+      summary: Lister les devis clients du tenant courant (paginé, filtrable par statut, client, période, recherche)
+      x-required-permission: sales:read
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/QuoteStatus' }
+        - name: client_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: date_from
+          in: query
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: Liste paginée des devis et KPIs synthétiques
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSalesQuotesResponse'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Sales - Quotes]
+      summary: Créer un nouveau devis client (statut EN_COURS, v1)
+      x-required-permission: quote:create
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSalesQuoteRequest'
+      responses:
+        '201':
+          description: Devis créé avec totaux calculés via @repo/fiscal-tn
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesQuote'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/sales/quotes/{id}:
+    get:
+      tags: [Sales - Quotes]
+      summary: Consulter le détail complet d'un devis client
+      x-required-permission: sales:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du devis
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesQuote'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Sales - Quotes]
+      summary: Modifier un devis client (autorisé uniquement au statut EN_COURS)
+      x-required-permission: quote:create
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSalesQuoteRequest'
+      responses:
+        '200':
+          description: Devis mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesQuote'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/quotes/{id}/submit:
+    post:
+      tags: [Sales - Quotes]
+      summary: Soumettre un devis EN_COURS pour validation (passe à EN_VALIDATION)
+      x-required-permission: quote:create
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Devis soumis en validation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesQuote'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/quotes/{id}/validate:
+    post:
+      tags: [Sales - Quotes]
+      summary: Valider un devis (fige snapshot client et génère optionnellement ref_fiche_tarif)
+      x-required-permission: quote:validate
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Devis validé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesQuote'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/quotes/{id}/reject:
+    post:
+      tags: [Sales - Quotes]
+      summary: Rejeter un devis EN_VALIDATION avec motif MOTIF_REJET
+      x-required-permission: quote:validate
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectDocumentRequest'
+      responses:
+        '200':
+          description: Devis rejeté
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesQuote'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/quotes/{id}/revise:
+    post:
+      tags: [Sales - Quotes]
+      summary: Créer une nouvelle version vN+1 en EN_COURS à partir d'un devis VALIDE, REJETE ou EXPIRE
+      x-required-permission: quote:create
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '201':
+          description: Nouvelle version du devis créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesQuote'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/quotes/{id}/convert-to-order:
+    post:
+      tags: [Sales - Quotes]
+      summary: Convertir un devis VALIDE non expiré en Commande Client (bascule le devis à CONVERTI)
+      x-required-permission: order:create
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/ConvertQuoteToOrderRequest'
+      responses:
+        '201':
+          description: Commande client créée depuis le devis
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesOrder'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/quotes/{id}/pdf:
+    get:
+      tags: [Sales - Quotes]
+      summary: Générer et télécharger le PDF officiel du devis
+      x-required-permission: sales:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: lang
+          in: query
+          schema: { type: string, enum: [fr, ar], default: fr }
+      responses:
+        '200':
+          description: Document PDF du devis
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/sales/orders:
+    get:
+      tags: [Sales - Orders]
+      summary: Lister les commandes clients du tenant courant
+      x-required-permission: sales:read
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/OrderStatus' }
+        - name: client_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: date_from
+          in: query
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: Liste paginée des commandes et KPIs synthétiques
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSalesOrdersResponse'
+    post:
+      tags: [Sales - Orders]
+      summary: Créer une commande client directe (avec contrôles statut client, encours et doublons)
+      x-required-permission: order:create
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSalesOrderRequest'
+      responses:
+        '201':
+          description: Commande créée (EN_COURS ou BLOQUEE_ENCOURS)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesOrder'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
+  /api/sales/orders/{id}:
+    get:
+      tags: [Sales - Orders]
+      summary: Consulter le détail complet d'une commande client
+      x-required-permission: sales:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail de la commande
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesOrder'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Sales - Orders]
+      summary: Modifier une commande client non encore totalement livrée/facturée/annulée
+      x-required-permission: order:create
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSalesOrderRequest'
+      responses:
+        '200':
+          description: Commande mise à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesOrder'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/orders/{id}/unblock-credit:
+    post:
+      tags: [Sales - Orders]
+      summary: Débloquer manuellement une commande BLOQUEE_ENCOURS avec motif tracé
+      x-required-permission: order:unblock_credit
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UnblockOrderCreditRequest'
+      responses:
+        '200':
+          description: Commande débloquée (EN_COURS) et encours client recalculé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesOrder'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/orders/{id}/close:
+    post:
+      tags: [Sales - Orders]
+      summary: Solder/apurer manuellement le reliquat d'une commande (motif MOTIF_SOLDE_CMD obligatoire)
+      x-required-permission: order:close_cancel
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CloseOrCancelOrderRequest'
+      responses:
+        '200':
+          description: Commande soldée et encours libéré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesOrder'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/orders/{id}/request-cancel:
+    post:
+      tags: [Sales - Orders]
+      summary: Demander l'annulation d'une commande (passe à EN_ANNULATION pour validation hiérarchique)
+      x-required-permission: order:close_cancel
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CloseOrCancelOrderRequest'
+      responses:
+        '200':
+          description: Demande d'annulation enregistrée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesOrder'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/orders/{id}/decide-cancel:
+    post:
+      tags: [Sales - Orders]
+      summary: Approuver ou refuser l'annulation d'une commande (validateur != demandeur obligatoire)
+      x-required-permission: order:close_cancel
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/DecideOrderCancelRequest'
+      responses:
+        '200':
+          description: Décision enregistrée (ANNULEE ou retour au statut antérieur)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesOrder'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/orders/{id}/create-invoice:
+    post:
+      tags: [Sales - Orders]
+      summary: Générer une facture brouillon (totale ou partielle) à partir d'une commande autorisée
+      x-required-permission: invoice:create
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateInvoiceFromOrderRequest'
+      responses:
+        '201':
+          description: Brouillon de facture généré depuis la commande
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesInvoice'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/orders/{id}/pdf:
+    get:
+      tags: [Sales - Orders]
+      summary: Générer et télécharger le PDF du bon de commande
+      x-required-permission: sales:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: lang
+          in: query
+          schema: { type: string, enum: [fr, ar], default: fr }
+      responses:
+        '200':
+          description: Document PDF de la commande
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+
+  /api/sales/invoices:
+    get:
+      tags: [Sales - Invoices]
+      summary: Lister les factures clients du tenant courant
+      x-required-permission: sales:read
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/InvoiceStatus' }
+        - name: statut_reglement
+          in: query
+          schema: { $ref: '#/components/schemas/PaymentSettlementStatus' }
+        - name: client_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: exercice
+          in: query
+          schema: { type: integer }
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: date_from
+          in: query
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          schema: { type: string, format: date }
+      responses:
+        '200':
+          description: Liste paginée des factures et KPIs synthétiques
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSalesInvoicesResponse'
+    post:
+      tags: [Sales - Invoices]
+      summary: Créer une facture client directe au statut BROUILLON
+      x-required-permission: invoice:create
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSalesInvoiceRequest'
+      responses:
+        '201':
+          description: Facture brouillon créée
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesInvoice'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/sales/invoices/{id}:
+    get:
+      tags: [Sales - Invoices]
+      summary: Consulter le détail complet d'une facture (lignes, ventilation TVA, échéancier, avoirs liés)
+      x-required-permission: sales:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail complet de la facture
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesInvoice'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Sales - Invoices]
+      summary: Modifier une facture BROUILLON (strictement interdit sur facture VALIDEE — retourne 409 ERR-FAC-IMMUTABLE)
+      x-required-permission: invoice:create
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSalesInvoiceRequest'
+      responses:
+        '200':
+          description: Brouillon de facture mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesInvoice'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/invoices/{id}/submit:
+    post:
+      tags: [Sales - Invoices]
+      summary: Soumettre un brouillon de facture pour validation (passe à A_VALIDER)
+      x-required-permission: invoice:create
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Facture soumise à validation
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesInvoice'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/invoices/{id}/validate:
+    post:
+      tags: [Sales - Invoices]
+      summary: Valider définitivement une facture (numéro sans trou, snapshot immuable, échéancier, montant en lettres)
+      x-required-permission: invoice:validate
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Facture validée et figée de façon immuable
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesInvoice'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/invoices/{id}/reject:
+    post:
+      tags: [Sales - Invoices]
+      summary: Rejeter une facture A_VALIDER (retour au statut BROUILLON avec motif)
+      x-required-permission: invoice:validate
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectDocumentRequest'
+      responses:
+        '200':
+          description: Facture renvoyée en brouillon
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesInvoice'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/invoices/{id}/cancel-validation:
+    post:
+      tags: [Sales - Invoices]
+      summary: Annuler la validation d'une facture uniquement avant tout règlement ou avoir (sinon 409 ERR-FAC-IMMUTABLE-USE-CREDIT-NOTE)
+      x-required-permission: invoice:cancel_validation
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/RejectDocumentRequest'
+      responses:
+        '200':
+          description: Validation annulée et encours recalculé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesInvoice'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/invoices/{id}/pdf:
+    get:
+      tags: [Sales - Invoices]
+      summary: Générer et télécharger le PDF légal tunisien de la facture
+      x-required-permission: sales:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: lang
+          in: query
+          schema: { type: string, enum: [fr, ar], default: fr }
+      responses:
+        '200':
+          description: Document PDF légal de la facture
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+
+  /api/sales/credit-notes:
+    get:
+      tags: [Sales - CreditNotes]
+      summary: Lister les avoirs clients du tenant courant
+      x-required-permission: sales:read
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/CreditNoteStatus' }
+        - name: client_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: Liste paginée des avoirs et KPIs synthétiques
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/PaginatedSalesCreditNotesResponse'
+    post:
+      tags: [Sales - CreditNotes]
+      summary: Créer un brouillon d'avoir client (FULL ou PARTIAL, rattaché à 1..N factures validées du même client)
+      x-required-permission: credit_note:create
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSalesCreditNoteRequest'
+      responses:
+        '201':
+          description: Brouillon d'avoir créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesCreditNote'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+
+  /api/sales/credit-notes/{id}:
+    get:
+      tags: [Sales - CreditNotes]
+      summary: Consulter le détail complet d'un avoir client et ses factures lettrées
+      x-required-permission: sales:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail complet de l'avoir
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesCreditNote'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Sales - CreditNotes]
+      summary: Modifier un avoir au statut BROUILLON
+      x-required-permission: credit_note:create
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateSalesCreditNoteRequest'
+      responses:
+        '200':
+          description: Brouillon d'avoir mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesCreditNote'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/credit-notes/{id}/validate:
+    post:
+      tags: [Sales - CreditNotes]
+      summary: Valider et lettrer définitivement un avoir (numéro sans trou, contrôle plafond, mise à jour reliquats et encours)
+      x-required-permission: credit_note:validate
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Avoir validé et lettré
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesCreditNote'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/sales/credit-notes/{id}/pdf:
+    get:
+      tags: [Sales - CreditNotes]
+      summary: Générer et télécharger le PDF légal de l'avoir client
+      x-required-permission: sales:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: lang
+          in: query
+          schema: { type: string, enum: [fr, ar], default: fr }
+      responses:
+        '200':
+          description: Document PDF légal de l'avoir
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+
 components:
   securitySchemes:
     bearerAuth:
@@ -4521,3 +5355,690 @@ components:
         nb_jours_retard_effectif:
           type: integer
           minimum: 0
+
+    # =========================================================================
+    # 03-sales-flow : Flux Ventes (Pricing, Devis, Commandes, Factures, Avoirs)
+    # =========================================================================
+
+    TariffSource:
+      type: string
+      enum:
+        - FICHE_CLIENT
+        - FICHE_CATEGORIE
+        - FICHE_GLOBAL
+        - TARIF_ENTITE_CAT
+        - TARIF_ENTITE
+        - TARIF_CAT
+        - TARIF_GLOBAL
+        - MANUEL
+
+    LineDiscountType:
+      type: string
+      enum: [NONE, PERCENT, FIXED]
+
+    QuoteStatus:
+      type: string
+      enum: [EN_COURS, EN_VALIDATION, VALIDE, REJETE, EXPIRE, CONVERTI]
+
+    OrderStatus:
+      type: string
+      enum: [EN_COURS, BLOQUEE_ENCOURS, LIVREE_PARTIELLEMENT, LIVREE, SOLDEE, EN_ANNULATION, ANNULEE]
+
+    InvoiceStatus:
+      type: string
+      enum: [BROUILLON, A_VALIDER, VALIDEE, ANNULEE_AVANT_REGLEMENT]
+
+    PaymentSettlementStatus:
+      type: string
+      enum: [NON_REGLEE, REGLEE_PARTIELLEMENT, REGLEE_TOTALEMENT]
+
+    CreditNoteType:
+      type: string
+      enum: [FULL, PARTIAL]
+
+    CreditNoteNature:
+      type: string
+      enum: [QUANTITE, FINANCIER]
+
+    CreditNoteStatus:
+      type: string
+      enum: [BROUILLON, VALIDE, LETTRE]
+
+    SalesPricingResolveRequest:
+      type: object
+      additionalProperties: false
+      required: [client_id, article_id, date_document, quantite]
+      properties:
+        client_id:
+          type: string
+          format: uuid
+        article_id:
+          type: string
+          format: uuid
+        date_document:
+          type: string
+          format: date
+        quantite:
+          type: string
+          pattern: '^\d+(\.\d{1,3})?$'
+
+    SalesPricingResolveResponse:
+      type: object
+      required:
+        - prix_resolu
+        - tarif_source
+        - prix_verrouille_facture
+        - soumis_fodec
+        - tva_id
+        - tva_code
+        - taux_tva
+        - vat_suspension_status
+        - elements_lies
+      properties:
+        prix_resolu:
+          type: boolean
+        tarif_source:
+          $ref: '#/components/schemas/TariffSource'
+        tarif_source_id:
+          type: string
+          format: uuid
+          nullable: true
+        prix_unitaire_ht:
+          $ref: '#/components/schemas/TndAmountString'
+          nullable: true
+        taux_remise_pct:
+          type: string
+          pattern: '^\d{1,3}\.\d{2}$'
+        remise_max_pct:
+          type: string
+          pattern: '^\d{1,3}\.\d{2}$'
+          nullable: true
+        prix_verrouille_facture:
+          type: boolean
+        soumis_fodec:
+          type: boolean
+        tva_id:
+          type: string
+          format: uuid
+        tva_code:
+          type: string
+        taux_tva:
+          type: string
+          pattern: '^\d{1,3}\.\d{2}$'
+        vat_suspension_status:
+          type: string
+          enum: [NONE, VALID, EXPIRED, NOT_YET_VALID]
+        designation_fr:
+          type: string
+        designation_ar:
+          type: string
+          nullable: true
+        unite_code:
+          type: string
+        elements_lies:
+          type: array
+          items:
+            type: object
+            required: [article_id, code, designation_fr]
+            properties:
+              article_id: { type: string, format: uuid }
+              code: { type: string }
+              designation_fr: { type: string }
+              designation_ar: { type: string, nullable: true }
+              prix_unitaire_ht: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+
+    VatBreakdownItemDto:
+      type: object
+      required: [vat_code, theoretical_vat_rate_bps, effective_vat_rate_bps, vat_base_tnd, vat_tnd, theoretical_vat_tnd]
+      properties:
+        vat_code: { type: string }
+        theoretical_vat_rate_bps: { type: integer }
+        effective_vat_rate_bps: { type: integer }
+        vat_base_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        vat_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        theoretical_vat_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    SalesDocumentLineInput:
+      type: object
+      additionalProperties: false
+      required: [article_id, quantite]
+      properties:
+        article_id: { type: string, format: uuid }
+        designation_complementaire: { type: string, maxLength: 300, nullable: true }
+        quantite: { type: string, pattern: '^\d+(\.\d{1,3})?$' }
+        prix_unitaire_ht: { $ref: '#/components/schemas/TndAmountString' }
+        discount_type: { $ref: '#/components/schemas/LineDiscountType', default: PERCENT }
+        taux_remise_pct: { type: number, minimum: 0, maximum: 100, default: 0 }
+        remise_fixe_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        tva_id: { type: string, format: uuid }
+
+    SalesDocumentLineDto:
+      type: object
+      required:
+        - id
+        - ordre
+        - article_id
+        - code_article_snapshot
+        - designation_snapshot_fr
+        - unite_code_snapshot
+        - quantite
+        - prix_unitaire_ht
+        - tarif_source
+        - net_ht
+        - montant_fodec
+        - base_tva
+        - montant_tva
+        - montant_ttc
+      properties:
+        id: { type: string, format: uuid }
+        ordre: { type: integer }
+        article_id: { type: string, format: uuid }
+        code_article_snapshot: { type: string }
+        designation_snapshot_fr: { type: string }
+        designation_snapshot_ar: { type: string, nullable: true }
+        designation_complementaire: { type: string, nullable: true }
+        unite_code_snapshot: { type: string }
+        quantite: { type: string }
+        prix_unitaire_ht: { $ref: '#/components/schemas/TndAmountString' }
+        tarif_source: { $ref: '#/components/schemas/TariffSource' }
+        tarif_source_id: { type: string, format: uuid, nullable: true }
+        discount_type: { $ref: '#/components/schemas/LineDiscountType' }
+        taux_remise_pct: { type: string }
+        remise_fixe_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        remise_depasse_plafond: { type: boolean }
+        soumis_fodec: { type: boolean }
+        tva_id: { type: string, format: uuid }
+        tva_code_snapshot: { type: string }
+        taux_tva_theorique: { type: string }
+        taux_tva_effectif: { type: string }
+        brut_ht: { $ref: '#/components/schemas/TndAmountString' }
+        montant_remise: { $ref: '#/components/schemas/TndAmountString' }
+        net_ht: { $ref: '#/components/schemas/TndAmountString' }
+        montant_fodec: { $ref: '#/components/schemas/TndAmountString' }
+        base_tva: { $ref: '#/components/schemas/TndAmountString' }
+        montant_tva: { $ref: '#/components/schemas/TndAmountString' }
+        montant_ttc: { $ref: '#/components/schemas/TndAmountString' }
+
+    RejectDocumentRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        motif_rejet_id: { type: string, format: uuid }
+        commentaire: { type: string, maxLength: 1000 }
+
+    CreateSalesQuoteRequest:
+      type: object
+      additionalProperties: false
+      required: [client_id, date_devis, date_livraison_prevue, modalite_paiement_id, lignes]
+      properties:
+        client_id: { type: string, format: uuid }
+        date_devis: { type: string, format: date }
+        duree_validite_jours: { type: integer, minimum: 1, default: 30 }
+        date_livraison_prevue: { type: string, format: date }
+        modalite_paiement_id: { type: string, format: uuid }
+        commercial_user_id: { type: string, format: uuid }
+        convertir_fiche_tarif: { type: boolean, default: false }
+        notes: { type: string, nullable: true }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/SalesDocumentLineInput' }
+
+    UpdateSalesQuoteRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        date_devis: { type: string, format: date }
+        duree_validite_jours: { type: integer, minimum: 1 }
+        date_livraison_prevue: { type: string, format: date }
+        modalite_paiement_id: { type: string, format: uuid }
+        convertir_fiche_tarif: { type: boolean }
+        notes: { type: string, nullable: true }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/SalesDocumentLineInput' }
+        version_lock: { type: integer }
+
+    SalesQuote:
+      type: object
+      required:
+        - id
+        - tenant_id
+        - numero_devis
+        - version_num
+        - client_id
+        - date_devis
+        - date_expiration
+        - statut
+        - total_net_ht
+        - total_fodec
+        - total_tva
+        - total_ttc
+        - lignes
+        - version_lock
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_devis: { type: string }
+        version_num: { type: integer }
+        parent_devis_id: { type: string, format: uuid, nullable: true }
+        client_id: { type: string, format: uuid }
+        date_devis: { type: string, format: date }
+        duree_validite_jours: { type: integer }
+        date_expiration: { type: string, format: date }
+        date_livraison_prevue: { type: string, format: date }
+        modalite_paiement_id: { type: string, format: uuid }
+        commercial_user_id: { type: string, format: uuid }
+        convertir_fiche_tarif: { type: boolean }
+        fiche_tarif_generee_id: { type: string, format: uuid, nullable: true }
+        statut: { $ref: '#/components/schemas/QuoteStatus' }
+        alerte_encours: { type: boolean }
+        depassement_encours_tnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+        total_brut_ht: { $ref: '#/components/schemas/TndAmountString' }
+        total_remise: { $ref: '#/components/schemas/TndAmountString' }
+        total_net_ht: { $ref: '#/components/schemas/TndAmountString' }
+        total_fodec: { $ref: '#/components/schemas/TndAmountString' }
+        total_base_tva: { $ref: '#/components/schemas/TndAmountString' }
+        total_tva: { $ref: '#/components/schemas/TndAmountString' }
+        total_tva_suspendue: { $ref: '#/components/schemas/TndAmountString' }
+        total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+        vat_breakdown:
+          type: array
+          items: { $ref: '#/components/schemas/VatBreakdownItemDto' }
+        lignes:
+          type: array
+          items: { $ref: '#/components/schemas/SalesDocumentLineDto' }
+        version_lock: { type: integer }
+
+    PaginatedSalesQuotesResponse:
+      type: object
+      required: [data, meta, kpis]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/SalesQuote' }
+        meta: { $ref: '#/components/schemas/PaginationMeta' }
+        kpis:
+          type: object
+          additionalProperties: true
+
+    ConvertQuoteToOrderRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        date_commande: { type: string, format: date }
+        date_livraison_prevue: { type: string, format: date }
+        formule_penalite_id: { type: string, format: uuid, nullable: true }
+        responsable_suivi_id: { type: string, format: uuid }
+
+    CreateSalesOrderRequest:
+      type: object
+      additionalProperties: false
+      required: [client_id, date_commande, date_livraison_prevue, modalite_paiement_id, lignes]
+      properties:
+        client_id: { type: string, format: uuid }
+        date_commande: { type: string, format: date }
+        date_livraison_prevue: { type: string, format: date }
+        modalite_paiement_id: { type: string, format: uuid }
+        responsable_suivi_id: { type: string, format: uuid }
+        formule_penalite_id: { type: string, format: uuid, nullable: true }
+        notes: { type: string, nullable: true }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/SalesDocumentLineInput' }
+
+    UpdateSalesOrderRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        date_livraison_prevue: { type: string, format: date }
+        modalite_paiement_id: { type: string, format: uuid }
+        formule_penalite_id: { type: string, format: uuid, nullable: true }
+        notes: { type: string, nullable: true }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/SalesDocumentLineInput' }
+        version_lock: { type: integer }
+
+    UnblockOrderCreditRequest:
+      type: object
+      additionalProperties: false
+      required: [motif_deblocage]
+      properties:
+        motif_deblocage: { type: string, minLength: 5, maxLength: 1000 }
+
+    CloseOrCancelOrderRequest:
+      type: object
+      additionalProperties: false
+      required: [motif_solde_annul_id]
+      properties:
+        motif_solde_annul_id: { type: string, format: uuid }
+        commentaire: { type: string, maxLength: 1000 }
+
+    DecideOrderCancelRequest:
+      type: object
+      additionalProperties: false
+      required: [decision]
+      properties:
+        decision: { type: string, enum: [VALIDER, REFUSER] }
+        commentaire: { type: string, maxLength: 1000 }
+
+    CreateInvoiceFromOrderRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        date_facture: { type: string, format: date }
+        nb_jours_retard_penalite: { type: integer, minimum: 0, default: 0 }
+        lignes:
+          type: array
+          description: Optionnel — si omis, facture la totalité du reliquat facturable de la commande.
+          items:
+            type: object
+            required: [commande_ligne_id, quantite]
+            properties:
+              commande_ligne_id: { type: string, format: uuid }
+              quantite: { type: string, pattern: '^\d+(\.\d{1,3})?$' }
+
+    SalesOrder:
+      type: object
+      required:
+        - id
+        - tenant_id
+        - numero_commande
+        - client_id
+        - date_commande
+        - statut
+        - est_bloquee_encours
+        - commandes_doublons
+        - total_ttc
+        - lignes
+        - version_lock
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_commande: { type: string }
+        devis_id: { type: string, format: uuid, nullable: true }
+        client_id: { type: string, format: uuid }
+        date_commande: { type: string, format: date }
+        date_livraison_prevue: { type: string, format: date }
+        modalite_paiement_id: { type: string, format: uuid }
+        responsable_suivi_id: { type: string, format: uuid }
+        formule_penalite_id: { type: string, format: uuid, nullable: true }
+        statut: { $ref: '#/components/schemas/OrderStatus' }
+        est_bloquee_encours: { type: boolean }
+        depassement_encours_tnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+        debloquee_par_user_id: { type: string, format: uuid, nullable: true }
+        debloquee_at: { type: string, format: date-time, nullable: true }
+        motif_deblocage: { type: string, nullable: true }
+        commandes_doublons:
+          type: array
+          items:
+            type: object
+            properties:
+              commande_id: { type: string, format: uuid }
+              numero_commande: { type: string }
+              article_id: { type: string, format: uuid }
+              code_article: { type: string }
+              qte_restante: { type: string }
+        total_net_ht: { $ref: '#/components/schemas/TndAmountString' }
+        total_fodec: { $ref: '#/components/schemas/TndAmountString' }
+        total_tva: { $ref: '#/components/schemas/TndAmountString' }
+        total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+        lignes:
+          type: array
+          items: { $ref: '#/components/schemas/SalesDocumentLineDto' }
+        version_lock: { type: integer }
+
+    PaginatedSalesOrdersResponse:
+      type: object
+      required: [data, meta, kpis]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/SalesOrder' }
+        meta: { $ref: '#/components/schemas/PaginationMeta' }
+        kpis:
+          type: object
+          additionalProperties: true
+
+    CreateSalesInvoiceRequest:
+      type: object
+      additionalProperties: false
+      required: [client_id, date_facture, modalite_paiement_id, lignes]
+      properties:
+        client_id: { type: string, format: uuid }
+        date_facture: { type: string, format: date }
+        modalite_paiement_id: { type: string, format: uuid }
+        formule_penalite_id: { type: string, format: uuid, nullable: true }
+        nb_jours_retard_penalite: { type: integer, minimum: 0, default: 0 }
+        penalite_appliquee_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        penalite_motif_surcharge: { type: string, maxLength: 500 }
+        notes: { type: string, nullable: true }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/SalesDocumentLineInput' }
+
+    UpdateSalesInvoiceRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        date_facture: { type: string, format: date }
+        modalite_paiement_id: { type: string, format: uuid }
+        formule_penalite_id: { type: string, format: uuid, nullable: true }
+        nb_jours_retard_penalite: { type: integer, minimum: 0 }
+        penalite_appliquee_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        penalite_motif_surcharge: { type: string, maxLength: 500 }
+        notes: { type: string, nullable: true }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/SalesDocumentLineInput' }
+        version_lock: { type: integer }
+
+    PaymentScheduleItemDto:
+      type: object
+      required: [id, numero_tranche, pourcentage, date_echeance, montant_tnd, montant_regle_tnd, statut]
+      properties:
+        id: { type: string, format: uuid }
+        numero_tranche: { type: integer }
+        pourcentage: { type: string }
+        date_echeance: { type: string, format: date }
+        montant_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        montant_regle_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        statut: { $ref: '#/components/schemas/PaymentSettlementStatus' }
+
+    SalesInvoice:
+      type: object
+      required:
+        - id
+        - tenant_id
+        - numero_facture
+        - exercice
+        - client_id
+        - date_facture
+        - statut
+        - statut_reglement
+        - total_net_ht
+        - total_fodec
+        - total_tva
+        - timbre_fiscal_tnd
+        - total_ttc
+        - net_a_payer_ttc
+        - reliquat_tnd
+        - lignes
+        - echeancier
+        - version_lock
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_facture: { type: string }
+        exercice: { type: integer }
+        commande_id: { type: string, format: uuid, nullable: true }
+        client_id: { type: string, format: uuid }
+        date_facture: { type: string, format: date }
+        date_echeance_globale: { type: string, format: date }
+        modalite_paiement_id: { type: string, format: uuid }
+        formule_penalite_id: { type: string, format: uuid, nullable: true }
+        nb_jours_retard_penalite: { type: integer }
+        penalite_calculee_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        penalite_appliquee_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        penalite_surchargee: { type: boolean }
+        penalite_motif_surcharge: { type: string, nullable: true }
+        statut: { $ref: '#/components/schemas/InvoiceStatus' }
+        statut_reglement: { $ref: '#/components/schemas/PaymentSettlementStatus' }
+        timbre_fiscal_applique: { type: boolean }
+        timbre_fiscal_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        vat_suspension_applied: { type: boolean }
+        vat_suspension_cert_snapshot: { type: string, nullable: true }
+        vat_suspension_po_snapshot: { type: string, nullable: true }
+        total_brut_ht: { $ref: '#/components/schemas/TndAmountString' }
+        total_remise: { $ref: '#/components/schemas/TndAmountString' }
+        total_net_ht: { $ref: '#/components/schemas/TndAmountString' }
+        total_fodec: { $ref: '#/components/schemas/TndAmountString' }
+        total_base_tva: { $ref: '#/components/schemas/TndAmountString' }
+        total_tva: { $ref: '#/components/schemas/TndAmountString' }
+        total_tva_suspendue: { $ref: '#/components/schemas/TndAmountString' }
+        total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+        net_a_payer_ttc: { $ref: '#/components/schemas/TndAmountString' }
+        reliquat_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        montant_lettres_fr: { type: string, nullable: true }
+        montant_lettres_ar: { type: string, nullable: true }
+        vat_breakdown:
+          type: array
+          items: { $ref: '#/components/schemas/VatBreakdownItemDto' }
+        lignes:
+          type: array
+          items: { $ref: '#/components/schemas/SalesDocumentLineDto' }
+        echeancier:
+          type: array
+          items: { $ref: '#/components/schemas/PaymentScheduleItemDto' }
+        version_lock: { type: integer }
+
+    PaginatedSalesInvoicesResponse:
+      type: object
+      required: [data, meta, kpis]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/SalesInvoice' }
+        meta: { $ref: '#/components/schemas/PaginationMeta' }
+        kpis:
+          type: object
+          additionalProperties: true
+
+    CreditNoteAllocationInput:
+      type: object
+      additionalProperties: false
+      required: [facture_id, montant_affecte_tnd]
+      properties:
+        facture_id: { type: string, format: uuid }
+        montant_affecte_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    CreateSalesCreditNoteRequest:
+      type: object
+      additionalProperties: false
+      required: [client_id, date_avoir, type_avoir, nature_avoir, motif_texte, allocations, lignes]
+      properties:
+        client_id: { type: string, format: uuid }
+        date_avoir: { type: string, format: date }
+        type_avoir: { $ref: '#/components/schemas/CreditNoteType' }
+        nature_avoir: { $ref: '#/components/schemas/CreditNoteNature' }
+        motif_id: { type: string, format: uuid, nullable: true }
+        motif_texte: { type: string, minLength: 3, maxLength: 1000 }
+        refund_stamp_duty: { type: boolean }
+        allocations:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/CreditNoteAllocationInput' }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/SalesDocumentLineInput' }
+
+    UpdateSalesCreditNoteRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        date_avoir: { type: string, format: date }
+        motif_id: { type: string, format: uuid, nullable: true }
+        motif_texte: { type: string, minLength: 3, maxLength: 1000 }
+        refund_stamp_duty: { type: boolean }
+        allocations:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/CreditNoteAllocationInput' }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/SalesDocumentLineInput' }
+        version_lock: { type: integer }
+
+    SalesCreditNote:
+      type: object
+      required:
+        - id
+        - tenant_id
+        - numero_avoir
+        - exercice
+        - client_id
+        - date_avoir
+        - type_avoir
+        - nature_avoir
+        - statut
+        - accounting_sign
+        - refund_stamp_duty
+        - timbre_fiscal_tnd
+        - total_ttc
+        - allocations
+        - lignes
+        - version_lock
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_avoir: { type: string }
+        exercice: { type: integer }
+        client_id: { type: string, format: uuid }
+        date_avoir: { type: string, format: date }
+        type_avoir: { $ref: '#/components/schemas/CreditNoteType' }
+        nature_avoir: { $ref: '#/components/schemas/CreditNoteNature' }
+        motif_id: { type: string, format: uuid, nullable: true }
+        motif_texte: { type: string }
+        statut: { $ref: '#/components/schemas/CreditNoteStatus' }
+        accounting_sign: { type: integer, enum: [-1] }
+        refund_stamp_duty: { type: boolean }
+        timbre_fiscal_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        total_net_ht: { $ref: '#/components/schemas/TndAmountString' }
+        total_fodec: { $ref: '#/components/schemas/TndAmountString' }
+        total_tva: { $ref: '#/components/schemas/TndAmountString' }
+        total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+        montant_lettres_fr: { type: string, nullable: true }
+        montant_lettres_ar: { type: string, nullable: true }
+        allocations:
+          type: array
+          items:
+            type: object
+            required: [facture_id, montant_affecte_tnd]
+            properties:
+              facture_id: { type: string, format: uuid }
+              numero_facture: { type: string }
+              montant_affecte_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        lignes:
+          type: array
+          items: { $ref: '#/components/schemas/SalesDocumentLineDto' }
+        version_lock: { type: integer }
+
+    PaginatedSalesCreditNotesResponse:
+      type: object
+      required: [data, meta, kpis]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/SalesCreditNote' }
+        meta: { $ref: '#/components/schemas/PaginationMeta' }
+        kpis:
+          type: object
+          additionalProperties: true

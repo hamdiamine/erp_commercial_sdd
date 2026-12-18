@@ -1,0 +1,472 @@
+# Spécification Fonctionnelle & Technique — 03 : Flux Ventes (`03-sales-flow`)
+
+- **Phase :** Phase 1 (MVP — Itération 6A)
+- **Services impactés :** `apps/api-gateway`, `apps/auth-service` (catalogue `Permission`), `apps/commercial-service` (`commercial_db`), `apps/audit-service` (`audit_db`), `apps/erp-web`, `packages/fiscal-tn` (`@repo/fiscal-tn`), `packages/events` (`@repo/events`)
+- **Contrats associés :** [openapi-erp-v1.yaml](../../../04-contracts/openapi-erp-v1.yaml), [kafka-events.yaml](../../../04-contracts/kafka-events.yaml), [test-vectors-fiscal.json](../../../04-contracts/test-vectors-fiscal.json)
+- **Références architecture & métier :** [multi-tenant-isolation.md](../../../01-architecture/multi-tenant-isolation.md), [auth-security.md](../../../01-architecture/auth-security.md), [ui-i18n-theming.md](../../../01-architecture/ui-i18n-theming.md), [design-system.md](../../../01-architecture/design-system.md), [tn-tax-engine.md](../../../02-domain-rules/tn-tax-engine.md), [02-referentials/spec.md](../02-referentials/spec.md), [glossary-tn.md](../../../00-constitution/glossary-tn.md)
+
+---
+
+## 1. Objectif & Architecture Modulaire Backend
+
+Fournir la tranche verticale cœur métier **Flux Ventes** multi-tenant couvrant l'intégralité du cycle commercial tunisien (`Devis → Commande → Facture → Avoir`), adossée à 100 % sur les référentiels implémentés dans [02-referentials/spec.md](../02-referentials/spec.md) et le schéma Prisma réel de `apps/commercial-service/prisma/schema.prisma`, ainsi que sur le moteur fiscal pur **`@repo/fiscal-tn`**.
+
+Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01-stack-conventions.md), `apps/commercial-service` implémente strictement **5 nouveaux modules métier** dans `src/modules/<module>/`, chacun découpé en **5 fichiers aux responsabilités inviolables** (`<module>.schema.ts`, `<module>.route.ts`, `<module>.controller.ts`, `<module>.service.ts`, `<module>.repository.ts`) :
+
+| # | Module (`apps/commercial-service/src/modules/`) | Tables `commercial_db` | Responsabilité principale |
+| :-: | :--- | :--- | :--- |
+| 1 | `sales-pricing` | *(lecture référentiels `ref_*`)* | Résolution tarifaire & fiscale déterministe à `date_document`, plafonds de remise, éléments liés |
+| 2 | `sales-quotes` | `com_devis`, `com_devis_ligne`, `com_sequence_document` | Devis clients, versioning `v1..vN`, validation/rejet, expiration, génération `ref_fiche_tarif`, conversion en commande, PDF |
+| 3 | `sales-orders` | `com_commande`, `com_commande_ligne`, `com_sequence_document` | Commandes clients, blocage encours & déblocage tracé, détection doublons articles, solde/annulation hiérarchique, recalcul encours client |
+| 4 | `sales-invoices` | `com_facture`, `com_facture_ligne`, `com_echeancier_paiement`, `com_sequence_document` | Factures légales TN, numérotation continue sans trou par exercice, prix verrouillés, pénalités AST, échéancier, montant en lettres FR/AR, PDF légal |
+| 5 | `sales-credit-notes` | `com_avoir`, `com_avoir_ligne`, `com_avoir_facture`, `com_sequence_document` | Avoirs `FULL`/`PARTIAL` (quantité ou financier), rattachement 1..N factures, remboursement timbre fiscal, lettrage & impact encours, PDF |
+
+---
+
+## 2. Règles Transversales Inviolables
+
+### 2.1 Isolation Multi-Tenant Stricte
+- Chaque table commerciale (`com_*`) porte une colonne `tenant_id` (`UUID NOT NULL`) placée en tête de chaque index et contrainte d'unicité.
+- `tenant_id`, `user_id` et `correlation_id` proviennent exclusivement des headers internes `x-tenant-id`, `x-user-id` et `x-correlation-id` injectés par `apps/api-gateway`.
+- Toute entité référencée (`client_id`, `article_id`, `tva_id`, `modalite_paiement_id`, `formule_penalite_id`, `motif_id`, `devis_id`, `commande_id`, `facture_id`) doit appartenir au **même `tenant_id`** (`404 Not Found` sans fuite d'existence sinon).
+
+### 2.2 Précision Fiscale Tunisienne (`@repo/fiscal-tn`) & Zéro Float
+- Tous les montants en TND sont stockés en `Decimal(15, 3)` (millimes exacts) et transmis en API sous forme de chaînes décimales à 3 décimales (`"1250.500"`).
+- Tous les calculs fiscaux (Brut HT, Remise ligne `PERCENT`/`FIXED`, Net HT, FODEC, Assiette TVA, ventilation TVA agrégée par taux, Suspension TVA, Timbre fiscal, Net à payer TTC, symétrie des Avoirs) s'exécutent **exclusivement** via `calculateDocumentTotals` de **`@repo/fiscal-tn`** (arithmétique entière `BigInt`, arrondi *Half-Up*).
+- **Zéro écart Front / Back :** `apps/erp-web` et `apps/commercial-service` appellent la même fonction pure `@repo/fiscal-tn`.
+- **Profil fiscal de la Commande (`com_commande`) :** la commande n'est pas soumise au timbre fiscal (`stamp_duty_applied = false`, `accounting_sign = 1`) ; elle utilise le profil fiscal `QUOTE` de `@repo/fiscal-tn` (ou `ORDER` si étendu de façon équivalente dans `@repo/fiscal-tn` en 6B).
+- **Montant en toutes lettres (FR & AR) :** fourni par une fonction pure déterministe `amountToWordsTnd(millimes, locale: "fr" | "ar")` dans `@repo/fiscal-tn` (ex. `1250500` → `"Mille deux cent cinquante dinars et cinq cents millimes"` / `"ألف ومئتان وخمسون ديناراً وخمسمئة مليم"`), persisté sur `com_facture` et `com_avoir` à la validation.
+
+### 2.3 Cohérence Exercice Fiscal & Numérotation Continue Sans Trou
+- Avant toute validation de Facture ou d'Avoir, `commercial-service` vérifie auprès du contexte d'exercice fiscal que `date_document` appartient à un exercice au statut `OPEN` (`start_date <= date_document <= end_date`) du `tenant_id` courant (`400 Bad Request`, `ERR-SALES-FISCAL-YEAR-CLOSED` sinon).
+- **Séquence atomique sans trou (`com_sequence_document`) :**
+  - Table dédiée avec clé unique `(tenant_id, document_type, exercice)` verrouillée par `SELECT ... FOR UPDATE` dans la même transaction ACID que l'écriture du document.
+  - **Devis & Commandes :** numéro attribué dès la création (`DEV-{YYYY}-{SEQ5}`, `CMD-{YYYY}-{SEQ5}`).
+  - **Factures & Avoirs :** en état `BROUILLON` / `A_VALIDER`, le document reçoit un identifiant temporaire non séquentiel (`BROUIL-FAC-<shortUuid>` / `BROUIL-AV-<shortUuid>`). Le **numéro légal séquentiel continu sans trou** (ex. `FAC-2026-00001`, `AV-2026-00001`, ou format paramétrable via `ref_parametre_general` clés `INVOICE_NUMBER_FORMAT`, `CREDIT_NOTE_NUMBER_FORMAT`, réinitialisé automatiquement à `00001` à chaque nouvel exercice comptable) est attribué **exclusivement lors de la validation définitive**. Ainsi, l'abandon ou le rejet d'un brouillon ne crée jamais de rupture de séquence légale.
+
+### 2.4 Snapshot Immuable & Concurrence Optimiste
+- À la validation d'un document (`VALIDE` sur Devis, création/validation Commande, `VALIDEE` sur Facture, `VALIDE`/`LETTRE` sur Avoir), toutes les données référentielles sensibles sont figées en **snapshot immuable** :
+  - `client_snapshot_json` : `code_client`, `raison_sociale`, `type_client`, `matricule_fiscal`, `registre_rne`, `adresse`, `email_facturation`, `telephone`, profil fiscal (`exonere_tva`, `fodec_exempt`, `stamp_duty_exempt`, `vat_suspension_cert_number`, `vat_suspension_po_ref`, `vat_suspension_valid_from`, `vat_suspension_valid_until`).
+  - `tenant_snapshot_json` (Factures & Avoirs) : `company_name`, `tax_id` (MF), `rne_number`, `bank_rib`, `address`, `logo_url`.
+  - Colonnes snapshot par ligne : `code_article_snapshot`, `designation_snapshot_fr`, `designation_snapshot_ar`, `unite_code_snapshot`, `tva_code_snapshot`, `taux_tva_theorique`, `taux_tva_effectif`.
+- Toute mutation `PATCH` contrôle `version_lock` (`409 Conflict`, `ERR-CONCURRENCY-CONFLICT` en cas de version obsolète).
+
+---
+
+## 3. Cascade Déterministe de Résolution Tarifaire & Fiscale (`sales-pricing`)
+
+Cette cascade s'appuie **strictement sur les tables et colonnes existantes** dans `apps/commercial-service/prisma/schema.prisma` (aucune référence à un champ inexistant tel que `article.prix_unitaire_ht`). Elle est exposée via `POST /api/sales/pricing/resolve` et exécutée en interne par `sales-quotes`, `sales-orders` et `sales-invoices`.
+
+### 3.1 Entrées de résolution
+- `client_id` (`UUID`, `ref_client` actif du tenant)
+- `article_id` (`UUID`, `ref_article_service` actif du tenant)
+- `date_document` (`YYYY-MM-DD`)
+- `quantite` (`DecimalQuantityString` > `0`)
+
+### 3.2 Algorithme de résolution du Prix Unitaire HT & Remise par défaut
+
+#### Étape A — Priorité 1 : Fiche Tarifs & Paliers (`ref_fiche_tarif` + `ref_fiche_tarif_ligne`)
+Rechercher dans `ref_fiche_tarif` (`tenant_id = :tenant_id`, `statut = ACTIVE`, `date_debut <= :date_document`, `date_fin >= :date_document`) possédant une ligne `ref_fiche_tarif_ligne` où `article_id = :article_id` et `qte_min <= :quantite <= qte_max`, selon l'ordre strict de priorité :
+1. **`CLIENT` / `CONTRAT` :** `portee IN ('CLIENT', 'CONTRAT') AND client_id = :client.id` *(source retournée : `FICHE_CLIENT`)*
+2. **`CATEGORIE_CLIENT` :** `portee = 'CATEGORIE_CLIENT' AND categorie_client_id = :client.categorie_client_id` *(source : `FICHE_CATEGORIE`)*
+3. **`GLOBAL` :** `portee = 'GLOBAL'` *(source : `FICHE_GLOBAL`)*
+
+*(En cas de plusieurs fiches actives de même portée couvrant la date, la plus récemment démarrée `date_debut DESC`, puis `updated_at DESC`, l'emporte.)*
+- Si une ligne est trouvée : on retient `prix_unitaire_ht` et `taux_remise_pct` de `ref_fiche_tarif_ligne` (ainsi que `tarif_source_id = fiche_tarif.id`).
+
+#### Étape B — Priorité 2 : Tarification Historisée (`ref_tarification` + `ref_tarification_periode`)
+Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément pour résoudre `tva_id` si la Priorité 1 a fourni le prix) :
+1. **Résolution de l'entité d'indexation via `ref_secteur_zone.path` :**
+   - Si `article.type_entite_indexation_id !== null` :
+     - Extraire la liste ordonnée des UUID ancêtres contenus dans `client.secteur_zone.path` (format `/<id_racine>/.../<id_courant>/`).
+     - Rechercher parmi ces nœuds du même `tenant_id` le nœud `ancestor` tel que `ancestor.type_entite_id === article.type_entite_indexation_id`. Soit `entite_index_id = ancestor?.id ?? null`.
+   - Si `article.type_entite_indexation_id === null` : `entite_index_id = null`.
+2. **Recherche de la période active à `date_document` :**
+   Dans `ref_tarification` (`tenant_id = :tenant_id`, `article_id = :article_id`, `statut = ACTIF`) jointe à `ref_tarification_periode` (`date_debut <= :date_document AND (date_fin IS NULL OR date_fin >= :date_document)`), évaluer dans l'ordre strict :
+   1. `secteur_zone_id = :entite_index_id` ET `categorie_client_id = :client.categorie_client_id` *(si `entite_index_id != null` → source `TARIF_ENTITE_CAT`)*
+   2. `secteur_zone_id = :entite_index_id` ET `categorie_client_id IS NULL` *(si `entite_index_id != null` → source `TARIF_ENTITE`)*
+   3. `secteur_zone_id IS NULL` ET `categorie_client_id = :client.categorie_client_id` *(source `TARIF_CAT`)*
+   4. `secteur_zone_id IS NULL` ET `categorie_client_id IS NULL` *(tarif global de l'article → source `TARIF_GLOBAL`)*
+3. Si aucun prix n'est trouvé en Étape A ni en Étape B :
+   - En Devis/Commande : le endpoint retourne `prix_resolu = false`, `prix_unitaire_ht = null`, `tarif_source = "MANUEL"` (saisie manuelle permise si non verrouillé).
+   - En Facturation si `article.prix_verrouille_facture === true` : rejet `400 Bad Request` (`ERR-SALES-NO-ACTIVE-PRICE`).
+
+### 3.3 Résolution Fiscale (TVA, Suspension, FODEC, Timbre) & Contrôles Référentiels
+- **TVA applicable (`ref_tva`) :**
+  1. `tva_id` de la `ref_tarification_periode` résolue à l'Étape B (si trouvée) ;
+  2. Repli sur `ref_famille_article.tva_defaut_id` de la famille de l'article (`article.famille.tva_defaut`).
+  - Conversion du taux pour `@repo/fiscal-tn` : `vat_rate_bps = Math.round(Number(ref_tva.taux) * 100)` (via arithmétique décimale exacte `BigInt`, ex. `19.00` → `1900`).
+- **Profil fiscal du client (`ref_client` → `@repo/fiscal-tn`) :**
+  - Si `client.exonere_tva === true` : construction de `customer.vat_suspension = { certificate_number: client.vat_suspension_cert_number, purchase_order_ref: client.vat_suspension_po_ref ?? undefined, valid_from: formatIso(client.vat_suspension_valid_from), valid_until: formatIso(client.vat_suspension_valid_until) }`.
+    - `@repo/fiscal-tn` évalue `valid_from <= date_document <= valid_until` :
+      - Si `VALID` : TVA effective = `0 %`, TVA théorique et TVA suspendue tracées.
+      - Si `EXPIRED` ou `NOT_YET_VALID` : TVA théorique appliquée automatiquement (`applied = false`) + retour d'un avertissement explicite `vat_suspension_warning` à l'UI.
+  - Si `client.exonere_tva === false` : `customer.vat_suspension = null` (régime assujetti normal).
+- **FODEC :** `fodec_applicable = article.soumis_fodec` ; `customer.fodec_exempt = client.fodec_exempt` ; `tenant_config.fodec_rate_bps` lu dans `ref_parametre_general` (code `FODEC_RATE_BPS`, défaut `100` = 1 %).
+- **Timbre Fiscal :** `tenant_config.stamp_duty_millimes` lu dans `ref_parametre_general` (code `STAMP_DUTY_MILLIMES`, défaut `1000` = `1.000 TND`) ; `customer.stamp_duty_exempt = client.stamp_duty_exempt`.
+- **Plafond de remise (`remise_max_pct`) :**
+  - Calculé comme le minimum des plafonds non nuls entre `article.sous_famille.remise_max_pct` et `client.categorie_client.remise_max_pct`.
+  - Si une remise saisie dépasse ce plafond : indicateur `remise_depasse_plafond = true` affiché en temps réel dans l'UI et consigné dans l'audit lors de la soumission/validation.
+- **Autres liaisons référentielles :**
+  - **Désignation officielle :** `article.designation_fr` / `designation_ar` figée en lecture seule sur la ligne ; le champ optionnel `designation_complementaire` permet d'ajouter des précisions libres (ex. période de prestation, N° de série).
+  - **Verrouillage prix en facturation :** `article.prix_verrouille_facture === true` empêche toute surcharge manuelle du `prix_unitaire_ht` sur une facture (`400 Bad Request`, `ERR-FAC-PRICE-LOCKED`).
+  - **Éléments liés (`article.elements_lies_ids`) :** la résolution renvoie les fiches synthétiques (avec leurs prix résolus) des articles liés actifs afin que l'UI propose leur ajout en 1 clic (ex. frais de mise en marche, transport).
+
+---
+
+## 4. Modèle de Données Prisma (`apps/commercial-service` — `commercial_db`)
+
+### 4.1 Énumérations Prisma à ajouter
+
+| Enum Prisma | Valeurs |
+| :--- | :--- |
+| `SalesDocumentType` | `QUOTE`, `ORDER`, `INVOICE`, `CREDIT_NOTE` |
+| `TariffSource` | `FICHE_CLIENT`, `FICHE_CATEGORIE`, `FICHE_GLOBAL`, `TARIF_ENTITE_CAT`, `TARIF_ENTITE`, `TARIF_CAT`, `TARIF_GLOBAL`, `MANUEL` |
+| `LineDiscountType` | `NONE`, `PERCENT`, `FIXED` |
+| `QuoteStatus` | `EN_COURS`, `EN_VALIDATION`, `VALIDE`, `REJETE`, `EXPIRE`, `CONVERTI` |
+| `OrderStatus` | `EN_COURS`, `BLOQUEE_ENCOURS`, `LIVREE_PARTIELLEMENT`, `LIVREE`, `SOLDEE`, `EN_ANNULATION`, `ANNULEE` |
+| `InvoiceStatus` | `BROUILLON`, `A_VALIDER`, `VALIDEE`, `ANNULEE_AVANT_REGLEMENT` |
+| `PaymentSettlementStatus` | `NON_REGLEE`, `REGLEE_PARTIELLEMENT`, `REGLEE_TOTALEMENT` |
+| `CreditNoteType` | `FULL`, `PARTIAL` |
+| `CreditNoteNature` | `QUANTITE`, `FINANCIER` |
+| `CreditNoteStatus` | `BROUILLON`, `VALIDE`, `LETTRE` |
+
+### 4.2 `DocumentSequence` (`com_sequence_document`)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL` |
+| `document_type` | `SalesDocumentType` | `NOT NULL` |
+| `exercice` | `INT` | `NOT NULL` (ex. `2026`) |
+| `dernier_numero` | `INT` | `NOT NULL`, défaut `0` |
+| `updated_at` | `TIMESTAMPTZ` | `NOT NULL` |
+
+- Contrainte d'unicité : `UNIQUE (tenant_id, document_type, exercice)`.
+
+### 4.3 Devis Clients : `SalesQuote` (`com_devis`) & `SalesQuoteLine` (`com_devis_ligne`)
+#### `SalesQuote` (`com_devis`)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé en tête de clé |
+| `numero_devis` | `VARCHAR(30)` | `NOT NULL` (ex. `DEV-2026-00001`) |
+| `version_num` | `INT` | `NOT NULL`, défaut `1` — `UNIQUE (tenant_id, numero_devis, version_num)` |
+| `parent_devis_id` | `UUID?` | FK récursive → `com_devis(id)` (chaînage des versions `v1..vN`) |
+| `client_id` | `UUID` | `NOT NULL`, FK → `ref_client(id)` (`ON DELETE RESTRICT`) |
+| `date_devis` | `DATE` | `NOT NULL` |
+| `duree_validite_jours` | `INT` | `NOT NULL`, défaut `30`, `>= 1` |
+| `date_expiration` | `DATE` | `NOT NULL`, calculée (`date_devis + duree_validite_jours`) |
+| `date_livraison_prevue` | `DATE` | `NOT NULL`, `>= date_devis` |
+| `modalite_paiement_id` | `UUID` | `NOT NULL`, FK → `ref_modalite_paiement(id)` (héritée de `ref_client.modalite_paiement_id`) |
+| `commercial_user_id` | `UUID` | `NOT NULL` |
+| `convertir_fiche_tarif` | `BOOLEAN` | `NOT NULL`, défaut `false` |
+| `fiche_tarif_generee_id` | `UUID?` | FK → `ref_fiche_tarif(id)` (renseignée à la validation si `convertir_fiche_tarif = true`) |
+| `statut` | `QuoteStatus` | `NOT NULL`, défaut `EN_COURS` |
+| `alerte_encours` | `BOOLEAN` | `NOT NULL`, défaut `false` |
+| `depassement_encours_tnd` | `DECIMAL(15,3)?` | Montant de dépassement constaté à la soumission |
+| `motif_rejet_id` | `UUID?` | FK → `ref_motif_action(id)` (`categorie_usage = MOTIF_REJET`) |
+| `commentaire_rejet` | `TEXT?` | Nullable |
+| `validated_by` / `validated_at` | `UUID?` / `TIMESTAMPTZ?` | Nullable |
+| `notes` | `TEXT?` | Conditions particulières / observations |
+| Totaux fiscaux (`@repo/fiscal-tn`) | `DECIMAL(15,3)` | `total_brut_ht`, `total_remise`, `total_net_ht`, `total_fodec`, `total_base_tva`, `total_tva`, `total_tva_suspendue`, `total_ttc` |
+| `vat_breakdown_json` | `JSONB` | Ventilation TVA par taux (`VatBreakdownItem[]`) |
+| `client_snapshot_json` | `JSONB?` | Figé à la validation |
+| Audit | Colonnes standard | `created_at`, `created_by`, `updated_at`, `updated_by`, `version_lock` |
+
+#### `SalesQuoteLine` (`com_devis_ligne`)
+- `id`, `tenant_id`, `devis_id` (FK `ON DELETE CASCADE`), `ordre` (`INT`), `article_id` (FK `ref_article_service`), `code_article_snapshot` (`VARCHAR(30)`), `designation_snapshot_fr` (`VARCHAR(200)`), `designation_snapshot_ar` (`VARCHAR(200)?`), `designation_complementaire` (`VARCHAR(300)?`), `unite_code_snapshot` (`VARCHAR(40)`), `quantite` (`DECIMAL(12,3)` > `0`), `prix_unitaire_ht` (`DECIMAL(15,3)` >= `0`), `tarif_source` (`TariffSource`), `tarif_source_id` (`UUID?`), `discount_type` (`LineDiscountType`, défaut `PERCENT`), `taux_remise_pct` (`DECIMAL(5,2)`, défaut `0.00`), `remise_fixe_tnd` (`DECIMAL(15,3)`, défaut `0.000`), `remise_depasse_plafond` (`BOOLEAN`, défaut `false`), `soumis_fodec` (`BOOLEAN`), `tva_id` (FK `ref_tva`), `tva_code_snapshot` (`VARCHAR(20)`), `taux_tva_theorique` (`DECIMAL(5,2)`), `taux_tva_effectif` (`DECIMAL(5,2)`), `brut_ht`, `montant_remise`, `net_ht`, `montant_fodec`, `base_tva`, `montant_tva`, `montant_ttc` (tous `DECIMAL(15,3)`).
+
+### 4.4 Commandes Clients : `SalesOrder` (`com_commande`) & `SalesOrderLine` (`com_commande_ligne`)
+#### `SalesOrder` (`com_commande`)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé |
+| `numero_commande` | `VARCHAR(30)` | `NOT NULL`, `UNIQUE (tenant_id, numero_commande)` |
+| `devis_id` | `UUID?` | FK → `com_devis(id)`, unique si non null (lien 1-à-1) |
+| `client_id` | `UUID` | `NOT NULL`, FK → `ref_client(id)` |
+| `date_commande` | `DATE` | `NOT NULL` |
+| `date_livraison_prevue` | `DATE` | `NOT NULL`, `>= date_commande` |
+| `modalite_paiement_id` | `UUID` | `NOT NULL`, FK → `ref_modalite_paiement(id)` |
+| `responsable_suivi_id` | `UUID` | `NOT NULL` |
+| `formule_penalite_id` | `UUID?` | FK → `ref_formule_penalite(id)` (héritée par les factures issues de la commande) |
+| `statut` | `OrderStatus` | `NOT NULL`, défaut `EN_COURS` |
+| `est_bloquee_encours` | `BOOLEAN` | `NOT NULL`, défaut `false` |
+| `depassement_encours_tnd` | `DECIMAL(15,3)?` | Montant du dépassement constaté |
+| `debloquee_par_user_id` / `debloquee_at` / `motif_deblocage` | `UUID?` / `TIMESTAMPTZ?` / `TEXT?` | Traçabilité obligatoire du déblocage manuel |
+| `commandes_doublons_json` | `JSONB` | Défaut `[]` — `[{ commande_id, numero_commande, article_id, code_article, qte_restante }]` |
+| `motif_solde_annul_id` | `UUID?` | FK → `ref_motif_action(id)` (`categorie_usage = MOTIF_SOLDE_CMD`) |
+| `commentaire_solde_annul` | `TEXT?` | Nullable |
+| `annulation_demandee_par` / `annulation_validee_par` / `statut_avant_annulation` | `UUID?` / `UUID?` / `OrderStatus?` | Workflow d'annulation à validation hiérarchique (`annulation_validee_par != annulation_demandee_par`) |
+| Totaux fiscaux + `vat_breakdown_json` + `client_snapshot_json` + `notes` | Identiques à `com_devis` | — |
+| Audit | Colonnes standard | Obligatoires |
+
+#### `SalesOrderLine` (`com_commande_ligne`)
+- Mêmes colonnes snapshot, tarif, remise, FODEC, TVA et montants que `com_devis_ligne`, avec :
+  - `qte_commandee` (`DECIMAL(12,3)` > `0`)
+  - `qte_livree` (`DECIMAL(12,3)`, défaut `0.000`)
+  - `qte_facturee` (`DECIMAL(12,3)`, défaut `0.000`)
+  - `qte_soldee` (`DECIMAL(12,3)`, défaut `0.000`)
+
+### 4.5 Factures Clients : `SalesInvoice` (`com_facture`), `SalesInvoiceLine` (`com_facture_ligne`) & `PaymentSchedule` (`com_echeancier_paiement`)
+#### `SalesInvoice` (`com_facture`)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, exercice, statut)`, `(tenant_id, client_id)` |
+| `numero_facture` | `VARCHAR(40)` | `NOT NULL`, `UNIQUE (tenant_id, numero_facture)` — temporaire en brouillon, définitif sans trou à `VALIDEE` |
+| `exercice` | `INT` | `NOT NULL` |
+| `commande_id` | `UUID?` | FK → `com_commande(id)` (null si facturation directe) |
+| `client_id` | `UUID` | `NOT NULL`, FK → `ref_client(id)` |
+| `date_facture` | `DATE` | `NOT NULL` (doit appartenir à un exercice fiscal `OPEN`) |
+| `date_echeance_globale` | `DATE` | `NOT NULL` (dernière date d'échéance de l'échéancier) |
+| `modalite_paiement_id` | `UUID` | `NOT NULL`, FK → `ref_modalite_paiement(id)` |
+| `formule_penalite_id` | `UUID?` | FK → `ref_formule_penalite(id)` |
+| `nb_jours_retard_penalite` | `INT` | `NOT NULL`, défaut `0` |
+| `penalite_calculee_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` (issue du moteur AST sécurisé) |
+| `penalite_appliquee_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` |
+| `penalite_surchargee` | `BOOLEAN` | `NOT NULL`, défaut `false` |
+| `penalite_motif_surcharge` | `TEXT?` | Obligatoire si `penalite_surchargee = true` |
+| `statut` | `InvoiceStatus` | `NOT NULL`, défaut `BROUILLON` |
+| `statut_reglement` | `PaymentSettlementStatus` | `NOT NULL`, défaut `NON_REGLEE` |
+| `timbre_fiscal_applique` | `BOOLEAN` | `NOT NULL`, défaut `false` |
+| `timbre_fiscal_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` |
+| `vat_suspension_applied` | `BOOLEAN` | `NOT NULL`, défaut `false` |
+| `vat_suspension_cert_snapshot` / `vat_suspension_po_snapshot` | `VARCHAR(80)?` | Mentions légales figées sur la facture |
+| Totaux fiscaux (`@repo/fiscal-tn`) | `DECIMAL(15,3)` | `total_brut_ht`, `total_remise`, `total_net_ht`, `total_fodec`, `total_base_tva`, `total_tva`, `total_tva_suspendue`, `total_ttc`, `net_a_payer_ttc` (`total_ttc + penalite_appliquee_tnd`), `reliquat_tnd` |
+| `montant_lettres_fr` / `montant_lettres_ar` | `TEXT?` | Calculés et figés à la validation |
+| `vat_breakdown_json` / `client_snapshot_json` / `tenant_snapshot_json` | `JSONB` | Figés à la validation |
+| `motif_rejet_id` / `commentaire_rejet` | `UUID?` / `TEXT?` | En cas de rejet lors de `A_VALIDER` |
+| `validated_by` / `validated_at` | `UUID?` / `TIMESTAMPTZ?` | Horodatage légal de figement |
+| Audit | Colonnes standard | Obligatoires |
+
+#### `SalesInvoiceLine` (`com_facture_ligne`)
+- Mêmes colonnes snapshot/fiscales que `com_devis_ligne` + `commande_ligne_id` (`UUID?`, FK → `com_commande_ligne(id)`) + `prix_verrouille` (`BOOLEAN`, copié de `ref_article_service.prix_verrouille_facture`).
+
+#### `PaymentSchedule` (`com_echeancier_paiement`)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, facture_id)`, `(tenant_id, date_echeance, statut)` |
+| `facture_id` | `UUID` | `NOT NULL`, FK → `com_facture(id)` (`ON DELETE CASCADE`) |
+| `numero_tranche` | `INT` | `NOT NULL`, `>= 1` |
+| `pourcentage` | `DECIMAL(5,2)` | `NOT NULL` |
+| `date_echeance` | `DATE` | `NOT NULL` (calculée selon `RG-MOD-01` : `base_calcul_echeance`, `tranches_json[].jours`, `fin_de_mois`) |
+| `montant_tnd` | `DECIMAL(15,3)` | `NOT NULL`, `> 0` — contrainte `SUM(montant_tnd) === facture.net_a_payer_ttc` |
+| `montant_regle_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` |
+| `statut` | `PaymentSettlementStatus` | `NOT NULL`, défaut `NON_REGLEE` |
+
+### 4.6 Avoirs Clients : `SalesCreditNote` (`com_avoir`), `SalesCreditNoteLine` (`com_avoir_ligne`) & `CreditNoteInvoiceLink` (`com_avoir_facture`)
+#### `SalesCreditNote` (`com_avoir`)
+- `id`, `tenant_id`, `numero_avoir` (`UNIQUE(tenant_id, numero_avoir)` — temporaire en brouillon, définitif sans trou à `VALIDE`), `exercice` (`INT`), `client_id` (FK `ref_client`), `date_avoir` (`DATE`), `type_avoir` (`FULL | PARTIAL`), `nature_avoir` (`QUANTITE | FINANCIER`), `motif_id` (`UUID?`, FK `ref_motif_action`), `motif_texte` (`TEXT NOT NULL`), `refund_stamp_duty` (`BOOLEAN`), `timbre_fiscal_tnd` (`DECIMAL(15,3)`), `accounting_sign` (`INT`, toujours `-1`), `statut` (`BROUILLON | VALIDE | LETTRE`), totaux fiscaux positifs (`total_brut_ht`, `total_remise`, `total_net_ht`, `total_fodec`, `total_base_tva`, `total_tva`, `total_tva_suspendue`, `total_ttc`), `montant_lettres_fr`, `montant_lettres_ar`, `vat_breakdown_json`, `client_snapshot_json`, `tenant_snapshot_json`, `validated_by`, `validated_at`, colonnes d'audit.
+
+#### `SalesCreditNoteLine` (`com_avoir_ligne`)
+- Colonnes snapshot/fiscales identiques à `com_facture_ligne` + `facture_ligne_id` (`UUID?`, FK → `com_facture_ligne(id)`).
+
+#### `CreditNoteInvoiceLink` (`com_avoir_facture`)
+- `id`, `tenant_id`, `avoir_id` (FK `com_avoir`, `ON DELETE CASCADE`), `facture_id` (FK `com_facture`, `ON DELETE RESTRICT`), `montant_affecte_tnd` (`DECIMAL(15,3)` > `0`).
+- Unicité : `UNIQUE (tenant_id, avoir_id, facture_id)`.
+
+---
+
+## 5. Cycle de Vie & Règles Métier des 4 Documents
+
+### 5.1 Devis Clients (`PROC-02` — `com_devis`)
+- **Création & Modification (`RG-DEV-01`) :** modification directe autorisée uniquement au statut `EN_COURS`. Au moins 1 ligne, `quantite > 0`, `duree_validite_jours >= 1`, `date_livraison_prevue >= date_devis`. Calcul automatique `date_expiration = date_devis + duree_validite_jours`.
+- **Contrôle d'encours (informatif / non bloquant) :** si `client.encours_consomme_tnd + devis.total_ttc > client.encours_autorise_tnd`, `alerte_encours = true` et `depassement_encours_tnd` est calculé et tracé, **sans bloquer** la création ni la soumission.
+- **Soumission & Validation / Rejet :**
+  - `POST /api/sales/quotes/{id}/submit` → `EN_VALIDATION`.
+  - `POST /api/sales/quotes/{id}/validate` (requiert `quote:validate`) → `VALIDE`, fige `client_snapshot_json`, et si `convertir_fiche_tarif === true`, crée automatiquement une `ref_fiche_tarif` (`portee = CLIENT`, `client_id = devis.client_id`, `devis_origine_id = devis.id`, `date_debut = date_devis`, `date_fin = date_expiration`, `statut = ACTIVE`, reprenant les lignes du devis) de manière idempotente.
+  - `POST /api/sales/quotes/{id}/reject` (requiert `quote:validate`) → `REJETE`, exige `motif_rejet_id` (`categorie_usage = MOTIF_REJET`) et/ou `commentaire_rejet`.
+- **Versioning (`v1..vN`) :** `POST /api/sales/quotes/{id}/revise` sur un devis `VALIDE`, `REJETE` ou `EXPIRE` clone l'en-tête et les lignes en `EN_COURS` avec le même `numero_devis`, `version_num = max(version_num) + 1`, `parent_devis_id = devis.id`.
+- **Expiration automatique :** tout devis `VALIDE` dont `date_expiration < today` passe à `EXPIRE` (vérifié à la lecture/conversion et par tâche périodique quotidienne à 00:01 `Africa/Tunis`). Un devis `EXPIRE` ne peut plus être converti (`409 Conflict`, `ERR-CMD-002`).
+- **Conversion en 1 clic vers Commande :** `POST /api/sales/quotes/{id}/convert-to-order` exige `statut = VALIDE` et `date_expiration >= today`, crée la commande avec héritage intégral des lignes/prix/modalités et bascule atomiquement le devis à `CONVERTI` (lien 1-à-1).
+
+### 5.2 Commandes Clients (`PROC-03` — `com_commande`)
+- **Blocage statut client (`ERR-CMD-001`) :** si `client.statut IN (BLOQUE_RECOUVREMENT, CONTENTIEUX, INACTIF)`, la création directe ou par conversion devis est immédiatement refusée (`403 Forbidden`, `ERR-CMD-001`).
+- **Contrôle atomique Encours & Doublons à la création :**
+  - Exécuté dans une transaction ACID avec verrou `SELECT ... FOR UPDATE` sur la ligne `ref_client` :
+    1. **Dépassement d'encours :** si `client.encours_consomme_tnd + cmd.total_ttc > client.encours_autorise_tnd`, la commande est créée au statut **`BLOQUEE_ENCOURS`** (`est_bloquee_encours = true`, `depassement_encours_tnd > 0`) et publie `commercial.order.credit_blocked`.
+    2. **Détection doublon d'article (non bloquant) :** recherche sur `com_commande_ligne` du même `(tenant_id, client_id)` où `commande.statut IN (EN_COURS, LIVREE_PARTIELLEMENT)` et `qte_livree < qte_commandee` pour tout `article_id` présent dans la nouvelle commande. Les doublons trouvés sont stockés dans `commandes_doublons_json` et affichés en bandeau d'alerte non bloquant.
+- **Déblocage manuel tracé :** `POST /api/sales/orders/{id}/unblock-credit` (requiert `order:unblock_credit`) exige un `motif_deblocage` non vide, enregistre `debloquee_par_user_id = user_id`, `debloquee_at = now()`, bascule le statut vers `EN_COURS`, recalcule `ref_client.encours_consomme_tnd` et publie `commercial.order.credit_unblocked`.
+- **Formule de pénalité de retard :** `formule_penalite_id` optionnelle (FK `ref_formule_penalite` active du tenant), héritée automatiquement lors de la facturation.
+- **Suivi des quantités, Solde & Annulation hiérarchique :**
+  - Solde/apurement manuel (`POST /api/sales/orders/{id}/close`, requiert `order:close_cancel`) : exige `motif_solde_annul_id` (`categorie_usage = MOTIF_SOLDE_CMD`), clôture les reliquats (`qte_soldee = qte_commandee - qte_facturee`), passe la commande à `SOLDEE` et libère l'encours correspondant.
+  - Annulation en 2 temps (`POST /api/sales/orders/{id}/request-cancel` → `EN_ANNULATION`, puis `POST /api/sales/orders/{id}/decide-cancel` avec `decision = VALIDER | REFUSER`) : exige **`annulation_validee_par !== annulation_demandee_par`** (`403 Forbidden`, `ERR-CMD-SELF-APPROVE-FORBIDDEN`). Si validée → `ANNULEE` et libération d'encours ; si refusée → retour à `statut_avant_annulation`.
+- **Recalcul temps réel de `ref_client.encours_consomme_tnd` :**
+  $$\text{encours\_consomme\_tnd} = \sum_{\substack{\text{cmd} \in \{\text{EN\_COURS}, \text{LIVREE\_PARTIELLEMENT}, \text{LIVREE}\}}} \text{reliquat\_non\_facture\_ttc}(\text{cmd}) + \sum_{\text{fac} \in \{\text{VALIDEE}\}} \text{fac.reliquat\_tnd}$$
+  Recalculé atomiquement sous verrou `SELECT FOR UPDATE` sur `ref_client` à chaque changement d'état impactant une commande, une facture ou un avoir.
+
+### 5.3 Factures Clients (`PROC-04` — `com_facture`)
+- **Modes de création :**
+  1. **Depuis une Commande (`POST /api/sales/orders/{id}/create-invoice`) :** facturation totale ou partielle (quantité facturée `<= qte_commandee - qte_facturee - qte_soldee`), héritant client, modalité de paiement, formule de pénalité et prix. Met à jour `com_commande_ligne.qte_facturee`.
+  2. **Facturation directe (`POST /api/sales/invoices`) :** saisie libre avec résolution tarifaire automatique.
+- **Verrouillage des prix (`prix_verrouille_facture`) :** toute ligne dont l'article a `prix_verrouille_facture === true` interdit la modification manuelle de `prix_unitaire_ht` (`400 Bad Request`, `ERR-FAC-PRICE-LOCKED`).
+- **Pénalité de retard (`ref_formule_penalite` + moteur AST sécurisé) :**
+  - Si `formule_penalite_id` est présente et `nb_jours_retard_penalite > 0`, le backend évalue l'expression AST sécurisée (sans `eval`) avec `MONTANT_HT = total_net_ht`, `MONTANT_TTC = total_ttc`, `NB_JOURS_RETARD = nb_jours_retard_penalite`, `TAUX_FIXE`, `PLAFOND_PCT`, `jours_franchise`, produisant `penalite_calculee_tnd`.
+  - Si `formule.modifiable_facture === true`, l'utilisateur peut surcharger `penalite_appliquee_tnd` en fournissant un `penalite_motif_surcharge` obligatoire (`penalite_surchargee = true`, tracé dans Kafka/audit). Si `modifiable_facture === false`, toute surcharge est rejetée (`403 Forbidden`, `ERR-FAC-PENALTY-LOCKED`).
+- **Validation définitive (`POST /api/sales/invoices/{id}/validate`, requiert `invoice:validate`) :**
+  Exécutée dans une seule transaction ACID :
+  1. Vérifie que `date_facture` appartient à un exercice fiscal `OPEN`.
+  2. Recalcule tous les totaux via `@repo/fiscal-tn` (garantie zéro écart).
+  3. Attribue le numéro légal continu sans trou depuis `com_sequence_document` (`SELECT ... FOR UPDATE`).
+  4. Fige `client_snapshot_json`, `tenant_snapshot_json`, `vat_breakdown_json`, `montant_lettres_fr`, `montant_lettres_ar`, `reliquat_tnd = net_a_payer_ttc`.
+  5. Génère les tranches de `com_echeancier_paiement` depuis `ref_modalite_paiement` (`RG-MOD-01`, avec ajustement de l'éventuel millime résiduel sur la dernière tranche afin que `SUM(montant_tnd) === net_a_payer_ttc`).
+  6. Recalcule `ref_client.encours_consomme_tnd`.
+  7. Passe le statut à `VALIDEE` et publie `commercial.invoice.validated`.
+- **Immuabilité légale stricte :**
+  - Une facture `VALIDEE` rejette tout `PATCH` / `DELETE` (`409 Conflict`, `ERR-FAC-IMMUTABLE`).
+  - L'annulation de validation (`POST /api/sales/invoices/{id}/cancel-validation`, requiert `invoice:cancel_validation`) n'est autorisée **que si** `statut === VALIDEE` ET `reliquat_tnd === net_a_payer_ttc` (aucun règlement, aucun avoir lié) ; sinon rejet `409 Conflict` (`ERR-FAC-IMMUTABLE-USE-CREDIT-NOTE`) imposant l'émission d'une **Facture d'Avoir**.
+- **PDF Légal Tunisien (`GET /api/sales/invoices/{id}/pdf`) :**
+  Mentions obligatoires : Raison sociale, adresse, MF, RNE, RIB et logo de la société (`tenant_snapshot_json`) ; Raison sociale, adresse, MF et RNE du client (`client_snapshot_json`) ; N° légal sans trou, date facture, N° commande origine ; tableau détaillé (Code, Désignation, Qté, Unité, PU HT, Remise, Net HT, TVA %) ; mentions d'attestation de suspension TVA + N° bon de commande visé si `vat_suspension_applied = true` ; tableau récapitulatif **Ventilation TVA par taux** ; FODEC ; Timbre Fiscal ; Pénalité de retard (si > 0) ; **Net à payer TTC en chiffres et en toutes lettres (FR et/ou AR selon langue)** ; tableau de l'échéancier de paiement.
+
+### 5.4 Avoirs Clients (`PROC-04` — `com_avoir`)
+- **Types & Rattachement :**
+  - `type_avoir` : `FULL` (annulation totale) ou `PARTIAL` (avoir partiel).
+  - `nature_avoir` : `QUANTITE` (retour marchandise / correction quantité) ou `FINANCIER` (remise commerciale a posteriori / geste commercial).
+  - Rattachement via `com_avoir_facture` à **une ou plusieurs factures `VALIDEE`** appartenant au **même `(tenant_id, client_id)`** (`400 Bad Request`, `ERR-AV-INVOICE-MISMATCH` sinon).
+- **Contrôle plafond strict (`ERR-AV-EXCEEDS-INVOICE`) :**
+  Pour chaque facture liée `f` :
+  $$\sum_{\text{avoirs validés sur } f} \text{montant\_affecte\_tnd} + \text{nouveau\_montant\_affecte\_tnd} \le f.\text{net\_a\_payer\_ttc}$$
+  De plus, `SUM(allocations[].montant_affecte_tnd) === avoir.total_ttc`.
+- **Traitement du Timbre Fiscal (`@repo/fiscal-tn`) :**
+  - Passé à `calculateDocumentTotals` via `credit_note_options` :
+    - `credit_note_type = type_avoir` (`FULL` | `PARTIAL`)
+    - `original_stamp_duty_charged` déduit de la facture principale liée
+    - `refund_stamp_duty` : par défaut `true` sur `FULL` (si timbre perçu à l'origine), `false` sur `PARTIAL`, surchargeable explicitement avant validation.
+- **Validation & Lettrage atomique (`POST /api/sales/credit-notes/{id}/validate`, requiert `credit_note:validate`) :**
+  1. Vérifie exercice fiscal `OPEN` et contrôle plafond `SUM(avoirs) <= facture.net_a_payer_ttc` sous verrou sur les factures liées.
+  2. Attribue le numéro séquentiel continu sans trou (`AV-AAAA-NNNNN`).
+  3. Fige les snapshots et montants en lettres FR/AR.
+  4. Met à jour pour chaque facture liée : `reliquat_tnd = max(0, reliquat_tnd - montant_affecte_tnd)`, `statut_reglement` (`REGLEE_TOTALEMENT` si `0`, `REGLEE_PARTIELLEMENT` si `0 < reliquat < net_a_payer_ttc`, `NON_REGLEE` sinon), les tranches `com_echeancier_paiement` (imputation FIFO par date d'échéance) et `ref_client.encours_consomme_tnd`.
+  5. Passe l'avoir au statut `LETTRE` (ou `VALIDE` si non affecté) et publie `commercial.credit_note.validated`.
+
+---
+
+## 6. Catalogue des Codes d'Erreur Métier (`03-sales-flow`)
+
+| Code | HTTP | Contexte |
+| :--- | :-: | :--- |
+| `ERR-SALES-FISCAL-YEAR-CLOSED` | `400` | `date_document` hors exercice fiscal `OPEN` du tenant |
+| `ERR-SALES-NO-ACTIVE-PRICE` | `400` | Aucun tarif actif trouvé pour un article à prix verrouillé en facturation |
+| `ERR-SALES-INVALID-TRANSITION` | `409` | Transition d'état interdite pour le statut actuel du document |
+| `ERR-DEV-NOT-EDITABLE` | `409` | Modification tentée sur un devis dont `statut !== EN_COURS` |
+| `ERR-DEV-EXPIRED` / `ERR-CMD-002` | `409` | Tentative de conversion d'un devis expiré (`date_expiration < today`) |
+| `ERR-DEV-ALREADY-CONVERTED` | `409` | Devis déjà converti en commande |
+| `ERR-CMD-001` | `403` | Création commande interdite : client `BLOQUE_RECOUVREMENT`, `CONTENTIEUX` ou `INACTIF` |
+| `ERR-CMD-CREDIT-BLOCKED` | `409` | Action facturation/livraison bloquée tant que la commande est `BLOQUEE_ENCOURS` |
+| `ERR-CMD-SELF-APPROVE-FORBIDDEN` | `403` | Le valideur d'annulation de commande ne peut pas être le demandeur |
+| `ERR-CMD-OVER-INVOICING` | `400` | Quantité à facturer supérieure au reliquat facturable de la ligne commande |
+| `ERR-FAC-PRICE-LOCKED` | `400` | Tentative de modification manuelle d'un PU HT verrouillé (`prix_verrouille_facture = true`) |
+| `ERR-FAC-PENALTY-LOCKED` | `403` | Surcharge de pénalité interdite (`formule.modifiable_facture = false`) |
+| `ERR-FAC-IMMUTABLE` | `409` | Tentative de modification/suppression d'une facture `VALIDEE` |
+| `ERR-FAC-IMMUTABLE-USE-CREDIT-NOTE` | `409` | Annulation de validation impossible (règlement ou avoir existant) : émettre un Avoir |
+| `ERR-AV-INVOICE-MISMATCH` | `400` | Facture rattachée non validée ou appartenant à un autre client/tenant |
+| `ERR-AV-EXCEEDS-INVOICE` | `400` | Cumul des avoirs affectés supérieur au `net_a_payer_ttc` de la facture |
+| `ERR-CONCURRENCY-CONFLICT` | `409` | `version_lock` obsolète lors d'un `PATCH` |
+
+---
+
+## 7. Permissions RBAC & Événements Kafka
+
+### 7.1 Extension du Catalogue Global `Permission` (`apps/auth-service` — Module `SALES`)
+
+| Code Permission | Type | Module | Clé i18n (`label_key`) | Portée |
+| :--- | :---: | :--- | :--- | :--- |
+| `menu:sales` *(existant)* | `MENU` | `SALES` | `permissions.sales.menuSales` | Accès au menu parent **Ventes** |
+| `sales:read` | `ACTION` | `SALES` | `permissions.sales.read` | Consultation listes, détails, PDF et résolution tarifaire |
+| `quote:create` *(existant)* | `ACTION` | `SALES` | `permissions.sales.quoteCreate` | Création, édition brouillon, soumission, révision `vN+1` de Devis |
+| `quote:validate` | `ACTION` | `SALES` | `permissions.sales.quoteValidate` | Validation ou rejet d'un Devis |
+| `order:create` | `ACTION` | `SALES` | `permissions.sales.orderCreate` | Création de Commande (directe ou conversion Devis) |
+| `order:unblock_credit` | `ACTION` | `SALES` | `permissions.sales.orderUnblockCredit` | Déblocage manuel d'une commande `BLOQUEE_ENCOURS` |
+| `order:close_cancel` | `ACTION` | `SALES` | `permissions.sales.orderCloseCancel` | Solde manuel, demande et validation hiérarchique d'annulation de Commande |
+| `invoice:create` *(existant)* | `ACTION` | `SALES` | `permissions.sales.invoiceCreate` | Création et édition brouillon de Facture (directe ou depuis Commande) |
+| `invoice:validate` *(existant)* | `ACTION` | `SALES` | `permissions.sales.invoiceValidate` | Validation définitive et figement légal d'une Facture |
+| `invoice:cancel_validation` | `ACTION` | `SALES` | `permissions.sales.invoiceCancelValidation` | Annulation de validation d'une Facture avant tout règlement/avoir |
+| `credit_note:create` *(existant)* | `ACTION` | `SALES` | `permissions.sales.creditNoteCreate` | Création et édition brouillon d'Avoir |
+| `credit_note:validate` | `ACTION` | `SALES` | `permissions.sales.creditNoteValidate` | Validation et lettrage définitif d'un Avoir |
+
+### 7.2 Événements Kafka (`commercial.events` → `audit-service`)
+Conformément à [kafka-events.yaml](../../../04-contracts/kafka-events.yaml), tous les événements portent l'enveloppe standard `@repo/events` (`event_id`, `event_type`, `event_version`, `timestamp`, `tenant_id`, `user_id`, `correlation_id`, `payload`) :
+- **Devis :** `commercial.quote.created`, `commercial.quote.submitted`, `commercial.quote.validated`, `commercial.quote.rejected`, `commercial.quote.expired`, `commercial.quote.converted`
+- **Commandes :** `commercial.order.created`, `commercial.order.credit_blocked`, `commercial.order.credit_unblocked`, `commercial.order.closed`, `commercial.order.cancelled`
+- **Factures :** `commercial.invoice.created`, `commercial.invoice.validated`, `commercial.invoice.validation_cancelled`
+- **Avoirs :** `commercial.credit_note.created`, `commercial.credit_note.validated`
+
+---
+
+## 8. Spécification UI & UX Haute Ergonomie (`apps/erp-web`)
+
+Conçue comme un **poste de travail quotidien haute fréquence** pour commerciaux, ADV et comptables, en conformité absolue avec [06-ui-i18n-theming.md](../../../../.agent/rules/06-ui-i18n-theming.md) et [design-system.md](../../../01-architecture/design-system.md) :
+- **Zéro texte en dur** (namespaces i18n `sales`, `fiscal`, `common`, `errors` — FR & AR complet).
+- **Propriétés logiques Tailwind exclusives** (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`, `border-s`), icônes directionnelles `rtl:rotate-180`, `<DirectionProvider dir={dir}>`.
+- **Isolation LTR stricte (`dir="ltr" className="tabular-nums"`)** sur tous les montants TND (3 décimales), quantités, taux, numéros de documents légaux (`DEV-*`, `CMD-*`, `FAC-*`, `AV-*`), codes articles et Matricules Fiscaux (MF), même en mode Arabe RTL.
+- **Tokens sémantiques Clair / Sombre exclusivement** + **4 états UI obligatoires** (*Loading Skeleton*, *Empty State*, *Error State + Réessayer*, *Success*).
+
+### 8.1 Navigation Dédiée — Menu Parent Sidebar « Ventes » (`المبيعات`)
+- Nouveau menu accordéon dépliable **« Ventes »** dans la Sidebar (positionné juste après **Accueil**, avant **Paramétrage** et **Sécurité**) :
+  - **Devis** (`/sales/quotes`) — badge compteur discret si devis `EN_VALIDATION`
+  - **Commandes** (`/sales/orders`) — badge compteur Amber/Rose discret si commandes `BLOQUEE_ENCOURS` ou `EN_ANNULATION`
+  - **Factures** (`/sales/invoices`) — badge compteur discret si factures `A_VALIDER`
+  - **Avoirs** (`/sales/credit-notes`)
+- **Visibilité RBAC :** rendu dans le DOM uniquement si l'utilisateur détient `menu:sales` et au moins une permission `sales:read` ou `*:create`/`*:validate`. Deep-link auto-ouvert sur toute route `/sales/*`.
+
+### 8.2 Vues Listes Orientées Action (Devis, Commandes, Factures, Avoirs)
+Chaque liste partage une architecture cohérente haute densité :
+1. **Bandeau de 4 KPIs synthétiques (en haut de page) :**
+   - *Devis :* Montant en cours (TND), À valider (nb), Taux de conversion (%), Total validé du mois (TND).
+   - *Commandes :* Encours commandes ouvertes (TND), Bloquées encours (nb, alerte Rose), En attente annulation (nb), Total du mois (TND).
+   - *Factures :* CA TTC du mois (TND), À valider (nb), Impayées / Échues (TND, alerte Rose), Encaissées (TND).
+   - *Avoirs :* Total avoirs du mois (TND), Brouillons (nb), Lettrés (nb), Impact net client (TND).
+2. **Barre d'onglets filtres rapides en 1 clic :**
+   - *Tous* | *Brouillons / En cours* | *À valider* | *Validés* | *Bloqués / Expirés* (avec compteurs `tabular-nums`).
+3. **Barre de recherche & filtres combinés :**
+   - Recherche instantanée debounced (N° document, Code/Raison sociale Client, Matricule Fiscal) + sélecteur de période (`date_debut`..`date_fin`) + filtre client/commercial.
+4. **DataTable `@tanstack/react-table` avec actions contextuelles directes en ligne :**
+   - Badges sémantiques normés (Emerald = Validé/Payé/Converti, Sky = Brouillon/En cours, Amber = À valider/Partiel/Expiré, Rose = Bloqué/Rejeté/Échu/Annulé).
+   - Boutons/menu d'action rapide sans quitter la liste : *Convertir en commande*, *Réviser vN+1*, *Débloquer encours*, *Facturer*, *Créer Avoir*, *Télécharger PDF*.
+
+### 8.3 Éditeur de Document Commercial « Zéro Friction » (Workspace Plein Écran)
+Toute création/édition/consultation de Devis, Commande, Facture ou Avoir s'ouvre dans un **workspace plein écran dédié** (`/sales/quotes/new`, `/sales/quotes/:id`, `/sales/orders/:id`, `/sales/invoices/:id`, `/sales/credit-notes/:id`) — **jamais dans une petite modale étroite** :
+
+1. **Topbar collante (`sticky top-0 z-20`) :**
+   - Bouton retour (`rtl:rotate-180`), N° du document (`dir="ltr" tabular-nums`), badge version (`v1`, `v2` sur Devis), **stepper visuel horizontal du cycle de vie** mettant en évidence l'étape courante.
+   - Boutons d'actions primaires contextuels filtrés par `<Can>` : *Enregistrer brouillon* (`Ctrl+S`), *Soumettre*, *Valider* (avec `AlertDialog` de confirmation irréversible sur Facture/Avoir), *Aperçu PDF*.
+2. **En-tête intelligent & compact (grille 2 colonnes) :**
+   - **Combobox Client avec autocomplétion instantanée** (recherche par Code, Raison sociale, MF). Dès la sélection :
+     - **Jauge visuelle d'encours client :** barre de progression `(encours_consomme + document_ttc) / encours_autorise` avec valeurs exactes `dir="ltr" tabular-nums` et code couleur sémantique (Emerald `< 80 %`, Amber `80–100 %`, Rose `> 100 %`).
+     - **Badge fiscal client :** affiche immédiatement le régime (`TVA Standard`, `Suspension TVA valide jusqu'au JJ/MM/AAAA`, ou alerte Rose `Suspension TVA expirée le JJ/MM/AAAA`, plus badges `Exonéré FODEC` / `Exonéré Timbre`).
+     - Blocage immédiat et message explicite sur Commande si `client.statut IN (BLOQUE_RECOUVREMENT, CONTENTIEUX)`.
+   - Métadonnées document : `date_document`, `date_livraison_prevue` / `duree_validite_jours`, `modalite_paiement_id` (pré-remplie depuis client), `formule_penalite_id` (sur Commande/Facture), switch `convertir_fiche_tarif` (sur Devis).
+3. **Bandeau d'alertes métier contextuelles (en dessous de l'en-tête) :**
+   - Alerte non bloquante d'encours sur Devis (`Amber`).
+   - Alerte non bloquante de **doublon d'article** sur Commande listant les commandes antérieures ouvertes avec **liens cliquables directs** vers chaque commande concernée.
+   - Alerte de suspension TVA expirée (`Amber`/`Rose`) indiquant que la TVA standard sera appliquée.
+4. **Grille de saisie des lignes haute vitesse (Clavier-First) :**
+   - **Autocomplétion Article ultra-rapide** (Code ou Désignation FR/AR) déclenchant `POST /api/sales/pricing/resolve`.
+   - Pré-remplissage instantané : désignation officielle en lecture seule (+ ligne discrète optionnelle `designation_complementaire`), unité, PU HT (`dir="ltr" tabular-nums`), remise par défaut et taux TVA.
+   - **Tooltip discret sur le PU HT** indiquant l'origine exacte du tarif (*Fiche tarif Client*, *Tarification Entité DR-TUN*, *Tarif global*, etc.) + **icône cadenas** si `prix_verrouille_facture = true` sur Facture.
+   - **Proposition d'éléments liés (`elements_lies_ids`) :** bandeau/chip inline permettant d'injecter en 1 clic les prestations liées (ex. mise en marche).
+   - **Alerte inline discrète** (badge Amber) si la remise saisie dépasse le plafond `MIN(sous_famille.remise_max_pct, categorie_client.remise_max_pct)`.
+   - **Navigation clavier optimisée :** `Tab` circule sur `Article → Quantité → PU HT (si déverrouillé) → Remise → TVA`, `Entrée` sur la dernière cellule ajoute et focalise automatiquement une nouvelle ligne ; boutons 1 clic *Dupliquer la ligne* et *Supprimer la ligne*.
+5. **Pied de document & Récapitulatif Financier temps réel (2 colonnes) :**
+   - **Colonne `start` :**
+     - Notes / observations commerciales.
+     - **Aperçu dynamique de l'échéancier de paiement** (tranches, dates calculées selon `RG-MOD-01`, montants TND `dir="ltr" tabular-nums`).
+     - Sur Facture : bloc **Pénalité de retard** affichant la formule liée, le nombre de jours de retard, le montant calculé par AST et (si `modifiable_facture = true`) le champ de surcharge + motif obligatoire.
+     - Sur Avoir : **assistant de lettrage multi-factures** (sélection 1..N factures validées du client, contrôle en temps réel du plafond `<= net_a_payer_ttc` et switch `refund_stamp_duty`).
+   - **Colonne `end` (carte récapitulative sticky calculée à chaque frappe via `@repo/fiscal-tn`) :**
+     - Total Brut HT, Total Remises, **Total Net HT**, FODEC (1 %), tableau compact de **Ventilation TVA par taux** (Base, Taux, Montant TVA, TVA suspendue le cas échéant), Timbre Fiscal, Pénalité de retard, **Net à Payer TTC** (mis en évidence en `text-xl font-bold tabular-nums` `dir="ltr"`) + **Montant en toutes lettres (FR/AR)**.
+6. **Prévisualisation PDF intégrée :**
+   - Tiroir `Sheet` large (`w-full sm:max-w-4xl`) ou modale plein écran affichant l'aperçu fidèle du PDF légal tunisien (avec bouton *Télécharger PDF* et *Imprimer*).
+
+---
+
+## 9. Plan d'Implémentation Incrémental Recommandé (Itération 6B — 4 Micro-Lots)
+
+| Micro-Lot | Périmètre Backend (`commercial-service`, `api-gateway`, `auth-service`, `@repo/fiscal-tn`, `@repo/events`) | Périmètre Frontend (`apps/erp-web`) | Critères de clôture |
+| :--- | :--- | :--- | :--- |
+| **Lot 1 — Moteur Tarifaire & Devis** | Module `sales-pricing` (`/api/sales/pricing/resolve`), `com_sequence_document`, module `sales-quotes`, extension catalogue permissions `SALES` (`auth-service`), conversion Devis → `ref_fiche_tarif`, PDF Devis, événements `commercial.quote.*`. | Menu parent **Ventes** (Sidebar RBAC + badges), socle partagé **Éditeur Document Commercial Zéro Friction** (grille clavier-first, jauge encours, `@repo/fiscal-tn` live), Liste + Workspace Devis + Aperçu PDF. | Tests unitaires cascade tarifaire + `path` entité, tests intégration & cross-tenant Devis, UI FR/AR RTL + Dark/Light. |
+| **Lot 2 — Commandes, Encours & Doublons** | Module `sales-orders`, conversion atomique Devis → Commande, contrôle client bloqué, verrou `SELECT FOR UPDATE` sur `ref_client` + blocage auto encours + déblocage tracé, détection doublons articles, solde & annulation hiérarchique (`validated_by != demandeur`), événements `commercial.order.*`. | Liste + Workspace Commandes, bandeau doublons cliquable, modale déblocage encours tracé, workflow solde/annulation motivé. | Tests concurrence encours, anti-auto-approbation annulation, doublons, cross-tenant. |
+| **Lot 3 — Factures, Numérotation Légale, Échéancier & PDF** | Fonction `amountToWordsTnd(FR/AR)` dans `@repo/fiscal-tn`, module `sales-invoices`, contrôle exercice `OPEN`, séquence sans trou à la validation, verrouillage `prix_verrouille_facture`, évaluation AST pénalité + surcharge tracée, génération `com_echeancier_paiement`, PDF légal TN complet, immuabilité stricte, événements `commercial.invoice.*`. | Liste + Workspace Factures, cadenas PU verrouillé, panneau pénalité de retard & aperçu échéancier, prévisualisation PDF légal plein écran. | Tests séquence sans trou (concurrence + rejet brouillon), immuabilité `PATCH/DELETE` → `409`, conformité `@repo/fiscal-tn` + PDF légal. |
+| **Lot 4 — Avoirs & Lettrage Multi-Factures** | Module `sales-credit-notes`, avoirs `FULL`/`PARTIAL` (quantité/financier), rattachement 1..N factures, contrôle `SUM(avoirs) <= net_a_payer_ttc`, remboursement timbre `@repo/fiscal-tn`, mise à jour atomique reliquat/échéancier/encours, PDF Avoir, événements `commercial.credit_note.*`. | Liste + Workspace Avoirs, assistant sélection factures & lignes à créditer, tableau de lettrage et récapitulatif d'impact solde client. | Tests symétrie Facture/Avoir au millime près, dépassement plafond rejeté, lettrage multi-factures, cross-tenant. |
