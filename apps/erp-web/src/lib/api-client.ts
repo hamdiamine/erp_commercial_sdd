@@ -134,6 +134,41 @@ export async function apiRequest<T>(path: string, options: ApiRequestOptions = {
   return parsed as T;
 }
 
+export async function apiRequestBlob(path: string): Promise<Blob> {
+  const execute = async (token: string | null): Promise<Response> => {
+    const headers: Record<string, string> = {};
+    if (token) {
+      headers["Authorization"] = `Bearer ${token}`;
+    }
+
+    try {
+      return await fetch(`${API_BASE_URL}${path}`, {
+        method: "GET",
+        headers,
+        credentials: "include"
+      });
+    } catch {
+      throw new ApiError(0, "NETWORK", "Network error");
+    }
+  };
+
+  let response = await execute(inMemoryAccessToken);
+  if (response.status === 401) {
+    const refreshedToken = await silentRefreshAccessToken();
+    if (refreshedToken) {
+      response = await execute(refreshedToken);
+    } else if (unauthorizedHandler) {
+      unauthorizedHandler();
+    }
+  }
+
+  if (!response.ok) {
+    throw new ApiError(response.status, "UNKNOWN", "Failed to load binary document");
+  }
+
+  return response.blob();
+}
+
 export function getApiErrorTranslationKey(error: unknown): string {
   if (error instanceof ApiError) {
     return `errors:api.${error.code}`;

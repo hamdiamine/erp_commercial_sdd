@@ -24,6 +24,8 @@ import { CustomersPage } from "./pages/referentials/customers-page.js";
 import { PriceListsPage } from "./pages/referentials/price-lists-page.js";
 import { PenaltyFormulasPage } from "./pages/referentials/penalty-formulas-page.js";
 import { VocabulariesPage } from "./pages/referentials/vocabularies-page.js";
+import { QuotesListPage } from "./pages/sales/quotes-list-page.js";
+import { QuoteWorkspacePage } from "./pages/sales/quote-workspace-page.js";
 import { RolesPage } from "./pages/roles-page.js";
 import { UsersPage } from "./pages/users-page.js";
 import { ThemeProvider } from "./providers/theme-provider.js";
@@ -65,6 +67,30 @@ export function App() {
                 }
               >
                 <Route index element={<HomePage />} />
+                <Route
+                  path="sales/quotes"
+                  element={
+                    <ProtectedRoute anyOf={["sales:read", "quote:create", "quote:validate"]}>
+                      <QuotesListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/quotes/new"
+                  element={
+                    <ProtectedRoute permission="quote:create">
+                      <QuoteWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/quotes/:id"
+                  element={
+                    <ProtectedRoute anyOf={["sales:read", "quote:create", "quote:validate"]}>
+                      <QuoteWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
                 <Route
                   path="settings/company"
                   element={

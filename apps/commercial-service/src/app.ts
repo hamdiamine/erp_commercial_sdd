@@ -89,6 +89,20 @@ import {
 } from "./modules/penalty-formulas/penalty-formulas.repository.js";
 import { registerPenaltyFormulasRoutes } from "./modules/penalty-formulas/penalty-formulas.route.js";
 import { PenaltyFormulasService } from "./modules/penalty-formulas/penalty-formulas.service.js";
+import { SalesPricingController } from "./modules/sales-pricing/sales-pricing.controller.js";
+import {
+  PrismaSalesPricingRepository,
+  type SalesPricingRepository
+} from "./modules/sales-pricing/sales-pricing.repository.js";
+import { registerSalesPricingRoutes } from "./modules/sales-pricing/sales-pricing.route.js";
+import { SalesPricingService } from "./modules/sales-pricing/sales-pricing.service.js";
+import { QuotesController } from "./modules/quotes/quotes.controller.js";
+import {
+  PrismaQuotesRepository,
+  type QuotesRepository
+} from "./modules/quotes/quotes.repository.js";
+import { registerQuotesRoutes } from "./modules/quotes/quotes.route.js";
+import { QuotesService } from "./modules/quotes/quotes.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -107,6 +121,8 @@ export interface CommercialAppDeps {
   customersRepository?: CustomersRepository;
   priceListsRepository?: PriceListsRepository;
   penaltyFormulasRepository?: PenaltyFormulasRepository;
+  salesPricingRepository?: SalesPricingRepository;
+  quotesRepository?: QuotesRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -141,6 +157,10 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.priceListsRepository ?? new PrismaPriceListsRepository(prisma);
   const penaltyFormulasRepository =
     deps.penaltyFormulasRepository ?? new PrismaPenaltyFormulasRepository(prisma);
+  const salesPricingRepository =
+    deps.salesPricingRepository ?? new PrismaSalesPricingRepository(prisma);
+  const quotesRepository =
+    deps.quotesRepository ?? new PrismaQuotesRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -187,6 +207,17 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   );
   const penaltyFormulasController = new PenaltyFormulasController(penaltyFormulasService);
 
+  const salesPricingService = new SalesPricingService(salesPricingRepository);
+  const salesPricingController = new SalesPricingController(salesPricingService);
+
+  const quotesService = new QuotesService(
+    quotesRepository,
+    salesPricingService,
+    salesPricingRepository,
+    eventPublisher
+  );
+  const quotesController = new QuotesController(quotesService);
+
   const app = Fastify({
     logger: false
   });
@@ -213,6 +244,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerCustomersRoutes(app, customersController);
   registerPriceListsRoutes(app, priceListsController);
   registerPenaltyFormulasRoutes(app, penaltyFormulasController);
+  registerSalesPricingRoutes(app, salesPricingController);
+  registerQuotesRoutes(app, quotesController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();

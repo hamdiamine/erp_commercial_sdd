@@ -122,7 +122,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/parameters$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "parameters:manage"] },
+    access: { kind: "permissions", anyOf: ["referentials:read", "parameters:manage", "sales:read"] },
     target: "commercial"
   },
   {
@@ -247,7 +247,10 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/vat$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "taxes:manage", "products:manage", "price_lists:manage"] },
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "taxes:manage", "products:manage", "price_lists:manage", "sales:read"]
+    },
     target: "commercial"
   },
   {
@@ -350,7 +353,10 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/catalog\/items$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "products:manage", "price_lists:manage"] },
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "products:manage", "price_lists:manage", "sales:read"]
+    },
     target: "commercial"
   },
   {
@@ -424,7 +430,10 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/payment-terms$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "payment_terms:manage", "customers:manage"] },
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "payment_terms:manage", "customers:manage", "sales:read"]
+    },
     target: "commercial"
   },
   {
@@ -456,7 +465,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/reasons-dunning$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "reasons_dunning:manage", "customers:manage"]
+      anyOf: ["referentials:read", "reasons_dunning:manage", "customers:manage", "sales:read", "quote:validate"]
     },
     target: "commercial"
   },
@@ -527,13 +536,13 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/customers$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage"] },
+    access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage", "sales:read"] },
     target: "commercial"
   },
   {
     method: "GET",
     pattern: new RegExp(`^/api/referentials/customers/${UUID_SEG}$`),
-    access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage"] },
+    access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage", "sales:read"] },
     target: "commercial"
   },
   {
@@ -640,6 +649,70 @@ const ROUTE_RULES: readonly RouteRule[] = [
     method: "POST",
     pattern: /^\/api\/referentials\/penalty-formulas\/simulate$/,
     access: { kind: "permissions", anyOf: ["referentials:read", "penalty_formulas:manage"] },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Sales Flow Lot 1 (Pricing Resolution & Quotes)
+  // ==========================================================================
+  {
+    method: "POST",
+    pattern: /^\/api\/sales\/pricing\/resolve$/,
+    access: { kind: "permissions", anyOf: ["sales:read", "quote:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/sales\/quotes$/,
+    access: { kind: "permissions", anyOf: ["sales:read", "quote:create", "quote:validate"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/sales\/quotes$/,
+    access: { kind: "permissions", anyOf: ["quote:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/sales/quotes/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["sales:read", "quote:create", "quote:validate"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/sales/quotes/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["quote:create"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/quotes/${UUID_SEG}/submit$`),
+    access: { kind: "permissions", anyOf: ["quote:create"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/quotes/${UUID_SEG}/validate$`),
+    access: { kind: "permissions", anyOf: ["quote:validate"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/quotes/${UUID_SEG}/reject$`),
+    access: { kind: "permissions", anyOf: ["quote:validate"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/quotes/${UUID_SEG}/revise$`),
+    access: { kind: "permissions", anyOf: ["quote:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/sales/quotes/${UUID_SEG}/pdf$`),
+    access: { kind: "permissions", anyOf: ["sales:read", "quote:create", "quote:validate"] },
     target: "commercial"
   }
 ];

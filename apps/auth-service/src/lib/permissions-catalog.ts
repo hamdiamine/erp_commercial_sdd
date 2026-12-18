@@ -38,10 +38,17 @@ export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
 
   // Module SALES
   { code: "menu:sales", type: "MENU", module: "SALES", label_key: "permissions.sales.menuSales" },
+  { code: "sales:read", type: "ACTION", module: "SALES", label_key: "permissions.sales.read" },
   { code: "quote:create", type: "ACTION", module: "SALES", label_key: "permissions.sales.quoteCreate" },
+  { code: "quote:validate", type: "ACTION", module: "SALES", label_key: "permissions.sales.quoteValidate" },
+  { code: "order:create", type: "ACTION", module: "SALES", label_key: "permissions.sales.orderCreate" },
+  { code: "order:unblock_credit", type: "ACTION", module: "SALES", label_key: "permissions.sales.orderUnblockCredit" },
+  { code: "order:close_cancel", type: "ACTION", module: "SALES", label_key: "permissions.sales.orderCloseCancel" },
   { code: "delivery_note:create", type: "ACTION", module: "SALES", label_key: "permissions.sales.deliveryNoteCreate" },
   { code: "invoice:create", type: "ACTION", module: "SALES", label_key: "permissions.sales.invoiceCreate" },
   { code: "invoice:validate", type: "ACTION", module: "SALES", label_key: "permissions.sales.invoiceValidate" },
+  { code: "invoice:cancel_validation", type: "ACTION", module: "SALES", label_key: "permissions.sales.invoiceCancelValidation" },
   { code: "credit_note:create", type: "ACTION", module: "SALES", label_key: "permissions.sales.creditNoteCreate" },
+  { code: "credit_note:validate", type: "ACTION", module: "SALES", label_key: "permissions.sales.creditNoteValidate" },
   { code: "payment:record", type: "ACTION", module: "SALES", label_key: "permissions.sales.paymentRecord" }
 ] as const;

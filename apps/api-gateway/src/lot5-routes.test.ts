@@ -38,11 +38,11 @@ describe("api-gateway route policy — Lot 5 (Customer Categories & Customers)",
   it("routes customers endpoints to commercial-service with proper RBAC", () => {
     expect(resolveRoute("GET", "/api/referentials/customers?page=1&limit=20")).toEqual({
       target: "commercial",
-      access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage"] }
+      access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage", "sales:read"] }
     });
     expect(resolveRoute("GET", `/api/referentials/customers/${SAMPLE_UUID}`)).toEqual({
       target: "commercial",
-      access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage"] }
+      access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage", "sales:read"] }
     });
     expect(resolveRoute("POST", "/api/referentials/customers")).toEqual({
       target: "commercial",

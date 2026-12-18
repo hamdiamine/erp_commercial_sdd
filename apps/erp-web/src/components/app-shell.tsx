@@ -30,6 +30,7 @@ import {
 } from "@repo/ui";
 import { useLogoutMutation, usePermissions } from "../features/auth/use-permissions.js";
 import { useFiscalYearsQuery } from "../features/company/hooks.js";
+import { useQuotesPendingBadgeQuery } from "../features/sales/quotes-hooks.js";
 import { LanguageThemeControls } from "./language-theme-controls.js";
 import {
   SIDEBAR_NAV_ENTRIES,
@@ -46,12 +47,14 @@ function SidebarLeafLink({
   active,
   collapsed,
   isChild,
+  badgeCount,
   onNavigate
 }: {
   item: NavLeafItem;
   active: boolean;
   collapsed: boolean;
   isChild?: boolean;
+  badgeCount?: number;
   onNavigate?: () => void;
 }) {
   const { t } = useTranslation("common");
@@ -75,7 +78,12 @@ function SidebarLeafLink({
       )}
     >
       <Icon className="h-4 w-4 shrink-0" />
-      {!collapsed && <span className="truncate text-start">{label}</span>}
+      {!collapsed && <span className="min-w-0 flex-1 truncate text-start">{label}</span>}
+      {!collapsed && badgeCount !== undefined && badgeCount > 0 && (
+        <Badge variant="warning" dir="ltr" className="ms-auto px-1.5 py-0 text-[11px] tabular-nums">
+          {badgeCount}
+        </Badge>
+      )}
     </Link>
   );
 }
@@ -146,11 +154,13 @@ function SidebarNav({
   entries,
   collapsed,
   idPrefix,
+  badges,
   onNavigate
 }: {
   entries: readonly NavEntry[];
   collapsed: boolean;
   idPrefix: string;
+  badges?: Partial<Record<"quotesPending", number>>;
   onNavigate?: () => void;
 }) {
   const { t } = useTranslation("common");
@@ -251,6 +261,9 @@ function SidebarNav({
                     active={isNavItemActive(child.to, location.pathname)}
                     collapsed={false}
                     isChild
+                    {...(child.badgeKey && badges?.[child.badgeKey]
+                      ? { badgeCount: badges[child.badgeKey] }
+                      : {})}
                     {...(onNavigate ? { onNavigate } : {})}
                   />
                 ))}
@@ -272,6 +285,19 @@ export function AppShell() {
 
   const { user, tenant, permissions } = usePermissions();
   const fiscalYearsQuery = useFiscalYearsQuery(Boolean(user));
+  const canSeeSalesQuotes =
+    Boolean(user) &&
+    permissions.includes("menu:sales") &&
+    (permissions.includes("sales:read") ||
+      permissions.includes("quote:create") ||
+      permissions.includes("quote:validate"));
+  const pendingQuotesBadgeQuery = useQuotesPendingBadgeQuery(canSeeSalesQuotes);
+  const sidebarBadges = React.useMemo(
+    () => ({
+      quotesPending: pendingQuotesBadgeQuery.data ?? 0
+    }),
+    [pendingQuotesBadgeQuery.data]
+  );
   const logoutMutation = useLogoutMutation();
 
   const visibleNavEntries = React.useMemo(
@@ -332,7 +358,12 @@ export function AppShell() {
         </div>
 
         <Separator />
-        <SidebarNav entries={visibleNavEntries} collapsed={collapsed} idPrefix="desktop" />
+        <SidebarNav
+          entries={visibleNavEntries}
+          collapsed={collapsed}
+          idPrefix="desktop"
+          badges={sidebarBadges}
+        />
       </aside>
 
       {/* Main Content Area */}
@@ -363,6 +394,7 @@ export function AppShell() {
                   entries={visibleNavEntries}
                   collapsed={false}
                   idPrefix="mobile"
+                  badges={sidebarBadges}
                   onNavigate={() => setMobileOpen(false)}
                 />
               </SheetContent>

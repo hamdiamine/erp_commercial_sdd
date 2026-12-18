@@ -10,7 +10,7 @@ export interface UpstreamForwardRequest {
 export interface UpstreamForwardResponse {
   statusCode: number;
   headers: Record<string, string | string[]>;
-  body: string;
+  body: string | Buffer;
 }
 
 export interface UpstreamClient {
@@ -91,13 +91,21 @@ export class HttpUpstreamClient implements UpstreamClient {
     }
 
     const res = await fetch(`${baseUrl}${req.url}`, init);
-    const body = await res.text();
 
     const responseHeaders: Record<string, string | string[]> = {};
     const contentType = res.headers.get("content-type");
     if (contentType) {
       responseHeaders["content-type"] = contentType;
     }
+    const contentDisposition = res.headers.get("content-disposition");
+    if (contentDisposition) {
+      responseHeaders["content-disposition"] = contentDisposition;
+    }
+
+    const isBinary =
+      contentType !== null &&
+      (contentType.includes("application/pdf") || contentType.includes("application/octet-stream"));
+    const body = isBinary ? Buffer.from(await res.arrayBuffer()) : await res.text();
 
     const setCookies =
       typeof res.headers.getSetCookie === "function" ? res.headers.getSetCookie() : [];

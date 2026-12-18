@@ -76,6 +76,10 @@
     "ERR-PEN-001": "Expression mathématique invalide : syntaxe incorrecte, variable ou fonction non autorisée.",
     "ERR-PEN-DIV-ZERO": "Division par zéro détectée lors de l'évaluation de la formule.",
     "ERR-PEN-DUPLICATE": "Ce code de formule de pénalité existe déjà dans votre société.",
+    "ERR-SALES-NO-ACTIVE-PRICE": "Aucun tarif actif trouvé pour cet article : veuillez saisir un prix unitaire HT.",
+    "ERR-SALES-INVALID-TRANSITION": "Cette transition de statut n'est pas autorisée pour le document actuel.",
+    "ERR-DEV-NOT-EDITABLE": "Ce devis n'est plus modifiable. Créez une nouvelle version (vN+1) pour le réviser.",
+    "ERR-DEV-EXPIRED": "Ce devis est expiré et ne peut plus être converti.",
     "NETWORK": "Impossible de joindre le serveur. Vérifiez votre connexion.",
     "UNKNOWN": "Une erreur inattendue s'est produite."
   }

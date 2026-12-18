@@ -443,12 +443,99 @@ exports.Prisma.PenaltyFormulaScalarFieldEnum = {
   version_lock: 'version_lock'
 };
 
+exports.Prisma.DocumentSequenceScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  document_type: 'document_type',
+  exercice: 'exercice',
+  dernier_numero: 'dernier_numero',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.SalesQuoteScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  numero_devis: 'numero_devis',
+  version_num: 'version_num',
+  parent_devis_id: 'parent_devis_id',
+  client_id: 'client_id',
+  date_devis: 'date_devis',
+  duree_validite_jours: 'duree_validite_jours',
+  date_expiration: 'date_expiration',
+  date_livraison_prevue: 'date_livraison_prevue',
+  modalite_paiement_id: 'modalite_paiement_id',
+  commercial_user_id: 'commercial_user_id',
+  convertir_fiche_tarif: 'convertir_fiche_tarif',
+  fiche_tarif_generee_id: 'fiche_tarif_generee_id',
+  statut: 'statut',
+  alerte_encours: 'alerte_encours',
+  depassement_encours_tnd: 'depassement_encours_tnd',
+  motif_rejet_id: 'motif_rejet_id',
+  commentaire_rejet: 'commentaire_rejet',
+  validated_by: 'validated_by',
+  validated_at: 'validated_at',
+  notes: 'notes',
+  total_brut_ht: 'total_brut_ht',
+  total_remise: 'total_remise',
+  total_net_ht: 'total_net_ht',
+  total_fodec: 'total_fodec',
+  total_base_tva: 'total_base_tva',
+  total_tva: 'total_tva',
+  total_tva_suspendue: 'total_tva_suspendue',
+  total_ttc: 'total_ttc',
+  vat_breakdown_json: 'vat_breakdown_json',
+  client_snapshot_json: 'client_snapshot_json',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.SalesQuoteLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  devis_id: 'devis_id',
+  ordre: 'ordre',
+  article_id: 'article_id',
+  code_article_snapshot: 'code_article_snapshot',
+  designation_snapshot_fr: 'designation_snapshot_fr',
+  designation_snapshot_ar: 'designation_snapshot_ar',
+  designation_complementaire: 'designation_complementaire',
+  unite_code_snapshot: 'unite_code_snapshot',
+  quantite: 'quantite',
+  prix_unitaire_ht: 'prix_unitaire_ht',
+  tarif_source: 'tarif_source',
+  tarif_source_id: 'tarif_source_id',
+  discount_type: 'discount_type',
+  taux_remise_pct: 'taux_remise_pct',
+  remise_fixe_tnd: 'remise_fixe_tnd',
+  remise_depasse_plafond: 'remise_depasse_plafond',
+  soumis_fodec: 'soumis_fodec',
+  tva_id: 'tva_id',
+  tva_code_snapshot: 'tva_code_snapshot',
+  taux_tva_theorique: 'taux_tva_theorique',
+  taux_tva_effectif: 'taux_tva_effectif',
+  brut_ht: 'brut_ht',
+  montant_remise: 'montant_remise',
+  net_ht: 'net_ht',
+  montant_fodec: 'montant_fodec',
+  base_tva: 'base_tva',
+  montant_tva: 'montant_tva',
+  montant_ttc: 'montant_ttc'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
 };
 
 exports.Prisma.JsonNullValueInput = {
+  JsonNull: Prisma.JsonNull
+};
+
+exports.Prisma.NullableJsonNullValueInput = {
+  DbNull: Prisma.DbNull,
   JsonNull: Prisma.JsonNull
 };
 
@@ -546,6 +633,39 @@ exports.PriceListStatus = exports.$Enums.PriceListStatus = {
   ARCHIVEE: 'ARCHIVEE'
 };
 
+exports.SalesDocumentType = exports.$Enums.SalesDocumentType = {
+  QUOTE: 'QUOTE',
+  ORDER: 'ORDER',
+  INVOICE: 'INVOICE',
+  CREDIT_NOTE: 'CREDIT_NOTE'
+};
+
+exports.QuoteStatus = exports.$Enums.QuoteStatus = {
+  EN_COURS: 'EN_COURS',
+  EN_VALIDATION: 'EN_VALIDATION',
+  VALIDE: 'VALIDE',
+  REJETE: 'REJETE',
+  EXPIRE: 'EXPIRE',
+  CONVERTI: 'CONVERTI'
+};
+
+exports.TariffSource = exports.$Enums.TariffSource = {
+  FICHE_CLIENT: 'FICHE_CLIENT',
+  FICHE_CATEGORIE: 'FICHE_CATEGORIE',
+  FICHE_GLOBAL: 'FICHE_GLOBAL',
+  TARIF_ENTITE_CAT: 'TARIF_ENTITE_CAT',
+  TARIF_ENTITE: 'TARIF_ENTITE',
+  TARIF_CAT: 'TARIF_CAT',
+  TARIF_GLOBAL: 'TARIF_GLOBAL',
+  MANUEL: 'MANUEL'
+};
+
+exports.LineDiscountType = exports.$Enums.LineDiscountType = {
+  NONE: 'NONE',
+  PERCENT: 'PERCENT',
+  FIXED: 'FIXED'
+};
+
 exports.Prisma.ModelName = {
   GeneralParameter: 'GeneralParameter',
   VocabularyType: 'VocabularyType',
@@ -564,7 +684,10 @@ exports.Prisma.ModelName = {
   Customer: 'Customer',
   PriceList: 'PriceList',
   PriceListLine: 'PriceListLine',
-  PenaltyFormula: 'PenaltyFormula'
+  PenaltyFormula: 'PenaltyFormula',
+  DocumentSequence: 'DocumentSequence',
+  SalesQuote: 'SalesQuote',
+  SalesQuoteLine: 'SalesQuoteLine'
 };
 
 /**

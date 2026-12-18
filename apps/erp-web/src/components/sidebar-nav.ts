@@ -5,6 +5,7 @@ import {
   Building2,
   Calculator,
   CreditCard,
+  FileText,
   FolderTree,
   Home,
   Layers,
@@ -14,6 +15,7 @@ import {
   Settings2,
   Shield,
   ShieldCheck,
+  ShoppingBag,
   SlidersHorizontal,
   Tags,
   Users
@@ -28,6 +30,7 @@ export interface NavLeafItem {
   readonly icon: NavIcon;
   readonly permission?: string;
   readonly anyOf?: readonly string[];
+  readonly badgeKey?: "quotesPending";
 }
 
 export interface NavGroupItem {
@@ -35,6 +38,7 @@ export interface NavGroupItem {
   readonly id: string;
   readonly labelKey: string;
   readonly icon: NavIcon;
+  readonly requiredPermission?: string;
   readonly children: readonly NavLeafItem[];
 }
 
@@ -51,6 +55,23 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
     to: "/",
     labelKey: "nav.home",
     icon: Home
+  },
+  {
+    kind: "group",
+    id: "sales",
+    labelKey: "nav.groups.sales",
+    icon: ShoppingBag,
+    requiredPermission: "menu:sales",
+    children: [
+      {
+        kind: "item",
+        to: "/sales/quotes",
+        labelKey: "nav.quotes",
+        icon: FileText,
+        anyOf: ["sales:read", "quote:create", "quote:validate"],
+        badgeKey: "quotesPending"
+      }
+    ]
   },
   {
     kind: "group",
@@ -206,6 +227,10 @@ export function filterNavEntriesByPermissions(
       if (isNavItemAuthorized(entry, permissions)) {
         result.push(entry);
       }
+      continue;
+    }
+
+    if (entry.requiredPermission && !permissions.has(entry.requiredPermission)) {
       continue;
     }
 

@@ -187,6 +187,10 @@ export function buildApp(deps: GatewayAppDeps = {}): FastifyInstance {
         return reply.status(upstreamRes.statusCode).send();
       }
 
+      if (Buffer.isBuffer(upstreamRes.body)) {
+        return reply.status(upstreamRes.statusCode).send(upstreamRes.body);
+      }
+
       const resContentType = upstreamRes.headers["content-type"];
       if (typeof resContentType === "string" && resContentType.includes("application/json")) {
         return reply.status(upstreamRes.statusCode).send(JSON.parse(upstreamRes.body));

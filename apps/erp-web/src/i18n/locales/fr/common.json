@@ -6,9 +6,11 @@
   "nav": {
     "home": "Tableau de bord",
     "groups": {
+      "sales": "Ventes",
       "security": "Sécurité",
       "settings": "Paramétrage"
     },
+    "quotes": "Devis Clients",
     "companySettings": "Paramètres Société",
     "users": "Utilisateurs",
     "roles": "Rôles & Permissions",

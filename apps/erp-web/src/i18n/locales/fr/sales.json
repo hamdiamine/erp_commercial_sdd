@@ -1,0 +1,189 @@
+{
+  "quotes": {
+    "title": "Devis Clients",
+    "subtitle": "Élaborez vos offres commerciales avec résolution tarifaire automatique et calcul fiscal tunisien en temps réel.",
+    "newQuote": "Nouveau Devis",
+    "createTitle": "Nouveau Devis Client",
+    "editTitle": "Devis {{numero}}",
+    "backToList": "Retour aux devis",
+    "emptyTitle": "Aucun devis client",
+    "emptyDescription": "Créez votre premier devis client ou ajustez vos filtres de recherche.",
+    "searchPlaceholder": "Rechercher N° devis, client ou MF...",
+    "dateFrom": "Du",
+    "dateTo": "Au",
+    "resetFilters": "Réinitialiser",
+    "kpis": {
+      "inProgress": "Devis en cours",
+      "pendingValidation": "À valider",
+      "validatedMonth": "Validés du mois",
+      "expired": "Expirés",
+      "countLabel": "{{count}} devis"
+    },
+    "tabs": {
+      "ALL": "Tous",
+      "EN_COURS": "En cours",
+      "EN_VALIDATION": "À valider",
+      "VALIDE": "Validés",
+      "REJETE": "Rejetés",
+      "EXPIRE": "Expirés"
+    },
+    "statuses": {
+      "EN_COURS": "En cours",
+      "EN_VALIDATION": "En validation",
+      "VALIDE": "Validé",
+      "REJETE": "Rejeté",
+      "EXPIRE": "Expiré",
+      "CONVERTI": "Converti"
+    },
+    "stepper": {
+      "draft": "En cours",
+      "validation": "Validation",
+      "validated": "Validé"
+    },
+    "table": {
+      "number": "N° Devis",
+      "client": "Client",
+      "dates": "Date / Expiration",
+      "totalTtc": "Total TTC",
+      "status": "Statut",
+      "actions": "Actions",
+      "expiresOn": "Exp. {{date}}",
+      "creditAlertBadge": "Alerte encours"
+    },
+    "actions": {
+      "open": "Ouvrir / Modifier",
+      "save": "Enregistrer",
+      "saving": "Enregistrement...",
+      "submit": "Soumettre à validation",
+      "validate": "Valider",
+      "reject": "Rejeter",
+      "revise": "Réviser v{{next}}",
+      "createNextVersion": "Créer v{{next}}",
+      "previewPdf": "Aperçu PDF",
+      "downloadPdf": "Télécharger PDF",
+      "printPdf": "Imprimer",
+      "addLine": "Ajouter une ligne",
+      "duplicateLine": "Dupliquer la ligne",
+      "deleteLine": "Supprimer la ligne",
+      "addLinked": "Ajouter {{code}}"
+    },
+    "alerts": {
+      "creditLimitTitle": "Alerte dépassement d'encours client (non bloquant)",
+      "creditLimitDescription": "L'encours projeté ({{projected}} TND) dépasse le plafond autorisé ({{limit}} TND) de {{excess}} TND.",
+      "vatSuspensionExpiredTitle": "Attestation de suspension TVA expirée",
+      "vatSuspensionExpiredDescription": "L'attestation du client n'est pas valide à la date du devis : la TVA standard sera appliquée automatiquement.",
+      "vatSuspensionNotYetTitle": "Attestation de suspension TVA non encore active",
+      "vatSuspensionNotYetDescription": "L'attestation du client démarre ultérieurement à la date du devis : la TVA standard sera appliquée.",
+      "rejectedBannerTitle": "Devis rejeté",
+      "rejectedBannerReason": "Motif : {{reason}}",
+      "priceListGenerated": "Fiche tarif client générée automatiquement : {{code}}",
+      "readOnlyBanner": "Ce devis est figé ({{status}}). Créez une nouvelle version (v{{next}}) pour effectuer des modifications."
+    },
+    "header": {
+      "clientSection": "Client & Profil Financier",
+      "selectClient": "Sélectionner un client (Code, Raison sociale, MF)...",
+      "searchClientPlaceholder": "Rechercher par code, raison sociale ou MF...",
+      "noClientFound": "Aucun client correspondant",
+      "creditGaugeLabel": "Encours projeté",
+      "creditConsumed": "Consommé : {{amount}} TND",
+      "creditAuthorized": "Autorisé : {{amount}} TND",
+      "riskLevel": {
+        "SOLVABLE": "Solvable",
+        "MOYENNEMENT_SOLVABLE": "Risque modéré",
+        "A_RISQUE": "À risque",
+        "PONCTUEL": "Ponctuel"
+      },
+      "fiscal": {
+        "vatStandard": "TVA Standard",
+        "vatSuspendedValid": "Suspension TVA valide jusqu'au {{date}}",
+        "vatSuspendedExpired": "Suspension TVA expirée ({{date}})",
+        "fodecExempt": "Exonéré FODEC",
+        "stampExempt": "Exonéré Timbre"
+      },
+      "metadataSection": "Conditions & Dates du Devis",
+      "dateDevis": "Date du devis",
+      "validityDays": "Validité (jours)",
+      "expirationDate": "Expiration : {{date}}",
+      "deliveryDate": "Livraison prévue",
+      "paymentTerm": "Modalité de paiement",
+      "selectPaymentTerm": "Choisir une modalité...",
+      "convertPriceList": "Convertir en Fiche Tarifs à la validation",
+      "convertPriceListHelp": "Crée automatiquement une fiche tarif ACTIVE dédiée à ce client lors de la validation.",
+      "versionsHistory": "Versions",
+      "versionOption": "v{{num}} — {{status}} ({{total}} TND)"
+    },
+    "lines": {
+      "title": "Lignes du Devis",
+      "keyboardHint": "Astuce clavier : Entrée sur la dernière cellule ajoute une nouvelle ligne.",
+      "article": "Article / Prestation",
+      "selectArticle": "Sélectionner un article...",
+      "searchArticlePlaceholder": "Code ou désignation...",
+      "noArticleFound": "Aucun article actif",
+      "complementaryNote": "Note complémentaire (optionnelle)...",
+      "quantity": "Qté",
+      "unit": "Unité",
+      "unitPriceHt": "PU HT",
+      "discountPct": "Rem. %",
+      "vat": "TVA",
+      "netHt": "Net HT",
+      "discountCapWarning": "Remise > plafond autorisé ({{max}}%)",
+      "linkedArticlesLabel": "Prestations liées :",
+      "resolvingPrice": "Résolution tarif...",
+      "tariffSources": {
+        "FICHE_CLIENT": "Fiche tarif Client",
+        "FICHE_CATEGORIE": "Fiche tarif Catégorie",
+        "FICHE_GLOBAL": "Fiche tarif Globale",
+        "TARIF_ENTITE_CAT": "Tarif Entité + Catégorie",
+        "TARIF_ENTITE": "Tarif Entité",
+        "TARIF_CAT": "Tarif Catégorie",
+        "TARIF_GLOBAL": "Tarif Global Article",
+        "MANUEL": "Prix manuel"
+      }
+    },
+    "summary": {
+      "notesTitle": "Observations & Conditions particulières",
+      "notesPlaceholder": "Délais, conditions de livraison, remarques commerciales...",
+      "financialTitle": "Récapitulatif Financier",
+      "grossHt": "Total Brut HT",
+      "totalDiscount": "Total Remises",
+      "netHt": "Total Net HT",
+      "fodec": "FODEC",
+      "vatBreakdown": "Ventilation TVA",
+      "vatCode": "Code",
+      "vatBase": "Base",
+      "vatRate": "Taux",
+      "vatAmount": "TVA",
+      "suspendedVat": "TVA suspendue (trace)",
+      "stampDuty": "Timbre Fiscal (Devis)",
+      "netToPayTtc": "Net à Payer TTC"
+    },
+    "rejectModal": {
+      "title": "Rejeter le devis {{numero}}",
+      "description": "Sélectionnez un motif de rejet obligatoire et ajoutez un commentaire pour le commercial.",
+      "reasonLabel": "Motif de rejet",
+      "reasonPlaceholder": "Sélectionner un motif...",
+      "commentLabel": "Commentaire (optionnel)",
+      "commentPlaceholder": "Précisez les ajustements attendus...",
+      "confirm": "Confirmer le rejet",
+      "noReasons": "Aucun motif MOTIF_REJET actif configuré dans le référentiel."
+    },
+    "pdfSheet": {
+      "title": "Aperçu PDF — {{numero}} v{{version}}",
+      "description": "Document généré avec calculs fiscaux certifiés @repo/fiscal-tn.",
+      "loading": "Génération du PDF en cours...",
+      "error": "Impossible de générer l'aperçu PDF."
+    },
+    "toasts": {
+      "created": "Devis {{numero}} créé avec succès.",
+      "updated": "Devis {{numero}} enregistré.",
+      "submitted": "Devis {{numero}} soumis à validation.",
+      "validated": "Devis {{numero}} validé avec succès.",
+      "validatedWithPriceList": "Devis {{numero}} validé et Fiche Tarif client générée.",
+      "rejected": "Devis {{numero}} rejeté.",
+      "revised": "Version v{{version}} créée en statut En cours.",
+      "validationErrorClient": "Veuillez sélectionner un client.",
+      "validationErrorPayment": "Veuillez sélectionner une modalité de paiement.",
+      "validationErrorLines": "Ajoutez au moins une ligne complète avec article, quantité > 0 et prix HT."
+    }
+  }
+}

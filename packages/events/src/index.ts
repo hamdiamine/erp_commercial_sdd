@@ -183,6 +183,74 @@ export const commercialReferentialPricingPeriodOpenedEventSchema =
     })
   });
 
+export const commercialQuoteCreatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.quote.created"),
+  payload: z.object({
+    quote_id: z.string().uuid(),
+    numero_devis: z.string().min(1),
+    version_num: z.number().int().min(1),
+    customer_id: z.string().uuid(),
+    total_ttc: tndAmountStringSchema,
+    alerte_encours: z.boolean()
+  })
+});
+
+export const commercialQuoteSubmittedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.quote.submitted"),
+  payload: z.object({
+    quote_id: z.string().uuid(),
+    numero_devis: z.string().min(1),
+    version_num: z.number().int().min(1),
+    customer_id: z.string().uuid(),
+    total_ttc: tndAmountStringSchema
+  })
+});
+
+export const commercialQuoteValidatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.quote.validated"),
+  payload: z.object({
+    quote_id: z.string().uuid(),
+    numero_devis: z.string().min(1),
+    version_num: z.number().int().min(1),
+    customer_id: z.string().uuid(),
+    total_ttc: tndAmountStringSchema,
+    fiche_tarif_generee_id: z.string().uuid().nullable().optional(),
+    validated_at: z.string().datetime()
+  })
+});
+
+export const commercialQuoteRejectedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.quote.rejected"),
+  payload: z.object({
+    quote_id: z.string().uuid(),
+    numero_devis: z.string().min(1),
+    version_num: z.number().int().min(1),
+    customer_id: z.string().uuid(),
+    motif_rejet_id: z.string().uuid().nullable().optional(),
+    commentaire: z.string().nullable().optional()
+  })
+});
+
+export const commercialQuoteExpiredEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.quote.expired"),
+  payload: z.object({
+    quote_id: z.string().uuid(),
+    numero_devis: z.string().min(1),
+    date_expiration: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
+  })
+});
+
+export const commercialQuoteConvertedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.quote.converted"),
+  payload: z.object({
+    quote_id: z.string().uuid(),
+    numero_devis: z.string().min(1),
+    order_id: z.string().uuid(),
+    numero_commande: z.string().min(1),
+    customer_id: z.string().uuid()
+  })
+});
+
 export const commercialInvoiceCreatedEventSchema = baseEventEnvelopeSchema.extend({
   event_type: z.literal("commercial.invoice.created"),
   payload: z.object({
@@ -239,6 +307,12 @@ export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialReferentialVocabularyChildrenLinkedEventSchema,
   commercialReferentialVocabularyChildUnlinkedEventSchema,
   commercialReferentialPricingPeriodOpenedEventSchema,
+  commercialQuoteCreatedEventSchema,
+  commercialQuoteSubmittedEventSchema,
+  commercialQuoteValidatedEventSchema,
+  commercialQuoteRejectedEventSchema,
+  commercialQuoteExpiredEventSchema,
+  commercialQuoteConvertedEventSchema,
   commercialInvoiceCreatedEventSchema,
   commercialInvoiceValidatedEventSchema,
   commercialCreditNoteCreatedEventSchema,
@@ -263,6 +337,12 @@ export type CommercialReferentialVocabularyChildUnlinkedEvent = z.infer<
 export type CommercialReferentialPricingPeriodOpenedEvent = z.infer<
   typeof commercialReferentialPricingPeriodOpenedEventSchema
 >;
+export type CommercialQuoteCreatedEvent = z.infer<typeof commercialQuoteCreatedEventSchema>;
+export type CommercialQuoteSubmittedEvent = z.infer<typeof commercialQuoteSubmittedEventSchema>;
+export type CommercialQuoteValidatedEvent = z.infer<typeof commercialQuoteValidatedEventSchema>;
+export type CommercialQuoteRejectedEvent = z.infer<typeof commercialQuoteRejectedEventSchema>;
+export type CommercialQuoteExpiredEvent = z.infer<typeof commercialQuoteExpiredEventSchema>;
+export type CommercialQuoteConvertedEvent = z.infer<typeof commercialQuoteConvertedEventSchema>;
 export type CommercialInvoiceCreatedEvent = z.infer<typeof commercialInvoiceCreatedEventSchema>;
 export type CommercialInvoiceValidatedEvent = z.infer<typeof commercialInvoiceValidatedEventSchema>;
 export type CommercialCreditNoteCreatedEvent = z.infer<typeof commercialCreditNoteCreatedEventSchema>;
@@ -280,6 +360,12 @@ export const kafkaEventSchema = z.discriminatedUnion("event_type", [
   commercialReferentialVocabularyChildrenLinkedEventSchema,
   commercialReferentialVocabularyChildUnlinkedEventSchema,
   commercialReferentialPricingPeriodOpenedEventSchema,
+  commercialQuoteCreatedEventSchema,
+  commercialQuoteSubmittedEventSchema,
+  commercialQuoteValidatedEventSchema,
+  commercialQuoteRejectedEventSchema,
+  commercialQuoteExpiredEventSchema,
+  commercialQuoteConvertedEventSchema,
   commercialInvoiceCreatedEventSchema,
   commercialInvoiceValidatedEventSchema,
   commercialCreditNoteCreatedEventSchema,

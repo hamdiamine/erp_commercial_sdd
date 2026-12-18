@@ -1,0 +1,189 @@
+{
+  "quotes": {
+    "title": "عروض الأسعار للحرفاء",
+    "subtitle": "أعدّ عروضك التجارية مع تحديد تلقائي للتسعيرة وحساب جبائي تونسي فوري.",
+    "newQuote": "عرض سعر جديد",
+    "createTitle": "عرض سعر جديد للحريف",
+    "editTitle": "عرض سعر {{numero}}",
+    "backToList": "العودة إلى العروض",
+    "emptyTitle": "لا توجد عروض أسعار",
+    "emptyDescription": "أنشئ أول عرض سعر للحريف أو قم بتعديل معايير البحث.",
+    "searchPlaceholder": "بحث برقم العرض، الحريف أو المعرّف الجبائي...",
+    "dateFrom": "من",
+    "dateTo": "إلى",
+    "resetFilters": "إعادة ضبط",
+    "kpis": {
+      "inProgress": "عروض قيد الإعداد",
+      "pendingValidation": "بانتظار المصادقة",
+      "validatedMonth": "مصادق عليها هذا الشهر",
+      "expired": "منتهية الصلاحية",
+      "countLabel": "{{count}} عرض"
+    },
+    "tabs": {
+      "ALL": "الكل",
+      "EN_COURS": "قيد الإعداد",
+      "EN_VALIDATION": "بانتظار المصادقة",
+      "VALIDE": "مصادق عليها",
+      "REJETE": "مرفوضة",
+      "EXPIRE": "منتهية الصلاحية"
+    },
+    "statuses": {
+      "EN_COURS": "قيد الإعداد",
+      "EN_VALIDATION": "بانتظار المصادقة",
+      "VALIDE": "مصادق عليه",
+      "REJETE": "مرفوض",
+      "EXPIRE": "منتهي الصلاحية",
+      "CONVERTI": "محوّل لطلب"
+    },
+    "stepper": {
+      "draft": "قيد الإعداد",
+      "validation": "المصادقة",
+      "validated": "مصادق عليه"
+    },
+    "table": {
+      "number": "رقم العرض",
+      "client": "الحريف",
+      "dates": "التاريخ / الانتهاء",
+      "totalTtc": "المجموع TTC",
+      "status": "الحالة",
+      "actions": "الإجراءات",
+      "expiresOn": "ينتهي {{date}}",
+      "creditAlertBadge": "تنبيه السقف"
+    },
+    "actions": {
+      "open": "فتح / تعديل",
+      "save": "حفظ",
+      "saving": "جاري الحفظ...",
+      "submit": "إرسال للمصادقة",
+      "validate": "مصادقة",
+      "reject": "رفض",
+      "revise": "مراجعة v{{next}}",
+      "createNextVersion": "إنشاء v{{next}}",
+      "previewPdf": "معاينة PDF",
+      "downloadPdf": "تحميل PDF",
+      "printPdf": "طباعة",
+      "addLine": "إضافة سطر",
+      "duplicateLine": "نسخ السطر",
+      "deleteLine": "حذف السطر",
+      "addLinked": "إضافة {{code}}"
+    },
+    "alerts": {
+      "creditLimitTitle": "تنبيه تجاوز سقف الديون للحريف (غير مانع)",
+      "creditLimitDescription": "المستحق المتوقع ({{projected}} د.ت) يتجاوز السقف المسموح ({{limit}} د.ت) بمقدار {{excess}} د.ت.",
+      "vatSuspensionExpiredTitle": "شهادة توقيف العمل بالأداء منتهية الصلاحية",
+      "vatSuspensionExpiredDescription": "شهادة الحريف غير صالحة في تاريخ العرض: سيتم تطبيق الأداء العادي تلقائياً.",
+      "vatSuspensionNotYetTitle": "شهادة توقيف العمل بالأداء غير سارية بعد",
+      "vatSuspensionNotYetDescription": "تبدأ صلاحية شهادة الحريف بعد تاريخ العرض: سيتم تطبيق الأداء العادي.",
+      "rejectedBannerTitle": "عرض مرفوض",
+      "rejectedBannerReason": "السبب: {{reason}}",
+      "priceListGenerated": "تم إنشاء جدول أسعار للحريف تلقائياً: {{code}}",
+      "readOnlyBanner": "هذا العرض مقفل ({{status}}). أنشئ نسخة جديدة (v{{next}}) لإجراء تعديلات."
+    },
+    "header": {
+      "clientSection": "الحريف والملف المالي",
+      "selectClient": "اختر حريفاً (الرمز، الاسم الاجتماعي، المعرّف الجبائي)...",
+      "searchClientPlaceholder": "بحث بالرمز أو الاسم أو المعرّف الجبائي...",
+      "noClientFound": "لا يوجد حريف مطابق",
+      "creditGaugeLabel": "الديون المتوقعة",
+      "creditConsumed": "المستهلك: {{amount}} د.ت",
+      "creditAuthorized": "المسموح: {{amount}} د.ت",
+      "riskLevel": {
+        "SOLVABLE": "مليء",
+        "MOYENNEMENT_SOLVABLE": "مخاطرة متوسطة",
+        "A_RISQUE": "عالي المخاطرة",
+        "PONCTUEL": "عرضي"
+      },
+      "fiscal": {
+        "vatStandard": "أداء عادي (TVA)",
+        "vatSuspendedValid": "توقيف أداء صالح حتى {{date}}",
+        "vatSuspendedExpired": "توقيف أداء منتهي ({{date}})",
+        "fodecExempt": "معفى من FODEC",
+        "stampExempt": "معفى من الطابع"
+      },
+      "metadataSection": "شروط وتواريخ العرض",
+      "dateDevis": "تاريخ العرض",
+      "validityDays": "الصلاحية (أيام)",
+      "expirationDate": "الانتهاء: {{date}}",
+      "deliveryDate": "التسليم المتوقع",
+      "paymentTerm": "شرط الدفع",
+      "selectPaymentTerm": "اختر شرط الدفع...",
+      "convertPriceList": "تحويل إلى جدول أسعار عند المصادقة",
+      "convertPriceListHelp": "ينشئ تلقائياً جدول أسعار نشط مخصص لهذا الحريف عند المصادقة.",
+      "versionsHistory": "النسخ",
+      "versionOption": "v{{num}} — {{status}} ({{total}} د.ت)"
+    },
+    "lines": {
+      "title": "سطور عرض السعر",
+      "keyboardHint": "اختصار لوحة المفاتيح: مفتاح Enter في الخانة الأخيرة يضيف سطراً جديداً.",
+      "article": "المادة / الخدمة",
+      "selectArticle": "اختر مادة...",
+      "searchArticlePlaceholder": "الرمز أو التسمية...",
+      "noArticleFound": "لا توجد مواد نشطة",
+      "complementaryNote": "ملاحظة إضافية (اختياري)...",
+      "quantity": "الكمية",
+      "unit": "الوحدة",
+      "unitPriceHt": "سعر الوحدة HT",
+      "discountPct": "تخفيض %",
+      "vat": "TVA",
+      "netHt": "الصافي HT",
+      "discountCapWarning": "التخفيض يتجاوز السقف المسموح ({{max}}%)",
+      "linkedArticlesLabel": "خدمات مرتبطة:",
+      "resolvingPrice": "جاري تحديد السعر...",
+      "tariffSources": {
+        "FICHE_CLIENT": "جدول أسعار الحريف",
+        "FICHE_CATEGORIE": "جدول أسعار الفئة",
+        "FICHE_GLOBAL": "جدول الأسعار العام",
+        "TARIF_ENTITE_CAT": "تسعيرة الجهة + الفئة",
+        "TARIF_ENTITE": "تسعيرة الجهة",
+        "TARIF_CAT": "تسعيرة الفئة",
+        "TARIF_GLOBAL": "التسعيرة العامة للمادة",
+        "MANUEL": "سعر يدوي"
+      }
+    },
+    "summary": {
+      "notesTitle": "ملاحظات وشروط خاصة",
+      "notesPlaceholder": "آجال التسليم، شروط خاصة، ملاحظات تجارية...",
+      "financialTitle": "الملخص المالي",
+      "grossHt": "المجموع الخام HT",
+      "totalDiscount": "مجموع التخفيضات",
+      "netHt": "الصافي HT",
+      "fodec": "معلوم FODEC",
+      "vatBreakdown": "تفصيل الأداء على القيمة المضافة",
+      "vatCode": "الرمز",
+      "vatBase": "الأساس",
+      "vatRate": "النسبة",
+      "vatAmount": "الأداء",
+      "suspendedVat": "الأداء الموقّف (للمتابعة)",
+      "stampDuty": "الطابع الجبائي (عرض سعر)",
+      "netToPayTtc": "الصافي للدفع TTC"
+    },
+    "rejectModal": {
+      "title": "رفض العرض {{numero}}",
+      "description": "اختر سبب الرفض الإجباري وأضف ملاحظة للمسؤول التجاري.",
+      "reasonLabel": "سبب الرفض",
+      "reasonPlaceholder": "اختر سبباً...",
+      "commentLabel": "ملاحظة (اختياري)",
+      "commentPlaceholder": "حدد التعديلات المطلوبة...",
+      "confirm": "تأكيد الرفض",
+      "noReasons": "لا توجد أسباب رفض (MOTIF_REJET) نشطة مهيأة في المراجع."
+    },
+    "pdfSheet": {
+      "title": "معاينة PDF — {{numero}} v{{version}}",
+      "description": "وثيقة مولدة بحسابات جبائية معتمدة عبر @repo/fiscal-tn.",
+      "loading": "جاري توليد ملف PDF...",
+      "error": "تعذر توليد معاينة PDF."
+    },
+    "toasts": {
+      "created": "تم إنشاء العرض {{numero}} بنجاح.",
+      "updated": "تم حفظ العرض {{numero}}.",
+      "submitted": "تم إرسال العرض {{numero}} للمصادقة.",
+      "validated": "تمت المصادقة على العرض {{numero}} بنجاح.",
+      "validatedWithPriceList": "تمت المصادقة على العرض {{numero}} وإنشاء جدول أسعار الحريف.",
+      "rejected": "تم رفض العرض {{numero}}.",
+      "revised": "تم إنشاء النسخة v{{version}} في حالة قيد الإعداد.",
+      "validationErrorClient": "يرجى اختيار حريف.",
+      "validationErrorPayment": "يرجى اختيار شرط الدفع.",
+      "validationErrorLines": "أضف سطراً واحداً على الأقل مكتملاً بالمادة والكمية > 0 وسعر الوحدة."
+    }
+  }
+}
