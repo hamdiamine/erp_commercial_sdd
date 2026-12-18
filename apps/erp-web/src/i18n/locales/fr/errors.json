@@ -80,6 +80,10 @@
     "ERR-SALES-INVALID-TRANSITION": "Cette transition de statut n'est pas autorisée pour le document actuel.",
     "ERR-DEV-NOT-EDITABLE": "Ce devis n'est plus modifiable. Créez une nouvelle version (vN+1) pour le réviser.",
     "ERR-DEV-EXPIRED": "Ce devis est expiré et ne peut plus être converti.",
+    "ERR-DEV-ALREADY-CONVERTED": "Ce devis a déjà été converti en commande.",
+    "ERR-CMD-001": "Création refusée : ce client est bloqué en recouvrement, en contentieux ou inactif.",
+    "ERR-CMD-002": "Impossible de convertir un devis expiré en commande.",
+    "ERR-CMD-SELF-APPROVE-FORBIDDEN": "Séparation des tâches : vous ne pouvez pas valider votre propre demande d'annulation.",
     "NETWORK": "Impossible de joindre le serveur. Vérifiez votre connexion.",
     "UNKNOWN": "Une erreur inattendue s'est produite."
   }

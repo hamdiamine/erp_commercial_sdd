@@ -9,6 +9,7 @@ import {
 } from "@tanstack/react-table";
 import {
   AlertTriangle,
+  ArrowRightCircle,
   CheckCircle2,
   Clock,
   CopyPlus,
@@ -46,6 +47,7 @@ import {
   useReviseQuoteMutation,
   useValidateQuoteMutation
 } from "../../features/sales/quotes-hooks.js";
+import { useConvertQuoteToOrderMutation } from "../../features/sales/orders-hooks.js";
 import type { QuoteStatus, SalesQuoteDto } from "../../features/sales/types.js";
 import { getApiErrorTranslationKey } from "../../lib/api-client.js";
 
@@ -84,6 +86,20 @@ export function QuotesListPage() {
 
   const validateMutation = useValidateQuoteMutation();
   const reviseMutation = useReviseQuoteMutation();
+  const convertToOrderMutation = useConvertQuoteToOrderMutation();
+
+  const handleConvertToOrder = React.useCallback(
+    async (quote: SalesQuoteDto) => {
+      try {
+        const order = await convertToOrderMutation.mutateAsync(quote.id);
+        toast.success(t("sales:quotes.toasts.convertedToOrder", { numero: order.numero_commande }));
+        navigate(`/sales/orders/${order.id}`);
+      } catch (error) {
+        toast.error(t(getApiErrorTranslationKey(error)));
+      }
+    },
+    [convertToOrderMutation, navigate, t]
+  );
 
   const handleValidate = React.useCallback(
     async (quote: SalesQuoteDto) => {
@@ -201,6 +217,8 @@ export function QuotesListPage() {
         header: () => <div className="text-end">{t("sales:quotes.table.actions")}</div>,
         cell: ({ row }) => {
           const q = row.original;
+          const todayStr = new Date().toISOString().slice(0, 10);
+          const canConvert = q.statut === "VALIDE" && q.date_expiration >= todayStr;
           const canRevise =
             q.statut === "VALIDE" || q.statut === "REJETE" || q.statut === "EXPIRE";
           return (
@@ -228,6 +246,22 @@ export function QuotesListPage() {
                 <FileText className="h-3.5 w-3.5" />
                 <span className="hidden 2xl:inline">{t("sales:quotes.actions.previewPdf")}</span>
               </Button>
+
+              {canConvert && (
+                <Can anyOf={["order:create", "sales.orders.write"]}>
+                  <Button
+                    type="button"
+                    variant="default"
+                    size="sm"
+                    onClick={() => void handleConvertToOrder(q)}
+                    disabled={convertToOrderMutation.isPending}
+                    className="h-8 gap-1 px-2 text-xs"
+                  >
+                    <ArrowRightCircle className="h-3.5 w-3.5" />
+                    <span>{t("sales:quotes.actions.convertToOrder")}</span>
+                  </Button>
+                </Can>
+              )}
 
               {canRevise && (
                 <Can permission="quote:create">
@@ -275,7 +309,16 @@ export function QuotesListPage() {
         }
       }
     ],
-    [handleRevise, handleValidate, navigate, reviseMutation.isPending, t, validateMutation.isPending]
+    [
+      convertToOrderMutation.isPending,
+      handleConvertToOrder,
+      handleRevise,
+      handleValidate,
+      navigate,
+      reviseMutation.isPending,
+      t,
+      validateMutation.isPending
+    ]
   );
 
   const table = useReactTable({

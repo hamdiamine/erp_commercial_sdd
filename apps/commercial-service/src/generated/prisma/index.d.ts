@@ -118,6 +118,16 @@ export type SalesQuote = $Result.DefaultSelection<Prisma.$SalesQuotePayload>
  * 
  */
 export type SalesQuoteLine = $Result.DefaultSelection<Prisma.$SalesQuoteLinePayload>
+/**
+ * Model SalesOrder
+ * 
+ */
+export type SalesOrder = $Result.DefaultSelection<Prisma.$SalesOrderPayload>
+/**
+ * Model SalesOrderLine
+ * 
+ */
+export type SalesOrderLine = $Result.DefaultSelection<Prisma.$SalesOrderLinePayload>
 
 /**
  * Enums
@@ -282,6 +292,19 @@ export const QuoteStatus: {
 
 export type QuoteStatus = (typeof QuoteStatus)[keyof typeof QuoteStatus]
 
+
+export const OrderStatus: {
+  EN_COURS: 'EN_COURS',
+  BLOQUEE_ENCOURS: 'BLOQUEE_ENCOURS',
+  LIVREE_PARTIELLEMENT: 'LIVREE_PARTIELLEMENT',
+  LIVREE: 'LIVREE',
+  SOLDEE: 'SOLDEE',
+  EN_ANNULATION: 'EN_ANNULATION',
+  ANNULEE: 'ANNULEE'
+};
+
+export type OrderStatus = (typeof OrderStatus)[keyof typeof OrderStatus]
+
 }
 
 export type ActiveStatus = $Enums.ActiveStatus
@@ -347,6 +370,10 @@ export const LineDiscountType: typeof $Enums.LineDiscountType
 export type QuoteStatus = $Enums.QuoteStatus
 
 export const QuoteStatus: typeof $Enums.QuoteStatus
+
+export type OrderStatus = $Enums.OrderStatus
+
+export const OrderStatus: typeof $Enums.OrderStatus
 
 /**
  * ##  Prisma Client ʲˢ
@@ -675,6 +702,26 @@ export class PrismaClient<
     * ```
     */
   get salesQuoteLine(): Prisma.SalesQuoteLineDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.salesOrder`: Exposes CRUD operations for the **SalesOrder** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SalesOrders
+    * const salesOrders = await prisma.salesOrder.findMany()
+    * ```
+    */
+  get salesOrder(): Prisma.SalesOrderDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.salesOrderLine`: Exposes CRUD operations for the **SalesOrderLine** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more SalesOrderLines
+    * const salesOrderLines = await prisma.salesOrderLine.findMany()
+    * ```
+    */
+  get salesOrderLine(): Prisma.SalesOrderLineDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1136,7 +1183,9 @@ export namespace Prisma {
     PenaltyFormula: 'PenaltyFormula',
     DocumentSequence: 'DocumentSequence',
     SalesQuote: 'SalesQuote',
-    SalesQuoteLine: 'SalesQuoteLine'
+    SalesQuoteLine: 'SalesQuoteLine',
+    SalesOrder: 'SalesOrder',
+    SalesOrderLine: 'SalesOrderLine'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1155,7 +1204,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction" | "customerCategory" | "customer" | "priceList" | "priceListLine" | "penaltyFormula" | "documentSequence" | "salesQuote" | "salesQuoteLine"
+      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction" | "customerCategory" | "customer" | "priceList" | "priceListLine" | "penaltyFormula" | "documentSequence" | "salesQuote" | "salesQuoteLine" | "salesOrder" | "salesOrderLine"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2713,6 +2762,154 @@ export namespace Prisma {
           }
         }
       }
+      SalesOrder: {
+        payload: Prisma.$SalesOrderPayload<ExtArgs>
+        fields: Prisma.SalesOrderFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SalesOrderFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SalesOrderFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+          }
+          findFirst: {
+            args: Prisma.SalesOrderFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SalesOrderFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+          }
+          findMany: {
+            args: Prisma.SalesOrderFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderPayload>[]
+          }
+          create: {
+            args: Prisma.SalesOrderCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+          }
+          createMany: {
+            args: Prisma.SalesOrderCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SalesOrderCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderPayload>[]
+          }
+          delete: {
+            args: Prisma.SalesOrderDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+          }
+          update: {
+            args: Prisma.SalesOrderUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+          }
+          deleteMany: {
+            args: Prisma.SalesOrderDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SalesOrderUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SalesOrderUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderPayload>[]
+          }
+          upsert: {
+            args: Prisma.SalesOrderUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderPayload>
+          }
+          aggregate: {
+            args: Prisma.SalesOrderAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSalesOrder>
+          }
+          groupBy: {
+            args: Prisma.SalesOrderGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SalesOrderGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SalesOrderCountArgs<ExtArgs>
+            result: $Utils.Optional<SalesOrderCountAggregateOutputType> | number
+          }
+        }
+      }
+      SalesOrderLine: {
+        payload: Prisma.$SalesOrderLinePayload<ExtArgs>
+        fields: Prisma.SalesOrderLineFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SalesOrderLineFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderLinePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SalesOrderLineFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderLinePayload>
+          }
+          findFirst: {
+            args: Prisma.SalesOrderLineFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderLinePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SalesOrderLineFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderLinePayload>
+          }
+          findMany: {
+            args: Prisma.SalesOrderLineFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderLinePayload>[]
+          }
+          create: {
+            args: Prisma.SalesOrderLineCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderLinePayload>
+          }
+          createMany: {
+            args: Prisma.SalesOrderLineCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SalesOrderLineCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderLinePayload>[]
+          }
+          delete: {
+            args: Prisma.SalesOrderLineDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderLinePayload>
+          }
+          update: {
+            args: Prisma.SalesOrderLineUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderLinePayload>
+          }
+          deleteMany: {
+            args: Prisma.SalesOrderLineDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SalesOrderLineUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SalesOrderLineUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderLinePayload>[]
+          }
+          upsert: {
+            args: Prisma.SalesOrderLineUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SalesOrderLinePayload>
+          }
+          aggregate: {
+            args: Prisma.SalesOrderLineAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSalesOrderLine>
+          }
+          groupBy: {
+            args: Prisma.SalesOrderLineGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SalesOrderLineGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SalesOrderLineCountArgs<ExtArgs>
+            result: $Utils.Optional<SalesOrderLineCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -2830,6 +3027,8 @@ export namespace Prisma {
     documentSequence?: DocumentSequenceOmit
     salesQuote?: SalesQuoteOmit
     salesQuoteLine?: SalesQuoteLineOmit
+    salesOrder?: SalesOrderOmit
+    salesOrderLine?: SalesOrderLineOmit
   }
 
   /* Types for Logging */
@@ -3029,12 +3228,14 @@ export namespace Prisma {
     children: number
     pricings: number
     customers: number
+    orders: number
   }
 
   export type SectorZoneCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     children?: boolean | SectorZoneCountOutputTypeCountChildrenArgs
     pricings?: boolean | SectorZoneCountOutputTypeCountPricingsArgs
     customers?: boolean | SectorZoneCountOutputTypeCountCustomersArgs
+    orders?: boolean | SectorZoneCountOutputTypeCountOrdersArgs
   }
 
   // Custom InputTypes
@@ -3069,6 +3270,13 @@ export namespace Prisma {
     where?: CustomerWhereInput
   }
 
+  /**
+   * SectorZoneCountOutputType without action
+   */
+  export type SectorZoneCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesOrderWhereInput
+  }
+
 
   /**
    * Count Type VatRateCountOutputType
@@ -3078,12 +3286,14 @@ export namespace Prisma {
     families: number
     pricing_periods: number
     quote_lines: number
+    order_lines: number
   }
 
   export type VatRateCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     families?: boolean | VatRateCountOutputTypeCountFamiliesArgs
     pricing_periods?: boolean | VatRateCountOutputTypeCountPricing_periodsArgs
     quote_lines?: boolean | VatRateCountOutputTypeCountQuote_linesArgs
+    order_lines?: boolean | VatRateCountOutputTypeCountOrder_linesArgs
   }
 
   // Custom InputTypes
@@ -3116,6 +3326,13 @@ export namespace Prisma {
    */
   export type VatRateCountOutputTypeCountQuote_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SalesQuoteLineWhereInput
+  }
+
+  /**
+   * VatRateCountOutputType without action
+   */
+  export type VatRateCountOutputTypeCountOrder_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesOrderLineWhereInput
   }
 
 
@@ -3207,12 +3424,14 @@ export namespace Prisma {
     pricings: number
     price_list_lines: number
     quote_lines: number
+    order_lines: number
   }
 
   export type ArticleServiceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     pricings?: boolean | ArticleServiceCountOutputTypeCountPricingsArgs
     price_list_lines?: boolean | ArticleServiceCountOutputTypeCountPrice_list_linesArgs
     quote_lines?: boolean | ArticleServiceCountOutputTypeCountQuote_linesArgs
+    order_lines?: boolean | ArticleServiceCountOutputTypeCountOrder_linesArgs
   }
 
   // Custom InputTypes
@@ -3245,6 +3464,13 @@ export namespace Prisma {
    */
   export type ArticleServiceCountOutputTypeCountQuote_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SalesQuoteLineWhereInput
+  }
+
+  /**
+   * ArticleServiceCountOutputType without action
+   */
+  export type ArticleServiceCountOutputTypeCountOrder_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesOrderLineWhereInput
   }
 
 
@@ -3286,11 +3512,13 @@ export namespace Prisma {
   export type PaymentTermCountOutputType = {
     customers: number
     quotes: number
+    orders: number
   }
 
   export type PaymentTermCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customers?: boolean | PaymentTermCountOutputTypeCountCustomersArgs
     quotes?: boolean | PaymentTermCountOutputTypeCountQuotesArgs
+    orders?: boolean | PaymentTermCountOutputTypeCountOrdersArgs
   }
 
   // Custom InputTypes
@@ -3318,6 +3546,13 @@ export namespace Prisma {
     where?: SalesQuoteWhereInput
   }
 
+  /**
+   * PaymentTermCountOutputType without action
+   */
+  export type PaymentTermCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesOrderWhereInput
+  }
+
 
   /**
    * Count Type ReasonActionCountOutputType
@@ -3326,11 +3561,13 @@ export namespace Prisma {
   export type ReasonActionCountOutputType = {
     customer_categories: number
     rejected_quotes: number
+    closed_orders: number
   }
 
   export type ReasonActionCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer_categories?: boolean | ReasonActionCountOutputTypeCountCustomer_categoriesArgs
     rejected_quotes?: boolean | ReasonActionCountOutputTypeCountRejected_quotesArgs
+    closed_orders?: boolean | ReasonActionCountOutputTypeCountClosed_ordersArgs
   }
 
   // Custom InputTypes
@@ -3356,6 +3593,13 @@ export namespace Prisma {
    */
   export type ReasonActionCountOutputTypeCountRejected_quotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SalesQuoteWhereInput
+  }
+
+  /**
+   * ReasonActionCountOutputType without action
+   */
+  export type ReasonActionCountOutputTypeCountClosed_ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesOrderWhereInput
   }
 
 
@@ -3415,11 +3659,13 @@ export namespace Prisma {
   export type CustomerCountOutputType = {
     price_lists: number
     quotes: number
+    orders: number
   }
 
   export type CustomerCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     price_lists?: boolean | CustomerCountOutputTypeCountPrice_listsArgs
     quotes?: boolean | CustomerCountOutputTypeCountQuotesArgs
+    orders?: boolean | CustomerCountOutputTypeCountOrdersArgs
   }
 
   // Custom InputTypes
@@ -3445,6 +3691,13 @@ export namespace Prisma {
    */
   export type CustomerCountOutputTypeCountQuotesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SalesQuoteWhereInput
+  }
+
+  /**
+   * CustomerCountOutputType without action
+   */
+  export type CustomerCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesOrderWhereInput
   }
 
 
@@ -3489,6 +3742,37 @@ export namespace Prisma {
 
 
   /**
+   * Count Type PenaltyFormulaCountOutputType
+   */
+
+  export type PenaltyFormulaCountOutputType = {
+    orders: number
+  }
+
+  export type PenaltyFormulaCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orders?: boolean | PenaltyFormulaCountOutputTypeCountOrdersArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * PenaltyFormulaCountOutputType without action
+   */
+  export type PenaltyFormulaCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormulaCountOutputType
+     */
+    select?: PenaltyFormulaCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * PenaltyFormulaCountOutputType without action
+   */
+  export type PenaltyFormulaCountOutputTypeCountOrdersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesOrderWhereInput
+  }
+
+
+  /**
    * Count Type SalesQuoteCountOutputType
    */
 
@@ -3525,6 +3809,37 @@ export namespace Prisma {
    */
   export type SalesQuoteCountOutputTypeCountLignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SalesQuoteLineWhereInput
+  }
+
+
+  /**
+   * Count Type SalesOrderCountOutputType
+   */
+
+  export type SalesOrderCountOutputType = {
+    lignes: number
+  }
+
+  export type SalesOrderCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lignes?: boolean | SalesOrderCountOutputTypeCountLignesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * SalesOrderCountOutputType without action
+   */
+  export type SalesOrderCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderCountOutputType
+     */
+    select?: SalesOrderCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * SalesOrderCountOutputType without action
+   */
+  export type SalesOrderCountOutputTypeCountLignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesOrderLineWhereInput
   }
 
 
@@ -8658,6 +8973,7 @@ export namespace Prisma {
     children?: boolean | SectorZone$childrenArgs<ExtArgs>
     pricings?: boolean | SectorZone$pricingsArgs<ExtArgs>
     customers?: boolean | SectorZone$customersArgs<ExtArgs>
+    orders?: boolean | SectorZone$ordersArgs<ExtArgs>
     _count?: boolean | SectorZoneCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["sectorZone"]>
 
@@ -8729,6 +9045,7 @@ export namespace Prisma {
     children?: boolean | SectorZone$childrenArgs<ExtArgs>
     pricings?: boolean | SectorZone$pricingsArgs<ExtArgs>
     customers?: boolean | SectorZone$customersArgs<ExtArgs>
+    orders?: boolean | SectorZone$ordersArgs<ExtArgs>
     _count?: boolean | SectorZoneCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SectorZoneIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8748,6 +9065,7 @@ export namespace Prisma {
       children: Prisma.$SectorZonePayload<ExtArgs>[]
       pricings: Prisma.$PricingPayload<ExtArgs>[]
       customers: Prisma.$CustomerPayload<ExtArgs>[]
+      orders: Prisma.$SalesOrderPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9165,6 +9483,7 @@ export namespace Prisma {
     children<T extends SectorZone$childrenArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$childrenArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pricings<T extends SectorZone$pricingsArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$pricingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     customers<T extends SectorZone$customersArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$customersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    orders<T extends SectorZone$ordersArgs<ExtArgs> = {}>(args?: Subset<T, SectorZone$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9697,6 +10016,30 @@ export namespace Prisma {
   }
 
   /**
+   * SectorZone.orders
+   */
+  export type SectorZone$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    where?: SalesOrderWhereInput
+    orderBy?: SalesOrderOrderByWithRelationInput | SalesOrderOrderByWithRelationInput[]
+    cursor?: SalesOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesOrderScalarFieldEnum | SalesOrderScalarFieldEnum[]
+  }
+
+  /**
    * SectorZone without action
    */
   export type SectorZoneDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9976,6 +10319,7 @@ export namespace Prisma {
     families?: boolean | VatRate$familiesArgs<ExtArgs>
     pricing_periods?: boolean | VatRate$pricing_periodsArgs<ExtArgs>
     quote_lines?: boolean | VatRate$quote_linesArgs<ExtArgs>
+    order_lines?: boolean | VatRate$order_linesArgs<ExtArgs>
     _count?: boolean | VatRateCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["vatRate"]>
 
@@ -10029,6 +10373,7 @@ export namespace Prisma {
     families?: boolean | VatRate$familiesArgs<ExtArgs>
     pricing_periods?: boolean | VatRate$pricing_periodsArgs<ExtArgs>
     quote_lines?: boolean | VatRate$quote_linesArgs<ExtArgs>
+    order_lines?: boolean | VatRate$order_linesArgs<ExtArgs>
     _count?: boolean | VatRateCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type VatRateIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -10040,6 +10385,7 @@ export namespace Prisma {
       families: Prisma.$ArticleFamilyPayload<ExtArgs>[]
       pricing_periods: Prisma.$PricingPeriodPayload<ExtArgs>[]
       quote_lines: Prisma.$SalesQuoteLinePayload<ExtArgs>[]
+      order_lines: Prisma.$SalesOrderLinePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -10451,6 +10797,7 @@ export namespace Prisma {
     families<T extends VatRate$familiesArgs<ExtArgs> = {}>(args?: Subset<T, VatRate$familiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pricing_periods<T extends VatRate$pricing_periodsArgs<ExtArgs> = {}>(args?: Subset<T, VatRate$pricing_periodsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPeriodPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     quote_lines<T extends VatRate$quote_linesArgs<ExtArgs> = {}>(args?: Subset<T, VatRate$quote_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesQuoteLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    order_lines<T extends VatRate$order_linesArgs<ExtArgs> = {}>(args?: Subset<T, VatRate$order_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -10949,6 +11296,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SalesQuoteLineScalarFieldEnum | SalesQuoteLineScalarFieldEnum[]
+  }
+
+  /**
+   * VatRate.order_lines
+   */
+  export type VatRate$order_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    where?: SalesOrderLineWhereInput
+    orderBy?: SalesOrderLineOrderByWithRelationInput | SalesOrderLineOrderByWithRelationInput[]
+    cursor?: SalesOrderLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesOrderLineScalarFieldEnum | SalesOrderLineScalarFieldEnum[]
   }
 
   /**
@@ -13896,6 +14267,7 @@ export namespace Prisma {
     pricings?: boolean | ArticleService$pricingsArgs<ExtArgs>
     price_list_lines?: boolean | ArticleService$price_list_linesArgs<ExtArgs>
     quote_lines?: boolean | ArticleService$quote_linesArgs<ExtArgs>
+    order_lines?: boolean | ArticleService$order_linesArgs<ExtArgs>
     _count?: boolean | ArticleServiceCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["articleService"]>
 
@@ -13985,6 +14357,7 @@ export namespace Prisma {
     pricings?: boolean | ArticleService$pricingsArgs<ExtArgs>
     price_list_lines?: boolean | ArticleService$price_list_linesArgs<ExtArgs>
     quote_lines?: boolean | ArticleService$quote_linesArgs<ExtArgs>
+    order_lines?: boolean | ArticleService$order_linesArgs<ExtArgs>
     _count?: boolean | ArticleServiceCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ArticleServiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -14013,6 +14386,7 @@ export namespace Prisma {
       pricings: Prisma.$PricingPayload<ExtArgs>[]
       price_list_lines: Prisma.$PriceListLinePayload<ExtArgs>[]
       quote_lines: Prisma.$SalesQuoteLinePayload<ExtArgs>[]
+      order_lines: Prisma.$SalesOrderLinePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -14436,6 +14810,7 @@ export namespace Prisma {
     pricings<T extends ArticleService$pricingsArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$pricingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     price_list_lines<T extends ArticleService$price_list_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$price_list_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     quote_lines<T extends ArticleService$quote_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$quote_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesQuoteLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    order_lines<T extends ArticleService$order_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$order_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -14968,6 +15343,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SalesQuoteLineScalarFieldEnum | SalesQuoteLineScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleService.order_lines
+   */
+  export type ArticleService$order_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    where?: SalesOrderLineWhereInput
+    orderBy?: SalesOrderLineOrderByWithRelationInput | SalesOrderLineOrderByWithRelationInput[]
+    cursor?: SalesOrderLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesOrderLineScalarFieldEnum | SalesOrderLineScalarFieldEnum[]
   }
 
   /**
@@ -17750,6 +18149,7 @@ export namespace Prisma {
     version_lock?: boolean
     customers?: boolean | PaymentTerm$customersArgs<ExtArgs>
     quotes?: boolean | PaymentTerm$quotesArgs<ExtArgs>
+    orders?: boolean | PaymentTerm$ordersArgs<ExtArgs>
     _count?: boolean | PaymentTermCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["paymentTerm"]>
 
@@ -17820,6 +18220,7 @@ export namespace Prisma {
   export type PaymentTermInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customers?: boolean | PaymentTerm$customersArgs<ExtArgs>
     quotes?: boolean | PaymentTerm$quotesArgs<ExtArgs>
+    orders?: boolean | PaymentTerm$ordersArgs<ExtArgs>
     _count?: boolean | PaymentTermCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type PaymentTermIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -17830,6 +18231,7 @@ export namespace Prisma {
     objects: {
       customers: Prisma.$CustomerPayload<ExtArgs>[]
       quotes: Prisma.$SalesQuotePayload<ExtArgs>[]
+      orders: Prisma.$SalesOrderPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -18246,6 +18648,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     customers<T extends PaymentTerm$customersArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTerm$customersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     quotes<T extends PaymentTerm$quotesArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTerm$quotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesQuotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    orders<T extends PaymentTerm$ordersArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTerm$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18729,6 +19132,30 @@ export namespace Prisma {
   }
 
   /**
+   * PaymentTerm.orders
+   */
+  export type PaymentTerm$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    where?: SalesOrderWhereInput
+    orderBy?: SalesOrderOrderByWithRelationInput | SalesOrderOrderByWithRelationInput[]
+    cursor?: SalesOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesOrderScalarFieldEnum | SalesOrderScalarFieldEnum[]
+  }
+
+  /**
    * PaymentTerm without action
    */
   export type PaymentTermDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -19043,6 +19470,7 @@ export namespace Prisma {
     version_lock?: boolean
     customer_categories?: boolean | ReasonAction$customer_categoriesArgs<ExtArgs>
     rejected_quotes?: boolean | ReasonAction$rejected_quotesArgs<ExtArgs>
+    closed_orders?: boolean | ReasonAction$closed_ordersArgs<ExtArgs>
     _count?: boolean | ReasonActionCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["reasonAction"]>
 
@@ -19107,6 +19535,7 @@ export namespace Prisma {
   export type ReasonActionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customer_categories?: boolean | ReasonAction$customer_categoriesArgs<ExtArgs>
     rejected_quotes?: boolean | ReasonAction$rejected_quotesArgs<ExtArgs>
+    closed_orders?: boolean | ReasonAction$closed_ordersArgs<ExtArgs>
     _count?: boolean | ReasonActionCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ReasonActionIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -19117,6 +19546,7 @@ export namespace Prisma {
     objects: {
       customer_categories: Prisma.$CustomerCategoryPayload<ExtArgs>[]
       rejected_quotes: Prisma.$SalesQuotePayload<ExtArgs>[]
+      closed_orders: Prisma.$SalesOrderPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -19531,6 +19961,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     customer_categories<T extends ReasonAction$customer_categoriesArgs<ExtArgs> = {}>(args?: Subset<T, ReasonAction$customer_categoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerCategoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     rejected_quotes<T extends ReasonAction$rejected_quotesArgs<ExtArgs> = {}>(args?: Subset<T, ReasonAction$rejected_quotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesQuotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    closed_orders<T extends ReasonAction$closed_ordersArgs<ExtArgs> = {}>(args?: Subset<T, ReasonAction$closed_ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -20009,6 +20440,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SalesQuoteScalarFieldEnum | SalesQuoteScalarFieldEnum[]
+  }
+
+  /**
+   * ReasonAction.closed_orders
+   */
+  export type ReasonAction$closed_ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    where?: SalesOrderWhereInput
+    orderBy?: SalesOrderOrderByWithRelationInput | SalesOrderOrderByWithRelationInput[]
+    cursor?: SalesOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesOrderScalarFieldEnum | SalesOrderScalarFieldEnum[]
   }
 
   /**
@@ -21806,6 +22261,7 @@ export namespace Prisma {
     modalite_paiement?: boolean | Customer$modalite_paiementArgs<ExtArgs>
     price_lists?: boolean | Customer$price_listsArgs<ExtArgs>
     quotes?: boolean | Customer$quotesArgs<ExtArgs>
+    orders?: boolean | Customer$ordersArgs<ExtArgs>
     _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["customer"]>
 
@@ -21921,6 +22377,7 @@ export namespace Prisma {
     modalite_paiement?: boolean | Customer$modalite_paiementArgs<ExtArgs>
     price_lists?: boolean | Customer$price_listsArgs<ExtArgs>
     quotes?: boolean | Customer$quotesArgs<ExtArgs>
+    orders?: boolean | Customer$ordersArgs<ExtArgs>
     _count?: boolean | CustomerCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CustomerIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -21942,6 +22399,7 @@ export namespace Prisma {
       modalite_paiement: Prisma.$PaymentTermPayload<ExtArgs> | null
       price_lists: Prisma.$PriceListPayload<ExtArgs>[]
       quotes: Prisma.$SalesQuotePayload<ExtArgs>[]
+      orders: Prisma.$SalesOrderPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -22373,6 +22831,7 @@ export namespace Prisma {
     modalite_paiement<T extends Customer$modalite_paiementArgs<ExtArgs> = {}>(args?: Subset<T, Customer$modalite_paiementArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     price_lists<T extends Customer$price_listsArgs<ExtArgs> = {}>(args?: Subset<T, Customer$price_listsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     quotes<T extends Customer$quotesArgs<ExtArgs> = {}>(args?: Subset<T, Customer$quotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesQuotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    orders<T extends Customer$ordersArgs<ExtArgs> = {}>(args?: Subset<T, Customer$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -22892,6 +23351,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SalesQuoteScalarFieldEnum | SalesQuoteScalarFieldEnum[]
+  }
+
+  /**
+   * Customer.orders
+   */
+  export type Customer$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    where?: SalesOrderWhereInput
+    orderBy?: SalesOrderOrderByWithRelationInput | SalesOrderOrderByWithRelationInput[]
+    cursor?: SalesOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesOrderScalarFieldEnum | SalesOrderScalarFieldEnum[]
   }
 
   /**
@@ -25706,6 +26189,8 @@ export namespace Prisma {
     updated_at?: boolean
     updated_by?: boolean
     version_lock?: boolean
+    orders?: boolean | PenaltyFormula$ordersArgs<ExtArgs>
+    _count?: boolean | PenaltyFormulaCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["penaltyFormula"]>
 
   export type PenaltyFormulaSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -25763,10 +26248,18 @@ export namespace Prisma {
   }
 
   export type PenaltyFormulaOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "intitule" | "expression" | "taux_fixe_pct" | "plafond_pct" | "jours_franchise" | "modifiable_facture" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["penaltyFormula"]>
+  export type PenaltyFormulaInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    orders?: boolean | PenaltyFormula$ordersArgs<ExtArgs>
+    _count?: boolean | PenaltyFormulaCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type PenaltyFormulaIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type PenaltyFormulaIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
 
   export type $PenaltyFormulaPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     name: "PenaltyFormula"
-    objects: {}
+    objects: {
+      orders: Prisma.$SalesOrderPayload<ExtArgs>[]
+    }
     scalars: $Extensions.GetPayloadResult<{
       id: string
       tenant_id: string
@@ -26177,6 +26670,7 @@ export namespace Prisma {
    */
   export interface Prisma__PenaltyFormulaClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
+    orders<T extends PenaltyFormula$ordersArgs<ExtArgs> = {}>(args?: Subset<T, PenaltyFormula$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -26238,6 +26732,10 @@ export namespace Prisma {
      */
     omit?: PenaltyFormulaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenaltyFormulaInclude<ExtArgs> | null
+    /**
      * Filter, which PenaltyFormula to fetch.
      */
     where: PenaltyFormulaWhereUniqueInput
@@ -26256,6 +26754,10 @@ export namespace Prisma {
      */
     omit?: PenaltyFormulaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenaltyFormulaInclude<ExtArgs> | null
+    /**
      * Filter, which PenaltyFormula to fetch.
      */
     where: PenaltyFormulaWhereUniqueInput
@@ -26273,6 +26775,10 @@ export namespace Prisma {
      * Omit specific fields from the PenaltyFormula
      */
     omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenaltyFormulaInclude<ExtArgs> | null
     /**
      * Filter, which PenaltyFormula to fetch.
      */
@@ -26322,6 +26828,10 @@ export namespace Prisma {
      */
     omit?: PenaltyFormulaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenaltyFormulaInclude<ExtArgs> | null
+    /**
      * Filter, which PenaltyFormula to fetch.
      */
     where?: PenaltyFormulaWhereInput
@@ -26370,6 +26880,10 @@ export namespace Prisma {
      */
     omit?: PenaltyFormulaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenaltyFormulaInclude<ExtArgs> | null
+    /**
      * Filter, which PenaltyFormulas to fetch.
      */
     where?: PenaltyFormulaWhereInput
@@ -26412,6 +26926,10 @@ export namespace Prisma {
      * Omit specific fields from the PenaltyFormula
      */
     omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenaltyFormulaInclude<ExtArgs> | null
     /**
      * The data needed to create a PenaltyFormula.
      */
@@ -26460,6 +26978,10 @@ export namespace Prisma {
      * Omit specific fields from the PenaltyFormula
      */
     omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenaltyFormulaInclude<ExtArgs> | null
     /**
      * The data needed to update a PenaltyFormula.
      */
@@ -26527,6 +27049,10 @@ export namespace Prisma {
      */
     omit?: PenaltyFormulaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenaltyFormulaInclude<ExtArgs> | null
+    /**
      * The filter to search for the PenaltyFormula to update in case it exists.
      */
     where: PenaltyFormulaWhereUniqueInput
@@ -26553,6 +27079,10 @@ export namespace Prisma {
      */
     omit?: PenaltyFormulaOmit<ExtArgs> | null
     /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenaltyFormulaInclude<ExtArgs> | null
+    /**
      * Filter which PenaltyFormula to delete.
      */
     where: PenaltyFormulaWhereUniqueInput
@@ -26573,6 +27103,30 @@ export namespace Prisma {
   }
 
   /**
+   * PenaltyFormula.orders
+   */
+  export type PenaltyFormula$ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    where?: SalesOrderWhereInput
+    orderBy?: SalesOrderOrderByWithRelationInput | SalesOrderOrderByWithRelationInput[]
+    cursor?: SalesOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesOrderScalarFieldEnum | SalesOrderScalarFieldEnum[]
+  }
+
+  /**
    * PenaltyFormula without action
    */
   export type PenaltyFormulaDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -26584,6 +27138,10 @@ export namespace Prisma {
      * Omit specific fields from the PenaltyFormula
      */
     omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenaltyFormulaInclude<ExtArgs> | null
   }
 
 
@@ -28130,6 +28688,7 @@ export namespace Prisma {
     fiche_tarif_generee?: boolean | SalesQuote$fiche_tarif_genereeArgs<ExtArgs>
     motif_rejet?: boolean | SalesQuote$motif_rejetArgs<ExtArgs>
     lignes?: boolean | SalesQuote$lignesArgs<ExtArgs>
+    converted_order?: boolean | SalesQuote$converted_orderArgs<ExtArgs>
     _count?: boolean | SalesQuoteCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["salesQuote"]>
 
@@ -28272,6 +28831,7 @@ export namespace Prisma {
     fiche_tarif_generee?: boolean | SalesQuote$fiche_tarif_genereeArgs<ExtArgs>
     motif_rejet?: boolean | SalesQuote$motif_rejetArgs<ExtArgs>
     lignes?: boolean | SalesQuote$lignesArgs<ExtArgs>
+    converted_order?: boolean | SalesQuote$converted_orderArgs<ExtArgs>
     _count?: boolean | SalesQuoteCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type SalesQuoteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -28299,6 +28859,7 @@ export namespace Prisma {
       fiche_tarif_generee: Prisma.$PriceListPayload<ExtArgs> | null
       motif_rejet: Prisma.$ReasonActionPayload<ExtArgs> | null
       lignes: Prisma.$SalesQuoteLinePayload<ExtArgs>[]
+      converted_order: Prisma.$SalesOrderPayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -28739,6 +29300,7 @@ export namespace Prisma {
     fiche_tarif_generee<T extends SalesQuote$fiche_tarif_genereeArgs<ExtArgs> = {}>(args?: Subset<T, SalesQuote$fiche_tarif_genereeArgs<ExtArgs>>): Prisma__PriceListClient<$Result.GetResult<Prisma.$PriceListPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     motif_rejet<T extends SalesQuote$motif_rejetArgs<ExtArgs> = {}>(args?: Subset<T, SalesQuote$motif_rejetArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     lignes<T extends SalesQuote$lignesArgs<ExtArgs> = {}>(args?: Subset<T, SalesQuote$lignesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesQuoteLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    converted_order<T extends SalesQuote$converted_orderArgs<ExtArgs> = {}>(args?: Subset<T, SalesQuote$converted_orderArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -29303,6 +29865,25 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SalesQuoteLineScalarFieldEnum | SalesQuoteLineScalarFieldEnum[]
+  }
+
+  /**
+   * SalesQuote.converted_order
+   */
+  export type SalesQuote$converted_orderArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    where?: SalesOrderWhereInput
   }
 
   /**
@@ -30810,6 +31391,3227 @@ export namespace Prisma {
 
 
   /**
+   * Model SalesOrder
+   */
+
+  export type AggregateSalesOrder = {
+    _count: SalesOrderCountAggregateOutputType | null
+    _avg: SalesOrderAvgAggregateOutputType | null
+    _sum: SalesOrderSumAggregateOutputType | null
+    _min: SalesOrderMinAggregateOutputType | null
+    _max: SalesOrderMaxAggregateOutputType | null
+  }
+
+  export type SalesOrderAvgAggregateOutputType = {
+    depassement_encours_tnd: Decimal | null
+    total_brut_ht: Decimal | null
+    total_remise: Decimal | null
+    total_net_ht: Decimal | null
+    total_fodec: Decimal | null
+    total_base_tva: Decimal | null
+    total_tva: Decimal | null
+    total_tva_suspendue: Decimal | null
+    total_ttc: Decimal | null
+    version_lock: number | null
+  }
+
+  export type SalesOrderSumAggregateOutputType = {
+    depassement_encours_tnd: Decimal | null
+    total_brut_ht: Decimal | null
+    total_remise: Decimal | null
+    total_net_ht: Decimal | null
+    total_fodec: Decimal | null
+    total_base_tva: Decimal | null
+    total_tva: Decimal | null
+    total_tva_suspendue: Decimal | null
+    total_ttc: Decimal | null
+    version_lock: number | null
+  }
+
+  export type SalesOrderMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    numero_commande: string | null
+    devis_id: string | null
+    client_id: string | null
+    secteur_zone_id: string | null
+    date_commande: Date | null
+    date_livraison_prevue: Date | null
+    modalite_paiement_id: string | null
+    responsable_suivi_id: string | null
+    formule_penalite_id: string | null
+    statut: $Enums.OrderStatus | null
+    statut_avant_annulation: $Enums.OrderStatus | null
+    est_bloquee_encours: boolean | null
+    depassement_encours_tnd: Decimal | null
+    debloquee_par_user_id: string | null
+    debloquee_at: Date | null
+    motif_deblocage: string | null
+    motif_solde_annul_id: string | null
+    demandeur_annulation_id: string | null
+    valideur_annulation_id: string | null
+    commentaire_cycle: string | null
+    notes: string | null
+    total_brut_ht: Decimal | null
+    total_remise: Decimal | null
+    total_net_ht: Decimal | null
+    total_fodec: Decimal | null
+    total_base_tva: Decimal | null
+    total_tva: Decimal | null
+    total_tva_suspendue: Decimal | null
+    total_ttc: Decimal | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type SalesOrderMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    numero_commande: string | null
+    devis_id: string | null
+    client_id: string | null
+    secteur_zone_id: string | null
+    date_commande: Date | null
+    date_livraison_prevue: Date | null
+    modalite_paiement_id: string | null
+    responsable_suivi_id: string | null
+    formule_penalite_id: string | null
+    statut: $Enums.OrderStatus | null
+    statut_avant_annulation: $Enums.OrderStatus | null
+    est_bloquee_encours: boolean | null
+    depassement_encours_tnd: Decimal | null
+    debloquee_par_user_id: string | null
+    debloquee_at: Date | null
+    motif_deblocage: string | null
+    motif_solde_annul_id: string | null
+    demandeur_annulation_id: string | null
+    valideur_annulation_id: string | null
+    commentaire_cycle: string | null
+    notes: string | null
+    total_brut_ht: Decimal | null
+    total_remise: Decimal | null
+    total_net_ht: Decimal | null
+    total_fodec: Decimal | null
+    total_base_tva: Decimal | null
+    total_tva: Decimal | null
+    total_tva_suspendue: Decimal | null
+    total_ttc: Decimal | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type SalesOrderCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    numero_commande: number
+    devis_id: number
+    client_id: number
+    secteur_zone_id: number
+    date_commande: number
+    date_livraison_prevue: number
+    modalite_paiement_id: number
+    responsable_suivi_id: number
+    formule_penalite_id: number
+    statut: number
+    statut_avant_annulation: number
+    est_bloquee_encours: number
+    depassement_encours_tnd: number
+    debloquee_par_user_id: number
+    debloquee_at: number
+    motif_deblocage: number
+    motif_solde_annul_id: number
+    demandeur_annulation_id: number
+    valideur_annulation_id: number
+    commentaire_cycle: number
+    commandes_doublons_ids: number
+    notes: number
+    total_brut_ht: number
+    total_remise: number
+    total_net_ht: number
+    total_fodec: number
+    total_base_tva: number
+    total_tva: number
+    total_tva_suspendue: number
+    total_ttc: number
+    vat_breakdown_json: number
+    client_snapshot_json: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type SalesOrderAvgAggregateInputType = {
+    depassement_encours_tnd?: true
+    total_brut_ht?: true
+    total_remise?: true
+    total_net_ht?: true
+    total_fodec?: true
+    total_base_tva?: true
+    total_tva?: true
+    total_tva_suspendue?: true
+    total_ttc?: true
+    version_lock?: true
+  }
+
+  export type SalesOrderSumAggregateInputType = {
+    depassement_encours_tnd?: true
+    total_brut_ht?: true
+    total_remise?: true
+    total_net_ht?: true
+    total_fodec?: true
+    total_base_tva?: true
+    total_tva?: true
+    total_tva_suspendue?: true
+    total_ttc?: true
+    version_lock?: true
+  }
+
+  export type SalesOrderMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_commande?: true
+    devis_id?: true
+    client_id?: true
+    secteur_zone_id?: true
+    date_commande?: true
+    date_livraison_prevue?: true
+    modalite_paiement_id?: true
+    responsable_suivi_id?: true
+    formule_penalite_id?: true
+    statut?: true
+    statut_avant_annulation?: true
+    est_bloquee_encours?: true
+    depassement_encours_tnd?: true
+    debloquee_par_user_id?: true
+    debloquee_at?: true
+    motif_deblocage?: true
+    motif_solde_annul_id?: true
+    demandeur_annulation_id?: true
+    valideur_annulation_id?: true
+    commentaire_cycle?: true
+    notes?: true
+    total_brut_ht?: true
+    total_remise?: true
+    total_net_ht?: true
+    total_fodec?: true
+    total_base_tva?: true
+    total_tva?: true
+    total_tva_suspendue?: true
+    total_ttc?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type SalesOrderMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_commande?: true
+    devis_id?: true
+    client_id?: true
+    secteur_zone_id?: true
+    date_commande?: true
+    date_livraison_prevue?: true
+    modalite_paiement_id?: true
+    responsable_suivi_id?: true
+    formule_penalite_id?: true
+    statut?: true
+    statut_avant_annulation?: true
+    est_bloquee_encours?: true
+    depassement_encours_tnd?: true
+    debloquee_par_user_id?: true
+    debloquee_at?: true
+    motif_deblocage?: true
+    motif_solde_annul_id?: true
+    demandeur_annulation_id?: true
+    valideur_annulation_id?: true
+    commentaire_cycle?: true
+    notes?: true
+    total_brut_ht?: true
+    total_remise?: true
+    total_net_ht?: true
+    total_fodec?: true
+    total_base_tva?: true
+    total_tva?: true
+    total_tva_suspendue?: true
+    total_ttc?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type SalesOrderCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_commande?: true
+    devis_id?: true
+    client_id?: true
+    secteur_zone_id?: true
+    date_commande?: true
+    date_livraison_prevue?: true
+    modalite_paiement_id?: true
+    responsable_suivi_id?: true
+    formule_penalite_id?: true
+    statut?: true
+    statut_avant_annulation?: true
+    est_bloquee_encours?: true
+    depassement_encours_tnd?: true
+    debloquee_par_user_id?: true
+    debloquee_at?: true
+    motif_deblocage?: true
+    motif_solde_annul_id?: true
+    demandeur_annulation_id?: true
+    valideur_annulation_id?: true
+    commentaire_cycle?: true
+    commandes_doublons_ids?: true
+    notes?: true
+    total_brut_ht?: true
+    total_remise?: true
+    total_net_ht?: true
+    total_fodec?: true
+    total_base_tva?: true
+    total_tva?: true
+    total_tva_suspendue?: true
+    total_ttc?: true
+    vat_breakdown_json?: true
+    client_snapshot_json?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type SalesOrderAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesOrder to aggregate.
+     */
+    where?: SalesOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesOrders to fetch.
+     */
+    orderBy?: SalesOrderOrderByWithRelationInput | SalesOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SalesOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SalesOrders
+    **/
+    _count?: true | SalesOrderCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SalesOrderAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SalesOrderSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SalesOrderMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SalesOrderMaxAggregateInputType
+  }
+
+  export type GetSalesOrderAggregateType<T extends SalesOrderAggregateArgs> = {
+        [P in keyof T & keyof AggregateSalesOrder]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSalesOrder[P]>
+      : GetScalarType<T[P], AggregateSalesOrder[P]>
+  }
+
+
+
+
+  export type SalesOrderGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesOrderWhereInput
+    orderBy?: SalesOrderOrderByWithAggregationInput | SalesOrderOrderByWithAggregationInput[]
+    by: SalesOrderScalarFieldEnum[] | SalesOrderScalarFieldEnum
+    having?: SalesOrderScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SalesOrderCountAggregateInputType | true
+    _avg?: SalesOrderAvgAggregateInputType
+    _sum?: SalesOrderSumAggregateInputType
+    _min?: SalesOrderMinAggregateInputType
+    _max?: SalesOrderMaxAggregateInputType
+  }
+
+  export type SalesOrderGroupByOutputType = {
+    id: string
+    tenant_id: string
+    numero_commande: string
+    devis_id: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date
+    date_livraison_prevue: Date
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id: string | null
+    statut: $Enums.OrderStatus
+    statut_avant_annulation: $Enums.OrderStatus | null
+    est_bloquee_encours: boolean
+    depassement_encours_tnd: Decimal | null
+    debloquee_par_user_id: string | null
+    debloquee_at: Date | null
+    motif_deblocage: string | null
+    motif_solde_annul_id: string | null
+    demandeur_annulation_id: string | null
+    valideur_annulation_id: string | null
+    commentaire_cycle: string | null
+    commandes_doublons_ids: JsonValue
+    notes: string | null
+    total_brut_ht: Decimal
+    total_remise: Decimal
+    total_net_ht: Decimal
+    total_fodec: Decimal
+    total_base_tva: Decimal
+    total_tva: Decimal
+    total_tva_suspendue: Decimal
+    total_ttc: Decimal
+    vat_breakdown_json: JsonValue
+    client_snapshot_json: JsonValue
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: SalesOrderCountAggregateOutputType | null
+    _avg: SalesOrderAvgAggregateOutputType | null
+    _sum: SalesOrderSumAggregateOutputType | null
+    _min: SalesOrderMinAggregateOutputType | null
+    _max: SalesOrderMaxAggregateOutputType | null
+  }
+
+  type GetSalesOrderGroupByPayload<T extends SalesOrderGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SalesOrderGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SalesOrderGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SalesOrderGroupByOutputType[P]>
+            : GetScalarType<T[P], SalesOrderGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SalesOrderSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_commande?: boolean
+    devis_id?: boolean
+    client_id?: boolean
+    secteur_zone_id?: boolean
+    date_commande?: boolean
+    date_livraison_prevue?: boolean
+    modalite_paiement_id?: boolean
+    responsable_suivi_id?: boolean
+    formule_penalite_id?: boolean
+    statut?: boolean
+    statut_avant_annulation?: boolean
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: boolean
+    debloquee_par_user_id?: boolean
+    debloquee_at?: boolean
+    motif_deblocage?: boolean
+    motif_solde_annul_id?: boolean
+    demandeur_annulation_id?: boolean
+    valideur_annulation_id?: boolean
+    commentaire_cycle?: boolean
+    commandes_doublons_ids?: boolean
+    notes?: boolean
+    total_brut_ht?: boolean
+    total_remise?: boolean
+    total_net_ht?: boolean
+    total_fodec?: boolean
+    total_base_tva?: boolean
+    total_tva?: boolean
+    total_tva_suspendue?: boolean
+    total_ttc?: boolean
+    vat_breakdown_json?: boolean
+    client_snapshot_json?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    devis?: boolean | SalesOrder$devisArgs<ExtArgs>
+    client?: boolean | CustomerDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
+    formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
+    motif_solde_annul?: boolean | SalesOrder$motif_solde_annulArgs<ExtArgs>
+    lignes?: boolean | SalesOrder$lignesArgs<ExtArgs>
+    _count?: boolean | SalesOrderCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["salesOrder"]>
+
+  export type SalesOrderSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_commande?: boolean
+    devis_id?: boolean
+    client_id?: boolean
+    secteur_zone_id?: boolean
+    date_commande?: boolean
+    date_livraison_prevue?: boolean
+    modalite_paiement_id?: boolean
+    responsable_suivi_id?: boolean
+    formule_penalite_id?: boolean
+    statut?: boolean
+    statut_avant_annulation?: boolean
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: boolean
+    debloquee_par_user_id?: boolean
+    debloquee_at?: boolean
+    motif_deblocage?: boolean
+    motif_solde_annul_id?: boolean
+    demandeur_annulation_id?: boolean
+    valideur_annulation_id?: boolean
+    commentaire_cycle?: boolean
+    commandes_doublons_ids?: boolean
+    notes?: boolean
+    total_brut_ht?: boolean
+    total_remise?: boolean
+    total_net_ht?: boolean
+    total_fodec?: boolean
+    total_base_tva?: boolean
+    total_tva?: boolean
+    total_tva_suspendue?: boolean
+    total_ttc?: boolean
+    vat_breakdown_json?: boolean
+    client_snapshot_json?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    devis?: boolean | SalesOrder$devisArgs<ExtArgs>
+    client?: boolean | CustomerDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
+    formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
+    motif_solde_annul?: boolean | SalesOrder$motif_solde_annulArgs<ExtArgs>
+  }, ExtArgs["result"]["salesOrder"]>
+
+  export type SalesOrderSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_commande?: boolean
+    devis_id?: boolean
+    client_id?: boolean
+    secteur_zone_id?: boolean
+    date_commande?: boolean
+    date_livraison_prevue?: boolean
+    modalite_paiement_id?: boolean
+    responsable_suivi_id?: boolean
+    formule_penalite_id?: boolean
+    statut?: boolean
+    statut_avant_annulation?: boolean
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: boolean
+    debloquee_par_user_id?: boolean
+    debloquee_at?: boolean
+    motif_deblocage?: boolean
+    motif_solde_annul_id?: boolean
+    demandeur_annulation_id?: boolean
+    valideur_annulation_id?: boolean
+    commentaire_cycle?: boolean
+    commandes_doublons_ids?: boolean
+    notes?: boolean
+    total_brut_ht?: boolean
+    total_remise?: boolean
+    total_net_ht?: boolean
+    total_fodec?: boolean
+    total_base_tva?: boolean
+    total_tva?: boolean
+    total_tva_suspendue?: boolean
+    total_ttc?: boolean
+    vat_breakdown_json?: boolean
+    client_snapshot_json?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    devis?: boolean | SalesOrder$devisArgs<ExtArgs>
+    client?: boolean | CustomerDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
+    formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
+    motif_solde_annul?: boolean | SalesOrder$motif_solde_annulArgs<ExtArgs>
+  }, ExtArgs["result"]["salesOrder"]>
+
+  export type SalesOrderSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    numero_commande?: boolean
+    devis_id?: boolean
+    client_id?: boolean
+    secteur_zone_id?: boolean
+    date_commande?: boolean
+    date_livraison_prevue?: boolean
+    modalite_paiement_id?: boolean
+    responsable_suivi_id?: boolean
+    formule_penalite_id?: boolean
+    statut?: boolean
+    statut_avant_annulation?: boolean
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: boolean
+    debloquee_par_user_id?: boolean
+    debloquee_at?: boolean
+    motif_deblocage?: boolean
+    motif_solde_annul_id?: boolean
+    demandeur_annulation_id?: boolean
+    valideur_annulation_id?: boolean
+    commentaire_cycle?: boolean
+    commandes_doublons_ids?: boolean
+    notes?: boolean
+    total_brut_ht?: boolean
+    total_remise?: boolean
+    total_net_ht?: boolean
+    total_fodec?: boolean
+    total_base_tva?: boolean
+    total_tva?: boolean
+    total_tva_suspendue?: boolean
+    total_ttc?: boolean
+    vat_breakdown_json?: boolean
+    client_snapshot_json?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type SalesOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "numero_commande" | "devis_id" | "client_id" | "secteur_zone_id" | "date_commande" | "date_livraison_prevue" | "modalite_paiement_id" | "responsable_suivi_id" | "formule_penalite_id" | "statut" | "statut_avant_annulation" | "est_bloquee_encours" | "depassement_encours_tnd" | "debloquee_par_user_id" | "debloquee_at" | "motif_deblocage" | "motif_solde_annul_id" | "demandeur_annulation_id" | "valideur_annulation_id" | "commentaire_cycle" | "commandes_doublons_ids" | "notes" | "total_brut_ht" | "total_remise" | "total_net_ht" | "total_fodec" | "total_base_tva" | "total_tva" | "total_tva_suspendue" | "total_ttc" | "vat_breakdown_json" | "client_snapshot_json" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["salesOrder"]>
+  export type SalesOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    devis?: boolean | SalesOrder$devisArgs<ExtArgs>
+    client?: boolean | CustomerDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
+    formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
+    motif_solde_annul?: boolean | SalesOrder$motif_solde_annulArgs<ExtArgs>
+    lignes?: boolean | SalesOrder$lignesArgs<ExtArgs>
+    _count?: boolean | SalesOrderCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type SalesOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    devis?: boolean | SalesOrder$devisArgs<ExtArgs>
+    client?: boolean | CustomerDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
+    formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
+    motif_solde_annul?: boolean | SalesOrder$motif_solde_annulArgs<ExtArgs>
+  }
+  export type SalesOrderIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    devis?: boolean | SalesOrder$devisArgs<ExtArgs>
+    client?: boolean | CustomerDefaultArgs<ExtArgs>
+    secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
+    modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
+    formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
+    motif_solde_annul?: boolean | SalesOrder$motif_solde_annulArgs<ExtArgs>
+  }
+
+  export type $SalesOrderPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SalesOrder"
+    objects: {
+      devis: Prisma.$SalesQuotePayload<ExtArgs> | null
+      client: Prisma.$CustomerPayload<ExtArgs>
+      secteur_zone: Prisma.$SectorZonePayload<ExtArgs>
+      modalite_paiement: Prisma.$PaymentTermPayload<ExtArgs>
+      formule_penalite: Prisma.$PenaltyFormulaPayload<ExtArgs> | null
+      motif_solde_annul: Prisma.$ReasonActionPayload<ExtArgs> | null
+      lignes: Prisma.$SalesOrderLinePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      numero_commande: string
+      devis_id: string | null
+      client_id: string
+      secteur_zone_id: string
+      date_commande: Date
+      date_livraison_prevue: Date
+      modalite_paiement_id: string
+      responsable_suivi_id: string
+      formule_penalite_id: string | null
+      statut: $Enums.OrderStatus
+      statut_avant_annulation: $Enums.OrderStatus | null
+      est_bloquee_encours: boolean
+      depassement_encours_tnd: Prisma.Decimal | null
+      debloquee_par_user_id: string | null
+      debloquee_at: Date | null
+      motif_deblocage: string | null
+      motif_solde_annul_id: string | null
+      demandeur_annulation_id: string | null
+      valideur_annulation_id: string | null
+      commentaire_cycle: string | null
+      commandes_doublons_ids: Prisma.JsonValue
+      notes: string | null
+      total_brut_ht: Prisma.Decimal
+      total_remise: Prisma.Decimal
+      total_net_ht: Prisma.Decimal
+      total_fodec: Prisma.Decimal
+      total_base_tva: Prisma.Decimal
+      total_tva: Prisma.Decimal
+      total_tva_suspendue: Prisma.Decimal
+      total_ttc: Prisma.Decimal
+      vat_breakdown_json: Prisma.JsonValue
+      client_snapshot_json: Prisma.JsonValue
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["salesOrder"]>
+    composites: {}
+  }
+
+  type SalesOrderGetPayload<S extends boolean | null | undefined | SalesOrderDefaultArgs> = $Result.GetResult<Prisma.$SalesOrderPayload, S>
+
+  type SalesOrderCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SalesOrderFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SalesOrderCountAggregateInputType | true
+    }
+
+  export interface SalesOrderDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SalesOrder'], meta: { name: 'SalesOrder' } }
+    /**
+     * Find zero or one SalesOrder that matches the filter.
+     * @param {SalesOrderFindUniqueArgs} args - Arguments to find a SalesOrder
+     * @example
+     * // Get one SalesOrder
+     * const salesOrder = await prisma.salesOrder.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SalesOrderFindUniqueArgs>(args: SelectSubset<T, SalesOrderFindUniqueArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SalesOrder that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SalesOrderFindUniqueOrThrowArgs} args - Arguments to find a SalesOrder
+     * @example
+     * // Get one SalesOrder
+     * const salesOrder = await prisma.salesOrder.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SalesOrderFindUniqueOrThrowArgs>(args: SelectSubset<T, SalesOrderFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SalesOrder that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderFindFirstArgs} args - Arguments to find a SalesOrder
+     * @example
+     * // Get one SalesOrder
+     * const salesOrder = await prisma.salesOrder.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SalesOrderFindFirstArgs>(args?: SelectSubset<T, SalesOrderFindFirstArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SalesOrder that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderFindFirstOrThrowArgs} args - Arguments to find a SalesOrder
+     * @example
+     * // Get one SalesOrder
+     * const salesOrder = await prisma.salesOrder.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SalesOrderFindFirstOrThrowArgs>(args?: SelectSubset<T, SalesOrderFindFirstOrThrowArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SalesOrders that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SalesOrders
+     * const salesOrders = await prisma.salesOrder.findMany()
+     * 
+     * // Get first 10 SalesOrders
+     * const salesOrders = await prisma.salesOrder.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const salesOrderWithIdOnly = await prisma.salesOrder.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SalesOrderFindManyArgs>(args?: SelectSubset<T, SalesOrderFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SalesOrder.
+     * @param {SalesOrderCreateArgs} args - Arguments to create a SalesOrder.
+     * @example
+     * // Create one SalesOrder
+     * const SalesOrder = await prisma.salesOrder.create({
+     *   data: {
+     *     // ... data to create a SalesOrder
+     *   }
+     * })
+     * 
+     */
+    create<T extends SalesOrderCreateArgs>(args: SelectSubset<T, SalesOrderCreateArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SalesOrders.
+     * @param {SalesOrderCreateManyArgs} args - Arguments to create many SalesOrders.
+     * @example
+     * // Create many SalesOrders
+     * const salesOrder = await prisma.salesOrder.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SalesOrderCreateManyArgs>(args?: SelectSubset<T, SalesOrderCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SalesOrders and returns the data saved in the database.
+     * @param {SalesOrderCreateManyAndReturnArgs} args - Arguments to create many SalesOrders.
+     * @example
+     * // Create many SalesOrders
+     * const salesOrder = await prisma.salesOrder.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SalesOrders and only return the `id`
+     * const salesOrderWithIdOnly = await prisma.salesOrder.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SalesOrderCreateManyAndReturnArgs>(args?: SelectSubset<T, SalesOrderCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SalesOrder.
+     * @param {SalesOrderDeleteArgs} args - Arguments to delete one SalesOrder.
+     * @example
+     * // Delete one SalesOrder
+     * const SalesOrder = await prisma.salesOrder.delete({
+     *   where: {
+     *     // ... filter to delete one SalesOrder
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SalesOrderDeleteArgs>(args: SelectSubset<T, SalesOrderDeleteArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SalesOrder.
+     * @param {SalesOrderUpdateArgs} args - Arguments to update one SalesOrder.
+     * @example
+     * // Update one SalesOrder
+     * const salesOrder = await prisma.salesOrder.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SalesOrderUpdateArgs>(args: SelectSubset<T, SalesOrderUpdateArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SalesOrders.
+     * @param {SalesOrderDeleteManyArgs} args - Arguments to filter SalesOrders to delete.
+     * @example
+     * // Delete a few SalesOrders
+     * const { count } = await prisma.salesOrder.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SalesOrderDeleteManyArgs>(args?: SelectSubset<T, SalesOrderDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SalesOrders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SalesOrders
+     * const salesOrder = await prisma.salesOrder.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SalesOrderUpdateManyArgs>(args: SelectSubset<T, SalesOrderUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SalesOrders and returns the data updated in the database.
+     * @param {SalesOrderUpdateManyAndReturnArgs} args - Arguments to update many SalesOrders.
+     * @example
+     * // Update many SalesOrders
+     * const salesOrder = await prisma.salesOrder.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SalesOrders and only return the `id`
+     * const salesOrderWithIdOnly = await prisma.salesOrder.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SalesOrderUpdateManyAndReturnArgs>(args: SelectSubset<T, SalesOrderUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SalesOrder.
+     * @param {SalesOrderUpsertArgs} args - Arguments to update or create a SalesOrder.
+     * @example
+     * // Update or create a SalesOrder
+     * const salesOrder = await prisma.salesOrder.upsert({
+     *   create: {
+     *     // ... data to create a SalesOrder
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SalesOrder we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SalesOrderUpsertArgs>(args: SelectSubset<T, SalesOrderUpsertArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SalesOrders.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderCountArgs} args - Arguments to filter SalesOrders to count.
+     * @example
+     * // Count the number of SalesOrders
+     * const count = await prisma.salesOrder.count({
+     *   where: {
+     *     // ... the filter for the SalesOrders we want to count
+     *   }
+     * })
+    **/
+    count<T extends SalesOrderCountArgs>(
+      args?: Subset<T, SalesOrderCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SalesOrderCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SalesOrder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SalesOrderAggregateArgs>(args: Subset<T, SalesOrderAggregateArgs>): Prisma.PrismaPromise<GetSalesOrderAggregateType<T>>
+
+    /**
+     * Group by SalesOrder.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SalesOrderGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SalesOrderGroupByArgs['orderBy'] }
+        : { orderBy?: SalesOrderGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SalesOrderGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSalesOrderGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SalesOrder model
+   */
+  readonly fields: SalesOrderFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SalesOrder.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SalesOrderClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    devis<T extends SalesOrder$devisArgs<ExtArgs> = {}>(args?: Subset<T, SalesOrder$devisArgs<ExtArgs>>): Prisma__SalesQuoteClient<$Result.GetResult<Prisma.$SalesQuotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    client<T extends CustomerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerDefaultArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    secteur_zone<T extends SectorZoneDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SectorZoneDefaultArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    modalite_paiement<T extends PaymentTermDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTermDefaultArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    formule_penalite<T extends SalesOrder$formule_penaliteArgs<ExtArgs> = {}>(args?: Subset<T, SalesOrder$formule_penaliteArgs<ExtArgs>>): Prisma__PenaltyFormulaClient<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    motif_solde_annul<T extends SalesOrder$motif_solde_annulArgs<ExtArgs> = {}>(args?: Subset<T, SalesOrder$motif_solde_annulArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    lignes<T extends SalesOrder$lignesArgs<ExtArgs> = {}>(args?: Subset<T, SalesOrder$lignesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SalesOrder model
+   */
+  interface SalesOrderFieldRefs {
+    readonly id: FieldRef<"SalesOrder", 'String'>
+    readonly tenant_id: FieldRef<"SalesOrder", 'String'>
+    readonly numero_commande: FieldRef<"SalesOrder", 'String'>
+    readonly devis_id: FieldRef<"SalesOrder", 'String'>
+    readonly client_id: FieldRef<"SalesOrder", 'String'>
+    readonly secteur_zone_id: FieldRef<"SalesOrder", 'String'>
+    readonly date_commande: FieldRef<"SalesOrder", 'DateTime'>
+    readonly date_livraison_prevue: FieldRef<"SalesOrder", 'DateTime'>
+    readonly modalite_paiement_id: FieldRef<"SalesOrder", 'String'>
+    readonly responsable_suivi_id: FieldRef<"SalesOrder", 'String'>
+    readonly formule_penalite_id: FieldRef<"SalesOrder", 'String'>
+    readonly statut: FieldRef<"SalesOrder", 'OrderStatus'>
+    readonly statut_avant_annulation: FieldRef<"SalesOrder", 'OrderStatus'>
+    readonly est_bloquee_encours: FieldRef<"SalesOrder", 'Boolean'>
+    readonly depassement_encours_tnd: FieldRef<"SalesOrder", 'Decimal'>
+    readonly debloquee_par_user_id: FieldRef<"SalesOrder", 'String'>
+    readonly debloquee_at: FieldRef<"SalesOrder", 'DateTime'>
+    readonly motif_deblocage: FieldRef<"SalesOrder", 'String'>
+    readonly motif_solde_annul_id: FieldRef<"SalesOrder", 'String'>
+    readonly demandeur_annulation_id: FieldRef<"SalesOrder", 'String'>
+    readonly valideur_annulation_id: FieldRef<"SalesOrder", 'String'>
+    readonly commentaire_cycle: FieldRef<"SalesOrder", 'String'>
+    readonly commandes_doublons_ids: FieldRef<"SalesOrder", 'Json'>
+    readonly notes: FieldRef<"SalesOrder", 'String'>
+    readonly total_brut_ht: FieldRef<"SalesOrder", 'Decimal'>
+    readonly total_remise: FieldRef<"SalesOrder", 'Decimal'>
+    readonly total_net_ht: FieldRef<"SalesOrder", 'Decimal'>
+    readonly total_fodec: FieldRef<"SalesOrder", 'Decimal'>
+    readonly total_base_tva: FieldRef<"SalesOrder", 'Decimal'>
+    readonly total_tva: FieldRef<"SalesOrder", 'Decimal'>
+    readonly total_tva_suspendue: FieldRef<"SalesOrder", 'Decimal'>
+    readonly total_ttc: FieldRef<"SalesOrder", 'Decimal'>
+    readonly vat_breakdown_json: FieldRef<"SalesOrder", 'Json'>
+    readonly client_snapshot_json: FieldRef<"SalesOrder", 'Json'>
+    readonly created_at: FieldRef<"SalesOrder", 'DateTime'>
+    readonly created_by: FieldRef<"SalesOrder", 'String'>
+    readonly updated_at: FieldRef<"SalesOrder", 'DateTime'>
+    readonly updated_by: FieldRef<"SalesOrder", 'String'>
+    readonly version_lock: FieldRef<"SalesOrder", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SalesOrder findUnique
+   */
+  export type SalesOrderFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesOrder to fetch.
+     */
+    where: SalesOrderWhereUniqueInput
+  }
+
+  /**
+   * SalesOrder findUniqueOrThrow
+   */
+  export type SalesOrderFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesOrder to fetch.
+     */
+    where: SalesOrderWhereUniqueInput
+  }
+
+  /**
+   * SalesOrder findFirst
+   */
+  export type SalesOrderFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesOrder to fetch.
+     */
+    where?: SalesOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesOrders to fetch.
+     */
+    orderBy?: SalesOrderOrderByWithRelationInput | SalesOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesOrders.
+     */
+    cursor?: SalesOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesOrders.
+     */
+    distinct?: SalesOrderScalarFieldEnum | SalesOrderScalarFieldEnum[]
+  }
+
+  /**
+   * SalesOrder findFirstOrThrow
+   */
+  export type SalesOrderFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesOrder to fetch.
+     */
+    where?: SalesOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesOrders to fetch.
+     */
+    orderBy?: SalesOrderOrderByWithRelationInput | SalesOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesOrders.
+     */
+    cursor?: SalesOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesOrders.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesOrders.
+     */
+    distinct?: SalesOrderScalarFieldEnum | SalesOrderScalarFieldEnum[]
+  }
+
+  /**
+   * SalesOrder findMany
+   */
+  export type SalesOrderFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesOrders to fetch.
+     */
+    where?: SalesOrderWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesOrders to fetch.
+     */
+    orderBy?: SalesOrderOrderByWithRelationInput | SalesOrderOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SalesOrders.
+     */
+    cursor?: SalesOrderWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesOrders from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesOrders.
+     */
+    skip?: number
+    distinct?: SalesOrderScalarFieldEnum | SalesOrderScalarFieldEnum[]
+  }
+
+  /**
+   * SalesOrder create
+   */
+  export type SalesOrderCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SalesOrder.
+     */
+    data: XOR<SalesOrderCreateInput, SalesOrderUncheckedCreateInput>
+  }
+
+  /**
+   * SalesOrder createMany
+   */
+  export type SalesOrderCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SalesOrders.
+     */
+    data: SalesOrderCreateManyInput | SalesOrderCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SalesOrder createManyAndReturn
+   */
+  export type SalesOrderCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * The data used to create many SalesOrders.
+     */
+    data: SalesOrderCreateManyInput | SalesOrderCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SalesOrder update
+   */
+  export type SalesOrderUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SalesOrder.
+     */
+    data: XOR<SalesOrderUpdateInput, SalesOrderUncheckedUpdateInput>
+    /**
+     * Choose, which SalesOrder to update.
+     */
+    where: SalesOrderWhereUniqueInput
+  }
+
+  /**
+   * SalesOrder updateMany
+   */
+  export type SalesOrderUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SalesOrders.
+     */
+    data: XOR<SalesOrderUpdateManyMutationInput, SalesOrderUncheckedUpdateManyInput>
+    /**
+     * Filter which SalesOrders to update
+     */
+    where?: SalesOrderWhereInput
+    /**
+     * Limit how many SalesOrders to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SalesOrder updateManyAndReturn
+   */
+  export type SalesOrderUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * The data used to update SalesOrders.
+     */
+    data: XOR<SalesOrderUpdateManyMutationInput, SalesOrderUncheckedUpdateManyInput>
+    /**
+     * Filter which SalesOrders to update
+     */
+    where?: SalesOrderWhereInput
+    /**
+     * Limit how many SalesOrders to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SalesOrder upsert
+   */
+  export type SalesOrderUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SalesOrder to update in case it exists.
+     */
+    where: SalesOrderWhereUniqueInput
+    /**
+     * In case the SalesOrder found by the `where` argument doesn't exist, create a new SalesOrder with this data.
+     */
+    create: XOR<SalesOrderCreateInput, SalesOrderUncheckedCreateInput>
+    /**
+     * In case the SalesOrder was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SalesOrderUpdateInput, SalesOrderUncheckedUpdateInput>
+  }
+
+  /**
+   * SalesOrder delete
+   */
+  export type SalesOrderDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    /**
+     * Filter which SalesOrder to delete.
+     */
+    where: SalesOrderWhereUniqueInput
+  }
+
+  /**
+   * SalesOrder deleteMany
+   */
+  export type SalesOrderDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesOrders to delete
+     */
+    where?: SalesOrderWhereInput
+    /**
+     * Limit how many SalesOrders to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SalesOrder.devis
+   */
+  export type SalesOrder$devisArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesQuote
+     */
+    select?: SalesQuoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesQuote
+     */
+    omit?: SalesQuoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesQuoteInclude<ExtArgs> | null
+    where?: SalesQuoteWhereInput
+  }
+
+  /**
+   * SalesOrder.formule_penalite
+   */
+  export type SalesOrder$formule_penaliteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PenaltyFormula
+     */
+    select?: PenaltyFormulaSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PenaltyFormula
+     */
+    omit?: PenaltyFormulaOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PenaltyFormulaInclude<ExtArgs> | null
+    where?: PenaltyFormulaWhereInput
+  }
+
+  /**
+   * SalesOrder.motif_solde_annul
+   */
+  export type SalesOrder$motif_solde_annulArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ReasonAction
+     */
+    select?: ReasonActionSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ReasonAction
+     */
+    omit?: ReasonActionOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ReasonActionInclude<ExtArgs> | null
+    where?: ReasonActionWhereInput
+  }
+
+  /**
+   * SalesOrder.lignes
+   */
+  export type SalesOrder$lignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    where?: SalesOrderLineWhereInput
+    orderBy?: SalesOrderLineOrderByWithRelationInput | SalesOrderLineOrderByWithRelationInput[]
+    cursor?: SalesOrderLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesOrderLineScalarFieldEnum | SalesOrderLineScalarFieldEnum[]
+  }
+
+  /**
+   * SalesOrder without action
+   */
+  export type SalesOrderDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model SalesOrderLine
+   */
+
+  export type AggregateSalesOrderLine = {
+    _count: SalesOrderLineCountAggregateOutputType | null
+    _avg: SalesOrderLineAvgAggregateOutputType | null
+    _sum: SalesOrderLineSumAggregateOutputType | null
+    _min: SalesOrderLineMinAggregateOutputType | null
+    _max: SalesOrderLineMaxAggregateOutputType | null
+  }
+
+  export type SalesOrderLineAvgAggregateOutputType = {
+    ordre: number | null
+    qte_commandee: Decimal | null
+    qte_livree: Decimal | null
+    qte_facturee: Decimal | null
+    qte_soldee: Decimal | null
+    prix_unitaire_ht: Decimal | null
+    taux_remise_pct: Decimal | null
+    remise_fixe_tnd: Decimal | null
+    taux_tva_theorique: Decimal | null
+    taux_tva_effectif: Decimal | null
+    brut_ht: Decimal | null
+    montant_remise: Decimal | null
+    net_ht: Decimal | null
+    montant_fodec: Decimal | null
+    base_tva: Decimal | null
+    montant_tva: Decimal | null
+    montant_ttc: Decimal | null
+  }
+
+  export type SalesOrderLineSumAggregateOutputType = {
+    ordre: number | null
+    qte_commandee: Decimal | null
+    qte_livree: Decimal | null
+    qte_facturee: Decimal | null
+    qte_soldee: Decimal | null
+    prix_unitaire_ht: Decimal | null
+    taux_remise_pct: Decimal | null
+    remise_fixe_tnd: Decimal | null
+    taux_tva_theorique: Decimal | null
+    taux_tva_effectif: Decimal | null
+    brut_ht: Decimal | null
+    montant_remise: Decimal | null
+    net_ht: Decimal | null
+    montant_fodec: Decimal | null
+    base_tva: Decimal | null
+    montant_tva: Decimal | null
+    montant_ttc: Decimal | null
+  }
+
+  export type SalesOrderLineMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    commande_id: string | null
+    ordre: number | null
+    article_id: string | null
+    code_article_snapshot: string | null
+    designation_snapshot_fr: string | null
+    designation_snapshot_ar: string | null
+    designation_complementaire: string | null
+    unite_code_snapshot: string | null
+    qte_commandee: Decimal | null
+    qte_livree: Decimal | null
+    qte_facturee: Decimal | null
+    qte_soldee: Decimal | null
+    prix_unitaire_ht: Decimal | null
+    tarif_source: $Enums.TariffSource | null
+    tarif_source_id: string | null
+    discount_type: $Enums.LineDiscountType | null
+    taux_remise_pct: Decimal | null
+    remise_fixe_tnd: Decimal | null
+    remise_depasse_plafond: boolean | null
+    soumis_fodec: boolean | null
+    tva_id: string | null
+    tva_code_snapshot: string | null
+    taux_tva_theorique: Decimal | null
+    taux_tva_effectif: Decimal | null
+    brut_ht: Decimal | null
+    montant_remise: Decimal | null
+    net_ht: Decimal | null
+    montant_fodec: Decimal | null
+    base_tva: Decimal | null
+    montant_tva: Decimal | null
+    montant_ttc: Decimal | null
+  }
+
+  export type SalesOrderLineMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    commande_id: string | null
+    ordre: number | null
+    article_id: string | null
+    code_article_snapshot: string | null
+    designation_snapshot_fr: string | null
+    designation_snapshot_ar: string | null
+    designation_complementaire: string | null
+    unite_code_snapshot: string | null
+    qte_commandee: Decimal | null
+    qte_livree: Decimal | null
+    qte_facturee: Decimal | null
+    qte_soldee: Decimal | null
+    prix_unitaire_ht: Decimal | null
+    tarif_source: $Enums.TariffSource | null
+    tarif_source_id: string | null
+    discount_type: $Enums.LineDiscountType | null
+    taux_remise_pct: Decimal | null
+    remise_fixe_tnd: Decimal | null
+    remise_depasse_plafond: boolean | null
+    soumis_fodec: boolean | null
+    tva_id: string | null
+    tva_code_snapshot: string | null
+    taux_tva_theorique: Decimal | null
+    taux_tva_effectif: Decimal | null
+    brut_ht: Decimal | null
+    montant_remise: Decimal | null
+    net_ht: Decimal | null
+    montant_fodec: Decimal | null
+    base_tva: Decimal | null
+    montant_tva: Decimal | null
+    montant_ttc: Decimal | null
+  }
+
+  export type SalesOrderLineCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    commande_id: number
+    ordre: number
+    article_id: number
+    code_article_snapshot: number
+    designation_snapshot_fr: number
+    designation_snapshot_ar: number
+    designation_complementaire: number
+    unite_code_snapshot: number
+    qte_commandee: number
+    qte_livree: number
+    qte_facturee: number
+    qte_soldee: number
+    prix_unitaire_ht: number
+    tarif_source: number
+    tarif_source_id: number
+    discount_type: number
+    taux_remise_pct: number
+    remise_fixe_tnd: number
+    remise_depasse_plafond: number
+    soumis_fodec: number
+    tva_id: number
+    tva_code_snapshot: number
+    taux_tva_theorique: number
+    taux_tva_effectif: number
+    brut_ht: number
+    montant_remise: number
+    net_ht: number
+    montant_fodec: number
+    base_tva: number
+    montant_tva: number
+    montant_ttc: number
+    _all: number
+  }
+
+
+  export type SalesOrderLineAvgAggregateInputType = {
+    ordre?: true
+    qte_commandee?: true
+    qte_livree?: true
+    qte_facturee?: true
+    qte_soldee?: true
+    prix_unitaire_ht?: true
+    taux_remise_pct?: true
+    remise_fixe_tnd?: true
+    taux_tva_theorique?: true
+    taux_tva_effectif?: true
+    brut_ht?: true
+    montant_remise?: true
+    net_ht?: true
+    montant_fodec?: true
+    base_tva?: true
+    montant_tva?: true
+    montant_ttc?: true
+  }
+
+  export type SalesOrderLineSumAggregateInputType = {
+    ordre?: true
+    qte_commandee?: true
+    qte_livree?: true
+    qte_facturee?: true
+    qte_soldee?: true
+    prix_unitaire_ht?: true
+    taux_remise_pct?: true
+    remise_fixe_tnd?: true
+    taux_tva_theorique?: true
+    taux_tva_effectif?: true
+    brut_ht?: true
+    montant_remise?: true
+    net_ht?: true
+    montant_fodec?: true
+    base_tva?: true
+    montant_tva?: true
+    montant_ttc?: true
+  }
+
+  export type SalesOrderLineMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    commande_id?: true
+    ordre?: true
+    article_id?: true
+    code_article_snapshot?: true
+    designation_snapshot_fr?: true
+    designation_snapshot_ar?: true
+    designation_complementaire?: true
+    unite_code_snapshot?: true
+    qte_commandee?: true
+    qte_livree?: true
+    qte_facturee?: true
+    qte_soldee?: true
+    prix_unitaire_ht?: true
+    tarif_source?: true
+    tarif_source_id?: true
+    discount_type?: true
+    taux_remise_pct?: true
+    remise_fixe_tnd?: true
+    remise_depasse_plafond?: true
+    soumis_fodec?: true
+    tva_id?: true
+    tva_code_snapshot?: true
+    taux_tva_theorique?: true
+    taux_tva_effectif?: true
+    brut_ht?: true
+    montant_remise?: true
+    net_ht?: true
+    montant_fodec?: true
+    base_tva?: true
+    montant_tva?: true
+    montant_ttc?: true
+  }
+
+  export type SalesOrderLineMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    commande_id?: true
+    ordre?: true
+    article_id?: true
+    code_article_snapshot?: true
+    designation_snapshot_fr?: true
+    designation_snapshot_ar?: true
+    designation_complementaire?: true
+    unite_code_snapshot?: true
+    qte_commandee?: true
+    qte_livree?: true
+    qte_facturee?: true
+    qte_soldee?: true
+    prix_unitaire_ht?: true
+    tarif_source?: true
+    tarif_source_id?: true
+    discount_type?: true
+    taux_remise_pct?: true
+    remise_fixe_tnd?: true
+    remise_depasse_plafond?: true
+    soumis_fodec?: true
+    tva_id?: true
+    tva_code_snapshot?: true
+    taux_tva_theorique?: true
+    taux_tva_effectif?: true
+    brut_ht?: true
+    montant_remise?: true
+    net_ht?: true
+    montant_fodec?: true
+    base_tva?: true
+    montant_tva?: true
+    montant_ttc?: true
+  }
+
+  export type SalesOrderLineCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    commande_id?: true
+    ordre?: true
+    article_id?: true
+    code_article_snapshot?: true
+    designation_snapshot_fr?: true
+    designation_snapshot_ar?: true
+    designation_complementaire?: true
+    unite_code_snapshot?: true
+    qte_commandee?: true
+    qte_livree?: true
+    qte_facturee?: true
+    qte_soldee?: true
+    prix_unitaire_ht?: true
+    tarif_source?: true
+    tarif_source_id?: true
+    discount_type?: true
+    taux_remise_pct?: true
+    remise_fixe_tnd?: true
+    remise_depasse_plafond?: true
+    soumis_fodec?: true
+    tva_id?: true
+    tva_code_snapshot?: true
+    taux_tva_theorique?: true
+    taux_tva_effectif?: true
+    brut_ht?: true
+    montant_remise?: true
+    net_ht?: true
+    montant_fodec?: true
+    base_tva?: true
+    montant_tva?: true
+    montant_ttc?: true
+    _all?: true
+  }
+
+  export type SalesOrderLineAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesOrderLine to aggregate.
+     */
+    where?: SalesOrderLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesOrderLines to fetch.
+     */
+    orderBy?: SalesOrderLineOrderByWithRelationInput | SalesOrderLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SalesOrderLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesOrderLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesOrderLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned SalesOrderLines
+    **/
+    _count?: true | SalesOrderLineCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SalesOrderLineAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SalesOrderLineSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SalesOrderLineMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SalesOrderLineMaxAggregateInputType
+  }
+
+  export type GetSalesOrderLineAggregateType<T extends SalesOrderLineAggregateArgs> = {
+        [P in keyof T & keyof AggregateSalesOrderLine]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSalesOrderLine[P]>
+      : GetScalarType<T[P], AggregateSalesOrderLine[P]>
+  }
+
+
+
+
+  export type SalesOrderLineGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesOrderLineWhereInput
+    orderBy?: SalesOrderLineOrderByWithAggregationInput | SalesOrderLineOrderByWithAggregationInput[]
+    by: SalesOrderLineScalarFieldEnum[] | SalesOrderLineScalarFieldEnum
+    having?: SalesOrderLineScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SalesOrderLineCountAggregateInputType | true
+    _avg?: SalesOrderLineAvgAggregateInputType
+    _sum?: SalesOrderLineSumAggregateInputType
+    _min?: SalesOrderLineMinAggregateInputType
+    _max?: SalesOrderLineMaxAggregateInputType
+  }
+
+  export type SalesOrderLineGroupByOutputType = {
+    id: string
+    tenant_id: string
+    commande_id: string
+    ordre: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar: string | null
+    designation_complementaire: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal
+    qte_livree: Decimal
+    qte_facturee: Decimal
+    qte_soldee: Decimal
+    prix_unitaire_ht: Decimal
+    tarif_source: $Enums.TariffSource
+    tarif_source_id: string | null
+    discount_type: $Enums.LineDiscountType
+    taux_remise_pct: Decimal
+    remise_fixe_tnd: Decimal
+    remise_depasse_plafond: boolean
+    soumis_fodec: boolean
+    tva_id: string
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal
+    taux_tva_effectif: Decimal
+    brut_ht: Decimal
+    montant_remise: Decimal
+    net_ht: Decimal
+    montant_fodec: Decimal
+    base_tva: Decimal
+    montant_tva: Decimal
+    montant_ttc: Decimal
+    _count: SalesOrderLineCountAggregateOutputType | null
+    _avg: SalesOrderLineAvgAggregateOutputType | null
+    _sum: SalesOrderLineSumAggregateOutputType | null
+    _min: SalesOrderLineMinAggregateOutputType | null
+    _max: SalesOrderLineMaxAggregateOutputType | null
+  }
+
+  type GetSalesOrderLineGroupByPayload<T extends SalesOrderLineGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SalesOrderLineGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SalesOrderLineGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SalesOrderLineGroupByOutputType[P]>
+            : GetScalarType<T[P], SalesOrderLineGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SalesOrderLineSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    commande_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    designation_complementaire?: boolean
+    unite_code_snapshot?: boolean
+    qte_commandee?: boolean
+    qte_livree?: boolean
+    qte_facturee?: boolean
+    qte_soldee?: boolean
+    prix_unitaire_ht?: boolean
+    tarif_source?: boolean
+    tarif_source_id?: boolean
+    discount_type?: boolean
+    taux_remise_pct?: boolean
+    remise_fixe_tnd?: boolean
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_id?: boolean
+    tva_code_snapshot?: boolean
+    taux_tva_theorique?: boolean
+    taux_tva_effectif?: boolean
+    brut_ht?: boolean
+    montant_remise?: boolean
+    net_ht?: boolean
+    montant_fodec?: boolean
+    base_tva?: boolean
+    montant_tva?: boolean
+    montant_ttc?: boolean
+    commande?: boolean | SalesOrderDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["salesOrderLine"]>
+
+  export type SalesOrderLineSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    commande_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    designation_complementaire?: boolean
+    unite_code_snapshot?: boolean
+    qte_commandee?: boolean
+    qte_livree?: boolean
+    qte_facturee?: boolean
+    qte_soldee?: boolean
+    prix_unitaire_ht?: boolean
+    tarif_source?: boolean
+    tarif_source_id?: boolean
+    discount_type?: boolean
+    taux_remise_pct?: boolean
+    remise_fixe_tnd?: boolean
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_id?: boolean
+    tva_code_snapshot?: boolean
+    taux_tva_theorique?: boolean
+    taux_tva_effectif?: boolean
+    brut_ht?: boolean
+    montant_remise?: boolean
+    net_ht?: boolean
+    montant_fodec?: boolean
+    base_tva?: boolean
+    montant_tva?: boolean
+    montant_ttc?: boolean
+    commande?: boolean | SalesOrderDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["salesOrderLine"]>
+
+  export type SalesOrderLineSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    commande_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    designation_complementaire?: boolean
+    unite_code_snapshot?: boolean
+    qte_commandee?: boolean
+    qte_livree?: boolean
+    qte_facturee?: boolean
+    qte_soldee?: boolean
+    prix_unitaire_ht?: boolean
+    tarif_source?: boolean
+    tarif_source_id?: boolean
+    discount_type?: boolean
+    taux_remise_pct?: boolean
+    remise_fixe_tnd?: boolean
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_id?: boolean
+    tva_code_snapshot?: boolean
+    taux_tva_theorique?: boolean
+    taux_tva_effectif?: boolean
+    brut_ht?: boolean
+    montant_remise?: boolean
+    net_ht?: boolean
+    montant_fodec?: boolean
+    base_tva?: boolean
+    montant_tva?: boolean
+    montant_ttc?: boolean
+    commande?: boolean | SalesOrderDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["salesOrderLine"]>
+
+  export type SalesOrderLineSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    commande_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    designation_complementaire?: boolean
+    unite_code_snapshot?: boolean
+    qte_commandee?: boolean
+    qte_livree?: boolean
+    qte_facturee?: boolean
+    qte_soldee?: boolean
+    prix_unitaire_ht?: boolean
+    tarif_source?: boolean
+    tarif_source_id?: boolean
+    discount_type?: boolean
+    taux_remise_pct?: boolean
+    remise_fixe_tnd?: boolean
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_id?: boolean
+    tva_code_snapshot?: boolean
+    taux_tva_theorique?: boolean
+    taux_tva_effectif?: boolean
+    brut_ht?: boolean
+    montant_remise?: boolean
+    net_ht?: boolean
+    montant_fodec?: boolean
+    base_tva?: boolean
+    montant_tva?: boolean
+    montant_ttc?: boolean
+  }
+
+  export type SalesOrderLineOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "commande_id" | "ordre" | "article_id" | "code_article_snapshot" | "designation_snapshot_fr" | "designation_snapshot_ar" | "designation_complementaire" | "unite_code_snapshot" | "qte_commandee" | "qte_livree" | "qte_facturee" | "qte_soldee" | "prix_unitaire_ht" | "tarif_source" | "tarif_source_id" | "discount_type" | "taux_remise_pct" | "remise_fixe_tnd" | "remise_depasse_plafond" | "soumis_fodec" | "tva_id" | "tva_code_snapshot" | "taux_tva_theorique" | "taux_tva_effectif" | "brut_ht" | "montant_remise" | "net_ht" | "montant_fodec" | "base_tva" | "montant_tva" | "montant_ttc", ExtArgs["result"]["salesOrderLine"]>
+  export type SalesOrderLineInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    commande?: boolean | SalesOrderDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }
+  export type SalesOrderLineIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    commande?: boolean | SalesOrderDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }
+  export type SalesOrderLineIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    commande?: boolean | SalesOrderDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    tva?: boolean | VatRateDefaultArgs<ExtArgs>
+  }
+
+  export type $SalesOrderLinePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "SalesOrderLine"
+    objects: {
+      commande: Prisma.$SalesOrderPayload<ExtArgs>
+      article: Prisma.$ArticleServicePayload<ExtArgs>
+      tva: Prisma.$VatRatePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      commande_id: string
+      ordre: number
+      article_id: string
+      code_article_snapshot: string
+      designation_snapshot_fr: string
+      designation_snapshot_ar: string | null
+      designation_complementaire: string | null
+      unite_code_snapshot: string
+      qte_commandee: Prisma.Decimal
+      qte_livree: Prisma.Decimal
+      qte_facturee: Prisma.Decimal
+      qte_soldee: Prisma.Decimal
+      prix_unitaire_ht: Prisma.Decimal
+      tarif_source: $Enums.TariffSource
+      tarif_source_id: string | null
+      discount_type: $Enums.LineDiscountType
+      taux_remise_pct: Prisma.Decimal
+      remise_fixe_tnd: Prisma.Decimal
+      remise_depasse_plafond: boolean
+      soumis_fodec: boolean
+      tva_id: string
+      tva_code_snapshot: string
+      taux_tva_theorique: Prisma.Decimal
+      taux_tva_effectif: Prisma.Decimal
+      brut_ht: Prisma.Decimal
+      montant_remise: Prisma.Decimal
+      net_ht: Prisma.Decimal
+      montant_fodec: Prisma.Decimal
+      base_tva: Prisma.Decimal
+      montant_tva: Prisma.Decimal
+      montant_ttc: Prisma.Decimal
+    }, ExtArgs["result"]["salesOrderLine"]>
+    composites: {}
+  }
+
+  type SalesOrderLineGetPayload<S extends boolean | null | undefined | SalesOrderLineDefaultArgs> = $Result.GetResult<Prisma.$SalesOrderLinePayload, S>
+
+  type SalesOrderLineCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SalesOrderLineFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SalesOrderLineCountAggregateInputType | true
+    }
+
+  export interface SalesOrderLineDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['SalesOrderLine'], meta: { name: 'SalesOrderLine' } }
+    /**
+     * Find zero or one SalesOrderLine that matches the filter.
+     * @param {SalesOrderLineFindUniqueArgs} args - Arguments to find a SalesOrderLine
+     * @example
+     * // Get one SalesOrderLine
+     * const salesOrderLine = await prisma.salesOrderLine.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SalesOrderLineFindUniqueArgs>(args: SelectSubset<T, SalesOrderLineFindUniqueArgs<ExtArgs>>): Prisma__SalesOrderLineClient<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one SalesOrderLine that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SalesOrderLineFindUniqueOrThrowArgs} args - Arguments to find a SalesOrderLine
+     * @example
+     * // Get one SalesOrderLine
+     * const salesOrderLine = await prisma.salesOrderLine.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SalesOrderLineFindUniqueOrThrowArgs>(args: SelectSubset<T, SalesOrderLineFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SalesOrderLineClient<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SalesOrderLine that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderLineFindFirstArgs} args - Arguments to find a SalesOrderLine
+     * @example
+     * // Get one SalesOrderLine
+     * const salesOrderLine = await prisma.salesOrderLine.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SalesOrderLineFindFirstArgs>(args?: SelectSubset<T, SalesOrderLineFindFirstArgs<ExtArgs>>): Prisma__SalesOrderLineClient<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first SalesOrderLine that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderLineFindFirstOrThrowArgs} args - Arguments to find a SalesOrderLine
+     * @example
+     * // Get one SalesOrderLine
+     * const salesOrderLine = await prisma.salesOrderLine.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SalesOrderLineFindFirstOrThrowArgs>(args?: SelectSubset<T, SalesOrderLineFindFirstOrThrowArgs<ExtArgs>>): Prisma__SalesOrderLineClient<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more SalesOrderLines that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderLineFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all SalesOrderLines
+     * const salesOrderLines = await prisma.salesOrderLine.findMany()
+     * 
+     * // Get first 10 SalesOrderLines
+     * const salesOrderLines = await prisma.salesOrderLine.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const salesOrderLineWithIdOnly = await prisma.salesOrderLine.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SalesOrderLineFindManyArgs>(args?: SelectSubset<T, SalesOrderLineFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a SalesOrderLine.
+     * @param {SalesOrderLineCreateArgs} args - Arguments to create a SalesOrderLine.
+     * @example
+     * // Create one SalesOrderLine
+     * const SalesOrderLine = await prisma.salesOrderLine.create({
+     *   data: {
+     *     // ... data to create a SalesOrderLine
+     *   }
+     * })
+     * 
+     */
+    create<T extends SalesOrderLineCreateArgs>(args: SelectSubset<T, SalesOrderLineCreateArgs<ExtArgs>>): Prisma__SalesOrderLineClient<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many SalesOrderLines.
+     * @param {SalesOrderLineCreateManyArgs} args - Arguments to create many SalesOrderLines.
+     * @example
+     * // Create many SalesOrderLines
+     * const salesOrderLine = await prisma.salesOrderLine.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SalesOrderLineCreateManyArgs>(args?: SelectSubset<T, SalesOrderLineCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many SalesOrderLines and returns the data saved in the database.
+     * @param {SalesOrderLineCreateManyAndReturnArgs} args - Arguments to create many SalesOrderLines.
+     * @example
+     * // Create many SalesOrderLines
+     * const salesOrderLine = await prisma.salesOrderLine.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many SalesOrderLines and only return the `id`
+     * const salesOrderLineWithIdOnly = await prisma.salesOrderLine.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SalesOrderLineCreateManyAndReturnArgs>(args?: SelectSubset<T, SalesOrderLineCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a SalesOrderLine.
+     * @param {SalesOrderLineDeleteArgs} args - Arguments to delete one SalesOrderLine.
+     * @example
+     * // Delete one SalesOrderLine
+     * const SalesOrderLine = await prisma.salesOrderLine.delete({
+     *   where: {
+     *     // ... filter to delete one SalesOrderLine
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SalesOrderLineDeleteArgs>(args: SelectSubset<T, SalesOrderLineDeleteArgs<ExtArgs>>): Prisma__SalesOrderLineClient<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one SalesOrderLine.
+     * @param {SalesOrderLineUpdateArgs} args - Arguments to update one SalesOrderLine.
+     * @example
+     * // Update one SalesOrderLine
+     * const salesOrderLine = await prisma.salesOrderLine.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SalesOrderLineUpdateArgs>(args: SelectSubset<T, SalesOrderLineUpdateArgs<ExtArgs>>): Prisma__SalesOrderLineClient<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more SalesOrderLines.
+     * @param {SalesOrderLineDeleteManyArgs} args - Arguments to filter SalesOrderLines to delete.
+     * @example
+     * // Delete a few SalesOrderLines
+     * const { count } = await prisma.salesOrderLine.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SalesOrderLineDeleteManyArgs>(args?: SelectSubset<T, SalesOrderLineDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SalesOrderLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderLineUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many SalesOrderLines
+     * const salesOrderLine = await prisma.salesOrderLine.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SalesOrderLineUpdateManyArgs>(args: SelectSubset<T, SalesOrderLineUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more SalesOrderLines and returns the data updated in the database.
+     * @param {SalesOrderLineUpdateManyAndReturnArgs} args - Arguments to update many SalesOrderLines.
+     * @example
+     * // Update many SalesOrderLines
+     * const salesOrderLine = await prisma.salesOrderLine.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more SalesOrderLines and only return the `id`
+     * const salesOrderLineWithIdOnly = await prisma.salesOrderLine.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SalesOrderLineUpdateManyAndReturnArgs>(args: SelectSubset<T, SalesOrderLineUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one SalesOrderLine.
+     * @param {SalesOrderLineUpsertArgs} args - Arguments to update or create a SalesOrderLine.
+     * @example
+     * // Update or create a SalesOrderLine
+     * const salesOrderLine = await prisma.salesOrderLine.upsert({
+     *   create: {
+     *     // ... data to create a SalesOrderLine
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the SalesOrderLine we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SalesOrderLineUpsertArgs>(args: SelectSubset<T, SalesOrderLineUpsertArgs<ExtArgs>>): Prisma__SalesOrderLineClient<$Result.GetResult<Prisma.$SalesOrderLinePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of SalesOrderLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderLineCountArgs} args - Arguments to filter SalesOrderLines to count.
+     * @example
+     * // Count the number of SalesOrderLines
+     * const count = await prisma.salesOrderLine.count({
+     *   where: {
+     *     // ... the filter for the SalesOrderLines we want to count
+     *   }
+     * })
+    **/
+    count<T extends SalesOrderLineCountArgs>(
+      args?: Subset<T, SalesOrderLineCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SalesOrderLineCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a SalesOrderLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderLineAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SalesOrderLineAggregateArgs>(args: Subset<T, SalesOrderLineAggregateArgs>): Prisma.PrismaPromise<GetSalesOrderLineAggregateType<T>>
+
+    /**
+     * Group by SalesOrderLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SalesOrderLineGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SalesOrderLineGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SalesOrderLineGroupByArgs['orderBy'] }
+        : { orderBy?: SalesOrderLineGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SalesOrderLineGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSalesOrderLineGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the SalesOrderLine model
+   */
+  readonly fields: SalesOrderLineFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for SalesOrderLine.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SalesOrderLineClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    commande<T extends SalesOrderDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SalesOrderDefaultArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    article<T extends ArticleServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleServiceDefaultArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    tva<T extends VatRateDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VatRateDefaultArgs<ExtArgs>>): Prisma__VatRateClient<$Result.GetResult<Prisma.$VatRatePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the SalesOrderLine model
+   */
+  interface SalesOrderLineFieldRefs {
+    readonly id: FieldRef<"SalesOrderLine", 'String'>
+    readonly tenant_id: FieldRef<"SalesOrderLine", 'String'>
+    readonly commande_id: FieldRef<"SalesOrderLine", 'String'>
+    readonly ordre: FieldRef<"SalesOrderLine", 'Int'>
+    readonly article_id: FieldRef<"SalesOrderLine", 'String'>
+    readonly code_article_snapshot: FieldRef<"SalesOrderLine", 'String'>
+    readonly designation_snapshot_fr: FieldRef<"SalesOrderLine", 'String'>
+    readonly designation_snapshot_ar: FieldRef<"SalesOrderLine", 'String'>
+    readonly designation_complementaire: FieldRef<"SalesOrderLine", 'String'>
+    readonly unite_code_snapshot: FieldRef<"SalesOrderLine", 'String'>
+    readonly qte_commandee: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly qte_livree: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly qte_facturee: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly qte_soldee: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly prix_unitaire_ht: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly tarif_source: FieldRef<"SalesOrderLine", 'TariffSource'>
+    readonly tarif_source_id: FieldRef<"SalesOrderLine", 'String'>
+    readonly discount_type: FieldRef<"SalesOrderLine", 'LineDiscountType'>
+    readonly taux_remise_pct: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly remise_fixe_tnd: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly remise_depasse_plafond: FieldRef<"SalesOrderLine", 'Boolean'>
+    readonly soumis_fodec: FieldRef<"SalesOrderLine", 'Boolean'>
+    readonly tva_id: FieldRef<"SalesOrderLine", 'String'>
+    readonly tva_code_snapshot: FieldRef<"SalesOrderLine", 'String'>
+    readonly taux_tva_theorique: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly taux_tva_effectif: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly brut_ht: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly montant_remise: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly net_ht: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly montant_fodec: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly base_tva: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly montant_tva: FieldRef<"SalesOrderLine", 'Decimal'>
+    readonly montant_ttc: FieldRef<"SalesOrderLine", 'Decimal'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * SalesOrderLine findUnique
+   */
+  export type SalesOrderLineFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesOrderLine to fetch.
+     */
+    where: SalesOrderLineWhereUniqueInput
+  }
+
+  /**
+   * SalesOrderLine findUniqueOrThrow
+   */
+  export type SalesOrderLineFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesOrderLine to fetch.
+     */
+    where: SalesOrderLineWhereUniqueInput
+  }
+
+  /**
+   * SalesOrderLine findFirst
+   */
+  export type SalesOrderLineFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesOrderLine to fetch.
+     */
+    where?: SalesOrderLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesOrderLines to fetch.
+     */
+    orderBy?: SalesOrderLineOrderByWithRelationInput | SalesOrderLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesOrderLines.
+     */
+    cursor?: SalesOrderLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesOrderLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesOrderLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesOrderLines.
+     */
+    distinct?: SalesOrderLineScalarFieldEnum | SalesOrderLineScalarFieldEnum[]
+  }
+
+  /**
+   * SalesOrderLine findFirstOrThrow
+   */
+  export type SalesOrderLineFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesOrderLine to fetch.
+     */
+    where?: SalesOrderLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesOrderLines to fetch.
+     */
+    orderBy?: SalesOrderLineOrderByWithRelationInput | SalesOrderLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for SalesOrderLines.
+     */
+    cursor?: SalesOrderLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesOrderLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesOrderLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of SalesOrderLines.
+     */
+    distinct?: SalesOrderLineScalarFieldEnum | SalesOrderLineScalarFieldEnum[]
+  }
+
+  /**
+   * SalesOrderLine findMany
+   */
+  export type SalesOrderLineFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    /**
+     * Filter, which SalesOrderLines to fetch.
+     */
+    where?: SalesOrderLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of SalesOrderLines to fetch.
+     */
+    orderBy?: SalesOrderLineOrderByWithRelationInput | SalesOrderLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing SalesOrderLines.
+     */
+    cursor?: SalesOrderLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` SalesOrderLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` SalesOrderLines.
+     */
+    skip?: number
+    distinct?: SalesOrderLineScalarFieldEnum | SalesOrderLineScalarFieldEnum[]
+  }
+
+  /**
+   * SalesOrderLine create
+   */
+  export type SalesOrderLineCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    /**
+     * The data needed to create a SalesOrderLine.
+     */
+    data: XOR<SalesOrderLineCreateInput, SalesOrderLineUncheckedCreateInput>
+  }
+
+  /**
+   * SalesOrderLine createMany
+   */
+  export type SalesOrderLineCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many SalesOrderLines.
+     */
+    data: SalesOrderLineCreateManyInput | SalesOrderLineCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * SalesOrderLine createManyAndReturn
+   */
+  export type SalesOrderLineCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * The data used to create many SalesOrderLines.
+     */
+    data: SalesOrderLineCreateManyInput | SalesOrderLineCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SalesOrderLine update
+   */
+  export type SalesOrderLineUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    /**
+     * The data needed to update a SalesOrderLine.
+     */
+    data: XOR<SalesOrderLineUpdateInput, SalesOrderLineUncheckedUpdateInput>
+    /**
+     * Choose, which SalesOrderLine to update.
+     */
+    where: SalesOrderLineWhereUniqueInput
+  }
+
+  /**
+   * SalesOrderLine updateMany
+   */
+  export type SalesOrderLineUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update SalesOrderLines.
+     */
+    data: XOR<SalesOrderLineUpdateManyMutationInput, SalesOrderLineUncheckedUpdateManyInput>
+    /**
+     * Filter which SalesOrderLines to update
+     */
+    where?: SalesOrderLineWhereInput
+    /**
+     * Limit how many SalesOrderLines to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * SalesOrderLine updateManyAndReturn
+   */
+  export type SalesOrderLineUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * The data used to update SalesOrderLines.
+     */
+    data: XOR<SalesOrderLineUpdateManyMutationInput, SalesOrderLineUncheckedUpdateManyInput>
+    /**
+     * Filter which SalesOrderLines to update
+     */
+    where?: SalesOrderLineWhereInput
+    /**
+     * Limit how many SalesOrderLines to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * SalesOrderLine upsert
+   */
+  export type SalesOrderLineUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    /**
+     * The filter to search for the SalesOrderLine to update in case it exists.
+     */
+    where: SalesOrderLineWhereUniqueInput
+    /**
+     * In case the SalesOrderLine found by the `where` argument doesn't exist, create a new SalesOrderLine with this data.
+     */
+    create: XOR<SalesOrderLineCreateInput, SalesOrderLineUncheckedCreateInput>
+    /**
+     * In case the SalesOrderLine was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SalesOrderLineUpdateInput, SalesOrderLineUncheckedUpdateInput>
+  }
+
+  /**
+   * SalesOrderLine delete
+   */
+  export type SalesOrderLineDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+    /**
+     * Filter which SalesOrderLine to delete.
+     */
+    where: SalesOrderLineWhereUniqueInput
+  }
+
+  /**
+   * SalesOrderLine deleteMany
+   */
+  export type SalesOrderLineDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which SalesOrderLines to delete
+     */
+    where?: SalesOrderLineWhereInput
+    /**
+     * Limit how many SalesOrderLines to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * SalesOrderLine without action
+   */
+  export type SalesOrderLineDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrderLine
+     */
+    select?: SalesOrderLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrderLine
+     */
+    omit?: SalesOrderLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderLineInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -31290,6 +35092,90 @@ export namespace Prisma {
   export type SalesQuoteLineScalarFieldEnum = (typeof SalesQuoteLineScalarFieldEnum)[keyof typeof SalesQuoteLineScalarFieldEnum]
 
 
+  export const SalesOrderScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    numero_commande: 'numero_commande',
+    devis_id: 'devis_id',
+    client_id: 'client_id',
+    secteur_zone_id: 'secteur_zone_id',
+    date_commande: 'date_commande',
+    date_livraison_prevue: 'date_livraison_prevue',
+    modalite_paiement_id: 'modalite_paiement_id',
+    responsable_suivi_id: 'responsable_suivi_id',
+    formule_penalite_id: 'formule_penalite_id',
+    statut: 'statut',
+    statut_avant_annulation: 'statut_avant_annulation',
+    est_bloquee_encours: 'est_bloquee_encours',
+    depassement_encours_tnd: 'depassement_encours_tnd',
+    debloquee_par_user_id: 'debloquee_par_user_id',
+    debloquee_at: 'debloquee_at',
+    motif_deblocage: 'motif_deblocage',
+    motif_solde_annul_id: 'motif_solde_annul_id',
+    demandeur_annulation_id: 'demandeur_annulation_id',
+    valideur_annulation_id: 'valideur_annulation_id',
+    commentaire_cycle: 'commentaire_cycle',
+    commandes_doublons_ids: 'commandes_doublons_ids',
+    notes: 'notes',
+    total_brut_ht: 'total_brut_ht',
+    total_remise: 'total_remise',
+    total_net_ht: 'total_net_ht',
+    total_fodec: 'total_fodec',
+    total_base_tva: 'total_base_tva',
+    total_tva: 'total_tva',
+    total_tva_suspendue: 'total_tva_suspendue',
+    total_ttc: 'total_ttc',
+    vat_breakdown_json: 'vat_breakdown_json',
+    client_snapshot_json: 'client_snapshot_json',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type SalesOrderScalarFieldEnum = (typeof SalesOrderScalarFieldEnum)[keyof typeof SalesOrderScalarFieldEnum]
+
+
+  export const SalesOrderLineScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    commande_id: 'commande_id',
+    ordre: 'ordre',
+    article_id: 'article_id',
+    code_article_snapshot: 'code_article_snapshot',
+    designation_snapshot_fr: 'designation_snapshot_fr',
+    designation_snapshot_ar: 'designation_snapshot_ar',
+    designation_complementaire: 'designation_complementaire',
+    unite_code_snapshot: 'unite_code_snapshot',
+    qte_commandee: 'qte_commandee',
+    qte_livree: 'qte_livree',
+    qte_facturee: 'qte_facturee',
+    qte_soldee: 'qte_soldee',
+    prix_unitaire_ht: 'prix_unitaire_ht',
+    tarif_source: 'tarif_source',
+    tarif_source_id: 'tarif_source_id',
+    discount_type: 'discount_type',
+    taux_remise_pct: 'taux_remise_pct',
+    remise_fixe_tnd: 'remise_fixe_tnd',
+    remise_depasse_plafond: 'remise_depasse_plafond',
+    soumis_fodec: 'soumis_fodec',
+    tva_id: 'tva_id',
+    tva_code_snapshot: 'tva_code_snapshot',
+    taux_tva_theorique: 'taux_tva_theorique',
+    taux_tva_effectif: 'taux_tva_effectif',
+    brut_ht: 'brut_ht',
+    montant_remise: 'montant_remise',
+    net_ht: 'net_ht',
+    montant_fodec: 'montant_fodec',
+    base_tva: 'base_tva',
+    montant_tva: 'montant_tva',
+    montant_ttc: 'montant_ttc'
+  };
+
+  export type SalesOrderLineScalarFieldEnum = (typeof SalesOrderLineScalarFieldEnum)[keyof typeof SalesOrderLineScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -31641,6 +35527,20 @@ export namespace Prisma {
    * Reference to a field of type 'LineDiscountType[]'
    */
   export type ListEnumLineDiscountTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'LineDiscountType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'OrderStatus'
+   */
+  export type EnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'OrderStatus[]'
+   */
+  export type ListEnumOrderStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'OrderStatus[]'>
     
 
 
@@ -32067,6 +35967,7 @@ export namespace Prisma {
     children?: SectorZoneListRelationFilter
     pricings?: PricingListRelationFilter
     customers?: CustomerListRelationFilter
+    orders?: SalesOrderListRelationFilter
   }
 
   export type SectorZoneOrderByWithRelationInput = {
@@ -32091,6 +35992,7 @@ export namespace Prisma {
     children?: SectorZoneOrderByRelationAggregateInput
     pricings?: PricingOrderByRelationAggregateInput
     customers?: CustomerOrderByRelationAggregateInput
+    orders?: SalesOrderOrderByRelationAggregateInput
   }
 
   export type SectorZoneWhereUniqueInput = Prisma.AtLeast<{
@@ -32119,6 +36021,7 @@ export namespace Prisma {
     children?: SectorZoneListRelationFilter
     pricings?: PricingListRelationFilter
     customers?: CustomerListRelationFilter
+    orders?: SalesOrderListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type SectorZoneOrderByWithAggregationInput = {
@@ -32186,6 +36089,7 @@ export namespace Prisma {
     families?: ArticleFamilyListRelationFilter
     pricing_periods?: PricingPeriodListRelationFilter
     quote_lines?: SalesQuoteLineListRelationFilter
+    order_lines?: SalesOrderLineListRelationFilter
   }
 
   export type VatRateOrderByWithRelationInput = {
@@ -32204,6 +36108,7 @@ export namespace Prisma {
     families?: ArticleFamilyOrderByRelationAggregateInput
     pricing_periods?: PricingPeriodOrderByRelationAggregateInput
     quote_lines?: SalesQuoteLineOrderByRelationAggregateInput
+    order_lines?: SalesOrderLineOrderByRelationAggregateInput
   }
 
   export type VatRateWhereUniqueInput = Prisma.AtLeast<{
@@ -32226,6 +36131,7 @@ export namespace Prisma {
     families?: ArticleFamilyListRelationFilter
     pricing_periods?: PricingPeriodListRelationFilter
     quote_lines?: SalesQuoteLineListRelationFilter
+    order_lines?: SalesOrderLineListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type VatRateOrderByWithAggregationInput = {
@@ -32536,6 +36442,7 @@ export namespace Prisma {
     pricings?: PricingListRelationFilter
     price_list_lines?: PriceListLineListRelationFilter
     quote_lines?: SalesQuoteLineListRelationFilter
+    order_lines?: SalesOrderLineListRelationFilter
   }
 
   export type ArticleServiceOrderByWithRelationInput = {
@@ -32566,6 +36473,7 @@ export namespace Prisma {
     pricings?: PricingOrderByRelationAggregateInput
     price_list_lines?: PriceListLineOrderByRelationAggregateInput
     quote_lines?: SalesQuoteLineOrderByRelationAggregateInput
+    order_lines?: SalesOrderLineOrderByRelationAggregateInput
   }
 
   export type ArticleServiceWhereUniqueInput = Prisma.AtLeast<{
@@ -32600,6 +36508,7 @@ export namespace Prisma {
     pricings?: PricingListRelationFilter
     price_list_lines?: PriceListLineListRelationFilter
     quote_lines?: SalesQuoteLineListRelationFilter
+    order_lines?: SalesOrderLineListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type ArticleServiceOrderByWithAggregationInput = {
@@ -32869,6 +36778,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"PaymentTerm"> | number
     customers?: CustomerListRelationFilter
     quotes?: SalesQuoteListRelationFilter
+    orders?: SalesOrderListRelationFilter
   }
 
   export type PaymentTermOrderByWithRelationInput = {
@@ -32892,6 +36802,7 @@ export namespace Prisma {
     version_lock?: SortOrder
     customers?: CustomerOrderByRelationAggregateInput
     quotes?: SalesQuoteOrderByRelationAggregateInput
+    orders?: SalesOrderOrderByRelationAggregateInput
   }
 
   export type PaymentTermWhereUniqueInput = Prisma.AtLeast<{
@@ -32919,6 +36830,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"PaymentTerm"> | number
     customers?: CustomerListRelationFilter
     quotes?: SalesQuoteListRelationFilter
+    orders?: SalesOrderListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type PaymentTermOrderByWithAggregationInput = {
@@ -32993,6 +36905,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"ReasonAction"> | number
     customer_categories?: CustomerCategoryListRelationFilter
     rejected_quotes?: SalesQuoteListRelationFilter
+    closed_orders?: SalesOrderListRelationFilter
   }
 
   export type ReasonActionOrderByWithRelationInput = {
@@ -33014,6 +36927,7 @@ export namespace Prisma {
     version_lock?: SortOrder
     customer_categories?: CustomerCategoryOrderByRelationAggregateInput
     rejected_quotes?: SalesQuoteOrderByRelationAggregateInput
+    closed_orders?: SalesOrderOrderByRelationAggregateInput
   }
 
   export type ReasonActionWhereUniqueInput = Prisma.AtLeast<{
@@ -33039,6 +36953,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"ReasonAction"> | number
     customer_categories?: CustomerCategoryListRelationFilter
     rejected_quotes?: SalesQuoteListRelationFilter
+    closed_orders?: SalesOrderListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type ReasonActionOrderByWithAggregationInput = {
@@ -33253,6 +37168,7 @@ export namespace Prisma {
     modalite_paiement?: XOR<PaymentTermNullableScalarRelationFilter, PaymentTermWhereInput> | null
     price_lists?: PriceListListRelationFilter
     quotes?: SalesQuoteListRelationFilter
+    orders?: SalesOrderListRelationFilter
   }
 
   export type CustomerOrderByWithRelationInput = {
@@ -33291,6 +37207,7 @@ export namespace Prisma {
     modalite_paiement?: PaymentTermOrderByWithRelationInput
     price_lists?: PriceListOrderByRelationAggregateInput
     quotes?: SalesQuoteOrderByRelationAggregateInput
+    orders?: SalesOrderOrderByRelationAggregateInput
   }
 
   export type CustomerWhereUniqueInput = Prisma.AtLeast<{
@@ -33333,6 +37250,7 @@ export namespace Prisma {
     modalite_paiement?: XOR<PaymentTermNullableScalarRelationFilter, PaymentTermWhereInput> | null
     price_lists?: PriceListListRelationFilter
     quotes?: SalesQuoteListRelationFilter
+    orders?: SalesOrderListRelationFilter
   }, "id" | "tenant_id_code_client">
 
   export type CustomerOrderByWithAggregationInput = {
@@ -33630,6 +37548,7 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"PenaltyFormula"> | Date | string
     updated_by?: UuidFilter<"PenaltyFormula"> | string
     version_lock?: IntFilter<"PenaltyFormula"> | number
+    orders?: SalesOrderListRelationFilter
   }
 
   export type PenaltyFormulaOrderByWithRelationInput = {
@@ -33648,6 +37567,7 @@ export namespace Prisma {
     updated_at?: SortOrder
     updated_by?: SortOrder
     version_lock?: SortOrder
+    orders?: SalesOrderOrderByRelationAggregateInput
   }
 
   export type PenaltyFormulaWhereUniqueInput = Prisma.AtLeast<{
@@ -33670,6 +37590,7 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"PenaltyFormula"> | Date | string
     updated_by?: UuidFilter<"PenaltyFormula"> | string
     version_lock?: IntFilter<"PenaltyFormula"> | number
+    orders?: SalesOrderListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type PenaltyFormulaOrderByWithAggregationInput = {
@@ -33824,6 +37745,7 @@ export namespace Prisma {
     fiche_tarif_generee?: XOR<PriceListNullableScalarRelationFilter, PriceListWhereInput> | null
     motif_rejet?: XOR<ReasonActionNullableScalarRelationFilter, ReasonActionWhereInput> | null
     lignes?: SalesQuoteLineListRelationFilter
+    converted_order?: XOR<SalesOrderNullableScalarRelationFilter, SalesOrderWhereInput> | null
   }
 
   export type SalesQuoteOrderByWithRelationInput = {
@@ -33871,6 +37793,7 @@ export namespace Prisma {
     fiche_tarif_generee?: PriceListOrderByWithRelationInput
     motif_rejet?: ReasonActionOrderByWithRelationInput
     lignes?: SalesQuoteLineOrderByRelationAggregateInput
+    converted_order?: SalesOrderOrderByWithRelationInput
   }
 
   export type SalesQuoteWhereUniqueInput = Prisma.AtLeast<{
@@ -33922,6 +37845,7 @@ export namespace Prisma {
     fiche_tarif_generee?: XOR<PriceListNullableScalarRelationFilter, PriceListWhereInput> | null
     motif_rejet?: XOR<ReasonActionNullableScalarRelationFilter, ReasonActionWhereInput> | null
     lignes?: SalesQuoteLineListRelationFilter
+    converted_order?: XOR<SalesOrderNullableScalarRelationFilter, SalesOrderWhereInput> | null
   }, "id" | "tenant_id_numero_devis_version_num">
 
   export type SalesQuoteOrderByWithAggregationInput = {
@@ -34198,6 +38122,455 @@ export namespace Prisma {
     base_tva?: DecimalWithAggregatesFilter<"SalesQuoteLine"> | Decimal | DecimalJsLike | number | string
     montant_tva?: DecimalWithAggregatesFilter<"SalesQuoteLine"> | Decimal | DecimalJsLike | number | string
     montant_ttc?: DecimalWithAggregatesFilter<"SalesQuoteLine"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderWhereInput = {
+    AND?: SalesOrderWhereInput | SalesOrderWhereInput[]
+    OR?: SalesOrderWhereInput[]
+    NOT?: SalesOrderWhereInput | SalesOrderWhereInput[]
+    id?: UuidFilter<"SalesOrder"> | string
+    tenant_id?: UuidFilter<"SalesOrder"> | string
+    numero_commande?: StringFilter<"SalesOrder"> | string
+    devis_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    client_id?: UuidFilter<"SalesOrder"> | string
+    secteur_zone_id?: UuidFilter<"SalesOrder"> | string
+    date_commande?: DateTimeFilter<"SalesOrder"> | Date | string
+    date_livraison_prevue?: DateTimeFilter<"SalesOrder"> | Date | string
+    modalite_paiement_id?: UuidFilter<"SalesOrder"> | string
+    responsable_suivi_id?: UuidFilter<"SalesOrder"> | string
+    formule_penalite_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    statut?: EnumOrderStatusFilter<"SalesOrder"> | $Enums.OrderStatus
+    statut_avant_annulation?: EnumOrderStatusNullableFilter<"SalesOrder"> | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFilter<"SalesOrder"> | boolean
+    depassement_encours_tnd?: DecimalNullableFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    debloquee_at?: DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+    motif_deblocage?: StringNullableFilter<"SalesOrder"> | string | null
+    motif_solde_annul_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    demandeur_annulation_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    valideur_annulation_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    commentaire_cycle?: StringNullableFilter<"SalesOrder"> | string | null
+    commandes_doublons_ids?: JsonFilter<"SalesOrder">
+    notes?: StringNullableFilter<"SalesOrder"> | string | null
+    total_brut_ht?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonFilter<"SalesOrder">
+    client_snapshot_json?: JsonFilter<"SalesOrder">
+    created_at?: DateTimeFilter<"SalesOrder"> | Date | string
+    created_by?: UuidFilter<"SalesOrder"> | string
+    updated_at?: DateTimeFilter<"SalesOrder"> | Date | string
+    updated_by?: UuidFilter<"SalesOrder"> | string
+    version_lock?: IntFilter<"SalesOrder"> | number
+    devis?: XOR<SalesQuoteNullableScalarRelationFilter, SalesQuoteWhereInput> | null
+    client?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    secteur_zone?: XOR<SectorZoneScalarRelationFilter, SectorZoneWhereInput>
+    modalite_paiement?: XOR<PaymentTermScalarRelationFilter, PaymentTermWhereInput>
+    formule_penalite?: XOR<PenaltyFormulaNullableScalarRelationFilter, PenaltyFormulaWhereInput> | null
+    motif_solde_annul?: XOR<ReasonActionNullableScalarRelationFilter, ReasonActionWhereInput> | null
+    lignes?: SalesOrderLineListRelationFilter
+  }
+
+  export type SalesOrderOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_commande?: SortOrder
+    devis_id?: SortOrderInput | SortOrder
+    client_id?: SortOrder
+    secteur_zone_id?: SortOrder
+    date_commande?: SortOrder
+    date_livraison_prevue?: SortOrder
+    modalite_paiement_id?: SortOrder
+    responsable_suivi_id?: SortOrder
+    formule_penalite_id?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    statut_avant_annulation?: SortOrderInput | SortOrder
+    est_bloquee_encours?: SortOrder
+    depassement_encours_tnd?: SortOrderInput | SortOrder
+    debloquee_par_user_id?: SortOrderInput | SortOrder
+    debloquee_at?: SortOrderInput | SortOrder
+    motif_deblocage?: SortOrderInput | SortOrder
+    motif_solde_annul_id?: SortOrderInput | SortOrder
+    demandeur_annulation_id?: SortOrderInput | SortOrder
+    valideur_annulation_id?: SortOrderInput | SortOrder
+    commentaire_cycle?: SortOrderInput | SortOrder
+    commandes_doublons_ids?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    total_brut_ht?: SortOrder
+    total_remise?: SortOrder
+    total_net_ht?: SortOrder
+    total_fodec?: SortOrder
+    total_base_tva?: SortOrder
+    total_tva?: SortOrder
+    total_tva_suspendue?: SortOrder
+    total_ttc?: SortOrder
+    vat_breakdown_json?: SortOrder
+    client_snapshot_json?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    devis?: SalesQuoteOrderByWithRelationInput
+    client?: CustomerOrderByWithRelationInput
+    secteur_zone?: SectorZoneOrderByWithRelationInput
+    modalite_paiement?: PaymentTermOrderByWithRelationInput
+    formule_penalite?: PenaltyFormulaOrderByWithRelationInput
+    motif_solde_annul?: ReasonActionOrderByWithRelationInput
+    lignes?: SalesOrderLineOrderByRelationAggregateInput
+  }
+
+  export type SalesOrderWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    devis_id?: string
+    tenant_id_numero_commande?: SalesOrderTenant_idNumero_commandeCompoundUniqueInput
+    AND?: SalesOrderWhereInput | SalesOrderWhereInput[]
+    OR?: SalesOrderWhereInput[]
+    NOT?: SalesOrderWhereInput | SalesOrderWhereInput[]
+    tenant_id?: UuidFilter<"SalesOrder"> | string
+    numero_commande?: StringFilter<"SalesOrder"> | string
+    client_id?: UuidFilter<"SalesOrder"> | string
+    secteur_zone_id?: UuidFilter<"SalesOrder"> | string
+    date_commande?: DateTimeFilter<"SalesOrder"> | Date | string
+    date_livraison_prevue?: DateTimeFilter<"SalesOrder"> | Date | string
+    modalite_paiement_id?: UuidFilter<"SalesOrder"> | string
+    responsable_suivi_id?: UuidFilter<"SalesOrder"> | string
+    formule_penalite_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    statut?: EnumOrderStatusFilter<"SalesOrder"> | $Enums.OrderStatus
+    statut_avant_annulation?: EnumOrderStatusNullableFilter<"SalesOrder"> | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFilter<"SalesOrder"> | boolean
+    depassement_encours_tnd?: DecimalNullableFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    debloquee_at?: DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+    motif_deblocage?: StringNullableFilter<"SalesOrder"> | string | null
+    motif_solde_annul_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    demandeur_annulation_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    valideur_annulation_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    commentaire_cycle?: StringNullableFilter<"SalesOrder"> | string | null
+    commandes_doublons_ids?: JsonFilter<"SalesOrder">
+    notes?: StringNullableFilter<"SalesOrder"> | string | null
+    total_brut_ht?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonFilter<"SalesOrder">
+    client_snapshot_json?: JsonFilter<"SalesOrder">
+    created_at?: DateTimeFilter<"SalesOrder"> | Date | string
+    created_by?: UuidFilter<"SalesOrder"> | string
+    updated_at?: DateTimeFilter<"SalesOrder"> | Date | string
+    updated_by?: UuidFilter<"SalesOrder"> | string
+    version_lock?: IntFilter<"SalesOrder"> | number
+    devis?: XOR<SalesQuoteNullableScalarRelationFilter, SalesQuoteWhereInput> | null
+    client?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    secteur_zone?: XOR<SectorZoneScalarRelationFilter, SectorZoneWhereInput>
+    modalite_paiement?: XOR<PaymentTermScalarRelationFilter, PaymentTermWhereInput>
+    formule_penalite?: XOR<PenaltyFormulaNullableScalarRelationFilter, PenaltyFormulaWhereInput> | null
+    motif_solde_annul?: XOR<ReasonActionNullableScalarRelationFilter, ReasonActionWhereInput> | null
+    lignes?: SalesOrderLineListRelationFilter
+  }, "id" | "devis_id" | "tenant_id_numero_commande">
+
+  export type SalesOrderOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_commande?: SortOrder
+    devis_id?: SortOrderInput | SortOrder
+    client_id?: SortOrder
+    secteur_zone_id?: SortOrder
+    date_commande?: SortOrder
+    date_livraison_prevue?: SortOrder
+    modalite_paiement_id?: SortOrder
+    responsable_suivi_id?: SortOrder
+    formule_penalite_id?: SortOrderInput | SortOrder
+    statut?: SortOrder
+    statut_avant_annulation?: SortOrderInput | SortOrder
+    est_bloquee_encours?: SortOrder
+    depassement_encours_tnd?: SortOrderInput | SortOrder
+    debloquee_par_user_id?: SortOrderInput | SortOrder
+    debloquee_at?: SortOrderInput | SortOrder
+    motif_deblocage?: SortOrderInput | SortOrder
+    motif_solde_annul_id?: SortOrderInput | SortOrder
+    demandeur_annulation_id?: SortOrderInput | SortOrder
+    valideur_annulation_id?: SortOrderInput | SortOrder
+    commentaire_cycle?: SortOrderInput | SortOrder
+    commandes_doublons_ids?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    total_brut_ht?: SortOrder
+    total_remise?: SortOrder
+    total_net_ht?: SortOrder
+    total_fodec?: SortOrder
+    total_base_tva?: SortOrder
+    total_tva?: SortOrder
+    total_tva_suspendue?: SortOrder
+    total_ttc?: SortOrder
+    vat_breakdown_json?: SortOrder
+    client_snapshot_json?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: SalesOrderCountOrderByAggregateInput
+    _avg?: SalesOrderAvgOrderByAggregateInput
+    _max?: SalesOrderMaxOrderByAggregateInput
+    _min?: SalesOrderMinOrderByAggregateInput
+    _sum?: SalesOrderSumOrderByAggregateInput
+  }
+
+  export type SalesOrderScalarWhereWithAggregatesInput = {
+    AND?: SalesOrderScalarWhereWithAggregatesInput | SalesOrderScalarWhereWithAggregatesInput[]
+    OR?: SalesOrderScalarWhereWithAggregatesInput[]
+    NOT?: SalesOrderScalarWhereWithAggregatesInput | SalesOrderScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"SalesOrder"> | string
+    tenant_id?: UuidWithAggregatesFilter<"SalesOrder"> | string
+    numero_commande?: StringWithAggregatesFilter<"SalesOrder"> | string
+    devis_id?: UuidNullableWithAggregatesFilter<"SalesOrder"> | string | null
+    client_id?: UuidWithAggregatesFilter<"SalesOrder"> | string
+    secteur_zone_id?: UuidWithAggregatesFilter<"SalesOrder"> | string
+    date_commande?: DateTimeWithAggregatesFilter<"SalesOrder"> | Date | string
+    date_livraison_prevue?: DateTimeWithAggregatesFilter<"SalesOrder"> | Date | string
+    modalite_paiement_id?: UuidWithAggregatesFilter<"SalesOrder"> | string
+    responsable_suivi_id?: UuidWithAggregatesFilter<"SalesOrder"> | string
+    formule_penalite_id?: UuidNullableWithAggregatesFilter<"SalesOrder"> | string | null
+    statut?: EnumOrderStatusWithAggregatesFilter<"SalesOrder"> | $Enums.OrderStatus
+    statut_avant_annulation?: EnumOrderStatusNullableWithAggregatesFilter<"SalesOrder"> | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolWithAggregatesFilter<"SalesOrder"> | boolean
+    depassement_encours_tnd?: DecimalNullableWithAggregatesFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: UuidNullableWithAggregatesFilter<"SalesOrder"> | string | null
+    debloquee_at?: DateTimeNullableWithAggregatesFilter<"SalesOrder"> | Date | string | null
+    motif_deblocage?: StringNullableWithAggregatesFilter<"SalesOrder"> | string | null
+    motif_solde_annul_id?: UuidNullableWithAggregatesFilter<"SalesOrder"> | string | null
+    demandeur_annulation_id?: UuidNullableWithAggregatesFilter<"SalesOrder"> | string | null
+    valideur_annulation_id?: UuidNullableWithAggregatesFilter<"SalesOrder"> | string | null
+    commentaire_cycle?: StringNullableWithAggregatesFilter<"SalesOrder"> | string | null
+    commandes_doublons_ids?: JsonWithAggregatesFilter<"SalesOrder">
+    notes?: StringNullableWithAggregatesFilter<"SalesOrder"> | string | null
+    total_brut_ht?: DecimalWithAggregatesFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalWithAggregatesFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalWithAggregatesFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalWithAggregatesFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalWithAggregatesFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalWithAggregatesFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalWithAggregatesFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalWithAggregatesFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonWithAggregatesFilter<"SalesOrder">
+    client_snapshot_json?: JsonWithAggregatesFilter<"SalesOrder">
+    created_at?: DateTimeWithAggregatesFilter<"SalesOrder"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"SalesOrder"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"SalesOrder"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"SalesOrder"> | string
+    version_lock?: IntWithAggregatesFilter<"SalesOrder"> | number
+  }
+
+  export type SalesOrderLineWhereInput = {
+    AND?: SalesOrderLineWhereInput | SalesOrderLineWhereInput[]
+    OR?: SalesOrderLineWhereInput[]
+    NOT?: SalesOrderLineWhereInput | SalesOrderLineWhereInput[]
+    id?: UuidFilter<"SalesOrderLine"> | string
+    tenant_id?: UuidFilter<"SalesOrderLine"> | string
+    commande_id?: UuidFilter<"SalesOrderLine"> | string
+    ordre?: IntFilter<"SalesOrderLine"> | number
+    article_id?: UuidFilter<"SalesOrderLine"> | string
+    code_article_snapshot?: StringFilter<"SalesOrderLine"> | string
+    designation_snapshot_fr?: StringFilter<"SalesOrderLine"> | string
+    designation_snapshot_ar?: StringNullableFilter<"SalesOrderLine"> | string | null
+    designation_complementaire?: StringNullableFilter<"SalesOrderLine"> | string | null
+    unite_code_snapshot?: StringFilter<"SalesOrderLine"> | string
+    qte_commandee?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFilter<"SalesOrderLine"> | $Enums.TariffSource
+    tarif_source_id?: UuidNullableFilter<"SalesOrderLine"> | string | null
+    discount_type?: EnumLineDiscountTypeFilter<"SalesOrderLine"> | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFilter<"SalesOrderLine"> | boolean
+    soumis_fodec?: BoolFilter<"SalesOrderLine"> | boolean
+    tva_id?: UuidFilter<"SalesOrderLine"> | string
+    tva_code_snapshot?: StringFilter<"SalesOrderLine"> | string
+    taux_tva_theorique?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    commande?: XOR<SalesOrderScalarRelationFilter, SalesOrderWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+    tva?: XOR<VatRateScalarRelationFilter, VatRateWhereInput>
+  }
+
+  export type SalesOrderLineOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    commande_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrderInput | SortOrder
+    designation_complementaire?: SortOrderInput | SortOrder
+    unite_code_snapshot?: SortOrder
+    qte_commandee?: SortOrder
+    qte_livree?: SortOrder
+    qte_facturee?: SortOrder
+    qte_soldee?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    tarif_source?: SortOrder
+    tarif_source_id?: SortOrderInput | SortOrder
+    discount_type?: SortOrder
+    taux_remise_pct?: SortOrder
+    remise_fixe_tnd?: SortOrder
+    remise_depasse_plafond?: SortOrder
+    soumis_fodec?: SortOrder
+    tva_id?: SortOrder
+    tva_code_snapshot?: SortOrder
+    taux_tva_theorique?: SortOrder
+    taux_tva_effectif?: SortOrder
+    brut_ht?: SortOrder
+    montant_remise?: SortOrder
+    net_ht?: SortOrder
+    montant_fodec?: SortOrder
+    base_tva?: SortOrder
+    montant_tva?: SortOrder
+    montant_ttc?: SortOrder
+    commande?: SalesOrderOrderByWithRelationInput
+    article?: ArticleServiceOrderByWithRelationInput
+    tva?: VatRateOrderByWithRelationInput
+  }
+
+  export type SalesOrderLineWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: SalesOrderLineWhereInput | SalesOrderLineWhereInput[]
+    OR?: SalesOrderLineWhereInput[]
+    NOT?: SalesOrderLineWhereInput | SalesOrderLineWhereInput[]
+    tenant_id?: UuidFilter<"SalesOrderLine"> | string
+    commande_id?: UuidFilter<"SalesOrderLine"> | string
+    ordre?: IntFilter<"SalesOrderLine"> | number
+    article_id?: UuidFilter<"SalesOrderLine"> | string
+    code_article_snapshot?: StringFilter<"SalesOrderLine"> | string
+    designation_snapshot_fr?: StringFilter<"SalesOrderLine"> | string
+    designation_snapshot_ar?: StringNullableFilter<"SalesOrderLine"> | string | null
+    designation_complementaire?: StringNullableFilter<"SalesOrderLine"> | string | null
+    unite_code_snapshot?: StringFilter<"SalesOrderLine"> | string
+    qte_commandee?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFilter<"SalesOrderLine"> | $Enums.TariffSource
+    tarif_source_id?: UuidNullableFilter<"SalesOrderLine"> | string | null
+    discount_type?: EnumLineDiscountTypeFilter<"SalesOrderLine"> | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFilter<"SalesOrderLine"> | boolean
+    soumis_fodec?: BoolFilter<"SalesOrderLine"> | boolean
+    tva_id?: UuidFilter<"SalesOrderLine"> | string
+    tva_code_snapshot?: StringFilter<"SalesOrderLine"> | string
+    taux_tva_theorique?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    commande?: XOR<SalesOrderScalarRelationFilter, SalesOrderWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+    tva?: XOR<VatRateScalarRelationFilter, VatRateWhereInput>
+  }, "id">
+
+  export type SalesOrderLineOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    commande_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrderInput | SortOrder
+    designation_complementaire?: SortOrderInput | SortOrder
+    unite_code_snapshot?: SortOrder
+    qte_commandee?: SortOrder
+    qte_livree?: SortOrder
+    qte_facturee?: SortOrder
+    qte_soldee?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    tarif_source?: SortOrder
+    tarif_source_id?: SortOrderInput | SortOrder
+    discount_type?: SortOrder
+    taux_remise_pct?: SortOrder
+    remise_fixe_tnd?: SortOrder
+    remise_depasse_plafond?: SortOrder
+    soumis_fodec?: SortOrder
+    tva_id?: SortOrder
+    tva_code_snapshot?: SortOrder
+    taux_tva_theorique?: SortOrder
+    taux_tva_effectif?: SortOrder
+    brut_ht?: SortOrder
+    montant_remise?: SortOrder
+    net_ht?: SortOrder
+    montant_fodec?: SortOrder
+    base_tva?: SortOrder
+    montant_tva?: SortOrder
+    montant_ttc?: SortOrder
+    _count?: SalesOrderLineCountOrderByAggregateInput
+    _avg?: SalesOrderLineAvgOrderByAggregateInput
+    _max?: SalesOrderLineMaxOrderByAggregateInput
+    _min?: SalesOrderLineMinOrderByAggregateInput
+    _sum?: SalesOrderLineSumOrderByAggregateInput
+  }
+
+  export type SalesOrderLineScalarWhereWithAggregatesInput = {
+    AND?: SalesOrderLineScalarWhereWithAggregatesInput | SalesOrderLineScalarWhereWithAggregatesInput[]
+    OR?: SalesOrderLineScalarWhereWithAggregatesInput[]
+    NOT?: SalesOrderLineScalarWhereWithAggregatesInput | SalesOrderLineScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"SalesOrderLine"> | string
+    tenant_id?: UuidWithAggregatesFilter<"SalesOrderLine"> | string
+    commande_id?: UuidWithAggregatesFilter<"SalesOrderLine"> | string
+    ordre?: IntWithAggregatesFilter<"SalesOrderLine"> | number
+    article_id?: UuidWithAggregatesFilter<"SalesOrderLine"> | string
+    code_article_snapshot?: StringWithAggregatesFilter<"SalesOrderLine"> | string
+    designation_snapshot_fr?: StringWithAggregatesFilter<"SalesOrderLine"> | string
+    designation_snapshot_ar?: StringNullableWithAggregatesFilter<"SalesOrderLine"> | string | null
+    designation_complementaire?: StringNullableWithAggregatesFilter<"SalesOrderLine"> | string | null
+    unite_code_snapshot?: StringWithAggregatesFilter<"SalesOrderLine"> | string
+    qte_commandee?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceWithAggregatesFilter<"SalesOrderLine"> | $Enums.TariffSource
+    tarif_source_id?: UuidNullableWithAggregatesFilter<"SalesOrderLine"> | string | null
+    discount_type?: EnumLineDiscountTypeWithAggregatesFilter<"SalesOrderLine"> | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolWithAggregatesFilter<"SalesOrderLine"> | boolean
+    soumis_fodec?: BoolWithAggregatesFilter<"SalesOrderLine"> | boolean
+    tva_id?: UuidWithAggregatesFilter<"SalesOrderLine"> | string
+    tva_code_snapshot?: StringWithAggregatesFilter<"SalesOrderLine"> | string
+    taux_tva_theorique?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalWithAggregatesFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
   }
 
   export type GeneralParameterCreateInput = {
@@ -34655,6 +39028,7 @@ export namespace Prisma {
     children?: SectorZoneCreateNestedManyWithoutParentInput
     pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
     customers?: CustomerCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateInput = {
@@ -34677,6 +39051,7 @@ export namespace Prisma {
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
     pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
     customers?: CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUpdateInput = {
@@ -34699,6 +39074,7 @@ export namespace Prisma {
     children?: SectorZoneUpdateManyWithoutParentNestedInput
     pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
     customers?: CustomerUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateInput = {
@@ -34721,6 +39097,7 @@ export namespace Prisma {
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
     customers?: CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneCreateManyInput = {
@@ -34794,6 +39171,7 @@ export namespace Prisma {
     families?: ArticleFamilyCreateNestedManyWithoutTva_defautInput
     pricing_periods?: PricingPeriodCreateNestedManyWithoutTvaInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutTvaInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateUncheckedCreateInput = {
@@ -34812,6 +39190,7 @@ export namespace Prisma {
     families?: ArticleFamilyUncheckedCreateNestedManyWithoutTva_defautInput
     pricing_periods?: PricingPeriodUncheckedCreateNestedManyWithoutTvaInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutTvaInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateUpdateInput = {
@@ -34830,6 +39209,7 @@ export namespace Prisma {
     families?: ArticleFamilyUpdateManyWithoutTva_defautNestedInput
     pricing_periods?: PricingPeriodUpdateManyWithoutTvaNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutTvaNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutTvaNestedInput
   }
 
   export type VatRateUncheckedUpdateInput = {
@@ -34848,6 +39228,7 @@ export namespace Prisma {
     families?: ArticleFamilyUncheckedUpdateManyWithoutTva_defautNestedInput
     pricing_periods?: PricingPeriodUncheckedUpdateManyWithoutTvaNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutTvaNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutTvaNestedInput
   }
 
   export type VatRateCreateManyInput = {
@@ -35189,6 +39570,7 @@ export namespace Prisma {
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateInput = {
@@ -35214,6 +39596,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUpdateInput = {
@@ -35239,6 +39622,7 @@ export namespace Prisma {
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateInput = {
@@ -35264,6 +39648,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceCreateManyInput = {
@@ -35550,6 +39935,7 @@ export namespace Prisma {
     version_lock?: number
     customers?: CustomerCreateNestedManyWithoutModalite_paiementInput
     quotes?: SalesQuoteCreateNestedManyWithoutModalite_paiementInput
+    orders?: SalesOrderCreateNestedManyWithoutModalite_paiementInput
   }
 
   export type PaymentTermUncheckedCreateInput = {
@@ -35573,6 +39959,7 @@ export namespace Prisma {
     version_lock?: number
     customers?: CustomerUncheckedCreateNestedManyWithoutModalite_paiementInput
     quotes?: SalesQuoteUncheckedCreateNestedManyWithoutModalite_paiementInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutModalite_paiementInput
   }
 
   export type PaymentTermUpdateInput = {
@@ -35596,6 +39983,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUpdateManyWithoutModalite_paiementNestedInput
     quotes?: SalesQuoteUpdateManyWithoutModalite_paiementNestedInput
+    orders?: SalesOrderUpdateManyWithoutModalite_paiementNestedInput
   }
 
   export type PaymentTermUncheckedUpdateInput = {
@@ -35619,6 +40007,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUncheckedUpdateManyWithoutModalite_paiementNestedInput
     quotes?: SalesQuoteUncheckedUpdateManyWithoutModalite_paiementNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutModalite_paiementNestedInput
   }
 
   export type PaymentTermCreateManyInput = {
@@ -35703,6 +40092,7 @@ export namespace Prisma {
     version_lock?: number
     customer_categories?: CustomerCategoryCreateNestedManyWithoutScenario_relanceInput
     rejected_quotes?: SalesQuoteCreateNestedManyWithoutMotif_rejetInput
+    closed_orders?: SalesOrderCreateNestedManyWithoutMotif_solde_annulInput
   }
 
   export type ReasonActionUncheckedCreateInput = {
@@ -35724,6 +40114,7 @@ export namespace Prisma {
     version_lock?: number
     customer_categories?: CustomerCategoryUncheckedCreateNestedManyWithoutScenario_relanceInput
     rejected_quotes?: SalesQuoteUncheckedCreateNestedManyWithoutMotif_rejetInput
+    closed_orders?: SalesOrderUncheckedCreateNestedManyWithoutMotif_solde_annulInput
   }
 
   export type ReasonActionUpdateInput = {
@@ -35745,6 +40136,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     customer_categories?: CustomerCategoryUpdateManyWithoutScenario_relanceNestedInput
     rejected_quotes?: SalesQuoteUpdateManyWithoutMotif_rejetNestedInput
+    closed_orders?: SalesOrderUpdateManyWithoutMotif_solde_annulNestedInput
   }
 
   export type ReasonActionUncheckedUpdateInput = {
@@ -35766,6 +40158,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     customer_categories?: CustomerCategoryUncheckedUpdateManyWithoutScenario_relanceNestedInput
     rejected_quotes?: SalesQuoteUncheckedUpdateManyWithoutMotif_rejetNestedInput
+    closed_orders?: SalesOrderUncheckedUpdateManyWithoutMotif_solde_annulNestedInput
   }
 
   export type ReasonActionCreateManyInput = {
@@ -36009,6 +40402,7 @@ export namespace Prisma {
     modalite_paiement?: PaymentTermCreateNestedOneWithoutCustomersInput
     price_lists?: PriceListCreateNestedManyWithoutClientInput
     quotes?: SalesQuoteCreateNestedManyWithoutClientInput
+    orders?: SalesOrderCreateNestedManyWithoutClientInput
   }
 
   export type CustomerUncheckedCreateInput = {
@@ -36044,6 +40438,7 @@ export namespace Prisma {
     version_lock?: number
     price_lists?: PriceListUncheckedCreateNestedManyWithoutClientInput
     quotes?: SalesQuoteUncheckedCreateNestedManyWithoutClientInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type CustomerUpdateInput = {
@@ -36079,6 +40474,7 @@ export namespace Prisma {
     modalite_paiement?: PaymentTermUpdateOneWithoutCustomersNestedInput
     price_lists?: PriceListUpdateManyWithoutClientNestedInput
     quotes?: SalesQuoteUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUpdateManyWithoutClientNestedInput
   }
 
   export type CustomerUncheckedUpdateInput = {
@@ -36114,6 +40510,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     price_lists?: PriceListUncheckedUpdateManyWithoutClientNestedInput
     quotes?: SalesQuoteUncheckedUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type CustomerCreateManyInput = {
@@ -36449,6 +40846,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    orders?: SalesOrderCreateNestedManyWithoutFormule_penaliteInput
   }
 
   export type PenaltyFormulaUncheckedCreateInput = {
@@ -36467,6 +40865,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutFormule_penaliteInput
   }
 
   export type PenaltyFormulaUpdateInput = {
@@ -36485,6 +40884,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    orders?: SalesOrderUpdateManyWithoutFormule_penaliteNestedInput
   }
 
   export type PenaltyFormulaUncheckedUpdateInput = {
@@ -36503,6 +40903,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    orders?: SalesOrderUncheckedUpdateManyWithoutFormule_penaliteNestedInput
   }
 
   export type PenaltyFormulaCreateManyInput = {
@@ -36662,6 +41063,7 @@ export namespace Prisma {
     fiche_tarif_generee?: PriceListCreateNestedOneWithoutGenerated_quotesInput
     motif_rejet?: ReasonActionCreateNestedOneWithoutRejected_quotesInput
     lignes?: SalesQuoteLineCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteUncheckedCreateInput = {
@@ -36704,6 +41106,7 @@ export namespace Prisma {
     version_lock?: number
     child_versions?: SalesQuoteUncheckedCreateNestedManyWithoutParent_devisInput
     lignes?: SalesQuoteLineUncheckedCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderUncheckedCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteUpdateInput = {
@@ -36746,6 +41149,7 @@ export namespace Prisma {
     fiche_tarif_generee?: PriceListUpdateOneWithoutGenerated_quotesNestedInput
     motif_rejet?: ReasonActionUpdateOneWithoutRejected_quotesNestedInput
     lignes?: SalesQuoteLineUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateInput = {
@@ -36788,6 +41192,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     child_versions?: SalesQuoteUncheckedUpdateManyWithoutParent_devisNestedInput
     lignes?: SalesQuoteLineUncheckedUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUncheckedUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteCreateManyInput = {
@@ -37112,6 +41517,547 @@ export namespace Prisma {
     designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
     unite_code_snapshot?: StringFieldUpdateOperationsInput | string
     quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_id?: StringFieldUpdateOperationsInput | string
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderCreateInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    responsable_suivi_id: string
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    devis?: SalesQuoteCreateNestedOneWithoutConverted_orderInput
+    client: CustomerCreateNestedOneWithoutOrdersInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
+    modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
+    formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
+    motif_solde_annul?: ReasonActionCreateNestedOneWithoutClosed_ordersInput
+    lignes?: SalesOrderLineCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: SalesOrderLineUncheckedCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    devis?: SalesQuoteUpdateOneWithoutConverted_orderNestedInput
+    client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
+    formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
+    motif_solde_annul?: ReasonActionUpdateOneWithoutClosed_ordersNestedInput
+    lignes?: SalesOrderLineUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: SalesOrderLineUncheckedUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderCreateManyInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SalesOrderUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SalesOrderUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SalesOrderLineCreateInput = {
+    id?: string
+    tenant_id: string
+    ordre: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+    commande: SalesOrderCreateNestedOneWithoutLignesInput
+    article: ArticleServiceCreateNestedOneWithoutOrder_linesInput
+    tva: VatRateCreateNestedOneWithoutOrder_linesInput
+  }
+
+  export type SalesOrderLineUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    commande_id: string
+    ordre: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_id: string
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commande?: SalesOrderUpdateOneRequiredWithoutLignesNestedInput
+    article?: ArticleServiceUpdateOneRequiredWithoutOrder_linesNestedInput
+    tva?: VatRateUpdateOneRequiredWithoutOrder_linesNestedInput
+  }
+
+  export type SalesOrderLineUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    commande_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_id?: StringFieldUpdateOperationsInput | string
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineCreateManyInput = {
+    id?: string
+    tenant_id: string
+    commande_id: string
+    ordre: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_id: string
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    commande_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
     tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -37670,11 +42616,21 @@ export namespace Prisma {
     none?: CustomerWhereInput
   }
 
+  export type SalesOrderListRelationFilter = {
+    every?: SalesOrderWhereInput
+    some?: SalesOrderWhereInput
+    none?: SalesOrderWhereInput
+  }
+
   export type PricingOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type CustomerOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SalesOrderOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -37786,11 +42742,21 @@ export namespace Prisma {
     none?: SalesQuoteLineWhereInput
   }
 
+  export type SalesOrderLineListRelationFilter = {
+    every?: SalesOrderLineWhereInput
+    some?: SalesOrderLineWhereInput
+    none?: SalesOrderLineWhereInput
+  }
+
   export type PricingPeriodOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
   export type SalesQuoteLineOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type SalesOrderLineOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -39234,6 +44200,11 @@ export namespace Prisma {
     isNot?: PriceListWhereInput | null
   }
 
+  export type SalesOrderNullableScalarRelationFilter = {
+    is?: SalesOrderWhereInput | null
+    isNot?: SalesOrderWhereInput | null
+  }
+
   export type SalesQuoteTenant_idNumero_devisVersion_numCompoundUniqueInput = {
     tenant_id: string
     numero_devis: string
@@ -39592,6 +44563,349 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumLineDiscountTypeFilter<$PrismaModel>
     _max?: NestedEnumLineDiscountTypeFilter<$PrismaModel>
+  }
+
+  export type EnumOrderStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrderStatusFilter<$PrismaModel> | $Enums.OrderStatus
+  }
+
+  export type EnumOrderStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumOrderStatusNullableFilter<$PrismaModel> | $Enums.OrderStatus | null
+  }
+
+  export type PenaltyFormulaNullableScalarRelationFilter = {
+    is?: PenaltyFormulaWhereInput | null
+    isNot?: PenaltyFormulaWhereInput | null
+  }
+
+  export type SalesOrderTenant_idNumero_commandeCompoundUniqueInput = {
+    tenant_id: string
+    numero_commande: string
+  }
+
+  export type SalesOrderCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_commande?: SortOrder
+    devis_id?: SortOrder
+    client_id?: SortOrder
+    secteur_zone_id?: SortOrder
+    date_commande?: SortOrder
+    date_livraison_prevue?: SortOrder
+    modalite_paiement_id?: SortOrder
+    responsable_suivi_id?: SortOrder
+    formule_penalite_id?: SortOrder
+    statut?: SortOrder
+    statut_avant_annulation?: SortOrder
+    est_bloquee_encours?: SortOrder
+    depassement_encours_tnd?: SortOrder
+    debloquee_par_user_id?: SortOrder
+    debloquee_at?: SortOrder
+    motif_deblocage?: SortOrder
+    motif_solde_annul_id?: SortOrder
+    demandeur_annulation_id?: SortOrder
+    valideur_annulation_id?: SortOrder
+    commentaire_cycle?: SortOrder
+    commandes_doublons_ids?: SortOrder
+    notes?: SortOrder
+    total_brut_ht?: SortOrder
+    total_remise?: SortOrder
+    total_net_ht?: SortOrder
+    total_fodec?: SortOrder
+    total_base_tva?: SortOrder
+    total_tva?: SortOrder
+    total_tva_suspendue?: SortOrder
+    total_ttc?: SortOrder
+    vat_breakdown_json?: SortOrder
+    client_snapshot_json?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type SalesOrderAvgOrderByAggregateInput = {
+    depassement_encours_tnd?: SortOrder
+    total_brut_ht?: SortOrder
+    total_remise?: SortOrder
+    total_net_ht?: SortOrder
+    total_fodec?: SortOrder
+    total_base_tva?: SortOrder
+    total_tva?: SortOrder
+    total_tva_suspendue?: SortOrder
+    total_ttc?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type SalesOrderMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_commande?: SortOrder
+    devis_id?: SortOrder
+    client_id?: SortOrder
+    secteur_zone_id?: SortOrder
+    date_commande?: SortOrder
+    date_livraison_prevue?: SortOrder
+    modalite_paiement_id?: SortOrder
+    responsable_suivi_id?: SortOrder
+    formule_penalite_id?: SortOrder
+    statut?: SortOrder
+    statut_avant_annulation?: SortOrder
+    est_bloquee_encours?: SortOrder
+    depassement_encours_tnd?: SortOrder
+    debloquee_par_user_id?: SortOrder
+    debloquee_at?: SortOrder
+    motif_deblocage?: SortOrder
+    motif_solde_annul_id?: SortOrder
+    demandeur_annulation_id?: SortOrder
+    valideur_annulation_id?: SortOrder
+    commentaire_cycle?: SortOrder
+    notes?: SortOrder
+    total_brut_ht?: SortOrder
+    total_remise?: SortOrder
+    total_net_ht?: SortOrder
+    total_fodec?: SortOrder
+    total_base_tva?: SortOrder
+    total_tva?: SortOrder
+    total_tva_suspendue?: SortOrder
+    total_ttc?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type SalesOrderMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_commande?: SortOrder
+    devis_id?: SortOrder
+    client_id?: SortOrder
+    secteur_zone_id?: SortOrder
+    date_commande?: SortOrder
+    date_livraison_prevue?: SortOrder
+    modalite_paiement_id?: SortOrder
+    responsable_suivi_id?: SortOrder
+    formule_penalite_id?: SortOrder
+    statut?: SortOrder
+    statut_avant_annulation?: SortOrder
+    est_bloquee_encours?: SortOrder
+    depassement_encours_tnd?: SortOrder
+    debloquee_par_user_id?: SortOrder
+    debloquee_at?: SortOrder
+    motif_deblocage?: SortOrder
+    motif_solde_annul_id?: SortOrder
+    demandeur_annulation_id?: SortOrder
+    valideur_annulation_id?: SortOrder
+    commentaire_cycle?: SortOrder
+    notes?: SortOrder
+    total_brut_ht?: SortOrder
+    total_remise?: SortOrder
+    total_net_ht?: SortOrder
+    total_fodec?: SortOrder
+    total_base_tva?: SortOrder
+    total_tva?: SortOrder
+    total_tva_suspendue?: SortOrder
+    total_ttc?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type SalesOrderSumOrderByAggregateInput = {
+    depassement_encours_tnd?: SortOrder
+    total_brut_ht?: SortOrder
+    total_remise?: SortOrder
+    total_net_ht?: SortOrder
+    total_fodec?: SortOrder
+    total_base_tva?: SortOrder
+    total_tva?: SortOrder
+    total_tva_suspendue?: SortOrder
+    total_ttc?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type EnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrderStatusWithAggregatesFilter<$PrismaModel> | $Enums.OrderStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrderStatusFilter<$PrismaModel>
+    _max?: NestedEnumOrderStatusFilter<$PrismaModel>
+  }
+
+  export type EnumOrderStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumOrderStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.OrderStatus | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumOrderStatusNullableFilter<$PrismaModel>
+    _max?: NestedEnumOrderStatusNullableFilter<$PrismaModel>
+  }
+
+  export type SalesOrderScalarRelationFilter = {
+    is?: SalesOrderWhereInput
+    isNot?: SalesOrderWhereInput
+  }
+
+  export type SalesOrderLineCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    commande_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrder
+    designation_complementaire?: SortOrder
+    unite_code_snapshot?: SortOrder
+    qte_commandee?: SortOrder
+    qte_livree?: SortOrder
+    qte_facturee?: SortOrder
+    qte_soldee?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    tarif_source?: SortOrder
+    tarif_source_id?: SortOrder
+    discount_type?: SortOrder
+    taux_remise_pct?: SortOrder
+    remise_fixe_tnd?: SortOrder
+    remise_depasse_plafond?: SortOrder
+    soumis_fodec?: SortOrder
+    tva_id?: SortOrder
+    tva_code_snapshot?: SortOrder
+    taux_tva_theorique?: SortOrder
+    taux_tva_effectif?: SortOrder
+    brut_ht?: SortOrder
+    montant_remise?: SortOrder
+    net_ht?: SortOrder
+    montant_fodec?: SortOrder
+    base_tva?: SortOrder
+    montant_tva?: SortOrder
+    montant_ttc?: SortOrder
+  }
+
+  export type SalesOrderLineAvgOrderByAggregateInput = {
+    ordre?: SortOrder
+    qte_commandee?: SortOrder
+    qte_livree?: SortOrder
+    qte_facturee?: SortOrder
+    qte_soldee?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    taux_remise_pct?: SortOrder
+    remise_fixe_tnd?: SortOrder
+    taux_tva_theorique?: SortOrder
+    taux_tva_effectif?: SortOrder
+    brut_ht?: SortOrder
+    montant_remise?: SortOrder
+    net_ht?: SortOrder
+    montant_fodec?: SortOrder
+    base_tva?: SortOrder
+    montant_tva?: SortOrder
+    montant_ttc?: SortOrder
+  }
+
+  export type SalesOrderLineMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    commande_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrder
+    designation_complementaire?: SortOrder
+    unite_code_snapshot?: SortOrder
+    qte_commandee?: SortOrder
+    qte_livree?: SortOrder
+    qte_facturee?: SortOrder
+    qte_soldee?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    tarif_source?: SortOrder
+    tarif_source_id?: SortOrder
+    discount_type?: SortOrder
+    taux_remise_pct?: SortOrder
+    remise_fixe_tnd?: SortOrder
+    remise_depasse_plafond?: SortOrder
+    soumis_fodec?: SortOrder
+    tva_id?: SortOrder
+    tva_code_snapshot?: SortOrder
+    taux_tva_theorique?: SortOrder
+    taux_tva_effectif?: SortOrder
+    brut_ht?: SortOrder
+    montant_remise?: SortOrder
+    net_ht?: SortOrder
+    montant_fodec?: SortOrder
+    base_tva?: SortOrder
+    montant_tva?: SortOrder
+    montant_ttc?: SortOrder
+  }
+
+  export type SalesOrderLineMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    commande_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrder
+    designation_complementaire?: SortOrder
+    unite_code_snapshot?: SortOrder
+    qte_commandee?: SortOrder
+    qte_livree?: SortOrder
+    qte_facturee?: SortOrder
+    qte_soldee?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    tarif_source?: SortOrder
+    tarif_source_id?: SortOrder
+    discount_type?: SortOrder
+    taux_remise_pct?: SortOrder
+    remise_fixe_tnd?: SortOrder
+    remise_depasse_plafond?: SortOrder
+    soumis_fodec?: SortOrder
+    tva_id?: SortOrder
+    tva_code_snapshot?: SortOrder
+    taux_tva_theorique?: SortOrder
+    taux_tva_effectif?: SortOrder
+    brut_ht?: SortOrder
+    montant_remise?: SortOrder
+    net_ht?: SortOrder
+    montant_fodec?: SortOrder
+    base_tva?: SortOrder
+    montant_tva?: SortOrder
+    montant_ttc?: SortOrder
+  }
+
+  export type SalesOrderLineSumOrderByAggregateInput = {
+    ordre?: SortOrder
+    qte_commandee?: SortOrder
+    qte_livree?: SortOrder
+    qte_facturee?: SortOrder
+    qte_soldee?: SortOrder
+    prix_unitaire_ht?: SortOrder
+    taux_remise_pct?: SortOrder
+    remise_fixe_tnd?: SortOrder
+    taux_tva_theorique?: SortOrder
+    taux_tva_effectif?: SortOrder
+    brut_ht?: SortOrder
+    montant_remise?: SortOrder
+    net_ht?: SortOrder
+    montant_fodec?: SortOrder
+    base_tva?: SortOrder
+    montant_tva?: SortOrder
+    montant_ttc?: SortOrder
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -40045,6 +45359,13 @@ export namespace Prisma {
     connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
   }
 
+  export type SalesOrderCreateNestedManyWithoutSecteur_zoneInput = {
+    create?: XOR<SalesOrderCreateWithoutSecteur_zoneInput, SalesOrderUncheckedCreateWithoutSecteur_zoneInput> | SalesOrderCreateWithoutSecteur_zoneInput[] | SalesOrderUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutSecteur_zoneInput | SalesOrderCreateOrConnectWithoutSecteur_zoneInput[]
+    createMany?: SalesOrderCreateManySecteur_zoneInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+  }
+
   export type SectorZoneUncheckedCreateNestedManyWithoutParentInput = {
     create?: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput> | SectorZoneCreateWithoutParentInput[] | SectorZoneUncheckedCreateWithoutParentInput[]
     connectOrCreate?: SectorZoneCreateOrConnectWithoutParentInput | SectorZoneCreateOrConnectWithoutParentInput[]
@@ -40064,6 +45385,13 @@ export namespace Prisma {
     connectOrCreate?: CustomerCreateOrConnectWithoutSecteur_zoneInput | CustomerCreateOrConnectWithoutSecteur_zoneInput[]
     createMany?: CustomerCreateManySecteur_zoneInputEnvelope
     connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+  }
+
+  export type SalesOrderUncheckedCreateNestedManyWithoutSecteur_zoneInput = {
+    create?: XOR<SalesOrderCreateWithoutSecteur_zoneInput, SalesOrderUncheckedCreateWithoutSecteur_zoneInput> | SalesOrderCreateWithoutSecteur_zoneInput[] | SalesOrderUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutSecteur_zoneInput | SalesOrderCreateOrConnectWithoutSecteur_zoneInput[]
+    createMany?: SalesOrderCreateManySecteur_zoneInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
   }
 
   export type VocabularyUpdateOneRequiredWithoutSectorsNestedInput = {
@@ -40126,6 +45454,20 @@ export namespace Prisma {
     deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
   }
 
+  export type SalesOrderUpdateManyWithoutSecteur_zoneNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutSecteur_zoneInput, SalesOrderUncheckedCreateWithoutSecteur_zoneInput> | SalesOrderCreateWithoutSecteur_zoneInput[] | SalesOrderUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutSecteur_zoneInput | SalesOrderCreateOrConnectWithoutSecteur_zoneInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutSecteur_zoneInput | SalesOrderUpsertWithWhereUniqueWithoutSecteur_zoneInput[]
+    createMany?: SalesOrderCreateManySecteur_zoneInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutSecteur_zoneInput | SalesOrderUpdateWithWhereUniqueWithoutSecteur_zoneInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutSecteur_zoneInput | SalesOrderUpdateManyWithWhereWithoutSecteur_zoneInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+  }
+
   export type SectorZoneUncheckedUpdateManyWithoutParentNestedInput = {
     create?: XOR<SectorZoneCreateWithoutParentInput, SectorZoneUncheckedCreateWithoutParentInput> | SectorZoneCreateWithoutParentInput[] | SectorZoneUncheckedCreateWithoutParentInput[]
     connectOrCreate?: SectorZoneCreateOrConnectWithoutParentInput | SectorZoneCreateOrConnectWithoutParentInput[]
@@ -40168,6 +45510,20 @@ export namespace Prisma {
     deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
   }
 
+  export type SalesOrderUncheckedUpdateManyWithoutSecteur_zoneNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutSecteur_zoneInput, SalesOrderUncheckedCreateWithoutSecteur_zoneInput> | SalesOrderCreateWithoutSecteur_zoneInput[] | SalesOrderUncheckedCreateWithoutSecteur_zoneInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutSecteur_zoneInput | SalesOrderCreateOrConnectWithoutSecteur_zoneInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutSecteur_zoneInput | SalesOrderUpsertWithWhereUniqueWithoutSecteur_zoneInput[]
+    createMany?: SalesOrderCreateManySecteur_zoneInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutSecteur_zoneInput | SalesOrderUpdateWithWhereUniqueWithoutSecteur_zoneInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutSecteur_zoneInput | SalesOrderUpdateManyWithWhereWithoutSecteur_zoneInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+  }
+
   export type ArticleFamilyCreateNestedManyWithoutTva_defautInput = {
     create?: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput> | ArticleFamilyCreateWithoutTva_defautInput[] | ArticleFamilyUncheckedCreateWithoutTva_defautInput[]
     connectOrCreate?: ArticleFamilyCreateOrConnectWithoutTva_defautInput | ArticleFamilyCreateOrConnectWithoutTva_defautInput[]
@@ -40189,6 +45545,13 @@ export namespace Prisma {
     connect?: SalesQuoteLineWhereUniqueInput | SalesQuoteLineWhereUniqueInput[]
   }
 
+  export type SalesOrderLineCreateNestedManyWithoutTvaInput = {
+    create?: XOR<SalesOrderLineCreateWithoutTvaInput, SalesOrderLineUncheckedCreateWithoutTvaInput> | SalesOrderLineCreateWithoutTvaInput[] | SalesOrderLineUncheckedCreateWithoutTvaInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutTvaInput | SalesOrderLineCreateOrConnectWithoutTvaInput[]
+    createMany?: SalesOrderLineCreateManyTvaInputEnvelope
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+  }
+
   export type ArticleFamilyUncheckedCreateNestedManyWithoutTva_defautInput = {
     create?: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput> | ArticleFamilyCreateWithoutTva_defautInput[] | ArticleFamilyUncheckedCreateWithoutTva_defautInput[]
     connectOrCreate?: ArticleFamilyCreateOrConnectWithoutTva_defautInput | ArticleFamilyCreateOrConnectWithoutTva_defautInput[]
@@ -40208,6 +45571,13 @@ export namespace Prisma {
     connectOrCreate?: SalesQuoteLineCreateOrConnectWithoutTvaInput | SalesQuoteLineCreateOrConnectWithoutTvaInput[]
     createMany?: SalesQuoteLineCreateManyTvaInputEnvelope
     connect?: SalesQuoteLineWhereUniqueInput | SalesQuoteLineWhereUniqueInput[]
+  }
+
+  export type SalesOrderLineUncheckedCreateNestedManyWithoutTvaInput = {
+    create?: XOR<SalesOrderLineCreateWithoutTvaInput, SalesOrderLineUncheckedCreateWithoutTvaInput> | SalesOrderLineCreateWithoutTvaInput[] | SalesOrderLineUncheckedCreateWithoutTvaInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutTvaInput | SalesOrderLineCreateOrConnectWithoutTvaInput[]
+    createMany?: SalesOrderLineCreateManyTvaInputEnvelope
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
   }
 
   export type DecimalFieldUpdateOperationsInput = {
@@ -40260,6 +45630,20 @@ export namespace Prisma {
     deleteMany?: SalesQuoteLineScalarWhereInput | SalesQuoteLineScalarWhereInput[]
   }
 
+  export type SalesOrderLineUpdateManyWithoutTvaNestedInput = {
+    create?: XOR<SalesOrderLineCreateWithoutTvaInput, SalesOrderLineUncheckedCreateWithoutTvaInput> | SalesOrderLineCreateWithoutTvaInput[] | SalesOrderLineUncheckedCreateWithoutTvaInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutTvaInput | SalesOrderLineCreateOrConnectWithoutTvaInput[]
+    upsert?: SalesOrderLineUpsertWithWhereUniqueWithoutTvaInput | SalesOrderLineUpsertWithWhereUniqueWithoutTvaInput[]
+    createMany?: SalesOrderLineCreateManyTvaInputEnvelope
+    set?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    disconnect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    delete?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    update?: SalesOrderLineUpdateWithWhereUniqueWithoutTvaInput | SalesOrderLineUpdateWithWhereUniqueWithoutTvaInput[]
+    updateMany?: SalesOrderLineUpdateManyWithWhereWithoutTvaInput | SalesOrderLineUpdateManyWithWhereWithoutTvaInput[]
+    deleteMany?: SalesOrderLineScalarWhereInput | SalesOrderLineScalarWhereInput[]
+  }
+
   export type ArticleFamilyUncheckedUpdateManyWithoutTva_defautNestedInput = {
     create?: XOR<ArticleFamilyCreateWithoutTva_defautInput, ArticleFamilyUncheckedCreateWithoutTva_defautInput> | ArticleFamilyCreateWithoutTva_defautInput[] | ArticleFamilyUncheckedCreateWithoutTva_defautInput[]
     connectOrCreate?: ArticleFamilyCreateOrConnectWithoutTva_defautInput | ArticleFamilyCreateOrConnectWithoutTva_defautInput[]
@@ -40300,6 +45684,20 @@ export namespace Prisma {
     update?: SalesQuoteLineUpdateWithWhereUniqueWithoutTvaInput | SalesQuoteLineUpdateWithWhereUniqueWithoutTvaInput[]
     updateMany?: SalesQuoteLineUpdateManyWithWhereWithoutTvaInput | SalesQuoteLineUpdateManyWithWhereWithoutTvaInput[]
     deleteMany?: SalesQuoteLineScalarWhereInput | SalesQuoteLineScalarWhereInput[]
+  }
+
+  export type SalesOrderLineUncheckedUpdateManyWithoutTvaNestedInput = {
+    create?: XOR<SalesOrderLineCreateWithoutTvaInput, SalesOrderLineUncheckedCreateWithoutTvaInput> | SalesOrderLineCreateWithoutTvaInput[] | SalesOrderLineUncheckedCreateWithoutTvaInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutTvaInput | SalesOrderLineCreateOrConnectWithoutTvaInput[]
+    upsert?: SalesOrderLineUpsertWithWhereUniqueWithoutTvaInput | SalesOrderLineUpsertWithWhereUniqueWithoutTvaInput[]
+    createMany?: SalesOrderLineCreateManyTvaInputEnvelope
+    set?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    disconnect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    delete?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    update?: SalesOrderLineUpdateWithWhereUniqueWithoutTvaInput | SalesOrderLineUpdateWithWhereUniqueWithoutTvaInput[]
+    updateMany?: SalesOrderLineUpdateManyWithWhereWithoutTvaInput | SalesOrderLineUpdateManyWithWhereWithoutTvaInput[]
+    deleteMany?: SalesOrderLineScalarWhereInput | SalesOrderLineScalarWhereInput[]
   }
 
   export type VocabularyCreateNestedOneWithoutFamily_naturesInput = {
@@ -40579,6 +45977,13 @@ export namespace Prisma {
     connect?: SalesQuoteLineWhereUniqueInput | SalesQuoteLineWhereUniqueInput[]
   }
 
+  export type SalesOrderLineCreateNestedManyWithoutArticleInput = {
+    create?: XOR<SalesOrderLineCreateWithoutArticleInput, SalesOrderLineUncheckedCreateWithoutArticleInput> | SalesOrderLineCreateWithoutArticleInput[] | SalesOrderLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutArticleInput | SalesOrderLineCreateOrConnectWithoutArticleInput[]
+    createMany?: SalesOrderLineCreateManyArticleInputEnvelope
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+  }
+
   export type PricingUncheckedCreateNestedManyWithoutArticleInput = {
     create?: XOR<PricingCreateWithoutArticleInput, PricingUncheckedCreateWithoutArticleInput> | PricingCreateWithoutArticleInput[] | PricingUncheckedCreateWithoutArticleInput[]
     connectOrCreate?: PricingCreateOrConnectWithoutArticleInput | PricingCreateOrConnectWithoutArticleInput[]
@@ -40598,6 +46003,13 @@ export namespace Prisma {
     connectOrCreate?: SalesQuoteLineCreateOrConnectWithoutArticleInput | SalesQuoteLineCreateOrConnectWithoutArticleInput[]
     createMany?: SalesQuoteLineCreateManyArticleInputEnvelope
     connect?: SalesQuoteLineWhereUniqueInput | SalesQuoteLineWhereUniqueInput[]
+  }
+
+  export type SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<SalesOrderLineCreateWithoutArticleInput, SalesOrderLineUncheckedCreateWithoutArticleInput> | SalesOrderLineCreateWithoutArticleInput[] | SalesOrderLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutArticleInput | SalesOrderLineCreateOrConnectWithoutArticleInput[]
+    createMany?: SalesOrderLineCreateManyArticleInputEnvelope
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
   }
 
   export type EnumArticleStatusFieldUpdateOperationsInput = {
@@ -40688,6 +46100,20 @@ export namespace Prisma {
     deleteMany?: SalesQuoteLineScalarWhereInput | SalesQuoteLineScalarWhereInput[]
   }
 
+  export type SalesOrderLineUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<SalesOrderLineCreateWithoutArticleInput, SalesOrderLineUncheckedCreateWithoutArticleInput> | SalesOrderLineCreateWithoutArticleInput[] | SalesOrderLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutArticleInput | SalesOrderLineCreateOrConnectWithoutArticleInput[]
+    upsert?: SalesOrderLineUpsertWithWhereUniqueWithoutArticleInput | SalesOrderLineUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: SalesOrderLineCreateManyArticleInputEnvelope
+    set?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    disconnect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    delete?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    update?: SalesOrderLineUpdateWithWhereUniqueWithoutArticleInput | SalesOrderLineUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: SalesOrderLineUpdateManyWithWhereWithoutArticleInput | SalesOrderLineUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: SalesOrderLineScalarWhereInput | SalesOrderLineScalarWhereInput[]
+  }
+
   export type PricingUncheckedUpdateManyWithoutArticleNestedInput = {
     create?: XOR<PricingCreateWithoutArticleInput, PricingUncheckedCreateWithoutArticleInput> | PricingCreateWithoutArticleInput[] | PricingUncheckedCreateWithoutArticleInput[]
     connectOrCreate?: PricingCreateOrConnectWithoutArticleInput | PricingCreateOrConnectWithoutArticleInput[]
@@ -40728,6 +46154,20 @@ export namespace Prisma {
     update?: SalesQuoteLineUpdateWithWhereUniqueWithoutArticleInput | SalesQuoteLineUpdateWithWhereUniqueWithoutArticleInput[]
     updateMany?: SalesQuoteLineUpdateManyWithWhereWithoutArticleInput | SalesQuoteLineUpdateManyWithWhereWithoutArticleInput[]
     deleteMany?: SalesQuoteLineScalarWhereInput | SalesQuoteLineScalarWhereInput[]
+  }
+
+  export type SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<SalesOrderLineCreateWithoutArticleInput, SalesOrderLineUncheckedCreateWithoutArticleInput> | SalesOrderLineCreateWithoutArticleInput[] | SalesOrderLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutArticleInput | SalesOrderLineCreateOrConnectWithoutArticleInput[]
+    upsert?: SalesOrderLineUpsertWithWhereUniqueWithoutArticleInput | SalesOrderLineUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: SalesOrderLineCreateManyArticleInputEnvelope
+    set?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    disconnect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    delete?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    update?: SalesOrderLineUpdateWithWhereUniqueWithoutArticleInput | SalesOrderLineUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: SalesOrderLineUpdateManyWithWhereWithoutArticleInput | SalesOrderLineUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: SalesOrderLineScalarWhereInput | SalesOrderLineScalarWhereInput[]
   }
 
   export type ArticleServiceCreateNestedOneWithoutPricingsInput = {
@@ -40864,6 +46304,13 @@ export namespace Prisma {
     connect?: SalesQuoteWhereUniqueInput | SalesQuoteWhereUniqueInput[]
   }
 
+  export type SalesOrderCreateNestedManyWithoutModalite_paiementInput = {
+    create?: XOR<SalesOrderCreateWithoutModalite_paiementInput, SalesOrderUncheckedCreateWithoutModalite_paiementInput> | SalesOrderCreateWithoutModalite_paiementInput[] | SalesOrderUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutModalite_paiementInput | SalesOrderCreateOrConnectWithoutModalite_paiementInput[]
+    createMany?: SalesOrderCreateManyModalite_paiementInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+  }
+
   export type CustomerUncheckedCreateNestedManyWithoutModalite_paiementInput = {
     create?: XOR<CustomerCreateWithoutModalite_paiementInput, CustomerUncheckedCreateWithoutModalite_paiementInput> | CustomerCreateWithoutModalite_paiementInput[] | CustomerUncheckedCreateWithoutModalite_paiementInput[]
     connectOrCreate?: CustomerCreateOrConnectWithoutModalite_paiementInput | CustomerCreateOrConnectWithoutModalite_paiementInput[]
@@ -40876,6 +46323,13 @@ export namespace Prisma {
     connectOrCreate?: SalesQuoteCreateOrConnectWithoutModalite_paiementInput | SalesQuoteCreateOrConnectWithoutModalite_paiementInput[]
     createMany?: SalesQuoteCreateManyModalite_paiementInputEnvelope
     connect?: SalesQuoteWhereUniqueInput | SalesQuoteWhereUniqueInput[]
+  }
+
+  export type SalesOrderUncheckedCreateNestedManyWithoutModalite_paiementInput = {
+    create?: XOR<SalesOrderCreateWithoutModalite_paiementInput, SalesOrderUncheckedCreateWithoutModalite_paiementInput> | SalesOrderCreateWithoutModalite_paiementInput[] | SalesOrderUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutModalite_paiementInput | SalesOrderCreateOrConnectWithoutModalite_paiementInput[]
+    createMany?: SalesOrderCreateManyModalite_paiementInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
   }
 
   export type EnumPaymentMethodFieldUpdateOperationsInput = {
@@ -40914,6 +46368,20 @@ export namespace Prisma {
     deleteMany?: SalesQuoteScalarWhereInput | SalesQuoteScalarWhereInput[]
   }
 
+  export type SalesOrderUpdateManyWithoutModalite_paiementNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutModalite_paiementInput, SalesOrderUncheckedCreateWithoutModalite_paiementInput> | SalesOrderCreateWithoutModalite_paiementInput[] | SalesOrderUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutModalite_paiementInput | SalesOrderCreateOrConnectWithoutModalite_paiementInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutModalite_paiementInput | SalesOrderUpsertWithWhereUniqueWithoutModalite_paiementInput[]
+    createMany?: SalesOrderCreateManyModalite_paiementInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutModalite_paiementInput | SalesOrderUpdateWithWhereUniqueWithoutModalite_paiementInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutModalite_paiementInput | SalesOrderUpdateManyWithWhereWithoutModalite_paiementInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+  }
+
   export type CustomerUncheckedUpdateManyWithoutModalite_paiementNestedInput = {
     create?: XOR<CustomerCreateWithoutModalite_paiementInput, CustomerUncheckedCreateWithoutModalite_paiementInput> | CustomerCreateWithoutModalite_paiementInput[] | CustomerUncheckedCreateWithoutModalite_paiementInput[]
     connectOrCreate?: CustomerCreateOrConnectWithoutModalite_paiementInput | CustomerCreateOrConnectWithoutModalite_paiementInput[]
@@ -40942,6 +46410,20 @@ export namespace Prisma {
     deleteMany?: SalesQuoteScalarWhereInput | SalesQuoteScalarWhereInput[]
   }
 
+  export type SalesOrderUncheckedUpdateManyWithoutModalite_paiementNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutModalite_paiementInput, SalesOrderUncheckedCreateWithoutModalite_paiementInput> | SalesOrderCreateWithoutModalite_paiementInput[] | SalesOrderUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutModalite_paiementInput | SalesOrderCreateOrConnectWithoutModalite_paiementInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutModalite_paiementInput | SalesOrderUpsertWithWhereUniqueWithoutModalite_paiementInput[]
+    createMany?: SalesOrderCreateManyModalite_paiementInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutModalite_paiementInput | SalesOrderUpdateWithWhereUniqueWithoutModalite_paiementInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutModalite_paiementInput | SalesOrderUpdateManyWithWhereWithoutModalite_paiementInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+  }
+
   export type CustomerCategoryCreateNestedManyWithoutScenario_relanceInput = {
     create?: XOR<CustomerCategoryCreateWithoutScenario_relanceInput, CustomerCategoryUncheckedCreateWithoutScenario_relanceInput> | CustomerCategoryCreateWithoutScenario_relanceInput[] | CustomerCategoryUncheckedCreateWithoutScenario_relanceInput[]
     connectOrCreate?: CustomerCategoryCreateOrConnectWithoutScenario_relanceInput | CustomerCategoryCreateOrConnectWithoutScenario_relanceInput[]
@@ -40956,6 +46438,13 @@ export namespace Prisma {
     connect?: SalesQuoteWhereUniqueInput | SalesQuoteWhereUniqueInput[]
   }
 
+  export type SalesOrderCreateNestedManyWithoutMotif_solde_annulInput = {
+    create?: XOR<SalesOrderCreateWithoutMotif_solde_annulInput, SalesOrderUncheckedCreateWithoutMotif_solde_annulInput> | SalesOrderCreateWithoutMotif_solde_annulInput[] | SalesOrderUncheckedCreateWithoutMotif_solde_annulInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutMotif_solde_annulInput | SalesOrderCreateOrConnectWithoutMotif_solde_annulInput[]
+    createMany?: SalesOrderCreateManyMotif_solde_annulInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+  }
+
   export type CustomerCategoryUncheckedCreateNestedManyWithoutScenario_relanceInput = {
     create?: XOR<CustomerCategoryCreateWithoutScenario_relanceInput, CustomerCategoryUncheckedCreateWithoutScenario_relanceInput> | CustomerCategoryCreateWithoutScenario_relanceInput[] | CustomerCategoryUncheckedCreateWithoutScenario_relanceInput[]
     connectOrCreate?: CustomerCategoryCreateOrConnectWithoutScenario_relanceInput | CustomerCategoryCreateOrConnectWithoutScenario_relanceInput[]
@@ -40968,6 +46457,13 @@ export namespace Prisma {
     connectOrCreate?: SalesQuoteCreateOrConnectWithoutMotif_rejetInput | SalesQuoteCreateOrConnectWithoutMotif_rejetInput[]
     createMany?: SalesQuoteCreateManyMotif_rejetInputEnvelope
     connect?: SalesQuoteWhereUniqueInput | SalesQuoteWhereUniqueInput[]
+  }
+
+  export type SalesOrderUncheckedCreateNestedManyWithoutMotif_solde_annulInput = {
+    create?: XOR<SalesOrderCreateWithoutMotif_solde_annulInput, SalesOrderUncheckedCreateWithoutMotif_solde_annulInput> | SalesOrderCreateWithoutMotif_solde_annulInput[] | SalesOrderUncheckedCreateWithoutMotif_solde_annulInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutMotif_solde_annulInput | SalesOrderCreateOrConnectWithoutMotif_solde_annulInput[]
+    createMany?: SalesOrderCreateManyMotif_solde_annulInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
   }
 
   export type EnumReasonUsageCategoryFieldUpdateOperationsInput = {
@@ -41014,6 +46510,20 @@ export namespace Prisma {
     deleteMany?: SalesQuoteScalarWhereInput | SalesQuoteScalarWhereInput[]
   }
 
+  export type SalesOrderUpdateManyWithoutMotif_solde_annulNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutMotif_solde_annulInput, SalesOrderUncheckedCreateWithoutMotif_solde_annulInput> | SalesOrderCreateWithoutMotif_solde_annulInput[] | SalesOrderUncheckedCreateWithoutMotif_solde_annulInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutMotif_solde_annulInput | SalesOrderCreateOrConnectWithoutMotif_solde_annulInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutMotif_solde_annulInput | SalesOrderUpsertWithWhereUniqueWithoutMotif_solde_annulInput[]
+    createMany?: SalesOrderCreateManyMotif_solde_annulInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutMotif_solde_annulInput | SalesOrderUpdateWithWhereUniqueWithoutMotif_solde_annulInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutMotif_solde_annulInput | SalesOrderUpdateManyWithWhereWithoutMotif_solde_annulInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+  }
+
   export type CustomerCategoryUncheckedUpdateManyWithoutScenario_relanceNestedInput = {
     create?: XOR<CustomerCategoryCreateWithoutScenario_relanceInput, CustomerCategoryUncheckedCreateWithoutScenario_relanceInput> | CustomerCategoryCreateWithoutScenario_relanceInput[] | CustomerCategoryUncheckedCreateWithoutScenario_relanceInput[]
     connectOrCreate?: CustomerCategoryCreateOrConnectWithoutScenario_relanceInput | CustomerCategoryCreateOrConnectWithoutScenario_relanceInput[]
@@ -41040,6 +46550,20 @@ export namespace Prisma {
     update?: SalesQuoteUpdateWithWhereUniqueWithoutMotif_rejetInput | SalesQuoteUpdateWithWhereUniqueWithoutMotif_rejetInput[]
     updateMany?: SalesQuoteUpdateManyWithWhereWithoutMotif_rejetInput | SalesQuoteUpdateManyWithWhereWithoutMotif_rejetInput[]
     deleteMany?: SalesQuoteScalarWhereInput | SalesQuoteScalarWhereInput[]
+  }
+
+  export type SalesOrderUncheckedUpdateManyWithoutMotif_solde_annulNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutMotif_solde_annulInput, SalesOrderUncheckedCreateWithoutMotif_solde_annulInput> | SalesOrderCreateWithoutMotif_solde_annulInput[] | SalesOrderUncheckedCreateWithoutMotif_solde_annulInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutMotif_solde_annulInput | SalesOrderCreateOrConnectWithoutMotif_solde_annulInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutMotif_solde_annulInput | SalesOrderUpsertWithWhereUniqueWithoutMotif_solde_annulInput[]
+    createMany?: SalesOrderCreateManyMotif_solde_annulInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutMotif_solde_annulInput | SalesOrderUpdateWithWhereUniqueWithoutMotif_solde_annulInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutMotif_solde_annulInput | SalesOrderUpdateManyWithWhereWithoutMotif_solde_annulInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
   }
 
   export type ReasonActionCreateNestedOneWithoutCustomer_categoriesInput = {
@@ -41220,6 +46744,13 @@ export namespace Prisma {
     connect?: SalesQuoteWhereUniqueInput | SalesQuoteWhereUniqueInput[]
   }
 
+  export type SalesOrderCreateNestedManyWithoutClientInput = {
+    create?: XOR<SalesOrderCreateWithoutClientInput, SalesOrderUncheckedCreateWithoutClientInput> | SalesOrderCreateWithoutClientInput[] | SalesOrderUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutClientInput | SalesOrderCreateOrConnectWithoutClientInput[]
+    createMany?: SalesOrderCreateManyClientInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+  }
+
   export type PriceListUncheckedCreateNestedManyWithoutClientInput = {
     create?: XOR<PriceListCreateWithoutClientInput, PriceListUncheckedCreateWithoutClientInput> | PriceListCreateWithoutClientInput[] | PriceListUncheckedCreateWithoutClientInput[]
     connectOrCreate?: PriceListCreateOrConnectWithoutClientInput | PriceListCreateOrConnectWithoutClientInput[]
@@ -41232,6 +46763,13 @@ export namespace Prisma {
     connectOrCreate?: SalesQuoteCreateOrConnectWithoutClientInput | SalesQuoteCreateOrConnectWithoutClientInput[]
     createMany?: SalesQuoteCreateManyClientInputEnvelope
     connect?: SalesQuoteWhereUniqueInput | SalesQuoteWhereUniqueInput[]
+  }
+
+  export type SalesOrderUncheckedCreateNestedManyWithoutClientInput = {
+    create?: XOR<SalesOrderCreateWithoutClientInput, SalesOrderUncheckedCreateWithoutClientInput> | SalesOrderCreateWithoutClientInput[] | SalesOrderUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutClientInput | SalesOrderCreateOrConnectWithoutClientInput[]
+    createMany?: SalesOrderCreateManyClientInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
   }
 
   export type EnumCustomerTypeFieldUpdateOperationsInput = {
@@ -41296,6 +46834,20 @@ export namespace Prisma {
     deleteMany?: SalesQuoteScalarWhereInput | SalesQuoteScalarWhereInput[]
   }
 
+  export type SalesOrderUpdateManyWithoutClientNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutClientInput, SalesOrderUncheckedCreateWithoutClientInput> | SalesOrderCreateWithoutClientInput[] | SalesOrderUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutClientInput | SalesOrderCreateOrConnectWithoutClientInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutClientInput | SalesOrderUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: SalesOrderCreateManyClientInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutClientInput | SalesOrderUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutClientInput | SalesOrderUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+  }
+
   export type PriceListUncheckedUpdateManyWithoutClientNestedInput = {
     create?: XOR<PriceListCreateWithoutClientInput, PriceListUncheckedCreateWithoutClientInput> | PriceListCreateWithoutClientInput[] | PriceListUncheckedCreateWithoutClientInput[]
     connectOrCreate?: PriceListCreateOrConnectWithoutClientInput | PriceListCreateOrConnectWithoutClientInput[]
@@ -41322,6 +46874,20 @@ export namespace Prisma {
     update?: SalesQuoteUpdateWithWhereUniqueWithoutClientInput | SalesQuoteUpdateWithWhereUniqueWithoutClientInput[]
     updateMany?: SalesQuoteUpdateManyWithWhereWithoutClientInput | SalesQuoteUpdateManyWithWhereWithoutClientInput[]
     deleteMany?: SalesQuoteScalarWhereInput | SalesQuoteScalarWhereInput[]
+  }
+
+  export type SalesOrderUncheckedUpdateManyWithoutClientNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutClientInput, SalesOrderUncheckedCreateWithoutClientInput> | SalesOrderCreateWithoutClientInput[] | SalesOrderUncheckedCreateWithoutClientInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutClientInput | SalesOrderCreateOrConnectWithoutClientInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutClientInput | SalesOrderUpsertWithWhereUniqueWithoutClientInput[]
+    createMany?: SalesOrderCreateManyClientInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutClientInput | SalesOrderUpdateWithWhereUniqueWithoutClientInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutClientInput | SalesOrderUpdateManyWithWhereWithoutClientInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
   }
 
   export type CustomerCreateNestedOneWithoutPrice_listsInput = {
@@ -41476,6 +47042,48 @@ export namespace Prisma {
     update?: XOR<XOR<ArticleServiceUpdateToOneWithWhereWithoutPrice_list_linesInput, ArticleServiceUpdateWithoutPrice_list_linesInput>, ArticleServiceUncheckedUpdateWithoutPrice_list_linesInput>
   }
 
+  export type SalesOrderCreateNestedManyWithoutFormule_penaliteInput = {
+    create?: XOR<SalesOrderCreateWithoutFormule_penaliteInput, SalesOrderUncheckedCreateWithoutFormule_penaliteInput> | SalesOrderCreateWithoutFormule_penaliteInput[] | SalesOrderUncheckedCreateWithoutFormule_penaliteInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutFormule_penaliteInput | SalesOrderCreateOrConnectWithoutFormule_penaliteInput[]
+    createMany?: SalesOrderCreateManyFormule_penaliteInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+  }
+
+  export type SalesOrderUncheckedCreateNestedManyWithoutFormule_penaliteInput = {
+    create?: XOR<SalesOrderCreateWithoutFormule_penaliteInput, SalesOrderUncheckedCreateWithoutFormule_penaliteInput> | SalesOrderCreateWithoutFormule_penaliteInput[] | SalesOrderUncheckedCreateWithoutFormule_penaliteInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutFormule_penaliteInput | SalesOrderCreateOrConnectWithoutFormule_penaliteInput[]
+    createMany?: SalesOrderCreateManyFormule_penaliteInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+  }
+
+  export type SalesOrderUpdateManyWithoutFormule_penaliteNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutFormule_penaliteInput, SalesOrderUncheckedCreateWithoutFormule_penaliteInput> | SalesOrderCreateWithoutFormule_penaliteInput[] | SalesOrderUncheckedCreateWithoutFormule_penaliteInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutFormule_penaliteInput | SalesOrderCreateOrConnectWithoutFormule_penaliteInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutFormule_penaliteInput | SalesOrderUpsertWithWhereUniqueWithoutFormule_penaliteInput[]
+    createMany?: SalesOrderCreateManyFormule_penaliteInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutFormule_penaliteInput | SalesOrderUpdateWithWhereUniqueWithoutFormule_penaliteInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutFormule_penaliteInput | SalesOrderUpdateManyWithWhereWithoutFormule_penaliteInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+  }
+
+  export type SalesOrderUncheckedUpdateManyWithoutFormule_penaliteNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutFormule_penaliteInput, SalesOrderUncheckedCreateWithoutFormule_penaliteInput> | SalesOrderCreateWithoutFormule_penaliteInput[] | SalesOrderUncheckedCreateWithoutFormule_penaliteInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutFormule_penaliteInput | SalesOrderCreateOrConnectWithoutFormule_penaliteInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutFormule_penaliteInput | SalesOrderUpsertWithWhereUniqueWithoutFormule_penaliteInput[]
+    createMany?: SalesOrderCreateManyFormule_penaliteInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutFormule_penaliteInput | SalesOrderUpdateWithWhereUniqueWithoutFormule_penaliteInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutFormule_penaliteInput | SalesOrderUpdateManyWithWhereWithoutFormule_penaliteInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+  }
+
   export type EnumSalesDocumentTypeFieldUpdateOperationsInput = {
     set?: $Enums.SalesDocumentType
   }
@@ -41524,6 +47132,12 @@ export namespace Prisma {
     connect?: SalesQuoteLineWhereUniqueInput | SalesQuoteLineWhereUniqueInput[]
   }
 
+  export type SalesOrderCreateNestedOneWithoutDevisInput = {
+    create?: XOR<SalesOrderCreateWithoutDevisInput, SalesOrderUncheckedCreateWithoutDevisInput>
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutDevisInput
+    connect?: SalesOrderWhereUniqueInput
+  }
+
   export type SalesQuoteUncheckedCreateNestedManyWithoutParent_devisInput = {
     create?: XOR<SalesQuoteCreateWithoutParent_devisInput, SalesQuoteUncheckedCreateWithoutParent_devisInput> | SalesQuoteCreateWithoutParent_devisInput[] | SalesQuoteUncheckedCreateWithoutParent_devisInput[]
     connectOrCreate?: SalesQuoteCreateOrConnectWithoutParent_devisInput | SalesQuoteCreateOrConnectWithoutParent_devisInput[]
@@ -41536,6 +47150,12 @@ export namespace Prisma {
     connectOrCreate?: SalesQuoteLineCreateOrConnectWithoutDevisInput | SalesQuoteLineCreateOrConnectWithoutDevisInput[]
     createMany?: SalesQuoteLineCreateManyDevisInputEnvelope
     connect?: SalesQuoteLineWhereUniqueInput | SalesQuoteLineWhereUniqueInput[]
+  }
+
+  export type SalesOrderUncheckedCreateNestedOneWithoutDevisInput = {
+    create?: XOR<SalesOrderCreateWithoutDevisInput, SalesOrderUncheckedCreateWithoutDevisInput>
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutDevisInput
+    connect?: SalesOrderWhereUniqueInput
   }
 
   export type EnumQuoteStatusFieldUpdateOperationsInput = {
@@ -41616,6 +47236,16 @@ export namespace Prisma {
     deleteMany?: SalesQuoteLineScalarWhereInput | SalesQuoteLineScalarWhereInput[]
   }
 
+  export type SalesOrderUpdateOneWithoutDevisNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutDevisInput, SalesOrderUncheckedCreateWithoutDevisInput>
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutDevisInput
+    upsert?: SalesOrderUpsertWithoutDevisInput
+    disconnect?: SalesOrderWhereInput | boolean
+    delete?: SalesOrderWhereInput | boolean
+    connect?: SalesOrderWhereUniqueInput
+    update?: XOR<XOR<SalesOrderUpdateToOneWithWhereWithoutDevisInput, SalesOrderUpdateWithoutDevisInput>, SalesOrderUncheckedUpdateWithoutDevisInput>
+  }
+
   export type SalesQuoteUncheckedUpdateManyWithoutParent_devisNestedInput = {
     create?: XOR<SalesQuoteCreateWithoutParent_devisInput, SalesQuoteUncheckedCreateWithoutParent_devisInput> | SalesQuoteCreateWithoutParent_devisInput[] | SalesQuoteUncheckedCreateWithoutParent_devisInput[]
     connectOrCreate?: SalesQuoteCreateOrConnectWithoutParent_devisInput | SalesQuoteCreateOrConnectWithoutParent_devisInput[]
@@ -41642,6 +47272,16 @@ export namespace Prisma {
     update?: SalesQuoteLineUpdateWithWhereUniqueWithoutDevisInput | SalesQuoteLineUpdateWithWhereUniqueWithoutDevisInput[]
     updateMany?: SalesQuoteLineUpdateManyWithWhereWithoutDevisInput | SalesQuoteLineUpdateManyWithWhereWithoutDevisInput[]
     deleteMany?: SalesQuoteLineScalarWhereInput | SalesQuoteLineScalarWhereInput[]
+  }
+
+  export type SalesOrderUncheckedUpdateOneWithoutDevisNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutDevisInput, SalesOrderUncheckedCreateWithoutDevisInput>
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutDevisInput
+    upsert?: SalesOrderUpsertWithoutDevisInput
+    disconnect?: SalesOrderWhereInput | boolean
+    delete?: SalesOrderWhereInput | boolean
+    connect?: SalesOrderWhereUniqueInput
+    update?: XOR<XOR<SalesOrderUpdateToOneWithWhereWithoutDevisInput, SalesOrderUpdateWithoutDevisInput>, SalesOrderUncheckedUpdateWithoutDevisInput>
   }
 
   export type SalesQuoteCreateNestedOneWithoutLignesInput = {
@@ -41692,6 +47332,188 @@ export namespace Prisma {
     upsert?: VatRateUpsertWithoutQuote_linesInput
     connect?: VatRateWhereUniqueInput
     update?: XOR<XOR<VatRateUpdateToOneWithWhereWithoutQuote_linesInput, VatRateUpdateWithoutQuote_linesInput>, VatRateUncheckedUpdateWithoutQuote_linesInput>
+  }
+
+  export type SalesQuoteCreateNestedOneWithoutConverted_orderInput = {
+    create?: XOR<SalesQuoteCreateWithoutConverted_orderInput, SalesQuoteUncheckedCreateWithoutConverted_orderInput>
+    connectOrCreate?: SalesQuoteCreateOrConnectWithoutConverted_orderInput
+    connect?: SalesQuoteWhereUniqueInput
+  }
+
+  export type CustomerCreateNestedOneWithoutOrdersInput = {
+    create?: XOR<CustomerCreateWithoutOrdersInput, CustomerUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutOrdersInput
+    connect?: CustomerWhereUniqueInput
+  }
+
+  export type SectorZoneCreateNestedOneWithoutOrdersInput = {
+    create?: XOR<SectorZoneCreateWithoutOrdersInput, SectorZoneUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutOrdersInput
+    connect?: SectorZoneWhereUniqueInput
+  }
+
+  export type PaymentTermCreateNestedOneWithoutOrdersInput = {
+    create?: XOR<PaymentTermCreateWithoutOrdersInput, PaymentTermUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: PaymentTermCreateOrConnectWithoutOrdersInput
+    connect?: PaymentTermWhereUniqueInput
+  }
+
+  export type PenaltyFormulaCreateNestedOneWithoutOrdersInput = {
+    create?: XOR<PenaltyFormulaCreateWithoutOrdersInput, PenaltyFormulaUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: PenaltyFormulaCreateOrConnectWithoutOrdersInput
+    connect?: PenaltyFormulaWhereUniqueInput
+  }
+
+  export type ReasonActionCreateNestedOneWithoutClosed_ordersInput = {
+    create?: XOR<ReasonActionCreateWithoutClosed_ordersInput, ReasonActionUncheckedCreateWithoutClosed_ordersInput>
+    connectOrCreate?: ReasonActionCreateOrConnectWithoutClosed_ordersInput
+    connect?: ReasonActionWhereUniqueInput
+  }
+
+  export type SalesOrderLineCreateNestedManyWithoutCommandeInput = {
+    create?: XOR<SalesOrderLineCreateWithoutCommandeInput, SalesOrderLineUncheckedCreateWithoutCommandeInput> | SalesOrderLineCreateWithoutCommandeInput[] | SalesOrderLineUncheckedCreateWithoutCommandeInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutCommandeInput | SalesOrderLineCreateOrConnectWithoutCommandeInput[]
+    createMany?: SalesOrderLineCreateManyCommandeInputEnvelope
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+  }
+
+  export type SalesOrderLineUncheckedCreateNestedManyWithoutCommandeInput = {
+    create?: XOR<SalesOrderLineCreateWithoutCommandeInput, SalesOrderLineUncheckedCreateWithoutCommandeInput> | SalesOrderLineCreateWithoutCommandeInput[] | SalesOrderLineUncheckedCreateWithoutCommandeInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutCommandeInput | SalesOrderLineCreateOrConnectWithoutCommandeInput[]
+    createMany?: SalesOrderLineCreateManyCommandeInputEnvelope
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+  }
+
+  export type EnumOrderStatusFieldUpdateOperationsInput = {
+    set?: $Enums.OrderStatus
+  }
+
+  export type NullableEnumOrderStatusFieldUpdateOperationsInput = {
+    set?: $Enums.OrderStatus | null
+  }
+
+  export type SalesQuoteUpdateOneWithoutConverted_orderNestedInput = {
+    create?: XOR<SalesQuoteCreateWithoutConverted_orderInput, SalesQuoteUncheckedCreateWithoutConverted_orderInput>
+    connectOrCreate?: SalesQuoteCreateOrConnectWithoutConverted_orderInput
+    upsert?: SalesQuoteUpsertWithoutConverted_orderInput
+    disconnect?: SalesQuoteWhereInput | boolean
+    delete?: SalesQuoteWhereInput | boolean
+    connect?: SalesQuoteWhereUniqueInput
+    update?: XOR<XOR<SalesQuoteUpdateToOneWithWhereWithoutConverted_orderInput, SalesQuoteUpdateWithoutConverted_orderInput>, SalesQuoteUncheckedUpdateWithoutConverted_orderInput>
+  }
+
+  export type CustomerUpdateOneRequiredWithoutOrdersNestedInput = {
+    create?: XOR<CustomerCreateWithoutOrdersInput, CustomerUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: CustomerCreateOrConnectWithoutOrdersInput
+    upsert?: CustomerUpsertWithoutOrdersInput
+    connect?: CustomerWhereUniqueInput
+    update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutOrdersInput, CustomerUpdateWithoutOrdersInput>, CustomerUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type SectorZoneUpdateOneRequiredWithoutOrdersNestedInput = {
+    create?: XOR<SectorZoneCreateWithoutOrdersInput, SectorZoneUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: SectorZoneCreateOrConnectWithoutOrdersInput
+    upsert?: SectorZoneUpsertWithoutOrdersInput
+    connect?: SectorZoneWhereUniqueInput
+    update?: XOR<XOR<SectorZoneUpdateToOneWithWhereWithoutOrdersInput, SectorZoneUpdateWithoutOrdersInput>, SectorZoneUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type PaymentTermUpdateOneRequiredWithoutOrdersNestedInput = {
+    create?: XOR<PaymentTermCreateWithoutOrdersInput, PaymentTermUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: PaymentTermCreateOrConnectWithoutOrdersInput
+    upsert?: PaymentTermUpsertWithoutOrdersInput
+    connect?: PaymentTermWhereUniqueInput
+    update?: XOR<XOR<PaymentTermUpdateToOneWithWhereWithoutOrdersInput, PaymentTermUpdateWithoutOrdersInput>, PaymentTermUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type PenaltyFormulaUpdateOneWithoutOrdersNestedInput = {
+    create?: XOR<PenaltyFormulaCreateWithoutOrdersInput, PenaltyFormulaUncheckedCreateWithoutOrdersInput>
+    connectOrCreate?: PenaltyFormulaCreateOrConnectWithoutOrdersInput
+    upsert?: PenaltyFormulaUpsertWithoutOrdersInput
+    disconnect?: PenaltyFormulaWhereInput | boolean
+    delete?: PenaltyFormulaWhereInput | boolean
+    connect?: PenaltyFormulaWhereUniqueInput
+    update?: XOR<XOR<PenaltyFormulaUpdateToOneWithWhereWithoutOrdersInput, PenaltyFormulaUpdateWithoutOrdersInput>, PenaltyFormulaUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type ReasonActionUpdateOneWithoutClosed_ordersNestedInput = {
+    create?: XOR<ReasonActionCreateWithoutClosed_ordersInput, ReasonActionUncheckedCreateWithoutClosed_ordersInput>
+    connectOrCreate?: ReasonActionCreateOrConnectWithoutClosed_ordersInput
+    upsert?: ReasonActionUpsertWithoutClosed_ordersInput
+    disconnect?: ReasonActionWhereInput | boolean
+    delete?: ReasonActionWhereInput | boolean
+    connect?: ReasonActionWhereUniqueInput
+    update?: XOR<XOR<ReasonActionUpdateToOneWithWhereWithoutClosed_ordersInput, ReasonActionUpdateWithoutClosed_ordersInput>, ReasonActionUncheckedUpdateWithoutClosed_ordersInput>
+  }
+
+  export type SalesOrderLineUpdateManyWithoutCommandeNestedInput = {
+    create?: XOR<SalesOrderLineCreateWithoutCommandeInput, SalesOrderLineUncheckedCreateWithoutCommandeInput> | SalesOrderLineCreateWithoutCommandeInput[] | SalesOrderLineUncheckedCreateWithoutCommandeInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutCommandeInput | SalesOrderLineCreateOrConnectWithoutCommandeInput[]
+    upsert?: SalesOrderLineUpsertWithWhereUniqueWithoutCommandeInput | SalesOrderLineUpsertWithWhereUniqueWithoutCommandeInput[]
+    createMany?: SalesOrderLineCreateManyCommandeInputEnvelope
+    set?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    disconnect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    delete?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    update?: SalesOrderLineUpdateWithWhereUniqueWithoutCommandeInput | SalesOrderLineUpdateWithWhereUniqueWithoutCommandeInput[]
+    updateMany?: SalesOrderLineUpdateManyWithWhereWithoutCommandeInput | SalesOrderLineUpdateManyWithWhereWithoutCommandeInput[]
+    deleteMany?: SalesOrderLineScalarWhereInput | SalesOrderLineScalarWhereInput[]
+  }
+
+  export type SalesOrderLineUncheckedUpdateManyWithoutCommandeNestedInput = {
+    create?: XOR<SalesOrderLineCreateWithoutCommandeInput, SalesOrderLineUncheckedCreateWithoutCommandeInput> | SalesOrderLineCreateWithoutCommandeInput[] | SalesOrderLineUncheckedCreateWithoutCommandeInput[]
+    connectOrCreate?: SalesOrderLineCreateOrConnectWithoutCommandeInput | SalesOrderLineCreateOrConnectWithoutCommandeInput[]
+    upsert?: SalesOrderLineUpsertWithWhereUniqueWithoutCommandeInput | SalesOrderLineUpsertWithWhereUniqueWithoutCommandeInput[]
+    createMany?: SalesOrderLineCreateManyCommandeInputEnvelope
+    set?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    disconnect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    delete?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    connect?: SalesOrderLineWhereUniqueInput | SalesOrderLineWhereUniqueInput[]
+    update?: SalesOrderLineUpdateWithWhereUniqueWithoutCommandeInput | SalesOrderLineUpdateWithWhereUniqueWithoutCommandeInput[]
+    updateMany?: SalesOrderLineUpdateManyWithWhereWithoutCommandeInput | SalesOrderLineUpdateManyWithWhereWithoutCommandeInput[]
+    deleteMany?: SalesOrderLineScalarWhereInput | SalesOrderLineScalarWhereInput[]
+  }
+
+  export type SalesOrderCreateNestedOneWithoutLignesInput = {
+    create?: XOR<SalesOrderCreateWithoutLignesInput, SalesOrderUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutLignesInput
+    connect?: SalesOrderWhereUniqueInput
+  }
+
+  export type ArticleServiceCreateNestedOneWithoutOrder_linesInput = {
+    create?: XOR<ArticleServiceCreateWithoutOrder_linesInput, ArticleServiceUncheckedCreateWithoutOrder_linesInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutOrder_linesInput
+    connect?: ArticleServiceWhereUniqueInput
+  }
+
+  export type VatRateCreateNestedOneWithoutOrder_linesInput = {
+    create?: XOR<VatRateCreateWithoutOrder_linesInput, VatRateUncheckedCreateWithoutOrder_linesInput>
+    connectOrCreate?: VatRateCreateOrConnectWithoutOrder_linesInput
+    connect?: VatRateWhereUniqueInput
+  }
+
+  export type SalesOrderUpdateOneRequiredWithoutLignesNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutLignesInput, SalesOrderUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutLignesInput
+    upsert?: SalesOrderUpsertWithoutLignesInput
+    connect?: SalesOrderWhereUniqueInput
+    update?: XOR<XOR<SalesOrderUpdateToOneWithWhereWithoutLignesInput, SalesOrderUpdateWithoutLignesInput>, SalesOrderUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type ArticleServiceUpdateOneRequiredWithoutOrder_linesNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutOrder_linesInput, ArticleServiceUncheckedCreateWithoutOrder_linesInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutOrder_linesInput
+    upsert?: ArticleServiceUpsertWithoutOrder_linesInput
+    connect?: ArticleServiceWhereUniqueInput
+    update?: XOR<XOR<ArticleServiceUpdateToOneWithWhereWithoutOrder_linesInput, ArticleServiceUpdateWithoutOrder_linesInput>, ArticleServiceUncheckedUpdateWithoutOrder_linesInput>
+  }
+
+  export type VatRateUpdateOneRequiredWithoutOrder_linesNestedInput = {
+    create?: XOR<VatRateCreateWithoutOrder_linesInput, VatRateUncheckedCreateWithoutOrder_linesInput>
+    connectOrCreate?: VatRateCreateOrConnectWithoutOrder_linesInput
+    upsert?: VatRateUpsertWithoutOrder_linesInput
+    connect?: VatRateWhereUniqueInput
+    update?: XOR<XOR<VatRateUpdateToOneWithWhereWithoutOrder_linesInput, VatRateUpdateWithoutOrder_linesInput>, VatRateUncheckedUpdateWithoutOrder_linesInput>
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -42317,6 +48139,40 @@ export namespace Prisma {
     _max?: NestedEnumLineDiscountTypeFilter<$PrismaModel>
   }
 
+  export type NestedEnumOrderStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrderStatusFilter<$PrismaModel> | $Enums.OrderStatus
+  }
+
+  export type NestedEnumOrderStatusNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumOrderStatusNullableFilter<$PrismaModel> | $Enums.OrderStatus | null
+  }
+
+  export type NestedEnumOrderStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumOrderStatusWithAggregatesFilter<$PrismaModel> | $Enums.OrderStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumOrderStatusFilter<$PrismaModel>
+    _max?: NestedEnumOrderStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumOrderStatusNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.OrderStatus | EnumOrderStatusFieldRefInput<$PrismaModel> | null
+    in?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.OrderStatus[] | ListEnumOrderStatusFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumOrderStatusNullableWithAggregatesFilter<$PrismaModel> | $Enums.OrderStatus | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumOrderStatusNullableFilter<$PrismaModel>
+    _max?: NestedEnumOrderStatusNullableFilter<$PrismaModel>
+  }
+
   export type VocabularyCreateWithoutVocabulary_typeInput = {
     id?: string
     tenant_id: string
@@ -42512,6 +48368,7 @@ export namespace Prisma {
     children?: SectorZoneCreateNestedManyWithoutParentInput
     pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
     customers?: CustomerCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutType_entiteInput = {
@@ -42533,6 +48390,7 @@ export namespace Prisma {
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
     pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
     customers?: CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutType_entiteInput = {
@@ -42615,6 +48473,7 @@ export namespace Prisma {
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutType_articleInput = {
@@ -42639,6 +48498,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutType_articleInput = {
@@ -42673,6 +48533,7 @@ export namespace Prisma {
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutUniteInput = {
@@ -42697,6 +48558,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutUniteInput = {
@@ -42731,6 +48593,7 @@ export namespace Prisma {
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutType_entite_indexationInput = {
@@ -42755,6 +48618,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutType_entite_indexationInput = {
@@ -43276,6 +49140,7 @@ export namespace Prisma {
     parent?: SectorZoneCreateNestedOneWithoutChildrenInput
     pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
     customers?: CustomerCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutChildrenInput = {
@@ -43297,6 +49162,7 @@ export namespace Prisma {
     version_lock?: number
     pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
     customers?: CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutChildrenInput = {
@@ -43323,6 +49189,7 @@ export namespace Prisma {
     children?: SectorZoneCreateNestedManyWithoutParentInput
     pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
     customers?: CustomerCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutParentInput = {
@@ -43344,6 +49211,7 @@ export namespace Prisma {
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
     pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
     customers?: CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutParentInput = {
@@ -43426,6 +49294,7 @@ export namespace Prisma {
     modalite_paiement?: PaymentTermCreateNestedOneWithoutCustomersInput
     price_lists?: PriceListCreateNestedManyWithoutClientInput
     quotes?: SalesQuoteCreateNestedManyWithoutClientInput
+    orders?: SalesOrderCreateNestedManyWithoutClientInput
   }
 
   export type CustomerUncheckedCreateWithoutSecteur_zoneInput = {
@@ -43460,6 +49329,7 @@ export namespace Prisma {
     version_lock?: number
     price_lists?: PriceListUncheckedCreateNestedManyWithoutClientInput
     quotes?: SalesQuoteUncheckedCreateNestedManyWithoutClientInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type CustomerCreateOrConnectWithoutSecteur_zoneInput = {
@@ -43469,6 +49339,100 @@ export namespace Prisma {
 
   export type CustomerCreateManySecteur_zoneInputEnvelope = {
     data: CustomerCreateManySecteur_zoneInput | CustomerCreateManySecteur_zoneInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SalesOrderCreateWithoutSecteur_zoneInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    responsable_suivi_id: string
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    devis?: SalesQuoteCreateNestedOneWithoutConverted_orderInput
+    client: CustomerCreateNestedOneWithoutOrdersInput
+    modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
+    formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
+    motif_solde_annul?: ReasonActionCreateNestedOneWithoutClosed_ordersInput
+    lignes?: SalesOrderLineCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderUncheckedCreateWithoutSecteur_zoneInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    client_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: SalesOrderLineUncheckedCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderCreateOrConnectWithoutSecteur_zoneInput = {
+    where: SalesOrderWhereUniqueInput
+    create: XOR<SalesOrderCreateWithoutSecteur_zoneInput, SalesOrderUncheckedCreateWithoutSecteur_zoneInput>
+  }
+
+  export type SalesOrderCreateManySecteur_zoneInputEnvelope = {
+    data: SalesOrderCreateManySecteur_zoneInput | SalesOrderCreateManySecteur_zoneInput[]
     skipDuplicates?: boolean
   }
 
@@ -43557,6 +49521,7 @@ export namespace Prisma {
     parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
     pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
     customers?: CustomerUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutChildrenInput = {
@@ -43578,6 +49543,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
     customers?: CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUpsertWithWhereUniqueWithoutParentInput = {
@@ -43679,6 +49645,67 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"Customer"> | Date | string
     updated_by?: UuidFilter<"Customer"> | string
     version_lock?: IntFilter<"Customer"> | number
+  }
+
+  export type SalesOrderUpsertWithWhereUniqueWithoutSecteur_zoneInput = {
+    where: SalesOrderWhereUniqueInput
+    update: XOR<SalesOrderUpdateWithoutSecteur_zoneInput, SalesOrderUncheckedUpdateWithoutSecteur_zoneInput>
+    create: XOR<SalesOrderCreateWithoutSecteur_zoneInput, SalesOrderUncheckedCreateWithoutSecteur_zoneInput>
+  }
+
+  export type SalesOrderUpdateWithWhereUniqueWithoutSecteur_zoneInput = {
+    where: SalesOrderWhereUniqueInput
+    data: XOR<SalesOrderUpdateWithoutSecteur_zoneInput, SalesOrderUncheckedUpdateWithoutSecteur_zoneInput>
+  }
+
+  export type SalesOrderUpdateManyWithWhereWithoutSecteur_zoneInput = {
+    where: SalesOrderScalarWhereInput
+    data: XOR<SalesOrderUpdateManyMutationInput, SalesOrderUncheckedUpdateManyWithoutSecteur_zoneInput>
+  }
+
+  export type SalesOrderScalarWhereInput = {
+    AND?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+    OR?: SalesOrderScalarWhereInput[]
+    NOT?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+    id?: UuidFilter<"SalesOrder"> | string
+    tenant_id?: UuidFilter<"SalesOrder"> | string
+    numero_commande?: StringFilter<"SalesOrder"> | string
+    devis_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    client_id?: UuidFilter<"SalesOrder"> | string
+    secteur_zone_id?: UuidFilter<"SalesOrder"> | string
+    date_commande?: DateTimeFilter<"SalesOrder"> | Date | string
+    date_livraison_prevue?: DateTimeFilter<"SalesOrder"> | Date | string
+    modalite_paiement_id?: UuidFilter<"SalesOrder"> | string
+    responsable_suivi_id?: UuidFilter<"SalesOrder"> | string
+    formule_penalite_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    statut?: EnumOrderStatusFilter<"SalesOrder"> | $Enums.OrderStatus
+    statut_avant_annulation?: EnumOrderStatusNullableFilter<"SalesOrder"> | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFilter<"SalesOrder"> | boolean
+    depassement_encours_tnd?: DecimalNullableFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    debloquee_at?: DateTimeNullableFilter<"SalesOrder"> | Date | string | null
+    motif_deblocage?: StringNullableFilter<"SalesOrder"> | string | null
+    motif_solde_annul_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    demandeur_annulation_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    valideur_annulation_id?: UuidNullableFilter<"SalesOrder"> | string | null
+    commentaire_cycle?: StringNullableFilter<"SalesOrder"> | string | null
+    commandes_doublons_ids?: JsonFilter<"SalesOrder">
+    notes?: StringNullableFilter<"SalesOrder"> | string | null
+    total_brut_ht?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFilter<"SalesOrder"> | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonFilter<"SalesOrder">
+    client_snapshot_json?: JsonFilter<"SalesOrder">
+    created_at?: DateTimeFilter<"SalesOrder"> | Date | string
+    created_by?: UuidFilter<"SalesOrder"> | string
+    updated_at?: DateTimeFilter<"SalesOrder"> | Date | string
+    updated_by?: UuidFilter<"SalesOrder"> | string
+    version_lock?: IntFilter<"SalesOrder"> | number
   }
 
   export type ArticleFamilyCreateWithoutTva_defautInput = {
@@ -43841,6 +49868,86 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SalesOrderLineCreateWithoutTvaInput = {
+    id?: string
+    tenant_id: string
+    ordre: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+    commande: SalesOrderCreateNestedOneWithoutLignesInput
+    article: ArticleServiceCreateNestedOneWithoutOrder_linesInput
+  }
+
+  export type SalesOrderLineUncheckedCreateWithoutTvaInput = {
+    id?: string
+    tenant_id: string
+    commande_id: string
+    ordre: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineCreateOrConnectWithoutTvaInput = {
+    where: SalesOrderLineWhereUniqueInput
+    create: XOR<SalesOrderLineCreateWithoutTvaInput, SalesOrderLineUncheckedCreateWithoutTvaInput>
+  }
+
+  export type SalesOrderLineCreateManyTvaInputEnvelope = {
+    data: SalesOrderLineCreateManyTvaInput | SalesOrderLineCreateManyTvaInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ArticleFamilyUpsertWithWhereUniqueWithoutTva_defautInput = {
     where: ArticleFamilyWhereUniqueInput
     update: XOR<ArticleFamilyUpdateWithoutTva_defautInput, ArticleFamilyUncheckedUpdateWithoutTva_defautInput>
@@ -43943,6 +50050,61 @@ export namespace Prisma {
     montant_ttc?: DecimalFilter<"SalesQuoteLine"> | Decimal | DecimalJsLike | number | string
   }
 
+  export type SalesOrderLineUpsertWithWhereUniqueWithoutTvaInput = {
+    where: SalesOrderLineWhereUniqueInput
+    update: XOR<SalesOrderLineUpdateWithoutTvaInput, SalesOrderLineUncheckedUpdateWithoutTvaInput>
+    create: XOR<SalesOrderLineCreateWithoutTvaInput, SalesOrderLineUncheckedCreateWithoutTvaInput>
+  }
+
+  export type SalesOrderLineUpdateWithWhereUniqueWithoutTvaInput = {
+    where: SalesOrderLineWhereUniqueInput
+    data: XOR<SalesOrderLineUpdateWithoutTvaInput, SalesOrderLineUncheckedUpdateWithoutTvaInput>
+  }
+
+  export type SalesOrderLineUpdateManyWithWhereWithoutTvaInput = {
+    where: SalesOrderLineScalarWhereInput
+    data: XOR<SalesOrderLineUpdateManyMutationInput, SalesOrderLineUncheckedUpdateManyWithoutTvaInput>
+  }
+
+  export type SalesOrderLineScalarWhereInput = {
+    AND?: SalesOrderLineScalarWhereInput | SalesOrderLineScalarWhereInput[]
+    OR?: SalesOrderLineScalarWhereInput[]
+    NOT?: SalesOrderLineScalarWhereInput | SalesOrderLineScalarWhereInput[]
+    id?: UuidFilter<"SalesOrderLine"> | string
+    tenant_id?: UuidFilter<"SalesOrderLine"> | string
+    commande_id?: UuidFilter<"SalesOrderLine"> | string
+    ordre?: IntFilter<"SalesOrderLine"> | number
+    article_id?: UuidFilter<"SalesOrderLine"> | string
+    code_article_snapshot?: StringFilter<"SalesOrderLine"> | string
+    designation_snapshot_fr?: StringFilter<"SalesOrderLine"> | string
+    designation_snapshot_ar?: StringNullableFilter<"SalesOrderLine"> | string | null
+    designation_complementaire?: StringNullableFilter<"SalesOrderLine"> | string | null
+    unite_code_snapshot?: StringFilter<"SalesOrderLine"> | string
+    qte_commandee?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFilter<"SalesOrderLine"> | $Enums.TariffSource
+    tarif_source_id?: UuidNullableFilter<"SalesOrderLine"> | string | null
+    discount_type?: EnumLineDiscountTypeFilter<"SalesOrderLine"> | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFilter<"SalesOrderLine"> | boolean
+    soumis_fodec?: BoolFilter<"SalesOrderLine"> | boolean
+    tva_id?: UuidFilter<"SalesOrderLine"> | string
+    tva_code_snapshot?: StringFilter<"SalesOrderLine"> | string
+    taux_tva_theorique?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFilter<"SalesOrderLine"> | Decimal | DecimalJsLike | number | string
+  }
+
   export type VocabularyCreateWithoutFamily_naturesInput = {
     id?: string
     tenant_id: string
@@ -44007,6 +50169,7 @@ export namespace Prisma {
     version_lock?: number
     pricing_periods?: PricingPeriodCreateNestedManyWithoutTvaInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutTvaInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateUncheckedCreateWithoutFamiliesInput = {
@@ -44024,6 +50187,7 @@ export namespace Prisma {
     version_lock?: number
     pricing_periods?: PricingPeriodUncheckedCreateNestedManyWithoutTvaInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutTvaInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateCreateOrConnectWithoutFamiliesInput = {
@@ -44103,6 +50267,7 @@ export namespace Prisma {
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutFamilleInput = {
@@ -44127,6 +50292,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutFamilleInput = {
@@ -44220,6 +50386,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     pricing_periods?: PricingPeriodUpdateManyWithoutTvaNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutTvaNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutTvaNestedInput
   }
 
   export type VatRateUncheckedUpdateWithoutFamiliesInput = {
@@ -44237,6 +50404,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     pricing_periods?: PricingPeriodUncheckedUpdateManyWithoutTvaNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutTvaNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutTvaNestedInput
   }
 
   export type ArticleSubFamilyUpsertWithWhereUniqueWithoutFamilleInput = {
@@ -44453,6 +50621,7 @@ export namespace Prisma {
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutSous_familleInput = {
@@ -44477,6 +50646,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutSous_familleInput = {
@@ -44998,6 +51168,86 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SalesOrderLineCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    ordre: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+    commande: SalesOrderCreateNestedOneWithoutLignesInput
+    tva: VatRateCreateNestedOneWithoutOrder_linesInput
+  }
+
+  export type SalesOrderLineUncheckedCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    commande_id: string
+    ordre: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_id: string
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineCreateOrConnectWithoutArticleInput = {
+    where: SalesOrderLineWhereUniqueInput
+    create: XOR<SalesOrderLineCreateWithoutArticleInput, SalesOrderLineUncheckedCreateWithoutArticleInput>
+  }
+
+  export type SalesOrderLineCreateManyArticleInputEnvelope = {
+    data: SalesOrderLineCreateManyArticleInput | SalesOrderLineCreateManyArticleInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ArticleFamilyUpsertWithoutArticlesInput = {
     update: XOR<ArticleFamilyUpdateWithoutArticlesInput, ArticleFamilyUncheckedUpdateWithoutArticlesInput>
     create: XOR<ArticleFamilyCreateWithoutArticlesInput, ArticleFamilyUncheckedCreateWithoutArticlesInput>
@@ -45325,6 +51575,22 @@ export namespace Prisma {
     data: XOR<SalesQuoteLineUpdateManyMutationInput, SalesQuoteLineUncheckedUpdateManyWithoutArticleInput>
   }
 
+  export type SalesOrderLineUpsertWithWhereUniqueWithoutArticleInput = {
+    where: SalesOrderLineWhereUniqueInput
+    update: XOR<SalesOrderLineUpdateWithoutArticleInput, SalesOrderLineUncheckedUpdateWithoutArticleInput>
+    create: XOR<SalesOrderLineCreateWithoutArticleInput, SalesOrderLineUncheckedCreateWithoutArticleInput>
+  }
+
+  export type SalesOrderLineUpdateWithWhereUniqueWithoutArticleInput = {
+    where: SalesOrderLineWhereUniqueInput
+    data: XOR<SalesOrderLineUpdateWithoutArticleInput, SalesOrderLineUncheckedUpdateWithoutArticleInput>
+  }
+
+  export type SalesOrderLineUpdateManyWithWhereWithoutArticleInput = {
+    where: SalesOrderLineScalarWhereInput
+    data: XOR<SalesOrderLineUpdateManyMutationInput, SalesOrderLineUncheckedUpdateManyWithoutArticleInput>
+  }
+
   export type ArticleServiceCreateWithoutPricingsInput = {
     id?: string
     tenant_id: string
@@ -45347,6 +51613,7 @@ export namespace Prisma {
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutPricingsInput = {
@@ -45371,6 +51638,7 @@ export namespace Prisma {
     version_lock?: number
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutPricingsInput = {
@@ -45397,6 +51665,7 @@ export namespace Prisma {
     parent?: SectorZoneCreateNestedOneWithoutChildrenInput
     children?: SectorZoneCreateNestedManyWithoutParentInput
     customers?: CustomerCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutPricingsInput = {
@@ -45418,6 +51687,7 @@ export namespace Prisma {
     version_lock?: number
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
     customers?: CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutPricingsInput = {
@@ -45545,6 +51815,7 @@ export namespace Prisma {
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutPricingsInput = {
@@ -45569,6 +51840,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type SectorZoneUpsertWithoutPricingsInput = {
@@ -45601,6 +51873,7 @@ export namespace Prisma {
     parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
     children?: SectorZoneUpdateManyWithoutParentNestedInput
     customers?: CustomerUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutPricingsInput = {
@@ -45622,6 +51895,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
     customers?: CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type CustomerCategoryUpsertWithoutPricingsInput = {
@@ -45743,6 +52017,7 @@ export namespace Prisma {
     version_lock?: number
     families?: ArticleFamilyCreateNestedManyWithoutTva_defautInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutTvaInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateUncheckedCreateWithoutPricing_periodsInput = {
@@ -45760,6 +52035,7 @@ export namespace Prisma {
     version_lock?: number
     families?: ArticleFamilyUncheckedCreateNestedManyWithoutTva_defautInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutTvaInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateCreateOrConnectWithoutPricing_periodsInput = {
@@ -45832,6 +52108,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     families?: ArticleFamilyUpdateManyWithoutTva_defautNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutTvaNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutTvaNestedInput
   }
 
   export type VatRateUncheckedUpdateWithoutPricing_periodsInput = {
@@ -45849,6 +52126,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     families?: ArticleFamilyUncheckedUpdateManyWithoutTva_defautNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutTvaNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutTvaNestedInput
   }
 
   export type CustomerCreateWithoutModalite_paiementInput = {
@@ -45883,6 +52161,7 @@ export namespace Prisma {
     secteur_zone: SectorZoneCreateNestedOneWithoutCustomersInput
     price_lists?: PriceListCreateNestedManyWithoutClientInput
     quotes?: SalesQuoteCreateNestedManyWithoutClientInput
+    orders?: SalesOrderCreateNestedManyWithoutClientInput
   }
 
   export type CustomerUncheckedCreateWithoutModalite_paiementInput = {
@@ -45917,6 +52196,7 @@ export namespace Prisma {
     version_lock?: number
     price_lists?: PriceListUncheckedCreateNestedManyWithoutClientInput
     quotes?: SalesQuoteUncheckedCreateNestedManyWithoutClientInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type CustomerCreateOrConnectWithoutModalite_paiementInput = {
@@ -45968,6 +52248,7 @@ export namespace Prisma {
     fiche_tarif_generee?: PriceListCreateNestedOneWithoutGenerated_quotesInput
     motif_rejet?: ReasonActionCreateNestedOneWithoutRejected_quotesInput
     lignes?: SalesQuoteLineCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteUncheckedCreateWithoutModalite_paiementInput = {
@@ -46009,6 +52290,7 @@ export namespace Prisma {
     version_lock?: number
     child_versions?: SalesQuoteUncheckedCreateNestedManyWithoutParent_devisInput
     lignes?: SalesQuoteLineUncheckedCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderUncheckedCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteCreateOrConnectWithoutModalite_paiementInput = {
@@ -46018,6 +52300,100 @@ export namespace Prisma {
 
   export type SalesQuoteCreateManyModalite_paiementInputEnvelope = {
     data: SalesQuoteCreateManyModalite_paiementInput | SalesQuoteCreateManyModalite_paiementInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SalesOrderCreateWithoutModalite_paiementInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    responsable_suivi_id: string
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    devis?: SalesQuoteCreateNestedOneWithoutConverted_orderInput
+    client: CustomerCreateNestedOneWithoutOrdersInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
+    formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
+    motif_solde_annul?: ReasonActionCreateNestedOneWithoutClosed_ordersInput
+    lignes?: SalesOrderLineCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderUncheckedCreateWithoutModalite_paiementInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: SalesOrderLineUncheckedCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderCreateOrConnectWithoutModalite_paiementInput = {
+    where: SalesOrderWhereUniqueInput
+    create: XOR<SalesOrderCreateWithoutModalite_paiementInput, SalesOrderUncheckedCreateWithoutModalite_paiementInput>
+  }
+
+  export type SalesOrderCreateManyModalite_paiementInputEnvelope = {
+    data: SalesOrderCreateManyModalite_paiementInput | SalesOrderCreateManyModalite_paiementInput[]
     skipDuplicates?: boolean
   }
 
@@ -46094,6 +52470,22 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"SalesQuote"> | Date | string
     updated_by?: UuidFilter<"SalesQuote"> | string
     version_lock?: IntFilter<"SalesQuote"> | number
+  }
+
+  export type SalesOrderUpsertWithWhereUniqueWithoutModalite_paiementInput = {
+    where: SalesOrderWhereUniqueInput
+    update: XOR<SalesOrderUpdateWithoutModalite_paiementInput, SalesOrderUncheckedUpdateWithoutModalite_paiementInput>
+    create: XOR<SalesOrderCreateWithoutModalite_paiementInput, SalesOrderUncheckedCreateWithoutModalite_paiementInput>
+  }
+
+  export type SalesOrderUpdateWithWhereUniqueWithoutModalite_paiementInput = {
+    where: SalesOrderWhereUniqueInput
+    data: XOR<SalesOrderUpdateWithoutModalite_paiementInput, SalesOrderUncheckedUpdateWithoutModalite_paiementInput>
+  }
+
+  export type SalesOrderUpdateManyWithWhereWithoutModalite_paiementInput = {
+    where: SalesOrderScalarWhereInput
+    data: XOR<SalesOrderUpdateManyMutationInput, SalesOrderUncheckedUpdateManyWithoutModalite_paiementInput>
   }
 
   export type CustomerCategoryCreateWithoutScenario_relanceInput = {
@@ -46189,6 +52581,7 @@ export namespace Prisma {
     modalite_paiement: PaymentTermCreateNestedOneWithoutQuotesInput
     fiche_tarif_generee?: PriceListCreateNestedOneWithoutGenerated_quotesInput
     lignes?: SalesQuoteLineCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteUncheckedCreateWithoutMotif_rejetInput = {
@@ -46230,6 +52623,7 @@ export namespace Prisma {
     version_lock?: number
     child_versions?: SalesQuoteUncheckedCreateNestedManyWithoutParent_devisInput
     lignes?: SalesQuoteLineUncheckedCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderUncheckedCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteCreateOrConnectWithoutMotif_rejetInput = {
@@ -46239,6 +52633,100 @@ export namespace Prisma {
 
   export type SalesQuoteCreateManyMotif_rejetInputEnvelope = {
     data: SalesQuoteCreateManyMotif_rejetInput | SalesQuoteCreateManyMotif_rejetInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SalesOrderCreateWithoutMotif_solde_annulInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    responsable_suivi_id: string
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    devis?: SalesQuoteCreateNestedOneWithoutConverted_orderInput
+    client: CustomerCreateNestedOneWithoutOrdersInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
+    modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
+    formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
+    lignes?: SalesOrderLineCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderUncheckedCreateWithoutMotif_solde_annulInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: SalesOrderLineUncheckedCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderCreateOrConnectWithoutMotif_solde_annulInput = {
+    where: SalesOrderWhereUniqueInput
+    create: XOR<SalesOrderCreateWithoutMotif_solde_annulInput, SalesOrderUncheckedCreateWithoutMotif_solde_annulInput>
+  }
+
+  export type SalesOrderCreateManyMotif_solde_annulInputEnvelope = {
+    data: SalesOrderCreateManyMotif_solde_annulInput | SalesOrderCreateManyMotif_solde_annulInput[]
     skipDuplicates?: boolean
   }
 
@@ -46297,6 +52785,22 @@ export namespace Prisma {
     data: XOR<SalesQuoteUpdateManyMutationInput, SalesQuoteUncheckedUpdateManyWithoutMotif_rejetInput>
   }
 
+  export type SalesOrderUpsertWithWhereUniqueWithoutMotif_solde_annulInput = {
+    where: SalesOrderWhereUniqueInput
+    update: XOR<SalesOrderUpdateWithoutMotif_solde_annulInput, SalesOrderUncheckedUpdateWithoutMotif_solde_annulInput>
+    create: XOR<SalesOrderCreateWithoutMotif_solde_annulInput, SalesOrderUncheckedCreateWithoutMotif_solde_annulInput>
+  }
+
+  export type SalesOrderUpdateWithWhereUniqueWithoutMotif_solde_annulInput = {
+    where: SalesOrderWhereUniqueInput
+    data: XOR<SalesOrderUpdateWithoutMotif_solde_annulInput, SalesOrderUncheckedUpdateWithoutMotif_solde_annulInput>
+  }
+
+  export type SalesOrderUpdateManyWithWhereWithoutMotif_solde_annulInput = {
+    where: SalesOrderScalarWhereInput
+    data: XOR<SalesOrderUpdateManyMutationInput, SalesOrderUncheckedUpdateManyWithoutMotif_solde_annulInput>
+  }
+
   export type ReasonActionCreateWithoutCustomer_categoriesInput = {
     id?: string
     tenant_id: string
@@ -46315,6 +52819,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     rejected_quotes?: SalesQuoteCreateNestedManyWithoutMotif_rejetInput
+    closed_orders?: SalesOrderCreateNestedManyWithoutMotif_solde_annulInput
   }
 
   export type ReasonActionUncheckedCreateWithoutCustomer_categoriesInput = {
@@ -46335,6 +52840,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     rejected_quotes?: SalesQuoteUncheckedCreateNestedManyWithoutMotif_rejetInput
+    closed_orders?: SalesOrderUncheckedCreateNestedManyWithoutMotif_solde_annulInput
   }
 
   export type ReasonActionCreateOrConnectWithoutCustomer_categoriesInput = {
@@ -46374,6 +52880,7 @@ export namespace Prisma {
     modalite_paiement?: PaymentTermCreateNestedOneWithoutCustomersInput
     price_lists?: PriceListCreateNestedManyWithoutClientInput
     quotes?: SalesQuoteCreateNestedManyWithoutClientInput
+    orders?: SalesOrderCreateNestedManyWithoutClientInput
   }
 
   export type CustomerUncheckedCreateWithoutCategorie_clientInput = {
@@ -46408,6 +52915,7 @@ export namespace Prisma {
     version_lock?: number
     price_lists?: PriceListUncheckedCreateNestedManyWithoutClientInput
     quotes?: SalesQuoteUncheckedCreateNestedManyWithoutClientInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type CustomerCreateOrConnectWithoutCategorie_clientInput = {
@@ -46539,6 +53047,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     rejected_quotes?: SalesQuoteUpdateManyWithoutMotif_rejetNestedInput
+    closed_orders?: SalesOrderUpdateManyWithoutMotif_solde_annulNestedInput
   }
 
   export type ReasonActionUncheckedUpdateWithoutCustomer_categoriesInput = {
@@ -46559,6 +53068,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     rejected_quotes?: SalesQuoteUncheckedUpdateManyWithoutMotif_rejetNestedInput
+    closed_orders?: SalesOrderUncheckedUpdateManyWithoutMotif_solde_annulNestedInput
   }
 
   export type CustomerUpsertWithWhereUniqueWithoutCategorie_clientInput = {
@@ -46700,6 +53210,7 @@ export namespace Prisma {
     parent?: SectorZoneCreateNestedOneWithoutChildrenInput
     children?: SectorZoneCreateNestedManyWithoutParentInput
     pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneUncheckedCreateWithoutCustomersInput = {
@@ -46721,6 +53232,7 @@ export namespace Prisma {
     version_lock?: number
     children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
     pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutSecteur_zoneInput
   }
 
   export type SectorZoneCreateOrConnectWithoutCustomersInput = {
@@ -46748,6 +53260,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     quotes?: SalesQuoteCreateNestedManyWithoutModalite_paiementInput
+    orders?: SalesOrderCreateNestedManyWithoutModalite_paiementInput
   }
 
   export type PaymentTermUncheckedCreateWithoutCustomersInput = {
@@ -46770,6 +53283,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     quotes?: SalesQuoteUncheckedCreateNestedManyWithoutModalite_paiementInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutModalite_paiementInput
   }
 
   export type PaymentTermCreateOrConnectWithoutCustomersInput = {
@@ -46868,6 +53382,7 @@ export namespace Prisma {
     fiche_tarif_generee?: PriceListCreateNestedOneWithoutGenerated_quotesInput
     motif_rejet?: ReasonActionCreateNestedOneWithoutRejected_quotesInput
     lignes?: SalesQuoteLineCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteUncheckedCreateWithoutClientInput = {
@@ -46909,6 +53424,7 @@ export namespace Prisma {
     version_lock?: number
     child_versions?: SalesQuoteUncheckedCreateNestedManyWithoutParent_devisInput
     lignes?: SalesQuoteLineUncheckedCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderUncheckedCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteCreateOrConnectWithoutClientInput = {
@@ -46918,6 +53434,100 @@ export namespace Prisma {
 
   export type SalesQuoteCreateManyClientInputEnvelope = {
     data: SalesQuoteCreateManyClientInput | SalesQuoteCreateManyClientInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SalesOrderCreateWithoutClientInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    responsable_suivi_id: string
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    devis?: SalesQuoteCreateNestedOneWithoutConverted_orderInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
+    modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
+    formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
+    motif_solde_annul?: ReasonActionCreateNestedOneWithoutClosed_ordersInput
+    lignes?: SalesOrderLineCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderUncheckedCreateWithoutClientInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: SalesOrderLineUncheckedCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderCreateOrConnectWithoutClientInput = {
+    where: SalesOrderWhereUniqueInput
+    create: XOR<SalesOrderCreateWithoutClientInput, SalesOrderUncheckedCreateWithoutClientInput>
+  }
+
+  export type SalesOrderCreateManyClientInputEnvelope = {
+    data: SalesOrderCreateManyClientInput | SalesOrderCreateManyClientInput[]
     skipDuplicates?: boolean
   }
 
@@ -47006,6 +53616,7 @@ export namespace Prisma {
     parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
     children?: SectorZoneUpdateManyWithoutParentNestedInput
     pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutCustomersInput = {
@@ -47027,6 +53638,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type PaymentTermUpsertWithoutCustomersInput = {
@@ -47060,6 +53672,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     quotes?: SalesQuoteUpdateManyWithoutModalite_paiementNestedInput
+    orders?: SalesOrderUpdateManyWithoutModalite_paiementNestedInput
   }
 
   export type PaymentTermUncheckedUpdateWithoutCustomersInput = {
@@ -47082,6 +53695,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     quotes?: SalesQuoteUncheckedUpdateManyWithoutModalite_paiementNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutModalite_paiementNestedInput
   }
 
   export type PriceListUpsertWithWhereUniqueWithoutClientInput = {
@@ -47116,6 +53730,22 @@ export namespace Prisma {
     data: XOR<SalesQuoteUpdateManyMutationInput, SalesQuoteUncheckedUpdateManyWithoutClientInput>
   }
 
+  export type SalesOrderUpsertWithWhereUniqueWithoutClientInput = {
+    where: SalesOrderWhereUniqueInput
+    update: XOR<SalesOrderUpdateWithoutClientInput, SalesOrderUncheckedUpdateWithoutClientInput>
+    create: XOR<SalesOrderCreateWithoutClientInput, SalesOrderUncheckedCreateWithoutClientInput>
+  }
+
+  export type SalesOrderUpdateWithWhereUniqueWithoutClientInput = {
+    where: SalesOrderWhereUniqueInput
+    data: XOR<SalesOrderUpdateWithoutClientInput, SalesOrderUncheckedUpdateWithoutClientInput>
+  }
+
+  export type SalesOrderUpdateManyWithWhereWithoutClientInput = {
+    where: SalesOrderScalarWhereInput
+    data: XOR<SalesOrderUpdateManyMutationInput, SalesOrderUncheckedUpdateManyWithoutClientInput>
+  }
+
   export type CustomerCreateWithoutPrice_listsInput = {
     id?: string
     tenant_id: string
@@ -47148,6 +53778,7 @@ export namespace Prisma {
     secteur_zone: SectorZoneCreateNestedOneWithoutCustomersInput
     modalite_paiement?: PaymentTermCreateNestedOneWithoutCustomersInput
     quotes?: SalesQuoteCreateNestedManyWithoutClientInput
+    orders?: SalesOrderCreateNestedManyWithoutClientInput
   }
 
   export type CustomerUncheckedCreateWithoutPrice_listsInput = {
@@ -47182,6 +53813,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     quotes?: SalesQuoteUncheckedCreateNestedManyWithoutClientInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type CustomerCreateOrConnectWithoutPrice_listsInput = {
@@ -47307,6 +53939,7 @@ export namespace Prisma {
     modalite_paiement: PaymentTermCreateNestedOneWithoutQuotesInput
     motif_rejet?: ReasonActionCreateNestedOneWithoutRejected_quotesInput
     lignes?: SalesQuoteLineCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteUncheckedCreateWithoutFiche_tarif_genereeInput = {
@@ -47348,6 +53981,7 @@ export namespace Prisma {
     version_lock?: number
     child_versions?: SalesQuoteUncheckedCreateNestedManyWithoutParent_devisInput
     lignes?: SalesQuoteLineUncheckedCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderUncheckedCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteCreateOrConnectWithoutFiche_tarif_genereeInput = {
@@ -47403,6 +54037,7 @@ export namespace Prisma {
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutCustomersNestedInput
     modalite_paiement?: PaymentTermUpdateOneWithoutCustomersNestedInput
     quotes?: SalesQuoteUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUpdateManyWithoutClientNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutPrice_listsInput = {
@@ -47437,6 +54072,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     quotes?: SalesQuoteUncheckedUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type CustomerCategoryUpsertWithoutPrice_listsInput = {
@@ -47595,6 +54231,7 @@ export namespace Prisma {
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutPrice_list_linesInput = {
@@ -47619,6 +54256,7 @@ export namespace Prisma {
     version_lock?: number
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutPrice_list_linesInput = {
@@ -47712,6 +54350,7 @@ export namespace Prisma {
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutPrice_list_linesInput = {
@@ -47736,6 +54375,117 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type SalesOrderCreateWithoutFormule_penaliteInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    responsable_suivi_id: string
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    devis?: SalesQuoteCreateNestedOneWithoutConverted_orderInput
+    client: CustomerCreateNestedOneWithoutOrdersInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
+    modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
+    motif_solde_annul?: ReasonActionCreateNestedOneWithoutClosed_ordersInput
+    lignes?: SalesOrderLineCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderUncheckedCreateWithoutFormule_penaliteInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: SalesOrderLineUncheckedCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderCreateOrConnectWithoutFormule_penaliteInput = {
+    where: SalesOrderWhereUniqueInput
+    create: XOR<SalesOrderCreateWithoutFormule_penaliteInput, SalesOrderUncheckedCreateWithoutFormule_penaliteInput>
+  }
+
+  export type SalesOrderCreateManyFormule_penaliteInputEnvelope = {
+    data: SalesOrderCreateManyFormule_penaliteInput | SalesOrderCreateManyFormule_penaliteInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SalesOrderUpsertWithWhereUniqueWithoutFormule_penaliteInput = {
+    where: SalesOrderWhereUniqueInput
+    update: XOR<SalesOrderUpdateWithoutFormule_penaliteInput, SalesOrderUncheckedUpdateWithoutFormule_penaliteInput>
+    create: XOR<SalesOrderCreateWithoutFormule_penaliteInput, SalesOrderUncheckedCreateWithoutFormule_penaliteInput>
+  }
+
+  export type SalesOrderUpdateWithWhereUniqueWithoutFormule_penaliteInput = {
+    where: SalesOrderWhereUniqueInput
+    data: XOR<SalesOrderUpdateWithoutFormule_penaliteInput, SalesOrderUncheckedUpdateWithoutFormule_penaliteInput>
+  }
+
+  export type SalesOrderUpdateManyWithWhereWithoutFormule_penaliteInput = {
+    where: SalesOrderScalarWhereInput
+    data: XOR<SalesOrderUpdateManyMutationInput, SalesOrderUncheckedUpdateManyWithoutFormule_penaliteInput>
   }
 
   export type SalesQuoteCreateWithoutChild_versionsInput = {
@@ -47777,6 +54527,7 @@ export namespace Prisma {
     fiche_tarif_generee?: PriceListCreateNestedOneWithoutGenerated_quotesInput
     motif_rejet?: ReasonActionCreateNestedOneWithoutRejected_quotesInput
     lignes?: SalesQuoteLineCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteUncheckedCreateWithoutChild_versionsInput = {
@@ -47818,6 +54569,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     lignes?: SalesQuoteLineUncheckedCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderUncheckedCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteCreateOrConnectWithoutChild_versionsInput = {
@@ -47864,6 +54616,7 @@ export namespace Prisma {
     fiche_tarif_generee?: PriceListCreateNestedOneWithoutGenerated_quotesInput
     motif_rejet?: ReasonActionCreateNestedOneWithoutRejected_quotesInput
     lignes?: SalesQuoteLineCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteUncheckedCreateWithoutParent_devisInput = {
@@ -47905,6 +54658,7 @@ export namespace Prisma {
     version_lock?: number
     child_versions?: SalesQuoteUncheckedCreateNestedManyWithoutParent_devisInput
     lignes?: SalesQuoteLineUncheckedCreateNestedManyWithoutDevisInput
+    converted_order?: SalesOrderUncheckedCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteCreateOrConnectWithoutParent_devisInput = {
@@ -47949,6 +54703,7 @@ export namespace Prisma {
     secteur_zone: SectorZoneCreateNestedOneWithoutCustomersInput
     modalite_paiement?: PaymentTermCreateNestedOneWithoutCustomersInput
     price_lists?: PriceListCreateNestedManyWithoutClientInput
+    orders?: SalesOrderCreateNestedManyWithoutClientInput
   }
 
   export type CustomerUncheckedCreateWithoutQuotesInput = {
@@ -47983,6 +54738,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     price_lists?: PriceListUncheckedCreateNestedManyWithoutClientInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutClientInput
   }
 
   export type CustomerCreateOrConnectWithoutQuotesInput = {
@@ -48010,6 +54766,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customers?: CustomerCreateNestedManyWithoutModalite_paiementInput
+    orders?: SalesOrderCreateNestedManyWithoutModalite_paiementInput
   }
 
   export type PaymentTermUncheckedCreateWithoutQuotesInput = {
@@ -48032,6 +54789,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customers?: CustomerUncheckedCreateNestedManyWithoutModalite_paiementInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutModalite_paiementInput
   }
 
   export type PaymentTermCreateOrConnectWithoutQuotesInput = {
@@ -48104,6 +54862,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customer_categories?: CustomerCategoryCreateNestedManyWithoutScenario_relanceInput
+    closed_orders?: SalesOrderCreateNestedManyWithoutMotif_solde_annulInput
   }
 
   export type ReasonActionUncheckedCreateWithoutRejected_quotesInput = {
@@ -48124,6 +54883,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customer_categories?: CustomerCategoryUncheckedCreateNestedManyWithoutScenario_relanceInput
+    closed_orders?: SalesOrderUncheckedCreateNestedManyWithoutMotif_solde_annulInput
   }
 
   export type ReasonActionCreateOrConnectWithoutRejected_quotesInput = {
@@ -48205,6 +54965,95 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SalesOrderCreateWithoutDevisInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    responsable_suivi_id: string
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    client: CustomerCreateNestedOneWithoutOrdersInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
+    modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
+    formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
+    motif_solde_annul?: ReasonActionCreateNestedOneWithoutClosed_ordersInput
+    lignes?: SalesOrderLineCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderUncheckedCreateWithoutDevisInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: SalesOrderLineUncheckedCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderCreateOrConnectWithoutDevisInput = {
+    where: SalesOrderWhereUniqueInput
+    create: XOR<SalesOrderCreateWithoutDevisInput, SalesOrderUncheckedCreateWithoutDevisInput>
+  }
+
   export type SalesQuoteUpsertWithoutChild_versionsInput = {
     update: XOR<SalesQuoteUpdateWithoutChild_versionsInput, SalesQuoteUncheckedUpdateWithoutChild_versionsInput>
     create: XOR<SalesQuoteCreateWithoutChild_versionsInput, SalesQuoteUncheckedCreateWithoutChild_versionsInput>
@@ -48255,6 +55104,7 @@ export namespace Prisma {
     fiche_tarif_generee?: PriceListUpdateOneWithoutGenerated_quotesNestedInput
     motif_rejet?: ReasonActionUpdateOneWithoutRejected_quotesNestedInput
     lignes?: SalesQuoteLineUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateWithoutChild_versionsInput = {
@@ -48296,6 +55146,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     lignes?: SalesQuoteLineUncheckedUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUncheckedUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUpsertWithWhereUniqueWithoutParent_devisInput = {
@@ -48357,6 +55208,7 @@ export namespace Prisma {
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutCustomersNestedInput
     modalite_paiement?: PaymentTermUpdateOneWithoutCustomersNestedInput
     price_lists?: PriceListUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUpdateManyWithoutClientNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutQuotesInput = {
@@ -48391,6 +55243,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     price_lists?: PriceListUncheckedUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type PaymentTermUpsertWithoutQuotesInput = {
@@ -48424,6 +55277,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUpdateManyWithoutModalite_paiementNestedInput
+    orders?: SalesOrderUpdateManyWithoutModalite_paiementNestedInput
   }
 
   export type PaymentTermUncheckedUpdateWithoutQuotesInput = {
@@ -48446,6 +55300,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUncheckedUpdateManyWithoutModalite_paiementNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutModalite_paiementNestedInput
   }
 
   export type PriceListUpsertWithoutGenerated_quotesInput = {
@@ -48530,6 +55385,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customer_categories?: CustomerCategoryUpdateManyWithoutScenario_relanceNestedInput
+    closed_orders?: SalesOrderUpdateManyWithoutMotif_solde_annulNestedInput
   }
 
   export type ReasonActionUncheckedUpdateWithoutRejected_quotesInput = {
@@ -48550,6 +55406,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customer_categories?: CustomerCategoryUncheckedUpdateManyWithoutScenario_relanceNestedInput
+    closed_orders?: SalesOrderUncheckedUpdateManyWithoutMotif_solde_annulNestedInput
   }
 
   export type SalesQuoteLineUpsertWithWhereUniqueWithoutDevisInput = {
@@ -48566,6 +55423,101 @@ export namespace Prisma {
   export type SalesQuoteLineUpdateManyWithWhereWithoutDevisInput = {
     where: SalesQuoteLineScalarWhereInput
     data: XOR<SalesQuoteLineUpdateManyMutationInput, SalesQuoteLineUncheckedUpdateManyWithoutDevisInput>
+  }
+
+  export type SalesOrderUpsertWithoutDevisInput = {
+    update: XOR<SalesOrderUpdateWithoutDevisInput, SalesOrderUncheckedUpdateWithoutDevisInput>
+    create: XOR<SalesOrderCreateWithoutDevisInput, SalesOrderUncheckedCreateWithoutDevisInput>
+    where?: SalesOrderWhereInput
+  }
+
+  export type SalesOrderUpdateToOneWithWhereWithoutDevisInput = {
+    where?: SalesOrderWhereInput
+    data: XOR<SalesOrderUpdateWithoutDevisInput, SalesOrderUncheckedUpdateWithoutDevisInput>
+  }
+
+  export type SalesOrderUpdateWithoutDevisInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
+    formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
+    motif_solde_annul?: ReasonActionUpdateOneWithoutClosed_ordersNestedInput
+    lignes?: SalesOrderLineUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateWithoutDevisInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: SalesOrderLineUncheckedUpdateManyWithoutCommandeNestedInput
   }
 
   export type SalesQuoteCreateWithoutLignesInput = {
@@ -48607,6 +55559,7 @@ export namespace Prisma {
     modalite_paiement: PaymentTermCreateNestedOneWithoutQuotesInput
     fiche_tarif_generee?: PriceListCreateNestedOneWithoutGenerated_quotesInput
     motif_rejet?: ReasonActionCreateNestedOneWithoutRejected_quotesInput
+    converted_order?: SalesOrderCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteUncheckedCreateWithoutLignesInput = {
@@ -48648,6 +55601,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     child_versions?: SalesQuoteUncheckedCreateNestedManyWithoutParent_devisInput
+    converted_order?: SalesOrderUncheckedCreateNestedOneWithoutDevisInput
   }
 
   export type SalesQuoteCreateOrConnectWithoutLignesInput = {
@@ -48677,6 +55631,7 @@ export namespace Prisma {
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutQuote_linesInput = {
@@ -48701,6 +55656,7 @@ export namespace Prisma {
     version_lock?: number
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutQuote_linesInput = {
@@ -48723,6 +55679,7 @@ export namespace Prisma {
     version_lock?: number
     families?: ArticleFamilyCreateNestedManyWithoutTva_defautInput
     pricing_periods?: PricingPeriodCreateNestedManyWithoutTvaInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateUncheckedCreateWithoutQuote_linesInput = {
@@ -48740,6 +55697,7 @@ export namespace Prisma {
     version_lock?: number
     families?: ArticleFamilyUncheckedCreateNestedManyWithoutTva_defautInput
     pricing_periods?: PricingPeriodUncheckedCreateNestedManyWithoutTvaInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutTvaInput
   }
 
   export type VatRateCreateOrConnectWithoutQuote_linesInput = {
@@ -48797,6 +55755,7 @@ export namespace Prisma {
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutQuotesNestedInput
     fiche_tarif_generee?: PriceListUpdateOneWithoutGenerated_quotesNestedInput
     motif_rejet?: ReasonActionUpdateOneWithoutRejected_quotesNestedInput
+    converted_order?: SalesOrderUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateWithoutLignesInput = {
@@ -48838,6 +55797,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     child_versions?: SalesQuoteUncheckedUpdateManyWithoutParent_devisNestedInput
+    converted_order?: SalesOrderUncheckedUpdateOneWithoutDevisNestedInput
   }
 
   export type ArticleServiceUpsertWithoutQuote_linesInput = {
@@ -48873,6 +55833,7 @@ export namespace Prisma {
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutQuote_linesInput = {
@@ -48897,6 +55858,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VatRateUpsertWithoutQuote_linesInput = {
@@ -48925,6 +55887,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     families?: ArticleFamilyUpdateManyWithoutTva_defautNestedInput
     pricing_periods?: PricingPeriodUpdateManyWithoutTvaNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutTvaNestedInput
   }
 
   export type VatRateUncheckedUpdateWithoutQuote_linesInput = {
@@ -48942,6 +55905,1231 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     families?: ArticleFamilyUncheckedUpdateManyWithoutTva_defautNestedInput
     pricing_periods?: PricingPeriodUncheckedUpdateManyWithoutTvaNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutTvaNestedInput
+  }
+
+  export type SalesQuoteCreateWithoutConverted_orderInput = {
+    id?: string
+    tenant_id: string
+    numero_devis: string
+    version_num?: number
+    date_devis: Date | string
+    duree_validite_jours?: number
+    date_expiration: Date | string
+    date_livraison_prevue: Date | string
+    commercial_user_id: string
+    convertir_fiche_tarif?: boolean
+    statut?: $Enums.QuoteStatus
+    alerte_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    commentaire_rejet?: string | null
+    validated_by?: string | null
+    validated_at?: Date | string | null
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    parent_devis?: SalesQuoteCreateNestedOneWithoutChild_versionsInput
+    child_versions?: SalesQuoteCreateNestedManyWithoutParent_devisInput
+    client: CustomerCreateNestedOneWithoutQuotesInput
+    modalite_paiement: PaymentTermCreateNestedOneWithoutQuotesInput
+    fiche_tarif_generee?: PriceListCreateNestedOneWithoutGenerated_quotesInput
+    motif_rejet?: ReasonActionCreateNestedOneWithoutRejected_quotesInput
+    lignes?: SalesQuoteLineCreateNestedManyWithoutDevisInput
+  }
+
+  export type SalesQuoteUncheckedCreateWithoutConverted_orderInput = {
+    id?: string
+    tenant_id: string
+    numero_devis: string
+    version_num?: number
+    parent_devis_id?: string | null
+    client_id: string
+    date_devis: Date | string
+    duree_validite_jours?: number
+    date_expiration: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    commercial_user_id: string
+    convertir_fiche_tarif?: boolean
+    fiche_tarif_generee_id?: string | null
+    statut?: $Enums.QuoteStatus
+    alerte_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    motif_rejet_id?: string | null
+    commentaire_rejet?: string | null
+    validated_by?: string | null
+    validated_at?: Date | string | null
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_versions?: SalesQuoteUncheckedCreateNestedManyWithoutParent_devisInput
+    lignes?: SalesQuoteLineUncheckedCreateNestedManyWithoutDevisInput
+  }
+
+  export type SalesQuoteCreateOrConnectWithoutConverted_orderInput = {
+    where: SalesQuoteWhereUniqueInput
+    create: XOR<SalesQuoteCreateWithoutConverted_orderInput, SalesQuoteUncheckedCreateWithoutConverted_orderInput>
+  }
+
+  export type CustomerCreateWithoutOrdersInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    niveau_risque: $Enums.RiskLevel
+    commercial_user_id: string
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    categorie_client: CustomerCategoryCreateNestedOneWithoutCustomersInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutCustomersInput
+    modalite_paiement?: PaymentTermCreateNestedOneWithoutCustomersInput
+    price_lists?: PriceListCreateNestedManyWithoutClientInput
+    quotes?: SalesQuoteCreateNestedManyWithoutClientInput
+  }
+
+  export type CustomerUncheckedCreateWithoutOrdersInput = {
+    id?: string
+    tenant_id: string
+    code_client: string
+    raison_sociale: string
+    type_client?: $Enums.CustomerType
+    matricule_fiscal: string
+    registre_rne?: string | null
+    email_facturation: string
+    telephone: string
+    adresse: string
+    categorie_client_id: string
+    niveau_risque: $Enums.RiskLevel
+    secteur_zone_id: string
+    commercial_user_id: string
+    modalite_paiement_id?: string | null
+    encours_autorise_tnd?: Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: Decimal | DecimalJsLike | number | string
+    exonere_tva?: boolean
+    fodec_exempt?: boolean
+    stamp_duty_exempt?: boolean
+    vat_suspension_cert_number?: string | null
+    vat_suspension_po_ref?: string | null
+    vat_suspension_valid_from?: Date | string | null
+    vat_suspension_valid_until?: Date | string | null
+    statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    price_lists?: PriceListUncheckedCreateNestedManyWithoutClientInput
+    quotes?: SalesQuoteUncheckedCreateNestedManyWithoutClientInput
+  }
+
+  export type CustomerCreateOrConnectWithoutOrdersInput = {
+    where: CustomerWhereUniqueInput
+    create: XOR<CustomerCreateWithoutOrdersInput, CustomerUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type SectorZoneCreateWithoutOrdersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    type_entite: VocabularyCreateNestedOneWithoutSectorsInput
+    parent?: SectorZoneCreateNestedOneWithoutChildrenInput
+    children?: SectorZoneCreateNestedManyWithoutParentInput
+    pricings?: PricingCreateNestedManyWithoutSecteur_zoneInput
+    customers?: CustomerCreateNestedManyWithoutSecteur_zoneInput
+  }
+
+  export type SectorZoneUncheckedCreateWithoutOrdersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    type_entite_id: string
+    parent_id?: string | null
+    path: string
+    responsable_user_id?: string | null
+    statut?: $Enums.ActiveStatus
+    description?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    children?: SectorZoneUncheckedCreateNestedManyWithoutParentInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutSecteur_zoneInput
+    customers?: CustomerUncheckedCreateNestedManyWithoutSecteur_zoneInput
+  }
+
+  export type SectorZoneCreateOrConnectWithoutOrdersInput = {
+    where: SectorZoneWhereUniqueInput
+    create: XOR<SectorZoneCreateWithoutOrdersInput, SectorZoneUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type PaymentTermCreateWithoutOrdersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_reglement: $Enums.PaymentMethod
+    base_calcul_echeance: $Enums.DueDateBase
+    nb_jours: number
+    fin_de_mois?: boolean
+    nb_echeances: number
+    tranches_json: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: Decimal | DecimalJsLike | number | string
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    customers?: CustomerCreateNestedManyWithoutModalite_paiementInput
+    quotes?: SalesQuoteCreateNestedManyWithoutModalite_paiementInput
+  }
+
+  export type PaymentTermUncheckedCreateWithoutOrdersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_reglement: $Enums.PaymentMethod
+    base_calcul_echeance: $Enums.DueDateBase
+    nb_jours: number
+    fin_de_mois?: boolean
+    nb_echeances: number
+    tranches_json: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: Decimal | DecimalJsLike | number | string
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    customers?: CustomerUncheckedCreateNestedManyWithoutModalite_paiementInput
+    quotes?: SalesQuoteUncheckedCreateNestedManyWithoutModalite_paiementInput
+  }
+
+  export type PaymentTermCreateOrConnectWithoutOrdersInput = {
+    where: PaymentTermWhereUniqueInput
+    create: XOR<PaymentTermCreateWithoutOrdersInput, PaymentTermUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type PenaltyFormulaCreateWithoutOrdersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    expression: string
+    taux_fixe_pct?: Decimal | DecimalJsLike | number | string
+    plafond_pct?: Decimal | DecimalJsLike | number | string
+    jours_franchise?: number
+    modifiable_facture?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PenaltyFormulaUncheckedCreateWithoutOrdersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    intitule: string
+    expression: string
+    taux_fixe_pct?: Decimal | DecimalJsLike | number | string
+    plafond_pct?: Decimal | DecimalJsLike | number | string
+    jours_franchise?: number
+    modifiable_facture?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type PenaltyFormulaCreateOrConnectWithoutOrdersInput = {
+    where: PenaltyFormulaWhereUniqueInput
+    create: XOR<PenaltyFormulaCreateWithoutOrdersInput, PenaltyFormulaUncheckedCreateWithoutOrdersInput>
+  }
+
+  export type ReasonActionCreateWithoutClosed_ordersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    categorie_usage: $Enums.ReasonUsageCategory
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_declenchement?: $Enums.TriggerMode
+    delai_apres_echeance_j?: number | null
+    ordre_escalade?: number | null
+    modele_message_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    customer_categories?: CustomerCategoryCreateNestedManyWithoutScenario_relanceInput
+    rejected_quotes?: SalesQuoteCreateNestedManyWithoutMotif_rejetInput
+  }
+
+  export type ReasonActionUncheckedCreateWithoutClosed_ordersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    categorie_usage: $Enums.ReasonUsageCategory
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_declenchement?: $Enums.TriggerMode
+    delai_apres_echeance_j?: number | null
+    ordre_escalade?: number | null
+    modele_message_code?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    customer_categories?: CustomerCategoryUncheckedCreateNestedManyWithoutScenario_relanceInput
+    rejected_quotes?: SalesQuoteUncheckedCreateNestedManyWithoutMotif_rejetInput
+  }
+
+  export type ReasonActionCreateOrConnectWithoutClosed_ordersInput = {
+    where: ReasonActionWhereUniqueInput
+    create: XOR<ReasonActionCreateWithoutClosed_ordersInput, ReasonActionUncheckedCreateWithoutClosed_ordersInput>
+  }
+
+  export type SalesOrderLineCreateWithoutCommandeInput = {
+    id?: string
+    tenant_id: string
+    ordre: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+    article: ArticleServiceCreateNestedOneWithoutOrder_linesInput
+    tva: VatRateCreateNestedOneWithoutOrder_linesInput
+  }
+
+  export type SalesOrderLineUncheckedCreateWithoutCommandeInput = {
+    id?: string
+    tenant_id: string
+    ordre: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_id: string
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineCreateOrConnectWithoutCommandeInput = {
+    where: SalesOrderLineWhereUniqueInput
+    create: XOR<SalesOrderLineCreateWithoutCommandeInput, SalesOrderLineUncheckedCreateWithoutCommandeInput>
+  }
+
+  export type SalesOrderLineCreateManyCommandeInputEnvelope = {
+    data: SalesOrderLineCreateManyCommandeInput | SalesOrderLineCreateManyCommandeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SalesQuoteUpsertWithoutConverted_orderInput = {
+    update: XOR<SalesQuoteUpdateWithoutConverted_orderInput, SalesQuoteUncheckedUpdateWithoutConverted_orderInput>
+    create: XOR<SalesQuoteCreateWithoutConverted_orderInput, SalesQuoteUncheckedCreateWithoutConverted_orderInput>
+    where?: SalesQuoteWhereInput
+  }
+
+  export type SalesQuoteUpdateToOneWithWhereWithoutConverted_orderInput = {
+    where?: SalesQuoteWhereInput
+    data: XOR<SalesQuoteUpdateWithoutConverted_orderInput, SalesQuoteUncheckedUpdateWithoutConverted_orderInput>
+  }
+
+  export type SalesQuoteUpdateWithoutConverted_orderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_devis?: StringFieldUpdateOperationsInput | string
+    version_num?: IntFieldUpdateOperationsInput | number
+    date_devis?: DateTimeFieldUpdateOperationsInput | Date | string
+    duree_validite_jours?: IntFieldUpdateOperationsInput | number
+    date_expiration?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    convertir_fiche_tarif?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumQuoteStatusFieldUpdateOperationsInput | $Enums.QuoteStatus
+    alerte_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    commentaire_rejet?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    parent_devis?: SalesQuoteUpdateOneWithoutChild_versionsNestedInput
+    child_versions?: SalesQuoteUpdateManyWithoutParent_devisNestedInput
+    client?: CustomerUpdateOneRequiredWithoutQuotesNestedInput
+    modalite_paiement?: PaymentTermUpdateOneRequiredWithoutQuotesNestedInput
+    fiche_tarif_generee?: PriceListUpdateOneWithoutGenerated_quotesNestedInput
+    motif_rejet?: ReasonActionUpdateOneWithoutRejected_quotesNestedInput
+    lignes?: SalesQuoteLineUpdateManyWithoutDevisNestedInput
+  }
+
+  export type SalesQuoteUncheckedUpdateWithoutConverted_orderInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_devis?: StringFieldUpdateOperationsInput | string
+    version_num?: IntFieldUpdateOperationsInput | number
+    parent_devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    date_devis?: DateTimeFieldUpdateOperationsInput | Date | string
+    duree_validite_jours?: IntFieldUpdateOperationsInput | number
+    date_expiration?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    convertir_fiche_tarif?: BoolFieldUpdateOperationsInput | boolean
+    fiche_tarif_generee_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumQuoteStatusFieldUpdateOperationsInput | $Enums.QuoteStatus
+    alerte_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_rejet?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_versions?: SalesQuoteUncheckedUpdateManyWithoutParent_devisNestedInput
+    lignes?: SalesQuoteLineUncheckedUpdateManyWithoutDevisNestedInput
+  }
+
+  export type CustomerUpsertWithoutOrdersInput = {
+    update: XOR<CustomerUpdateWithoutOrdersInput, CustomerUncheckedUpdateWithoutOrdersInput>
+    create: XOR<CustomerCreateWithoutOrdersInput, CustomerUncheckedCreateWithoutOrdersInput>
+    where?: CustomerWhereInput
+  }
+
+  export type CustomerUpdateToOneWithWhereWithoutOrdersInput = {
+    where?: CustomerWhereInput
+    data: XOR<CustomerUpdateWithoutOrdersInput, CustomerUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type CustomerUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    categorie_client?: CustomerCategoryUpdateOneRequiredWithoutCustomersNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutCustomersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneWithoutCustomersNestedInput
+    price_lists?: PriceListUpdateManyWithoutClientNestedInput
+    quotes?: SalesQuoteUpdateManyWithoutClientNestedInput
+  }
+
+  export type CustomerUncheckedUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code_client?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    type_client?: EnumCustomerTypeFieldUpdateOperationsInput | $Enums.CustomerType
+    matricule_fiscal?: StringFieldUpdateOperationsInput | string
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    email_facturation?: StringFieldUpdateOperationsInput | string
+    telephone?: StringFieldUpdateOperationsInput | string
+    adresse?: StringFieldUpdateOperationsInput | string
+    categorie_client_id?: StringFieldUpdateOperationsInput | string
+    niveau_risque?: EnumRiskLevelFieldUpdateOperationsInput | $Enums.RiskLevel
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    commercial_user_id?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: NullableStringFieldUpdateOperationsInput | string | null
+    encours_autorise_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    encours_consomme_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    exonere_tva?: BoolFieldUpdateOperationsInput | boolean
+    fodec_exempt?: BoolFieldUpdateOperationsInput | boolean
+    stamp_duty_exempt?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_number?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    price_lists?: PriceListUncheckedUpdateManyWithoutClientNestedInput
+    quotes?: SalesQuoteUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type SectorZoneUpsertWithoutOrdersInput = {
+    update: XOR<SectorZoneUpdateWithoutOrdersInput, SectorZoneUncheckedUpdateWithoutOrdersInput>
+    create: XOR<SectorZoneCreateWithoutOrdersInput, SectorZoneUncheckedCreateWithoutOrdersInput>
+    where?: SectorZoneWhereInput
+  }
+
+  export type SectorZoneUpdateToOneWithWhereWithoutOrdersInput = {
+    where?: SectorZoneWhereInput
+    data: XOR<SectorZoneUpdateWithoutOrdersInput, SectorZoneUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type SectorZoneUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    type_entite?: VocabularyUpdateOneRequiredWithoutSectorsNestedInput
+    parent?: SectorZoneUpdateOneWithoutChildrenNestedInput
+    children?: SectorZoneUpdateManyWithoutParentNestedInput
+    pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
+    customers?: CustomerUpdateManyWithoutSecteur_zoneNestedInput
+  }
+
+  export type SectorZoneUncheckedUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    type_entite_id?: StringFieldUpdateOperationsInput | string
+    parent_id?: NullableStringFieldUpdateOperationsInput | string | null
+    path?: StringFieldUpdateOperationsInput | string
+    responsable_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    description?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+    customers?: CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+  }
+
+  export type PaymentTermUpsertWithoutOrdersInput = {
+    update: XOR<PaymentTermUpdateWithoutOrdersInput, PaymentTermUncheckedUpdateWithoutOrdersInput>
+    create: XOR<PaymentTermCreateWithoutOrdersInput, PaymentTermUncheckedCreateWithoutOrdersInput>
+    where?: PaymentTermWhereInput
+  }
+
+  export type PaymentTermUpdateToOneWithWhereWithoutOrdersInput = {
+    where?: PaymentTermWhereInput
+    data: XOR<PaymentTermUpdateWithoutOrdersInput, PaymentTermUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type PaymentTermUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFieldUpdateOperationsInput | $Enums.DueDateBase
+    nb_jours?: IntFieldUpdateOperationsInput | number
+    fin_de_mois?: BoolFieldUpdateOperationsInput | boolean
+    nb_echeances?: IntFieldUpdateOperationsInput | number
+    tranches_json?: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    customers?: CustomerUpdateManyWithoutModalite_paiementNestedInput
+    quotes?: SalesQuoteUpdateManyWithoutModalite_paiementNestedInput
+  }
+
+  export type PaymentTermUncheckedUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFieldUpdateOperationsInput | $Enums.DueDateBase
+    nb_jours?: IntFieldUpdateOperationsInput | number
+    fin_de_mois?: BoolFieldUpdateOperationsInput | boolean
+    nb_echeances?: IntFieldUpdateOperationsInput | number
+    tranches_json?: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    customers?: CustomerUncheckedUpdateManyWithoutModalite_paiementNestedInput
+    quotes?: SalesQuoteUncheckedUpdateManyWithoutModalite_paiementNestedInput
+  }
+
+  export type PenaltyFormulaUpsertWithoutOrdersInput = {
+    update: XOR<PenaltyFormulaUpdateWithoutOrdersInput, PenaltyFormulaUncheckedUpdateWithoutOrdersInput>
+    create: XOR<PenaltyFormulaCreateWithoutOrdersInput, PenaltyFormulaUncheckedCreateWithoutOrdersInput>
+    where?: PenaltyFormulaWhereInput
+  }
+
+  export type PenaltyFormulaUpdateToOneWithWhereWithoutOrdersInput = {
+    where?: PenaltyFormulaWhereInput
+    data: XOR<PenaltyFormulaUpdateWithoutOrdersInput, PenaltyFormulaUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type PenaltyFormulaUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    expression?: StringFieldUpdateOperationsInput | string
+    taux_fixe_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    plafond_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    jours_franchise?: IntFieldUpdateOperationsInput | number
+    modifiable_facture?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type PenaltyFormulaUncheckedUpdateWithoutOrdersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    intitule?: StringFieldUpdateOperationsInput | string
+    expression?: StringFieldUpdateOperationsInput | string
+    taux_fixe_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    plafond_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    jours_franchise?: IntFieldUpdateOperationsInput | number
+    modifiable_facture?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ReasonActionUpsertWithoutClosed_ordersInput = {
+    update: XOR<ReasonActionUpdateWithoutClosed_ordersInput, ReasonActionUncheckedUpdateWithoutClosed_ordersInput>
+    create: XOR<ReasonActionCreateWithoutClosed_ordersInput, ReasonActionUncheckedCreateWithoutClosed_ordersInput>
+    where?: ReasonActionWhereInput
+  }
+
+  export type ReasonActionUpdateToOneWithWhereWithoutClosed_ordersInput = {
+    where?: ReasonActionWhereInput
+    data: XOR<ReasonActionUpdateWithoutClosed_ordersInput, ReasonActionUncheckedUpdateWithoutClosed_ordersInput>
+  }
+
+  export type ReasonActionUpdateWithoutClosed_ordersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    categorie_usage?: EnumReasonUsageCategoryFieldUpdateOperationsInput | $Enums.ReasonUsageCategory
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_declenchement?: EnumTriggerModeFieldUpdateOperationsInput | $Enums.TriggerMode
+    delai_apres_echeance_j?: NullableIntFieldUpdateOperationsInput | number | null
+    ordre_escalade?: NullableIntFieldUpdateOperationsInput | number | null
+    modele_message_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    customer_categories?: CustomerCategoryUpdateManyWithoutScenario_relanceNestedInput
+    rejected_quotes?: SalesQuoteUpdateManyWithoutMotif_rejetNestedInput
+  }
+
+  export type ReasonActionUncheckedUpdateWithoutClosed_ordersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    categorie_usage?: EnumReasonUsageCategoryFieldUpdateOperationsInput | $Enums.ReasonUsageCategory
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_declenchement?: EnumTriggerModeFieldUpdateOperationsInput | $Enums.TriggerMode
+    delai_apres_echeance_j?: NullableIntFieldUpdateOperationsInput | number | null
+    ordre_escalade?: NullableIntFieldUpdateOperationsInput | number | null
+    modele_message_code?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    customer_categories?: CustomerCategoryUncheckedUpdateManyWithoutScenario_relanceNestedInput
+    rejected_quotes?: SalesQuoteUncheckedUpdateManyWithoutMotif_rejetNestedInput
+  }
+
+  export type SalesOrderLineUpsertWithWhereUniqueWithoutCommandeInput = {
+    where: SalesOrderLineWhereUniqueInput
+    update: XOR<SalesOrderLineUpdateWithoutCommandeInput, SalesOrderLineUncheckedUpdateWithoutCommandeInput>
+    create: XOR<SalesOrderLineCreateWithoutCommandeInput, SalesOrderLineUncheckedCreateWithoutCommandeInput>
+  }
+
+  export type SalesOrderLineUpdateWithWhereUniqueWithoutCommandeInput = {
+    where: SalesOrderLineWhereUniqueInput
+    data: XOR<SalesOrderLineUpdateWithoutCommandeInput, SalesOrderLineUncheckedUpdateWithoutCommandeInput>
+  }
+
+  export type SalesOrderLineUpdateManyWithWhereWithoutCommandeInput = {
+    where: SalesOrderLineScalarWhereInput
+    data: XOR<SalesOrderLineUpdateManyMutationInput, SalesOrderLineUncheckedUpdateManyWithoutCommandeInput>
+  }
+
+  export type SalesOrderCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    responsable_suivi_id: string
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    devis?: SalesQuoteCreateNestedOneWithoutConverted_orderInput
+    client: CustomerCreateNestedOneWithoutOrdersInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
+    modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
+    formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
+    motif_solde_annul?: ReasonActionCreateNestedOneWithoutClosed_ordersInput
+  }
+
+  export type SalesOrderUncheckedCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SalesOrderCreateOrConnectWithoutLignesInput = {
+    where: SalesOrderWhereUniqueInput
+    create: XOR<SalesOrderCreateWithoutLignesInput, SalesOrderUncheckedCreateWithoutLignesInput>
+  }
+
+  export type ArticleServiceCreateWithoutOrder_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutOrder_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutOrder_linesInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutOrder_linesInput, ArticleServiceUncheckedCreateWithoutOrder_linesInput>
+  }
+
+  export type VatRateCreateWithoutOrder_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    taux: Decimal | DecimalJsLike | number | string
+    libelle: string
+    libelle_ar?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    families?: ArticleFamilyCreateNestedManyWithoutTva_defautInput
+    pricing_periods?: PricingPeriodCreateNestedManyWithoutTvaInput
+    quote_lines?: SalesQuoteLineCreateNestedManyWithoutTvaInput
+  }
+
+  export type VatRateUncheckedCreateWithoutOrder_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    taux: Decimal | DecimalJsLike | number | string
+    libelle: string
+    libelle_ar?: string | null
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    families?: ArticleFamilyUncheckedCreateNestedManyWithoutTva_defautInput
+    pricing_periods?: PricingPeriodUncheckedCreateNestedManyWithoutTvaInput
+    quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutTvaInput
+  }
+
+  export type VatRateCreateOrConnectWithoutOrder_linesInput = {
+    where: VatRateWhereUniqueInput
+    create: XOR<VatRateCreateWithoutOrder_linesInput, VatRateUncheckedCreateWithoutOrder_linesInput>
+  }
+
+  export type SalesOrderUpsertWithoutLignesInput = {
+    update: XOR<SalesOrderUpdateWithoutLignesInput, SalesOrderUncheckedUpdateWithoutLignesInput>
+    create: XOR<SalesOrderCreateWithoutLignesInput, SalesOrderUncheckedCreateWithoutLignesInput>
+    where?: SalesOrderWhereInput
+  }
+
+  export type SalesOrderUpdateToOneWithWhereWithoutLignesInput = {
+    where?: SalesOrderWhereInput
+    data: XOR<SalesOrderUpdateWithoutLignesInput, SalesOrderUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type SalesOrderUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    devis?: SalesQuoteUpdateOneWithoutConverted_orderNestedInput
+    client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
+    formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
+    motif_solde_annul?: ReasonActionUpdateOneWithoutClosed_ordersNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUpsertWithoutOrder_linesInput = {
+    update: XOR<ArticleServiceUpdateWithoutOrder_linesInput, ArticleServiceUncheckedUpdateWithoutOrder_linesInput>
+    create: XOR<ArticleServiceCreateWithoutOrder_linesInput, ArticleServiceUncheckedCreateWithoutOrder_linesInput>
+    where?: ArticleServiceWhereInput
+  }
+
+  export type ArticleServiceUpdateToOneWithWhereWithoutOrder_linesInput = {
+    where?: ArticleServiceWhereInput
+    data: XOR<ArticleServiceUpdateWithoutOrder_linesInput, ArticleServiceUncheckedUpdateWithoutOrder_linesInput>
+  }
+
+  export type ArticleServiceUpdateWithoutOrder_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutOrder_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type VatRateUpsertWithoutOrder_linesInput = {
+    update: XOR<VatRateUpdateWithoutOrder_linesInput, VatRateUncheckedUpdateWithoutOrder_linesInput>
+    create: XOR<VatRateCreateWithoutOrder_linesInput, VatRateUncheckedCreateWithoutOrder_linesInput>
+    where?: VatRateWhereInput
+  }
+
+  export type VatRateUpdateToOneWithWhereWithoutOrder_linesInput = {
+    where?: VatRateWhereInput
+    data: XOR<VatRateUpdateWithoutOrder_linesInput, VatRateUncheckedUpdateWithoutOrder_linesInput>
+  }
+
+  export type VatRateUpdateWithoutOrder_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    taux?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    libelle?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    families?: ArticleFamilyUpdateManyWithoutTva_defautNestedInput
+    pricing_periods?: PricingPeriodUpdateManyWithoutTvaNestedInput
+    quote_lines?: SalesQuoteLineUpdateManyWithoutTvaNestedInput
+  }
+
+  export type VatRateUncheckedUpdateWithoutOrder_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    taux?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    libelle?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    families?: ArticleFamilyUncheckedUpdateManyWithoutTva_defautNestedInput
+    pricing_periods?: PricingPeriodUncheckedUpdateManyWithoutTvaNestedInput
+    quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutTvaNestedInput
   }
 
   export type VocabularyCreateManyVocabulary_typeInput = {
@@ -49199,6 +57387,7 @@ export namespace Prisma {
     children?: SectorZoneUpdateManyWithoutParentNestedInput
     pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
     customers?: CustomerUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutType_entiteInput = {
@@ -49220,6 +57409,7 @@ export namespace Prisma {
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
     customers?: CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateManyWithoutType_entiteInput = {
@@ -49317,6 +57507,7 @@ export namespace Prisma {
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutType_articleInput = {
@@ -49341,6 +57532,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutType_articleInput = {
@@ -49386,6 +57578,7 @@ export namespace Prisma {
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutUniteInput = {
@@ -49410,6 +57603,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutUniteInput = {
@@ -49455,6 +57649,7 @@ export namespace Prisma {
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutType_entite_indexationInput = {
@@ -49479,6 +57674,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationInput = {
@@ -49565,6 +57761,47 @@ export namespace Prisma {
     version_lock?: number
   }
 
+  export type SalesOrderCreateManySecteur_zoneInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    client_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
   export type SectorZoneUpdateWithoutParentInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
@@ -49584,6 +57821,7 @@ export namespace Prisma {
     children?: SectorZoneUpdateManyWithoutParentNestedInput
     pricings?: PricingUpdateManyWithoutSecteur_zoneNestedInput
     customers?: CustomerUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateWithoutParentInput = {
@@ -49605,6 +57843,7 @@ export namespace Prisma {
     children?: SectorZoneUncheckedUpdateManyWithoutParentNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutSecteur_zoneNestedInput
     customers?: CustomerUncheckedUpdateManyWithoutSecteur_zoneNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutSecteur_zoneNestedInput
   }
 
   export type SectorZoneUncheckedUpdateManyWithoutParentInput = {
@@ -49698,6 +57937,7 @@ export namespace Prisma {
     modalite_paiement?: PaymentTermUpdateOneWithoutCustomersNestedInput
     price_lists?: PriceListUpdateManyWithoutClientNestedInput
     quotes?: SalesQuoteUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUpdateManyWithoutClientNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutSecteur_zoneInput = {
@@ -49732,6 +57972,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     price_lists?: PriceListUncheckedUpdateManyWithoutClientNestedInput
     quotes?: SalesQuoteUncheckedUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type CustomerUncheckedUpdateManyWithoutSecteur_zoneInput = {
@@ -49759,6 +58000,131 @@ export namespace Prisma {
     vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SalesOrderUpdateWithoutSecteur_zoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    devis?: SalesQuoteUpdateOneWithoutConverted_orderNestedInput
+    client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
+    formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
+    motif_solde_annul?: ReasonActionUpdateOneWithoutClosed_ordersNestedInput
+    lignes?: SalesOrderLineUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateWithoutSecteur_zoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: SalesOrderLineUncheckedUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateManyWithoutSecteur_zoneInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -49809,6 +58175,41 @@ export namespace Prisma {
     designation_complementaire?: string | null
     unite_code_snapshot: string
     quantite: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineCreateManyTvaInput = {
+    id?: string
+    tenant_id: string
+    commande_id: string
+    ordre: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
     prix_unitaire_ht: Decimal | DecimalJsLike | number | string
     tarif_source: $Enums.TariffSource
     tarif_source_id?: string | null
@@ -50022,6 +58423,111 @@ export namespace Prisma {
     montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
+  export type SalesOrderLineUpdateWithoutTvaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commande?: SalesOrderUpdateOneRequiredWithoutLignesNestedInput
+    article?: ArticleServiceUpdateOneRequiredWithoutOrder_linesNestedInput
+  }
+
+  export type SalesOrderLineUncheckedUpdateWithoutTvaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    commande_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineUncheckedUpdateManyWithoutTvaInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    commande_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
   export type ArticleSubFamilyCreateManyFamilleInput = {
     id?: string
     tenant_id: string
@@ -50141,6 +58647,7 @@ export namespace Prisma {
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutFamilleInput = {
@@ -50165,6 +58672,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutFamilleInput = {
@@ -50307,6 +58815,7 @@ export namespace Prisma {
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutSous_familleInput = {
@@ -50331,6 +58840,7 @@ export namespace Prisma {
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutSous_familleInput = {
@@ -50388,6 +58898,41 @@ export namespace Prisma {
     designation_complementaire?: string | null
     unite_code_snapshot: string
     quantite: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_id: string
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineCreateManyArticleInput = {
+    id?: string
+    tenant_id: string
+    commande_id: string
+    ordre: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
     prix_unitaire_ht: Decimal | DecimalJsLike | number | string
     tarif_source: $Enums.TariffSource
     tarif_source_id?: string | null
@@ -50576,6 +59121,111 @@ export namespace Prisma {
     montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
+  export type SalesOrderLineUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    commande?: SalesOrderUpdateOneRequiredWithoutLignesNestedInput
+    tva?: VatRateUpdateOneRequiredWithoutOrder_linesNestedInput
+  }
+
+  export type SalesOrderLineUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    commande_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_id?: StringFieldUpdateOperationsInput | string
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    commande_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_id?: StringFieldUpdateOperationsInput | string
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
   export type PricingPeriodCreateManyTarificationInput = {
     id?: string
     tenant_id: string
@@ -50703,6 +59353,47 @@ export namespace Prisma {
     version_lock?: number
   }
 
+  export type SalesOrderCreateManyModalite_paiementInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
   export type CustomerUpdateWithoutModalite_paiementInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
@@ -50735,6 +59426,7 @@ export namespace Prisma {
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutCustomersNestedInput
     price_lists?: PriceListUpdateManyWithoutClientNestedInput
     quotes?: SalesQuoteUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUpdateManyWithoutClientNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutModalite_paiementInput = {
@@ -50769,6 +59461,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     price_lists?: PriceListUncheckedUpdateManyWithoutClientNestedInput
     quotes?: SalesQuoteUncheckedUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type CustomerUncheckedUpdateManyWithoutModalite_paiementInput = {
@@ -50842,6 +59535,7 @@ export namespace Prisma {
     fiche_tarif_generee?: PriceListUpdateOneWithoutGenerated_quotesNestedInput
     motif_rejet?: ReasonActionUpdateOneWithoutRejected_quotesNestedInput
     lignes?: SalesQuoteLineUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateWithoutModalite_paiementInput = {
@@ -50883,6 +59577,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     child_versions?: SalesQuoteUncheckedUpdateManyWithoutParent_devisNestedInput
     lignes?: SalesQuoteLineUncheckedUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUncheckedUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateManyWithoutModalite_paiementInput = {
@@ -50917,6 +59612,131 @@ export namespace Prisma {
     total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vat_breakdown_json?: JsonNullValueInput | InputJsonValue
     client_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SalesOrderUpdateWithoutModalite_paiementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    devis?: SalesQuoteUpdateOneWithoutConverted_orderNestedInput
+    client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
+    formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
+    motif_solde_annul?: ReasonActionUpdateOneWithoutClosed_ordersNestedInput
+    lignes?: SalesOrderLineUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateWithoutModalite_paiementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: SalesOrderLineUncheckedUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateManyWithoutModalite_paiementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -50975,6 +59795,47 @@ export namespace Prisma {
     total_ttc?: Decimal | DecimalJsLike | number | string
     vat_breakdown_json?: JsonNullValueInput | InputJsonValue
     client_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SalesOrderCreateManyMotif_solde_annulInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
     created_at?: Date | string
     created_by: string
     updated_at?: Date | string
@@ -51084,6 +59945,7 @@ export namespace Prisma {
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutQuotesNestedInput
     fiche_tarif_generee?: PriceListUpdateOneWithoutGenerated_quotesNestedInput
     lignes?: SalesQuoteLineUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateWithoutMotif_rejetInput = {
@@ -51125,6 +59987,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     child_versions?: SalesQuoteUncheckedUpdateManyWithoutParent_devisNestedInput
     lignes?: SalesQuoteLineUncheckedUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUncheckedUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateManyWithoutMotif_rejetInput = {
@@ -51159,6 +60022,131 @@ export namespace Prisma {
     total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vat_breakdown_json?: JsonNullValueInput | InputJsonValue
     client_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SalesOrderUpdateWithoutMotif_solde_annulInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    devis?: SalesQuoteUpdateOneWithoutConverted_orderNestedInput
+    client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
+    formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
+    lignes?: SalesOrderLineUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateWithoutMotif_solde_annulInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: SalesOrderLineUncheckedUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateManyWithoutMotif_solde_annulInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51262,6 +60250,7 @@ export namespace Prisma {
     modalite_paiement?: PaymentTermUpdateOneWithoutCustomersNestedInput
     price_lists?: PriceListUpdateManyWithoutClientNestedInput
     quotes?: SalesQuoteUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUpdateManyWithoutClientNestedInput
   }
 
   export type CustomerUncheckedUpdateWithoutCategorie_clientInput = {
@@ -51296,6 +60285,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     price_lists?: PriceListUncheckedUpdateManyWithoutClientNestedInput
     quotes?: SalesQuoteUncheckedUpdateManyWithoutClientNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutClientNestedInput
   }
 
   export type CustomerUncheckedUpdateManyWithoutCategorie_clientInput = {
@@ -51490,6 +60480,47 @@ export namespace Prisma {
     version_lock?: number
   }
 
+  export type SalesOrderCreateManyClientInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
   export type PriceListUpdateWithoutClientInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
@@ -51590,6 +60621,7 @@ export namespace Prisma {
     fiche_tarif_generee?: PriceListUpdateOneWithoutGenerated_quotesNestedInput
     motif_rejet?: ReasonActionUpdateOneWithoutRejected_quotesNestedInput
     lignes?: SalesQuoteLineUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateWithoutClientInput = {
@@ -51631,6 +60663,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     child_versions?: SalesQuoteUncheckedUpdateManyWithoutParent_devisNestedInput
     lignes?: SalesQuoteLineUncheckedUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUncheckedUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateManyWithoutClientInput = {
@@ -51665,6 +60698,131 @@ export namespace Prisma {
     total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vat_breakdown_json?: JsonNullValueInput | InputJsonValue
     client_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SalesOrderUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    devis?: SalesQuoteUpdateOneWithoutConverted_orderNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
+    formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
+    motif_solde_annul?: ReasonActionUpdateOneWithoutClosed_ordersNestedInput
+    lignes?: SalesOrderLineUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: SalesOrderLineUncheckedUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateManyWithoutClientInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51790,6 +60948,7 @@ export namespace Prisma {
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutQuotesNestedInput
     motif_rejet?: ReasonActionUpdateOneWithoutRejected_quotesNestedInput
     lignes?: SalesQuoteLineUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateWithoutFiche_tarif_genereeInput = {
@@ -51831,6 +60990,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     child_versions?: SalesQuoteUncheckedUpdateManyWithoutParent_devisNestedInput
     lignes?: SalesQuoteLineUncheckedUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUncheckedUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateManyWithoutFiche_tarif_genereeInput = {
@@ -51865,6 +61025,172 @@ export namespace Prisma {
     total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     vat_breakdown_json?: JsonNullValueInput | InputJsonValue
     client_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SalesOrderCreateManyFormule_penaliteInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    devis_id?: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SalesOrderUpdateWithoutFormule_penaliteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    devis?: SalesQuoteUpdateOneWithoutConverted_orderNestedInput
+    client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
+    motif_solde_annul?: ReasonActionUpdateOneWithoutClosed_ordersNestedInput
+    lignes?: SalesOrderLineUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateWithoutFormule_penaliteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: SalesOrderLineUncheckedUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateManyWithoutFormule_penaliteInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -51982,6 +61308,7 @@ export namespace Prisma {
     fiche_tarif_generee?: PriceListUpdateOneWithoutGenerated_quotesNestedInput
     motif_rejet?: ReasonActionUpdateOneWithoutRejected_quotesNestedInput
     lignes?: SalesQuoteLineUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateWithoutParent_devisInput = {
@@ -52023,6 +61350,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     child_versions?: SalesQuoteUncheckedUpdateManyWithoutParent_devisNestedInput
     lignes?: SalesQuoteLineUncheckedUpdateManyWithoutDevisNestedInput
+    converted_order?: SalesOrderUncheckedUpdateOneWithoutDevisNestedInput
   }
 
   export type SalesQuoteUncheckedUpdateManyWithoutParent_devisInput = {
@@ -52139,6 +61467,146 @@ export namespace Prisma {
     designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
     unite_code_snapshot?: StringFieldUpdateOperationsInput | string
     quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_id?: StringFieldUpdateOperationsInput | string
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineCreateManyCommandeInput = {
+    id?: string
+    tenant_id: string
+    ordre: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    designation_complementaire?: string | null
+    unite_code_snapshot: string
+    qte_commandee: Decimal | DecimalJsLike | number | string
+    qte_livree?: Decimal | DecimalJsLike | number | string
+    qte_facturee?: Decimal | DecimalJsLike | number | string
+    qte_soldee?: Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht: Decimal | DecimalJsLike | number | string
+    tarif_source: $Enums.TariffSource
+    tarif_source_id?: string | null
+    discount_type?: $Enums.LineDiscountType
+    taux_remise_pct?: Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: boolean
+    soumis_fodec?: boolean
+    tva_id: string
+    tva_code_snapshot: string
+    taux_tva_theorique: Decimal | DecimalJsLike | number | string
+    taux_tva_effectif: Decimal | DecimalJsLike | number | string
+    brut_ht: Decimal | DecimalJsLike | number | string
+    montant_remise: Decimal | DecimalJsLike | number | string
+    net_ht: Decimal | DecimalJsLike | number | string
+    montant_fodec: Decimal | DecimalJsLike | number | string
+    base_tva: Decimal | DecimalJsLike | number | string
+    montant_tva: Decimal | DecimalJsLike | number | string
+    montant_ttc: Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineUpdateWithoutCommandeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    article?: ArticleServiceUpdateOneRequiredWithoutOrder_linesNestedInput
+    tva?: VatRateUpdateOneRequiredWithoutOrder_linesNestedInput
+  }
+
+  export type SalesOrderLineUncheckedUpdateWithoutCommandeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
+    tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null
+    discount_type?: EnumLineDiscountTypeFieldUpdateOperationsInput | $Enums.LineDiscountType
+    taux_remise_pct?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_fixe_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    remise_depasse_plafond?: BoolFieldUpdateOperationsInput | boolean
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    tva_id?: StringFieldUpdateOperationsInput | string
+    tva_code_snapshot?: StringFieldUpdateOperationsInput | string
+    taux_tva_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    taux_tva_effectif?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type SalesOrderLineUncheckedUpdateManyWithoutCommandeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_complementaire?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_commandee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_livree?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_facturee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_soldee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     prix_unitaire_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     tarif_source?: EnumTariffSourceFieldUpdateOperationsInput | $Enums.TariffSource
     tarif_source_id?: NullableStringFieldUpdateOperationsInput | string | null

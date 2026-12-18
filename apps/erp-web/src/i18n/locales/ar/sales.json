@@ -59,6 +59,7 @@
       "reject": "رفض",
       "revise": "مراجعة v{{next}}",
       "createNextVersion": "إنشاء v{{next}}",
+      "convertToOrder": "تحويل إلى طلب",
       "previewPdf": "معاينة PDF",
       "downloadPdf": "تحميل PDF",
       "printPdf": "طباعة",
@@ -181,9 +182,139 @@
       "validatedWithPriceList": "تمت المصادقة على العرض {{numero}} وإنشاء جدول أسعار الحريف.",
       "rejected": "تم رفض العرض {{numero}}.",
       "revised": "تم إنشاء النسخة v{{version}} في حالة قيد الإعداد.",
+      "convertedToOrder": "تم تحويل العرض إلى الطلب {{numero}}.",
       "validationErrorClient": "يرجى اختيار حريف.",
       "validationErrorPayment": "يرجى اختيار شرط الدفع.",
       "validationErrorLines": "أضف سطراً واحداً على الأقل مكتملاً بالمادة والكمية > 0 وسعر الوحدة."
+    }
+  },
+  "orders": {
+    "title": "طلبات الحرفاء",
+    "subtitle": "أدر طلبات الحرفاء مع مراقبة فورية لسقف الديون، اكتشاف التكرارات ومتابعة المتبقي.",
+    "newOrder": "طلب جديد",
+    "createTitle": "طلب حريف جديد",
+    "backToList": "العودة إلى الطلبات",
+    "emptyTitle": "لا توجد طلبات حرفاء",
+    "emptyDescription": "أنشئ طلباً مباشراً، حوّل عرض سعر مصادقاً عليه أو عدّل معايير البحث.",
+    "searchPlaceholder": "بحث برقم الطلب، الحريف أو المعرّف الجبائي...",
+    "kpis": {
+      "inProgress": "قيد التنفيذ",
+      "creditBlocked": "مجمدة بسبب السقف",
+      "pendingCancel": "بانتظار الإلغاء",
+      "monthTotal": "إجمالي الشهر TTC",
+      "countLabel": "{{count}} طلب"
+    },
+    "tabs": {
+      "ALL": "الكل",
+      "EN_COURS": "قيد التنفيذ",
+      "BLOQUEE_ENCOURS": "مجمدة (السقف)",
+      "LIVREE_PARTIELLEMENT": "مسلّمة جزئياً",
+      "EN_ANNULATION": "قيد الإلغاء",
+      "CLOSED_CANCELLED": "مقفلة / ملغاة"
+    },
+    "statuses": {
+      "EN_COURS": "قيد التنفيذ",
+      "BLOQUEE_ENCOURS": "مجمدة بسبب السقف",
+      "LIVREE_PARTIELLEMENT": "مسلّمة جزئياً",
+      "LIVREE": "مسلّمة",
+      "SOLDEE": "مقفلة",
+      "EN_ANNULATION": "قيد الإلغاء",
+      "ANNULEE": "ملغاة"
+    },
+    "stepper": {
+      "created": "مُنشأ",
+      "active": "قيد التنفيذ",
+      "closed": "مسلّم / مقفل"
+    },
+    "table": {
+      "number": "رقم الطلب",
+      "origin": "المصدر",
+      "originDirect": "مباشر",
+      "originQuote": "عرض {{numero}}",
+      "client": "الحريف",
+      "dates": "التاريخ / التسليم",
+      "deliveryOn": "تسليم {{date}}",
+      "totalTtc": "المجموع TTC",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "open": "فتح / تعديل",
+      "save": "حفظ",
+      "saving": "جاري الحفظ...",
+      "unblock": "رفع التجميد",
+      "unblockFull": "رفع تجميد الطلب",
+      "close": "إقفال المتبقي",
+      "requestCancel": "طلب الإلغاء",
+      "validateCancel": "قرار الإلغاء",
+      "decideCancel": "الموافقة / رفض الإلغاء",
+      "previewPdf": "معاينة PDF"
+    },
+    "alerts": {
+      "creditBlockedTitle": "الطلب مجمد بسبب تجاوز سقف الديون",
+      "creditBlockedDescription": "تم تسجيل تجاوز قدره {{excess}} د.ت مقارنة بالسقف المسموح للحريف.",
+      "unblockedInfoTitle": "تم رفع تجميد الطلب يدوياً",
+      "unblockedInfoDescription": "تم رفع التجميد بتاريخ {{date}} من طرف {{user}} — السبب: {{reason}}",
+      "duplicatesTitle": "تم اكتشاف مواد مكررة في طلبات سابقة مفتوحة (غير مانع)",
+      "duplicateItem": "المادة {{code}} موجودة في الطلب {{numero}} (المتبقي: {{qty}})",
+      "customerBlockedTitle": "حريف مجمد ({{status}})",
+      "customerBlockedDescription": "لا يمكن إنشاء طلب لحريف مجمد للاستخلاص أو في نزاع قضائي أو غير نشط.",
+      "pendingCancelTitle": "طلب الإلغاء بانتظار المصادقة الإدارية",
+      "pendingCancelDescription": "السبب: {{reason}}. يجب أن يبت مسؤول مختلف عن مقدم الطلب.",
+      "readOnlyBanner": "لا يمكن تعديل هذا الطلب في حالته الحالية ({{status}})."
+    },
+    "header": {
+      "dateCommande": "تاريخ الطلب",
+      "deliveryDate": "التسليم المتوقع",
+      "penaltyFormula": "صيغة غرامة التأخير",
+      "noPenaltyFormula": "بدون صيغة غرامة",
+      "sourceQuote": "محوّل من العرض {{numero}}"
+    },
+    "lines": {
+      "qtyOrdered": "المطلوبة",
+      "qtyDelivered": "المسلّمة",
+      "qtyRemaining": "المتبقي"
+    },
+    "modals": {
+      "unblockTitle": "رفع تجميد الطلب {{numero}}",
+      "unblockDescription": "يتم توثيق رفع التجميد اليدوي في سجل التدقيق وتحديث المستحق المستهلك للحريف.",
+      "currentConsumed": "المستحق المستهلك حالياً",
+      "authorizedLimit": "السقف المسموح",
+      "orderAmount": "مبلغ الطلب",
+      "excessAmount": "مبلغ التجاوز",
+      "unblockReasonLabel": "التبرير الإجباري (10 أحرف على الأقل)",
+      "unblockReasonPlaceholder": "مثال: موافقة استثنائية من الإدارة المالية بعد استلام التحويل...",
+      "unblockConfirm": "تأكيد رفع التجميد",
+      "closeTitle": "إقفال المتبقي — {{numero}}",
+      "closeDescription": "يُغلق نهائياً الكميات غير المسلّمة ويحرّر السقف المقابل للحريف.",
+      "releasedCredit": "السقف المحرّر للحريف",
+      "reasonLabel": "السبب (MOTIF_SOLDE_CMD)",
+      "reasonPlaceholder": "اختر سبباً...",
+      "noReasons": "لا توجد أسباب (MOTIF_SOLDE_CMD) نشطة مهيأة في المراجع.",
+      "commentLabel": "ملاحظة (اختياري)",
+      "commentPlaceholder": "تفاصيل إضافية...",
+      "closeConfirm": "تأكيد الإقفال",
+      "requestCancelTitle": "طلب إلغاء — {{numero}}",
+      "requestCancelDescription": "سينتقل الطلب إلى حالة قيد الإلغاء حتى يبت فيه المسؤول المخوّل.",
+      "requestCancelConfirm": "إرسال الطلب",
+      "decideCancelTitle": "البت في إلغاء الطلب — {{numero}}",
+      "decideCancelDescription": "وافق للإلغاء النهائي (تحرير السقف) أو ارفض لاسترجاع الحالة السابقة.",
+      "approveCancel": "الموافقة على الإلغاء",
+      "refuseCancel": "الرفض والاسترجاع"
+    },
+    "pdfSheet": {
+      "title": "معاينة PDF — {{numero}}",
+      "description": "وصل طلب حريف مولّد بحسابات جبائية معتمدة عبر @repo/fiscal-tn."
+    },
+    "toasts": {
+      "created": "تم إنشاء الطلب {{numero}} بنجاح.",
+      "createdBlocked": "تم إنشاء الطلب {{numero}} في حالة مجمد بسبب السقف.",
+      "updated": "تم حفظ الطلب {{numero}}.",
+      "unblocked": "تم رفع تجميد الطلب {{numero}} وهو الآن قيد التنفيذ.",
+      "closed": "تم إقفال الطلب {{numero}} وتحرير السقف.",
+      "cancelRequested": "تم تقديم طلب إلغاء للطلب {{numero}}.",
+      "cancelApproved": "تم إلغاء الطلب {{numero}} وتحرير السقف.",
+      "cancelRefused": "تم رفض طلب الإلغاء واسترجاع الطلب {{numero}}."
     }
   }
 }

@@ -234,3 +234,178 @@ export interface UpdateSalesQuotePayload {
   lignes?: SalesQuoteLinePayload[];
   version_lock?: number;
 }
+
+export type OrderStatus =
+  | "EN_COURS"
+  | "BLOQUEE_ENCOURS"
+  | "LIVREE_PARTIELLEMENT"
+  | "LIVREE"
+  | "SOLDEE"
+  | "EN_ANNULATION"
+  | "ANNULEE";
+
+export interface DuplicateOrderAlertDto {
+  commande_id: string;
+  numero_commande: string;
+  article_id: string;
+  code_article: string;
+  qte_restante: string;
+}
+
+export interface SalesOrderLineDto {
+  id: string;
+  ordre: number;
+  article_id: string;
+  code_article_snapshot: string;
+  designation_snapshot_fr: string;
+  designation_snapshot_ar: string | null;
+  designation_complementaire: string | null;
+  unite_code_snapshot: string;
+  qte_commandee: string;
+  qte_livree: string;
+  qte_facturee: string;
+  qte_soldee: string;
+  qte_reliquat: string;
+  prix_unitaire_ht: string;
+  tarif_source: TariffSource;
+  tarif_source_id: string | null;
+  discount_type: LineDiscountType;
+  taux_remise_pct: string;
+  remise_fixe_tnd: string;
+  remise_depasse_plafond: boolean;
+  soumis_fodec: boolean;
+  tva_id: string;
+  tva_code_snapshot: string;
+  taux_tva_theorique: string;
+  taux_tva_effectif: string;
+  brut_ht: string;
+  montant_remise: string;
+  net_ht: string;
+  montant_fodec: string;
+  base_tva: string;
+  montant_tva: string;
+  montant_ttc: string;
+}
+
+export interface SalesOrderDto {
+  id: string;
+  tenant_id: string;
+  numero_commande: string;
+  devis_id: string | null;
+  client_id: string;
+  secteur_zone_id: string;
+  date_commande: string;
+  date_livraison_prevue: string;
+  modalite_paiement_id: string;
+  responsable_suivi_id: string;
+  formule_penalite_id: string | null;
+  statut: OrderStatus;
+  statut_avant_annulation: OrderStatus | null;
+  est_bloquee_encours: boolean;
+  depassement_encours_tnd: string | null;
+  debloquee_par_user_id: string | null;
+  debloquee_at: string | null;
+  motif_deblocage: string | null;
+  motif_solde_annul_id: string | null;
+  demandeur_annulation_id: string | null;
+  valideur_annulation_id: string | null;
+  commentaire_cycle: string | null;
+  commandes_doublons: DuplicateOrderAlertDto[];
+  notes: string | null;
+  total_brut_ht: string;
+  total_remise: string;
+  total_net_ht: string;
+  total_fodec: string;
+  total_base_tva: string;
+  total_tva: string;
+  total_tva_suspendue: string;
+  total_ttc: string;
+  vat_breakdown: VatBreakdownItemDto[];
+  vat_suspension_status: VatSuspensionStatus;
+  devis?: {
+    id: string;
+    numero_devis: string;
+    version_num: number;
+  } | null;
+  client?: {
+    id: string;
+    code_client: string;
+    raison_sociale: string;
+    matricule_fiscal: string;
+    adresse: string;
+    telephone: string;
+    niveau_risque: string;
+    statut: string;
+    encours_autorise_tnd: string;
+    encours_consomme_tnd: string;
+    exonere_tva: boolean;
+    fodec_exempt: boolean;
+    stamp_duty_exempt: boolean;
+    vat_suspension_cert_number: string | null;
+    vat_suspension_po_ref: string | null;
+    vat_suspension_valid_from: string | null;
+    vat_suspension_valid_until: string | null;
+  };
+  modalite_paiement?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  };
+  formule_penalite?: {
+    id: string;
+    code: string;
+    intitule: string;
+  } | null;
+  motif_solde_annul?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
+  lignes: SalesOrderLineDto[];
+  created_at: string;
+  updated_at: string;
+  version_lock: number;
+}
+
+export interface SalesOrderKpisDto {
+  total_count: number;
+  en_cours_count: number;
+  bloquees_encours_count: number;
+  livrees_part_count: number;
+  en_annulation_count: number;
+  soldees_annulees_count: number;
+  montant_en_cours_tnd: string;
+  montant_mois_tnd: string;
+}
+
+export interface PaginatedSalesOrdersResponse {
+  data: SalesOrderDto[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    total_pages: number;
+  };
+  kpis: SalesOrderKpisDto;
+}
+
+export interface CreateSalesOrderPayload {
+  client_id: string;
+  date_commande: string;
+  date_livraison_prevue: string;
+  modalite_paiement_id: string;
+  formule_penalite_id?: string | null;
+  notes?: string | null;
+  lignes: SalesQuoteLinePayload[];
+}
+
+export interface UpdateSalesOrderPayload {
+  date_livraison_prevue?: string;
+  modalite_paiement_id?: string;
+  formule_penalite_id?: string | null;
+  notes?: string | null;
+  lignes?: SalesQuoteLinePayload[];
+  version_lock?: number;
+}

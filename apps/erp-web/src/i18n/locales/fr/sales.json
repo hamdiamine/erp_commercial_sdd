@@ -59,6 +59,7 @@
       "reject": "Rejeter",
       "revise": "Réviser v{{next}}",
       "createNextVersion": "Créer v{{next}}",
+      "convertToOrder": "Convertir en commande",
       "previewPdf": "Aperçu PDF",
       "downloadPdf": "Télécharger PDF",
       "printPdf": "Imprimer",
@@ -181,9 +182,139 @@
       "validatedWithPriceList": "Devis {{numero}} validé et Fiche Tarif client générée.",
       "rejected": "Devis {{numero}} rejeté.",
       "revised": "Version v{{version}} créée en statut En cours.",
+      "convertedToOrder": "Devis converti en commande {{numero}}.",
       "validationErrorClient": "Veuillez sélectionner un client.",
       "validationErrorPayment": "Veuillez sélectionner une modalité de paiement.",
       "validationErrorLines": "Ajoutez au moins une ligne complète avec article, quantité > 0 et prix HT."
+    }
+  },
+  "orders": {
+    "title": "Commandes Clients",
+    "subtitle": "Pilotez vos commandes clients avec contrôle atomique de l'encours, détection de doublons et suivi de reliquat.",
+    "newOrder": "Nouvelle Commande",
+    "createTitle": "Nouvelle Commande Client",
+    "backToList": "Retour aux commandes",
+    "emptyTitle": "Aucune commande client",
+    "emptyDescription": "Créez une commande directe, convertissez un devis validé ou ajustez vos filtres.",
+    "searchPlaceholder": "Rechercher N° commande, client ou MF...",
+    "kpis": {
+      "inProgress": "En cours",
+      "creditBlocked": "Bloquées Encours",
+      "pendingCancel": "En attente d'annulation",
+      "monthTotal": "Total TTC du mois",
+      "countLabel": "{{count}} commandes"
+    },
+    "tabs": {
+      "ALL": "Toutes",
+      "EN_COURS": "En cours",
+      "BLOQUEE_ENCOURS": "Bloquées Encours",
+      "LIVREE_PARTIELLEMENT": "Livrées Part.",
+      "EN_ANNULATION": "En annulation",
+      "CLOSED_CANCELLED": "Soldées / Annulées"
+    },
+    "statuses": {
+      "EN_COURS": "En cours",
+      "BLOQUEE_ENCOURS": "Bloquée encours",
+      "LIVREE_PARTIELLEMENT": "Livrée part.",
+      "LIVREE": "Livrée",
+      "SOLDEE": "Soldée",
+      "EN_ANNULATION": "En annulation",
+      "ANNULEE": "Annulée"
+    },
+    "stepper": {
+      "created": "Créée",
+      "active": "En cours",
+      "closed": "Livrée / Soldée"
+    },
+    "table": {
+      "number": "N° Commande",
+      "origin": "Origine",
+      "originDirect": "Directe",
+      "originQuote": "Devis {{numero}}",
+      "client": "Client",
+      "dates": "Date / Livraison",
+      "deliveryOn": "Livr. {{date}}",
+      "totalTtc": "Total TTC",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "actions": {
+      "open": "Ouvrir / Modifier",
+      "save": "Enregistrer",
+      "saving": "Enregistrement...",
+      "unblock": "Débloquer",
+      "unblockFull": "Débloquer la commande",
+      "close": "Solder le reliquat",
+      "requestCancel": "Demander annulation",
+      "validateCancel": "Valider annulation",
+      "decideCancel": "Valider / Refuser annulation",
+      "previewPdf": "Aperçu PDF"
+    },
+    "alerts": {
+      "creditBlockedTitle": "Commande bloquée pour dépassement d'encours",
+      "creditBlockedDescription": "Dépassement constaté de {{excess}} TND par rapport au plafond autorisé du client.",
+      "unblockedInfoTitle": "Commande débloquée manuellement",
+      "unblockedInfoDescription": "Débloquée le {{date}} par {{user}} — Motif : {{reason}}",
+      "duplicatesTitle": "Doublons d'articles détectés sur des commandes antérieures ouvertes (non bloquant)",
+      "duplicateItem": "Article {{code}} déjà en cours sur {{numero}} (reliquat : {{qty}})",
+      "customerBlockedTitle": "Client bloqué ({{status}})",
+      "customerBlockedDescription": "Impossible de créer une commande pour un client bloqué en recouvrement, contentieux ou inactif.",
+      "pendingCancelTitle": "Annulation en attente de validation hiérarchique",
+      "pendingCancelDescription": "Motif : {{reason}}. Un responsable différent du demandeur doit approuver ou refuser.",
+      "readOnlyBanner": "Cette commande n'est plus modifiable dans son statut actuel ({{status}})."
+    },
+    "header": {
+      "dateCommande": "Date de commande",
+      "deliveryDate": "Livraison prévue",
+      "penaltyFormula": "Formule de pénalité de retard",
+      "noPenaltyFormula": "Aucune formule de pénalité",
+      "sourceQuote": "Issu du devis {{numero}}"
+    },
+    "lines": {
+      "qtyOrdered": "Qté cmd",
+      "qtyDelivered": "Livrée",
+      "qtyRemaining": "Reliquat"
+    },
+    "modals": {
+      "unblockTitle": "Débloquer la commande {{numero}}",
+      "unblockDescription": "Le déblocage manuel est tracé dans l'audit et met à jour l'encours consommé du client.",
+      "currentConsumed": "Encours consommé actuel",
+      "authorizedLimit": "Plafond autorisé",
+      "orderAmount": "Montant de la commande",
+      "excessAmount": "Dépassement constaté",
+      "unblockReasonLabel": "Justification obligatoire (min. 10 caractères)",
+      "unblockReasonPlaceholder": "Ex. Accord exceptionnel Direction Financière suite à virement reçu...",
+      "unblockConfirm": "Confirmer le déblocage",
+      "closeTitle": "Solder le reliquat — {{numero}}",
+      "closeDescription": "Clôture définitivement les quantités non livrées/facturées et libère l'encours client correspondant.",
+      "releasedCredit": "Encours client libéré",
+      "reasonLabel": "Motif (MOTIF_SOLDE_CMD)",
+      "reasonPlaceholder": "Sélectionner un motif...",
+      "noReasons": "Aucun motif MOTIF_SOLDE_CMD actif configuré dans le référentiel.",
+      "commentLabel": "Commentaire (optionnel)",
+      "commentPlaceholder": "Précisions complémentaires...",
+      "closeConfirm": "Confirmer le solde",
+      "requestCancelTitle": "Demander l'annulation — {{numero}}",
+      "requestCancelDescription": "La commande passera au statut En annulation jusqu'à décision d'un supérieur habilité.",
+      "requestCancelConfirm": "Soumettre la demande",
+      "decideCancelTitle": "Arbitrage d'annulation — {{numero}}",
+      "decideCancelDescription": "Approuvez pour annuler définitivement la commande (libération d'encours) ou refusez pour la restaurer.",
+      "approveCancel": "Approuver l'annulation",
+      "refuseCancel": "Refuser et restaurer"
+    },
+    "pdfSheet": {
+      "title": "Aperçu PDF — {{numero}}",
+      "description": "Bon de commande client généré avec calculs fiscaux certifiés @repo/fiscal-tn."
+    },
+    "toasts": {
+      "created": "Commande {{numero}} créée avec succès.",
+      "createdBlocked": "Commande {{numero}} créée au statut Bloquée Encours.",
+      "updated": "Commande {{numero}} enregistrée.",
+      "unblocked": "Commande {{numero}} débloquée et passée En cours.",
+      "closed": "Commande {{numero}} soldée et encours libéré.",
+      "cancelRequested": "Demande d'annulation soumise pour {{numero}}.",
+      "cancelApproved": "Commande {{numero}} annulée et encours libéré.",
+      "cancelRefused": "Demande d'annulation refusée ; commande {{numero}} restaurée."
     }
   }
 }

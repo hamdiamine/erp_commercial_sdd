@@ -525,6 +525,84 @@ exports.Prisma.SalesQuoteLineScalarFieldEnum = {
   montant_ttc: 'montant_ttc'
 };
 
+exports.Prisma.SalesOrderScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  numero_commande: 'numero_commande',
+  devis_id: 'devis_id',
+  client_id: 'client_id',
+  secteur_zone_id: 'secteur_zone_id',
+  date_commande: 'date_commande',
+  date_livraison_prevue: 'date_livraison_prevue',
+  modalite_paiement_id: 'modalite_paiement_id',
+  responsable_suivi_id: 'responsable_suivi_id',
+  formule_penalite_id: 'formule_penalite_id',
+  statut: 'statut',
+  statut_avant_annulation: 'statut_avant_annulation',
+  est_bloquee_encours: 'est_bloquee_encours',
+  depassement_encours_tnd: 'depassement_encours_tnd',
+  debloquee_par_user_id: 'debloquee_par_user_id',
+  debloquee_at: 'debloquee_at',
+  motif_deblocage: 'motif_deblocage',
+  motif_solde_annul_id: 'motif_solde_annul_id',
+  demandeur_annulation_id: 'demandeur_annulation_id',
+  valideur_annulation_id: 'valideur_annulation_id',
+  commentaire_cycle: 'commentaire_cycle',
+  commandes_doublons_ids: 'commandes_doublons_ids',
+  notes: 'notes',
+  total_brut_ht: 'total_brut_ht',
+  total_remise: 'total_remise',
+  total_net_ht: 'total_net_ht',
+  total_fodec: 'total_fodec',
+  total_base_tva: 'total_base_tva',
+  total_tva: 'total_tva',
+  total_tva_suspendue: 'total_tva_suspendue',
+  total_ttc: 'total_ttc',
+  vat_breakdown_json: 'vat_breakdown_json',
+  client_snapshot_json: 'client_snapshot_json',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.SalesOrderLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  commande_id: 'commande_id',
+  ordre: 'ordre',
+  article_id: 'article_id',
+  code_article_snapshot: 'code_article_snapshot',
+  designation_snapshot_fr: 'designation_snapshot_fr',
+  designation_snapshot_ar: 'designation_snapshot_ar',
+  designation_complementaire: 'designation_complementaire',
+  unite_code_snapshot: 'unite_code_snapshot',
+  qte_commandee: 'qte_commandee',
+  qte_livree: 'qte_livree',
+  qte_facturee: 'qte_facturee',
+  qte_soldee: 'qte_soldee',
+  prix_unitaire_ht: 'prix_unitaire_ht',
+  tarif_source: 'tarif_source',
+  tarif_source_id: 'tarif_source_id',
+  discount_type: 'discount_type',
+  taux_remise_pct: 'taux_remise_pct',
+  remise_fixe_tnd: 'remise_fixe_tnd',
+  remise_depasse_plafond: 'remise_depasse_plafond',
+  soumis_fodec: 'soumis_fodec',
+  tva_id: 'tva_id',
+  tva_code_snapshot: 'tva_code_snapshot',
+  taux_tva_theorique: 'taux_tva_theorique',
+  taux_tva_effectif: 'taux_tva_effectif',
+  brut_ht: 'brut_ht',
+  montant_remise: 'montant_remise',
+  net_ht: 'net_ht',
+  montant_fodec: 'montant_fodec',
+  base_tva: 'base_tva',
+  montant_tva: 'montant_tva',
+  montant_ttc: 'montant_ttc'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -666,6 +744,16 @@ exports.LineDiscountType = exports.$Enums.LineDiscountType = {
   FIXED: 'FIXED'
 };
 
+exports.OrderStatus = exports.$Enums.OrderStatus = {
+  EN_COURS: 'EN_COURS',
+  BLOQUEE_ENCOURS: 'BLOQUEE_ENCOURS',
+  LIVREE_PARTIELLEMENT: 'LIVREE_PARTIELLEMENT',
+  LIVREE: 'LIVREE',
+  SOLDEE: 'SOLDEE',
+  EN_ANNULATION: 'EN_ANNULATION',
+  ANNULEE: 'ANNULEE'
+};
+
 exports.Prisma.ModelName = {
   GeneralParameter: 'GeneralParameter',
   VocabularyType: 'VocabularyType',
@@ -687,7 +775,9 @@ exports.Prisma.ModelName = {
   PenaltyFormula: 'PenaltyFormula',
   DocumentSequence: 'DocumentSequence',
   SalesQuote: 'SalesQuote',
-  SalesQuoteLine: 'SalesQuoteLine'
+  SalesQuoteLine: 'SalesQuoteLine',
+  SalesOrder: 'SalesOrder',
+  SalesOrderLine: 'SalesOrderLine'
 };
 
 /**

@@ -42,7 +42,17 @@ describe("api-gateway route policy — Lot 6 (Price Lists & Penalty Formulas)", 
   it("routes penalty-formulas endpoints to commercial-service with proper RBAC", () => {
     expect(resolveRoute("GET", "/api/referentials/penalty-formulas")).toEqual({
       target: "commercial",
-      access: { kind: "permissions", anyOf: ["referentials:read", "penalty_formulas:manage"] }
+      access: {
+        kind: "permissions",
+        anyOf: [
+          "referentials:read",
+          "penalty_formulas:manage",
+          "sales:read",
+          "order:create",
+          "sales.orders.read",
+          "sales.orders.write"
+        ]
+      }
     });
     expect(resolveRoute("GET", `/api/referentials/penalty-formulas/${SAMPLE_UUID}`)).toEqual({
       target: "commercial",

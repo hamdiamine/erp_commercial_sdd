@@ -4,6 +4,7 @@ import {
   BellRing,
   Building2,
   Calculator,
+  ClipboardList,
   CreditCard,
   FileText,
   FolderTree,
@@ -30,7 +31,7 @@ export interface NavLeafItem {
   readonly icon: NavIcon;
   readonly permission?: string;
   readonly anyOf?: readonly string[];
-  readonly badgeKey?: "quotesPending";
+  readonly badgeKey?: "quotesPending" | "ordersAlerts";
 }
 
 export interface NavGroupItem {
@@ -70,6 +71,23 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
         icon: FileText,
         anyOf: ["sales:read", "quote:create", "quote:validate"],
         badgeKey: "quotesPending"
+      },
+      {
+        kind: "item",
+        to: "/sales/orders",
+        labelKey: "nav.orders",
+        icon: ClipboardList,
+        anyOf: [
+          "sales:read",
+          "sales.orders.read",
+          "order:create",
+          "sales.orders.write",
+          "order:unblock_credit",
+          "sales.orders.unblock",
+          "order:close_cancel",
+          "sales.orders.cancel.validate"
+        ],
+        badgeKey: "ordersAlerts"
       }
     ]
   },

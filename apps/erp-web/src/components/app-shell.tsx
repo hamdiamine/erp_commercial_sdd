@@ -31,6 +31,7 @@ import {
 import { useLogoutMutation, usePermissions } from "../features/auth/use-permissions.js";
 import { useFiscalYearsQuery } from "../features/company/hooks.js";
 import { useQuotesPendingBadgeQuery } from "../features/sales/quotes-hooks.js";
+import { useOrdersAlertBadgeQuery } from "../features/sales/orders-hooks.js";
 import { LanguageThemeControls } from "./language-theme-controls.js";
 import {
   SIDEBAR_NAV_ENTRIES,
@@ -48,6 +49,7 @@ function SidebarLeafLink({
   collapsed,
   isChild,
   badgeCount,
+  badgeVariant = "warning",
   onNavigate
 }: {
   item: NavLeafItem;
@@ -55,6 +57,7 @@ function SidebarLeafLink({
   collapsed: boolean;
   isChild?: boolean;
   badgeCount?: number;
+  badgeVariant?: "warning" | "danger";
   onNavigate?: () => void;
 }) {
   const { t } = useTranslation("common");
@@ -80,7 +83,11 @@ function SidebarLeafLink({
       <Icon className="h-4 w-4 shrink-0" />
       {!collapsed && <span className="min-w-0 flex-1 truncate text-start">{label}</span>}
       {!collapsed && badgeCount !== undefined && badgeCount > 0 && (
-        <Badge variant="warning" dir="ltr" className="ms-auto px-1.5 py-0 text-[11px] tabular-nums">
+        <Badge
+          variant={badgeVariant}
+          dir="ltr"
+          className="ms-auto px-1.5 py-0 text-[11px] tabular-nums"
+        >
           {badgeCount}
         </Badge>
       )}
@@ -160,7 +167,7 @@ function SidebarNav({
   entries: readonly NavEntry[];
   collapsed: boolean;
   idPrefix: string;
-  badges?: Partial<Record<"quotesPending", number>>;
+  badges?: Partial<Record<"quotesPending" | "ordersAlerts", number>>;
   onNavigate?: () => void;
 }) {
   const { t } = useTranslation("common");
@@ -262,7 +269,10 @@ function SidebarNav({
                     collapsed={false}
                     isChild
                     {...(child.badgeKey && badges?.[child.badgeKey]
-                      ? { badgeCount: badges[child.badgeKey] }
+                      ? {
+                          badgeCount: badges[child.badgeKey],
+                          badgeVariant: child.badgeKey === "ordersAlerts" ? "danger" : "warning"
+                        }
                       : {})}
                     {...(onNavigate ? { onNavigate } : {})}
                   />
@@ -292,11 +302,20 @@ export function AppShell() {
       permissions.includes("quote:create") ||
       permissions.includes("quote:validate"));
   const pendingQuotesBadgeQuery = useQuotesPendingBadgeQuery(canSeeSalesQuotes);
+  const canSeeSalesOrders =
+    Boolean(user) &&
+    permissions.includes("menu:sales") &&
+    (permissions.includes("sales:read") ||
+      permissions.includes("sales.orders.read") ||
+      permissions.includes("order:create") ||
+      permissions.includes("sales.orders.write"));
+  const ordersAlertBadgeQuery = useOrdersAlertBadgeQuery(canSeeSalesOrders);
   const sidebarBadges = React.useMemo(
     () => ({
-      quotesPending: pendingQuotesBadgeQuery.data ?? 0
+      quotesPending: pendingQuotesBadgeQuery.data ?? 0,
+      ordersAlerts: ordersAlertBadgeQuery.data ?? 0
     }),
-    [pendingQuotesBadgeQuery.data]
+    [pendingQuotesBadgeQuery.data, ordersAlertBadgeQuery.data]
   );
   const logoutMutation = useLogoutMutation();
 

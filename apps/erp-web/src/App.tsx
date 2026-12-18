@@ -26,6 +26,8 @@ import { PenaltyFormulasPage } from "./pages/referentials/penalty-formulas-page.
 import { VocabulariesPage } from "./pages/referentials/vocabularies-page.js";
 import { QuotesListPage } from "./pages/sales/quotes-list-page.js";
 import { QuoteWorkspacePage } from "./pages/sales/quote-workspace-page.js";
+import { OrdersListPage } from "./pages/sales/orders-list-page.js";
+import { OrderWorkspacePage } from "./pages/sales/order-workspace-page.js";
 import { RolesPage } from "./pages/roles-page.js";
 import { UsersPage } from "./pages/users-page.js";
 import { ThemeProvider } from "./providers/theme-provider.js";
@@ -88,6 +90,52 @@ export function App() {
                   element={
                     <ProtectedRoute anyOf={["sales:read", "quote:create", "quote:validate"]}>
                       <QuoteWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/orders"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "sales:read",
+                        "sales.orders.read",
+                        "order:create",
+                        "sales.orders.write",
+                        "order:unblock_credit",
+                        "sales.orders.unblock",
+                        "order:close_cancel",
+                        "sales.orders.cancel.validate"
+                      ]}
+                    >
+                      <OrdersListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/orders/new"
+                  element={
+                    <ProtectedRoute anyOf={["order:create", "sales.orders.write"]}>
+                      <OrderWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/orders/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "sales:read",
+                        "sales.orders.read",
+                        "order:create",
+                        "sales.orders.write",
+                        "order:unblock_credit",
+                        "sales.orders.unblock",
+                        "order:close_cancel",
+                        "sales.orders.cancel.validate"
+                      ]}
+                    >
+                      <OrderWorkspacePage />
                     </ProtectedRoute>
                   }
                 />

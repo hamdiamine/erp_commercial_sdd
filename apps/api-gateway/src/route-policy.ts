@@ -618,7 +618,10 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/penalty-formulas$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "penalty_formulas:manage"] },
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "penalty_formulas:manage", "sales:read", "order:create", "sales.orders.read", "sales.orders.write"]
+    },
     target: "commercial"
   },
   {
@@ -713,6 +716,109 @@ const ROUTE_RULES: readonly RouteRule[] = [
     method: "GET",
     pattern: new RegExp(`^/api/sales/quotes/${UUID_SEG}/pdf$`),
     access: { kind: "permissions", anyOf: ["sales:read", "quote:create", "quote:validate"] },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Sales Flow Lot 2 (Orders & Quote Conversion)
+  // ==========================================================================
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/quotes/${UUID_SEG}/convert-to-order$`),
+    access: { kind: "permissions", anyOf: ["order:create", "sales.orders.write"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/orders/from-quote/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["order:create", "sales.orders.write"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/sales\/orders$/,
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.orders.read",
+        "order:create",
+        "sales.orders.write",
+        "order:unblock_credit",
+        "sales.orders.unblock",
+        "order:close_cancel",
+        "sales.orders.cancel.validate"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/sales\/orders$/,
+    access: { kind: "permissions", anyOf: ["order:create", "sales.orders.write"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/sales/orders/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.orders.read",
+        "order:create",
+        "sales.orders.write",
+        "order:unblock_credit",
+        "sales.orders.unblock",
+        "order:close_cancel",
+        "sales.orders.cancel.validate"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/sales/orders/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["order:create", "sales.orders.write"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/orders/${UUID_SEG}/unblock(?:-credit)?$`),
+    access: { kind: "permissions", anyOf: ["order:unblock_credit", "sales.orders.unblock"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/orders/${UUID_SEG}/close$`),
+    access: { kind: "permissions", anyOf: ["order:close_cancel", "sales.orders.close"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/orders/${UUID_SEG}/request-cancel$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["order:close_cancel", "sales.orders.cancel.request", "order:create", "sales.orders.write"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/orders/${UUID_SEG}/(?:validate|decide)-cancel$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["order:close_cancel", "sales.orders.cancel.validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/sales/orders/${UUID_SEG}/pdf$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["sales:read", "sales.orders.read", "order:create", "sales.orders.write"]
+    },
     target: "commercial"
   }
 ];

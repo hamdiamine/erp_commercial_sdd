@@ -120,6 +120,16 @@ enum QuoteStatus {
   CONVERTI
 }
 
+enum OrderStatus {
+  EN_COURS
+  BLOQUEE_ENCOURS
+  LIVREE_PARTIELLEMENT
+  LIVREE
+  SOLDEE
+  EN_ANNULATION
+  ANNULEE
+}
+
 model GeneralParameter {
   id               String                    @id @default(uuid()) @db.Uuid
   tenant_id        String                    @db.Uuid
@@ -232,6 +242,7 @@ model SectorZone {
   children    SectorZone[] @relation("SectorZoneHierarchy")
   pricings    Pricing[]
   customers   Customer[]
+  orders      SalesOrder[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -258,6 +269,7 @@ model VatRate {
   families        ArticleFamily[]
   pricing_periods PricingPeriod[]
   quote_lines     SalesQuoteLine[]
+  order_lines     SalesOrderLine[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -353,6 +365,7 @@ model ArticleService {
   pricings               Pricing[]
   price_list_lines       PriceListLine[]
   quote_lines            SalesQuoteLine[]
+  order_lines            SalesOrderLine[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -433,6 +446,7 @@ model PaymentTerm {
 
   customers Customer[]
   quotes    SalesQuote[]
+  orders    SalesOrder[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -461,6 +475,7 @@ model ReasonAction {
 
   customer_categories CustomerCategory[]
   rejected_quotes     SalesQuote[]
+  closed_orders       SalesOrder[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -536,6 +551,7 @@ model Customer {
   modalite_paiement PaymentTerm?     @relation(fields: [modalite_paiement_id], references: [id], onDelete: Restrict)
   price_lists       PriceList[]
   quotes            SalesQuote[]
+  orders            SalesOrder[]
 
   @@unique([tenant_id, code_client])
   @@index([tenant_id])
@@ -615,6 +631,8 @@ model PenaltyFormula {
   updated_by         String       @db.Uuid
   version_lock       Int          @default(1)
 
+  orders SalesOrder[]
+
   @@unique([tenant_id, code])
   @@index([tenant_id])
   @@index([tenant_id, statut])
@@ -680,6 +698,7 @@ model SalesQuote {
   fiche_tarif_generee PriceList?       @relation("QuoteGeneratedPriceList", fields: [fiche_tarif_generee_id], references: [id], onDelete: Restrict)
   motif_rejet         ReasonAction?    @relation(fields: [motif_rejet_id], references: [id], onDelete: Restrict)
   lignes              SalesQuoteLine[]
+  converted_order     SalesOrder?
 
   @@unique([tenant_id, numero_devis, version_num])
   @@index([tenant_id])
@@ -729,4 +748,105 @@ model SalesQuoteLine {
   @@index([tenant_id, devis_id])
   @@index([tenant_id, article_id])
   @@map("com_devis_ligne")
+}
+
+model SalesOrder {
+  id                      String       @id @default(uuid()) @db.Uuid
+  tenant_id               String       @db.Uuid
+  numero_commande         String       @db.VarChar(30)
+  devis_id                String?      @unique @db.Uuid
+  client_id               String       @db.Uuid
+  secteur_zone_id         String       @db.Uuid
+  date_commande           DateTime     @db.Date
+  date_livraison_prevue   DateTime     @db.Date
+  modalite_paiement_id    String       @db.Uuid
+  responsable_suivi_id    String       @db.Uuid
+  formule_penalite_id     String?      @db.Uuid
+  statut                  OrderStatus  @default(EN_COURS)
+  statut_avant_annulation OrderStatus?
+  est_bloquee_encours     Boolean      @default(false)
+  depassement_encours_tnd Decimal?     @db.Decimal(15, 3)
+  debloquee_par_user_id   String?      @db.Uuid
+  debloquee_at            DateTime?    @db.Timestamptz(6)
+  motif_deblocage         String?      @db.Text
+  motif_solde_annul_id    String?      @db.Uuid
+  demandeur_annulation_id String?      @db.Uuid
+  valideur_annulation_id  String?      @db.Uuid
+  commentaire_cycle       String?      @db.Text
+  commandes_doublons_ids  Json         @default("[]")
+  notes                   String?      @db.Text
+  total_brut_ht           Decimal      @default(0.000) @db.Decimal(15, 3)
+  total_remise            Decimal      @default(0.000) @db.Decimal(15, 3)
+  total_net_ht            Decimal      @default(0.000) @db.Decimal(15, 3)
+  total_fodec             Decimal      @default(0.000) @db.Decimal(15, 3)
+  total_base_tva          Decimal      @default(0.000) @db.Decimal(15, 3)
+  total_tva               Decimal      @default(0.000) @db.Decimal(15, 3)
+  total_tva_suspendue     Decimal      @default(0.000) @db.Decimal(15, 3)
+  total_ttc               Decimal      @default(0.000) @db.Decimal(15, 3)
+  vat_breakdown_json      Json         @default("[]")
+  client_snapshot_json    Json
+  created_at              DateTime     @default(now()) @db.Timestamptz(6)
+  created_by              String       @db.Uuid
+  updated_at              DateTime     @updatedAt @db.Timestamptz(6)
+  updated_by              String       @db.Uuid
+  version_lock            Int          @default(1)
+
+  devis             SalesQuote?      @relation(fields: [devis_id], references: [id], onDelete: Restrict)
+  client            Customer         @relation(fields: [client_id], references: [id], onDelete: Restrict)
+  secteur_zone      SectorZone       @relation(fields: [secteur_zone_id], references: [id], onDelete: Restrict)
+  modalite_paiement PaymentTerm      @relation(fields: [modalite_paiement_id], references: [id], onDelete: Restrict)
+  formule_penalite  PenaltyFormula?  @relation(fields: [formule_penalite_id], references: [id], onDelete: Restrict)
+  motif_solde_annul ReasonAction?    @relation(fields: [motif_solde_annul_id], references: [id], onDelete: Restrict)
+  lignes            SalesOrderLine[]
+
+  @@unique([tenant_id, numero_commande])
+  @@index([tenant_id])
+  @@index([tenant_id, statut])
+  @@index([tenant_id, client_id])
+  @@index([tenant_id, date_commande])
+  @@map("com_commande")
+}
+
+model SalesOrderLine {
+  id                         String           @id @default(uuid()) @db.Uuid
+  tenant_id                  String           @db.Uuid
+  commande_id                String           @db.Uuid
+  ordre                      Int
+  article_id                 String           @db.Uuid
+  code_article_snapshot      String           @db.VarChar(30)
+  designation_snapshot_fr    String           @db.VarChar(200)
+  designation_snapshot_ar    String?          @db.VarChar(200)
+  designation_complementaire String?          @db.VarChar(300)
+  unite_code_snapshot        String           @db.VarChar(40)
+  qte_commandee              Decimal          @db.Decimal(12, 3)
+  qte_livree                 Decimal          @default(0.000) @db.Decimal(12, 3)
+  qte_facturee               Decimal          @default(0.000) @db.Decimal(12, 3)
+  qte_soldee                 Decimal          @default(0.000) @db.Decimal(12, 3)
+  prix_unitaire_ht           Decimal          @db.Decimal(15, 3)
+  tarif_source               TariffSource
+  tarif_source_id            String?          @db.Uuid
+  discount_type              LineDiscountType @default(PERCENT)
+  taux_remise_pct            Decimal          @default(0.00) @db.Decimal(5, 2)
+  remise_fixe_tnd            Decimal          @default(0.000) @db.Decimal(15, 3)
+  remise_depasse_plafond     Boolean          @default(false)
+  soumis_fodec               Boolean          @default(false)
+  tva_id                     String           @db.Uuid
+  tva_code_snapshot          String           @db.VarChar(20)
+  taux_tva_theorique         Decimal          @db.Decimal(5, 2)
+  taux_tva_effectif          Decimal          @db.Decimal(5, 2)
+  brut_ht                    Decimal          @db.Decimal(15, 3)
+  montant_remise             Decimal          @db.Decimal(15, 3)
+  net_ht                     Decimal          @db.Decimal(15, 3)
+  montant_fodec              Decimal          @db.Decimal(15, 3)
+  base_tva                   Decimal          @db.Decimal(15, 3)
+  montant_tva                Decimal          @db.Decimal(15, 3)
+  montant_ttc                Decimal          @db.Decimal(15, 3)
+
+  commande SalesOrder     @relation(fields: [commande_id], references: [id], onDelete: Cascade)
+  article  ArticleService @relation(fields: [article_id], references: [id], onDelete: Restrict)
+  tva      VatRate        @relation(fields: [tva_id], references: [id], onDelete: Restrict)
+
+  @@index([tenant_id, commande_id])
+  @@index([tenant_id, article_id])
+  @@map("com_commande_ligne")
 }

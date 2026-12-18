@@ -103,6 +103,13 @@ import {
 } from "./modules/quotes/quotes.repository.js";
 import { registerQuotesRoutes } from "./modules/quotes/quotes.route.js";
 import { QuotesService } from "./modules/quotes/quotes.service.js";
+import { OrdersController } from "./modules/orders/orders.controller.js";
+import {
+  PrismaOrdersRepository,
+  type OrdersRepository
+} from "./modules/orders/orders.repository.js";
+import { registerOrdersRoutes } from "./modules/orders/orders.route.js";
+import { OrdersService } from "./modules/orders/orders.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -123,6 +130,7 @@ export interface CommercialAppDeps {
   penaltyFormulasRepository?: PenaltyFormulasRepository;
   salesPricingRepository?: SalesPricingRepository;
   quotesRepository?: QuotesRepository;
+  ordersRepository?: OrdersRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -161,6 +169,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.salesPricingRepository ?? new PrismaSalesPricingRepository(prisma);
   const quotesRepository =
     deps.quotesRepository ?? new PrismaQuotesRepository(prisma);
+  const ordersRepository =
+    deps.ordersRepository ?? new PrismaOrdersRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -218,6 +228,14 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   );
   const quotesController = new QuotesController(quotesService);
 
+  const ordersService = new OrdersService(
+    ordersRepository,
+    salesPricingService,
+    salesPricingRepository,
+    eventPublisher
+  );
+  const ordersController = new OrdersController(ordersService);
+
   const app = Fastify({
     logger: false
   });
@@ -246,6 +264,7 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerPenaltyFormulasRoutes(app, penaltyFormulasController);
   registerSalesPricingRoutes(app, salesPricingController);
   registerQuotesRoutes(app, quotesController);
+  registerOrdersRoutes(app, ordersController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();

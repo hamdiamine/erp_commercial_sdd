@@ -10,6 +10,7 @@ import {
 import {
   AlertTriangle,
   ArrowLeft,
+  ArrowRightCircle,
   Check,
   CheckCircle2,
   Copy,
@@ -65,6 +66,7 @@ import {
   useUpdateQuoteMutation,
   useValidateQuoteMutation
 } from "../../features/sales/quotes-hooks.js";
+import { useConvertQuoteToOrderMutation } from "../../features/sales/orders-hooks.js";
 import type {
   LinkedArticleResolution,
   QuoteStatus,
@@ -244,6 +246,7 @@ export function QuoteWorkspacePage() {
   const submitMutation = useSubmitQuoteMutation();
   const validateMutation = useValidateQuoteMutation();
   const reviseMutation = useReviseQuoteMutation();
+  const convertToOrderMutation = useConvertQuoteToOrderMutation();
 
   // Form state
   const [clientId, setClientId] = React.useState("");
@@ -692,6 +695,17 @@ export function QuoteWorkspacePage() {
     }
   };
 
+  const handleConvertToOrder = async () => {
+    if (!quote) return;
+    try {
+      const order = await convertToOrderMutation.mutateAsync(quote.id);
+      toast.success(t("sales:quotes.toasts.convertedToOrder", { numero: order.numero_commande }));
+      navigate(`/sales/orders/${order.id}`);
+    } catch (error) {
+      toast.error(t(getApiErrorTranslationKey(error)));
+    }
+  };
+
   if (!isNew && quoteQuery.isLoading) {
     return (
       <div className="space-y-4">
@@ -710,6 +724,11 @@ export function QuoteWorkspacePage() {
   const canRevise =
     !isNew &&
     (currentStatus === "VALIDE" || currentStatus === "REJETE" || currentStatus === "EXPIRE");
+  const canConvertToOrder =
+    !isNew &&
+    quote !== undefined &&
+    currentStatus === "VALIDE" &&
+    quote.date_expiration >= todayIso();
 
   return (
     <div className="space-y-5 pb-12">
@@ -843,6 +862,21 @@ export function QuoteWorkspacePage() {
                 >
                   <XCircle className="h-4 w-4" />
                   <span>{t("sales:quotes.actions.reject")}</span>
+                </Button>
+              </Can>
+            )}
+
+            {canConvertToOrder && quote && (
+              <Can anyOf={["order:create", "sales.orders.write"]}>
+                <Button
+                  type="button"
+                  size="sm"
+                  onClick={() => void handleConvertToOrder()}
+                  disabled={convertToOrderMutation.isPending}
+                  className="gap-1.5"
+                >
+                  <ArrowRightCircle className="h-4 w-4" />
+                  <span>{t("sales:quotes.actions.convertToOrder")}</span>
                 </Button>
               </Can>
             )}
