@@ -169,6 +169,7 @@ class InMemoryQuotesRepository implements QuotesRepository {
       if (
         q.tenant_id === tenantId &&
         q.statut === "VALIDE" &&
+        !q.expiration_debloquee &&
         q.date_expiration.getTime() < todayUtc.getTime()
       ) {
         q.statut = "EXPIRE";
@@ -207,6 +208,8 @@ class InMemoryQuotesRepository implements QuotesRepository {
       valides_count: allTenant.filter((q) => q.statut === "VALIDE").length,
       rejetes_count: allTenant.filter((q) => q.statut === "REJETE").length,
       expires_count: allTenant.filter((q) => q.statut === "EXPIRE").length,
+      convertis_partiellement_count: allTenant.filter((q) => q.statut === "CONVERTI_PARTIELLEMENT")
+        .length,
       convertis_count: allTenant.filter((q) => q.statut === "CONVERTI").length,
       montant_en_cours_tnd: "0.000",
       montant_valide_mois_tnd: "0.000",
@@ -312,6 +315,10 @@ class InMemoryQuotesRepository implements QuotesRepository {
       commentaire_rejet: null,
       validated_by: null,
       validated_at: null,
+      expiration_debloquee: false,
+      debloque_expiration_par: null,
+      debloque_expiration_at: null,
+      motif_deblocage_expiration: null,
       notes: data.notes,
       total_brut_ht: data.total_brut_ht,
       total_remise: data.total_remise,
@@ -341,8 +348,10 @@ class InMemoryQuotesRepository implements QuotesRepository {
         ...l,
         id: crypto.randomUUID(),
         tenant_id: data.tenant_id,
-        devis_id: id
-      }))
+        devis_id: id,
+        qte_commandee: "0.000"
+      })),
+      converted_orders: []
     };
 
     this.quotes.push(record);
@@ -377,7 +386,8 @@ class InMemoryQuotesRepository implements QuotesRepository {
       ...l,
       id: crypto.randomUUID(),
       tenant_id: tenantId,
-      devis_id: id
+      devis_id: id,
+      qte_commandee: "0.000"
     }));
     return q;
   }
@@ -454,6 +464,25 @@ class InMemoryQuotesRepository implements QuotesRepository {
     q.motif_rejet = this.rejectionReasons.get(motifRejetId) ?? null;
     q.commentaire_rejet = commentaire;
     q.updated_by = updatedBy;
+    q.version_lock += 1;
+    return q;
+  }
+
+  async unlockExpired(params: {
+    tenantId: string;
+    quoteId: string;
+    userId: string;
+    unlockedAt: Date;
+    motif: string;
+  }): Promise<QuoteRecord> {
+    const q = this.quotes.find(
+      (item) => item.tenant_id === params.tenantId && item.id === params.quoteId
+    )!;
+    q.expiration_debloquee = true;
+    q.debloque_expiration_par = params.userId;
+    q.debloque_expiration_at = params.unlockedAt;
+    q.motif_deblocage_expiration = params.motif;
+    q.updated_by = params.userId;
     q.version_lock += 1;
     return q;
   }

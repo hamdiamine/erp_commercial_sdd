@@ -55,6 +55,7 @@ export const listInvoicesQuerySchema = z.object({
 
 export const invoiceLineInputSchema = quoteLineInputSchema.extend({
   commande_ligne_id: z.string().uuid().nullable().optional(),
+  bl_ligne_id: z.string().uuid().nullable().optional(),
   include_linked_elements: z.boolean().optional()
 });
 
@@ -85,8 +86,11 @@ export const invoiceFromOrderLineSelectionSchema = z
   })
   .strict();
 
+export const invoiceFromOrderModeEnumSchema = z.enum(["DELIVERED_ONLY", "ORDER_REMAINING"]);
+
 export const createInvoiceFromOrderBodySchema = z
   .object({
+    mode: invoiceFromOrderModeEnumSchema.optional(),
     date_facture: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD").optional(),
     modalite_paiement_id: z.string().uuid().optional(),
     formule_penalite_id: z.string().uuid().nullable().optional(),
@@ -101,6 +105,27 @@ export const createInvoiceFromOrderBodySchema = z
   })
   .strict()
   .optional();
+
+export const invoiceFromDeliveryNoteLineSelectionSchema = z
+  .object({
+    bl_ligne_id: z.string().uuid(),
+    quantite: z.string().regex(DECIMAL_3_REGEX, "Format quantité invalide"),
+    designation_complementaire: z.string().trim().max(300).nullable().optional()
+  })
+  .strict();
+
+export const createInvoiceFromDeliveryNotesBodySchema = z
+  .object({
+    deliveryNoteIds: z.array(z.string().uuid()).min(1, "Sélectionnez au moins un bon de livraison"),
+    dateFacture: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD").optional(),
+    date_facture: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD").optional(),
+    modalitePaiementId: z.string().uuid().optional(),
+    modalite_paiement_id: z.string().uuid().optional(),
+    formule_penalite_id: z.string().uuid().nullable().optional(),
+    notes: z.string().trim().max(4000).nullable().optional(),
+    lignes: z.array(invoiceFromDeliveryNoteLineSelectionSchema).min(1).optional()
+  })
+  .strict();
 
 export const updateInvoiceBodySchema = z
   .object({
@@ -140,6 +165,9 @@ export type ListInvoicesQuery = z.infer<typeof listInvoicesQuerySchema>;
 export type InvoiceLineInput = z.infer<typeof invoiceLineInputSchema>;
 export type CreateInvoiceBody = z.infer<typeof createInvoiceBodySchema>;
 export type CreateInvoiceFromOrderBody = z.infer<typeof createInvoiceFromOrderBodySchema>;
+export type CreateInvoiceFromDeliveryNotesBody = z.infer<
+  typeof createInvoiceFromDeliveryNotesBodySchema
+>;
 export type UpdateInvoiceBody = z.infer<typeof updateInvoiceBodySchema>;
 export type CancelValidationBody = z.infer<typeof cancelValidationBodySchema>;
 export type InvoicePdfQuery = z.infer<typeof invoicePdfQuerySchema>;

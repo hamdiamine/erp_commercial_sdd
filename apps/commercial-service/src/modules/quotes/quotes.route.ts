@@ -8,6 +8,7 @@ import {
   quoteIdParamsSchema,
   quotePdfQuerySchema,
   rejectQuoteBodySchema,
+  unlockExpiredQuoteBodySchema,
   updateQuoteBodySchema
 } from "./quotes.schema.js";
 
@@ -107,6 +108,20 @@ export function registerQuotesRoutes(
       ]
     },
     controller.revise
+  );
+
+  app.post(
+    "/api/sales/quotes/:id/unlock-expired",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({
+          params: quoteIdParamsSchema,
+          body: unlockExpiredQuoteBodySchema
+        })
+      ]
+    },
+    controller.unlockExpired
   );
 
   app.get(

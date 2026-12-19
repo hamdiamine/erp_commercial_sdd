@@ -32,6 +32,7 @@ import { useLogoutMutation, usePermissions } from "../features/auth/use-permissi
 import { useFiscalYearsQuery } from "../features/company/hooks.js";
 import { useQuotesPendingBadgeQuery } from "../features/sales/quotes-hooks.js";
 import { useOrdersAlertBadgeQuery } from "../features/sales/orders-hooks.js";
+import { useDeliveryNotesPendingBadgeQuery } from "../features/sales/delivery-notes-hooks.js";
 import { useInvoicesPendingBadgeQuery } from "../features/sales/invoices-hooks.js";
 import { useCreditNotesPendingBadgeQuery } from "../features/sales/credit-notes-hooks.js";
 import { LanguageThemeControls } from "./language-theme-controls.js";
@@ -170,7 +171,14 @@ function SidebarNav({
   collapsed: boolean;
   idPrefix: string;
   badges?: Partial<
-    Record<"quotesPending" | "ordersAlerts" | "invoicesPending" | "creditNotesPending", number>
+    Record<
+      | "quotesPending"
+      | "ordersAlerts"
+      | "deliveryNotesPending"
+      | "invoicesPending"
+      | "creditNotesPending",
+      number
+    >
   >;
   onNavigate?: () => void;
 }) {
@@ -314,6 +322,18 @@ export function AppShell() {
       permissions.includes("order:create") ||
       permissions.includes("sales.orders.write"));
   const ordersAlertBadgeQuery = useOrdersAlertBadgeQuery(canSeeSalesOrders);
+  const canSeeSalesDeliveryNotes =
+    Boolean(user) &&
+    permissions.includes("menu:sales") &&
+    (permissions.includes("sales:read") ||
+      permissions.includes("sales.delivery_notes.read") ||
+      permissions.includes("delivery_note:create") ||
+      permissions.includes("sales.delivery_notes.write") ||
+      permissions.includes("delivery_note:validate") ||
+      permissions.includes("sales.delivery_notes.validate"));
+  const pendingDeliveryNotesBadgeQuery = useDeliveryNotesPendingBadgeQuery(
+    canSeeSalesDeliveryNotes
+  );
   const canSeeSalesInvoices =
     Boolean(user) &&
     permissions.includes("menu:sales") &&
@@ -338,12 +358,14 @@ export function AppShell() {
     () => ({
       quotesPending: pendingQuotesBadgeQuery.data ?? 0,
       ordersAlerts: ordersAlertBadgeQuery.data ?? 0,
+      deliveryNotesPending: pendingDeliveryNotesBadgeQuery.data ?? 0,
       invoicesPending: pendingInvoicesBadgeQuery.data ?? 0,
       creditNotesPending: pendingCreditNotesBadgeQuery.data ?? 0
     }),
     [
       pendingQuotesBadgeQuery.data,
       ordersAlertBadgeQuery.data,
+      pendingDeliveryNotesBadgeQuery.data,
       pendingInvoicesBadgeQuery.data,
       pendingCreditNotesBadgeQuery.data
     ]

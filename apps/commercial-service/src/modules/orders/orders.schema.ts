@@ -2,6 +2,7 @@ import { z } from "zod";
 import { quoteLineInputSchema } from "../quotes/quotes.schema.js";
 
 const ISO_DATE_REGEX = /^\d{4}-\d{2}-\d{2}$/;
+const DECIMAL_QUANTITY_REGEX = /^\d+(\.\d{1,3})?$/;
 
 export const orderStatusEnumSchema = z.enum([
   "EN_COURS",
@@ -41,6 +42,8 @@ export const listOrdersQuerySchema = z.object({
 export const createOrderBodySchema = z
   .object({
     client_id: z.string().uuid(),
+    reference_bc_client: z.string().trim().max(100).nullable().optional(),
+    referenceBcClient: z.string().trim().max(100).nullable().optional(),
     date_commande: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD"),
     date_livraison_prevue: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD"),
     modalite_paiement_id: z.string().uuid(),
@@ -51,18 +54,41 @@ export const createOrderBodySchema = z
   })
   .strict();
 
+export const convertQuoteLineInputSchema = z
+  .object({
+    devisLigneId: z.string().uuid().optional(),
+    devis_ligne_id: z.string().uuid().optional(),
+    quantite: z.union([
+      z.number().positive("La quantité doit être strictement positive"),
+      z.string().regex(DECIMAL_QUANTITY_REGEX, "Quantité décimale positive attendue (max 3 décimales)")
+    ])
+  })
+  .strict()
+  .refine((line) => Boolean(line.devisLigneId ?? line.devis_ligne_id), {
+    message: "L'identifiant de la ligne de devis (devisLigneId / devis_ligne_id) est obligatoire",
+    path: ["devisLigneId"]
+  });
+
 export const convertQuoteToOrderBodySchema = z
   .object({
+    reference_bc_client: z.string().trim().max(100).nullable().optional(),
+    referenceBcClient: z.string().trim().max(100).nullable().optional(),
     date_commande: z.string().regex(ISO_DATE_REGEX).optional(),
+    dateCommande: z.string().regex(ISO_DATE_REGEX).optional(),
     date_livraison_prevue: z.string().regex(ISO_DATE_REGEX).optional(),
+    dateLivraisonPrevue: z.string().regex(ISO_DATE_REGEX).optional(),
     formule_penalite_id: z.string().uuid().nullable().optional(),
-    responsable_suivi_id: z.string().uuid().optional()
+    responsable_suivi_id: z.string().uuid().optional(),
+    lines: z.array(convertQuoteLineInputSchema).min(1).optional(),
+    lignes: z.array(convertQuoteLineInputSchema).min(1).optional()
   })
   .strict()
   .optional();
 
 export const updateOrderBodySchema = z
   .object({
+    reference_bc_client: z.string().trim().max(100).nullable().optional(),
+    referenceBcClient: z.string().trim().max(100).nullable().optional(),
     date_livraison_prevue: z.string().regex(ISO_DATE_REGEX).optional(),
     modalite_paiement_id: z.string().uuid().optional(),
     formule_penalite_id: z.string().uuid().nullable().optional(),

@@ -474,6 +474,10 @@ exports.Prisma.SalesQuoteScalarFieldEnum = {
   commentaire_rejet: 'commentaire_rejet',
   validated_by: 'validated_by',
   validated_at: 'validated_at',
+  expiration_debloquee: 'expiration_debloquee',
+  debloque_expiration_par: 'debloque_expiration_par',
+  debloque_expiration_at: 'debloque_expiration_at',
+  motif_deblocage_expiration: 'motif_deblocage_expiration',
   notes: 'notes',
   total_brut_ht: 'total_brut_ht',
   total_remise: 'total_remise',
@@ -504,6 +508,7 @@ exports.Prisma.SalesQuoteLineScalarFieldEnum = {
   designation_complementaire: 'designation_complementaire',
   unite_code_snapshot: 'unite_code_snapshot',
   quantite: 'quantite',
+  qte_commandee: 'qte_commandee',
   prix_unitaire_ht: 'prix_unitaire_ht',
   tarif_source: 'tarif_source',
   tarif_source_id: 'tarif_source_id',
@@ -529,6 +534,7 @@ exports.Prisma.SalesOrderScalarFieldEnum = {
   id: 'id',
   tenant_id: 'tenant_id',
   numero_commande: 'numero_commande',
+  reference_bc_client: 'reference_bc_client',
   devis_id: 'devis_id',
   client_id: 'client_id',
   secteur_zone_id: 'secteur_zone_id',
@@ -571,6 +577,7 @@ exports.Prisma.SalesOrderLineScalarFieldEnum = {
   id: 'id',
   tenant_id: 'tenant_id',
   commande_id: 'commande_id',
+  devis_ligne_id: 'devis_ligne_id',
   ordre: 'ordre',
   article_id: 'article_id',
   code_article_snapshot: 'code_article_snapshot',
@@ -661,6 +668,7 @@ exports.Prisma.SalesInvoiceLineScalarFieldEnum = {
   tenant_id: 'tenant_id',
   facture_id: 'facture_id',
   commande_ligne_id: 'commande_ligne_id',
+  bl_ligne_id: 'bl_ligne_id',
   ordre: 'ordre',
   article_id: 'article_id',
   code_article_snapshot: 'code_article_snapshot',
@@ -669,6 +677,7 @@ exports.Prisma.SalesInvoiceLineScalarFieldEnum = {
   designation_complementaire: 'designation_complementaire',
   unite_code_snapshot: 'unite_code_snapshot',
   quantite: 'quantite',
+  qte_commandee: 'qte_commandee',
   prix_unitaire_ht: 'prix_unitaire_ht',
   prix_verrouille: 'prix_verrouille',
   tarif_source: 'tarif_source',
@@ -759,6 +768,7 @@ exports.Prisma.SalesCreditNoteLineScalarFieldEnum = {
   designation_complementaire: 'designation_complementaire',
   unite_code_snapshot: 'unite_code_snapshot',
   quantite: 'quantite',
+  qte_commandee: 'qte_commandee',
   prix_unitaire_ht: 'prix_unitaire_ht',
   discount_type: 'discount_type',
   taux_remise_pct: 'taux_remise_pct',
@@ -783,6 +793,89 @@ exports.Prisma.CreditNoteInvoiceLinkScalarFieldEnum = {
   avoir_id: 'avoir_id',
   facture_id: 'facture_id',
   montant_impute_tnd: 'montant_impute_tnd'
+};
+
+exports.Prisma.DeliveryNoteScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  numero_bl: 'numero_bl',
+  has_legal_number: 'has_legal_number',
+  exercice_comptable: 'exercice_comptable',
+  type_document: 'type_document',
+  commande_id: 'commande_id',
+  client_id: 'client_id',
+  secteur_zone_id: 'secteur_zone_id',
+  date_livraison: 'date_livraison',
+  adresse_livraison: 'adresse_livraison',
+  transporteur: 'transporteur',
+  immatriculation_vehicule: 'immatriculation_vehicule',
+  nom_chauffeur: 'nom_chauffeur',
+  observations: 'observations',
+  imprimer_valorise: 'imprimer_valorise',
+  statut: 'statut',
+  validated_by: 'validated_by',
+  validated_at: 'validated_at',
+  motif_annulation: 'motif_annulation',
+  cancelled_by: 'cancelled_by',
+  cancelled_at: 'cancelled_at',
+  montant_brut_ht: 'montant_brut_ht',
+  total_remise: 'total_remise',
+  montant_ht: 'montant_ht',
+  montant_fodec: 'montant_fodec',
+  total_base_tva: 'total_base_tva',
+  montant_tva: 'montant_tva',
+  total_tva_suspendue: 'total_tva_suspendue',
+  montant_ttc: 'montant_ttc',
+  ventilation_tva_json: 'ventilation_tva_json',
+  client_snapshot_json: 'client_snapshot_json',
+  tenant_snapshot_json: 'tenant_snapshot_json',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.DeliveryNoteLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  bon_livraison_id: 'bon_livraison_id',
+  commande_ligne_id: 'commande_ligne_id',
+  ordre: 'ordre',
+  article_id: 'article_id',
+  code_article_snapshot: 'code_article_snapshot',
+  designation_snapshot_fr: 'designation_snapshot_fr',
+  designation_snapshot_ar: 'designation_snapshot_ar',
+  designation_complementaire: 'designation_complementaire',
+  unite_code_snapshot: 'unite_code_snapshot',
+  qte_livree: 'qte_livree',
+  qte_facturee: 'qte_facturee',
+  prix_unitaire_ht: 'prix_unitaire_ht',
+  tarif_source: 'tarif_source',
+  tarif_source_id: 'tarif_source_id',
+  discount_type: 'discount_type',
+  taux_remise_pct: 'taux_remise_pct',
+  remise_fixe_tnd: 'remise_fixe_tnd',
+  soumis_fodec: 'soumis_fodec',
+  tva_id: 'tva_id',
+  tva_code_snapshot: 'tva_code_snapshot',
+  taux_tva_theorique: 'taux_tva_theorique',
+  taux_tva_effectif: 'taux_tva_effectif',
+  brut_ht: 'brut_ht',
+  montant_remise: 'montant_remise',
+  net_ht: 'net_ht',
+  montant_fodec: 'montant_fodec',
+  base_tva: 'base_tva',
+  montant_tva: 'montant_tva',
+  montant_ttc: 'montant_ttc',
+  numero_serie_lot: 'numero_serie_lot'
+};
+
+exports.Prisma.InvoiceDeliveryNoteLinkScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  facture_id: 'facture_id',
+  bon_livraison_id: 'bon_livraison_id'
 };
 
 exports.Prisma.SortOrder = {
@@ -896,6 +989,7 @@ exports.PriceListStatus = exports.$Enums.PriceListStatus = {
 exports.SalesDocumentType = exports.$Enums.SalesDocumentType = {
   QUOTE: 'QUOTE',
   ORDER: 'ORDER',
+  DELIVERY_NOTE: 'DELIVERY_NOTE',
   INVOICE: 'INVOICE',
   CREDIT_NOTE: 'CREDIT_NOTE'
 };
@@ -906,6 +1000,7 @@ exports.QuoteStatus = exports.$Enums.QuoteStatus = {
   VALIDE: 'VALIDE',
   REJETE: 'REJETE',
   EXPIRE: 'EXPIRE',
+  CONVERTI_PARTIELLEMENT: 'CONVERTI_PARTIELLEMENT',
   CONVERTI: 'CONVERTI'
 };
 
@@ -975,6 +1070,19 @@ exports.CreditNoteStatus = exports.$Enums.CreditNoteStatus = {
   ANNULEE: 'ANNULEE'
 };
 
+exports.DeliveryNoteType = exports.$Enums.DeliveryNoteType = {
+  BON_LIVRAISON: 'BON_LIVRAISON',
+  PV_RECEPTION: 'PV_RECEPTION'
+};
+
+exports.DeliveryNoteStatus = exports.$Enums.DeliveryNoteStatus = {
+  BROUILLON: 'BROUILLON',
+  VALIDE: 'VALIDE',
+  FACTURE_PARTIELLEMENT: 'FACTURE_PARTIELLEMENT',
+  FACTURE: 'FACTURE',
+  ANNULE: 'ANNULE'
+};
+
 exports.Prisma.ModelName = {
   GeneralParameter: 'GeneralParameter',
   VocabularyType: 'VocabularyType',
@@ -1004,7 +1112,10 @@ exports.Prisma.ModelName = {
   PaymentSchedule: 'PaymentSchedule',
   SalesCreditNote: 'SalesCreditNote',
   SalesCreditNoteLine: 'SalesCreditNoteLine',
-  CreditNoteInvoiceLink: 'CreditNoteInvoiceLink'
+  CreditNoteInvoiceLink: 'CreditNoteInvoiceLink',
+  DeliveryNote: 'DeliveryNote',
+  DeliveryNoteLine: 'DeliveryNoteLine',
+  InvoiceDeliveryNoteLink: 'InvoiceDeliveryNoteLink'
 };
 
 /**

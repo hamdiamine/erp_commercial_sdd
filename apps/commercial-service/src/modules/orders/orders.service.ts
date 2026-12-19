@@ -49,6 +49,7 @@ import type {
 
 export interface OrderLineDto {
   id: string;
+  devis_ligne_id: string | null;
   ordre: number;
   article_id: string;
   code_article_snapshot: string;
@@ -86,6 +87,7 @@ export interface OrderDto {
   id: string;
   tenant_id: string;
   numero_commande: string;
+  reference_bc_client: string | null;
   devis_id: string | null;
   client_id: string;
   secteur_zone_id: string;
@@ -160,6 +162,16 @@ export interface OrderDto {
     libelle_ar: string | null;
   } | null;
   lignes: OrderLineDto[];
+  billing_summary?: {
+    delivered_pct: number;
+    uninvoiced_delivery_notes: Array<{
+      id: string;
+      numero_bl: string;
+      date_livraison: string;
+    }>;
+    has_uninvoiced_delivered_lines: boolean;
+    has_direct_remaining_lines: boolean;
+  };
   created_at: string;
   updated_at: string;
   version_lock: number;
@@ -278,6 +290,21 @@ function computeRemainingTtcMillimes(order: OrderRecord): bigint {
   return totalRemaining > orderTtc ? orderTtc : totalRemaining;
 }
 
+function normalizeOptionalRef(value: string | null | undefined): string | null {
+  if (value === undefined || value === null) return null;
+  const trimmed = value.trim();
+  return trimmed.length > 0 ? trimmed : null;
+}
+
+function quantityInputToDecimalString(val: number | string): string {
+  if (typeof val === "string") {
+    const scaled = decimalToScaledBigInt(val.trim(), 3);
+    return bigIntMillimesToString(scaled);
+  }
+  const scaled = BigInt(Math.round(val * 1000));
+  return bigIntMillimesToString(scaled);
+}
+
 function toLineDto(line: OrderLineRecord): OrderLineDto {
   const qCmd = decimalToScaledBigInt(line.qte_commandee, 3);
   const qLiv = decimalToScaledBigInt(line.qte_livree, 3);
@@ -286,6 +313,7 @@ function toLineDto(line: OrderLineRecord): OrderLineDto {
 
   return {
     id: line.id,
+    devis_ligne_id: line.devis_ligne_id,
     ordre: line.ordre,
     article_id: line.article_id,
     code_article_snapshot: line.code_article_snapshot,
@@ -334,6 +362,7 @@ function toDto(record: OrderRecord): OrderDto {
     id: record.id,
     tenant_id: record.tenant_id,
     numero_commande: record.numero_commande,
+    reference_bc_client: record.reference_bc_client,
     devis_id: record.devis_id,
     client_id: record.client_id,
     secteur_zone_id: record.secteur_zone_id,
@@ -400,6 +429,23 @@ function toDto(record: OrderRecord): OrderDto {
       ? { motif_solde_annul: record.motif_solde_annul }
       : {}),
     lignes: record.lignes.map(toLineDto),
+    ...(record.billing_summary
+      ? {
+          billing_summary: {
+            delivered_pct: record.billing_summary.delivered_pct,
+            uninvoiced_delivery_notes: record.billing_summary.uninvoiced_delivery_notes.map(
+              (bl) => ({
+                id: bl.id,
+                numero_bl: bl.numero_bl,
+                date_livraison: formatDateIso(bl.date_livraison)
+              })
+            ),
+            has_uninvoiced_delivered_lines:
+              record.billing_summary.has_uninvoiced_delivered_lines,
+            has_direct_remaining_lines: record.billing_summary.has_direct_remaining_lines
+          }
+        }
+      : {}),
     created_at: record.created_at.toISOString(),
     updated_at: record.updated_at.toISOString(),
     version_lock: record.version_lock
@@ -432,7 +478,7 @@ export class OrdersService {
     ctx: TenantContext,
     customer: QuoteCustomerSummaryRecord,
     dateCommandeIso: string,
-    lineInputs: readonly QuoteLineInput[]
+    lineInputs: readonly (QuoteLineInput & { devis_ligne_id?: string | null })[]
   ): Promise<{
     lines: OrderLineWriteData[];
     totalBrutHt: string;
@@ -450,6 +496,7 @@ export class OrdersService {
 
     interface PreparedMeta {
       ordre: number;
+      devisLigneId: string | null;
       lineId: string;
       articleId: string;
       codeArticle: string;
@@ -575,6 +622,7 @@ export class OrdersService {
       const lineId = `L-${String(idx + 1)}`;
       preparedMeta.push({
         ordre: idx + 1,
+        devisLigneId: input.devis_ligne_id ?? null,
         lineId,
         articleId: article.id,
         codeArticle: article.code,
@@ -631,6 +679,7 @@ export class OrdersService {
       const calc = fiscalResult.lines[idx]!;
       return {
         ordre: meta.ordre,
+        devis_ligne_id: meta.devisLigneId,
         article_id: meta.articleId,
         code_article_snapshot: meta.codeArticle,
         designation_snapshot_fr: meta.designationFr,
@@ -769,6 +818,9 @@ export class OrdersService {
         tenant_id: ctx.tenantId,
         exercice,
         devis_id: null,
+        reference_bc_client: normalizeOptionalRef(
+          body.reference_bc_client !== undefined ? body.reference_bc_client : body.referenceBcClient
+        ),
         client_id: customer.id,
         secteur_zone_id: customer.secteur_zone_id,
         date_commande: parseIsoDateUtc(body.date_commande),
@@ -812,22 +864,28 @@ export class OrdersService {
       throw new AppError(409, "ERR-DEV-ALREADY-CONVERTED", "Ce devis a déjà été converti en commande");
     }
 
-    const dateCommandeIso = body?.date_commande ?? formatDateIso(new Date());
+    const dateCommandeIso = body?.date_commande ?? body?.dateCommande ?? formatDateIso(new Date());
     const dateExpirationIso = formatDateIso(quote.date_expiration);
+    const isExpired = quote.statut === "EXPIRE" || dateExpirationIso < dateCommandeIso;
 
-    if (quote.statut === "EXPIRE" || dateExpirationIso < dateCommandeIso) {
+    if (isExpired && !quote.expiration_debloquee) {
       throw new AppError(
         400,
         "ERR-CMD-002",
-        "Impossible de convertir un devis expiré en commande"
+        "Impossible de convertir un devis expiré en commande sans déblocage préalable"
       );
     }
 
-    if (quote.statut !== "VALIDE") {
+    const statusAllowed =
+      quote.statut === "VALIDE" ||
+      quote.statut === "CONVERTI_PARTIELLEMENT" ||
+      (quote.statut === "EXPIRE" && quote.expiration_debloquee);
+
+    if (!statusAllowed) {
       throw new AppError(
         409,
         "ERR-SALES-INVALID-TRANSITION",
-        "Seul un devis VALIDE peut être converti en commande"
+        "Seul un devis VALIDE ou CONVERTI_PARTIELLEMENT peut être converti en commande"
       );
     }
 
@@ -850,6 +908,7 @@ export class OrdersService {
     const quoteDeliveryIso = formatDateIso(quote.date_livraison_prevue);
     const dateLivraisonIso =
       body?.date_livraison_prevue ??
+      body?.dateLivraisonPrevue ??
       (quoteDeliveryIso >= dateCommandeIso ? quoteDeliveryIso : dateCommandeIso);
 
     if (dateLivraisonIso < dateCommandeIso) {
@@ -860,16 +919,89 @@ export class OrdersService {
       );
     }
 
-    const lineInputs: QuoteLineInput[] = quote.lignes.map((l) => ({
-      article_id: l.article_id,
-      designation_complementaire: l.designation_complementaire,
-      quantite: l.quantite,
-      prix_unitaire_ht: l.prix_unitaire_ht,
-      discount_type: l.discount_type,
-      taux_remise_pct: Number(l.taux_remise_pct),
-      remise_fixe_tnd: l.remise_fixe_tnd,
-      tva_id: l.tva_id
-    }));
+    const quoteLineMap = new Map(quote.lignes.map((l) => [l.id, l]));
+    const requestedLines = body?.lines ?? body?.lignes;
+    const lineInputs: Array<QuoteLineInput & { devis_ligne_id: string }> = [];
+
+    if (!requestedLines) {
+      // Default: convert 100% of remaining quantity on every quote line with reliquat > 0
+      for (const ql of quote.lignes) {
+        const totalQty = decimalToScaledBigInt(ql.quantite, 3);
+        const orderedQty = decimalToScaledBigInt(ql.qte_commandee ?? "0.000", 3);
+        const remaining = totalQty > orderedQty ? totalQty - orderedQty : 0n;
+        if (remaining > 0n) {
+          lineInputs.push({
+            devis_ligne_id: ql.id,
+            article_id: ql.article_id,
+            designation_complementaire: ql.designation_complementaire,
+            quantite: bigIntMillimesToString(remaining),
+            prix_unitaire_ht: ql.prix_unitaire_ht,
+            discount_type: ql.discount_type,
+            taux_remise_pct: Number(ql.taux_remise_pct),
+            remise_fixe_tnd: ql.remise_fixe_tnd,
+            tva_id: ql.tva_id
+          });
+        }
+      }
+      if (lineInputs.length === 0) {
+        throw new AppError(
+          409,
+          "ERR-DEV-ALREADY-CONVERTED",
+          "Aucun reliquat restant à convertir sur ce devis"
+        );
+      }
+    } else {
+      const seenLineIds = new Set<string>();
+      for (const reqLine of requestedLines) {
+        const devisLigneId = reqLine.devisLigneId ?? reqLine.devis_ligne_id!;
+        if (seenLineIds.has(devisLigneId)) {
+          throw new AppError(
+            400,
+            "VALIDATION_ERROR",
+            "Une même ligne de devis ne peut pas être sélectionnée plusieurs fois"
+          );
+        }
+        seenLineIds.add(devisLigneId);
+
+        const ql = quoteLineMap.get(devisLigneId);
+        if (!ql) {
+          throw new AppError(
+            400,
+            "VALIDATION_ERROR",
+            `La ligne de devis ${devisLigneId} n'appartient pas à ce devis`
+          );
+        }
+
+        const qtyStr = quantityInputToDecimalString(reqLine.quantite);
+        const qtyScaled = decimalToScaledBigInt(qtyStr, 3);
+        if (qtyScaled <= 0n) {
+          throw new AppError(400, "VALIDATION_ERROR", "La quantité commandée doit être positive");
+        }
+
+        const totalQty = decimalToScaledBigInt(ql.quantite, 3);
+        const orderedQty = decimalToScaledBigInt(ql.qte_commandee ?? "0.000", 3);
+        const remaining = totalQty > orderedQty ? totalQty - orderedQty : 0n;
+        if (qtyScaled > remaining) {
+          throw new AppError(
+            400,
+            "ERR-CMD-EXCEEDS-QUOTE",
+            `La quantité demandée (${qtyStr}) dépasse le reliquat disponible (${bigIntMillimesToString(remaining)}) pour l'article ${ql.code_article_snapshot}`
+          );
+        }
+
+        lineInputs.push({
+          devis_ligne_id: ql.id,
+          article_id: ql.article_id,
+          designation_complementaire: ql.designation_complementaire,
+          quantite: qtyStr,
+          prix_unitaire_ht: ql.prix_unitaire_ht,
+          discount_type: ql.discount_type,
+          taux_remise_pct: Number(ql.taux_remise_pct),
+          remise_fixe_tnd: ql.remise_fixe_tnd,
+          tva_id: ql.tva_id
+        });
+      }
+    }
 
     const computed = await this.computeLinesAndTotals(ctx, customer, dateCommandeIso, lineInputs);
     const articleIds = [...new Set(computed.lines.map((l) => l.article_id))];
@@ -880,12 +1012,16 @@ export class OrdersService {
     );
 
     const exercice = Number.parseInt(dateCommandeIso.slice(0, 4), 10);
+    const referenceBcClient = normalizeOptionalRef(
+      body?.reference_bc_client !== undefined ? body.reference_bc_client : body?.referenceBcClient
+    );
 
     const { order, encoursAutoriseTnd, encoursConsommeTnd } =
       await this.repository.createWithCreditControl({
         tenant_id: ctx.tenantId,
         exercice,
         devis_id: quote.id,
+        reference_bc_client: referenceBcClient,
         client_id: customer.id,
         secteur_zone_id: customer.secteur_zone_id,
         date_commande: parseIsoDateUtc(dateCommandeIso),
@@ -1035,9 +1171,17 @@ export class OrdersService {
       throw new AppError(404, "NOT_FOUND", "Client introuvable");
     }
 
-    const lineInputs: QuoteLineInput[] =
+    const nextReferenceBcClient =
+      body.reference_bc_client !== undefined
+        ? normalizeOptionalRef(body.reference_bc_client)
+        : body.referenceBcClient !== undefined
+          ? normalizeOptionalRef(body.referenceBcClient)
+          : existing.reference_bc_client;
+
+    const lineInputs: Array<QuoteLineInput & { devis_ligne_id?: string | null }> =
       body.lignes ??
       existing.lignes.map((l) => ({
+        devis_ligne_id: l.devis_ligne_id,
         article_id: l.article_id,
         designation_complementaire: l.designation_complementaire,
         quantite: l.qte_commandee,
@@ -1059,6 +1203,7 @@ export class OrdersService {
 
     const { order, encoursAutoriseTnd, encoursConsommeTnd } =
       await this.repository.updateWithCreditControl(ctx.tenantId, id, {
+        reference_bc_client: nextReferenceBcClient,
         date_livraison_prevue: parseIsoDateUtc(nextDeliveryIso),
         modalite_paiement_id: nextPaymentTermId,
         formule_penalite_id: nextFormulaId,

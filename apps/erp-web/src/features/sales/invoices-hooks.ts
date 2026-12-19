@@ -1,7 +1,9 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "../../lib/api-client.js";
 import { SALES_ORDERS_KEY } from "./orders-hooks.js";
+import { SALES_DELIVERY_NOTES_KEY } from "./delivery-notes-hooks.js";
 import type {
+  CreateInvoiceFromDeliveryNotesPayload,
   CreateInvoiceFromOrderPayload,
   CreateSalesInvoicePayload,
   InvoiceStatus,
@@ -100,6 +102,22 @@ export function useCreateInvoiceFromOrderMutation() {
       }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: SALES_INVOICES_KEY });
+      void queryClient.invalidateQueries({ queryKey: SALES_ORDERS_KEY });
+    }
+  });
+}
+
+export function useCreateInvoiceFromDeliveryNotesMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (payload: CreateInvoiceFromDeliveryNotesPayload) =>
+      apiRequest<SalesInvoiceDto>("/api/sales/invoices/from-delivery-notes", {
+        method: "POST",
+        body: payload
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: SALES_INVOICES_KEY });
+      void queryClient.invalidateQueries({ queryKey: SALES_DELIVERY_NOTES_KEY });
       void queryClient.invalidateQueries({ queryKey: SALES_ORDERS_KEY });
     }
   });

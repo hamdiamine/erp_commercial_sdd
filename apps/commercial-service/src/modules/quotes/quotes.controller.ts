@@ -5,6 +5,7 @@ import type {
   ListQuotesQuery,
   QuoteIdParams,
   RejectQuoteBody,
+  UnlockExpiredQuoteBody,
   UpdateQuoteBody
 } from "./quotes.schema.js";
 import type { QuotesService } from "./quotes.service.js";
@@ -68,6 +69,14 @@ export class QuotesController {
     const params = request.params as QuoteIdParams;
     const revised = await this.service.revise(ctx, params.id);
     return reply.status(201).send(revised);
+  };
+
+  unlockExpired = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {
+    const ctx = extractTenantContext(request);
+    const params = request.params as QuoteIdParams;
+    const body = request.body as UnlockExpiredQuoteBody;
+    const unlocked = await this.service.unlockExpired(ctx, params.id, body);
+    return reply.status(200).send(unlocked);
   };
 
   pdf = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {

@@ -738,6 +738,21 @@ export function InvoiceWorkspacePage() {
                 </Link>
               </div>
             )}
+            {invoice?.delivery_notes && invoice.delivery_notes.length > 0 && (
+              <div className="mt-1 flex flex-wrap items-center gap-1.5 text-xs text-muted-foreground">
+                <span>{t("sales:deliveryNotes.sourceDeliveryNotes")} :</span>
+                {invoice.delivery_notes.map((bl) => (
+                  <Link
+                    key={bl.bon_livraison_id}
+                    to={`/sales/delivery-notes/${bl.bon_livraison_id}`}
+                    dir="ltr"
+                    className="inline-flex items-center rounded-md border border-primary/30 bg-primary/10 px-1.5 py-0.5 font-mono text-[11px] font-medium text-primary hover:underline tabular-nums"
+                  >
+                    {bl.numero_bl} ({bl.date_livraison})
+                  </Link>
+                ))}
+              </div>
+            )}
           </div>
         </div>
 
@@ -985,6 +1000,34 @@ export function InvoiceWorkspacePage() {
                 )}
               </div>
             )}
+
+            {/* Compact Badges: N° BC Client & N° BL */}
+            {invoice &&
+              ((invoice.references_bc_client && invoice.references_bc_client.length > 0) ||
+                (invoice.delivery_notes && invoice.delivery_notes.length > 0)) && (
+                <div className="flex flex-wrap items-center gap-1.5 border-t border-border pt-2.5 text-xs">
+                  {(invoice.references_bc_client ?? []).map((poRef) => (
+                    <Badge
+                      key={`po-${poRef}`}
+                      variant="secondary"
+                      dir="ltr"
+                      className="font-mono text-[11px] tabular-nums"
+                    >
+                      {t("sales:orders.fields.referenceBcClient")}: {poRef}
+                    </Badge>
+                  ))}
+                  {(invoice.delivery_notes ?? []).map((bl) => (
+                    <Link
+                      key={bl.bon_livraison_id}
+                      to={`/sales/delivery-notes/${bl.bon_livraison_id}`}
+                      dir="ltr"
+                      className="inline-flex items-center rounded-md border border-sky-500/30 bg-sky-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-sky-700 hover:underline dark:text-sky-300 tabular-nums"
+                    >
+                      {bl.numero_bl}
+                    </Link>
+                  ))}
+                </div>
+              )}
           </CardContent>
         </Card>
 

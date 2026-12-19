@@ -1,7 +1,8 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { CheckCircle2, Download, FileSpreadsheet, Loader2, Printer, RotateCcw } from "lucide-react";
+import { CheckCircle2, Download, FileSpreadsheet, Loader2, Printer, RotateCcw, Truck } from "lucide-react";
 import {
+  Badge,
   Button,
   Dialog,
   DialogContent,
@@ -392,6 +393,13 @@ export function CreateInvoiceFromOrderDialog({
   const [dateFacture, setDateFacture] = React.useState(() => new Date().toISOString().slice(0, 10));
   const [qtyMap, setQtyMap] = React.useState<Record<string, string>>({});
 
+  const summary = order?.billing_summary;
+  const hasUninvoicedBls = Boolean(summary?.has_uninvoiced_delivered_lines);
+  const hasDirectRemaining = summary ? summary.has_direct_remaining_lines : true;
+  const [mode, setMode] = React.useState<"DELIVERED_ONLY" | "ORDER_REMAINING">(
+    hasUninvoicedBls ? "DELIVERED_ONLY" : "ORDER_REMAINING"
+  );
+
   const billableLines = React.useMemo(() => {
     if (!order) return [];
     return order.lignes
@@ -410,6 +418,7 @@ export function CreateInvoiceFromOrderDialog({
   React.useEffect(() => {
     if (open && order) {
       setDateFacture(new Date().toISOString().slice(0, 10));
+      setMode(order.billing_summary?.has_uninvoiced_delivered_lines ? "DELIVERED_ONLY" : "ORDER_REMAINING");
       const next: Record<string, string> = {};
       for (const item of billableLines) {
         next[item.line.id] = item.remainingStr;
@@ -434,11 +443,12 @@ export function CreateInvoiceFromOrderDialog({
   }, [billableLines, qtyMap]);
 
   const hasOverflow = React.useMemo(() => {
+    if (mode === "DELIVERED_ONLY") return false;
     return billableLines.some((item) => {
       const valMilli = toMilli(qtyMap[item.line.id] ?? "0");
       return valMilli > item.remainingMilli;
     });
-  }, [billableLines, qtyMap]);
+  }, [billableLines, qtyMap, mode]);
 
   if (!order) return null;
 
@@ -459,6 +469,59 @@ export function CreateInvoiceFromOrderDialog({
         </DialogHeader>
 
         <div className="space-y-4 py-2">
+          {hasUninvoicedBls && summary && (
+            <div className="space-y-2.5">
+              <button
+                type="button"
+                onClick={() => setMode("DELIVERED_ONLY")}
+                className={`w-full rounded-lg border p-3.5 text-start transition-colors ${
+                  mode === "DELIVERED_ONLY"
+                    ? "border-primary bg-primary/5 ring-1 ring-primary"
+                    : "border-border bg-card hover:bg-muted/40"
+                }`}
+              >
+                <div className="flex flex-wrap items-center justify-between gap-2">
+                  <div className="flex items-center gap-2 font-medium text-foreground">
+                    <Truck className="h-4 w-4 text-primary" />
+                    <span>{t("sales:invoices.modals.fromOrder.modeDeliveredRecommended")}</span>
+                  </div>
+                  <Badge variant="secondary" dir="ltr" className="tabular-nums">
+                    {summary.delivered_pct}% {t("sales:invoices.modals.fromOrder.deliveredPctLabel")}
+                  </Badge>
+                </div>
+                <p className="mt-1.5 text-xs text-muted-foreground">
+                  {t("sales:invoices.modals.fromOrder.modeDeliveredHint")}
+                </p>
+                <div className="mt-2 flex flex-wrap gap-1.5">
+                  {summary.uninvoiced_delivery_notes.map((bl) => (
+                    <Badge key={bl.id} variant="outline" dir="ltr" className="font-mono text-[11px] tabular-nums">
+                      {bl.numero_bl} ({bl.date_livraison})
+                    </Badge>
+                  ))}
+                </div>
+              </button>
+
+              {hasDirectRemaining && (
+                <button
+                  type="button"
+                  onClick={() => setMode("ORDER_REMAINING")}
+                  className={`w-full rounded-lg border p-3 text-start transition-colors ${
+                    mode === "ORDER_REMAINING"
+                      ? "border-primary bg-primary/5 ring-1 ring-primary"
+                      : "border-border bg-card hover:bg-muted/40"
+                  }`}
+                >
+                  <div className="text-sm font-medium text-foreground">
+                    {t("sales:invoices.modals.fromOrder.modeRemainingSecondary")}
+                  </div>
+                  <p className="mt-1 text-xs text-muted-foreground">
+                    {t("sales:invoices.modals.fromOrder.modeRemainingHint")}
+                  </p>
+                </button>
+              )}
+            </div>
+          )}
+
           <div className="max-w-xs space-y-1.5">
             <Label htmlFor="from-order-invoice-date">
               {t("sales:invoices.header.dateFacture")}
@@ -472,62 +535,66 @@ export function CreateInvoiceFromOrderDialog({
             />
           </div>
 
-          <div className="max-h-72 overflow-y-auto rounded-md border border-border">
-            <table className="w-full text-xs">
-              <thead className="bg-muted/50">
-                <tr>
-                  <th className="px-3 py-2 text-start font-medium">
-                    {t("sales:quotes.lines.article")}
-                  </th>
-                  <th className="px-3 py-2 text-end font-medium">
-                    {t("sales:invoices.modals.fromOrder.remainingQty")}
-                  </th>
-                  <th className="px-3 py-2 text-end font-medium">
-                    {t("sales:invoices.modals.fromOrder.invoiceQty")}
-                  </th>
-                </tr>
-              </thead>
-              <tbody className="divide-y divide-border">
-                {billableLines.map(({ line, remainingMilli, remainingStr }) => {
-                  const val = qtyMap[line.id] ?? remainingStr;
-                  const exceeded = toMilli(val) > remainingMilli;
-                  return (
-                    <tr key={line.id}>
-                      <td className="px-3 py-2">
-                        <div className="font-medium text-foreground">
-                          {line.designation_snapshot_fr}
-                        </div>
-                        <div dir="ltr" className="font-mono text-[11px] text-muted-foreground">
-                          {line.code_article_snapshot} • {line.prix_unitaire_ht} TND
-                        </div>
-                      </td>
-                      <td dir="ltr" className="px-3 py-2 text-end tabular-nums text-muted-foreground">
-                        {remainingStr} {line.unite_code_snapshot}
-                      </td>
-                      <td className="px-3 py-2 text-end">
-                        <Input
-                          type="text"
-                          dir="ltr"
-                          value={val}
-                          onChange={(e) =>
-                            setQtyMap((prev) => ({ ...prev, [line.id]: e.target.value }))
-                          }
-                          className={`ms-auto h-8 w-28 text-end tabular-nums ${
-                            exceeded ? "border-destructive text-destructive" : ""
-                          }`}
-                        />
-                      </td>
+          {mode === "ORDER_REMAINING" && (
+            <>
+              <div className="max-h-72 overflow-y-auto rounded-md border border-border">
+                <table className="w-full text-xs">
+                  <thead className="bg-muted/50">
+                    <tr>
+                      <th className="px-3 py-2 text-start font-medium">
+                        {t("sales:quotes.lines.article")}
+                      </th>
+                      <th className="px-3 py-2 text-end font-medium">
+                        {t("sales:invoices.modals.fromOrder.remainingQty")}
+                      </th>
+                      <th className="px-3 py-2 text-end font-medium">
+                        {t("sales:invoices.modals.fromOrder.invoiceQty")}
+                      </th>
                     </tr>
-                  );
-                })}
-              </tbody>
-            </table>
-          </div>
+                  </thead>
+                  <tbody className="divide-y divide-border">
+                    {billableLines.map(({ line, remainingMilli, remainingStr }) => {
+                      const val = qtyMap[line.id] ?? remainingStr;
+                      const exceeded = toMilli(val) > remainingMilli;
+                      return (
+                        <tr key={line.id}>
+                          <td className="px-3 py-2">
+                            <div className="font-medium text-foreground">
+                              {line.designation_snapshot_fr}
+                            </div>
+                            <div dir="ltr" className="font-mono text-[11px] text-muted-foreground">
+                              {line.code_article_snapshot} • {line.prix_unitaire_ht} TND
+                            </div>
+                          </td>
+                          <td dir="ltr" className="px-3 py-2 text-end tabular-nums text-muted-foreground">
+                            {remainingStr} {line.unite_code_snapshot}
+                          </td>
+                          <td className="px-3 py-2 text-end">
+                            <Input
+                              type="text"
+                              dir="ltr"
+                              value={val}
+                              onChange={(e) =>
+                                setQtyMap((prev) => ({ ...prev, [line.id]: e.target.value }))
+                              }
+                              className={`ms-auto h-8 w-28 text-end tabular-nums ${
+                                exceeded ? "border-destructive text-destructive" : ""
+                              }`}
+                            />
+                          </td>
+                        </tr>
+                      );
+                    })}
+                  </tbody>
+                </table>
+              </div>
 
-          {hasOverflow && (
-            <p className="text-xs font-medium text-destructive">
-              {t("sales:invoices.modals.fromOrder.overflowWarning")}
-            </p>
+              {hasOverflow && (
+                <p className="text-xs font-medium text-destructive">
+                  {t("sales:invoices.modals.fromOrder.overflowWarning")}
+                </p>
+              )}
+            </>
           )}
         </div>
 
@@ -542,12 +609,21 @@ export function CreateInvoiceFromOrderDialog({
           </Button>
           <Button
             type="button"
-            disabled={isPending || selectedLinesPayload.length === 0 || hasOverflow}
+            disabled={
+              isPending ||
+              (mode === "ORDER_REMAINING" && (selectedLinesPayload.length === 0 || hasOverflow))
+            }
             onClick={() =>
-              void onConfirm(order.id, {
-                date_facture: dateFacture,
-                lignes: selectedLinesPayload
-              })
+              void onConfirm(
+                order.id,
+                mode === "DELIVERED_ONLY"
+                  ? { mode: "DELIVERED_ONLY", date_facture: dateFacture }
+                  : {
+                      mode: "ORDER_REMAINING",
+                      date_facture: dateFacture,
+                      lignes: selectedLinesPayload
+                    }
+              )
             }
             className="gap-2"
           >

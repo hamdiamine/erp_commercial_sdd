@@ -24,6 +24,7 @@
       "EN_COURS": "En cours",
       "EN_VALIDATION": "À valider",
       "VALIDE": "Validés",
+      "CONVERTI_PARTIELLEMENT": "Convertis part.",
       "REJETE": "Rejetés",
       "EXPIRE": "Expirés"
     },
@@ -33,6 +34,7 @@
       "VALIDE": "Validé",
       "REJETE": "Rejeté",
       "EXPIRE": "Expiré",
+      "CONVERTI_PARTIELLEMENT": "Converti partiellement",
       "CONVERTI": "Converti"
     },
     "stepper": {
@@ -48,7 +50,8 @@
       "status": "Statut",
       "actions": "Actions",
       "expiresOn": "Exp. {{date}}",
-      "creditAlertBadge": "Alerte encours"
+      "creditAlertBadge": "Alerte encours",
+      "ordersCreatedCount": "{{count}} BC créé(s)"
     },
     "actions": {
       "open": "Ouvrir / Modifier",
@@ -60,6 +63,7 @@
       "revise": "Réviser v{{next}}",
       "createNextVersion": "Créer v{{next}}",
       "convertToOrder": "Convertir en commande",
+      "unlockExpired": "Débloquer pour commande",
       "previewPdf": "Aperçu PDF",
       "downloadPdf": "Télécharger PDF",
       "printPdf": "Imprimer",
@@ -78,7 +82,12 @@
       "rejectedBannerTitle": "Devis rejeté",
       "rejectedBannerReason": "Motif : {{reason}}",
       "priceListGenerated": "Fiche tarif client générée automatiquement : {{code}}",
-      "readOnlyBanner": "Ce devis est figé ({{status}}). Créez une nouvelle version (v{{next}}) pour effectuer des modifications."
+      "readOnlyBanner": "Ce devis est figé ({{status}}). Créez une nouvelle version (v{{next}}) pour effectuer des modifications.",
+      "expiredBlockedTitle": "Devis expiré — Conversion en commande bloquée automatiquement",
+      "expiredBlockedDescription": "Ce devis a expiré le {{date}}. Un responsable habilité doit le débloquer avec motif avant toute nouvelle commande.",
+      "expirationUnlockedTitle": "Expiration débloquée exceptionnellement",
+      "expirationUnlockedDescription": "Motif tracé : {{reason}}",
+      "convertedOrdersTitle": "Commandes générées ({{count}}) :"
     },
     "header": {
       "clientSection": "Client & Profil Financier",
@@ -168,6 +177,26 @@
       "confirm": "Confirmer le rejet",
       "noReasons": "Aucun motif MOTIF_REJET actif configuré dans le référentiel."
     },
+    "convertModal": {
+      "title": "Convertir le devis {{numero}} en commande",
+      "description": "Toutes les lignes restantes sont pré-cochées à 100 % du reliquat. Validez directement ou ajustez les quantités pour une commande partielle.",
+      "bcClientLabel": "N° BC Client (ERP client — optionnel)",
+      "bcClientPlaceholder": "Ex. PO-2026-00412",
+      "linesTitle": "Lignes restantes à commander",
+      "selectedCount": "{{selected}} / {{total}} ligne(s) sélectionnée(s)",
+      "remainingCol": "Reliquat",
+      "qtyToOrderCol": "Qté à commander",
+      "invalidQtyError": "Chaque quantité sélectionnée doit être > 0 et inférieure ou égale au reliquat disponible.",
+      "confirm": "Créer la commande"
+    },
+    "unlockExpiredModal": {
+      "title": "Débloquer le devis expiré {{numero}}",
+      "description": "Ce devis a expiré le {{date}}. Le déblocage exceptionnel est tracé dans l'audit et autorise la génération de commandes.",
+      "reasonLabel": "Motif de déblocage obligatoire (min. 10 caractères)",
+      "reasonPlaceholder": "Ex. Accord exceptionnel Direction Commerciale suite retard réception BC client...",
+      "minCharsHint": "{{current}} / {{min}} caractères minimum",
+      "confirm": "Débloquer pour commande"
+    },
     "pdfSheet": {
       "title": "Aperçu PDF — {{numero}} v{{version}}",
       "description": "Document généré avec calculs fiscaux certifiés @repo/fiscal-tn.",
@@ -183,6 +212,7 @@
       "rejected": "Devis {{numero}} rejeté.",
       "revised": "Version v{{version}} créée en statut En cours.",
       "convertedToOrder": "Devis converti en commande {{numero}}.",
+      "expirationUnlocked": "Devis {{numero}} débloqué pour commande.",
       "validationErrorClient": "Veuillez sélectionner un client.",
       "validationErrorPayment": "Veuillez sélectionner une modalité de paiement.",
       "validationErrorLines": "Ajoutez au moins une ligne complète avec article, quantité > 0 et prix HT."
@@ -196,7 +226,7 @@
     "backToList": "Retour aux commandes",
     "emptyTitle": "Aucune commande client",
     "emptyDescription": "Créez une commande directe, convertissez un devis validé ou ajustez vos filtres.",
-    "searchPlaceholder": "Rechercher N° commande, client ou MF...",
+    "searchPlaceholder": "Rechercher N° commande, N° BC client, client ou MF...",
     "kpis": {
       "inProgress": "En cours",
       "creditBlocked": "Bloquées Encours",
@@ -228,6 +258,7 @@
     },
     "table": {
       "number": "N° Commande",
+      "bcClientPrefix": "BC Client : {{ref}}",
       "origin": "Origine",
       "originDirect": "Directe",
       "originQuote": "Devis {{numero}}",
@@ -269,7 +300,9 @@
       "deliveryDate": "Livraison prévue",
       "penaltyFormula": "Formule de pénalité de retard",
       "noPenaltyFormula": "Aucune formule de pénalité",
-      "sourceQuote": "Issu du devis {{numero}}"
+      "sourceQuote": "Issu du devis {{numero}}",
+      "bcClientLabel": "N° BC Client (ERP client)",
+      "bcClientPlaceholder": "Ex. PO-2026-00412 (optionnel)"
     },
     "lines": {
       "qtyOrdered": "Qté cmd",
@@ -451,6 +484,11 @@
       "fromOrder": {
         "title": "Facturer la commande client",
         "description": "Facturation totale ou partielle depuis la commande {{numero}} ({{client}}).",
+        "modeDeliveredRecommended": "Facturer les quantités livrées via BL (Recommandé)",
+        "modeDeliveredHint": "Reprend uniquement les lignes de BL validées non encore facturées appartenant à cette commande, sans risque de double facturation.",
+        "deliveredPctLabel": "livré",
+        "modeRemainingSecondary": "Facturer le reliquat commande (Services)",
+        "modeRemainingHint": "Facture directement le reliquat non livré par BL (services ou facturation directe hors BL).",
         "remainingQty": "Reliquat facturable",
         "invoiceQty": "Qté à facturer",
         "overflowWarning": "Une quantité saisie dépasse le reliquat facturable de la ligne.",
@@ -621,6 +659,135 @@
       "updated": "Avoir client enregistré.",
       "submitted": "Avoir soumis à validation.",
       "validated": "Avoir validé sous la référence légale {{reference}}."
+    }
+  },
+  "deliveryNotes": {
+    "title": "Bons de Livraison & PV de Réception",
+    "subtitle": "Suivez les livraisons de matériel, les PV de réception de services et consolidez 1 à N BL en une seule facture.",
+    "newButton": "Nouveau BL / PV",
+    "deliverFromOrder": "Livrer (Créer BL)",
+    "sourceDeliveryNotes": "BL / PV d'origine",
+    "types": {
+      "BON_LIVRAISON": "Bon de Livraison (Matériel)",
+      "PV_RECEPTION": "PV de Réception (Service)",
+      "shortBl": "BL Matériel",
+      "shortPv": "PV Réception"
+    },
+    "statuses": {
+      "BROUILLON": "Brouillon",
+      "VALIDE": "Validé",
+      "FACTURE_PARTIELLEMENT": "Facturé partiellement",
+      "FACTURE": "Facturé",
+      "ANNULE": "Annulé"
+    },
+    "kpis": {
+      "drafts": "Brouillons",
+      "toInvoice": "Validés à facturer",
+      "invoicedMonth": "Facturés du mois",
+      "unbilledAmount": "Livré non facturé (TTC)"
+    },
+    "tabs": {
+      "all": "Tous",
+      "drafts": "Brouillons",
+      "toInvoice": "À facturer (Validés)",
+      "invoiced": "Facturés",
+      "cancelled": "Annulés"
+    },
+    "filters": {
+      "searchPlaceholder": "Rechercher par N° BL, client, MF ou N° commande...",
+      "allTypes": "Tous types",
+      "typeBl": "BL Matériel",
+      "typePv": "PV Réception"
+    },
+    "columns": {
+      "number": "N° BL / PV",
+      "type": "Type",
+      "client": "Client",
+      "order": "Commande",
+      "date": "Date livraison",
+      "status": "Statut",
+      "totalTtc": "Montant TTC",
+      "actions": "Actions"
+    },
+    "actions": {
+      "open": "Ouvrir / Modifier",
+      "validate": "Valider",
+      "invoice": "Facturer",
+      "invoiceSingle": "Facturer ce BL",
+      "invoiceSelected": "Facturer les {{count}} BL sélectionnés",
+      "cancel": "Annuler le BL",
+      "pdfUnvalued": "PDF Non valorisé",
+      "pdfValued": "PDF Valorisé",
+      "pdfPreview": "Aperçu PDF",
+      "save": "Enregistrer",
+      "addLine": "Ajouter une ligne",
+      "importFromOrders": "Importer depuis les commandes en attente"
+    },
+    "consolidation": {
+      "selectedCount": "{{count}} BL sélectionné(s)",
+      "mixedClientsWarning": "Sélection impossible : tous les BL cochés doivent appartenir au même client.",
+      "clearSelection": "Effacer la sélection"
+    },
+    "workspace": {
+      "newTitle": "Nouveau Bon de Livraison / PV de Réception",
+      "modeLabel": "Type de document",
+      "stepper": {
+        "draft": "Brouillon",
+        "validated": "Validé",
+        "invoiced": "Facturé"
+      },
+      "client": "Client",
+      "dateLivraison": "Date de livraison / réception",
+      "adresseLivraison": "Adresse de livraison",
+      "transporteur": "Transporteur",
+      "immatriculation": "Immatriculation véhicule",
+      "chauffeur": "Nom du chauffeur",
+      "observations": "Observations / Réserves",
+      "imprimerValorise": "Imprimer valorisé par défaut",
+      "logisticsSection": "Informations transport & livraison",
+      "linesSection": "Lignes livrées / réceptionnées",
+      "article": "Article / Prestation",
+      "qteLivree": "Qté livrée",
+      "qteFacturee": "Qté facturée",
+      "serialLot": "N° Série / Lot",
+      "puHt": "PU HT",
+      "remisePct": "Rem. %",
+      "netHt": "Net HT",
+      "showSummary": "Afficher le récapitulatif valorisé",
+      "hideSummary": "Masquer le récapitulatif valorisé",
+      "summaryTitle": "Récapitulatif valorisé (sans timbre fiscal)",
+      "linkedOrder": "Commande d'origine",
+      "linkedOrders": "Commandes rattachées",
+      "linkedInvoices": "Factures rattachées"
+    },
+    "modals": {
+      "cancelTitle": "Annuler le Bon de Livraison {{numero}}",
+      "cancelDescription": "L'annulation restaurera automatiquement les quantités livrées sur la commande d'origine (ou libérera l'encours client pour un BL direct).",
+      "cancelReasonLabel": "Motif d'annulation (10 caractères minimum)",
+      "cancelReasonPlaceholder": "Ex. Retour marchandise avant départ camion...",
+      "cancelConfirm": "Confirmer l'annulation",
+      "pdfTitle": "Aperçu PDF — {{numero}}",
+      "pdfModeUnvalued": "Non valorisé (Chauffeur)",
+      "pdfModeValued": "Valorisé (Prix & Totaux)",
+      "pdfDownload": "Télécharger PDF",
+      "importOrdersTitle": "Importer depuis les commandes en attente",
+      "importOrdersDescription": "Sélectionnez les articles livrables des commandes ouvertes du client pour constituer un BL mono- ou multi-commandes.",
+      "importOrdersEmpty": "Aucune ligne de commande ouverte en attente de livraison pour ce client.",
+      "importRemainingQty": "Reliquat livrable",
+      "importQtyToDeliver": "Qté à livrer",
+      "importOrdersConfirm": "Importer {{count}} ligne(s)"
+    },
+    "toasts": {
+      "created": "Bon de livraison créé en brouillon.",
+      "createdFromOrder": "Bon de livraison généré depuis la commande.",
+      "updated": "Bon de livraison enregistré.",
+      "validated": "Bon de livraison validé sous le N° {{numero}}.",
+      "cancelled": "Bon de livraison annulé et reliquats restaurés.",
+      "invoiced": "Facture générée à partir des bons de livraison sélectionnés."
+    },
+    "empty": {
+      "title": "Aucun bon de livraison",
+      "description": "Créez un BL direct, un PV de réception ou livrez une commande client existante."
     }
   }
 }

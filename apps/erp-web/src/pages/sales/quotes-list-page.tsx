@@ -39,6 +39,7 @@ import {
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
 import { Can } from "../../features/auth/can.js";
+import { QuoteConvertOrderDialog } from "../../features/sales/components/quote-convert-order-dialog.js";
 import { QuotePdfPreviewSheet } from "../../features/sales/components/quote-pdf-preview-sheet.js";
 import { QuoteRejectDialog } from "../../features/sales/components/quote-reject-dialog.js";
 import { QuoteStatusBadge } from "../../features/sales/components/quote-status-badge.js";
@@ -47,11 +48,17 @@ import {
   useReviseQuoteMutation,
   useValidateQuoteMutation
 } from "../../features/sales/quotes-hooks.js";
-import { useConvertQuoteToOrderMutation } from "../../features/sales/orders-hooks.js";
 import type { QuoteStatus, SalesQuoteDto } from "../../features/sales/types.js";
 import { getApiErrorTranslationKey } from "../../lib/api-client.js";
 
-type FilterTab = "ALL" | "EN_COURS" | "EN_VALIDATION" | "VALIDE" | "REJETE" | "EXPIRE";
+type FilterTab =
+  | "ALL"
+  | "EN_COURS"
+  | "EN_VALIDATION"
+  | "VALIDE"
+  | "CONVERTI_PARTIELLEMENT"
+  | "REJETE"
+  | "EXPIRE";
 
 export function QuotesListPage() {
   const { t } = useTranslation(["sales", "common", "errors"]);
@@ -65,6 +72,7 @@ export function QuotesListPage() {
   const [page, setPage] = React.useState(1);
 
   const [rejectTarget, setRejectTarget] = React.useState<SalesQuoteDto | null>(null);
+  const [convertTarget, setConvertTarget] = React.useState<SalesQuoteDto | null>(null);
   const [pdfTarget, setPdfTarget] = React.useState<SalesQuoteDto | null>(null);
 
   React.useEffect(() => {
@@ -86,20 +94,6 @@ export function QuotesListPage() {
 
   const validateMutation = useValidateQuoteMutation();
   const reviseMutation = useReviseQuoteMutation();
-  const convertToOrderMutation = useConvertQuoteToOrderMutation();
-
-  const handleConvertToOrder = React.useCallback(
-    async (quote: SalesQuoteDto) => {
-      try {
-        const order = await convertToOrderMutation.mutateAsync(quote.id);
-        toast.success(t("sales:quotes.toasts.convertedToOrder", { numero: order.numero_commande }));
-        navigate(`/sales/orders/${order.id}`);
-      } catch (error) {
-        toast.error(t(getApiErrorTranslationKey(error)));
-      }
-    },
-    [convertToOrderMutation, navigate, t]
-  );
 
   const handleValidate = React.useCallback(
     async (quote: SalesQuoteDto) => {
@@ -210,7 +204,20 @@ export function QuotesListPage() {
       {
         id: "statut",
         header: () => t("sales:quotes.table.status"),
-        cell: ({ row }) => <QuoteStatusBadge status={row.original.statut} />
+        cell: ({ row }) => {
+          const q = row.original;
+          const ordersCount = q.commandes?.length ?? 0;
+          return (
+            <div className="flex flex-col items-start gap-1">
+              <QuoteStatusBadge status={q.statut} />
+              {ordersCount > 0 && (
+                <span className="text-[11px] text-muted-foreground">
+                  {t("sales:quotes.table.ordersCreatedCount", { count: ordersCount })}
+                </span>
+              )}
+            </div>
+          );
+        }
       },
       {
         id: "actions",
@@ -218,7 +225,15 @@ export function QuotesListPage() {
         cell: ({ row }) => {
           const q = row.original;
           const todayStr = new Date().toISOString().slice(0, 10);
-          const canConvert = q.statut === "VALIDE" && q.date_expiration >= todayStr;
+          const isExpired = q.is_expired ?? (q.statut === "EXPIRE" || q.date_expiration < todayStr);
+          const hasRemaining = q.lignes.some(
+            (l) => Number.parseFloat(l.qte_reliquat ?? l.quantite) > 0
+          );
+          const canConvert =
+            hasRemaining &&
+            ((q.statut === "VALIDE" || q.statut === "CONVERTI_PARTIELLEMENT") &&
+              (!isExpired || q.expiration_debloquee) ||
+              (q.statut === "EXPIRE" && q.expiration_debloquee));
           const canRevise =
             q.statut === "VALIDE" || q.statut === "REJETE" || q.statut === "EXPIRE";
           return (
@@ -253,8 +268,7 @@ export function QuotesListPage() {
                     type="button"
                     variant="default"
                     size="sm"
-                    onClick={() => void handleConvertToOrder(q)}
-                    disabled={convertToOrderMutation.isPending}
+                    onClick={() => setConvertTarget(q)}
                     className="h-8 gap-1 px-2 text-xs"
                   >
                     <ArrowRightCircle className="h-3.5 w-3.5" />
@@ -310,8 +324,6 @@ export function QuotesListPage() {
       }
     ],
     [
-      convertToOrderMutation.isPending,
-      handleConvertToOrder,
       handleRevise,
       handleValidate,
       navigate,
@@ -335,6 +347,10 @@ export function QuotesListPage() {
     { id: "EN_COURS", ...(kpis ? { count: kpis.en_cours_count } : {}) },
     { id: "EN_VALIDATION", ...(kpis ? { count: kpis.a_valider_count } : {}) },
     { id: "VALIDE", ...(kpis ? { count: kpis.valides_count } : {}) },
+    {
+      id: "CONVERTI_PARTIELLEMENT",
+      ...(kpis ? { count: kpis.convertis_partiellement_count } : {})
+    },
     { id: "REJETE", ...(kpis ? { count: kpis.rejetes_count } : {}) },
     { id: "EXPIRE", ...(kpis ? { count: kpis.expires_count } : {}) }
   ];
@@ -607,6 +623,18 @@ export function QuotesListPage() {
           )}
         </CardContent>
       </Card>
+
+      {/* Convert to Order Modal */}
+      {convertTarget && (
+        <QuoteConvertOrderDialog
+          open={Boolean(convertTarget)}
+          onOpenChange={(open) => {
+            if (!open) setConvertTarget(null);
+          }}
+          quote={convertTarget}
+          onConverted={(order) => navigate(`/sales/orders/${order.id}`)}
+        />
+      )}
 
       {/* Reject Modal */}
       {rejectTarget && (

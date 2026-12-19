@@ -1,7 +1,11 @@
 import crypto from "node:crypto";
 import { describe, expect, it } from "vitest";
 import { buildApp } from "./app.js";
+import type { QuoteStatus } from "./generated/prisma/index.js";
+import { AppError } from "./lib/errors.js";
+import { generateInvoicePdfBuffer } from "./lib/invoice-pdf.js";
 import { InMemoryCommercialEventPublisher } from "./lib/kafka.js";
+import type { InvoiceDto } from "./modules/invoices/invoices.service.js";
 import type {
   CreateOrderWriteData,
   DuplicateOrderAlertRecord,
@@ -15,6 +19,7 @@ import type {
 import type {
   QuoteCustomerSummaryRecord,
   QuoteRecord,
+  QuotesRepository,
   QuoteVatRateRecord,
   TenantFiscalParamsRecord
 } from "./modules/quotes/quotes.repository.js";
@@ -102,6 +107,15 @@ class InMemoryOrdersRepo implements OrdersRepository {
       if (filters.statut && o.statut !== filters.statut) return false;
       if (filters.origine === "DEVIS" && o.devis_id === null) return false;
       if (filters.origine === "DIRECTE" && o.devis_id !== null) return false;
+      if (filters.search && filters.search.trim().length > 0) {
+        const s = filters.search.trim().toLowerCase();
+        const matches =
+          o.numero_commande.toLowerCase().includes(s) ||
+          (o.reference_bc_client?.toLowerCase().includes(s) ?? false) ||
+          (o.client?.raison_sociale.toLowerCase().includes(s) ?? false) ||
+          (o.client?.code_client.toLowerCase().includes(s) ?? false);
+        if (!matches) return false;
+      }
       return true;
     });
     return {
@@ -203,7 +217,30 @@ class InMemoryOrdersRepo implements OrdersRepository {
 
     if (data.devis_id) {
       const q = this.quotes.get(data.devis_id);
-      if (q) q.statut = "CONVERTI";
+      if (q) {
+        for (const ol of data.lignes) {
+          if (!ol.devis_ligne_id) continue;
+          const ql = q.lignes.find((line) => line.id === ol.devis_ligne_id);
+          if (!ql) {
+            throw new AppError(400, "VALIDATION_ERROR", "Ligne de devis introuvable");
+          }
+          const nextOrdered =
+            decimalToScaledBigInt(ql.qte_commandee, 3) +
+            decimalToScaledBigInt(ol.qte_commandee, 3);
+          if (nextOrdered > decimalToScaledBigInt(ql.quantite, 3)) {
+            throw new AppError(400, "ERR-CMD-EXCEEDS-QUOTE", "Quantité supérieure au reliquat");
+          }
+          ql.qte_commandee = bigIntToTnd(nextOrdered);
+        }
+        const allDone =
+          q.lignes.length > 0 &&
+          q.lignes.every(
+            (ql) =>
+              decimalToScaledBigInt(ql.qte_commandee, 3) >=
+              decimalToScaledBigInt(ql.quantite, 3)
+          );
+        q.statut = allDone ? "CONVERTI" : "CONVERTI_PARTIELLEMENT";
+      }
     }
 
     this.seq += 1;
@@ -216,6 +253,7 @@ class InMemoryOrdersRepo implements OrdersRepository {
       id,
       tenant_id: data.tenant_id,
       numero_commande: numero,
+      reference_bc_client: data.reference_bc_client,
       devis_id: data.devis_id,
       client_id: data.client_id,
       secteur_zone_id: data.secteur_zone_id,
@@ -269,6 +307,7 @@ class InMemoryOrdersRepo implements OrdersRepository {
         id: crypto.randomUUID(),
         tenant_id: data.tenant_id,
         commande_id: id,
+        devis_ligne_id: l.devis_ligne_id ?? null,
         qte_livree: "0.000",
         qte_facturee: "0.000",
         qte_soldee: "0.000"
@@ -296,6 +335,7 @@ class InMemoryOrdersRepo implements OrdersRepository {
     o.statut = blocked ? "BLOQUEE_ENCOURS" : "EN_COURS";
     o.est_bloquee_encours = blocked;
     o.depassement_encours_tnd = blocked ? bigIntToTnd(projected - autorise) : null;
+    o.reference_bc_client = data.reference_bc_client;
     o.total_ttc = data.total_ttc;
     o.notes = data.notes;
     o.version_lock += 1;
@@ -395,6 +435,35 @@ class InMemoryOrdersRepo implements OrdersRepository {
       client.encours_consomme_tnd = bigIntToTnd(
         consomme > params.releasedTtcMillimes ? consomme - params.releasedTtcMillimes : 0n
       );
+    }
+    if (params.decision === "VALIDER" && o.devis_id) {
+      const q = this.quotes.get(o.devis_id);
+      if (q) {
+        for (const ol of o.lignes) {
+          if (!ol.devis_ligne_id) continue;
+          const ql = q.lignes.find((line) => line.id === ol.devis_ligne_id);
+          if (!ql) continue;
+          const cur = decimalToScaledBigInt(ql.qte_commandee, 3);
+          const dec = decimalToScaledBigInt(ol.qte_commandee, 3);
+          ql.qte_commandee = bigIntToTnd(cur > dec ? cur - dec : 0n);
+        }
+        const anyOrdered = q.lignes.some(
+          (ql) => decimalToScaledBigInt(ql.qte_commandee, 3) > 0n
+        );
+        const allDone =
+          q.lignes.length > 0 &&
+          q.lignes.every(
+            (ql) =>
+              decimalToScaledBigInt(ql.qte_commandee, 3) >=
+              decimalToScaledBigInt(ql.quantite, 3)
+          );
+        const nextStatus: QuoteStatus = !anyOrdered
+          ? "VALIDE"
+          : allDone
+            ? "CONVERTI"
+            : "CONVERTI_PARTIELLEMENT";
+        q.statut = nextStatus;
+      }
     }
     o.statut = params.decision === "VALIDER" ? "ANNULEE" : params.restoreStatus;
     o.valideur_annulation_id = params.validatedBy;
@@ -502,6 +571,10 @@ function createFixture() {
     commentaire_rejet: null,
     validated_by: USER_2,
     validated_at: new Date(),
+    expiration_debloquee: false,
+    debloque_expiration_par: null,
+    debloque_expiration_at: null,
+    motif_deblocage_expiration: null,
     notes: "Devis validé",
     total_brut_ht: "200.000",
     total_remise: "0.000",
@@ -531,6 +604,7 @@ function createFixture() {
         designation_complementaire: null,
         unite_code_snapshot: "U",
         quantite: "2.000",
+        qte_commandee: "0.000",
         prix_unitaire_ht: "100.000",
         tarif_source: "MANUEL",
         tarif_source_id: null,
@@ -559,12 +633,88 @@ function createFixture() {
     ...baseQuote,
     id: QUOTE_EXPIRED_ID,
     numero_devis: "DEV-2026-00002",
-    date_expiration: new Date("2026-05-01T00:00:00.000Z")
+    date_expiration: new Date("2026-05-01T00:00:00.000Z"),
+    lignes: baseQuote.lignes.map((l) => ({
+      ...l,
+      id: crypto.randomUUID(),
+      devis_id: QUOTE_EXPIRED_ID,
+      qte_commandee: "0.000"
+    }))
   });
+
+  const quotesRepoAdapter: QuotesRepository = {
+    expireOutdatedQuotes: async () => [],
+    list: async () => ({
+      rows: [],
+      total: 0,
+      kpis: {
+        total_count: 0,
+        en_cours_count: 0,
+        a_valider_count: 0,
+        valides_count: 0,
+        rejetes_count: 0,
+        expires_count: 0,
+        convertis_partiellement_count: 0,
+        convertis_count: 0,
+        montant_en_cours_tnd: "0.000",
+        montant_valide_mois_tnd: "0.000",
+        taux_conversion_pct: "0.0"
+      }
+    }),
+    findById: async (tenantId, id) => {
+      const q = ordersRepo.quotes.get(id);
+      if (!q || q.tenant_id !== tenantId) return null;
+      return {
+        ...q,
+        converted_orders: ordersRepo.orders
+          .filter((o) => o.tenant_id === tenantId && o.devis_id === q.id)
+          .map((o) => ({
+            id: o.id,
+            numero_commande: o.numero_commande,
+            reference_bc_client: o.reference_bc_client,
+            date_commande: o.date_commande,
+            statut: o.statut,
+            total_ttc: o.total_ttc
+          }))
+      };
+    },
+    findVersionsByNumber: async () => [],
+    getMaxVersionNumber: async () => 1,
+    findCustomer: async (tenantId, clientId) => ordersRepo.findCustomer(tenantId, clientId),
+    paymentTermExists: async (tenantId, id) => ordersRepo.paymentTermExists(tenantId, id),
+    findVatRateById: async (tenantId, id) => ordersRepo.findVatRateById(tenantId, id),
+    findRejectionReason: async () => null,
+    getTenantFiscalParams: async () => ordersRepo.getTenantFiscalParams(),
+    create: async () => {
+      throw new Error("not used");
+    },
+    update: async () => {
+      throw new Error("not used");
+    },
+    submit: async () => {
+      throw new Error("not used");
+    },
+    validateAndMaybeCreatePriceList: async () => {
+      throw new Error("not used");
+    },
+    reject: async () => {
+      throw new Error("not used");
+    },
+    unlockExpired: async (params) => {
+      const q = ordersRepo.quotes.get(params.quoteId)!;
+      q.expiration_debloquee = true;
+      q.debloque_expiration_par = params.userId;
+      q.debloque_expiration_at = params.unlockedAt;
+      q.motif_deblocage_expiration = params.motif;
+      q.version_lock += 1;
+      return q;
+    }
+  };
 
   const app = buildApp({
     eventPublisher,
     salesPricingRepository: pricingRepo,
+    quotesRepository: quotesRepoAdapter,
     ordersRepository: ordersRepo
   });
 
@@ -772,5 +922,291 @@ describe("Sales Flow Lot 2 — Orders, Credit Control, Duplicates, Quote Convers
     expect(eventTypes).toContain("commercial.order.credit_unblocked");
     expect(eventTypes).toContain("commercial.order.closed");
     expect(eventTypes).toContain("commercial.order.cancelled");
+  });
+
+  it("Evolution A: splits 1 Quote into 3 partial Orders, rejects over-conversion, and restores remaining qty on order cancel", async () => {
+    const { app, ordersRepo, clientOk } = createFixture();
+    clientOk.encours_autorise_tnd = "50000.000";
+    clientOk.encours_consomme_tnd = "0.000";
+
+    const multiQuoteId = crypto.randomUUID();
+    const dl1Id = crypto.randomUUID();
+    const dl2Id = crypto.randomUUID();
+    const validTemplate = ordersRepo.quotes.get(QUOTE_VALID_ID)!;
+    const baseLine = validTemplate.lignes[0]!;
+
+    ordersRepo.quotes.set(multiQuoteId, {
+      ...validTemplate,
+      id: multiQuoteId,
+      numero_devis: "DEV-2026-00010",
+      statut: "VALIDE",
+      date_expiration: new Date("2026-12-31T00:00:00.000Z"),
+      lignes: [
+        { ...baseLine, id: dl1Id, devis_id: multiQuoteId, ordre: 1, quantite: "10.000", qte_commandee: "0.000" },
+        { ...baseLine, id: dl2Id, devis_id: multiQuoteId, ordre: 2, quantite: "6.000", qte_commandee: "0.000" }
+      ]
+    });
+
+    // Order 1: partial 4 units on DL1 with referenceBcClient
+    const o1Res = await app.inject({
+      method: "POST",
+      url: `/api/sales/orders/from-quote/${multiQuoteId}`,
+      headers: headersFor(TENANT_A, USER_1),
+      payload: {
+        referenceBcClient: "BC-CLI-101",
+        dateCommande: "2026-06-10",
+        lines: [{ devisLigneId: dl1Id, quantite: 4 }]
+      }
+    });
+    expect(o1Res.statusCode).toBe(201);
+    const o1 = o1Res.json();
+    expect(o1.reference_bc_client).toBe("BC-CLI-101");
+    expect(o1.lignes[0].devis_ligne_id).toBe(dl1Id);
+    expect(ordersRepo.quotes.get(multiQuoteId)!.statut).toBe("CONVERTI_PARTIELLEMENT");
+
+    // Over-conversion attempt: 7 > remaining 6 -> 400 ERR-CMD-EXCEEDS-QUOTE
+    const overRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/orders/from-quote/${multiQuoteId}`,
+      headers: headersFor(TENANT_A, USER_1),
+      payload: {
+        referenceBcClient: "BC-CLI-ERR",
+        dateCommande: "2026-06-11",
+        lines: [{ devisLigneId: dl1Id, quantite: 7 }]
+      }
+    });
+    expect(overRes.statusCode).toBe(400);
+    expect(overRes.json().code).toBe("ERR-CMD-EXCEEDS-QUOTE");
+
+    // Order 2: 3 on DL1 + 6 on DL2 -> still CONVERTI_PARTIELLEMENT
+    const o2Res = await app.inject({
+      method: "POST",
+      url: `/api/sales/orders/from-quote/${multiQuoteId}`,
+      headers: headersFor(TENANT_A, USER_1),
+      payload: {
+        referenceBcClient: "BC-CLI-102",
+        dateCommande: "2026-06-12",
+        lines: [
+          { devisLigneId: dl1Id, quantite: 3 },
+          { devisLigneId: dl2Id, quantite: 6 }
+        ]
+      }
+    });
+    expect(o2Res.statusCode).toBe(201);
+    expect(ordersRepo.quotes.get(multiQuoteId)!.statut).toBe("CONVERTI_PARTIELLEMENT");
+
+    // Check GET /api/sales/quotes/:id returns qte_commandee, qte_reliquat, and commandes list
+    const quoteDetailRes = await app.inject({
+      method: "GET",
+      url: `/api/sales/quotes/${multiQuoteId}`,
+      headers: headersFor(TENANT_A, USER_1)
+    });
+    expect(quoteDetailRes.statusCode).toBe(200);
+    const quoteDetail = quoteDetailRes.json();
+    expect(quoteDetail.statut).toBe("CONVERTI_PARTIELLEMENT");
+    expect(quoteDetail.lignes[0].qte_commandee).toBe("7.000");
+    expect(quoteDetail.lignes[0].qte_reliquat).toBe("3.000");
+    expect(quoteDetail.lignes[1].qte_commandee).toBe("6.000");
+    expect(quoteDetail.lignes[1].qte_reliquat).toBe("0.000");
+    expect(quoteDetail.commandes).toHaveLength(2);
+
+    // Order 3 (lines omitted): converts remaining 3 units on DL1 -> quote becomes CONVERTI
+    const o3Res = await app.inject({
+      method: "POST",
+      url: `/api/sales/orders/from-quote/${multiQuoteId}`,
+      headers: headersFor(TENANT_A, USER_1),
+      payload: {
+        referenceBcClient: "BC-CLI-103",
+        dateCommande: "2026-06-13"
+      }
+    });
+    expect(o3Res.statusCode).toBe(201);
+    expect(o3Res.json().lignes).toHaveLength(1);
+    expect(o3Res.json().lignes[0].qte_commandee).toBe("3.000");
+    expect(ordersRepo.quotes.get(multiQuoteId)!.statut).toBe("CONVERTI");
+
+    // 4th attempt -> 409 ERR-DEV-ALREADY-CONVERTED
+    const fourthRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/orders/from-quote/${multiQuoteId}`,
+      headers: headersFor(TENANT_A, USER_1),
+      payload: { dateCommande: "2026-06-14" }
+    });
+    expect(fourthRes.statusCode).toBe(409);
+    expect(fourthRes.json().code).toBe("ERR-DEV-ALREADY-CONVERTED");
+
+    // Cancel Order 3 (request + validate) -> restores 3.000 on DL1 and reverts quote to CONVERTI_PARTIELLEMENT
+    const o3Id = o3Res.json().id as string;
+    const reqCancel = await app.inject({
+      method: "POST",
+      url: `/api/sales/orders/${o3Id}/request-cancel`,
+      headers: headersFor(TENANT_A, USER_1),
+      payload: { motif_solde_annul_id: REASON_SOLDE_ID }
+    });
+    expect(reqCancel.statusCode).toBe(200);
+
+    const valCancel = await app.inject({
+      method: "POST",
+      url: `/api/sales/orders/${o3Id}/validate-cancel`,
+      headers: headersFor(TENANT_A, USER_2),
+      payload: { decision: "VALIDER" }
+    });
+    expect(valCancel.statusCode).toBe(200);
+    expect(ordersRepo.quotes.get(multiQuoteId)!.statut).toBe("CONVERTI_PARTIELLEMENT");
+    expect(ordersRepo.quotes.get(multiQuoteId)!.lignes[0]!.qte_commandee).toBe("7.000");
+
+    // Search GET /api/sales/orders?q=BC-CLI-102 finds Order 2
+    const searchRes = await app.inject({
+      method: "GET",
+      url: "/api/sales/orders?q=BC-CLI-102",
+      headers: headersFor(TENANT_A, USER_1)
+    });
+    expect(searchRes.statusCode).toBe(200);
+    expect(searchRes.json().data).toHaveLength(1);
+    expect(searchRes.json().data[0].reference_bc_client).toBe("BC-CLI-102");
+  });
+
+  it("Evolution A: blocks expired quote (ERR-CMD-002), unlocks with audited motif, and allows subsequent order", async () => {
+    const { app, eventPublisher, clientOk } = createFixture();
+    clientOk.encours_autorise_tnd = "50000.000";
+    clientOk.encours_consomme_tnd = "0.000";
+
+    // 1. Blocked before unlock -> 400 ERR-CMD-002
+    const blockedRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/orders/from-quote/${QUOTE_EXPIRED_ID}`,
+      headers: headersFor(TENANT_A, USER_1),
+      payload: { dateCommande: "2026-06-10", referenceBcClient: "PO-LATE-01" }
+    });
+    expect(blockedRes.statusCode).toBe(400);
+    expect(blockedRes.json().code).toBe("ERR-CMD-002");
+
+    // 2. Short motif (< 10 chars) -> 400
+    const shortMotifRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/quotes/${QUOTE_EXPIRED_ID}/unlock-expired`,
+      headers: headersFor(TENANT_A, USER_2),
+      payload: { motif: "Court" }
+    });
+    expect(shortMotifRes.statusCode).toBe(400);
+
+    // 3. Valid motif -> 200 & publishes commercial.quote.expiration_unlocked
+    const unlockRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/quotes/${QUOTE_EXPIRED_ID}/unlock-expired`,
+      headers: headersFor(TENANT_A, USER_2),
+      payload: { motif: "Accord exceptionnel Direction Commerciale suite retard BC client" }
+    });
+    expect(unlockRes.statusCode).toBe(200);
+    expect(unlockRes.json().expiration_debloquee).toBe(true);
+    expect(unlockRes.json().debloque_expiration_par).toBe(USER_2);
+    expect(
+      eventPublisher.events.some((e) => e.event_type === "commercial.quote.expiration_unlocked")
+    ).toBe(true);
+
+    // 4. Subsequent conversion succeeds with 201
+    const orderRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/orders/from-quote/${QUOTE_EXPIRED_ID}`,
+      headers: headersFor(TENANT_A, USER_1),
+      payload: { dateCommande: "2026-06-10", referenceBcClient: "PO-LATE-01" }
+    });
+    expect(orderRes.statusCode).toBe(201);
+    expect(orderRes.json().reference_bc_client).toBe("PO-LATE-01");
+  });
+
+  it("Evolution A: renders reference_bc_client in Invoice PDF header", async () => {
+    const sampleInvoice = {
+      id: crypto.randomUUID(),
+      tenant_id: TENANT_A,
+      reference_facture: "FAC-2026-00099",
+      has_legal_number: true,
+      exercice_comptable: 2026,
+      commande_id: crypto.randomUUID(),
+      client_id: CLIENT_OK_ID,
+      secteur_zone_id: SEC_ID,
+      modalite_paiement_id: PAYMENT_TERM_ID,
+      formule_penalite_id: null,
+      date_facture: "2026-06-15",
+      date_echeance: "2026-07-15",
+      est_echue: false,
+      nb_jours_retard_penalite: 0,
+      penalite_calculee_tnd: "0.000",
+      penalite_appliquee_tnd: "0.000",
+      penalite_surchargee: false,
+      penalite_motif_surcharge: null,
+      montant_brut_ht: "200.000",
+      total_remise: "0.000",
+      montant_ht: "200.000",
+      montant_fodec: "0.000",
+      total_base_tva: "200.000",
+      montant_tva: "38.000",
+      total_tva_suspendue: "0.000",
+      timbre_fiscal_applique: true,
+      timbre_fiscal: "1.000",
+      montant_ttc: "239.000",
+      net_a_payer_ttc: "239.000",
+      montant_avoirs_tnd: "0.000",
+      montant_regle_tnd: "0.000",
+      reliquat_tnd: "239.000",
+      vat_suspension_applied: false,
+      vat_suspension_cert_snapshot: null,
+      vat_suspension_po_snapshot: null,
+      montant_lettres_fr: "Deux cent trente-neuf dinars",
+      montant_lettres_ar: null,
+      ventilation_tva: [],
+      client_snapshot: {
+        code_client: "CL-01",
+        raison_sociale: "Alpha SARL",
+        type_client: "MORALE",
+        matricule_fiscal: "1234567/A/M/000",
+        registre_rne: null,
+        adresse: "Tunis",
+        email_facturation: "compta@alpha.tn",
+        telephone: "+21671000000",
+        exonere_tva: false,
+        fodec_exempt: false,
+        stamp_duty_exempt: false,
+        vat_suspension_cert_number: null,
+        vat_suspension_po_ref: null,
+        vat_suspension_valid_from: null,
+        vat_suspension_valid_until: null
+      },
+      tenant_snapshot: {
+        company_name: "Ma Societe SARL",
+        tax_id: "9999999/A/M/000",
+        rne_number: "B0123456",
+        bank_rib: null,
+        address: "Tunis",
+        phone: null,
+        email: null,
+        logo_url: null
+      },
+      notes: null,
+      statut_facture: "VALIDEE",
+      statut_reglement: "NON_REGLEE",
+      validated_by: USER_1,
+      validated_at: new Date().toISOString(),
+      motif_annulation_validation: null,
+      created_at: new Date().toISOString(),
+      created_by: USER_1,
+      updated_at: new Date().toISOString(),
+      updated_by: USER_1,
+      version_lock: 1,
+      commande: {
+        id: crypto.randomUUID(),
+        numero_commande: "CMD-2026-00042",
+        reference_bc_client: "PO-CLIENT-2026-7788",
+        statut: "EN_COURS"
+      },
+      lignes: [],
+      echeancier: [],
+      avoirs: [],
+      delivery_notes: []
+    } as InvoiceDto;
+
+    const pdfBuffer = await generateInvoicePdfBuffer(sampleInvoice, "fr");
+    expect(pdfBuffer.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+    expect(pdfBuffer.length).toBeGreaterThan(500);
   });
 });

@@ -29,8 +29,10 @@ import type { SalesPricingService } from "../sales-pricing/sales-pricing.service
 import {
   millimesBigIntToTndString,
   tndStringToMillimesBigInt,
+  type DeliveryNoteForInvoicingLine,
   type InvoiceCustomerSummaryRecord,
   type InvoiceKpisRecord,
+  type InvoiceLinkedOrderSummary,
   type InvoiceLineRecord,
   type InvoiceLineWriteData,
   type InvoicePaymentTermRecord,
@@ -45,6 +47,7 @@ import {
 import type {
   CancelValidationBody,
   CreateInvoiceBody,
+  CreateInvoiceFromDeliveryNotesBody,
   CreateInvoiceFromOrderBody,
   InvoiceLineInput,
   ListInvoicesQuery,
@@ -60,6 +63,7 @@ export interface InvoiceActorContext {
 export interface InvoiceLineDto {
   id: string;
   commande_ligne_id: string | null;
+  bl_ligne_id: string | null;
   ordre: number;
   article_id: string;
   code_article_snapshot: string;
@@ -98,6 +102,13 @@ export interface PaymentScheduleDto {
   montant_tnd: string;
   montant_regle_tnd: string;
   statut: PaymentScheduleStatus;
+}
+
+export interface InvoiceDeliveryNoteLinkDto {
+  bon_livraison_id: string;
+  numero_bl: string;
+  type_document: string;
+  date_livraison: string;
 }
 
 export interface InvoiceCreditNoteLinkDto {
@@ -183,8 +194,11 @@ export interface InvoiceDto {
   commande?: {
     id: string;
     numero_commande: string;
+    reference_bc_client?: string | null;
     statut: string;
   } | null;
+  commandes_liees?: InvoiceLinkedOrderSummary[];
+  references_bc_client?: string[];
   client?: {
     id: string;
     code_client: string;
@@ -209,6 +223,7 @@ export interface InvoiceDto {
   lignes: InvoiceLineDto[];
   echeancier: PaymentScheduleDto[];
   avoirs: InvoiceCreditNoteLinkDto[];
+  delivery_notes: InvoiceDeliveryNoteLinkDto[];
 }
 
 export interface PaginatedInvoicesDto {
@@ -367,6 +382,7 @@ function mapLineDto(line: InvoiceLineRecord): InvoiceLineDto {
   return {
     id: line.id,
     commande_ligne_id: line.commande_ligne_id,
+    bl_ligne_id: line.bl_ligne_id ?? null,
     ordre: line.ordre,
     article_id: line.article_id,
     code_article_snapshot: line.code_article_snapshot,
@@ -474,6 +490,15 @@ function toDto(record: InvoiceRecord, todayIso: string): InvoiceDto {
     updated_by: record.updated_by,
     version_lock: record.version_lock,
     ...(record.commande !== undefined ? { commande: record.commande } : {}),
+    commandes_liees:
+      record.commandes_liees ?? (record.commande ? [record.commande] : []),
+    references_bc_client: Array.from(
+      new Set(
+        (record.commandes_liees ?? (record.commande ? [record.commande] : []))
+          .map((c) => c.reference_bc_client?.trim())
+          .filter((ref): ref is string => Boolean(ref))
+      )
+    ),
     ...(record.client
       ? {
           client: {
@@ -515,6 +540,12 @@ function toDto(record: InvoiceRecord, todayIso: string): InvoiceDto {
       type_avoir: link.type_avoir,
       statut: link.statut,
       montant_impute_tnd: link.montant_impute_tnd
+    })),
+    delivery_notes: (record.delivery_notes ?? []).map((link) => ({
+      bon_livraison_id: link.bon_livraison_id,
+      numero_bl: link.numero_bl,
+      type_document: link.type_document,
+      date_livraison: formatIsoDate(link.date_livraison)
     }))
   };
 }
@@ -589,6 +620,7 @@ export class InvoicesService {
     dateFactureIso: string;
     lignesInput: InvoiceLineInput[];
     order?: OrderForInvoicingRecord | null;
+    blLineById?: Map<string, DeliveryNoteForInvoicingLine>;
     fodecRateBps: number;
     stampDutyMillimes: number;
   }): Promise<{
@@ -637,6 +669,7 @@ export class InvoicesService {
     const preparedMeta: Array<{
       ordre: number;
       commande_ligne_id: string | null;
+      bl_ligne_id: string | null;
       article_id: string;
       code_article_snapshot: string;
       designation_snapshot_fr: string;
@@ -678,6 +711,9 @@ export class InvoicesService {
       const linkedOrderLine = lineInput.commande_ligne_id
         ? orderLineById.get(lineInput.commande_ligne_id) ?? null
         : null;
+      const linkedBlLine = lineInput.bl_ligne_id
+        ? params.blLineById?.get(lineInput.bl_ligne_id) ?? null
+        : null;
 
       let resolvedPriceStr: string;
       let tarifSource: TariffSource;
@@ -692,6 +728,24 @@ export class InvoicesService {
         tarifSourceId = linkedOrderLine.tarif_source_id;
         resolvedTvaId = linkedOrderLine.tva_id;
         resolvedRemisePct = linkedOrderLine.taux_remise_pct;
+
+        if (prixVerrouille && lineInput.prix_unitaire_ht !== undefined) {
+          const submittedMillimes = tndStringToMillimesBigInt(lineInput.prix_unitaire_ht);
+          const expectedMillimes = tndStringToMillimesBigInt(resolvedPriceStr);
+          if (submittedMillimes !== expectedMillimes) {
+            throw new AppError(
+              400,
+              "ERR-FAC-PRICE-LOCKED",
+              `Le prix unitaire HT de l'article ${article.code} est verrouillé en facturation (${resolvedPriceStr} TND)`
+            );
+          }
+        }
+      } else if (linkedBlLine) {
+        resolvedPriceStr = linkedBlLine.prix_unitaire_ht;
+        tarifSource = linkedBlLine.tarif_source;
+        tarifSourceId = linkedBlLine.tarif_source_id;
+        resolvedTvaId = linkedBlLine.tva_id;
+        resolvedRemisePct = linkedBlLine.taux_remise_pct;
 
         if (prixVerrouille && lineInput.prix_unitaire_ht !== undefined) {
           const submittedMillimes = tndStringToMillimesBigInt(lineInput.prix_unitaire_ht);
@@ -809,6 +863,7 @@ export class InvoicesService {
       preparedMeta.push({
         ordre: idx + 1,
         commande_ligne_id: lineInput.commande_ligne_id ?? null,
+        bl_ligne_id: lineInput.bl_ligne_id ?? null,
         article_id: article.id,
         code_article_snapshot: article.code,
         designation_snapshot_fr: article.designation_fr,
@@ -951,6 +1006,23 @@ export class InvoicesService {
   }
 
   async create(ctx: InvoiceActorContext, body: CreateInvoiceBody): Promise<InvoiceDto> {
+    if (this.repository.isBlRequiredForGoods && this.repository.findGoodsArticleIds) {
+      const blRequired = await this.repository.isBlRequiredForGoods(ctx.tenantId);
+      if (blRequired) {
+        const goodsIds = await this.repository.findGoodsArticleIds(
+          ctx.tenantId,
+          body.lignes.map((l) => l.article_id)
+        );
+        if (goodsIds.size > 0) {
+          throw new AppError(
+            400,
+            "ERR-FAC-BL-REQUIRED-FOR-GOODS",
+            "Le paramètre BL_OBLIGATOIRE_POUR_BIENS est activé : les biens matériels doivent faire l'objet d'un Bon de Livraison avant facturation"
+          );
+        }
+      }
+    }
+
     const customer = await this.repository.findCustomerById(ctx.tenantId, body.client_id);
     if (!customer) {
       throw new AppError(404, "NOT_FOUND", "Client introuvable");
@@ -1104,61 +1176,140 @@ export class InvoicesService {
     }
 
     const orderLinesById = new Map(order.lignes.map((l) => [l.id, l]));
-    const selectedInputs: InvoiceLineInput[] = [];
+    const uninvoicedBlLines = this.repository.findUninvoicedDeliveryNoteLinesForOrder
+      ? await this.repository.findUninvoicedDeliveryNoteLinesForOrder(ctx.tenantId, order.id)
+      : [];
 
-    if (body?.lignes && body.lignes.length > 0) {
-      for (const sel of body.lignes) {
-        const orderLine = orderLinesById.get(sel.commande_ligne_id);
-        if (!orderLine) {
-          throw new AppError(
-            404,
-            "NOT_FOUND",
-            `Ligne de commande introuvable (${sel.commande_ligne_id})`
-          );
-        }
-        const remainingMilli =
-          tndStringToMillimesBigInt(orderLine.qte_commandee) -
-          tndStringToMillimesBigInt(orderLine.qte_facturee) -
-          tndStringToMillimesBigInt(orderLine.qte_soldee);
-        const requestedMilli = tndStringToMillimesBigInt(sel.quantite);
-        if (requestedMilli <= 0n || requestedMilli > remainingMilli) {
-          throw new AppError(
-            400,
-            "ERR-CMD-OVER-INVOICING",
-            `La quantité facturée (${sel.quantite}) dépasse le reliquat facturable (${millimesBigIntToTndString(remainingMilli > 0n ? remainingMilli : 0n)}) pour l'article ${orderLine.code_article_snapshot}`
-          );
-        }
+    const effectiveMode: "DELIVERED_ONLY" | "ORDER_REMAINING" =
+      body?.mode ??
+      (uninvoicedBlLines.length > 0 && !(body?.lignes && body.lignes.length > 0)
+        ? "DELIVERED_ONLY"
+        : "ORDER_REMAINING");
+
+    const selectedInputs: InvoiceLineInput[] = [];
+    let linkedDeliveryNoteIds: string[] = [];
+    const blLineById = new Map<string, DeliveryNoteForInvoicingLine>();
+
+    if (effectiveMode === "DELIVERED_ONLY") {
+      if (uninvoicedBlLines.length === 0) {
+        throw new AppError(
+          400,
+          "ERR-CMD-OVER-INVOICING",
+          "Aucune quantité livrée sur Bon de Livraison en attente de facturation pour cette commande"
+        );
+      }
+
+      const blIdsSet = new Set<string>();
+      for (const blLine of uninvoicedBlLines) {
+        const remaining =
+          tndStringToMillimesBigInt(blLine.qte_livree) -
+          tndStringToMillimesBigInt(blLine.qte_facturee);
+        if (remaining <= 0n) continue;
+
+        blLineById.set(blLine.id, blLine);
+        blIdsSet.add(blLine.bon_livraison_id);
         selectedInputs.push({
-          commande_ligne_id: orderLine.id,
-          article_id: orderLine.article_id,
-          designation_complementaire:
-            sel.designation_complementaire ?? orderLine.designation_complementaire,
-          quantite: normalizeDecimal(sel.quantite, 3),
-          prix_unitaire_ht: orderLine.prix_unitaire_ht,
-          discount_type: orderLine.discount_type,
-          taux_remise_pct: Number(orderLine.taux_remise_pct),
-          remise_fixe_tnd: orderLine.remise_fixe_tnd,
-          tva_id: orderLine.tva_id
+          commande_ligne_id: blLine.commande_ligne_id,
+          bl_ligne_id: blLine.id,
+          article_id: blLine.article_id,
+          designation_complementaire: blLine.designation_complementaire,
+          quantite: millimesBigIntToTndString(remaining),
+          prix_unitaire_ht: blLine.prix_unitaire_ht,
+          discount_type: blLine.discount_type,
+          taux_remise_pct: Number(blLine.taux_remise_pct),
+          remise_fixe_tnd: blLine.remise_fixe_tnd,
+          tva_id: blLine.tva_id
         });
       }
+      linkedDeliveryNoteIds = Array.from(blIdsSet);
     } else {
-      for (const orderLine of order.lignes) {
-        const remainingMilli =
-          tndStringToMillimesBigInt(orderLine.qte_commandee) -
-          tndStringToMillimesBigInt(orderLine.qte_facturee) -
-          tndStringToMillimesBigInt(orderLine.qte_soldee);
-        if (remainingMilli > 0n) {
+      const uninvoicedBlQtyByLine = this.repository.getUninvoicedDeliveredQtyByOrderLine
+        ? await this.repository.getUninvoicedDeliveredQtyByOrderLine(ctx.tenantId, order.id)
+        : new Map<string, bigint>();
+
+      if (body?.lignes && body.lignes.length > 0) {
+        for (const sel of body.lignes) {
+          const orderLine = orderLinesById.get(sel.commande_ligne_id);
+          if (!orderLine) {
+            throw new AppError(
+              404,
+              "NOT_FOUND",
+              `Ligne de commande introuvable (${sel.commande_ligne_id})`
+            );
+          }
+          const totalRemainingMilli =
+            tndStringToMillimesBigInt(orderLine.qte_commandee) -
+            tndStringToMillimesBigInt(orderLine.qte_facturee) -
+            tndStringToMillimesBigInt(orderLine.qte_soldee);
+          const uninvoicedBlMilli = uninvoicedBlQtyByLine.get(orderLine.id) ?? 0n;
+          const directAvailableMilli = totalRemainingMilli - uninvoicedBlMilli;
+          const requestedMilli = tndStringToMillimesBigInt(sel.quantite);
+          if (requestedMilli <= 0n) {
+            throw new AppError(
+              400,
+              "ERR-CMD-OVER-INVOICING",
+              "La quantité facturée doit être strictement positive"
+            );
+          }
+          if (requestedMilli > totalRemainingMilli) {
+            throw new AppError(
+              400,
+              "ERR-CMD-OVER-INVOICING",
+              `La quantité facturée (${sel.quantite}) dépasse le reliquat facturable (${millimesBigIntToTndString(totalRemainingMilli > 0n ? totalRemainingMilli : 0n)}) pour l'article ${orderLine.code_article_snapshot}`
+            );
+          }
+          if (requestedMilli > directAvailableMilli) {
+            throw new AppError(
+              409,
+              "ERR-CMD-OVER-INVOICING-WITH-BL",
+              `Impossible de facturer directement ${sel.quantite} unités de ${orderLine.code_article_snapshot} : ${millimesBigIntToTndString(uninvoicedBlMilli)} unités sont déjà livrées sur des BL en attente de facturation (disponible hors BL : ${millimesBigIntToTndString(directAvailableMilli > 0n ? directAvailableMilli : 0n)})`
+            );
+          }
           selectedInputs.push({
             commande_ligne_id: orderLine.id,
             article_id: orderLine.article_id,
-            designation_complementaire: orderLine.designation_complementaire,
-            quantite: millimesBigIntToTndString(remainingMilli),
+            designation_complementaire:
+              sel.designation_complementaire ?? orderLine.designation_complementaire,
+            quantite: normalizeDecimal(sel.quantite, 3),
             prix_unitaire_ht: orderLine.prix_unitaire_ht,
             discount_type: orderLine.discount_type,
             taux_remise_pct: Number(orderLine.taux_remise_pct),
             remise_fixe_tnd: orderLine.remise_fixe_tnd,
             tva_id: orderLine.tva_id
           });
+        }
+      } else {
+        let blockedByExistingBl = false;
+        for (const orderLine of order.lignes) {
+          const totalRemainingMilli =
+            tndStringToMillimesBigInt(orderLine.qte_commandee) -
+            tndStringToMillimesBigInt(orderLine.qte_facturee) -
+            tndStringToMillimesBigInt(orderLine.qte_soldee);
+          const uninvoicedBlMilli = uninvoicedBlQtyByLine.get(orderLine.id) ?? 0n;
+          const directAvailableMilli = totalRemainingMilli - uninvoicedBlMilli;
+          if (totalRemainingMilli > 0n && directAvailableMilli <= 0n && uninvoicedBlMilli > 0n) {
+            blockedByExistingBl = true;
+          }
+          if (directAvailableMilli > 0n) {
+            selectedInputs.push({
+              commande_ligne_id: orderLine.id,
+              article_id: orderLine.article_id,
+              designation_complementaire: orderLine.designation_complementaire,
+              quantite: millimesBigIntToTndString(directAvailableMilli),
+              prix_unitaire_ht: orderLine.prix_unitaire_ht,
+              discount_type: orderLine.discount_type,
+              taux_remise_pct: Number(orderLine.taux_remise_pct),
+              remise_fixe_tnd: orderLine.remise_fixe_tnd,
+              tva_id: orderLine.tva_id
+            });
+          }
+        }
+        if (selectedInputs.length === 0 && blockedByExistingBl) {
+          throw new AppError(
+            409,
+            "ERR-CMD-OVER-INVOICING-WITH-BL",
+            "Le reliquat de cette commande est déjà livré sur des Bons de Livraison validés : veuillez facturer depuis les BL"
+          );
         }
       }
     }
@@ -1171,6 +1322,27 @@ export class InvoicesService {
       );
     }
 
+    if (
+      effectiveMode === "ORDER_REMAINING" &&
+      this.repository.isBlRequiredForGoods &&
+      this.repository.findGoodsArticleIds
+    ) {
+      const blRequired = await this.repository.isBlRequiredForGoods(ctx.tenantId);
+      if (blRequired) {
+        const goodsIds = await this.repository.findGoodsArticleIds(
+          ctx.tenantId,
+          selectedInputs.map((l) => l.article_id)
+        );
+        if (goodsIds.size > 0) {
+          throw new AppError(
+            400,
+            "ERR-FAC-BL-REQUIRED-FOR-GOODS",
+            "Le paramètre BL_OBLIGATOIRE_POUR_BIENS est activé : veuillez d'abord créer un Bon de Livraison pour les biens matériels"
+          );
+        }
+      }
+    }
+
     const dateFactureIso = body?.date_facture ?? getTodayIso();
     const fiscalParams = await this.repository.getTenantFiscalParams(ctx.tenantId);
     const tenantSnapshot = await this.repository.getTenantCompanySnapshot(ctx.tenantId);
@@ -1181,6 +1353,7 @@ export class InvoicesService {
       dateFactureIso,
       lignesInput: selectedInputs,
       order,
+      ...(blLineById.size > 0 ? { blLineById } : {}),
       fodecRateBps: fiscalParams.fodecRateBps,
       stampDutyMillimes: fiscalParams.stampDutyMillimes
     });
@@ -1255,6 +1428,7 @@ export class InvoicesService {
       tenant_snapshot_json: tenantSnapshot,
       notes: body?.notes ?? null,
       user_id: ctx.userId,
+      ...(linkedDeliveryNoteIds.length > 0 ? { deliveryNoteIds: linkedDeliveryNoteIds } : {}),
       lignes: linesWrite
     });
 
@@ -1269,6 +1443,253 @@ export class InvoicesService {
       payload: {
         invoice_id: created.id,
         customer_id: created.client_id,
+        ...(linkedDeliveryNoteIds.length > 0
+          ? { source_delivery_note_ids: linkedDeliveryNoteIds }
+          : {}),
+        total_ttc: created.net_a_payer_ttc
+      }
+    });
+
+    return toDto(created, getTodayIso());
+  }
+
+  async createFromDeliveryNotes(
+    ctx: InvoiceActorContext,
+    body: CreateInvoiceFromDeliveryNotesBody
+  ): Promise<InvoiceDto> {
+    if (!this.repository.findDeliveryNotesForInvoicing) {
+      throw new AppError(
+        501,
+        "ERR-NOT-IMPLEMENTED",
+        "La facturation depuis BL n'est pas configurée sur ce repository"
+      );
+    }
+
+    const uniqueIds = Array.from(new Set(body.deliveryNoteIds));
+    const bls = await this.repository.findDeliveryNotesForInvoicing(ctx.tenantId, uniqueIds);
+    if (bls.length !== uniqueIds.length) {
+      throw new AppError(
+        404,
+        "ERR-BL-NOT-FOUND",
+        "Un ou plusieurs bons de livraison sont introuvables dans ce tenant"
+      );
+    }
+
+    const clientIds = new Set(bls.map((b) => b.client_id));
+    if (clientIds.size > 1) {
+      throw new AppError(
+        400,
+        "ERR-FAC-BL-MIXED-CLIENTS",
+        "Tous les bons de livraison sélectionnés doivent appartenir au même client"
+      );
+    }
+
+    for (const bl of bls) {
+      if (bl.statut !== "VALIDE" && bl.statut !== "FACTURE_PARTIELLEMENT") {
+        throw new AppError(
+          400,
+          "ERR-FAC-BL-NOT-VALIDATED",
+          `Le bon de livraison ${bl.numero_bl} n'est pas facturable (statut actuel : ${bl.statut})`
+        );
+      }
+    }
+
+    const primaryBl = bls[0]!;
+    const customer = await this.repository.findCustomerById(ctx.tenantId, primaryBl.client_id);
+    if (!customer) {
+      throw new AppError(404, "NOT_FOUND", "Client introuvable");
+    }
+
+    const allBlLines = bls.flatMap((b) => b.lignes);
+    // Resolve unique order at LINE level (supports multi-order BLs where bl.commande_id is null)
+    const distinctLineOrderIds = new Set<string>();
+    let allBlLinesLinkedToOrder = allBlLines.length > 0;
+    for (const bl of bls) {
+      for (const line of bl.lignes) {
+        const ordId = line.commande_id ?? bl.commande_id;
+        if (ordId) {
+          distinctLineOrderIds.add(ordId);
+        } else {
+          allBlLinesLinkedToOrder = false;
+        }
+      }
+    }
+    const isSingleOrder = allBlLinesLinkedToOrder && distinctLineOrderIds.size === 1;
+    const singleOrderId = isSingleOrder ? Array.from(distinctLineOrderIds)[0]! : null;
+    const singleOrder = singleOrderId
+      ? await this.repository.findOrderForInvoicing(ctx.tenantId, singleOrderId)
+      : null;
+
+    // Default payment term: client's default payment term when BLs span multiple orders or direct lines
+    const paymentTermId =
+      body.modalitePaiementId ??
+      body.modalite_paiement_id ??
+      (isSingleOrder
+        ? (singleOrder?.modalite_paiement_id ?? customer.modalite_paiement_id)
+        : customer.modalite_paiement_id);
+
+    if (!paymentTermId) {
+      throw new AppError(
+        400,
+        "ERR-FAC-PAYMENT-TERM-REQUIRED",
+        "Veuillez spécifier une modalité de paiement pour cette facture"
+      );
+    }
+
+    const paymentTerm = await this.repository.findPaymentTermById(ctx.tenantId, paymentTermId);
+    if (!paymentTerm) {
+      throw new AppError(404, "NOT_FOUND", "Modalité de paiement introuvable");
+    }
+
+    const blLinesById = new Map(allBlLines.map((l) => [l.id, l]));
+    const selectedInputs: InvoiceLineInput[] = [];
+
+    if (body.lignes && body.lignes.length > 0) {
+      for (const sel of body.lignes) {
+        const blLine = blLinesById.get(sel.bl_ligne_id);
+        if (!blLine) {
+          throw new AppError(
+            400,
+            "ERR-BL-LINE-NOT-FOUND",
+            `Ligne de BL introuvable (${sel.bl_ligne_id})`
+          );
+        }
+        const remaining =
+          tndStringToMillimesBigInt(blLine.qte_livree) -
+          tndStringToMillimesBigInt(blLine.qte_facturee);
+        const requested = tndStringToMillimesBigInt(sel.quantite);
+        if (requested <= 0n || requested > remaining) {
+          throw new AppError(
+            400,
+            "ERR-CMD-OVER-INVOICING",
+            `La quantité facturée (${sel.quantite}) dépasse le reliquat facturable (${millimesBigIntToTndString(remaining > 0n ? remaining : 0n)}) sur le BL`
+          );
+        }
+        selectedInputs.push({
+          commande_ligne_id: blLine.commande_ligne_id,
+          bl_ligne_id: blLine.id,
+          article_id: blLine.article_id,
+          designation_complementaire:
+            sel.designation_complementaire ?? blLine.designation_complementaire,
+          quantite: normalizeDecimal(sel.quantite, 3),
+          prix_unitaire_ht: blLine.prix_unitaire_ht,
+          discount_type: blLine.discount_type,
+          taux_remise_pct: Number(blLine.taux_remise_pct),
+          remise_fixe_tnd: blLine.remise_fixe_tnd,
+          tva_id: blLine.tva_id
+        });
+      }
+    } else {
+      for (const blLine of allBlLines) {
+        const remaining =
+          tndStringToMillimesBigInt(blLine.qte_livree) -
+          tndStringToMillimesBigInt(blLine.qte_facturee);
+        if (remaining > 0n) {
+          selectedInputs.push({
+            commande_ligne_id: blLine.commande_ligne_id,
+            bl_ligne_id: blLine.id,
+            article_id: blLine.article_id,
+            designation_complementaire: blLine.designation_complementaire,
+            quantite: millimesBigIntToTndString(remaining),
+            prix_unitaire_ht: blLine.prix_unitaire_ht,
+            discount_type: blLine.discount_type,
+            taux_remise_pct: Number(blLine.taux_remise_pct),
+            remise_fixe_tnd: blLine.remise_fixe_tnd,
+            tva_id: blLine.tva_id
+          });
+        }
+      }
+    }
+
+    if (selectedInputs.length === 0) {
+      throw new AppError(
+        400,
+        "ERR-CMD-OVER-INVOICING",
+        "Aucun reliquat facturable restant sur les bons de livraison sélectionnés"
+      );
+    }
+
+    const dateFactureIso = body.dateFacture ?? body.date_facture ?? getTodayIso();
+    const fiscalParams = await this.repository.getTenantFiscalParams(ctx.tenantId);
+    const tenantSnapshot = await this.repository.getTenantCompanySnapshot(ctx.tenantId);
+
+    const { linesWrite, fiscal } = await this.computeLinesAndTotals({
+      ctx,
+      customer,
+      dateFactureIso,
+      lignesInput: selectedInputs,
+      order: singleOrder,
+      blLineById: blLinesById,
+      fodecRateBps: fiscalParams.fodecRateBps,
+      stampDutyMillimes: fiscalParams.stampDutyMillimes
+    });
+
+    const montantHt = millimesBigIntToTndString(BigInt(fiscal.totals.total_net_ht_millimes));
+    const montantTtc = millimesBigIntToTndString(BigInt(fiscal.totals.total_ttc_millimes));
+    const netAPayerMillimes = BigInt(fiscal.totals.total_ttc_millimes);
+    const netAPayerTtc = millimesBigIntToTndString(netAPayerMillimes);
+
+    const { lastDueDate } = buildPaymentSchedule(dateFactureIso, paymentTerm, netAPayerMillimes);
+    const dateFacture = parseIsoDate(dateFactureIso);
+
+    const created = await this.repository.create({
+      tenant_id: ctx.tenantId,
+      reference_facture: `BROUIL-FAC-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+      exercice_comptable: dateFacture.getUTCFullYear(),
+      commande_id: singleOrderId,
+      client_id: customer.id,
+      secteur_zone_id: primaryBl.secteur_zone_id,
+      modalite_paiement_id: paymentTerm.id,
+      formule_penalite_id:
+        body.formule_penalite_id !== undefined
+          ? body.formule_penalite_id
+          : (singleOrder?.formule_penalite_id ?? null),
+      date_facture: dateFacture,
+      date_echeance: lastDueDate,
+      nb_jours_retard_penalite: 0,
+      penalite_calculee_tnd: "0.000",
+      penalite_appliquee_tnd: "0.000",
+      penalite_surchargee: false,
+      penalite_motif_surcharge: null,
+      montant_brut_ht: millimesBigIntToTndString(BigInt(fiscal.totals.total_gross_ht_millimes)),
+      total_remise: millimesBigIntToTndString(BigInt(fiscal.totals.total_discount_millimes)),
+      montant_ht: montantHt,
+      montant_fodec: millimesBigIntToTndString(BigInt(fiscal.totals.total_fodec_millimes)),
+      total_base_tva: millimesBigIntToTndString(BigInt(fiscal.totals.total_vat_base_millimes)),
+      montant_tva: millimesBigIntToTndString(BigInt(fiscal.totals.total_vat_millimes)),
+      total_tva_suspendue: millimesBigIntToTndString(
+        BigInt(fiscal.totals.total_suspended_vat_millimes)
+      ),
+      timbre_fiscal_applique: fiscal.stamp_duty_applied,
+      timbre_fiscal: millimesBigIntToTndString(BigInt(fiscal.totals.stamp_duty_millimes)),
+      montant_ttc: montantTtc,
+      net_a_payer_ttc: netAPayerTtc,
+      vat_suspension_applied: fiscal.vat_suspension.applied,
+      vat_suspension_cert_snapshot: fiscal.vat_suspension.certificate_number,
+      vat_suspension_po_snapshot: fiscal.vat_suspension.purchase_order_ref,
+      montant_lettres_fr: amountToWordsTnd(netAPayerMillimes, "fr"),
+      montant_lettres_ar: amountToWordsTnd(netAPayerMillimes, "ar"),
+      ventilation_tva_json: fiscal.vat_breakdown,
+      client_snapshot_json: buildClientSnapshot(customer),
+      tenant_snapshot_json: tenantSnapshot,
+      notes: body.notes ?? null,
+      user_id: ctx.userId,
+      deliveryNoteIds: uniqueIds,
+      lignes: linesWrite
+    });
+
+    await this.eventPublisher.publish({
+      event_id: crypto.randomUUID(),
+      event_type: "commercial.invoice.created",
+      event_version: 1,
+      timestamp: new Date().toISOString(),
+      tenant_id: ctx.tenantId,
+      user_id: ctx.userId,
+      correlation_id: ctx.correlationId,
+      payload: {
+        invoice_id: created.id,
+        customer_id: created.client_id,
+        source_delivery_note_ids: uniqueIds,
         total_ttc: created.net_a_payer_ttc
       }
     });
@@ -1324,6 +1745,7 @@ export class InvoicesService {
       body.lignes ??
       existing.lignes.map((line) => ({
         commande_ligne_id: line.commande_ligne_id,
+        bl_ligne_id: line.bl_ligne_id ?? null,
         article_id: line.article_id,
         designation_complementaire: line.designation_complementaire,
         quantite: line.quantite,
@@ -1333,6 +1755,15 @@ export class InvoicesService {
         remise_fixe_tnd: line.remise_fixe_tnd,
         tva_id: line.tva_id
       }));
+
+    const updateLinkedBlIds = (existing.delivery_notes ?? []).map((d) => d.bon_livraison_id);
+    const updateLinkedBls =
+      updateLinkedBlIds.length > 0 && this.repository.findDeliveryNotesForInvoicing
+        ? await this.repository.findDeliveryNotesForInvoicing(ctx.tenantId, updateLinkedBlIds)
+        : [];
+    const updateBlLineById = new Map(
+      updateLinkedBls.flatMap((b) => b.lignes.map((l) => [l.id, l] as const))
+    );
 
     if (order) {
       const orderLinesById = new Map(order.lignes.map((l) => [l.id, l]));
@@ -1363,6 +1794,7 @@ export class InvoicesService {
       dateFactureIso,
       lignesInput,
       order,
+      ...(updateBlLineById.size > 0 ? { blLineById: updateBlLineById } : {}),
       fodecRateBps: fiscalParams.fodecRateBps,
       stampDutyMillimes: fiscalParams.stampDutyMillimes
     });
@@ -1503,34 +1935,149 @@ export class InvoicesService {
 
     const orderLineQuantities: Array<{ commande_ligne_id: string; quantite_milli: bigint }> = [];
     let invoicedOrderTtcMillimes = 0n;
+    const deliveryNoteLineQuantities: Array<{ bl_ligne_id: string; quantite_milli: bigint }> = [];
+    let invoicedDirectBlTtcMillimes = 0n;
+    const linkedBlIds = (existing.delivery_notes ?? []).map((d) => d.bon_livraison_id);
+    const linkedBls =
+      linkedBlIds.length > 0 && this.repository.findDeliveryNotesForInvoicing
+        ? await this.repository.findDeliveryNotesForInvoicing(ctx.tenantId, linkedBlIds)
+        : [];
+    const blLineById = new Map(
+      linkedBls.flatMap((b) =>
+        b.lignes.map((l) => [l.id, { bl: b, line: l }] as const)
+      )
+    );
 
-    if (order) {
-      const orderLinesById = new Map(order.lignes.map((l) => [l.id, l]));
+    if (linkedBls.length > 0) {
       for (const line of existing.lignes) {
-        if (line.commande_ligne_id) {
-          const orderLine = orderLinesById.get(line.commande_ligne_id);
-          if (orderLine) {
-            const qCmd = tndStringToMillimesBigInt(orderLine.qte_commandee);
-            const qFac = tndStringToMillimesBigInt(orderLine.qte_facturee);
-            const qSol = tndStringToMillimesBigInt(orderLine.qte_soldee);
-            const remaining = qCmd - qFac - qSol;
-            const qtyMilli = tndStringToMillimesBigInt(line.quantite);
-            if (qtyMilli > remaining) {
-              throw new AppError(
-                400,
-                "ERR-CMD-OVER-INVOICING",
-                `La quantité facturée dépasse le reliquat restant sur la commande ${order.numero_commande}`
-              );
-            }
-            orderLineQuantities.push({
-              commande_ligne_id: orderLine.id,
-              quantite_milli: qtyMilli
-            });
-            if (qCmd > 0n) {
-              const orderLineTtc = tndStringToMillimesBigInt(orderLine.montant_ttc);
-              invoicedOrderTtcMillimes += halfUpDivBigInt(orderLineTtc * qtyMilli, qCmd);
+        if (!line.bl_ligne_id) continue;
+        const entry = blLineById.get(line.bl_ligne_id);
+        if (!entry) continue;
+        const qLiv = tndStringToMillimesBigInt(entry.line.qte_livree);
+        const qFac = tndStringToMillimesBigInt(entry.line.qte_facturee);
+        const remainingBl = qLiv - qFac;
+        const qtyMilli = tndStringToMillimesBigInt(line.quantite);
+        if (qtyMilli > remainingBl) {
+          throw new AppError(
+            400,
+            "ERR-CMD-OVER-INVOICING",
+            `La quantité facturée dépasse le reliquat restant sur le BL ${entry.bl.numero_bl}`
+          );
+        }
+        deliveryNoteLineQuantities.push({
+          bl_ligne_id: entry.line.id,
+          quantite_milli: qtyMilli
+        });
+        // Only direct BL lines (no commande_ligne_id) were counted in direct BL encours
+        if (!entry.line.commande_ligne_id && qLiv > 0n) {
+          const blLineTtc = tndStringToMillimesBigInt(entry.line.montant_ttc);
+          invoicedDirectBlTtcMillimes += halfUpDivBigInt(blLineTtc * qtyMilli, qLiv);
+        }
+      }
+    }
+
+    const distinctOrderLineIds = Array.from(
+      new Set(
+        existing.lignes
+          .map((l) => l.commande_ligne_id)
+          .filter((oid): oid is string => Boolean(oid))
+      )
+    );
+
+    if (distinctOrderLineIds.length > 0) {
+      const orderLinesById = new Map<
+        string,
+        {
+          id: string;
+          numero_commande: string;
+          qte_commandee: string;
+          qte_facturee: string;
+          qte_soldee: string;
+          montant_ttc: string;
+        }
+      >();
+
+      if (order) {
+        for (const ol of order.lignes) {
+          orderLinesById.set(ol.id, {
+            id: ol.id,
+            numero_commande: order.numero_commande,
+            qte_commandee: ol.qte_commandee,
+            qte_facturee: ol.qte_facturee,
+            qte_soldee: ol.qte_soldee,
+            montant_ttc: ol.montant_ttc
+          });
+        }
+      }
+
+      const missingOrderLineIds = distinctOrderLineIds.filter((oid) => !orderLinesById.has(oid));
+      if (missingOrderLineIds.length > 0) {
+        if (this.repository.findOrderLinesByIds) {
+          const lookedUp = await this.repository.findOrderLinesByIds(
+            ctx.tenantId,
+            missingOrderLineIds
+          );
+          for (const ol of lookedUp) {
+            orderLinesById.set(ol.id, ol);
+          }
+        } else if (linkedBls.length > 0) {
+          const orderIds = Array.from(
+            new Set(
+              linkedBls
+                .flatMap((b) => [b.commande_id, ...b.lignes.map((l) => l.commande_id ?? null)])
+                .filter((oid): oid is string => Boolean(oid))
+            )
+          );
+          for (const oid of orderIds) {
+            const ord = await this.repository.findOrderForInvoicing(ctx.tenantId, oid);
+            if (ord) {
+              for (const ol of ord.lignes) {
+                orderLinesById.set(ol.id, {
+                  id: ol.id,
+                  numero_commande: ord.numero_commande,
+                  qte_commandee: ol.qte_commandee,
+                  qte_facturee: ol.qte_facturee,
+                  qte_soldee: ol.qte_soldee,
+                  montant_ttc: ol.montant_ttc
+                });
+              }
             }
           }
+        }
+      }
+
+      // Aggregate requested quantity per commande_ligne_id in case multiple BL lines point to the same order line
+      const qtyByOrderLineId = new Map<string, bigint>();
+      for (const line of existing.lignes) {
+        if (!line.commande_ligne_id) continue;
+        const qtyMilli = tndStringToMillimesBigInt(line.quantite);
+        qtyByOrderLineId.set(
+          line.commande_ligne_id,
+          (qtyByOrderLineId.get(line.commande_ligne_id) ?? 0n) + qtyMilli
+        );
+      }
+
+      for (const [orderLineId, totalQtyMilli] of qtyByOrderLineId.entries()) {
+        const orderLine = orderLinesById.get(orderLineId);
+        if (!orderLine) continue;
+        const qCmd = tndStringToMillimesBigInt(orderLine.qte_commandee);
+        const qFac = tndStringToMillimesBigInt(orderLine.qte_facturee);
+        const qSol = tndStringToMillimesBigInt(orderLine.qte_soldee);
+        const remaining = qCmd - qFac - qSol;
+        if (totalQtyMilli > remaining) {
+          throw new AppError(
+            400,
+            "ERR-CMD-OVER-INVOICING",
+            `La quantité facturée dépasse le reliquat restant sur la commande ${orderLine.numero_commande}`
+          );
+        }
+        orderLineQuantities.push({
+          commande_ligne_id: orderLine.id,
+          quantite_milli: totalQtyMilli
+        });
+        if (qCmd > 0n) {
+          const orderLineTtc = tndStringToMillimesBigInt(orderLine.montant_ttc);
+          invoicedOrderTtcMillimes += halfUpDivBigInt(orderLineTtc * totalQtyMilli, qCmd);
         }
       }
     }
@@ -1539,12 +2086,17 @@ export class InvoicesService {
     const fiscalParams = await this.repository.getTenantFiscalParams(ctx.tenantId);
     const tenantSnapshot = await this.repository.getTenantCompanySnapshot(ctx.tenantId);
 
+    const validateBlLineMap = new Map(
+      linkedBls.flatMap((b) => b.lignes.map((l) => [l.id, l] as const))
+    );
+
     const { linesWrite, fiscal } = await this.computeLinesAndTotals({
       ctx,
       customer,
       dateFactureIso,
       lignesInput: existing.lignes.map((l) => ({
         commande_ligne_id: l.commande_ligne_id,
+        bl_ligne_id: l.bl_ligne_id ?? null,
         article_id: l.article_id,
         designation_complementaire: l.designation_complementaire,
         quantite: l.quantite,
@@ -1555,6 +2107,7 @@ export class InvoicesService {
         tva_id: l.tva_id
       })),
       order,
+      ...(validateBlLineMap.size > 0 ? { blLineById: validateBlLineMap } : {}),
       fodecRateBps: fiscalParams.fodecRateBps,
       stampDutyMillimes: fiscalParams.stampDutyMillimes
     });
@@ -1604,7 +2157,9 @@ export class InvoicesService {
       lignes: linesWrite,
       echeancier: tranches,
       orderLineQuantities,
-      invoicedOrderTtcMillimes
+      invoicedOrderTtcMillimes,
+      deliveryNoteLineQuantities,
+      invoicedDirectBlTtcMillimes
     });
 
     await this.eventPublisher.publish({
@@ -1619,6 +2174,7 @@ export class InvoicesService {
         invoice_id: validated.id,
         invoice_number: validated.reference_facture,
         customer_id: validated.client_id,
+        ...(linkedBlIds.length > 0 ? { source_delivery_note_ids: linkedBlIds } : {}),
         total_ht: validated.montant_ht,
         total_fodec: validated.montant_fodec,
         total_tva: validated.montant_tva,
@@ -1628,6 +2184,34 @@ export class InvoicesService {
         validated_at: validatedAt.toISOString()
       }
     });
+
+    if (linkedBls.length > 0 && this.repository.findDeliveryNotesForInvoicing) {
+      const refreshedBls = await this.repository.findDeliveryNotesForInvoicing(
+        ctx.tenantId,
+        linkedBlIds
+      );
+      for (const bl of refreshedBls) {
+        if (bl.statut === "FACTURE" || bl.statut === "FACTURE_PARTIELLEMENT") {
+          await this.eventPublisher.publish({
+            event_id: crypto.randomUUID(),
+            event_type: "commercial.delivery_note.invoiced",
+            event_version: 1,
+            timestamp: validatedAt.toISOString(),
+            tenant_id: ctx.tenantId,
+            user_id: ctx.userId,
+            correlation_id: ctx.correlationId,
+            payload: {
+              delivery_note_id: bl.id,
+              numero_bl: bl.numero_bl,
+              invoice_id: validated.id,
+              invoice_number: validated.reference_facture,
+              customer_id: validated.client_id,
+              new_status: bl.statut
+            }
+          });
+        }
+      }
+    }
 
     return toDto(validated, getTodayIso());
   }
@@ -1680,23 +2264,74 @@ export class InvoicesService {
     const orderLineQuantities: Array<{ commande_ligne_id: string; quantite_milli: bigint }> = [];
     let invoicedOrderTtcMillimes = 0n;
 
-    if (order) {
-      const orderLinesById = new Map(order.lignes.map((l) => [l.id, l]));
+    const cancelOrderLineIds = Array.from(
+      new Set(
+        existing.lignes
+          .map((l) => l.commande_ligne_id)
+          .filter((oid): oid is string => Boolean(oid))
+      )
+    );
+    if (cancelOrderLineIds.length > 0) {
+      const orderLinesById = new Map<
+        string,
+        { id: string; qte_commandee: string; montant_ttc: string }
+      >();
+      if (order) {
+        for (const ol of order.lignes) {
+          orderLinesById.set(ol.id, ol);
+        }
+      }
+      const missingCancelIds = cancelOrderLineIds.filter((oid) => !orderLinesById.has(oid));
+      if (missingCancelIds.length > 0 && this.repository.findOrderLinesByIds) {
+        const lookedUp = await this.repository.findOrderLinesByIds(
+          ctx.tenantId,
+          missingCancelIds
+        );
+        for (const ol of lookedUp) {
+          orderLinesById.set(ol.id, ol);
+        }
+      }
       for (const line of existing.lignes) {
-        if (line.commande_ligne_id) {
-          const orderLine = orderLinesById.get(line.commande_ligne_id);
-          if (orderLine) {
-            const qCmd = tndStringToMillimesBigInt(orderLine.qte_commandee);
-            const qtyMilli = tndStringToMillimesBigInt(line.quantite);
-            orderLineQuantities.push({
-              commande_ligne_id: orderLine.id,
-              quantite_milli: qtyMilli
-            });
-            if (qCmd > 0n) {
-              const orderLineTtc = tndStringToMillimesBigInt(orderLine.montant_ttc);
-              invoicedOrderTtcMillimes += halfUpDivBigInt(orderLineTtc * qtyMilli, qCmd);
-            }
-          }
+        if (!line.commande_ligne_id) continue;
+        const orderLine = orderLinesById.get(line.commande_ligne_id);
+        if (!orderLine) continue;
+        const qCmd = tndStringToMillimesBigInt(orderLine.qte_commandee);
+        const qtyMilli = tndStringToMillimesBigInt(line.quantite);
+        orderLineQuantities.push({
+          commande_ligne_id: orderLine.id,
+          quantite_milli: qtyMilli
+        });
+        if (qCmd > 0n) {
+          const orderLineTtc = tndStringToMillimesBigInt(orderLine.montant_ttc);
+          invoicedOrderTtcMillimes += halfUpDivBigInt(orderLineTtc * qtyMilli, qCmd);
+        }
+      }
+    }
+
+    const deliveryNoteLineQuantities: Array<{ bl_ligne_id: string; quantite_milli: bigint }> = [];
+    let invoicedDirectBlTtcMillimes = 0n;
+    const cancelLinkedBlIds = (existing.delivery_notes ?? []).map((d) => d.bon_livraison_id);
+    if (cancelLinkedBlIds.length > 0 && this.repository.findDeliveryNotesForInvoicing) {
+      const cancelLinkedBls = await this.repository.findDeliveryNotesForInvoicing(
+        ctx.tenantId,
+        cancelLinkedBlIds
+      );
+      const blLineMap = new Map(
+        cancelLinkedBls.flatMap((b) => b.lignes.map((l) => [l.id, { bl: b, line: l }] as const))
+      );
+      for (const line of existing.lignes) {
+        if (!line.bl_ligne_id) continue;
+        const entry = blLineMap.get(line.bl_ligne_id);
+        if (!entry) continue;
+        const qtyMilli = tndStringToMillimesBigInt(line.quantite);
+        deliveryNoteLineQuantities.push({
+          bl_ligne_id: entry.line.id,
+          quantite_milli: qtyMilli
+        });
+        const qLiv = tndStringToMillimesBigInt(entry.line.qte_livree);
+        if (!entry.line.commande_ligne_id && qLiv > 0n) {
+          const blLineTtc = tndStringToMillimesBigInt(entry.line.montant_ttc);
+          invoicedDirectBlTtcMillimes += halfUpDivBigInt(blLineTtc * qtyMilli, qLiv);
         }
       }
     }
@@ -1708,7 +2343,9 @@ export class InvoicesService {
       motif: body.motif_annulation_validation,
       net_a_payer_millimes: netAPayerMillimes,
       orderLineQuantities,
-      invoicedOrderTtcMillimes
+      invoicedOrderTtcMillimes,
+      deliveryNoteLineQuantities,
+      invoicedDirectBlTtcMillimes
     });
 
     await this.eventPublisher.publish({

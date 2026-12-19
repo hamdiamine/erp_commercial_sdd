@@ -5,6 +5,7 @@ import type { InvoicesController } from "./invoices.controller.js";
 import {
   cancelValidationBodySchema,
   createInvoiceBodySchema,
+  createInvoiceFromDeliveryNotesBodySchema,
   createInvoiceFromOrderBodySchema,
   fromOrderParamsSchema,
   invoiceIdParamsSchema,
@@ -66,6 +67,17 @@ export function registerInvoicesRoutes(
       ]
     },
     controller.createFromOrder
+  );
+
+  app.post(
+    "/api/sales/invoices/from-delivery-notes",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({ body: createInvoiceFromDeliveryNotesBodySchema })
+      ]
+    },
+    controller.createFromDeliveryNotes
   );
 
   app.get(

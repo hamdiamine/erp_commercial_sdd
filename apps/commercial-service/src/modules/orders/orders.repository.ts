@@ -1,11 +1,14 @@
 import crypto from "node:crypto";
 import type {
+  DeliveryNoteStatus,
   LineDiscountType,
   OrderStatus,
   Prisma,
   PrismaClient,
+  QuoteStatus,
   TariffSource
 } from "../../generated/prisma/index.js";
+import { AppError } from "../../lib/errors.js";
 import type {
   QuoteCustomerSummaryRecord,
   QuoteRecord,
@@ -25,6 +28,7 @@ export interface OrderLineRecord {
   id: string;
   tenant_id: string;
   commande_id: string;
+  devis_ligne_id: string | null;
   ordre: number;
   article_id: string;
   code_article_snapshot: string;
@@ -61,6 +65,7 @@ export interface OrderRecord {
   id: string;
   tenant_id: string;
   numero_commande: string;
+  reference_bc_client: string | null;
   devis_id: string | null;
   client_id: string;
   secteur_zone_id: string;
@@ -121,10 +126,21 @@ export interface OrderRecord {
     libelle_ar: string | null;
   } | null;
   lignes: OrderLineRecord[];
+  billing_summary?: {
+    delivered_pct: number;
+    uninvoiced_delivery_notes: Array<{
+      id: string;
+      numero_bl: string;
+      date_livraison: Date;
+    }>;
+    has_uninvoiced_delivered_lines: boolean;
+    has_direct_remaining_lines: boolean;
+  };
 }
 
 export interface OrderLineWriteData {
   ordre: number;
+  devis_ligne_id?: string | null;
   article_id: string;
   code_article_snapshot: string;
   designation_snapshot_fr: string;
@@ -157,6 +173,7 @@ export interface CreateOrderWriteData {
   tenant_id: string;
   exercice: number;
   devis_id: string | null;
+  reference_bc_client: string | null;
   client_id: string;
   secteur_zone_id: string;
   date_commande: Date;
@@ -183,6 +200,7 @@ export interface CreateOrderWriteData {
 }
 
 export interface UpdateOrderWriteData {
+  reference_bc_client: string | null;
   date_livraison_prevue: Date;
   modalite_paiement_id: string;
   formule_penalite_id: string | null;
@@ -348,9 +366,29 @@ const ORDER_INCLUDE = {
     }
   },
   lignes: {
-    orderBy: { ordre: "asc" as const }
+    orderBy: { ordre: "asc" as const },
+    include: {
+      delivery_note_lines: {
+        where: {
+          bon_livraison: {
+            statut: { in: ["VALIDE", "FACTURE_PARTIELLEMENT"] as DeliveryNoteStatus[] }
+          }
+        },
+        select: {
+          qte_livree: true,
+          qte_facturee: true,
+          bon_livraison: {
+            select: {
+              id: true,
+              numero_bl: true,
+              date_livraison: true
+            }
+          }
+        }
+      }
+    }
   }
-} as const;
+} satisfies Prisma.SalesOrderInclude;
 
 type PrismaOrderWithRelations = Prisma.SalesOrderGetPayload<{
   include: typeof ORDER_INCLUDE;
@@ -382,10 +420,56 @@ function sumMillimesStrings(values: readonly string[]): string {
 }
 
 function mapOrderRecord(row: PrismaOrderWithRelations): OrderRecord {
+  let totalCmdMilli = 0n;
+  let totalLivMilli = 0n;
+  let hasDirectRemaining = false;
+  const uninvoicedBlsMap = new Map<
+    string,
+    { id: string; numero_bl: string; date_livraison: Date }
+  >();
+
+  for (const l of row.lignes) {
+    const cmdM = tndStringToMillimesBigInt(l.qte_commandee.toFixed(3));
+    const livM = tndStringToMillimesBigInt(l.qte_livree.toFixed(3));
+    const facM = tndStringToMillimesBigInt(l.qte_facturee.toFixed(3));
+    const solM = tndStringToMillimesBigInt(l.qte_soldee.toFixed(3));
+    totalCmdMilli += cmdM;
+    totalLivMilli += livM;
+
+    let uninvoicedBlQtyForLine = 0n;
+    for (const blLine of l.delivery_note_lines) {
+      const blLiv = tndStringToMillimesBigInt(blLine.qte_livree.toFixed(3));
+      const blFac = tndStringToMillimesBigInt(blLine.qte_facturee.toFixed(3));
+      const rem = blLiv > blFac ? blLiv - blFac : 0n;
+      if (rem > 0n) {
+        uninvoicedBlQtyForLine += rem;
+        if (!uninvoicedBlsMap.has(blLine.bon_livraison.id)) {
+          uninvoicedBlsMap.set(blLine.bon_livraison.id, {
+            id: blLine.bon_livraison.id,
+            numero_bl: blLine.bon_livraison.numero_bl,
+            date_livraison: blLine.bon_livraison.date_livraison
+          });
+        }
+      }
+    }
+
+    const directRem = cmdM - solM - facM - uninvoicedBlQtyForLine;
+    if (directRem > 0n) {
+      hasDirectRemaining = true;
+    }
+  }
+
+  const deliveredPct =
+    totalCmdMilli > 0n
+      ? Math.min(100, Number((totalLivMilli * 100n) / totalCmdMilli))
+      : 0;
+  const uninvoicedBls = Array.from(uninvoicedBlsMap.values());
+
   return {
     id: row.id,
     tenant_id: row.tenant_id,
     numero_commande: row.numero_commande,
+    reference_bc_client: row.reference_bc_client,
     devis_id: row.devis_id,
     client_id: row.client_id,
     secteur_zone_id: row.secteur_zone_id,
@@ -467,6 +551,7 @@ function mapOrderRecord(row: PrismaOrderWithRelations): OrderRecord {
       id: l.id,
       tenant_id: l.tenant_id,
       commande_id: l.commande_id,
+      devis_ligne_id: l.devis_ligne_id,
       ordre: l.ordre,
       article_id: l.article_id,
       code_article_snapshot: l.code_article_snapshot,
@@ -497,7 +582,13 @@ function mapOrderRecord(row: PrismaOrderWithRelations): OrderRecord {
       base_tva: l.base_tva.toFixed(3),
       montant_tva: l.montant_tva.toFixed(3),
       montant_ttc: l.montant_ttc.toFixed(3)
-    }))
+    })),
+    billing_summary: {
+      delivered_pct: deliveredPct,
+      uninvoiced_delivery_notes: uninvoicedBls,
+      has_uninvoiced_delivered_lines: uninvoicedBls.length > 0,
+      has_direct_remaining_lines: hasDirectRemaining
+    }
   };
 }
 
@@ -526,6 +617,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
         ? {
             OR: [
               { numero_commande: { contains: filters.search.trim(), mode: "insensitive" } },
+              { reference_bc_client: { contains: filters.search.trim(), mode: "insensitive" } },
               {
                 client: {
                   OR: [
@@ -648,6 +740,10 @@ export class PrismaOrdersRepository implements OrdersRepository {
       commentaire_rejet: row.commentaire_rejet,
       validated_by: row.validated_by,
       validated_at: row.validated_at,
+      expiration_debloquee: row.expiration_debloquee,
+      debloque_expiration_par: row.debloque_expiration_par,
+      debloque_expiration_at: row.debloque_expiration_at,
+      motif_deblocage_expiration: row.motif_deblocage_expiration,
       notes: row.notes,
       total_brut_ht: row.total_brut_ht.toFixed(3),
       total_remise: row.total_remise.toFixed(3),
@@ -676,6 +772,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
         designation_complementaire: l.designation_complementaire,
         unite_code_snapshot: l.unite_code_snapshot,
         quantite: l.quantite.toFixed(3),
+        qte_commandee: l.qte_commandee.toFixed(3),
         prix_unitaire_ht: l.prix_unitaire_ht.toFixed(3),
         tarif_source: l.tarif_source,
         tarif_source_id: l.tarif_source_id,
@@ -921,12 +1018,73 @@ export class PrismaOrdersRepository implements OrdersRepository {
 
       const numeroCommande = `CMD-${String(data.exercice)}-${String(nextSeq).padStart(5, "0")}`;
 
-      // 3. If converted from a quote, mark quote CONVERTI atomically
+      // 3. If converted from a quote, lock quote & lines, verify remaining quantities, increment qte_commandee and update quote status atomically
       if (data.devis_id) {
+        await tx.$queryRaw<Array<{ id: string }>>`
+          SELECT "id"
+          FROM "com_devis"
+          WHERE "id" = ${data.devis_id}::uuid AND "tenant_id" = ${data.tenant_id}::uuid
+          FOR UPDATE
+        `;
+
+        const quoteLines = await tx.salesQuoteLine.findMany({
+          where: { tenant_id: data.tenant_id, devis_id: data.devis_id },
+          select: { id: true, quantite: true, qte_commandee: true }
+        });
+
+        const quoteLineMap = new Map(
+          quoteLines.map((ql) => [
+            ql.id,
+            {
+              quantite: tndStringToMillimesBigInt(ql.quantite.toFixed(3)),
+              qte_commandee: tndStringToMillimesBigInt(ql.qte_commandee.toFixed(3))
+            }
+          ])
+        );
+
+        const increments = new Map<string, bigint>();
+        for (const ol of data.lignes) {
+          if (!ol.devis_ligne_id) continue;
+          const ql = quoteLineMap.get(ol.devis_ligne_id);
+          if (!ql) {
+            throw new AppError(400, "VALIDATION_ERROR", "Ligne de devis introuvable");
+          }
+          const addQty = tndStringToMillimesBigInt(ol.qte_commandee);
+          const nextOrdered = ql.qte_commandee + (increments.get(ol.devis_ligne_id) ?? 0n) + addQty;
+          if (nextOrdered > ql.quantite) {
+            throw new AppError(
+              400,
+              "ERR-CMD-EXCEEDS-QUOTE",
+              "La quantité commandée dépasse le reliquat disponible sur le devis"
+            );
+          }
+          increments.set(ol.devis_ligne_id, (increments.get(ol.devis_ligne_id) ?? 0n) + addQty);
+        }
+
+        for (const [quoteLineId, addQty] of increments.entries()) {
+          const ql = quoteLineMap.get(quoteLineId)!;
+          const nextOrdered = ql.qte_commandee + addQty;
+          ql.qte_commandee = nextOrdered;
+          await tx.salesQuoteLine.update({
+            where: { id: quoteLineId },
+            data: { qte_commandee: millimesBigIntToTndString(nextOrdered) }
+          });
+        }
+
+        const allFullyOrdered =
+          quoteLines.length > 0 &&
+          quoteLines.every((ql) => {
+            const state = quoteLineMap.get(ql.id)!;
+            return state.qte_commandee >= state.quantite;
+          });
+        const nextQuoteStatus: QuoteStatus = allFullyOrdered
+          ? "CONVERTI"
+          : "CONVERTI_PARTIELLEMENT";
+
         await tx.salesQuote.update({
           where: { id: data.devis_id, tenant_id: data.tenant_id },
           data: {
-            statut: "CONVERTI",
+            statut: nextQuoteStatus,
             updated_by: data.updated_by,
             version_lock: { increment: 1 }
           }
@@ -938,6 +1096,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
         data: {
           tenant_id: data.tenant_id,
           numero_commande: numeroCommande,
+          reference_bc_client: data.reference_bc_client,
           devis_id: data.devis_id,
           client_id: data.client_id,
           secteur_zone_id: data.secteur_zone_id,
@@ -966,6 +1125,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
           lignes: {
             create: data.lignes.map((l) => ({
               tenant_id: data.tenant_id,
+              devis_ligne_id: l.devis_ligne_id ?? null,
               ordre: l.ordre,
               article_id: l.article_id,
               code_article_snapshot: l.code_article_snapshot,
@@ -1055,6 +1215,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
       const updated = await tx.salesOrder.update({
         where: { id },
         data: {
+          reference_bc_client: data.reference_bc_client,
           date_livraison_prevue: data.date_livraison_prevue,
           modalite_paiement_id: data.modalite_paiement_id,
           formule_penalite_id: data.formule_penalite_id,
@@ -1079,6 +1240,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
           lignes: {
             create: data.lignes.map((l) => ({
               tenant_id: tenantId,
+              devis_ligne_id: l.devis_ligne_id ?? null,
               ordre: l.ordre,
               article_id: l.article_id,
               code_article_snapshot: l.code_article_snapshot,
@@ -1257,11 +1419,21 @@ export class PrismaOrdersRepository implements OrdersRepository {
     releasedTtcMillimes: bigint;
   }): Promise<OrderRecord> {
     return this.prisma.$transaction(async (tx) => {
+      const orderRow = await tx.salesOrder.findFirst({
+        where: { tenant_id: params.tenantId, id: params.orderId },
+        select: {
+          client_id: true,
+          devis_id: true,
+          lignes: {
+            select: {
+              devis_ligne_id: true,
+              qte_commandee: true
+            }
+          }
+        }
+      });
+
       if (params.decision === "VALIDER" && params.releasedTtcMillimes > 0n) {
-        const orderRow = await tx.salesOrder.findFirst({
-          where: { tenant_id: params.tenantId, id: params.orderId },
-          select: { client_id: true }
-        });
         const clientId = orderRow!.client_id;
 
         const lockedClients = await tx.$queryRaw<Array<{ encours_consomme_tnd: string }>>`
@@ -1278,6 +1450,75 @@ export class PrismaOrdersRepository implements OrdersRepository {
           where: { id: clientId },
           data: { encours_consomme_tnd: millimesBigIntToTndString(nextConsomme) }
         });
+      }
+
+      if (params.decision === "VALIDER" && orderRow?.devis_id) {
+        await tx.$queryRaw<Array<{ id: string }>>`
+          SELECT "id"
+          FROM "com_devis"
+          WHERE "id" = ${orderRow.devis_id}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+          FOR UPDATE
+        `;
+
+        const quote = await tx.salesQuote.findFirst({
+          where: { tenant_id: params.tenantId, id: orderRow.devis_id },
+          select: {
+            id: true,
+            date_expiration: true,
+            expiration_debloquee: true,
+            lignes: {
+              select: { id: true, quantite: true, qte_commandee: true }
+            }
+          }
+        });
+
+        if (quote) {
+          const decrements = new Map<string, bigint>();
+          for (const ol of orderRow.lignes) {
+            if (!ol.devis_ligne_id) continue;
+            const qty = tndStringToMillimesBigInt(ol.qte_commandee.toFixed(3));
+            decrements.set(ol.devis_ligne_id, (decrements.get(ol.devis_ligne_id) ?? 0n) + qty);
+          }
+
+          let anyOrdered = false;
+          let allFullyOrdered = quote.lignes.length > 0;
+          for (const ql of quote.lignes) {
+            const current = tndStringToMillimesBigInt(ql.qte_commandee.toFixed(3));
+            const dec = decrements.get(ql.id) ?? 0n;
+            const next = current > dec ? current - dec : 0n;
+            if (dec > 0n) {
+              await tx.salesQuoteLine.update({
+                where: { id: ql.id },
+                data: { qte_commandee: millimesBigIntToTndString(next) }
+              });
+            }
+            if (next > 0n) anyOrdered = true;
+            if (next < tndStringToMillimesBigInt(ql.quantite.toFixed(3))) {
+              allFullyOrdered = false;
+            }
+          }
+
+          const todayIso = new Date().toISOString().slice(0, 10);
+          const quoteExpIso = quote.date_expiration.toISOString().slice(0, 10);
+          let nextQuoteStatus: QuoteStatus;
+          if (!anyOrdered) {
+            nextQuoteStatus =
+              quoteExpIso < todayIso && !quote.expiration_debloquee ? "EXPIRE" : "VALIDE";
+          } else if (allFullyOrdered) {
+            nextQuoteStatus = "CONVERTI";
+          } else {
+            nextQuoteStatus = "CONVERTI_PARTIELLEMENT";
+          }
+
+          await tx.salesQuote.update({
+            where: { id: quote.id, tenant_id: params.tenantId },
+            data: {
+              statut: nextQuoteStatus,
+              updated_by: params.validatedBy,
+              version_lock: { increment: 1 }
+            }
+          });
+        }
       }
 
       const updated = await tx.salesOrder.update({

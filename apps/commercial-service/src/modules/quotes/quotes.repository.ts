@@ -3,6 +3,7 @@ import type {
   CustomerStatus,
   CustomerType,
   LineDiscountType,
+  OrderStatus,
   Prisma,
   PrismaClient,
   QuoteStatus,
@@ -56,6 +57,7 @@ export interface QuoteLineRecord {
   designation_complementaire: string | null;
   unite_code_snapshot: string;
   quantite: string;
+  qte_commandee: string;
   prix_unitaire_ht: string;
   tarif_source: TariffSource;
   tarif_source_id: string | null;
@@ -75,6 +77,15 @@ export interface QuoteLineRecord {
   base_tva: string;
   montant_tva: string;
   montant_ttc: string;
+}
+
+export interface QuoteConvertedOrderSummaryRecord {
+  id: string;
+  numero_commande: string;
+  reference_bc_client: string | null;
+  date_commande: Date;
+  statut: OrderStatus;
+  total_ttc: string;
 }
 
 export interface QuoteRecord {
@@ -99,6 +110,10 @@ export interface QuoteRecord {
   commentaire_rejet: string | null;
   validated_by: string | null;
   validated_at: Date | null;
+  expiration_debloquee: boolean;
+  debloque_expiration_par: string | null;
+  debloque_expiration_at: Date | null;
+  motif_deblocage_expiration: string | null;
   notes: string | null;
   total_brut_ht: string;
   total_remise: string;
@@ -134,6 +149,7 @@ export interface QuoteRecord {
     intitule: string;
   } | null;
   lignes: QuoteLineRecord[];
+  converted_orders?: QuoteConvertedOrderSummaryRecord[];
 }
 
 export interface QuoteVersionSummaryRecord {
@@ -248,6 +264,7 @@ export interface QuoteKpisRecord {
   valides_count: number;
   rejetes_count: number;
   expires_count: number;
+  convertis_partiellement_count: number;
   convertis_count: number;
   montant_en_cours_tnd: string;
   montant_valide_mois_tnd: string;
@@ -326,6 +343,13 @@ export interface QuotesRepository {
     commentaire: string | null,
     updatedBy: string
   ): Promise<QuoteRecord>;
+  unlockExpired(params: {
+    tenantId: string;
+    quoteId: string;
+    userId: string;
+    unlockedAt: Date;
+    motif: string;
+  }): Promise<QuoteRecord>;
 }
 
 const QUOTE_INCLUDE = {
@@ -370,6 +394,17 @@ const QUOTE_INCLUDE = {
   },
   lignes: {
     orderBy: { ordre: "asc" as const }
+  },
+  converted_orders: {
+    select: {
+      id: true,
+      numero_commande: true,
+      reference_bc_client: true,
+      date_commande: true,
+      statut: true,
+      total_ttc: true
+    },
+    orderBy: { created_at: "asc" as const }
   }
 } as const;
 
@@ -401,6 +436,10 @@ function mapQuoteRecord(row: PrismaQuoteWithRelations): QuoteRecord {
     commentaire_rejet: row.commentaire_rejet,
     validated_by: row.validated_by,
     validated_at: row.validated_at,
+    expiration_debloquee: row.expiration_debloquee,
+    debloque_expiration_par: row.debloque_expiration_par,
+    debloque_expiration_at: row.debloque_expiration_at,
+    motif_deblocage_expiration: row.motif_deblocage_expiration,
     notes: row.notes,
     total_brut_ht: row.total_brut_ht.toFixed(3),
     total_remise: row.total_remise.toFixed(3),
@@ -468,6 +507,7 @@ function mapQuoteRecord(row: PrismaQuoteWithRelations): QuoteRecord {
       designation_complementaire: l.designation_complementaire,
       unite_code_snapshot: l.unite_code_snapshot,
       quantite: l.quantite.toFixed(3),
+      qte_commandee: l.qte_commandee.toFixed(3),
       prix_unitaire_ht: l.prix_unitaire_ht.toFixed(3),
       tarif_source: l.tarif_source,
       tarif_source_id: l.tarif_source_id,
@@ -487,6 +527,14 @@ function mapQuoteRecord(row: PrismaQuoteWithRelations): QuoteRecord {
       base_tva: l.base_tva.toFixed(3),
       montant_tva: l.montant_tva.toFixed(3),
       montant_ttc: l.montant_ttc.toFixed(3)
+    })),
+    converted_orders: row.converted_orders.map((o) => ({
+      id: o.id,
+      numero_commande: o.numero_commande,
+      reference_bc_client: o.reference_bc_client,
+      date_commande: o.date_commande,
+      statut: o.statut,
+      total_ttc: o.total_ttc.toFixed(3)
     }))
   };
 }
@@ -513,6 +561,7 @@ export class PrismaQuotesRepository implements QuotesRepository {
       where: {
         tenant_id: tenantId,
         statut: "VALIDE",
+        expiration_debloquee: false,
         date_expiration: { lt: todayUtc }
       },
       select: {
@@ -528,7 +577,8 @@ export class PrismaQuotesRepository implements QuotesRepository {
       where: {
         tenant_id: tenantId,
         id: { in: outdated.map((q) => q.id) },
-        statut: "VALIDE"
+        statut: "VALIDE",
+        expiration_debloquee: false
       },
       data: {
         statut: "EXPIRE"
@@ -602,6 +652,7 @@ export class PrismaQuotesRepository implements QuotesRepository {
     let validesCount = 0;
     let rejetesCount = 0;
     let expiresCount = 0;
+    let convertisPartiellementCount = 0;
     let convertisCount = 0;
     const enCoursAmounts: string[] = [];
     const valideMonthAmounts: string[] = [];
@@ -623,6 +674,11 @@ export class PrismaQuotesRepository implements QuotesRepository {
         rejetesCount += 1;
       } else if (q.statut === "EXPIRE") {
         expiresCount += 1;
+      } else if (q.statut === "CONVERTI_PARTIELLEMENT") {
+        convertisPartiellementCount += 1;
+        if ((q.validated_at && q.validated_at >= monthStart) || q.date_devis >= monthStart) {
+          valideMonthAmounts.push(ttc);
+        }
       } else if (q.statut === "CONVERTI") {
         convertisCount += 1;
         if ((q.validated_at && q.validated_at >= monthStart) || q.date_devis >= monthStart) {
@@ -631,9 +687,10 @@ export class PrismaQuotesRepository implements QuotesRepository {
       }
     }
 
-    const decidedCount = validesCount + convertisCount + expiresCount;
+    const totalConverted = convertisCount + convertisPartiellementCount;
+    const decidedCount = validesCount + totalConverted + expiresCount;
     const conversionPct =
-      decidedCount > 0 ? ((convertisCount / decidedCount) * 100).toFixed(1) : "0.0";
+      decidedCount > 0 ? ((totalConverted / decidedCount) * 100).toFixed(1) : "0.0";
 
     return {
       rows: rows.map(mapQuoteRecord),
@@ -645,6 +702,7 @@ export class PrismaQuotesRepository implements QuotesRepository {
         valides_count: validesCount,
         rejetes_count: rejetesCount,
         expires_count: expiresCount,
+        convertis_partiellement_count: convertisPartiellementCount,
         convertis_count: convertisCount,
         montant_en_cours_tnd: sumMillimesStrings(enCoursAmounts),
         montant_valide_mois_tnd: sumMillimesStrings(valideMonthAmounts),
@@ -1159,6 +1217,28 @@ export class PrismaQuotesRepository implements QuotesRepository {
         motif_rejet_id: motifRejetId,
         commentaire_rejet: commentaire,
         updated_by: updatedBy,
+        version_lock: { increment: 1 }
+      },
+      include: QUOTE_INCLUDE
+    });
+    return mapQuoteRecord(updated);
+  }
+
+  async unlockExpired(params: {
+    tenantId: string;
+    quoteId: string;
+    userId: string;
+    unlockedAt: Date;
+    motif: string;
+  }): Promise<QuoteRecord> {
+    const updated = await this.prisma.salesQuote.update({
+      where: { id: params.quoteId, tenant_id: params.tenantId },
+      data: {
+        expiration_debloquee: true,
+        debloque_expiration_par: params.userId,
+        debloque_expiration_at: params.unlockedAt,
+        motif_deblocage_expiration: params.motif,
+        updated_by: params.userId,
         version_lock: { increment: 1 }
       },
       include: QUOTE_INCLUDE

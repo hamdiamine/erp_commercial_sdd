@@ -8,6 +8,7 @@ import {
 } from "@repo/domain";
 import type {
   LineDiscountType,
+  OrderStatus,
   Prisma,
   QuoteStatus,
   TariffSource
@@ -36,6 +37,7 @@ import type {
   ListQuotesQuery,
   QuoteLineInput,
   RejectQuoteBody,
+  UnlockExpiredQuoteBody,
   UpdateQuoteBody
 } from "./quotes.schema.js";
 
@@ -76,6 +78,8 @@ export interface QuoteLineDto {
   designation_complementaire: string | null;
   unite_code_snapshot: string;
   quantite: string;
+  qte_commandee: string;
+  qte_reliquat: string;
   prix_unitaire_ht: string;
   tarif_source: TariffSource;
   tarif_source_id: string | null;
@@ -107,6 +111,15 @@ export interface QuoteVersionDto {
   created_at: string;
 }
 
+export interface QuoteConvertedOrderDto {
+  id: string;
+  numero_commande: string;
+  reference_bc_client: string | null;
+  date_commande: string;
+  statut: OrderStatus;
+  total_ttc: string;
+}
+
 export interface QuoteDto {
   id: string;
   tenant_id: string;
@@ -129,6 +142,11 @@ export interface QuoteDto {
   commentaire_rejet: string | null;
   validated_by: string | null;
   validated_at: string | null;
+  expiration_debloquee: boolean;
+  debloque_expiration_par: string | null;
+  debloque_expiration_at: string | null;
+  motif_deblocage_expiration: string | null;
+  is_expired: boolean;
   notes: string | null;
   total_brut_ht: string;
   total_remise: string;
@@ -177,6 +195,7 @@ export interface QuoteDto {
     intitule: string;
   } | null;
   lignes: QuoteLineDto[];
+  commandes: QuoteConvertedOrderDto[];
   versions?: QuoteVersionDto[];
   created_at: string;
   updated_at: string;
@@ -304,7 +323,18 @@ function evaluateCreditExposure(
   };
 }
 
+function scaledBigIntToDecimalString(value: bigint): string {
+  const safe = value < 0n ? 0n : value;
+  const intPart = (safe / 1000n).toString();
+  const fracPart = (safe % 1000n).toString().padStart(3, "0");
+  return `${intPart}.${fracPart}`;
+}
+
 function toLineDto(line: QuoteLineRecord): QuoteLineDto {
+  const qty = decimalToScaledBigInt(line.quantite, 3);
+  const ordered = decimalToScaledBigInt(line.qte_commandee ?? "0.000", 3);
+  const remaining = qty > ordered ? qty - ordered : 0n;
+
   return {
     id: line.id,
     ordre: line.ordre,
@@ -315,6 +345,8 @@ function toLineDto(line: QuoteLineRecord): QuoteLineDto {
     designation_complementaire: line.designation_complementaire,
     unite_code_snapshot: line.unite_code_snapshot,
     quantite: line.quantite,
+    qte_commandee: scaledBigIntToDecimalString(ordered),
+    qte_reliquat: scaledBigIntToDecimalString(remaining),
     prix_unitaire_ht: line.prix_unitaire_ht,
     tarif_source: line.tarif_source,
     tarif_source_id: line.tarif_source_id,
@@ -339,6 +371,9 @@ function toLineDto(line: QuoteLineRecord): QuoteLineDto {
 
 function toDto(record: QuoteRecord, versions?: QuoteVersionDto[]): QuoteDto {
   const dateDevisIso = formatDateIso(record.date_devis);
+  const dateExpirationIso = formatDateIso(record.date_expiration);
+  const todayIso = formatDateIso(new Date());
+  const isExpired = record.statut === "EXPIRE" || dateExpirationIso < todayIso;
   const vatBreakdown: VatBreakdownItemDto[] = Array.isArray(record.vat_breakdown_json)
     ? (record.vat_breakdown_json as VatBreakdownItemDto[])
     : [];
@@ -356,7 +391,7 @@ function toDto(record: QuoteRecord, versions?: QuoteVersionDto[]): QuoteDto {
     client_id: record.client_id,
     date_devis: dateDevisIso,
     duree_validite_jours: record.duree_validite_jours,
-    date_expiration: formatDateIso(record.date_expiration),
+    date_expiration: dateExpirationIso,
     date_livraison_prevue: formatDateIso(record.date_livraison_prevue),
     modalite_paiement_id: record.modalite_paiement_id,
     commercial_user_id: record.commercial_user_id,
@@ -369,6 +404,13 @@ function toDto(record: QuoteRecord, versions?: QuoteVersionDto[]): QuoteDto {
     commentaire_rejet: record.commentaire_rejet,
     validated_by: record.validated_by,
     validated_at: record.validated_at ? record.validated_at.toISOString() : null,
+    expiration_debloquee: record.expiration_debloquee,
+    debloque_expiration_par: record.debloque_expiration_par,
+    debloque_expiration_at: record.debloque_expiration_at
+      ? record.debloque_expiration_at.toISOString()
+      : null,
+    motif_deblocage_expiration: record.motif_deblocage_expiration,
+    is_expired: isExpired,
     notes: record.notes,
     total_brut_ht: record.total_brut_ht,
     total_remise: record.total_remise,
@@ -413,6 +455,14 @@ function toDto(record: QuoteRecord, versions?: QuoteVersionDto[]): QuoteDto {
       ? { fiche_tarif_generee: record.fiche_tarif_generee }
       : {}),
     lignes: record.lignes.map(toLineDto),
+    commandes: (record.converted_orders ?? []).map((o) => ({
+      id: o.id,
+      numero_commande: o.numero_commande,
+      reference_bc_client: o.reference_bc_client,
+      date_commande: formatDateIso(o.date_commande),
+      statut: o.statut,
+      total_ttc: o.total_ttc
+    })),
     ...(versions ? { versions } : {}),
     created_at: record.created_at.toISOString(),
     updated_at: record.updated_at.toISOString(),
@@ -1249,6 +1299,77 @@ export class QuotesService {
     });
 
     return toDto(revised);
+  }
+
+  async unlockExpired(
+    ctx: TenantContext,
+    id: string,
+    body: UnlockExpiredQuoteBody
+  ): Promise<QuoteDto> {
+    const existing = await this.repository.findById(ctx.tenantId, id);
+    if (!existing) {
+      throw new AppError(404, "NOT_FOUND", "Devis introuvable");
+    }
+
+    if (
+      existing.statut !== "VALIDE" &&
+      existing.statut !== "CONVERTI_PARTIELLEMENT" &&
+      existing.statut !== "EXPIRE"
+    ) {
+      throw new AppError(
+        409,
+        "ERR-SALES-INVALID-TRANSITION",
+        "Seul un devis VALIDE, CONVERTI_PARTIELLEMENT ou EXPIRE peut être débloqué après expiration"
+      );
+    }
+
+    const todayIso = formatDateIso(new Date());
+    const dateExpirationIso = formatDateIso(existing.date_expiration);
+    const isExpired = existing.statut === "EXPIRE" || dateExpirationIso < todayIso;
+    if (!isExpired) {
+      throw new AppError(
+        409,
+        "ERR-SALES-INVALID-TRANSITION",
+        "Ce devis n'est pas expiré et ne nécessite pas de déblocage"
+      );
+    }
+
+    if (existing.expiration_debloquee) {
+      throw new AppError(
+        409,
+        "ERR-SALES-INVALID-TRANSITION",
+        "L'expiration de ce devis a déjà été débloquée"
+      );
+    }
+
+    const motif = (body.motif ?? body.motif_deblocage_expiration ?? "").trim();
+    const unlockedAt = new Date();
+    const updated = await this.repository.unlockExpired({
+      tenantId: ctx.tenantId,
+      quoteId: existing.id,
+      userId: ctx.userId,
+      unlockedAt,
+      motif
+    });
+
+    await this.eventPublisher.publish({
+      event_id: crypto.randomUUID(),
+      event_type: "commercial.quote.expiration_unlocked",
+      event_version: 1,
+      timestamp: unlockedAt.toISOString(),
+      tenant_id: ctx.tenantId,
+      user_id: ctx.userId,
+      correlation_id: ctx.correlationId,
+      payload: {
+        quote_id: updated.id,
+        numero_devis: updated.numero_devis,
+        date_expiration: dateExpirationIso,
+        motif_deblocage_expiration: motif,
+        unlocked_at: unlockedAt.toISOString()
+      }
+    });
+
+    return toDto(updated);
   }
 
   async generatePdf(

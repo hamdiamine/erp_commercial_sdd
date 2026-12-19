@@ -82,13 +82,29 @@
 - **When** un valideur (`quote:validate`) appelle `POST /api/sales/quotes/{id}/validate`
 - **Then** le devis passe à `VALIDE`, son `client_snapshot_json` est figé, une `ref_fiche_tarif` (`portee = CLIENT`, `client_id = devis.client_id`, `devis_origine_id = devis.id`, `statut = ACTIVE`, dates `[date_devis, date_expiration]`) est créée et liée via `fiche_tarif_generee_id`, et l'événement `commercial.quote.validated` est publié sur Kafka.
 
-### AC-DEV-03 — Conversion Devis → Commande & Blocage si Expiré
-- **Given** un devis `VALIDE` dont `date_expiration >= today`
-- **When** on appelle `POST /api/sales/quotes/{id}/convert-to-order`
-- **Then** une commande `CMD-2026-00001` est créée avec `devis_id = devis.id`, toutes les lignes/prix/modalités sont hérités, et le devis passe atomiquement à `CONVERTI` (toute 2e tentative retourne `409 Conflict`, `ERR-DEV-ALREADY-CONVERTED`)
-- **Given** un devis `VALIDE` dont `date_expiration < today`
+### AC-DEV-03 — Conversion 1 Devis → 3 Commandes Partielles avec Suivi des Reliquats (`CONVERTI_PARTIELLEMENT` → `CONVERTI`)
+- **Given** un devis `DEV-2026-00010` au statut `VALIDE` (`date_expiration >= today`) pour le client `CL-01` contenant deux lignes :
+  - `DL1` (`ART-01`, `quantite = "10.000"`, `qte_commandee = "0.000"`)
+  - `DL2` (`ART-02`, `quantite = "6.000"`, `qte_commandee = "0.000"`)
+- **When** on appelle `POST /api/sales/quotes/{id}/convert-to-order` avec `reference_bc_client = "BC-CLI-101"` et `lignes = [{ devis_ligne_id: DL1.id, quantite: "4.000" }]` (Commande 1)
+- **Then** une commande `CMD-1` est créée (`devis_id = devis.id`, `reference_bc_client = "BC-CLI-101"`, `devis_ligne_id = DL1.id`), `DL1.qte_commandee` passe atomiquement à `"4.000"`, et le devis passe au statut **`CONVERTI_PARTIELLEMENT`**
+- **When** on tente de convertir `"7.000"` sur `DL1` (reliquat restant = `6.000`)
+- **Then** l'API rejette avec `400 Bad Request` (`ERR-CMD-EXCEEDS-QUOTE`)
+- **When** on crée une Commande 2 (`reference_bc_client = "BC-CLI-102"`) pour `DL1 = "3.000"` et `DL2 = "6.000"`
+- **Then** `CMD-2` est créée (`devis_id = devis.id` sans erreur d'unicité), `DL1.qte_commandee = "7.000"`, `DL2.qte_commandee = "6.000"`, et le devis reste **`CONVERTI_PARTIELLEMENT`**
+- **When** on crée une Commande 3 (`reference_bc_client = "BC-CLI-103"`) pour le reliquat final `DL1 = "3.000"`
+- **Then** `CMD-3` est créée, toutes les lignes atteignent `qte_commandee === quantite`, le devis bascule atomiquement à **`CONVERTI`**, et toute 4e tentative de conversion retourne `409 Conflict` (`ERR-DEV-ALREADY-CONVERTED`).
+
+### AC-DEV-04 — Blocage Automatique d'un Devis Expiré & Déblocage Tracé (`sales.quotes.unlock_expired`)
+- **Given** un devis `DEV-2026-00011` dont `date_expiration = "2026-05-01"` et `date_commande = "2026-05-15"` (`date_expiration < date_commande`, `expiration_debloquee = false`)
 - **When** on tente `POST /api/sales/quotes/{id}/convert-to-order`
-- **Then** l'API rejette avec `409 Conflict` (`ERR-CMD-002` / `ERR-DEV-EXPIRED`).
+- **Then** l'API rejette automatiquement avec `409 Conflict` (`ERR-CMD-002`)
+- **When** un utilisateur **sans** la permission `sales.quotes.unlock_expired` appelle `POST /api/sales/quotes/{id}/unlock-expired`
+- **Then** `api-gateway` rejette avec `403 Forbidden`
+- **When** un utilisateur habilité `sales.quotes.unlock_expired` appelle `POST /api/sales/quotes/{id}/unlock-expired` avec `motif_deblocage_expiration = "Court"` (< 10 caractères)
+- **Then** l'API rejette avec `400 Bad Request`
+- **When** cet utilisateur appelle `POST /api/sales/quotes/{id}/unlock-expired` avec `motif_deblocage_expiration = "Accord exceptionnel Direction Commerciale suite retard BC client"`
+- **Then** le devis enregistre `expiration_debloquee = true`, `debloque_expiration_par = user.id`, `debloque_expiration_at`, `motif_deblocage_expiration`, publie `commercial.quote.expiration_unlocked` sur Kafka, et un nouvel appel à `POST /api/sales/quotes/{id}/convert-to-order` réussit (`201 Created`).
 
 ---
 
@@ -122,7 +138,97 @@
 
 ---
 
-## 5. Cycle de Vie Factures Clients (`PROC-04` — `/api/sales/invoices`)
+## 5. Cycle de Vie Bons de Livraison & PV de Réception (`com_bon_livraison` — `/api/sales/delivery-notes`)
+
+### AC-BL-01 — Livraison Partielle puis Totale depuis Commande & Rejet Dépassement
+- **Given** une commande `CMD-2026-00001` au statut `EN_COURS` pour `CL-01` contenant une ligne `L1` (`ART-MAT-01`, `qte_commandee = "10.000"`, `qte_livree = "0.000"`, `qte_soldee = "0.000"`)
+- **When** un utilisateur (`delivery_note:create`) tente `POST /api/sales/delivery-notes/from-order/{cmd.id}` avec `qte_livree = "11.000"` sur `L1`
+- **Then** l'API rejette avec `400 Bad Request` (`ERR-BL-EXCEEDS-ORDER`)
+- **When** on crée un premier BL `BL1` (`type_document = BON_LIVRAISON`, `qte_livree = "4.000"` sur `L1`, `numero_serie_lot = "SN-2026-001..004"`) puis qu'on le valide (`POST /api/sales/delivery-notes/{BL1.id}/validate`)
+- **Then** `BL1` reçoit le numéro séquentiel sans trou `BL-2026-00001`, passe au statut `VALIDE`, calcule ses totaux via `@repo/fiscal-tn` (`document_type = "DELIVERY_NOTE"`, sans timbre fiscal), `L1.qte_livree` passe atomiquement à `"4.000"`, `CMD-2026-00001.statut` passe à **`LIVREE_PARTIELLEMENT`**, et `commercial.delivery_note.validated` est publié
+- **When** on crée et valide un second BL `BL2` pour le reliquat `qte_livree = "6.000"` sur `L1`
+- **Then** `BL2` reçoit `BL-2026-00002`, `L1.qte_livree` atteint `"10.000"`, et `CMD-2026-00001.statut` passe automatiquement à **`LIVREE`**.
+
+### AC-BL-02 — Consolidation Multi-BL (`BL1` + `BL2`) → 1 Facture & Rejets Clients Mixtes / Non Validés
+- **Given** les deux BL validés `BL1` (`qte_livree = "4.000"`) et `BL2` (`qte_livree = "6.000"`) du client `CL-01`, ainsi qu'un BL brouillon `BL_DRAFT` de `CL-01` et un BL validé `BL_OTHER` d'un autre client `CL-02`
+- **When** on tente `POST /api/sales/invoices/from-delivery-notes` avec `deliveryNoteIds = [BL1.id, BL_OTHER.id]`
+- **Then** l'API rejette avec `400 Bad Request` (`ERR-FAC-BL-MIXED-CLIENTS`)
+- **When** on tente `POST /api/sales/invoices/from-delivery-notes` avec `deliveryNoteIds = [BL1.id, BL_DRAFT.id]`
+- **Then** l'API rejette avec `400 Bad Request` (`ERR-FAC-BL-NOT-VALIDATED`)
+- **When** on appelle `POST /api/sales/invoices/from-delivery-notes` avec `deliveryNoteIds = [BL1.id, BL2.id]`
+- **Then** un brouillon de facture `FAC_CONSO` est créé avec 2 liens dans `com_facture_bl` et les lignes reprenant `bl_ligne_id` et `commande_ligne_id` pour le reliquat facturable (`4.000` + `6.000`)
+- **When** `FAC_CONSO` est validée (`POST /api/sales/invoices/{FAC_CONSO.id}/validate`)
+- **Then** `BL1` et `BL2` passent tous deux au statut **`FACTURE`** (`qte_facturee = qte_livree`), `L1.qte_facturee` sur la commande passe à `"10.000"`, `ref_client.encours_consomme_tnd` est recalculé **sans aucun double comptage** entre Commande, BL et Facture, et `commercial.delivery_note.invoiced` + `commercial.invoice.validated` sont publiés.
+
+### AC-BL-03 — BL Direct sans Commande, Blocage Client & Encours Sans Double Comptage
+- **Given** un client `CL_BLK` au statut `BLOQUE_RECOUVREMENT` ou `CONTENTIEUX`
+- **When** on tente `POST /api/sales/delivery-notes` (BL direct) pour `CL_BLK`
+- **Then** l'API rejette avec `403 Forbidden` (`ERR-BL-CLIENT-BLOCKED`)
+- **Given** un client actif `CL_ACT` avec `encours_consomme_tnd = "0.000"`
+- **When** on crée un BL direct (`commande_id = null`) valorisé via `sales-pricing` pour un montant `montant_ttc = "250.000"` puis qu'on le valide
+- **Then** `ref_client.encours_consomme_tnd` passe à `"250.000"`
+- **When** on facture ce BL direct (`POST /api/sales/invoices/from-delivery-notes`) et qu'on valide la facture (ajoutant `1.000 TND` de timbre fiscal, soit `net_a_payer_ttc = "251.000"`)
+- **Then** `ref_client.encours_consomme_tnd` passe exactement à `"251.000"` (et **jamais** `501.000` : zéro double comptage).
+
+### AC-BL-04 — Mode `PV_RECEPTION` (Services), Zéro Friction & Paramètre `BL_OBLIGATOIRE_POUR_BIENS`
+- **Given** un tenant avec les paramètres par défaut (`BL_OBLIGATOIRE_POUR_BIENS = false`, `BL_IMPRESSION_VALORISEE_DEFAUT = false`)
+- **When** on crée une facture directe (`POST /api/sales/invoices`) ou depuis commande (`POST /api/sales/invoices/from-order/{id}` avec `mode = ORDER_REMAINING`) sans BL pour un service ou un bien
+- **Then** la facturation réussit sans friction (`201 Created`)
+- **When** on crée et valide un `PV_RECEPTION` (`type_document = PV_RECEPTION`) sans renseigner de champs transporteur/véhicule/chauffeur
+- **Then** le document est validé avec succès et son PDF s'intitule *« Procès-Verbal de Réception »* (FR) / *« محضر استلام »* (AR) en masquant le bloc logistique
+- **Given** le paramètre `BL_OBLIGATOIRE_POUR_BIENS` basculé à `true` pour ce tenant
+- **When** on tente une facturation directe sans BL contenant un article de type **bien matériel**
+- **Then** l'API rejette avec `400 Bad Request` (`ERR-FAC-BL-REQUIRED-FOR-GOODS`), tandis qu'une facturation directe contenant uniquement des **prestations de services** reste autorisée (`201 Created`).
+
+### AC-BL-05 — Annulation BL Validé Non Facturé vs Refus si Facture Rattachée
+- **Given** un BL validé `BL_OK` issu d'une commande `CMD-01` (`qte_livree = "4.000"` sur `L1`, `qte_facturee = "0.000"`, aucune facture liée dans `com_facture_bl`)
+- **When** on tente `POST /api/sales/delivery-notes/{BL_OK.id}/cancel` avec `motif_annulation = "Erreur"` (< 10 caractères)
+- **Then** l'API rejette avec `400 Bad Request`
+- **When** un utilisateur (`delivery_note:cancel`) appelle `POST /api/sales/delivery-notes/{BL_OK.id}/cancel` avec `motif_annulation = "Retour marchandise avant départ camion"`
+- **Then** `BL_OK.statut` passe à **`ANNULE`**, `CMD-01` voit `L1.qte_livree` restauré à `"0.000"` et son statut recalculé à `EN_COURS`, et `commercial.delivery_note.cancelled` est publié
+- **Given** un BL validé `BL_LINKED` déjà rattaché à une facture (même au statut brouillon `EN_COURS`) via `com_facture_bl`
+- **When** on tente `POST /api/sales/delivery-notes/{BL_LINKED.id}/cancel`
+- **Then** l'API rejette avec `409 Conflict` (`ERR-BL-ALREADY-INVOICED`).
+
+### AC-BL-06 — Garde-fou Anti-Double Facturation (Commande ↔ BL ↔ Facture)
+- **Given** une commande `CMD-02` contenant une ligne `L1` (`qte_commandee = "10.000"`, `qte_facturee = "0.000"`, `qte_soldee = "0.000"`) sur laquelle un BL validé `BL1` a déjà livré `"6.000"` unités non encore facturées
+- **When** un utilisateur tente de facturer directement depuis la commande (`POST /api/sales/invoices/from-order/{CMD-02.id}` avec `mode = ORDER_REMAINING`) pour une quantité `"7.000"` (supérieure au reliquat hors BL de `10 - 6 = 4.000`)
+- **Then** l'API rejette avec `409 Conflict` (`ERR-CMD-OVER-INVOICING-WITH-BL`) afin d'empêcher toute double facturation entre la Commande et `BL1`
+- **When** l'utilisateur facture directement `"4.000"` depuis la commande (reliquat non couvert par BL) et facture `"6.000"` depuis `BL1`
+- **Then** les deux factures sont acceptées et le cumul facturé sur `L1` atteint exactement `"10.000"` (`<= qte_commandee`).
+
+### AC-BL-07 — PDF BL Non Valorisé vs Valorisé & Mentions BL sur PDF Facture Consolidée
+- **Given** un BL validé `BL-2026-00001` (`type_document = BON_LIVRAISON`, `imprimer_valorise = false`, contenant `numero_serie_lot = "LOT-99"`)
+- **When** on appelle `GET /api/sales/delivery-notes/{id}/pdf?lang=fr` (sans paramètre `valued`) ou `?valued=false`
+- **Then** le PDF retourné (`application/pdf`, taille > 0) contient MF société/client, adresse livraison, transporteur/véhicule/chauffeur, quantités, `LOT-99` et double cadre signature/cachet, **sans aucun prix unitaire ni total monétaire**
+- **When** on appelle `GET /api/sales/delivery-notes/{id}/pdf?lang=fr&valued=true`
+- **Then** le PDF inclut les prix unitaires HT, remises, ventilation TVA, FODEC et Total TTC (sans timbre fiscal)
+- **And** sur `GET /api/sales/invoices/{FAC_CONSO.id}/pdf`, l'en-tête de la facture affiche automatiquement la liste des N° de BL rattachés (`BL-2026-00001`, `BL-2026-00002`) et leurs dates de livraison.
+
+### AC-BL-08 — Isolation Cross-Tenant & RBAC sur Bons de Livraison
+- **Given** un `Tenant A` et un `Tenant B` authentifiés
+- **When** un utilisateur du `Tenant A` tente de consulter, modifier, valider, annuler, télécharger le PDF d'un BL du `Tenant B`, ou d'inclure un `bon_livraison_id` du `Tenant B` dans `POST /api/sales/invoices/from-delivery-notes`
+- **Then** l'API retourne systématiquement `404 Not Found` sans fuite d'existence
+- **And** un utilisateur sans `delivery_note:validate` ou `delivery_note:cancel` reçoit `403 Forbidden` au niveau d'`api-gateway`.
+
+### AC-BL-09 — BL Multi-Commandes (`N Commandes → 1 BL`) & Recalcul Atomique des Commandes Impactées
+- **Given** deux commandes ouvertes du même client `CL-01` :
+  - `CMD-1` (`reference_bc_client = "PO-2026-A"`, `statut = EN_COURS`, ligne `CL1` : `ART-01`, `qte_commandee = "10.000"`, `qte_livree = "0.000"`)
+  - `CMD-2` (`reference_bc_client = "PO-2026-B"`, `statut = EN_COURS`, ligne `CL2` : `ART-02`, `qte_commandee = "5.000"`, `qte_livree = "0.000"`)
+  - et une commande `CMD-OTHER` appartenant à un autre client `CL-02`
+- **When** on tente de créer un BL pour `CL-01` en incluant une ligne issue de `CMD-OTHER`
+- **Then** l'API rejette avec `400 Bad Request` (`ERR-BL-MIXED-CLIENTS`)
+- **When** on crée un BL unique `BL_MULTI` (`POST /api/sales/delivery-notes`) regroupant `CL1` (`qte_livree = "6.000"`) et `CL2` (`qte_livree = "5.000"`) puis qu'on le valide (`POST /api/sales/delivery-notes/{BL_MULTI.id}/validate`)
+- **Then** `BL_MULTI.commande_id` est `null` (BL multi-commandes), chaque ligne conserve son `commande_ligne_id` (`CL1` / `CL2`), et atomiquement :
+  - `CL1.qte_livree` passe à `"6.000"` et `CMD-1.statut` passe à **`LIVREE_PARTIELLEMENT`** ;
+  - `CL2.qte_livree` passe à `"5.000"` et `CMD-2.statut` passe à **`LIVREE`** ;
+  - `GET /api/sales/delivery-notes/{BL_MULTI.id}/pdf` imprime visiblement les deux références BC client uniques **`PO-2026-A`** et **`PO-2026-B`**
+- **When** on annule `BL_MULTI` (`POST /api/sales/delivery-notes/{BL_MULTI.id}/cancel` avec motif `>= 10` car.)
+- **Then** `CL1.qte_livree` et `CL2.qte_livree` reviennent à `"0.000"`, et `CMD-1.statut` comme `CMD-2.statut` reviennent atomiquement à **`EN_COURS`**.
+
+---
+
+## 6. Cycle de Vie Factures Clients (`PROC-04` — `/api/sales/invoices`)
 
 ### AC-FAC-01 — Numérotation Continue Sans Trou & Réinitialisation par Exercice
 - **Given** l'exercice fiscal `2026` au statut `OPEN`
@@ -153,9 +259,30 @@
 - **And** toute tentative de `PATCH /api/sales/invoices/{id}` après validation retourne `409 Conflict` (`ERR-FAC-IMMUTABLE`)
 - **And** `commercial.invoice.validated` est publié sur `commercial.events`.
 
+### AC-FAC-05 — Facturation par Commande (`POST /api/sales/invoices/from-order/{orderId}`) sur 80 % Livrés (`DELIVERED_ONLY`) vs Services (`ORDER_REMAINING`)
+- **Cas 1 — Commande Matériel livrée à 80 % (y compris via BL multi-commandes) :**
+  - **Given** une commande `CMD-MAT` (`reference_bc_client = "PO-MAT-88"`, `qte_commandee = "10.000"` sur `CL1`) livrée à hauteur de `"8.000"` (80 %) via deux BL validés `BL-1` (`"5.000"`, mono-commande) et `BL-2` (`"3.000"` pour `CMD-MAT` + `"4.000"` pour une autre commande `CMD-AUTRE` du même client)
+  - **When** on appelle `POST /api/sales/invoices/from-order/{CMD-MAT.id}` (sans forcer `mode`, donc `DELIVERED_ONLY` par défaut)
+  - **Then** un brouillon de facture `FAC-BC` est créé reprenant **uniquement les `"8.000"` unités livrées appartenant à `CMD-MAT`** (les `"4.000"` unités de `CMD-AUTRE` sur `BL-2` sont strictement exclues), lie automatiquement `BL-1` et `BL-2` dans `com_facture_bl` et chaque ligne via `bl_ligne_id` + `commande_ligne_id`, rattache `commande_id = CMD-MAT.id`, et porte le `reference_bc_client = "PO-MAT-88"`
+  - **When** `FAC-BC` est validée
+  - **Then** `BL-1` passe à `FACTURE`, `BL-2` passe à `FACTURE_PARTIELLEMENT` (la ligne `CMD-AUTRE` reste facturable), `CL1.qte_facturee` passe à `"8.000"`, et le PDF de `FAC-BC` imprime visiblement **`PO-MAT-88`** et les N° `BL-1`, `BL-2`.
+- **Cas 2 — Commande Services sans aucun BL (`ORDER_REMAINING`) :**
+  - **Given** une commande `CMD-SRV` (`reference_bc_client = "PO-SRV-12"`, `qte_commandee = "1.000"`, aucun BL lié)
+  - **When** on appelle `POST /api/sales/invoices/from-order/{CMD-SRV.id}` (sans forcer `mode`)
+  - **Then** le service sélectionne automatiquement `mode = ORDER_REMAINING`, génère le brouillon pour `"1.000"` avec `commande_ligne_id` renseigné (`bl_ligne_id = null`), et empêche toute double facturation ultérieure (`ERR-CMD-OVER-INVOICING`).
+
+### AC-FAC-06 — Facturation par BL Multi-Commandes (`POST /api/sales/invoices/from-delivery-notes`), Modalité Client par Défaut & Impression `reference_bc_client` sur PDF
+- **Given** un client `CL-01` dont la modalité de paiement par défaut est `ref_client.modalite_paiement_id = MOD_60J`
+- **And** deux BL validés du client `CL-01` couvrant deux commandes distinctes (`CMD-A` avec `reference_bc_client = "BC-CLI-A"`, modalité `MOD_30J` ; `CMD-B` avec `reference_bc_client = "BC-CLI-B"`, modalité `MOD_COMPTANT`)
+- **When** on appelle `POST /api/sales/invoices/from-delivery-notes` avec `deliveryNoteIds = [BL-A.id, BL-B.id]` sans fournir `modalite_paiement_id`
+- **Then** le brouillon de facture consolidée hérite par défaut de **`MOD_60J`** (`ref_client.modalite_paiement_id`), reste modifiable sur le brouillon avant validation (`PATCH /api/sales/invoices/{id}`), et expose `references_bc_client = ["BC-CLI-A", "BC-CLI-B"]`
+- **When** la facture est validée (`POST /api/sales/invoices/{id}/validate`)
+- **Then** `qte_facturee` est incrémenté atomiquement sur **chaque `com_bon_livraison_ligne` ET sur chaque `com_commande_ligne`** liée (`CMD-A` et `CMD-B`)
+- **And** `GET /api/sales/invoices/{id}/pdf` imprime visiblement les deux références **`BC-CLI-A`** et **`BC-CLI-B`** ainsi que les N° des deux BL.
+
 ---
 
-## 6. Cycle de Vie Avoirs Clients (`PROC-04` — `/api/sales/credit-notes`)
+## 7. Cycle de Vie Avoirs Clients (`PROC-04` — `/api/sales/credit-notes`)
 
 ### AC-AV-01 — Avoir Partiel Multi-Factures, Contrôle Plafond & Séparation Avoirs / Règlements
 - **Given** deux factures validées `F1` (`net_a_payer_ttc = 500.000`, `montant_avoirs_tnd = 0.000`, `montant_regle_tnd = 0.000`, `reliquat_tnd = 500.000`) et `F2` (`net_a_payer_ttc = 300.000`, `montant_avoirs_tnd = 0.000`, `montant_regle_tnd = 0.000`, `reliquat_tnd = 300.000`) du même client `CL-01`
@@ -188,11 +315,11 @@
 
 ---
 
-## 7. Isolation Multi-Tenant & RBAC
+## 8. Isolation Multi-Tenant & RBAC
 
 ### AC-SEC-01 — Isolation Cross-Tenant Stricte sur Tous les Modules Ventes
 - **Given** un `Tenant A` et un `Tenant B` authentifiés
-- **When** un utilisateur du `Tenant A` tente de lire (`GET`), modifier (`PATCH`), valider (`POST .../validate`), télécharger le PDF (`GET .../pdf`) d'un Devis, d'une Commande, d'une Facture ou d'un Avoir appartenant au `Tenant B`, ou de référencer un `client_id` / `article_id` / `facture_id` du `Tenant B` lors d'un `POST`
+- **When** un utilisateur du `Tenant A` tente de lire (`GET`), modifier (`PATCH`), valider (`POST .../validate`), annuler (`POST .../cancel`), télécharger le PDF (`GET .../pdf`) d'un Devis, d'une Commande, d'un Bon de Livraison / PV, d'une Facture ou d'un Avoir appartenant au `Tenant B`, ou de référencer un `client_id` / `article_id` / `bon_livraison_id` / `facture_id` du `Tenant B` lors d'un `POST`
 - **Then** l'API retourne systématiquement `404 Not Found` sans aucune fuite de données ni d'existence.
 
 ### AC-SEC-02 — Contrôle RBAC Granulaire sur `api-gateway`
@@ -202,12 +329,12 @@
 
 ---
 
-## 8. Parcours UX Haute Ergonomie (`apps/erp-web`)
+## 9. Parcours UX Haute Ergonomie (`apps/erp-web`)
 
 ### AC-UX-01 — Menu Parent « Ventes » RBAC, KPIs & Onglets Filtres Rapides
 - **Given** un utilisateur connecté disposant de `menu:sales` et `sales:read`
-- **When** il navigue sur `/sales/quotes`, `/sales/orders`, `/sales/invoices` ou `/sales/credit-notes`
-- **Then** le menu accordéon **Ventes** (`المبيعات` en AR) s'ouvre automatiquement, affiche les badges compteurs sur les documents en attente d'action, et chaque liste affiche ses 4 cartes KPIs, ses onglets filtres rapides en 1 clic et ses actions contextuelles directes en ligne (protégées par `<Can>`).
+- **When** il navigue sur `/sales/quotes`, `/sales/orders`, `/sales/delivery-notes`, `/sales/invoices` ou `/sales/credit-notes`
+- **Then** le menu accordéon **Ventes** (`المبيعات` en AR) s'ouvre automatiquement, affiche l'entrée **Bons de Livraison** entre Commandes et Factures ainsi que les badges compteurs sur les documents en attente d'action, et chaque liste affiche ses 4 cartes KPIs, ses onglets filtres rapides en 1 clic et ses actions contextuelles directes en ligne (protégées par `<Can>`).
 
 ### AC-UX-02 — Workspace Plein Écran Clavier-First, Jauge Encours & `@repo/fiscal-tn` Live
 - **Given** l'éditeur plein écran d'un nouveau Devis ou d'une nouvelle Facture
@@ -228,3 +355,22 @@
 - **When** l'utilisateur sélectionne l'onglet/filtre dédié *« Annulées par avoir »* (ou consulte *« Toutes »*)
 - **Then** `F_ANN` s'affiche avec le badge dédié **« Annulée par avoir »** (traduit FR/AR)
 - **And** `F_PART` affiche un indicateur discret du montant déjà crédité par avoir (`100.000 TND`) en complément du reliquat net à régler (`400.000 TND`, `dir="ltr" tabular-nums`).
+
+### AC-UX-05 — Ergonomie Bons de Livraison : Création depuis Commande, Consolidation Multi-BL & Switch BL / PV
+- **Given** un utilisateur sur la liste ou le workspace Commandes (`EN_COURS` ou `LIVREE_PARTIELLEMENT`)
+- **When** il clique sur **« Livrer (Créer BL) »**
+- **Then** le workspace plein écran BL s'ouvre pré-rempli avec le reliquat livrable de la commande, un switch `Bon de Livraison` / `PV de Réception` (masquant instantanément les champs transport/chauffeur/véhicule en mode `PV_RECEPTION`) et un toggle `Imprimer valorisé` initialisé depuis `BL_IMPRESSION_VALORISEE_DEFAUT`
+- **Given** la liste `/sales/delivery-notes` contenant 2 BL validés du même client
+- **When** l'utilisateur coche les 2 BL dans la DataTable
+- **Then** une barre/bouton flottant **« Facturer les 2 BL sélectionnés »** apparaît et redirige après appel à `POST /api/sales/invoices/from-delivery-notes` vers le workspace de la facture consolidée pré-remplie.
+
+### AC-UX-06 — Divulgation Progressive B2B (Conversion Devis 1-Clic, Import Lignes Commandes sur BL, Facturation Intelligente sur Commande)
+- **Given** un devis `VALIDE` ou `CONVERTI_PARTIELLEMENT` dans `/sales/quotes/:id`
+- **When** l'utilisateur clique sur **« Convertir en commande »**
+- **Then** un tiroir/modale léger s'ouvre avec le champ **`N° BC Client` (`reference_bc_client`)** en haut et **tous les reliquats pré-cochés à 100 %**, permettant soit une conversion totale en 1 clic, soit l'ajustement rapide des cases/quantités pour un BC partiel
+- **Given** un brouillon de BL dans `/sales/delivery-notes/new` pour un client ayant 2 commandes ouvertes (`CMD-1` / `BC-CLI-1`, `CMD-2` / `BC-CLI-2`)
+- **When** l'utilisateur clique sur **« Importer des lignes de commandes »**
+- **Then** seules les lignes livrables du client s'affichent, **groupées par `N° Commande` / `N° BC Client`**, permettant de constituer un BL multi-commandes sans quitter le workspace
+- **Given** une commande dans `/sales/orders/:id`
+- **When** l'utilisateur clique sur **« Facturer »**
+- **Then** le mode adapté est pré-sélectionné automatiquement (`DELIVERED_ONLY` si des BL validés non facturés existent, sinon `ORDER_REMAINING` pour les services), et un sélecteur de mode n'est affiché que lorsqu'un choix réel existe entre quantités livrées par BL et reliquat commande directe.

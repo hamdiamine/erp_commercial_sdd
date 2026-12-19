@@ -21,6 +21,7 @@ import {
   ShoppingBag,
   SlidersHorizontal,
   Tags,
+  Truck,
   Users
 } from "lucide-react";
 
@@ -33,7 +34,12 @@ export interface NavLeafItem {
   readonly icon: NavIcon;
   readonly permission?: string;
   readonly anyOf?: readonly string[];
-  readonly badgeKey?: "quotesPending" | "ordersAlerts" | "invoicesPending" | "creditNotesPending";
+  readonly badgeKey?:
+    | "quotesPending"
+    | "ordersAlerts"
+    | "deliveryNotesPending"
+    | "invoicesPending"
+    | "creditNotesPending";
 }
 
 export interface NavGroupItem {
@@ -90,6 +96,21 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
           "sales.orders.cancel.validate"
         ],
         badgeKey: "ordersAlerts"
+      },
+      {
+        kind: "item",
+        to: "/sales/delivery-notes",
+        labelKey: "nav.deliveryNotes",
+        icon: Truck,
+        anyOf: [
+          "sales:read",
+          "sales.delivery_notes.read",
+          "delivery_note:create",
+          "sales.delivery_notes.write",
+          "delivery_note:validate",
+          "sales.delivery_notes.validate"
+        ],
+        badgeKey: "deliveryNotesPending"
       },
       {
         kind: "item",

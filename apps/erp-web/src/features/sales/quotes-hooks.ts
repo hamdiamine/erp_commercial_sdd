@@ -154,6 +154,21 @@ export function useReviseQuoteMutation() {
   });
 }
 
+export function useUnlockExpiredQuoteMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, motif }: { id: string; motif: string }) =>
+      apiRequest<SalesQuoteDto>(`/api/sales/quotes/${id}/unlock-expired`, {
+        method: "POST",
+        body: { motif }
+      }),
+    onSuccess: (_data, variables) => {
+      void queryClient.invalidateQueries({ queryKey: SALES_QUOTES_KEY });
+      void queryClient.invalidateQueries({ queryKey: [...SALES_QUOTES_KEY, "detail", variables.id] });
+    }
+  });
+}
+
 export async function resolveSalesPricingApi(
   payload: SalesPricingResolveRequest
 ): Promise<SalesPricingResolveResponse> {

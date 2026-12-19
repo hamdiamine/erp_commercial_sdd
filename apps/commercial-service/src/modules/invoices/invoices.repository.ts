@@ -2,6 +2,8 @@ import crypto from "node:crypto";
 import type {
   CreditNoteStatus,
   CreditNoteType,
+  DeliveryNoteStatus,
+  DeliveryNoteType,
   InvoiceStatus,
   LineDiscountType,
   OrderStatus,
@@ -82,6 +84,7 @@ export interface InvoiceLineRecord {
   tenant_id: string;
   facture_id: string;
   commande_ligne_id: string | null;
+  bl_ligne_id?: string | null;
   ordre: number;
   article_id: string;
   code_article_snapshot: string;
@@ -132,6 +135,79 @@ export interface InvoiceCreditNoteLinkRecord {
   type_avoir: CreditNoteType;
   statut: CreditNoteStatus;
   montant_impute_tnd: string;
+}
+
+export interface InvoiceDeliveryNoteLinkRecord {
+  bon_livraison_id: string;
+  numero_bl: string;
+  type_document: DeliveryNoteType;
+  date_livraison: Date;
+  commande_id: string | null;
+}
+
+export interface DeliveryNoteForInvoicingLine {
+  id: string;
+  bon_livraison_id: string;
+  commande_ligne_id: string | null;
+  commande_id?: string | null;
+  numero_commande?: string | null;
+  reference_bc_client?: string | null;
+  ordre: number;
+  article_id: string;
+  code_article_snapshot: string;
+  designation_snapshot_fr: string;
+  designation_snapshot_ar: string | null;
+  designation_complementaire: string | null;
+  unite_code_snapshot: string;
+  qte_livree: string;
+  qte_facturee: string;
+  prix_unitaire_ht: string;
+  tarif_source: TariffSource;
+  tarif_source_id: string | null;
+  discount_type: LineDiscountType;
+  taux_remise_pct: string;
+  remise_fixe_tnd: string;
+  soumis_fodec: boolean;
+  tva_id: string;
+  montant_ttc: string;
+}
+
+export interface DeliveryNoteForInvoicingRecord {
+  id: string;
+  tenant_id: string;
+  numero_bl: string;
+  type_document: DeliveryNoteType;
+  commande_id: string | null;
+  client_id: string;
+  secteur_zone_id: string;
+  date_livraison: Date;
+  statut: DeliveryNoteStatus;
+  lignes: DeliveryNoteForInvoicingLine[];
+}
+
+export interface UninvoicedDeliveryNoteLineForOrderRecord extends DeliveryNoteForInvoicingLine {
+  numero_bl: string;
+  type_document: DeliveryNoteType;
+  date_livraison: Date;
+  secteur_zone_id: string;
+}
+
+export interface OrderLineForInvoicingLookupRecord {
+  id: string;
+  commande_id: string;
+  numero_commande: string;
+  reference_bc_client: string | null;
+  qte_commandee: string;
+  qte_facturee: string;
+  qte_soldee: string;
+  montant_ttc: string;
+}
+
+export interface InvoiceLinkedOrderSummary {
+  id: string;
+  numero_commande: string;
+  reference_bc_client?: string | null;
+  statut: OrderStatus;
 }
 
 export interface InvoiceRecord {
@@ -185,21 +261,20 @@ export interface InvoiceRecord {
   updated_at: Date;
   updated_by: string;
   version_lock: number;
-  commande?: {
-    id: string;
-    numero_commande: string;
-    statut: OrderStatus;
-  } | null;
+  commande?: InvoiceLinkedOrderSummary | null;
+  commandes_liees?: InvoiceLinkedOrderSummary[];
   client?: InvoiceCustomerSummaryRecord;
   modalite_paiement?: InvoicePaymentTermRecord;
   formule_penalite?: InvoicePenaltyFormulaRecord | null;
   lignes: InvoiceLineRecord[];
   echeancier: PaymentScheduleRecord[];
   avoirs?: InvoiceCreditNoteLinkRecord[];
+  delivery_notes?: InvoiceDeliveryNoteLinkRecord[];
 }
 
 export interface InvoiceLineWriteData {
   commande_ligne_id: string | null;
+  bl_ligne_id?: string | null;
   ordre: number;
   article_id: string;
   code_article_snapshot: string;
@@ -341,6 +416,7 @@ export interface CreateInvoiceData {
   tenant_snapshot_json: unknown;
   notes: string | null;
   user_id: string;
+  deliveryNoteIds?: string[];
   lignes: InvoiceLineWriteData[];
 }
 
@@ -375,6 +451,7 @@ export interface UpdateInvoiceData {
   client_snapshot_json: unknown;
   notes: string | null;
   user_id: string;
+  deliveryNoteIds?: string[];
   lignes: InvoiceLineWriteData[];
 }
 
@@ -410,6 +487,8 @@ export interface ValidateInvoiceAtomicParams {
   echeancier: PaymentScheduleWriteData[];
   orderLineQuantities: Array<{ commande_ligne_id: string; quantite_milli: bigint }>;
   invoicedOrderTtcMillimes: bigint;
+  deliveryNoteLineQuantities?: Array<{ bl_ligne_id: string; quantite_milli: bigint }>;
+  invoicedDirectBlTtcMillimes?: bigint;
 }
 
 export interface CancelValidationAtomicParams {
@@ -420,6 +499,8 @@ export interface CancelValidationAtomicParams {
   net_a_payer_millimes: bigint;
   orderLineQuantities: Array<{ commande_ligne_id: string; quantite_milli: bigint }>;
   invoicedOrderTtcMillimes: bigint;
+  deliveryNoteLineQuantities?: Array<{ bl_ligne_id: string; quantite_milli: bigint }>;
+  invoicedDirectBlTtcMillimes?: bigint;
 }
 
 export interface InvoicesRepository {
@@ -454,6 +535,24 @@ export interface InvoicesRepository {
   validateAtomic(params: ValidateInvoiceAtomicParams): Promise<InvoiceRecord>;
   cancelValidationAtomic(params: CancelValidationAtomicParams): Promise<InvoiceRecord>;
   hasActiveCreditNotes?(tenantId: string, invoiceId: string): Promise<boolean>;
+  findDeliveryNotesForInvoicing?(
+    tenantId: string,
+    deliveryNoteIds: string[]
+  ): Promise<DeliveryNoteForInvoicingRecord[]>;
+  getUninvoicedDeliveredQtyByOrderLine?(
+    tenantId: string,
+    orderId: string
+  ): Promise<Map<string, bigint>>;
+  findUninvoicedDeliveryNoteLinesForOrder?(
+    tenantId: string,
+    orderId: string
+  ): Promise<UninvoicedDeliveryNoteLineForOrderRecord[]>;
+  findOrderLinesByIds?(
+    tenantId: string,
+    orderLineIds: string[]
+  ): Promise<OrderLineForInvoicingLookupRecord[]>;
+  isBlRequiredForGoods?(tenantId: string): Promise<boolean>;
+  findGoodsArticleIds?(tenantId: string, articleIds: string[]): Promise<Set<string>>;
 }
 
 // ============================================================================
@@ -494,6 +593,7 @@ const invoiceInclude = {
     select: {
       id: true,
       numero_commande: true,
+      reference_bc_client: true,
       statut: true
     }
   },
@@ -548,10 +648,37 @@ const invoiceInclude = {
     }
   },
   lignes: {
-    orderBy: { ordre: "asc" as const }
+    orderBy: { ordre: "asc" as const },
+    include: {
+      commande_ligne: {
+        select: {
+          commande: {
+            select: {
+              id: true,
+              numero_commande: true,
+              reference_bc_client: true,
+              statut: true
+            }
+          }
+        }
+      }
+    }
   },
   echeancier: {
     orderBy: { numero_tranche: "asc" as const }
+  },
+  delivery_note_links: {
+    include: {
+      bon_livraison: {
+        select: {
+          id: true,
+          numero_bl: true,
+          type_document: true,
+          date_livraison: true,
+          commande_id: true
+        }
+      }
+    }
   },
   credit_note_links: {
     where: {
@@ -578,6 +705,27 @@ type PrismaInvoiceWithRelations = Prisma.SalesInvoiceGetPayload<{
 }>;
 
 function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
+  const linkedOrdersMap = new Map<string, InvoiceLinkedOrderSummary>();
+  if (row.commande) {
+    linkedOrdersMap.set(row.commande.id, {
+      id: row.commande.id,
+      numero_commande: row.commande.numero_commande,
+      reference_bc_client: row.commande.reference_bc_client,
+      statut: row.commande.statut
+    });
+  }
+  for (const line of row.lignes) {
+    const cmd = line.commande_ligne?.commande;
+    if (cmd && !linkedOrdersMap.has(cmd.id)) {
+      linkedOrdersMap.set(cmd.id, {
+        id: cmd.id,
+        numero_commande: cmd.numero_commande,
+        reference_bc_client: cmd.reference_bc_client,
+        statut: cmd.statut
+      });
+    }
+  }
+
   return {
     id: row.id,
     tenant_id: row.tenant_id,
@@ -630,6 +778,7 @@ function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
     updated_by: row.updated_by,
     version_lock: row.version_lock,
     commande: row.commande,
+    commandes_liees: Array.from(linkedOrdersMap.values()),
     client: {
       id: row.client.id,
       code_client: row.client.code_client,
@@ -683,6 +832,7 @@ function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
       tenant_id: line.tenant_id,
       facture_id: line.facture_id,
       commande_ligne_id: line.commande_ligne_id,
+      bl_ligne_id: line.bl_ligne_id,
       ordre: line.ordre,
       article_id: line.article_id,
       code_article_snapshot: line.code_article_snapshot,
@@ -731,6 +881,13 @@ function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
       type_avoir: link.avoir.type_avoir,
       statut: link.avoir.statut,
       montant_impute_tnd: link.montant_impute_tnd.toFixed(3)
+    })),
+    delivery_notes: row.delivery_note_links.map((link) => ({
+      bon_livraison_id: link.bon_livraison.id,
+      numero_bl: link.bon_livraison.numero_bl,
+      type_document: link.bon_livraison.type_document,
+      date_livraison: link.bon_livraison.date_livraison,
+      commande_id: link.bon_livraison.commande_id
     }))
   };
 }
@@ -1140,10 +1297,21 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         statut_reglement: "NON_REGLEE",
         created_by: data.user_id,
         updated_by: data.user_id,
+        ...(data.deliveryNoteIds && data.deliveryNoteIds.length > 0
+          ? {
+              delivery_note_links: {
+                create: data.deliveryNoteIds.map((blId) => ({
+                  tenant_id: data.tenant_id,
+                  bon_livraison_id: blId
+                }))
+              }
+            }
+          : {}),
         lignes: {
           create: data.lignes.map((line) => ({
             tenant_id: data.tenant_id,
             commande_ligne_id: line.commande_ligne_id,
+            bl_ligne_id: line.bl_ligne_id ?? null,
             ordre: line.ordre,
             article_id: line.article_id,
             code_article_snapshot: line.code_article_snapshot,
@@ -1225,6 +1393,7 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
             create: data.lignes.map((line) => ({
               tenant_id: tenantId,
               commande_ligne_id: line.commande_ligne_id,
+              bl_ligne_id: line.bl_ligne_id ?? null,
               ordre: line.ordre,
               article_id: line.article_id,
               code_article_snapshot: line.code_article_snapshot,
@@ -1321,6 +1490,44 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         }
       }
 
+      // Update delivery note lines qte_facturee & BL status if linked to BLs
+      if (params.deliveryNoteLineQuantities && params.deliveryNoteLineQuantities.length > 0) {
+        const affectedBlIds = new Set<string>();
+        for (const item of params.deliveryNoteLineQuantities) {
+          const blLine = await tx.deliveryNoteLine.findFirst({
+            where: { id: item.bl_ligne_id, tenant_id: params.tenantId }
+          });
+          if (blLine) {
+            const currentFac = tndStringToMillimesBigInt(blLine.qte_facturee.toFixed(3));
+            const nextFac = currentFac + item.quantite_milli;
+            await tx.deliveryNoteLine.update({
+              where: { id: blLine.id },
+              data: { qte_facturee: millimesBigIntToTndString(nextFac) }
+            });
+            affectedBlIds.add(blLine.bon_livraison_id);
+          }
+        }
+
+        for (const blId of affectedBlIds) {
+          const blLines = await tx.deliveryNoteLine.findMany({
+            where: { tenant_id: params.tenantId, bon_livraison_id: blId }
+          });
+          const allInvoiced = blLines.every(
+            (l) =>
+              tndStringToMillimesBigInt(l.qte_facturee.toFixed(3)) >=
+              tndStringToMillimesBigInt(l.qte_livree.toFixed(3))
+          );
+          await tx.deliveryNote.update({
+            where: { id: blId },
+            data: {
+              statut: allInvoiced ? "FACTURE" : "FACTURE_PARTIELLEMENT",
+              updated_by: params.userId,
+              version_lock: { increment: 1 }
+            }
+          });
+        }
+      }
+
       // Lock customer & update encours without double counting
       const lockedClients = await tx.$queryRaw<Array<{ encours_consomme_tnd: string }>>`
         SELECT "encours_consomme_tnd"::text
@@ -1332,7 +1539,10 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         lockedClients[0]?.encours_consomme_tnd ?? "0.000"
       );
       const rawNextEncours =
-        currentEncours + params.net_a_payer_millimes - params.invoicedOrderTtcMillimes;
+        currentEncours +
+        params.net_a_payer_millimes -
+        params.invoicedOrderTtcMillimes -
+        (params.invoicedDirectBlTtcMillimes ?? 0n);
       const nextEncours = rawNextEncours < 0n ? 0n : rawNextEncours;
 
       await tx.customer.update({
@@ -1433,6 +1643,42 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         }
       }
 
+      if (params.deliveryNoteLineQuantities && params.deliveryNoteLineQuantities.length > 0) {
+        const affectedBlIds = new Set<string>();
+        for (const item of params.deliveryNoteLineQuantities) {
+          const blLine = await tx.deliveryNoteLine.findFirst({
+            where: { id: item.bl_ligne_id, tenant_id: params.tenantId }
+          });
+          if (blLine) {
+            const currentFac = tndStringToMillimesBigInt(blLine.qte_facturee.toFixed(3));
+            const nextFac =
+              currentFac > item.quantite_milli ? currentFac - item.quantite_milli : 0n;
+            await tx.deliveryNoteLine.update({
+              where: { id: blLine.id },
+              data: { qte_facturee: millimesBigIntToTndString(nextFac) }
+            });
+            affectedBlIds.add(blLine.bon_livraison_id);
+          }
+        }
+
+        for (const blId of affectedBlIds) {
+          const blLines = await tx.deliveryNoteLine.findMany({
+            where: { tenant_id: params.tenantId, bon_livraison_id: blId }
+          });
+          const anyInvoiced = blLines.some(
+            (l) => tndStringToMillimesBigInt(l.qte_facturee.toFixed(3)) > 0n
+          );
+          await tx.deliveryNote.update({
+            where: { id: blId },
+            data: {
+              statut: anyInvoiced ? "FACTURE_PARTIELLEMENT" : "VALIDE",
+              updated_by: params.userId,
+              version_lock: { increment: 1 }
+            }
+          });
+        }
+      }
+
       const lockedClients = await tx.$queryRaw<Array<{ encours_consomme_tnd: string }>>`
         SELECT "encours_consomme_tnd"::text
         FROM "ref_client"
@@ -1443,7 +1689,10 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         lockedClients[0]?.encours_consomme_tnd ?? "0.000"
       );
       const rawNextEncours =
-        currentEncours - params.net_a_payer_millimes + params.invoicedOrderTtcMillimes;
+        currentEncours -
+        params.net_a_payer_millimes +
+        params.invoicedOrderTtcMillimes +
+        (params.invoicedDirectBlTtcMillimes ?? 0n);
       const nextEncours = rawNextEncours < 0n ? 0n : rawNextEncours;
 
       await tx.customer.update({
@@ -1474,5 +1723,263 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
 
       return mapInvoice(updated);
     });
+  }
+
+  async findDeliveryNotesForInvoicing(
+    tenantId: string,
+    deliveryNoteIds: string[]
+  ): Promise<DeliveryNoteForInvoicingRecord[]> {
+    const rows = await this.db.deliveryNote.findMany({
+      where: {
+        tenant_id: tenantId,
+        id: { in: deliveryNoteIds }
+      },
+      include: {
+        lignes: {
+          orderBy: { ordre: "asc" },
+          include: {
+            commande_ligne: {
+              select: {
+                commande_id: true,
+                commande: {
+                  select: {
+                    numero_commande: true,
+                    reference_bc_client: true
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    });
+
+    return rows.map((row) => ({
+      id: row.id,
+      tenant_id: row.tenant_id,
+      numero_bl: row.numero_bl,
+      type_document: row.type_document,
+      commande_id: row.commande_id,
+      client_id: row.client_id,
+      secteur_zone_id: row.secteur_zone_id,
+      date_livraison: row.date_livraison,
+      statut: row.statut,
+      lignes: row.lignes.map((l) => ({
+        id: l.id,
+        bon_livraison_id: l.bon_livraison_id,
+        commande_ligne_id: l.commande_ligne_id,
+        commande_id: l.commande_ligne?.commande_id ?? row.commande_id,
+        numero_commande: l.commande_ligne?.commande.numero_commande ?? null,
+        reference_bc_client: l.commande_ligne?.commande.reference_bc_client ?? null,
+        ordre: l.ordre,
+        article_id: l.article_id,
+        code_article_snapshot: l.code_article_snapshot,
+        designation_snapshot_fr: l.designation_snapshot_fr,
+        designation_snapshot_ar: l.designation_snapshot_ar,
+        designation_complementaire: l.designation_complementaire,
+        unite_code_snapshot: l.unite_code_snapshot,
+        qte_livree: l.qte_livree.toFixed(3),
+        qte_facturee: l.qte_facturee.toFixed(3),
+        prix_unitaire_ht: l.prix_unitaire_ht.toFixed(3),
+        tarif_source: l.tarif_source,
+        tarif_source_id: l.tarif_source_id,
+        discount_type: l.discount_type,
+        taux_remise_pct: l.taux_remise_pct.toFixed(2),
+        remise_fixe_tnd: l.remise_fixe_tnd.toFixed(3),
+        soumis_fodec: l.soumis_fodec,
+        tva_id: l.tva_id,
+        montant_ttc: l.montant_ttc.toFixed(3)
+      }))
+    }));
+  }
+
+  async getUninvoicedDeliveredQtyByOrderLine(
+    tenantId: string,
+    orderId: string
+  ): Promise<Map<string, bigint>> {
+    const blLines = await this.db.deliveryNoteLine.findMany({
+      where: {
+        tenant_id: tenantId,
+        commande_ligne_id: { not: null },
+        commande_ligne: {
+          tenant_id: tenantId,
+          commande_id: orderId
+        },
+        bon_livraison: {
+          tenant_id: tenantId,
+          statut: { in: ["VALIDE", "FACTURE_PARTIELLEMENT"] }
+        }
+      },
+      select: {
+        commande_ligne_id: true,
+        qte_livree: true,
+        qte_facturee: true
+      }
+    });
+
+    const result = new Map<string, bigint>();
+    for (const l of blLines) {
+      if (!l.commande_ligne_id) continue;
+      const liv = tndStringToMillimesBigInt(l.qte_livree.toFixed(3));
+      const fac = tndStringToMillimesBigInt(l.qte_facturee.toFixed(3));
+      const uninvoiced = liv > fac ? liv - fac : 0n;
+      if (uninvoiced > 0n) {
+        result.set(l.commande_ligne_id, (result.get(l.commande_ligne_id) ?? 0n) + uninvoiced);
+      }
+    }
+    return result;
+  }
+
+  async findUninvoicedDeliveryNoteLinesForOrder(
+    tenantId: string,
+    orderId: string
+  ): Promise<UninvoicedDeliveryNoteLineForOrderRecord[]> {
+    const blLines = await this.db.deliveryNoteLine.findMany({
+      where: {
+        tenant_id: tenantId,
+        commande_ligne_id: { not: null },
+        commande_ligne: {
+          tenant_id: tenantId,
+          commande_id: orderId
+        },
+        bon_livraison: {
+          tenant_id: tenantId,
+          statut: { in: ["VALIDE", "FACTURE_PARTIELLEMENT"] }
+        }
+      },
+      include: {
+        bon_livraison: {
+          select: {
+            id: true,
+            numero_bl: true,
+            type_document: true,
+            date_livraison: true,
+            secteur_zone_id: true
+          }
+        },
+        commande_ligne: {
+          select: {
+            commande_id: true,
+            commande: {
+              select: {
+                numero_commande: true,
+                reference_bc_client: true
+              }
+            }
+          }
+        }
+      },
+      orderBy: [
+        { bon_livraison: { date_livraison: "asc" } },
+        { bon_livraison: { numero_bl: "asc" } },
+        { ordre: "asc" }
+      ]
+    });
+
+    const result: UninvoicedDeliveryNoteLineForOrderRecord[] = [];
+    for (const l of blLines) {
+      const liv = tndStringToMillimesBigInt(l.qte_livree.toFixed(3));
+      const fac = tndStringToMillimesBigInt(l.qte_facturee.toFixed(3));
+      if (liv <= fac) continue;
+
+      result.push({
+        id: l.id,
+        bon_livraison_id: l.bon_livraison_id,
+        numero_bl: l.bon_livraison.numero_bl,
+        type_document: l.bon_livraison.type_document,
+        date_livraison: l.bon_livraison.date_livraison,
+        secteur_zone_id: l.bon_livraison.secteur_zone_id,
+        commande_ligne_id: l.commande_ligne_id,
+        commande_id: l.commande_ligne?.commande_id ?? orderId,
+        numero_commande: l.commande_ligne?.commande.numero_commande ?? null,
+        reference_bc_client: l.commande_ligne?.commande.reference_bc_client ?? null,
+        ordre: l.ordre,
+        article_id: l.article_id,
+        code_article_snapshot: l.code_article_snapshot,
+        designation_snapshot_fr: l.designation_snapshot_fr,
+        designation_snapshot_ar: l.designation_snapshot_ar,
+        designation_complementaire: l.designation_complementaire,
+        unite_code_snapshot: l.unite_code_snapshot,
+        qte_livree: l.qte_livree.toFixed(3),
+        qte_facturee: l.qte_facturee.toFixed(3),
+        prix_unitaire_ht: l.prix_unitaire_ht.toFixed(3),
+        tarif_source: l.tarif_source,
+        tarif_source_id: l.tarif_source_id,
+        discount_type: l.discount_type,
+        taux_remise_pct: l.taux_remise_pct.toFixed(2),
+        remise_fixe_tnd: l.remise_fixe_tnd.toFixed(3),
+        soumis_fodec: l.soumis_fodec,
+        tva_id: l.tva_id,
+        montant_ttc: l.montant_ttc.toFixed(3)
+      });
+    }
+    return result;
+  }
+
+  async findOrderLinesByIds(
+    tenantId: string,
+    orderLineIds: string[]
+  ): Promise<OrderLineForInvoicingLookupRecord[]> {
+    if (orderLineIds.length === 0) return [];
+    const rows = await this.db.salesOrderLine.findMany({
+      where: {
+        tenant_id: tenantId,
+        id: { in: orderLineIds }
+      },
+      include: {
+        commande: {
+          select: {
+            id: true,
+            numero_commande: true,
+            reference_bc_client: true
+          }
+        }
+      }
+    });
+
+    return rows.map((row) => ({
+      id: row.id,
+      commande_id: row.commande.id,
+      numero_commande: row.commande.numero_commande,
+      reference_bc_client: row.commande.reference_bc_client,
+      qte_commandee: row.qte_commandee.toFixed(3),
+      qte_facturee: row.qte_facturee.toFixed(3),
+      qte_soldee: row.qte_soldee.toFixed(3),
+      montant_ttc: row.montant_ttc.toFixed(3)
+    }));
+  }
+
+  async isBlRequiredForGoods(tenantId: string): Promise<boolean> {
+    const param = await this.db.generalParameter.findFirst({
+      where: { tenant_id: tenantId, code: "BL_OBLIGATOIRE_POUR_BIENS" },
+      select: { valeur_string: true }
+    });
+    return param?.valeur_string?.toLowerCase() === "true" || param?.valeur_string === "1";
+  }
+
+  async findGoodsArticleIds(tenantId: string, articleIds: string[]): Promise<Set<string>> {
+    if (articleIds.length === 0) return new Set();
+    const rows = await this.db.articleService.findMany({
+      where: {
+        tenant_id: tenantId,
+        id: { in: articleIds }
+      },
+      select: {
+        id: true,
+        type_article: { select: { code: true } },
+        famille: { select: { nature: { select: { code: true } } } }
+      }
+    });
+    const goodsCodes = new Set(["BIEN", "MARCHANDISE", "PRODUIT_FINI", "MATERIEL"]);
+    const result = new Set<string>();
+    for (const r of rows) {
+      if (
+        goodsCodes.has(r.type_article.code.toUpperCase()) ||
+        goodsCodes.has(r.famille.nature.code.toUpperCase())
+      ) {
+        result.add(r.id);
+      }
+    }
+    return result;
   }
 }

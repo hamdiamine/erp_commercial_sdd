@@ -128,6 +128,9 @@ const ROUTE_RULES: readonly RouteRule[] = [
         "referentials:read",
         "parameters:manage",
         "sales:read",
+        "sales.delivery_notes.read",
+        "sales.delivery_notes.write",
+        "delivery_note:create",
         "sales.invoices.read",
         "sales.invoices.write",
         "sales.credit_notes.read",
@@ -267,6 +270,9 @@ const ROUTE_RULES: readonly RouteRule[] = [
         "products:manage",
         "price_lists:manage",
         "sales:read",
+        "sales.delivery_notes.read",
+        "sales.delivery_notes.write",
+        "delivery_note:create",
         "sales.invoices.read",
         "sales.invoices.write",
         "sales.credit_notes.read",
@@ -574,6 +580,9 @@ const ROUTE_RULES: readonly RouteRule[] = [
         "referentials:read",
         "customers:manage",
         "sales:read",
+        "sales.delivery_notes.read",
+        "sales.delivery_notes.write",
+        "delivery_note:create",
         "sales.invoices.read",
         "sales.invoices.write",
         "sales.credit_notes.read",
@@ -770,6 +779,12 @@ const ROUTE_RULES: readonly RouteRule[] = [
     target: "commercial"
   },
   {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/quotes/${UUID_SEG}/unlock-expired$`),
+    access: { kind: "permissions", anyOf: ["sales.quotes.unlock_expired"] },
+    target: "commercial"
+  },
+  {
     method: "GET",
     pattern: new RegExp(`^/api/sales/quotes/${UUID_SEG}/pdf$`),
     access: { kind: "permissions", anyOf: ["sales:read", "quote:create", "quote:validate"] },
@@ -880,6 +895,111 @@ const ROUTE_RULES: readonly RouteRule[] = [
   },
 
   // ==========================================================================
+  // Commercial Service — Sales Flow Lot 5 (Delivery Notes & PV de Réception)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/sales\/(?:delivery-notes|orders)\/deliverable-lines$/,
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.delivery_notes.read",
+        "delivery_note:create",
+        "sales.delivery_notes.write",
+        "delivery_note:validate",
+        "sales.delivery_notes.validate",
+        "sales.orders.read"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/sales\/delivery-notes$/,
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.delivery_notes.read",
+        "delivery_note:create",
+        "sales.delivery_notes.write",
+        "delivery_note:validate",
+        "sales.delivery_notes.validate"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/sales\/delivery-notes$/,
+    access: { kind: "permissions", anyOf: ["delivery_note:create", "sales.delivery_notes.write"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/delivery-notes/from-order/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["delivery_note:create", "sales.delivery_notes.write"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/sales/delivery-notes/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.delivery_notes.read",
+        "delivery_note:create",
+        "sales.delivery_notes.write",
+        "delivery_note:validate",
+        "sales.delivery_notes.validate"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/sales/delivery-notes/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["delivery_note:create", "sales.delivery_notes.write"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/delivery-notes/${UUID_SEG}/validate$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["delivery_note:validate", "sales.delivery_notes.validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/delivery-notes/${UUID_SEG}/cancel$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["delivery_note:cancel", "sales.delivery_notes.cancel"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/sales/delivery-notes/${UUID_SEG}/pdf$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.delivery_notes.read",
+        "delivery_note:create",
+        "sales.delivery_notes.write",
+        "delivery_note:validate",
+        "sales.delivery_notes.validate"
+      ]
+    },
+    target: "commercial"
+  },
+
+  // ==========================================================================
   // Commercial Service — Sales Flow Lot 3 (Invoices)
   // ==========================================================================
   {
@@ -889,6 +1009,9 @@ const ROUTE_RULES: readonly RouteRule[] = [
       kind: "permissions",
       anyOf: [
         "sales:read",
+        "sales.delivery_notes.read",
+        "sales.delivery_notes.write",
+        "delivery_note:create",
         "sales.invoices.read",
         "invoice:create",
         "sales.invoices.write",
@@ -917,12 +1040,21 @@ const ROUTE_RULES: readonly RouteRule[] = [
     target: "commercial"
   },
   {
+    method: "POST",
+    pattern: /^\/api\/sales\/invoices\/from-delivery-notes$/,
+    access: { kind: "permissions", anyOf: ["invoice:create", "sales.invoices.write"] },
+    target: "commercial"
+  },
+  {
     method: "GET",
     pattern: new RegExp(`^/api/sales/invoices/${UUID_SEG}$`),
     access: {
       kind: "permissions",
       anyOf: [
         "sales:read",
+        "sales.delivery_notes.read",
+        "sales.delivery_notes.write",
+        "delivery_note:create",
         "sales.invoices.read",
         "invoice:create",
         "sales.invoices.write",
@@ -966,6 +1098,9 @@ const ROUTE_RULES: readonly RouteRule[] = [
       kind: "permissions",
       anyOf: [
         "sales:read",
+        "sales.delivery_notes.read",
+        "sales.delivery_notes.write",
+        "delivery_note:create",
         "sales.invoices.read",
         "invoice:create",
         "sales.invoices.write",

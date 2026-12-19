@@ -240,6 +240,17 @@ export const commercialQuoteExpiredEventSchema = baseEventEnvelopeSchema.extend(
   })
 });
 
+export const commercialQuoteExpirationUnlockedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.quote.expiration_unlocked"),
+  payload: z.object({
+    quote_id: z.string().uuid(),
+    numero_devis: z.string().min(1),
+    date_expiration: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    motif_deblocage_expiration: z.string().min(10),
+    unlocked_at: z.string().datetime()
+  })
+});
+
 export const commercialQuoteConvertedEventSchema = baseEventEnvelopeSchema.extend({
   event_type: z.literal("commercial.quote.converted"),
   payload: z.object({
@@ -310,6 +321,59 @@ export const commercialOrderCancelledEventSchema = baseEventEnvelopeSchema.exten
   })
 });
 
+export const commercialDeliveryNoteCreatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.delivery_note.created"),
+  payload: z.object({
+    delivery_note_id: z.string().uuid(),
+    numero_bl: z.string().min(1),
+    type_document: z.enum(["BON_LIVRAISON", "PV_RECEPTION"]),
+    source_order_id: z.string().uuid().nullable().optional(),
+    customer_id: z.string().uuid(),
+    montant_ttc: tndAmountStringSchema
+  })
+});
+
+export const commercialDeliveryNoteValidatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.delivery_note.validated"),
+  payload: z.object({
+    delivery_note_id: z.string().uuid(),
+    numero_bl: z.string().min(1),
+    type_document: z.enum(["BON_LIVRAISON", "PV_RECEPTION"]),
+    source_order_id: z.string().uuid().nullable().optional(),
+    customer_id: z.string().uuid(),
+    montant_ht: tndAmountStringSchema,
+    montant_fodec: tndAmountStringSchema,
+    montant_tva: tndAmountStringSchema,
+    montant_ttc: tndAmountStringSchema,
+    validated_at: z.string().datetime()
+  })
+});
+
+export const commercialDeliveryNoteCancelledEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.delivery_note.cancelled"),
+  payload: z.object({
+    delivery_note_id: z.string().uuid(),
+    numero_bl: z.string().min(1),
+    type_document: z.enum(["BON_LIVRAISON", "PV_RECEPTION"]),
+    source_order_id: z.string().uuid().nullable().optional(),
+    customer_id: z.string().uuid(),
+    motif_annulation: z.string().min(10),
+    cancelled_at: z.string().datetime()
+  })
+});
+
+export const commercialDeliveryNoteInvoicedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.delivery_note.invoiced"),
+  payload: z.object({
+    delivery_note_id: z.string().uuid(),
+    numero_bl: z.string().min(1),
+    invoice_id: z.string().uuid(),
+    invoice_number: z.string().min(1),
+    customer_id: z.string().uuid(),
+    new_status: z.enum(["FACTURE_PARTIELLEMENT", "FACTURE"])
+  })
+});
+
 export const commercialInvoiceCreatedEventSchema = baseEventEnvelopeSchema.extend({
   event_type: z.literal("commercial.invoice.created"),
   payload: z.object({
@@ -326,6 +390,7 @@ export const commercialInvoiceValidatedEventSchema = baseEventEnvelopeSchema.ext
     invoice_id: z.string().uuid(),
     invoice_number: z.string().min(1),
     customer_id: z.string().uuid(),
+    source_delivery_note_ids: z.array(z.string().uuid()).optional(),
     total_ht: tndAmountStringSchema,
     total_fodec: tndAmountStringSchema,
     total_tva: tndAmountStringSchema,
@@ -404,12 +469,17 @@ export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialQuoteValidatedEventSchema,
   commercialQuoteRejectedEventSchema,
   commercialQuoteExpiredEventSchema,
+  commercialQuoteExpirationUnlockedEventSchema,
   commercialQuoteConvertedEventSchema,
   commercialOrderCreatedEventSchema,
   commercialOrderCreditBlockedEventSchema,
   commercialOrderCreditUnblockedEventSchema,
   commercialOrderClosedEventSchema,
   commercialOrderCancelledEventSchema,
+  commercialDeliveryNoteCreatedEventSchema,
+  commercialDeliveryNoteValidatedEventSchema,
+  commercialDeliveryNoteCancelledEventSchema,
+  commercialDeliveryNoteInvoicedEventSchema,
   commercialInvoiceCreatedEventSchema,
   commercialInvoiceValidatedEventSchema,
   commercialInvoiceValidationCancelledEventSchema,
@@ -441,6 +511,9 @@ export type CommercialQuoteSubmittedEvent = z.infer<typeof commercialQuoteSubmit
 export type CommercialQuoteValidatedEvent = z.infer<typeof commercialQuoteValidatedEventSchema>;
 export type CommercialQuoteRejectedEvent = z.infer<typeof commercialQuoteRejectedEventSchema>;
 export type CommercialQuoteExpiredEvent = z.infer<typeof commercialQuoteExpiredEventSchema>;
+export type CommercialQuoteExpirationUnlockedEvent = z.infer<
+  typeof commercialQuoteExpirationUnlockedEventSchema
+>;
 export type CommercialQuoteConvertedEvent = z.infer<typeof commercialQuoteConvertedEventSchema>;
 export type CommercialOrderCreatedEvent = z.infer<typeof commercialOrderCreatedEventSchema>;
 export type CommercialOrderCreditBlockedEvent = z.infer<
@@ -451,6 +524,18 @@ export type CommercialOrderCreditUnblockedEvent = z.infer<
 >;
 export type CommercialOrderClosedEvent = z.infer<typeof commercialOrderClosedEventSchema>;
 export type CommercialOrderCancelledEvent = z.infer<typeof commercialOrderCancelledEventSchema>;
+export type CommercialDeliveryNoteCreatedEvent = z.infer<
+  typeof commercialDeliveryNoteCreatedEventSchema
+>;
+export type CommercialDeliveryNoteValidatedEvent = z.infer<
+  typeof commercialDeliveryNoteValidatedEventSchema
+>;
+export type CommercialDeliveryNoteCancelledEvent = z.infer<
+  typeof commercialDeliveryNoteCancelledEventSchema
+>;
+export type CommercialDeliveryNoteInvoicedEvent = z.infer<
+  typeof commercialDeliveryNoteInvoicedEventSchema
+>;
 export type CommercialInvoiceCreatedEvent = z.infer<typeof commercialInvoiceCreatedEventSchema>;
 export type CommercialInvoiceValidatedEvent = z.infer<typeof commercialInvoiceValidatedEventSchema>;
 export type CommercialInvoiceValidationCancelledEvent = z.infer<
@@ -477,12 +562,17 @@ export const kafkaEventSchema = z.discriminatedUnion("event_type", [
   commercialQuoteValidatedEventSchema,
   commercialQuoteRejectedEventSchema,
   commercialQuoteExpiredEventSchema,
+  commercialQuoteExpirationUnlockedEventSchema,
   commercialQuoteConvertedEventSchema,
   commercialOrderCreatedEventSchema,
   commercialOrderCreditBlockedEventSchema,
   commercialOrderCreditUnblockedEventSchema,
   commercialOrderClosedEventSchema,
   commercialOrderCancelledEventSchema,
+  commercialDeliveryNoteCreatedEventSchema,
+  commercialDeliveryNoteValidatedEventSchema,
+  commercialDeliveryNoteCancelledEventSchema,
+  commercialDeliveryNoteInvoicedEventSchema,
   commercialInvoiceCreatedEventSchema,
   commercialInvoiceValidatedEventSchema,
   commercialInvoiceValidationCancelledEventSchema,

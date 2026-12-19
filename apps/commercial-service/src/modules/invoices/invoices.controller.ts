@@ -3,6 +3,7 @@ import { extractTenantContext } from "../../middlewares/tenantContext.js";
 import type {
   CancelValidationBody,
   CreateInvoiceBody,
+  CreateInvoiceFromDeliveryNotesBody,
   CreateInvoiceFromOrderBody,
   FromOrderParams,
   InvoiceIdParams,
@@ -45,6 +46,16 @@ export class InvoicesController {
     const orderId = params.orderId ?? params.id!;
     const body = request.body as CreateInvoiceFromOrderBody;
     const created = await this.service.createFromOrder(ctx, orderId, body);
+    return reply.status(201).send(created);
+  };
+
+  createFromDeliveryNotes = async (
+    request: FastifyRequest,
+    reply: FastifyReply
+  ): Promise<FastifyReply> => {
+    const ctx = extractTenantContext(request);
+    const body = request.body as CreateInvoiceFromDeliveryNotesBody;
+    const created = await this.service.createFromDeliveryNotes(ctx, body);
     return reply.status(201).send(created);
   };
 

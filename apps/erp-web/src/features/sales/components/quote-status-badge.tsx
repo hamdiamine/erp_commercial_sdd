@@ -8,6 +8,7 @@ const STATUS_VARIANT_MAP: Record<QuoteStatus, BadgeProps["variant"]> = {
   VALIDE: "success",
   REJETE: "danger",
   EXPIRE: "outline",
+  CONVERTI_PARTIELLEMENT: "warning",
   CONVERTI: "success"
 };
 

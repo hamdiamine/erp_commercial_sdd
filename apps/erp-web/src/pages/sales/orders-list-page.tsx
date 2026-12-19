@@ -18,6 +18,7 @@ import {
   Search,
   ShieldAlert,
   TrendingUp,
+  Truck,
   Unlock
 } from "lucide-react";
 import {
@@ -133,14 +134,24 @@ export function OrdersListPage() {
         cell: ({ row }) => {
           const o = row.original;
           return (
-            <button
-              type="button"
-              onClick={() => navigate(`/sales/orders/${o.id}`)}
-              className="font-mono text-sm font-semibold text-primary hover:underline tabular-nums"
-              dir="ltr"
-            >
-              {o.numero_commande}
-            </button>
+            <div className="min-w-0">
+              <button
+                type="button"
+                onClick={() => navigate(`/sales/orders/${o.id}`)}
+                className="font-mono text-sm font-semibold text-primary hover:underline tabular-nums"
+                dir="ltr"
+              >
+                {o.numero_commande}
+              </button>
+              {o.reference_bc_client && (
+                <p
+                  dir="ltr"
+                  className="truncate font-mono text-[11px] text-muted-foreground tabular-nums"
+                >
+                  {t("sales:orders.table.bcClientPrefix", { ref: o.reference_bc_client })}
+                </p>
+              )}
+            </div>
           );
         }
       },
@@ -273,6 +284,25 @@ export function OrdersListPage() {
                   </Button>
                 </Can>
               )}
+
+              {(o.statut === "EN_COURS" || o.statut === "LIVREE_PARTIELLEMENT") &&
+                o.lignes.some(
+                  (l) =>
+                    Number(l.qte_commandee) - Number(l.qte_livree) - Number(l.qte_soldee) > 0
+                ) && (
+                  <Can anyOf={["delivery_note:create", "sales.delivery_notes.write"]}>
+                    <Button
+                      type="button"
+                      variant="outline"
+                      size="sm"
+                      onClick={() => navigate(`/sales/delivery-notes/new?orderId=${o.id}`)}
+                      className="h-8 gap-1 px-2 text-xs"
+                    >
+                      <Truck className="h-3.5 w-3.5" />
+                      <span>{t("sales:deliveryNotes.deliverFromOrder")}</span>
+                    </Button>
+                  </Can>
+                )}
 
               {(o.statut === "EN_COURS" ||
                 o.statut === "LIVREE_PARTIELLEMENT" ||

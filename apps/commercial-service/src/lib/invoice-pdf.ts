@@ -77,7 +77,27 @@ export async function generateInvoicePdfBuffer(
 
     // 2. Client & Document Metadata Box
     const infoY = 122;
-    const infoHeight = invoice.vat_suspension_applied ? 98 : 84;
+    const uniqueClientPoRefs = Array.from(
+      new Set([
+        ...(invoice.references_bc_client ?? []),
+        ...(invoice.commande?.reference_bc_client?.trim()
+          ? [invoice.commande.reference_bc_client.trim()]
+          : [])
+      ])
+    );
+    const referenceBcClientText =
+      uniqueClientPoRefs.length > 0 ? uniqueClientPoRefs.join(", ") : null;
+    const linkedOrderNumbers = Array.from(
+      new Set([
+        ...(invoice.commandes_liees ?? []).map((o) => o.numero_commande),
+        ...(invoice.commande ? [invoice.commande.numero_commande] : [])
+      ])
+    );
+    const hasBls = Boolean(invoice.delivery_notes && invoice.delivery_notes.length > 0);
+    const infoHeight =
+      (invoice.vat_suspension_applied ? 98 : 84) +
+      (hasBls ? 18 : 0) +
+      (referenceBcClientText ? 16 : 0);
     doc
       .fillColor("#f8fafc")
       .rect(40, infoY, pageWidth, infoHeight)
@@ -119,9 +139,28 @@ export async function generateInvoicePdfBuffer(
         );
     }
 
-    const originText = invoice.commande
-      ? `Commande N° ${invoice.commande.numero_commande}`
-      : "Facturation directe";
+    if (hasBls && invoice.delivery_notes) {
+      const blLabel = invoice.delivery_notes
+        .map((bl) => `${bl.numero_bl} (${bl.date_livraison})`)
+        .join(", ");
+      const blY = invoice.vat_suspension_applied ? infoY + 95 : infoY + 79;
+      doc
+        .fillColor("#1e293b")
+        .font("Helvetica-Bold")
+        .fontSize(8)
+        .text(`Bons de Livraison / PV rattachés : ${blLabel}`, 52, blY, {
+          width: pageWidth - 24
+        });
+    }
+
+    const originText =
+      linkedOrderNumbers.length > 1
+        ? `Commandes N° ${linkedOrderNumbers.join(", ")}`
+        : linkedOrderNumbers.length === 1
+          ? `Commande N° ${linkedOrderNumbers[0]!}`
+          : hasBls
+            ? "Consolidation BL"
+            : "Facturation directe";
 
     doc
       .fillColor("#0f172a")
@@ -131,15 +170,29 @@ export async function generateInvoicePdfBuffer(
       .font("Helvetica")
       .fontSize(8.5)
       .fillColor("#334155")
-      .text(`Origine : ${originText}`, 358, infoY + 23, { width: 185 })
+      .text(`Origine : ${originText}`, 358, infoY + 23, { width: 185 });
+
+    let metaRightY = infoY + 37;
+    if (referenceBcClientText) {
+      const bcLabel = _lang === "ar" ? "N° BC Client / رقم طلب الزبون" : "N° BC Client";
+      doc
+        .fillColor("#0f172a")
+        .font("Helvetica-Bold")
+        .fontSize(8.5)
+        .text(`${bcLabel} : ${referenceBcClientText}`, 358, metaRightY, { width: 185 });
+      metaRightY += 16;
+      doc.font("Helvetica").fillColor("#334155");
+    }
+
+    doc
       .text(
         `Modalite : ${safeText(invoice.modalite_paiement?.libelle_fr)}`,
         358,
-        infoY + 37,
+        metaRightY,
         { width: 185 }
       )
-      .text(`Exercice : ${String(invoice.exercice_comptable)}`, 358, infoY + 51, { width: 185 })
-      .text("Devise : TND (Dinars Tunisiens)", 358, infoY + 65, { width: 185 });
+      .text(`Exercice : ${String(invoice.exercice_comptable)}`, 358, metaRightY + 14, { width: 185 })
+      .text("Devise : TND (Dinars Tunisiens)", 358, metaRightY + 28, { width: 185 });
 
     // 3. Lines Table
     let cursorY = infoY + infoHeight + 14;

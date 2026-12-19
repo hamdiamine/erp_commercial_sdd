@@ -28,6 +28,8 @@ import { QuotesListPage } from "./pages/sales/quotes-list-page.js";
 import { QuoteWorkspacePage } from "./pages/sales/quote-workspace-page.js";
 import { OrdersListPage } from "./pages/sales/orders-list-page.js";
 import { OrderWorkspacePage } from "./pages/sales/order-workspace-page.js";
+import { DeliveryNotesListPage } from "./pages/sales/delivery-notes-list-page.js";
+import { DeliveryNoteWorkspacePage } from "./pages/sales/delivery-note-workspace-page.js";
 import { InvoicesListPage } from "./pages/sales/invoices-list-page.js";
 import { InvoiceWorkspacePage } from "./pages/sales/invoice-workspace-page.js";
 import { CreditNotesListPage } from "./pages/sales/credit-notes-list-page.js";
@@ -140,6 +142,50 @@ export function App() {
                       ]}
                     >
                       <OrderWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/delivery-notes"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "sales:read",
+                        "sales.delivery_notes.read",
+                        "delivery_note:create",
+                        "sales.delivery_notes.write",
+                        "delivery_note:validate",
+                        "sales.delivery_notes.validate"
+                      ]}
+                    >
+                      <DeliveryNotesListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/delivery-notes/new"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["delivery_note:create", "sales.delivery_notes.write"]}
+                    >
+                      <DeliveryNoteWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/delivery-notes/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "sales:read",
+                        "sales.delivery_notes.read",
+                        "delivery_note:create",
+                        "sales.delivery_notes.write",
+                        "delivery_note:validate",
+                        "sales.delivery_notes.validate"
+                      ]}
+                    >
+                      <DeliveryNoteWorkspacePage />
                     </ProtectedRoute>
                   }
                 />

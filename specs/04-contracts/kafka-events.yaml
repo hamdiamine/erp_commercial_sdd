@@ -82,6 +82,8 @@ channels:
         $ref: '#/components/messages/CommercialQuoteRejected'
       quoteExpired:
         $ref: '#/components/messages/CommercialQuoteExpired'
+      quoteExpirationUnlocked:
+        $ref: '#/components/messages/CommercialQuoteExpirationUnlocked'
       quoteConverted:
         $ref: '#/components/messages/CommercialQuoteConverted'
       orderCreated:
@@ -94,6 +96,14 @@ channels:
         $ref: '#/components/messages/CommercialOrderClosed'
       orderCancelled:
         $ref: '#/components/messages/CommercialOrderCancelled'
+      deliveryNoteCreated:
+        $ref: '#/components/messages/CommercialDeliveryNoteCreated'
+      deliveryNoteValidated:
+        $ref: '#/components/messages/CommercialDeliveryNoteValidated'
+      deliveryNoteCancelled:
+        $ref: '#/components/messages/CommercialDeliveryNoteCancelled'
+      deliveryNoteInvoiced:
+        $ref: '#/components/messages/CommercialDeliveryNoteInvoiced'
       invoiceCreated:
         $ref: '#/components/messages/CommercialInvoiceCreated'
       invoiceValidated:
@@ -344,6 +354,14 @@ components:
                     items:
                       type: string
                       format: uuid
+                  source_order_ids:
+                    type: array
+                    items:
+                      type: string
+                      format: uuid
+                  billing_mode:
+                    type: string
+                    enum: [DELIVERED_ONLY, ORDER_REMAINING, FROM_DELIVERY_NOTES, DIRECT]
                   total_ttc:
                     $ref: '#/components/schemas/TndAmountString'
 
@@ -378,6 +396,19 @@ components:
                   customer_id:
                     type: string
                     format: uuid
+                  source_delivery_note_ids:
+                    type: array
+                    items:
+                      type: string
+                      format: uuid
+                  source_order_ids:
+                    type: array
+                    items:
+                      type: string
+                      format: uuid
+                  billing_mode:
+                    type: string
+                    enum: [DELIVERED_ONLY, ORDER_REMAINING, FROM_DELIVERY_NOTES, DIRECT]
                   total_ht:
                     $ref: '#/components/schemas/TndAmountString'
                   total_fodec:
@@ -766,9 +797,29 @@ components:
                   numero_devis: { type: string }
                   date_expiration: { type: string, format: date }
 
+    CommercialQuoteExpirationUnlocked:
+      name: commercial.quote.expiration_unlocked
+      title: Déblocage motivé et tracé d'un devis expiré (permission sales.quotes.unlock_expired)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.quote.expiration_unlocked
+              payload:
+                type: object
+                required: [quote_id, numero_devis, date_expiration, motif_deblocage_expiration, unlocked_at]
+                properties:
+                  quote_id: { type: string, format: uuid }
+                  numero_devis: { type: string }
+                  date_expiration: { type: string, format: date }
+                  motif_deblocage_expiration: { type: string }
+                  unlocked_at: { type: string, format: date-time }
+
     CommercialQuoteConverted:
       name: commercial.quote.converted
-      title: Conversion d'un devis valide en commande client
+      title: Conversion totale ou partielle (1:N) d'un devis en commande client
       payload:
         allOf:
           - $ref: '#/components/schemas/EventEnvelope'
@@ -784,7 +835,10 @@ components:
                   numero_devis: { type: string }
                   order_id: { type: string, format: uuid }
                   numero_commande: { type: string }
+                  reference_bc_client: { type: string, nullable: true }
                   customer_id: { type: string, format: uuid }
+                  quote_new_status: { type: string, enum: [CONVERTI_PARTIELLEMENT, CONVERTI] }
+                  is_partial: { type: boolean }
 
     CommercialOrderCreated:
       name: commercial.order.created
@@ -802,6 +856,7 @@ components:
                 properties:
                   order_id: { type: string, format: uuid }
                   numero_commande: { type: string }
+                  reference_bc_client: { type: string, nullable: true }
                   source_quote_id: { type: string, format: uuid, nullable: true }
                   customer_id: { type: string, format: uuid }
                   total_ttc: { $ref: '#/components/schemas/TndAmountString' }
@@ -949,3 +1004,101 @@ components:
                         facture_id: { type: string, format: uuid }
                         montant_affecte_tnd: { $ref: '#/components/schemas/TndAmountString' }
                   validated_at: { type: string, format: date-time }
+
+    CommercialDeliveryNoteCreated:
+      name: commercial.delivery_note.created
+      title: Création d'un brouillon de Bon de Livraison ou PV de Réception (direct ou depuis commande)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.delivery_note.created
+              payload:
+                type: object
+                required: [delivery_note_id, numero_bl, type_document, customer_id, montant_ttc]
+                properties:
+                  delivery_note_id: { type: string, format: uuid }
+                  numero_bl: { type: string }
+                  type_document: { type: string, enum: [BON_LIVRAISON, PV_RECEPTION] }
+                  source_order_id: { type: string, format: uuid, nullable: true }
+                  source_order_ids:
+                    type: array
+                    items: { type: string, format: uuid }
+                  customer_id: { type: string, format: uuid }
+                  montant_ttc: { $ref: '#/components/schemas/TndAmountString' }
+
+    CommercialDeliveryNoteValidated:
+      name: commercial.delivery_note.validated
+      title: Validation définitive d'un Bon de Livraison ou PV de Réception (numéro sans trou, MAJ commande/encours)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.delivery_note.validated
+              payload:
+                type: object
+                required: [delivery_note_id, numero_bl, type_document, customer_id, montant_ht, montant_fodec, montant_tva, montant_ttc, validated_at]
+                properties:
+                  delivery_note_id: { type: string, format: uuid }
+                  numero_bl: { type: string }
+                  type_document: { type: string, enum: [BON_LIVRAISON, PV_RECEPTION] }
+                  source_order_id: { type: string, format: uuid, nullable: true }
+                  source_order_ids:
+                    type: array
+                    items: { type: string, format: uuid }
+                  customer_id: { type: string, format: uuid }
+                  montant_ht: { $ref: '#/components/schemas/TndAmountString' }
+                  montant_fodec: { $ref: '#/components/schemas/TndAmountString' }
+                  montant_tva: { $ref: '#/components/schemas/TndAmountString' }
+                  montant_ttc: { $ref: '#/components/schemas/TndAmountString' }
+                  validated_at: { type: string, format: date-time }
+
+    CommercialDeliveryNoteCancelled:
+      name: commercial.delivery_note.cancelled
+      title: Annulation motivée d'un Bon de Livraison ou PV de Réception validé non facturé
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.delivery_note.cancelled
+              payload:
+                type: object
+                required: [delivery_note_id, numero_bl, type_document, customer_id, motif_annulation, cancelled_at]
+                properties:
+                  delivery_note_id: { type: string, format: uuid }
+                  numero_bl: { type: string }
+                  type_document: { type: string, enum: [BON_LIVRAISON, PV_RECEPTION] }
+                  source_order_id: { type: string, format: uuid, nullable: true }
+                  source_order_ids:
+                    type: array
+                    items: { type: string, format: uuid }
+                  customer_id: { type: string, format: uuid }
+                  motif_annulation: { type: string }
+                  cancelled_at: { type: string, format: date-time }
+
+    CommercialDeliveryNoteInvoiced:
+      name: commercial.delivery_note.invoiced
+      title: Mise à jour de facturation (partielle ou totale) d'un Bon de Livraison / PV suite à validation facture
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.delivery_note.invoiced
+              payload:
+                type: object
+                required: [delivery_note_id, numero_bl, invoice_id, invoice_number, customer_id, new_status]
+                properties:
+                  delivery_note_id: { type: string, format: uuid }
+                  numero_bl: { type: string }
+                  invoice_id: { type: string, format: uuid }
+                  invoice_number: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  new_status: { type: string, enum: [FACTURE_PARTIELLEMENT, FACTURE] }

@@ -4,6 +4,7 @@ export type QuoteStatus =
   | "VALIDE"
   | "REJETE"
   | "EXPIRE"
+  | "CONVERTI_PARTIELLEMENT"
   | "CONVERTI";
 
 export type TariffSource =
@@ -72,6 +73,8 @@ export interface SalesQuoteLineDto {
   designation_complementaire: string | null;
   unite_code_snapshot: string;
   quantite: string;
+  qte_commandee: string;
+  qte_reliquat: string;
   prix_unitaire_ht: string;
   tarif_source: TariffSource;
   tarif_source_id: string | null;
@@ -103,6 +106,15 @@ export interface SalesQuoteVersionDto {
   created_at: string;
 }
 
+export interface SalesQuoteConvertedOrderDto {
+  id: string;
+  numero_commande: string;
+  reference_bc_client: string | null;
+  date_commande: string;
+  statut: OrderStatus;
+  total_ttc: string;
+}
+
 export interface SalesQuoteDto {
   id: string;
   tenant_id: string;
@@ -125,6 +137,11 @@ export interface SalesQuoteDto {
   commentaire_rejet: string | null;
   validated_by: string | null;
   validated_at: string | null;
+  expiration_debloquee: boolean;
+  debloque_expiration_par: string | null;
+  debloque_expiration_at: string | null;
+  motif_deblocage_expiration: string | null;
+  is_expired: boolean;
   notes: string | null;
   total_brut_ht: string;
   total_remise: string;
@@ -172,6 +189,7 @@ export interface SalesQuoteDto {
     intitule: string;
   } | null;
   lignes: SalesQuoteLineDto[];
+  commandes: SalesQuoteConvertedOrderDto[];
   versions?: SalesQuoteVersionDto[];
   created_at: string;
   updated_at: string;
@@ -185,6 +203,7 @@ export interface SalesQuoteKpisDto {
   valides_count: number;
   rejetes_count: number;
   expires_count: number;
+  convertis_partiellement_count: number;
   convertis_count: number;
   montant_en_cours_tnd: string;
   montant_valide_mois_tnd: string;
@@ -254,6 +273,7 @@ export interface DuplicateOrderAlertDto {
 
 export interface SalesOrderLineDto {
   id: string;
+  devis_ligne_id: string | null;
   ordre: number;
   article_id: string;
   code_article_snapshot: string;
@@ -291,6 +311,7 @@ export interface SalesOrderDto {
   id: string;
   tenant_id: string;
   numero_commande: string;
+  reference_bc_client: string | null;
   devis_id: string | null;
   client_id: string;
   secteur_zone_id: string;
@@ -364,6 +385,16 @@ export interface SalesOrderDto {
     libelle_ar: string | null;
   } | null;
   lignes: SalesOrderLineDto[];
+  billing_summary?: {
+    delivered_pct: number;
+    uninvoiced_delivery_notes: Array<{
+      id: string;
+      numero_bl: string;
+      date_livraison: string;
+    }>;
+    has_uninvoiced_delivered_lines: boolean;
+    has_direct_remaining_lines: boolean;
+  };
   created_at: string;
   updated_at: string;
   version_lock: number;
@@ -393,6 +424,7 @@ export interface PaginatedSalesOrdersResponse {
 
 export interface CreateSalesOrderPayload {
   client_id: string;
+  reference_bc_client?: string | null;
   date_commande: string;
   date_livraison_prevue: string;
   modalite_paiement_id: string;
@@ -401,7 +433,17 @@ export interface CreateSalesOrderPayload {
   lignes: SalesQuoteLinePayload[];
 }
 
+export interface ConvertQuoteToOrderPayload {
+  reference_bc_client?: string | null;
+  date_commande?: string;
+  lines?: Array<{
+    devisLigneId: string;
+    quantite: number;
+  }>;
+}
+
 export interface UpdateSalesOrderPayload {
+  reference_bc_client?: string | null;
   date_livraison_prevue?: string;
   modalite_paiement_id?: string;
   formule_penalite_id?: string | null;
@@ -444,6 +486,8 @@ export interface SalesInvoiceLineDto {
   designation_complementaire: string | null;
   unite_code_snapshot: string;
   quantite: string;
+  qte_commandee: string;
+  qte_reliquat: string;
   prix_unitaire_ht: string;
   prix_verrouille: boolean;
   tarif_source: TariffSource;
@@ -577,8 +621,16 @@ export interface SalesInvoiceDto {
   commande?: {
     id: string;
     numero_commande: string;
+    reference_bc_client?: string | null;
     statut: OrderStatus;
   } | null;
+  commandes_liees?: Array<{
+    id: string;
+    numero_commande: string;
+    reference_bc_client?: string | null;
+    statut: OrderStatus;
+  }>;
+  references_bc_client?: string[];
   client?: {
     id: string;
     code_client: string;
@@ -603,6 +655,12 @@ export interface SalesInvoiceDto {
   lignes: SalesInvoiceLineDto[];
   echeancier: PaymentScheduleDto[];
   avoirs?: InvoiceCreditNoteLinkDto[];
+  delivery_notes?: Array<{
+    bon_livraison_id: string;
+    numero_bl: string;
+    type_document: DeliveryNoteType;
+    date_livraison: string;
+  }>;
 }
 
 export interface SalesInvoiceKpisDto {
@@ -641,7 +699,10 @@ export interface CreateSalesInvoicePayload {
   lignes: SalesInvoiceLinePayload[];
 }
 
+export type InvoiceFromOrderMode = "DELIVERED_ONLY" | "ORDER_REMAINING";
+
 export interface CreateInvoiceFromOrderPayload {
+  mode?: InvoiceFromOrderMode;
   date_facture?: string;
   modalite_paiement_id?: string;
   formule_penalite_id?: string | null;
@@ -686,6 +747,8 @@ export interface SalesCreditNoteLineDto {
   designation_complementaire: string | null;
   unite_code_snapshot: string;
   quantite: string;
+  qte_commandee: string;
+  qte_reliquat: string;
   prix_unitaire_ht: string;
   discount_type: LineDiscountType;
   taux_remise_pct: string;
@@ -854,4 +917,239 @@ export interface UpdateSalesCreditNotePayload {
   allocations?: CreditNoteAllocationPayload[];
   lignes?: CreditNoteLinePayload[];
   version_lock?: number;
+}
+
+// ============================================================================
+// Sales Flow Lot 5 — Delivery Notes & PV de Réception
+// ============================================================================
+
+export type DeliveryNoteType = "BON_LIVRAISON" | "PV_RECEPTION";
+export type DeliveryNoteStatus =
+  | "BROUILLON"
+  | "VALIDE"
+  | "FACTURE_PARTIELLEMENT"
+  | "FACTURE"
+  | "ANNULE";
+
+export interface DeliverableOrderLineDto {
+  commande_ligne_id: string;
+  commande_id: string;
+  numero_commande: string;
+  reference_bc_client: string | null;
+  date_commande: string;
+  statut_commande: string;
+  ordre: number;
+  article_id: string;
+  code_article_snapshot: string;
+  designation_snapshot_fr: string;
+  designation_snapshot_ar: string | null;
+  designation_complementaire: string | null;
+  unite_code_snapshot: string;
+  qte_commandee: string;
+  qte_livree: string;
+  qte_facturee: string;
+  qte_soldee: string;
+  qte_restante_a_livrer: string;
+  prix_unitaire_ht: string;
+  discount_type: LineDiscountType;
+  taux_remise_pct: string;
+  remise_fixe_tnd: string;
+  soumis_fodec: boolean;
+  tva_id: string;
+  tva_code_snapshot: string;
+  taux_tva_theorique: string;
+  taux_tva_effectif: string;
+}
+
+export interface DeliveryNoteLineDto {
+  id: string;
+  ordre: number;
+  commande_ligne_id: string | null;
+  commande_id?: string | null;
+  numero_commande?: string | null;
+  reference_bc_client?: string | null;
+  article_id: string;
+  code_article_snapshot: string;
+  designation_snapshot_fr: string;
+  designation_snapshot_ar: string | null;
+  designation_complementaire: string | null;
+  unite_code_snapshot: string;
+  qte_livree: string;
+  qte_facturee: string;
+  qte_restante_a_facturer: string;
+  prix_unitaire_ht: string;
+  tarif_source: TariffSource;
+  tarif_source_id: string | null;
+  discount_type: LineDiscountType;
+  taux_remise_pct: string;
+  remise_fixe_tnd: string;
+  soumis_fodec: boolean;
+  tva_id: string;
+  tva_code_snapshot: string;
+  taux_tva_theorique: string;
+  taux_tva_effectif: string;
+  brut_ht: string;
+  montant_remise: string;
+  net_ht: string;
+  montant_fodec: string;
+  base_tva: string;
+  montant_tva: string;
+  montant_ttc: string;
+  numero_serie_lot: string | null;
+}
+
+export interface DeliveryNoteDto {
+  id: string;
+  tenant_id: string;
+  numero_bl: string;
+  has_legal_number: boolean;
+  exercice_comptable: number;
+  type_document: DeliveryNoteType;
+  commande_id: string | null;
+  commande: {
+    id: string;
+    numero_commande: string;
+    reference_bc_client?: string | null;
+    statut: string;
+  } | null;
+  commandes_liees?: Array<{
+    id: string;
+    numero_commande: string;
+    reference_bc_client?: string | null;
+    statut: string;
+  }>;
+  client_id: string;
+  client: {
+    id: string;
+    code_client: string;
+    raison_sociale: string;
+    matricule_fiscal: string;
+    registre_rne: string | null;
+    adresse: string;
+    telephone: string;
+    email_facturation: string;
+    statut: string;
+    encours_autorise_tnd: string;
+    encours_consomme_tnd: string;
+  } | null;
+  secteur_zone_id: string;
+  date_livraison: string;
+  adresse_livraison: string | null;
+  transporteur: string | null;
+  immatriculation_vehicule: string | null;
+  nom_chauffeur: string | null;
+  observations: string | null;
+  imprimer_valorise: boolean;
+  statut: DeliveryNoteStatus;
+  validated_by: string | null;
+  validated_at: string | null;
+  motif_annulation: string | null;
+  cancelled_by: string | null;
+  cancelled_at: string | null;
+  montant_brut_ht: string;
+  total_remise: string;
+  montant_ht: string;
+  montant_fodec: string;
+  total_base_tva: string;
+  montant_tva: string;
+  total_tva_suspendue: string;
+  montant_ttc: string;
+  ventilation_tva: VatBreakdownItemDto[];
+  client_snapshot: Record<string, unknown>;
+  lignes: DeliveryNoteLineDto[];
+  factures_liees: Array<{
+    facture_id: string;
+    reference_facture: string;
+    date_facture: string;
+    statut_facture: string;
+    net_a_payer_ttc: string;
+  }>;
+  created_at: string;
+  updated_at: string;
+  version_lock: number;
+}
+
+export interface DeliveryNoteKpisDto {
+  nb_brouillons: number;
+  nb_valides_a_facturer: number;
+  nb_factures_partiels: number;
+  nb_factures_mois: number;
+  nb_pv_reception: number;
+  montant_ht_non_facture_tnd: string;
+  montant_ttc_non_facture_tnd: string;
+}
+
+export interface PaginatedDeliveryNotesResponse {
+  data: DeliveryNoteDto[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+  kpis: DeliveryNoteKpisDto;
+}
+
+export interface DeliveryNoteLinePayload {
+  article_id: string;
+  commande_ligne_id?: string | null;
+  designation_complementaire?: string | null;
+  qte_livree: string;
+  prix_unitaire_ht?: string;
+  discount_type?: LineDiscountType;
+  taux_remise_pct?: number;
+  remise_fixe_tnd?: string;
+  tva_id?: string;
+  numero_serie_lot?: string | null;
+}
+
+export interface CreateDeliveryNotePayload {
+  type_document: DeliveryNoteType;
+  client_id: string;
+  secteur_zone_id?: string;
+  date_livraison: string;
+  adresse_livraison?: string | null;
+  transporteur?: string | null;
+  immatriculation_vehicule?: string | null;
+  nom_chauffeur?: string | null;
+  observations?: string | null;
+  imprimer_valorise?: boolean;
+  lignes: DeliveryNoteLinePayload[];
+}
+
+export interface CreateDeliveryNoteFromOrderPayload {
+  type_document?: DeliveryNoteType;
+  date_livraison?: string;
+  adresse_livraison?: string | null;
+  transporteur?: string | null;
+  immatriculation_vehicule?: string | null;
+  nom_chauffeur?: string | null;
+  observations?: string | null;
+  imprimer_valorise?: boolean;
+  lignes?: Array<{
+    commande_ligne_id: string;
+    qte_livree: string;
+    numero_serie_lot?: string | null;
+    designation_complementaire?: string | null;
+  }>;
+}
+
+export interface UpdateDeliveryNotePayload {
+  type_document?: DeliveryNoteType;
+  date_livraison?: string;
+  adresse_livraison?: string | null;
+  transporteur?: string | null;
+  immatriculation_vehicule?: string | null;
+  nom_chauffeur?: string | null;
+  observations?: string | null;
+  imprimer_valorise?: boolean;
+  lignes?: DeliveryNoteLinePayload[];
+  version_lock?: number;
+}
+
+export interface CreateInvoiceFromDeliveryNotesPayload {
+  deliveryNoteIds: string[];
+  dateFacture?: string;
+  modalitePaiementId?: string;
+  notes?: string | null;
 }

@@ -22,8 +22,10 @@ import {
   Save,
   Send,
   ShieldAlert,
+  ShieldCheck,
   Sparkles,
   Trash2,
+  Unlock,
   XCircle
 } from "lucide-react";
 import { toast } from "sonner";
@@ -54,9 +56,11 @@ import {
   ArticleCombobox,
   CustomerCombobox
 } from "../../features/sales/components/quote-comboboxes.js";
+import { QuoteConvertOrderDialog } from "../../features/sales/components/quote-convert-order-dialog.js";
 import { QuotePdfPreviewSheet } from "../../features/sales/components/quote-pdf-preview-sheet.js";
 import { QuoteRejectDialog } from "../../features/sales/components/quote-reject-dialog.js";
 import { QuoteStatusBadge } from "../../features/sales/components/quote-status-badge.js";
+import { QuoteUnlockExpiredDialog } from "../../features/sales/components/quote-unlock-expired-dialog.js";
 import {
   resolveSalesPricingApi,
   useCreateQuoteMutation,
@@ -66,7 +70,6 @@ import {
   useUpdateQuoteMutation,
   useValidateQuoteMutation
 } from "../../features/sales/quotes-hooks.js";
-import { useConvertQuoteToOrderMutation } from "../../features/sales/orders-hooks.js";
 import type {
   LinkedArticleResolution,
   QuoteStatus,
@@ -184,11 +187,16 @@ function QuoteStepper({ status }: { status: QuoteStatus }) {
     {
       key: "validation",
       active: status === "EN_VALIDATION",
-      done: status === "VALIDE" || status === "CONVERTI" || status === "EXPIRE"
+      done:
+        status === "VALIDE" ||
+        status === "CONVERTI_PARTIELLEMENT" ||
+        status === "CONVERTI" ||
+        status === "EXPIRE"
     },
     {
       key: "validated",
-      active: status === "VALIDE" || status === "CONVERTI",
+      active:
+        status === "VALIDE" || status === "CONVERTI_PARTIELLEMENT" || status === "CONVERTI",
       done: status === "CONVERTI"
     }
   ];
@@ -246,7 +254,6 @@ export function QuoteWorkspacePage() {
   const submitMutation = useSubmitQuoteMutation();
   const validateMutation = useValidateQuoteMutation();
   const reviseMutation = useReviseQuoteMutation();
-  const convertToOrderMutation = useConvertQuoteToOrderMutation();
 
   // Form state
   const [clientId, setClientId] = React.useState("");
@@ -258,6 +265,8 @@ export function QuoteWorkspacePage() {
   const [notes, setNotes] = React.useState("");
   const [lines, setLines] = React.useState<EditableQuoteLine[]>([createEmptyLine()]);
   const [initializedId, setInitializedId] = React.useState<string | null>(null);
+  const [convertOpen, setConvertOpen] = React.useState(false);
+  const [unlockExpiredOpen, setUnlockExpiredOpen] = React.useState(false);
 
   const [rejectOpen, setRejectOpen] = React.useState(false);
   const [pdfOpen, setPdfOpen] = React.useState(false);
@@ -695,17 +704,6 @@ export function QuoteWorkspacePage() {
     }
   };
 
-  const handleConvertToOrder = async () => {
-    if (!quote) return;
-    try {
-      const order = await convertToOrderMutation.mutateAsync(quote.id);
-      toast.success(t("sales:quotes.toasts.convertedToOrder", { numero: order.numero_commande }));
-      navigate(`/sales/orders/${order.id}`);
-    } catch (error) {
-      toast.error(t(getApiErrorTranslationKey(error)));
-    }
-  };
-
   if (!isNew && quoteQuery.isLoading) {
     return (
       <div className="space-y-4">
@@ -724,11 +722,29 @@ export function QuoteWorkspacePage() {
   const canRevise =
     !isNew &&
     (currentStatus === "VALIDE" || currentStatus === "REJETE" || currentStatus === "EXPIRE");
+  const isQuoteExpired =
+    !isNew &&
+    quote !== undefined &&
+    (quote.is_expired ?? (quote.statut === "EXPIRE" || quote.date_expiration < todayIso()));
+  const hasRemainingLines =
+    quote !== undefined &&
+    quote.lignes.some((l) => Number.parseFloat(l.qte_reliquat ?? l.quantite) > 0);
+  const canUnlockExpired =
+    !isNew &&
+    quote !== undefined &&
+    isQuoteExpired &&
+    !quote.expiration_debloquee &&
+    hasRemainingLines &&
+    (currentStatus === "VALIDE" ||
+      currentStatus === "CONVERTI_PARTIELLEMENT" ||
+      currentStatus === "EXPIRE");
   const canConvertToOrder =
     !isNew &&
     quote !== undefined &&
-    currentStatus === "VALIDE" &&
-    quote.date_expiration >= todayIso();
+    hasRemainingLines &&
+    (((currentStatus === "VALIDE" || currentStatus === "CONVERTI_PARTIELLEMENT") &&
+      (!isQuoteExpired || quote.expiration_debloquee)) ||
+      (currentStatus === "EXPIRE" && quote.expiration_debloquee));
 
   return (
     <div className="space-y-5 pb-12">
@@ -871,8 +887,7 @@ export function QuoteWorkspacePage() {
                 <Button
                   type="button"
                   size="sm"
-                  onClick={() => void handleConvertToOrder()}
-                  disabled={convertToOrderMutation.isPending}
+                  onClick={() => setConvertOpen(true)}
                   className="gap-1.5"
                 >
                   <ArrowRightCircle className="h-4 w-4" />
@@ -903,6 +918,76 @@ export function QuoteWorkspacePage() {
 
       {/* Contextual Alerts Banner */}
       <div className="space-y-2">
+        {canUnlockExpired && quote && (
+          <div className="flex flex-wrap items-center justify-between gap-3 rounded-md border border-rose-500/50 bg-rose-500/10 px-4 py-3 text-xs text-rose-800 dark:text-rose-300">
+            <div className="flex items-start gap-2.5">
+              <AlertTriangle className="mt-0.5 h-4 w-4 shrink-0" />
+              <div>
+                <p className="font-semibold">{t("sales:quotes.alerts.expiredBlockedTitle")}</p>
+                <p className="mt-0.5">
+                  {t("sales:quotes.alerts.expiredBlockedDescription", {
+                    date: quote.date_expiration
+                  })}
+                </p>
+              </div>
+            </div>
+            <Can permission="sales.quotes.unlock_expired">
+              <Button
+                type="button"
+                variant="destructive"
+                size="sm"
+                onClick={() => setUnlockExpiredOpen(true)}
+                className="gap-1.5"
+              >
+                <Unlock className="h-3.5 w-3.5" />
+                <span>{t("sales:quotes.actions.unlockExpired")}</span>
+              </Button>
+            </Can>
+          </div>
+        )}
+
+        {quote?.expiration_debloquee && quote.motif_deblocage_expiration && (
+          <div className="flex items-start gap-2.5 rounded-md border border-emerald-500/40 bg-emerald-500/10 px-4 py-3 text-xs text-emerald-800 dark:text-emerald-300">
+            <ShieldCheck className="mt-0.5 h-4 w-4 shrink-0" />
+            <div>
+              <p className="font-semibold">{t("sales:quotes.alerts.expirationUnlockedTitle")}</p>
+              <p className="mt-0.5">
+                {t("sales:quotes.alerts.expirationUnlockedDescription", {
+                  reason: quote.motif_deblocage_expiration
+                })}
+              </p>
+            </div>
+          </div>
+        )}
+
+        {quote && quote.commandes && quote.commandes.length > 0 && (
+          <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-primary/30 bg-primary/5 px-4 py-2.5 text-xs">
+            <div className="flex flex-wrap items-center gap-2">
+              <span className="font-semibold text-foreground">
+                {t("sales:quotes.alerts.convertedOrdersTitle", {
+                  count: quote.commandes.length
+                })}
+              </span>
+              <div className="flex flex-wrap items-center gap-1.5">
+                {quote.commandes.map((cmd) => (
+                  <button
+                    key={cmd.id}
+                    type="button"
+                    onClick={() => navigate(`/sales/orders/${cmd.id}`)}
+                    className="inline-flex items-center gap-1.5 rounded-md border border-primary/30 bg-background px-2 py-0.5 font-mono text-[11px] font-medium text-primary hover:bg-primary/10"
+                    dir="ltr"
+                  >
+                    <span>{cmd.numero_commande}</span>
+                    {cmd.reference_bc_client && (
+                      <span className="text-muted-foreground">({cmd.reference_bc_client})</span>
+                    )}
+                  </button>
+                ))}
+              </div>
+            </div>
+          </div>
+        )}
+
         {!isEditable && quote && (
           <div className="flex items-center gap-2 rounded-md border border-border bg-muted/60 px-4 py-2.5 text-xs text-muted-foreground">
             <Info className="h-4 w-4 shrink-0 text-primary" />
@@ -1612,6 +1697,20 @@ export function QuoteWorkspacePage() {
       {/* Modals */}
       {quote && (
         <>
+          <QuoteConvertOrderDialog
+            open={convertOpen}
+            onOpenChange={setConvertOpen}
+            quote={quote}
+            onConverted={(order) => navigate(`/sales/orders/${order.id}`)}
+          />
+          <QuoteUnlockExpiredDialog
+            open={unlockExpiredOpen}
+            onOpenChange={setUnlockExpiredOpen}
+            quoteId={quote.id}
+            numeroDevis={quote.numero_devis}
+            dateExpiration={quote.date_expiration}
+            onUnlocked={() => setInitializedId(null)}
+          />
           <QuoteRejectDialog
             open={rejectOpen}
             onOpenChange={setRejectOpen}

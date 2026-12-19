@@ -10,6 +10,7 @@ export const quoteStatusEnumSchema = z.enum([
   "VALIDE",
   "REJETE",
   "EXPIRE",
+  "CONVERTI_PARTIELLEMENT",
   "CONVERTI"
 ]);
 
@@ -88,6 +89,23 @@ export const rejectQuoteBodySchema = z
   })
   .strict();
 
+export const unlockExpiredQuoteBodySchema = z
+  .object({
+    motif: z.string().trim().max(1000).optional(),
+    motif_deblocage_expiration: z.string().trim().max(1000).optional()
+  })
+  .strict()
+  .refine(
+    (data) => {
+      const value = (data.motif ?? data.motif_deblocage_expiration ?? "").trim();
+      return value.length >= 10;
+    },
+    {
+      message: "Le motif de déblocage doit contenir au moins 10 caractères",
+      path: ["motif"]
+    }
+  );
+
 export const quotePdfQuerySchema = z.object({
   lang: z.enum(["fr", "ar"]).default("fr")
 });
@@ -98,4 +116,5 @@ export type QuoteLineInput = z.infer<typeof quoteLineInputSchema>;
 export type CreateQuoteBody = z.infer<typeof createQuoteBodySchema>;
 export type UpdateQuoteBody = z.infer<typeof updateQuoteBodySchema>;
 export type RejectQuoteBody = z.infer<typeof rejectQuoteBodySchema>;
+export type UnlockExpiredQuoteBody = z.infer<typeof unlockExpiredQuoteBodySchema>;
 export type QuotePdfQuery = z.infer<typeof quotePdfQuerySchema>;

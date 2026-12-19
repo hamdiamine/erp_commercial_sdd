@@ -37,11 +37,19 @@ export async function generateOrderPdfBuffer(order: OrderDto): Promise<Buffer> {
       ? `Origine : Devis ${order.devis.numero_devis} v${String(order.devis.version_num)}`
       : "Origine : Commande directe";
 
+    const bcClientSuffix = order.reference_bc_client
+      ? `  |  N° BC Client : ${order.reference_bc_client}`
+      : "";
+
     doc
       .font("Helvetica")
       .fontSize(9.5)
       .fillColor("#cbd5e1")
-      .text(`N° ${order.numero_commande}  |  Statut : ${order.statut}  |  ${originText}`, 54, 78);
+      .text(
+        `N° ${order.numero_commande}${bcClientSuffix}  |  Statut : ${order.statut}  |  ${originText}`,
+        54,
+        78
+      );
 
     doc
       .fillColor("#ffffff")
@@ -91,14 +99,20 @@ export async function generateOrderPdfBuffer(order: OrderDto): Promise<Buffer> {
       .font("Helvetica")
       .fontSize(9)
       .fillColor("#334155")
-      .text(`Modalité : ${paymentLabel}`, 355, clientBoxY + 26, { width: 190 })
+      .text(`Modalité : ${paymentLabel}`, 355, clientBoxY + 24, { width: 190 })
       .text(
         `Pénalité : ${order.formule_penalite ? `${order.formule_penalite.code} — ${order.formule_penalite.intitule}` : "Aucune"}`,
         355,
-        clientBoxY + 42,
+        clientBoxY + 38,
         { width: 190 }
       )
-      .text("Devise : TND (Dinars Tunisiens)", 355, clientBoxY + 58);
+      .text(
+        `N° BC Client : ${safeText(order.reference_bc_client, "—")}`,
+        355,
+        clientBoxY + 52,
+        { width: 190 }
+      )
+      .text("Devise : TND (Dinars Tunisiens)", 355, clientBoxY + 66);
 
     // Lines Table
     let cursorY = clientBoxY + 102;

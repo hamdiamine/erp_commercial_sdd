@@ -58,5 +58,25 @@
     "valeur_string": "false",
     "modifiable": true,
     "description": "Active ou désactive l'autorisation de sortie de stock au-delà du disponible."
+  },
+  {
+    "code": "BL_IMPRESSION_VALORISEE_DEFAUT",
+    "libelle_fr": "Impression valorisée des BL par défaut",
+    "libelle_ar": "طباعة وصل التسليم بالأسعار افتراضياً",
+    "type_valeur": "BOOLEAN",
+    "valeur_numerique": null,
+    "valeur_string": "false",
+    "modifiable": true,
+    "description": "Si activé, les bons de livraison sont imprimés avec prix et totaux par défaut (sinon non valorisés pour le transport/chauffeur)."
+  },
+  {
+    "code": "BL_OBLIGATOIRE_POUR_BIENS",
+    "libelle_fr": "BL obligatoire avant facturation des biens matériels",
+    "libelle_ar": "وصل التسليم إجباري قبل فوترة السلع المادية",
+    "type_valeur": "BOOLEAN",
+    "valeur_numerique": null,
+    "valeur_string": "false",
+    "modifiable": true,
+    "description": "Si activé, interdit la facturation directe sans Bon de Livraison pour les articles de type bien matériel (les prestations de services restent libres)."
   }
 ]

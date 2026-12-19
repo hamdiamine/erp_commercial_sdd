@@ -24,6 +24,7 @@ import {
   ShieldAlert,
   ShieldCheck,
   Trash2,
+  Truck,
   Unlock
 } from "lucide-react";
 import { toast } from "sonner";
@@ -228,6 +229,7 @@ export function OrderWorkspacePage() {
   const [dateLivraison, setDateLivraison] = React.useState(todayIso());
   const [modalitePaiementId, setModalitePaiementId] = React.useState("");
   const [formulePenaliteId, setFormulePenaliteId] = React.useState("");
+  const [referenceBcClient, setReferenceBcClient] = React.useState("");
   const [notes, setNotes] = React.useState("");
   const [lines, setLines] = React.useState<EditableOrderLine[]>([createEmptyOrderLine()]);
   const [initializedId, setInitializedId] = React.useState<string | null>(null);
@@ -298,6 +300,7 @@ export function OrderWorkspacePage() {
     setDateLivraison(order.date_livraison_prevue);
     setModalitePaiementId(order.modalite_paiement_id);
     setFormulePenaliteId(order.formule_penalite_id ?? "");
+    setReferenceBcClient(order.reference_bc_client ?? "");
     setNotes(order.notes ?? "");
     setLines(
       order.lignes.length > 0
@@ -523,6 +526,7 @@ export function OrderWorkspacePage() {
       if (isNew) {
         const created = await createMutation.mutateAsync({
           client_id: clientId,
+          reference_bc_client: referenceBcClient.trim() || null,
           date_commande: dateCommande,
           date_livraison_prevue: dateLivraison,
           modalite_paiement_id: modalitePaiementId,
@@ -543,6 +547,7 @@ export function OrderWorkspacePage() {
       const updated = await updateMutation.mutateAsync({
         id: order.id,
         payload: {
+          reference_bc_client: referenceBcClient.trim() || null,
           date_livraison_prevue: dateLivraison,
           modalite_paiement_id: modalitePaiementId,
           formule_penalite_id: formulePenaliteId || null,
@@ -569,6 +574,7 @@ export function OrderWorkspacePage() {
     navigate,
     notes,
     order,
+    referenceBcClient,
     t,
     updateMutation
   ]);
@@ -693,6 +699,26 @@ export function OrderWorkspacePage() {
             )}
 
             {order &&
+              (order.statut === "EN_COURS" || order.statut === "LIVREE_PARTIELLEMENT") &&
+              order.lignes.some(
+                (l) =>
+                  Number(l.qte_commandee) - Number(l.qte_livree) - Number(l.qte_soldee) > 0
+              ) && (
+                <Can anyOf={["delivery_note:create", "sales.delivery_notes.write"]}>
+                  <Button
+                    type="button"
+                    variant="secondary"
+                    size="sm"
+                    onClick={() => navigate(`/sales/delivery-notes/new?orderId=${order.id}`)}
+                    className="gap-1.5"
+                  >
+                    <Truck className="h-4 w-4" />
+                    <span>{t("sales:deliveryNotes.deliverFromOrder")}</span>
+                  </Button>
+                </Can>
+              )}
+
+            {order &&
               (order.statut === "EN_COURS" ||
                 order.statut === "LIVREE_PARTIELLEMENT" ||
                 order.statut === "LIVREE") &&
@@ -704,10 +730,24 @@ export function OrderWorkspacePage() {
                 <Button
                   type="button"
                   size="sm"
-                  onClick={() => setInvoiceModalOpen(true)}
+                  disabled={createInvoiceFromOrderMutation.isPending}
+                  onClick={() => {
+                    if (order.billing_summary?.has_uninvoiced_delivered_lines) {
+                      setInvoiceModalOpen(true);
+                    } else {
+                      void handleConfirmCreateInvoice(order.id, {
+                        mode: "ORDER_REMAINING",
+                        date_facture: todayIso()
+                      });
+                    }
+                  }}
                   className="gap-1.5"
                 >
-                  <FileSpreadsheet className="h-4 w-4" />
+                  {createInvoiceFromOrderMutation.isPending ? (
+                    <Loader2 className="h-4 w-4 animate-spin" />
+                  ) : (
+                    <FileSpreadsheet className="h-4 w-4" />
+                  )}
                   <span>{t("sales:orders.actions.invoice")}</span>
                 </Button>
               </Can>
@@ -1017,6 +1057,22 @@ export function OrderWorkspacePage() {
                   ))}
                 </select>
               </div>
+            </div>
+            <div className="space-y-1.5">
+              <Label htmlFor="order-bc-client" className="text-xs">
+                {t("sales:orders.header.bcClientLabel")}
+              </Label>
+              <Input
+                id="order-bc-client"
+                type="text"
+                dir="ltr"
+                value={referenceBcClient}
+                disabled={!isEditable}
+                onChange={(e) => setReferenceBcClient(e.target.value)}
+                placeholder={t("sales:orders.header.bcClientPlaceholder")}
+                maxLength={100}
+                className="h-9 font-mono"
+              />
             </div>
           </CardContent>
         </Card>

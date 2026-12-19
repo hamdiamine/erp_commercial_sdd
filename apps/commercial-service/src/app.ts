@@ -110,6 +110,13 @@ import {
 } from "./modules/orders/orders.repository.js";
 import { registerOrdersRoutes } from "./modules/orders/orders.route.js";
 import { OrdersService } from "./modules/orders/orders.service.js";
+import { DeliveryNotesController } from "./modules/delivery-notes/delivery-notes.controller.js";
+import {
+  PrismaDeliveryNotesRepository,
+  type DeliveryNotesRepository
+} from "./modules/delivery-notes/delivery-notes.repository.js";
+import { registerDeliveryNotesRoutes } from "./modules/delivery-notes/delivery-notes.route.js";
+import { DeliveryNotesService } from "./modules/delivery-notes/delivery-notes.service.js";
 import { InvoicesController } from "./modules/invoices/invoices.controller.js";
 import {
   PrismaInvoicesRepository,
@@ -145,6 +152,7 @@ export interface CommercialAppDeps {
   salesPricingRepository?: SalesPricingRepository;
   quotesRepository?: QuotesRepository;
   ordersRepository?: OrdersRepository;
+  deliveryNotesRepository?: DeliveryNotesRepository;
   invoicesRepository?: InvoicesRepository;
   creditNotesRepository?: CreditNotesRepository;
 }
@@ -187,6 +195,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.quotesRepository ?? new PrismaQuotesRepository(prisma);
   const ordersRepository =
     deps.ordersRepository ?? new PrismaOrdersRepository(prisma);
+  const deliveryNotesRepository =
+    deps.deliveryNotesRepository ?? new PrismaDeliveryNotesRepository(prisma);
   const invoicesRepository =
     deps.invoicesRepository ?? new PrismaInvoicesRepository(prisma);
   const creditNotesRepository =
@@ -256,6 +266,14 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   );
   const ordersController = new OrdersController(ordersService);
 
+  const deliveryNotesService = new DeliveryNotesService(
+    deliveryNotesRepository,
+    salesPricingService,
+    salesPricingRepository,
+    eventPublisher
+  );
+  const deliveryNotesController = new DeliveryNotesController(deliveryNotesService);
+
   const invoicesService = new InvoicesService(
     invoicesRepository,
     salesPricingService,
@@ -299,6 +317,7 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerSalesPricingRoutes(app, salesPricingController);
   registerQuotesRoutes(app, quotesController);
   registerOrdersRoutes(app, ordersController);
+  registerDeliveryNotesRoutes(app, deliveryNotesController);
   registerInvoicesRoutes(app, invoicesController);
   registerCreditNotesRoutes(app, creditNotesController);
 

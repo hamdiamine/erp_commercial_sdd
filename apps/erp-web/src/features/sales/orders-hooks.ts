@@ -2,6 +2,7 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "../../lib/api-client.js";
 import { SALES_QUOTES_KEY } from "./quotes-hooks.js";
 import type {
+  ConvertQuoteToOrderPayload,
   CreateSalesOrderPayload,
   OrderStatus,
   PaginatedSalesOrdersResponse,
@@ -79,11 +80,16 @@ export function useCreateOrderMutation() {
 export function useConvertQuoteToOrderMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (quoteId: string) =>
-      apiRequest<SalesOrderDto>(`/api/sales/orders/from-quote/${quoteId}`, {
+    mutationFn: (
+      input: string | { quoteId: string; payload?: ConvertQuoteToOrderPayload }
+    ) => {
+      const quoteId = typeof input === "string" ? input : input.quoteId;
+      const payload = typeof input === "string" ? {} : (input.payload ?? {});
+      return apiRequest<SalesOrderDto>(`/api/sales/orders/from-quote/${quoteId}`, {
         method: "POST",
-        body: {}
-      }),
+        body: payload
+      });
+    },
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: SALES_ORDERS_KEY });
       void queryClient.invalidateQueries({ queryKey: SALES_QUOTES_KEY });

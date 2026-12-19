@@ -48,6 +48,11 @@ describe("API Gateway — Sales Flow Lot 1 Route Policy & RBAC", () => {
       access: { kind: "permissions", anyOf: ["quote:create"] }
     });
 
+    expect(resolveRoute("POST", `/api/sales/quotes/${SAMPLE_UUID}/unlock-expired`)).toEqual({
+      target: "commercial",
+      access: { kind: "permissions", anyOf: ["sales.quotes.unlock_expired"] }
+    });
+
     expect(resolveRoute("GET", `/api/sales/quotes/${SAMPLE_UUID}/pdf?lang=fr`)).toEqual({
       target: "commercial",
       access: { kind: "permissions", anyOf: ["sales:read", "quote:create", "quote:validate"] }

@@ -24,6 +24,7 @@
       "EN_COURS": "قيد الإعداد",
       "EN_VALIDATION": "بانتظار المصادقة",
       "VALIDE": "مصادق عليها",
+      "CONVERTI_PARTIELLEMENT": "محوّلة جزئياً",
       "REJETE": "مرفوضة",
       "EXPIRE": "منتهية الصلاحية"
     },
@@ -33,6 +34,7 @@
       "VALIDE": "مصادق عليه",
       "REJETE": "مرفوض",
       "EXPIRE": "منتهي الصلاحية",
+      "CONVERTI_PARTIELLEMENT": "محوّل جزئياً",
       "CONVERTI": "محوّل لطلب"
     },
     "stepper": {
@@ -48,7 +50,8 @@
       "status": "الحالة",
       "actions": "الإجراءات",
       "expiresOn": "ينتهي {{date}}",
-      "creditAlertBadge": "تنبيه السقف"
+      "creditAlertBadge": "تنبيه السقف",
+      "ordersCreatedCount": "{{count}} طلب(ات) منشأة"
     },
     "actions": {
       "open": "فتح / تعديل",
@@ -60,6 +63,7 @@
       "revise": "مراجعة v{{next}}",
       "createNextVersion": "إنشاء v{{next}}",
       "convertToOrder": "تحويل إلى طلب",
+      "unlockExpired": "رفع القفل للطلب",
       "previewPdf": "معاينة PDF",
       "downloadPdf": "تحميل PDF",
       "printPdf": "طباعة",
@@ -78,7 +82,12 @@
       "rejectedBannerTitle": "عرض مرفوض",
       "rejectedBannerReason": "السبب: {{reason}}",
       "priceListGenerated": "تم إنشاء جدول أسعار للحريف تلقائياً: {{code}}",
-      "readOnlyBanner": "هذا العرض مقفل ({{status}}). أنشئ نسخة جديدة (v{{next}}) لإجراء تعديلات."
+      "readOnlyBanner": "هذا العرض مقفل ({{status}}). أنشئ نسخة جديدة (v{{next}}) لإجراء تعديلات.",
+      "expiredBlockedTitle": "عرض منتهي الصلاحية — التحويل إلى طلب محجوب تلقائياً",
+      "expiredBlockedDescription": "انتهت صلاحية هذا العرض بتاريخ {{date}}. يجب على مسؤول مخوّل رفع القفل مع ذكر السبب قبل إنشاء أي طلب جديد.",
+      "expirationUnlockedTitle": "تم رفع قفل انتهاء الصلاحية استثنائياً",
+      "expirationUnlockedDescription": "السبب الموثّق: {{reason}}",
+      "convertedOrdersTitle": "الطلبات المنشأة ({{count}}):"
     },
     "header": {
       "clientSection": "الحريف والملف المالي",
@@ -168,6 +177,26 @@
       "confirm": "تأكيد الرفض",
       "noReasons": "لا توجد أسباب رفض (MOTIF_REJET) نشطة مهيأة في المراجع."
     },
+    "convertModal": {
+      "title": "تحويل العرض {{numero}} إلى طلب",
+      "description": "جميع السطور المتبقية محددة مسبقاً بنسبة 100% من المتبقي. أكّد مباشرة أو عدّل الكميات لطلب جزئي.",
+      "bcClientLabel": "رقم طلب الزبون (اختياري)",
+      "bcClientPlaceholder": "مثال: PO-2026-00412",
+      "linesTitle": "السطور المتبقية للطلب",
+      "selectedCount": "{{selected}} / {{total}} سطر محدد",
+      "remainingCol": "المتبقي",
+      "qtyToOrderCol": "الكمية المطلوبة",
+      "invalidQtyError": "يجب أن تكون كل كمية محددة أكبر من 0 وأقل من أو تساوي المتبقي المتاح.",
+      "confirm": "إنشاء الطلب"
+    },
+    "unlockExpiredModal": {
+      "title": "رفع قفل العرض المنتهي {{numero}}",
+      "description": "انتهت صلاحية هذا العرض بتاريخ {{date}}. يتم توثيق رفع القفل الاستثنائي في سجل التدقيق ويسمح بإنشاء طلبات.",
+      "reasonLabel": "سبب رفع القفل الإجباري (10 أحرف على الأقل)",
+      "reasonPlaceholder": "مثال: موافقة استثنائية من الإدارة التجارية بعد تأخر وصول طلب الحريف...",
+      "minCharsHint": "{{current}} / {{min}} حرفاً كحد أدنى",
+      "confirm": "رفع القفل للطلب"
+    },
     "pdfSheet": {
       "title": "معاينة PDF — {{numero}} v{{version}}",
       "description": "وثيقة مولدة بحسابات جبائية معتمدة عبر @repo/fiscal-tn.",
@@ -183,6 +212,7 @@
       "rejected": "تم رفض العرض {{numero}}.",
       "revised": "تم إنشاء النسخة v{{version}} في حالة قيد الإعداد.",
       "convertedToOrder": "تم تحويل العرض إلى الطلب {{numero}}.",
+      "expirationUnlocked": "تم رفع قفل العرض {{numero}} للطلب بنجاح.",
       "validationErrorClient": "يرجى اختيار حريف.",
       "validationErrorPayment": "يرجى اختيار شرط الدفع.",
       "validationErrorLines": "أضف سطراً واحداً على الأقل مكتملاً بالمادة والكمية > 0 وسعر الوحدة."
@@ -196,7 +226,7 @@
     "backToList": "العودة إلى الطلبات",
     "emptyTitle": "لا توجد طلبات حرفاء",
     "emptyDescription": "أنشئ طلباً مباشراً، حوّل عرض سعر مصادقاً عليه أو عدّل معايير البحث.",
-    "searchPlaceholder": "بحث برقم الطلب، الحريف أو المعرّف الجبائي...",
+    "searchPlaceholder": "بحث برقم الطلب، رقم طلب الزبون، الحريف أو المعرّف الجبائي...",
     "kpis": {
       "inProgress": "قيد التنفيذ",
       "creditBlocked": "مجمدة بسبب السقف",
@@ -228,6 +258,7 @@
     },
     "table": {
       "number": "رقم الطلب",
+      "bcClientPrefix": "طلب الزبون: {{ref}}",
       "origin": "المصدر",
       "originDirect": "مباشر",
       "originQuote": "عرض {{numero}}",
@@ -269,7 +300,9 @@
       "deliveryDate": "التسليم المتوقع",
       "penaltyFormula": "صيغة غرامة التأخير",
       "noPenaltyFormula": "بدون صيغة غرامة",
-      "sourceQuote": "محوّل من العرض {{numero}}"
+      "sourceQuote": "محوّل من العرض {{numero}}",
+      "bcClientLabel": "رقم طلب الزبون (ERP الحريف)",
+      "bcClientPlaceholder": "مثال: PO-2026-00412 (اختياري)"
     },
     "lines": {
       "qtyOrdered": "المطلوبة",
@@ -451,6 +484,11 @@
       "fromOrder": {
         "title": "فوترة طلب الحريف",
         "description": "فوترة كلية أو جزئية من الطلب {{numero}} ({{client}}).",
+        "modeDeliveredRecommended": "فوترة الكميات المسلمة عبر وصولات التسليم (موصى به)",
+        "modeDeliveredHint": "يشمل فقط سطور وصولات التسليم المصادق عليها وغير المفوترة التابعة لهذا الطلب دون خطر الفوترة المزدوجة.",
+        "deliveredPctLabel": "مسلم",
+        "modeRemainingSecondary": "فوترة المتبقي من الطلب (خدمات)",
+        "modeRemainingHint": "فوترة المتبقي غير المسلم عبر وصل تسليم مباشرة (خدمات أو فوترة مباشرة).",
         "remainingQty": "المتبقي للفوترة",
         "invoiceQty": "الكمية للفوترة",
         "overflowWarning": "كمية مدخلة تتجاوز المتبقي القابل للفوترة.",
@@ -621,6 +659,135 @@
       "updated": "تم حفظ الإشعار الدائن.",
       "submitted": "تم إرسال الإشعار الدائن للمصادقة.",
       "validated": "تمت المصادقة على الإشعار الدائن تحت المرجع القانوني {{reference}}."
+    }
+  },
+  "deliveryNotes": {
+    "title": "وصولات التسليم ومحاضر الاستلام",
+    "subtitle": "تابع تسليم البضائع ومحاضر استلام الخدمات وادمج عدة وصولات تسليم في فاتورة واحدة.",
+    "newButton": "وصل تسليم / محضر جديد",
+    "deliverFromOrder": "تسليم (إنشاء وصل)",
+    "sourceDeliveryNotes": "وصولات التسليم المرتبطة",
+    "types": {
+      "BON_LIVRAISON": "وصل تسليم (بضائع)",
+      "PV_RECEPTION": "محضر استلام (خدمات)",
+      "shortBl": "وصل تسليم",
+      "shortPv": "محضر استلام"
+    },
+    "statuses": {
+      "BROUILLON": "مسودة",
+      "VALIDE": "مصادق عليه",
+      "FACTURE_PARTIELLEMENT": "مفوتر جزئياً",
+      "FACTURE": "مفوتر",
+      "ANNULE": "ملغى"
+    },
+    "kpis": {
+      "drafts": "المسودات",
+      "toInvoice": "مصادق عليها للفوترة",
+      "invoicedMonth": "المفوترة هذا الشهر",
+      "unbilledAmount": "مسلم غير مفوتر (باحتساب الأداء)"
+    },
+    "tabs": {
+      "all": "الكل",
+      "drafts": "المسودات",
+      "toInvoice": "للفوترة (مصادق)",
+      "invoiced": "المفوترة",
+      "cancelled": "الملغاة"
+    },
+    "filters": {
+      "searchPlaceholder": "بحث برقم الوصل، الحريف، المعرف الجبائي أو رقم الطلب...",
+      "allTypes": "كل الأنواع",
+      "typeBl": "وصل تسليم",
+      "typePv": "محضر استلام"
+    },
+    "columns": {
+      "number": "رقم الوصل / المحضر",
+      "type": "النوع",
+      "client": "الحريف",
+      "order": "الطلب",
+      "date": "تاريخ التسليم",
+      "status": "الحالة",
+      "totalTtc": "المبلغ الإجمالي",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "open": "فتح / تعديل",
+      "validate": "مصادقة",
+      "invoice": "فوترة",
+      "invoiceSingle": "فوترة هذا الوصل",
+      "invoiceSelected": "فوترة {{count}} وصولات محددة",
+      "cancel": "إلغاء الوصل",
+      "pdfUnvalued": "PDF بدون أسعار",
+      "pdfValued": "PDF بالأسعار",
+      "pdfPreview": "معاينة PDF",
+      "save": "حفظ",
+      "addLine": "إضافة سطر",
+      "importFromOrders": "استيراد من الطلبات قيد الانتظار"
+    },
+    "consolidation": {
+      "selectedCount": "تم تحديد {{count}} وصل(وصولات)",
+      "mixedClientsWarning": "تعذر التحديد: يجب أن تنتمي جميع وصولات التسليم المحددة إلى نفس الحريف.",
+      "clearSelection": "مسح التحديد"
+    },
+    "workspace": {
+      "newTitle": "وصل تسليم / محضر استلام جديد",
+      "modeLabel": "نوع الوثيقة",
+      "stepper": {
+        "draft": "مسودة",
+        "validated": "مصادق عليه",
+        "invoiced": "مفوتر"
+      },
+      "client": "الحريف",
+      "dateLivraison": "تاريخ التسليم / الاستلام",
+      "adresseLivraison": "عنوان التسليم",
+      "transporteur": "الناقل",
+      "immatriculation": "ترقيم العربة",
+      "chauffeur": "اسم السائق",
+      "observations": "ملاحظات / تحفظات",
+      "imprimerValorise": "طباعة بالأسعار افتراضياً",
+      "logisticsSection": "معلومات النقل والتسليم",
+      "linesSection": "السطور المسلمة / المستلمة",
+      "article": "المادة / الخدمة",
+      "qteLivree": "الكمية المسلمة",
+      "qteFacturee": "الكمية المفوترة",
+      "serialLot": "الرقم التسلسلي / الدفعة",
+      "puHt": "سعر الوحدة دون أداء",
+      "remisePct": "تخفيض %",
+      "netHt": "الصافي دون أداء",
+      "showSummary": "عرض الملخص المالي",
+      "hideSummary": "إخفاء الملخص المالي",
+      "summaryTitle": "الملخص المالي (بدون طابع جبائي)",
+      "linkedOrder": "الطلب الأصلي",
+      "linkedOrders": "الطلبات المرتبطة",
+      "linkedInvoices": "الفواتير المرتبطة"
+    },
+    "modals": {
+      "cancelTitle": "إلغاء وصل التسليم {{numero}}",
+      "cancelDescription": "سيؤدي الإلغاء تلقائياً إلى استعادة الكميات المسلمة في الطلب الأصلي (أو تحرير سقف ديون الحريف للوصل المباشر).",
+      "cancelReasonLabel": "سبب الإلغاء (10 أحرف على الأقل)",
+      "cancelReasonPlaceholder": "مثال: إرجاع البضاعة قبل خروج الشاحنة...",
+      "cancelConfirm": "تأكيد الإلغاء",
+      "pdfTitle": "معاينة PDF — {{numero}}",
+      "pdfModeUnvalued": "بدون أسعار (للسائق)",
+      "pdfModeValued": "بالأسعار والمجاميع",
+      "pdfDownload": "تحميل PDF",
+      "importOrdersTitle": "استيراد من الطلبات قيد الانتظار",
+      "importOrdersDescription": "حدد المواد القابلة للتسليم من الطلبات المفتوحة للحريف لإنشاء وصل تسليم أحادي أو متعدد الطلبات.",
+      "importOrdersEmpty": "لا توجد سطور طلبات مفتوحة بانتظار التسليم لهذا الحريف.",
+      "importRemainingQty": "المتبقي للتسليم",
+      "importQtyToDeliver": "الكمية للتسليم",
+      "importOrdersConfirm": "استيراد {{count}} سطر(سطور)"
+    },
+    "toasts": {
+      "created": "تم إنشاء وصل التسليم كمسودة.",
+      "createdFromOrder": "تم إنشاء وصل التسليم من الطلب.",
+      "updated": "تم حفظ وصل التسليم.",
+      "validated": "تمت المصادقة على وصل التسليم تحت الرقم {{numero}}.",
+      "cancelled": "تم إلغاء وصل التسليم واستعادة البواقي.",
+      "invoiced": "تم إنشاء الفاتورة من وصولات التسليم المحددة."
+    },
+    "empty": {
+      "title": "لا توجد وصولات تسليم",
+      "description": "أنشئ وصل تسليم مباشر أو محضر استلام أو قم بتسليم طلب حريف قائم."
     }
   }
 }
