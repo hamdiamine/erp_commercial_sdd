@@ -30,6 +30,8 @@ import { OrdersListPage } from "./pages/sales/orders-list-page.js";
 import { OrderWorkspacePage } from "./pages/sales/order-workspace-page.js";
 import { InvoicesListPage } from "./pages/sales/invoices-list-page.js";
 import { InvoiceWorkspacePage } from "./pages/sales/invoice-workspace-page.js";
+import { CreditNotesListPage } from "./pages/sales/credit-notes-list-page.js";
+import { CreditNoteWorkspacePage } from "./pages/sales/credit-note-workspace-page.js";
 import { RolesPage } from "./pages/roles-page.js";
 import { UsersPage } from "./pages/users-page.js";
 import { ThemeProvider } from "./providers/theme-provider.js";
@@ -180,6 +182,48 @@ export function App() {
                       ]}
                     >
                       <InvoiceWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/credit-notes"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "sales:read",
+                        "sales.credit_notes.read",
+                        "credit_note:create",
+                        "sales.credit_notes.write",
+                        "credit_note:validate",
+                        "sales.credit_notes.validate"
+                      ]}
+                    >
+                      <CreditNotesListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/credit-notes/new"
+                  element={
+                    <ProtectedRoute anyOf={["credit_note:create", "sales.credit_notes.write"]}>
+                      <CreditNoteWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="sales/credit-notes/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "sales:read",
+                        "sales.credit_notes.read",
+                        "credit_note:create",
+                        "sales.credit_notes.write",
+                        "credit_note:validate",
+                        "sales.credit_notes.validate"
+                      ]}
+                    >
+                      <CreditNoteWorkspacePage />
                     </ProtectedRoute>
                   }
                 />

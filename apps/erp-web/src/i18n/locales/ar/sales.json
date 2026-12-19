@@ -337,7 +337,8 @@
       "EN_VALIDATION": "للمصادقة",
       "VALIDEE": "مصادق عليها",
       "UNPAID_OVERDUE": "غير مستخلصة / متأخرة",
-      "PAID": "مستخلصة"
+      "PAID": "مستخلصة",
+      "CANCELLED_BY_CREDIT_NOTE": "ملغاة بإشعار دائن"
     },
     "filters": {
       "dateFrom": "من تاريخ",
@@ -347,18 +348,21 @@
       "EN_COURS": "قيد الإعداد",
       "EN_VALIDATION": "للمصادقة",
       "VALIDEE": "مصادق عليها",
-      "ANNULEE": "ملغاة"
+      "ANNULEE": "ملغاة",
+      "ANNULEE_PAR_AVOIR": "ملغاة بإشعار دائن"
     },
     "settlements": {
       "NON_REGLEE": "غير مستخلصة",
       "REGLEE_PARTIELLEMENT": "مستخلصة جزئياً",
       "REGLEE_TOTALEMENT": "مستخلصة كلياً",
+      "ANNULEE_PAR_AVOIR": "ملغاة بإشعار دائن",
       "OVERDUE": "متأخرة"
     },
     "scheduleStatuses": {
       "EN_ATTENTE": "في الانتظار",
       "REGLEE_PARTIELLEMENT": "جزئياً",
-      "REGLEE": "مستخلص"
+      "REGLEE": "مستخلص",
+      "ANNULEE": "ملغى"
     },
     "table": {
       "reference": "المرجع",
@@ -366,6 +370,7 @@
       "client": "الحريف / المعرّف الجبائي",
       "dates": "التاريخ / الاستحقاق",
       "totalAndBalance": "المجموع TTC / المتبقي",
+      "credited": "إشعارات دائنة",
       "reliquat": "المتبقي",
       "status": "الحالة"
     },
@@ -376,7 +381,8 @@
       "validate": "مصادقة",
       "validateInvoice": "المصادقة على الفاتورة",
       "cancelValidation": "إلغاء المصادقة",
-      "previewPdf": "معاينة PDF"
+      "previewPdf": "معاينة PDF",
+      "createCreditNote": "إنشاء إشعار دائن"
     },
     "header": {
       "clientSection": "الحريف والنظام الجبائي",
@@ -414,11 +420,18 @@
       "stampDuty": "الطابع الجبائي",
       "penalty": "غرامة التأخير",
       "netToPayTtc": "الصافي للدفع TTC",
+      "totalTtc": "المجموع TTC",
+      "creditNotesImputed": "إشعارات دائنة مطبقة (-)",
+      "amountPaid": "المبلغ المستخلص (-)",
+      "remainingBalance": "الصافي المتبقي للدفع (المتبقي)",
       "amountInWordsLabel": "أوقفت هذه الفاتورة على مبلغ:"
     },
     "alerts": {
       "vatSuspensionExpired": "تنبيه: شهادة توقيف العمل بالأداء على القيمة المضافة للحريف منتهية الصلاحية في تاريخ الفاتورة. سيتم تطبيق الأداء العادي.",
-      "lastCancelReason": "آخر سبب لإلغاء المصادقة:"
+      "lastCancelReason": "آخر سبب لإلغاء المصادقة:",
+      "cancelledByCreditNoteTitle": "فاتورة ملغاة بإشعار دائن",
+      "cancelledByCreditNoteDescription": "تم إلغاء هذه الفاتورة كلياً بواسطة إشعار دائن، ولم تعد مستحقة وتم إلغاء أقساطها غير المستخلصة.",
+      "linkedCreditNotesLabel": "الإشعار(ات) الدائن(ة) المرتبطة:"
     },
     "modals": {
       "validate": {
@@ -460,6 +473,154 @@
       "submitted": "تم إرسال الفاتورة للمصادقة.",
       "validated": "تمت المصادقة على الفاتورة تحت المرجع القانوني {{reference}}.",
       "validationCancelled": "تم إلغاء المصادقة وعادت الفاتورة إلى قيد الإعداد."
+    }
+  },
+  "creditNotes": {
+    "status": {
+      "EN_COURS": "قيد الإعداد",
+      "EN_VALIDATION": "بانتظار المصادقة",
+      "VALIDEE": "مصادق عليه",
+      "ANNULEE": "ملغى"
+    },
+    "type": {
+      "FULL": "كلي",
+      "PARTIAL": "جزئي"
+    },
+    "nature": {
+      "QUANTITATIF": "كمي (إرجاع سلع)",
+      "FINANCIER": "مالي (تخفيض تجاري)"
+    },
+    "stepper": {
+      "EN_COURS": "قيد الإعداد",
+      "EN_VALIDATION": "المصادقة",
+      "VALIDEE": "مصادق عليه"
+    },
+    "list": {
+      "title": "إشعارات دائنة للحرفاء",
+      "subtitle": "إدارة فواتير الإشعار الدائن، استرجاع الطابع الجبائي، وتوزيع المبالغ على الفواتير.",
+      "searchPlaceholder": "بحث بالمرجع، الحريف، المعرف الجبائي أو مرجع الفاتورة...",
+      "dateFrom": "من تاريخ",
+      "dateTo": "إلى تاريخ",
+      "emptyTitle": "لا توجد إشعارات دائنة",
+      "emptySubtitle": "أنشئ إشعاراً دائناً من فاتورة مصادق عليها أو عبر زر إشعار دائن جديد."
+    },
+    "workspace": {
+      "newTitle": "إشعار دائن جديد"
+    },
+    "kpis": {
+      "inProgress": "قيد الإعداد",
+      "pendingValidation": "بانتظار المصادقة",
+      "monthValidatedTotal": "إشعارات مصادق عليها (الشهر)",
+      "fullVsPartial": "كلي / جزئي"
+    },
+    "tabs": {
+      "ALL": "الكل",
+      "EN_COURS": "قيد الإعداد",
+      "EN_VALIDATION": "بانتظار المصادقة",
+      "VALIDEE": "مصادق عليها"
+    },
+    "table": {
+      "reference": "المرجع",
+      "type": "النوع",
+      "originInvoices": "الفواتير الأصلية",
+      "client": "الحريف",
+      "date": "التاريخ",
+      "totalCredited": "المبلغ الإجمالي المخصوم",
+      "stampRefunded": "مع استرجاع الطابع",
+      "status": "الحالة"
+    },
+    "actions": {
+      "newCreditNote": "إشعار دائن جديد",
+      "createFullCreditNote": "إشعار دائن كلي",
+      "createPartialCreditNote": "إشعار دائن جزئي",
+      "openControl": "فتح / مراقبة",
+      "validate": "مصادقة",
+      "validateCreditNote": "المصادقة على الإشعار",
+      "submit": "إرسال للمصادقة",
+      "save": "حفظ",
+      "previewPdf": "معاينة PDF"
+    },
+    "fields": {
+      "client": "الحريف",
+      "date": "تاريخ الإشعار",
+      "type": "نوع الإشعار",
+      "nature": "الطبيعة",
+      "reason": "سبب الإشعار الدائن",
+      "reasonPlaceholder": "اختر سبباً...",
+      "reasonComment": "تعليق السبب",
+      "reasonCommentPlaceholder": "توضيحات حول الإرجاع أو التخفيض التجاري...",
+      "refundStampDuty": "استرجاع الطابع الجبائي",
+      "refundStampDutyTooltip": "في الجباية التونسية يُسترجع الطابع الجبائي افتراضياً في الإشعار الكلي ويُحتفظ به في الإشعار الجزئي.",
+      "notes": "ملاحظات",
+      "notesPlaceholder": "ملاحظات داخلية أو إضافية..."
+    },
+    "allocations": {
+      "title": "الفواتير المعنية بالتسوية",
+      "selectInvoice": "اختر فاتورة مصادق عليها...",
+      "addInvoice": "إضافة",
+      "empty": "اختر حريفاً ثم أضف فاتورة أو أكثر مصادق عليها.",
+      "invoiceRef": "مرجع الفاتورة",
+      "totalTtc": "المبلغ الإجمالي",
+      "balanceBefore": "الباقي قبل الإشعار",
+      "imputedAmount": "المبلغ المخصوم",
+      "balanceAfter": "الباقي بعد الإشعار"
+    },
+    "lines": {
+      "title": "أسطر الإشعار الدائن",
+      "addLine": "إضافة سطر",
+      "defaultFinancialLabel": "تخفيض تجاري / إشعار دائن مالي",
+      "code": "الرمز",
+      "designation": "التسمية",
+      "quantity": "الكمية",
+      "unitPriceHt": "السعر دون أداء",
+      "discountPct": "التخفيض %",
+      "vat": "الأداء",
+      "totalTtc": "المجموع بالأداء"
+    },
+    "footer": {
+      "impactTitle": "الأثر على جاري الحريف والبيانات",
+      "creditAmount": "المبلغ المخصوم (إشعار دائن)",
+      "amountInWords": "الصافي بالأحرف"
+    },
+    "summary": {
+      "title": "الملخص المالي",
+      "grossHt": "الإجمالي الخام دون أداء",
+      "discounts": "التخفيضات",
+      "netHt": "الصافي دون أداء",
+      "fodec": "صندوق FODEC",
+      "vatBreakdown": "توزيع الأداء على القيمة المضافة",
+      "stampDuty": "الطابع الجبائي",
+      "totalCreditTtc": "إجمالي الإشعار الدائن"
+    },
+    "validation": {
+      "clientRequired": "يرجى اختيار الحريف.",
+      "reasonRequired": "يرجى اختيار سبب الإشعار الدائن.",
+      "invoiceRequired": "يرجى ربط فاتورة مصادق عليها واحدة على الأقل.",
+      "lineRequired": "يرجى إدخال سطر واحد على الأقل.",
+      "exceedsInvoice": "المبلغ المخصوم يتجاوز الباقي المتاح على إحدى الفواتير.",
+      "allocationSumMismatch": "مجموع المبالغ المخصومة يجب أن يساوي بالضبط إجمالي الإشعار الدائن."
+    },
+    "modals": {
+      "validate": {
+        "title": "تأكيد المصادقة على الإشعار الدائن",
+        "description": "تمنح المصادقة رقماً قانونياً متسلسلاً دون انقطاع (AVO-AAAA-NNNNN) وتُجمّد الإشعار ({{reference}}) وتحدّث تلقائياً بواقي الفواتير وجاري الحريف.",
+        "customerImpactTitle": "الأثر على جاري {{client}}",
+        "encoursBefore": "الجاري المستهلك قبل الإشعار",
+        "encoursAfter": "الجاري المستهلك بعد الإشعار",
+        "invoicesImpactTitle": "تحديث بواقي الفواتير",
+        "confirm": "مصادقة نهائية"
+      },
+      "pdf": {
+        "title": "معاينة PDF — إشعار دائن",
+        "print": "طباعة",
+        "download": "تحميل PDF"
+      }
+    },
+    "toasts": {
+      "created": "تم إنشاء الإشعار الدائن كمسودة.",
+      "updated": "تم حفظ الإشعار الدائن.",
+      "submitted": "تم إرسال الإشعار الدائن للمصادقة.",
+      "validated": "تمت المصادقة على الإشعار الدائن تحت المرجع القانوني {{reference}}."
     }
   }
 }

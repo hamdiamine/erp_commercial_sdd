@@ -14,7 +14,9 @@ const INVOICE_STATUS_STYLES: Record<InvoiceStatus, string> = {
   VALIDEE:
     "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300",
   ANNULEE:
-    "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:border-rose-400/30 dark:bg-rose-400/15 dark:text-rose-300"
+    "border-rose-500/30 bg-rose-500/10 text-rose-700 dark:border-rose-400/30 dark:bg-rose-400/15 dark:text-rose-300",
+  ANNULEE_PAR_AVOIR:
+    "border-violet-500/35 bg-violet-500/10 text-violet-700 dark:border-violet-400/35 dark:bg-violet-400/15 dark:text-violet-300"
 };
 
 const SETTLEMENT_STATUS_STYLES: Record<PaymentSettlementStatus, string> = {
@@ -23,7 +25,9 @@ const SETTLEMENT_STATUS_STYLES: Record<PaymentSettlementStatus, string> = {
   REGLEE_PARTIELLEMENT:
     "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/15 dark:text-amber-300",
   REGLEE_TOTALEMENT:
-    "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300"
+    "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300",
+  ANNULEE_PAR_AVOIR:
+    "border-violet-500/35 bg-violet-500/10 text-violet-700 dark:border-violet-400/35 dark:bg-violet-400/15 dark:text-violet-300"
 };
 
 const SCHEDULE_STATUS_STYLES: Record<PaymentScheduleStatus, string> = {
@@ -32,7 +36,9 @@ const SCHEDULE_STATUS_STYLES: Record<PaymentScheduleStatus, string> = {
   REGLEE_PARTIELLEMENT:
     "border-amber-500/30 bg-amber-500/10 text-amber-700 dark:border-amber-400/30 dark:bg-amber-400/15 dark:text-amber-300",
   REGLEE:
-    "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300"
+    "border-emerald-500/30 bg-emerald-500/10 text-emerald-700 dark:border-emerald-400/30 dark:bg-emerald-400/15 dark:text-emerald-300",
+  ANNULEE:
+    "border-muted-foreground/30 bg-muted text-muted-foreground line-through"
 };
 
 export function InvoiceStatusBadge({
@@ -60,14 +66,15 @@ export function SettlementStatusBadge({
   className?: string;
 }) {
   const { t } = useTranslation("sales");
-  const overdueStyle =
-    overdue && status !== "REGLEE_TOTALEMENT"
-      ? "border-rose-500/40 bg-rose-500/15 text-rose-700 dark:border-rose-400/40 dark:bg-rose-400/20 dark:text-rose-300"
-      : SETTLEMENT_STATUS_STYLES[status];
+  const isOverdue =
+    overdue && status !== "REGLEE_TOTALEMENT" && status !== "ANNULEE_PAR_AVOIR";
+  const overdueStyle = isOverdue
+    ? "border-rose-500/40 bg-rose-500/15 text-rose-700 dark:border-rose-400/40 dark:bg-rose-400/20 dark:text-rose-300"
+    : SETTLEMENT_STATUS_STYLES[status];
 
   return (
     <Badge variant="outline" className={cn("font-medium", overdueStyle, className)}>
-      {overdue && status !== "REGLEE_TOTALEMENT"
+      {isOverdue
         ? t("invoices.settlements.OVERDUE")
         : t(`invoices.settlements.${status}`)}
     </Badge>

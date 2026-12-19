@@ -157,17 +157,34 @@
 
 ## 6. Cycle de Vie Avoirs Clients (`PROC-04` — `/api/sales/credit-notes`)
 
-### AC-AV-01 — Avoir Multi-Factures, Contrôle Plafond & Lettrage Atomique
-- **Given** deux factures validées `F1` (`net_a_payer_ttc = 500.000`, `reliquat_tnd = 500.000`) et `F2` (`net_a_payer_ttc = 300.000`, `reliquat_tnd = 300.000`) du même client `CL-01`
+### AC-AV-01 — Avoir Partiel Multi-Factures, Contrôle Plafond & Séparation Avoirs / Règlements
+- **Given** deux factures validées `F1` (`net_a_payer_ttc = 500.000`, `montant_avoirs_tnd = 0.000`, `montant_regle_tnd = 0.000`, `reliquat_tnd = 500.000`) et `F2` (`net_a_payer_ttc = 300.000`, `montant_avoirs_tnd = 0.000`, `montant_regle_tnd = 0.000`, `reliquat_tnd = 300.000`) du même client `CL-01`
 - **When** on crée et valide un avoir financier `PARTIAL` de `450.000 TND` affecté à hauteur de `300.000` sur `F1` et `150.000` sur `F2`
-- **Then** l'avoir obtient un numéro sans trou `AV-2026-00001`, passe au statut `LETTRE`, `F1.reliquat_tnd = "200.000"` (`REGLEE_PARTIELLEMENT`), `F2.reliquat_tnd = "150.000"` (`REGLEE_PARTIELLEMENT`), `ref_client.encours_consomme_tnd` diminue de `450.000`, et `commercial.credit_note.validated` est publié
+- **Then** l'avoir obtient un numéro sans trou `AV-2026-00001`, passe au statut `LETTRE`
+- **And** `F1` reste `statut = VALIDEE`, `statut_reglement = NON_REGLEE` (jamais `REGLEE_PARTIELLEMENT`), avec `montant_avoirs_tnd = "300.000"`, `montant_regle_tnd = "0.000"`, `reliquat_tnd = "200.000"`
+- **And** `F2` reste `statut = VALIDEE`, `statut_reglement = NON_REGLEE` (jamais `REGLEE_PARTIELLEMENT`), avec `montant_avoirs_tnd = "150.000"`, `montant_regle_tnd = "0.000"`, `reliquat_tnd = "150.000"`
+- **And** `ref_client.encours_consomme_tnd` diminue de `450.000`, et `commercial.credit_note.validated` est publié
 - **When** on tente ensuite de créer un nouvel avoir affectant `250.000` sur `F1` (`300 + 250 = 550 > 500`)
 - **Then** l'API rejette avec `400 Bad Request` (`ERR-AV-EXCEEDS-INVOICE`).
 
 ### AC-AV-02 — Blocage Annulation de Validation Facture dès qu'un Avoir est Lié
-- **Given** la facture `F1` sur laquelle un avoir validé a été affecté
+- **Given** la facture `F1` sur laquelle un avoir validé a été affecté (`montant_avoirs_tnd > 0.000`)
 - **When** un utilisateur (`invoice:cancel_validation`) tente `POST /api/sales/invoices/{F1.id}/cancel-validation`
 - **Then** l'API rejette avec `409 Conflict` (`ERR-FAC-IMMUTABLE-USE-CREDIT-NOTE`).
+
+### AC-AV-03 — Avoir Total (`ANNULEE_PAR_AVOIR`) & Avoir Partiel Combiné à un Règlement Réel
+- **Cas 1 — Avoir Total (ou cumul d'avoirs couvrant 100 % avec `montant_regle_tnd = 0.000`) :**
+  - **Given** une facture validée `F3` (`net_a_payer_ttc = 217.342`, `montant_avoirs_tnd = 0.000`, `montant_regle_tnd = 0.000`, `reliquat_tnd = 217.342`) comportant 2 tranches `NON_REGLEE` dans `com_echeancier_paiement`
+  - **When** on valide un avoir `FULL` (ou un cumul d'avoirs) affectant `217.342` sur `F3`
+  - **Then** `F3.statut` passe à **`ANNULEE_PAR_AVOIR`**, `F3.statut_reglement` passe à **`ANNULEE_PAR_AVOIR`** (jamais `REGLEE_TOTALEMENT`), `F3.montant_avoirs_tnd = "217.342"`, `F3.montant_regle_tnd = "0.000"`, `F3.reliquat_tnd = "0.000"`
+  - **And** les 2 tranches non réglées de `com_echeancier_paiement` passent au statut **`ANNULEE`**
+  - **And** `ref_client.encours_consomme_tnd` est décrémenté de `217.342`.
+- **Cas 2 — Avoir Partiel combiné à des règlements réels :**
+  - **Given** une facture validée `F4` (`net_a_payer_ttc = 500.000`) ayant reçu un avoir partiel validé de `100.000` (`montant_avoirs_tnd = "100.000"`, `montant_regle_tnd = "0.000"`, `reliquat_tnd = "400.000"`, `statut = VALIDEE`, `statut_reglement = NON_REGLEE`)
+  - **When** un règlement réel de `150.000` est enregistré sur `F4` (`montant_regle_tnd = "150.000"`, `reliquat_tnd = "250.000"`)
+  - **Then** `F4.statut` reste `VALIDEE` et `F4.statut_reglement` passe à **`REGLEE_PARTIELLEMENT`**
+  - **When** un second règlement réel de `250.000` solde le reliquat (`montant_regle_tnd = "400.000"`, `reliquat_tnd = "0.000"`)
+  - **Then** `F4.statut` reste `VALIDEE` et `F4.statut_reglement` passe à **`REGLEE_TOTALEMENT`** (invariant vérifié : `500.000 - 100.000 - 400.000 = 0.000`).
 
 ---
 
@@ -203,3 +220,11 @@
 - **Given** l'application basculée en Arabe (`dir="rtl"`) et en mode Sombre (`.dark`)
 - **When** l'utilisateur consulte le workspace Facture et le tiroir d'aperçu PDF
 - **Then** zéro texte en dur n'apparaît, toutes les mises en page s'inversent proprement via les propriétés logiques Tailwind, tous les montants TND (3 décimales), codes articles, MF et numéros légaux (`FAC-2026-00001`) restent strictement orientés `dir="ltr"` avec `tabular-nums`, et le contraste WCAG AA est respecté.
+
+### AC-UX-04 — Filtres, KPIs & Badges des Factures Impactées par Avoir (`/sales/invoices`)
+- **Given** un jeu de factures comprenant une facture `F_ANN` au statut `ANNULEE_PAR_AVOIR` et une facture `F_PART` au statut `VALIDEE` avec `montant_avoirs_tnd = "100.000"`, `montant_regle_tnd = "0.000"`, `reliquat_tnd = "400.000"`
+- **When** l'utilisateur consulte `/sales/invoices` et clique sur les onglets/filtres *« Réglées »* et *« Impayées / Échues »*
+- **Then** `F_ANN` n'apparaît ni dans *« Réglées »*, ni dans *« Impayées / Échues »*, et n'est comptabilisée ni dans le KPI *Encaissées*, ni dans le KPI *Impayées / Échues*
+- **When** l'utilisateur sélectionne l'onglet/filtre dédié *« Annulées par avoir »* (ou consulte *« Toutes »*)
+- **Then** `F_ANN` s'affiche avec le badge dédié **« Annulée par avoir »** (traduit FR/AR)
+- **And** `F_PART` affiche un indicateur discret du montant déjà crédité par avoir (`100.000 TND`) en complément du reliquat net à régler (`400.000 TND`, `dir="ltr" tabular-nums`).

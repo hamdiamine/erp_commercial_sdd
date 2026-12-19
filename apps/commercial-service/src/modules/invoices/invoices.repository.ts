@@ -1,5 +1,7 @@
 import crypto from "node:crypto";
 import type {
+  CreditNoteStatus,
+  CreditNoteType,
   InvoiceStatus,
   LineDiscountType,
   OrderStatus,
@@ -122,6 +124,16 @@ export interface PaymentScheduleRecord {
   statut: PaymentScheduleStatus;
 }
 
+export interface InvoiceCreditNoteLinkRecord {
+  id: string;
+  avoir_id: string;
+  reference_avoir: string;
+  date_avoir: Date;
+  type_avoir: CreditNoteType;
+  statut: CreditNoteStatus;
+  montant_impute_tnd: string;
+}
+
 export interface InvoiceRecord {
   id: string;
   tenant_id: string;
@@ -151,6 +163,8 @@ export interface InvoiceRecord {
   timbre_fiscal: string;
   montant_ttc: string;
   net_a_payer_ttc: string;
+  montant_avoirs_tnd: string;
+  montant_regle_tnd: string;
   reliquat_tnd: string;
   vat_suspension_applied: boolean;
   vat_suspension_cert_snapshot: string | null;
@@ -181,6 +195,7 @@ export interface InvoiceRecord {
   formule_penalite?: InvoicePenaltyFormulaRecord | null;
   lignes: InvoiceLineRecord[];
   echeancier: PaymentScheduleRecord[];
+  avoirs?: InvoiceCreditNoteLinkRecord[];
 }
 
 export interface InvoiceLineWriteData {
@@ -269,6 +284,7 @@ export interface InvoiceKpisRecord {
   en_validation_count: number;
   ca_valide_mois_ttc: string;
   reliquat_impaye_echu_tnd: string;
+  annulees_par_avoir_count: number;
 }
 
 export interface ListInvoicesParams {
@@ -437,6 +453,7 @@ export interface InvoicesRepository {
   ): Promise<InvoiceRecord>;
   validateAtomic(params: ValidateInvoiceAtomicParams): Promise<InvoiceRecord>;
   cancelValidationAtomic(params: CancelValidationAtomicParams): Promise<InvoiceRecord>;
+  hasActiveCreditNotes?(tenantId: string, invoiceId: string): Promise<boolean>;
 }
 
 // ============================================================================
@@ -535,6 +552,24 @@ const invoiceInclude = {
   },
   echeancier: {
     orderBy: { numero_tranche: "asc" as const }
+  },
+  credit_note_links: {
+    where: {
+      avoir: {
+        statut: { not: "ANNULEE" as const }
+      }
+    },
+    include: {
+      avoir: {
+        select: {
+          id: true,
+          reference_avoir: true,
+          date_avoir: true,
+          type_avoir: true,
+          statut: true
+        }
+      }
+    }
   }
 } satisfies Prisma.SalesInvoiceInclude;
 
@@ -572,6 +607,8 @@ function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
     timbre_fiscal: row.timbre_fiscal.toFixed(3),
     montant_ttc: row.montant_ttc.toFixed(3),
     net_a_payer_ttc: row.net_a_payer_ttc.toFixed(3),
+    montant_avoirs_tnd: row.montant_avoirs_tnd.toFixed(3),
+    montant_regle_tnd: row.montant_regle_tnd.toFixed(3),
     reliquat_tnd: row.reliquat_tnd.toFixed(3),
     vat_suspension_applied: row.vat_suspension_applied,
     vat_suspension_cert_snapshot: row.vat_suspension_cert_snapshot,
@@ -685,6 +722,15 @@ function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
       montant_tnd: item.montant_tnd.toFixed(3),
       montant_regle_tnd: item.montant_regle_tnd.toFixed(3),
       statut: item.statut
+    })),
+    avoirs: row.credit_note_links.map((link) => ({
+      id: link.id,
+      avoir_id: link.avoir_id,
+      reference_avoir: link.avoir.reference_avoir,
+      date_avoir: link.avoir.date_avoir,
+      type_avoir: link.avoir.type_avoir,
+      statut: link.avoir.statut,
+      montant_impute_tnd: link.montant_impute_tnd.toFixed(3)
     }))
   };
 }
@@ -707,6 +753,9 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
     }
     if (params.statutReglement) {
       where.statut_reglement = params.statutReglement;
+      if (params.statutReglement !== "ANNULEE_PAR_AVOIR" && !params.statutFacture) {
+        where.statut_facture = { not: "ANNULEE_PAR_AVOIR" };
+      }
     }
     if (params.clientId) {
       where.client_id = params.clientId;
@@ -723,6 +772,7 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
     if (params.echuesUniquement) {
       where.statut_facture = "VALIDEE";
       where.statut_reglement = { in: ["NON_REGLEE", "REGLEE_PARTIELLEMENT"] };
+      where.reliquat_tnd = { gt: 0 };
       where.date_echeance = { lt: todayDate };
     }
     if (params.search && params.search.trim().length > 0) {
@@ -742,6 +792,7 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
       total,
       enCoursCount,
       enValidationCount,
+      annuleesParAvoirCount,
       caValideAgg,
       impayeEchuAgg
     ] = await Promise.all([
@@ -759,6 +810,9 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
       this.db.salesInvoice.count({
         where: { tenant_id: params.tenantId, statut_facture: "EN_VALIDATION" }
       }),
+      this.db.salesInvoice.count({
+        where: { tenant_id: params.tenantId, statut_facture: "ANNULEE_PAR_AVOIR" }
+      }),
       this.db.salesInvoice.aggregate({
         where: {
           tenant_id: params.tenantId,
@@ -775,6 +829,7 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
           tenant_id: params.tenantId,
           statut_facture: "VALIDEE",
           statut_reglement: { in: ["NON_REGLEE", "REGLEE_PARTIELLEMENT"] },
+          reliquat_tnd: { gt: 0 },
           date_echeance: { lt: todayDate }
         },
         _sum: { reliquat_tnd: true }
@@ -788,7 +843,8 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         en_cours_count: enCoursCount,
         en_validation_count: enValidationCount,
         ca_valide_mois_ttc: caValideAgg._sum.net_a_payer_ttc?.toFixed(3) ?? "0.000",
-        reliquat_impaye_echu_tnd: impayeEchuAgg._sum.reliquat_tnd?.toFixed(3) ?? "0.000"
+        reliquat_impaye_echu_tnd: impayeEchuAgg._sum.reliquat_tnd?.toFixed(3) ?? "0.000",
+        annulees_par_avoir_count: annuleesParAvoirCount
       }
     };
   }
@@ -1068,6 +1124,8 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         timbre_fiscal: data.timbre_fiscal,
         montant_ttc: data.montant_ttc,
         net_a_payer_ttc: data.net_a_payer_ttc,
+        montant_avoirs_tnd: "0.000",
+        montant_regle_tnd: "0.000",
         reliquat_tnd: "0.000",
         vat_suspension_applied: data.vat_suspension_applied,
         vat_suspension_cert_snapshot: data.vat_suspension_cert_snapshot,
@@ -1304,6 +1362,8 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
           timbre_fiscal: params.timbre_fiscal,
           montant_ttc: params.montant_ttc,
           net_a_payer_ttc: params.net_a_payer_ttc,
+          montant_avoirs_tnd: "0.000",
+          montant_regle_tnd: "0.000",
           reliquat_tnd: params.net_a_payer_ttc,
           vat_suspension_applied: params.vat_suspension_applied,
           vat_suspension_cert_snapshot: params.vat_suspension_cert_snapshot,
@@ -1337,6 +1397,19 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
 
       return mapInvoice(updated);
     });
+  }
+
+  async hasActiveCreditNotes(tenantId: string, invoiceId: string): Promise<boolean> {
+    const count = await this.db.creditNoteInvoiceLink.count({
+      where: {
+        tenant_id: tenantId,
+        facture_id: invoiceId,
+        avoir: {
+          statut: { not: "ANNULEE" }
+        }
+      }
+    });
+    return count > 0;
   }
 
   async cancelValidationAtomic(params: CancelValidationAtomicParams): Promise<InvoiceRecord> {
@@ -1387,6 +1460,8 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         data: {
           statut_facture: "EN_COURS",
           statut_reglement: "NON_REGLEE",
+          montant_avoirs_tnd: "0.000",
+          montant_regle_tnd: "0.000",
           reliquat_tnd: "0.000",
           validated_by: null,
           validated_at: null,

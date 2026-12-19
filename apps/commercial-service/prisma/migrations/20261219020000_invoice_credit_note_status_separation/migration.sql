@@ -1,0 +1,13 @@
+-- AlterEnum
+ALTER TYPE "InvoiceStatus" ADD VALUE IF NOT EXISTS 'ANNULEE_PAR_AVOIR';
+
+-- AlterEnum
+ALTER TYPE "PaymentSettlementStatus" ADD VALUE IF NOT EXISTS 'ANNULEE_PAR_AVOIR';
+
+-- AlterEnum
+ALTER TYPE "PaymentScheduleStatus" ADD VALUE IF NOT EXISTS 'ANNULEE';
+
+-- AlterTable
+ALTER TABLE "com_facture"
+  ADD COLUMN IF NOT EXISTS "montant_avoirs_tnd" DECIMAL(15,3) NOT NULL DEFAULT 0.000,
+  ADD COLUMN IF NOT EXISTS "montant_regle_tnd" DECIMAL(15,3) NOT NULL DEFAULT 0.000;

@@ -13,6 +13,7 @@ import {
   Clock,
   Eye,
   FileCheck2,
+  FileMinus2,
   FileSpreadsheet,
   FileText,
   Plus,
@@ -27,6 +28,10 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
   Input,
   Skeleton,
   Table,
@@ -60,7 +65,8 @@ type InvoiceFilterTab =
   | "EN_VALIDATION"
   | "VALIDEE"
   | "UNPAID_OVERDUE"
-  | "PAID";
+  | "PAID"
+  | "CANCELLED_BY_CREDIT_NOTE";
 
 export function InvoicesListPage() {
   const { t } = useTranslation(["sales", "common", "errors"]);
@@ -97,6 +103,7 @@ export function InvoicesListPage() {
     else if (tab === "VALIDEE") f.statutFacture = "VALIDEE";
     else if (tab === "UNPAID_OVERDUE") f.echuesUniquement = true;
     else if (tab === "PAID") f.statutReglement = "REGLEE_TOTALEMENT";
+    else if (tab === "CANCELLED_BY_CREDIT_NOTE") f.statutFacture = "ANNULEE_PAR_AVOIR";
     return f;
   }, [page, debouncedSearch, dateFrom, dateTo, tab]);
 
@@ -195,12 +202,29 @@ export function InvoicesListPage() {
         ),
         cell: ({ row }) => {
           const inv = row.original;
+          const hasCreditNotes = Number(inv.montant_avoirs_tnd) > 0;
           return (
             <div className="space-y-0.5 text-end">
-              <div dir="ltr" className="font-semibold text-foreground tabular-nums">
+              <div
+                dir="ltr"
+                className={cn(
+                  "font-semibold tabular-nums",
+                  inv.statut_facture === "ANNULEE_PAR_AVOIR"
+                    ? "text-muted-foreground line-through"
+                    : "text-foreground"
+                )}
+              >
                 {inv.net_a_payer_ttc} TND
               </div>
-              {inv.statut_facture === "VALIDEE" && (
+              {hasCreditNotes && (
+                <div
+                  dir="ltr"
+                  className="text-[11px] font-medium text-violet-700 dark:text-violet-300 tabular-nums"
+                >
+                  {t("sales:invoices.table.credited")}: -{inv.montant_avoirs_tnd} TND
+                </div>
+              )}
+              {(inv.statut_facture === "VALIDEE" || inv.statut_facture === "ANNULEE_PAR_AVOIR") && (
                 <div
                   dir="ltr"
                   className={cn(
@@ -267,6 +291,40 @@ export function InvoicesListPage() {
                 </Can>
               )}
 
+              {inv.statut_facture === "VALIDEE" && Number(inv.reliquat_tnd) > 0 && (
+                <Can anyOf={["credit_note:create", "sales.credit_notes.write"]}>
+                  <DropdownMenu>
+                    <DropdownMenuTrigger asChild>
+                      <Button
+                        type="button"
+                        variant="outline"
+                        size="sm"
+                        className="h-8 gap-1 px-2.5 text-xs"
+                      >
+                        <FileMinus2 className="h-3.5 w-3.5" />
+                        <span>{t("sales:invoices.actions.createCreditNote")}</span>
+                      </Button>
+                    </DropdownMenuTrigger>
+                    <DropdownMenuContent align="end">
+                      <DropdownMenuItem
+                        onSelect={() =>
+                          navigate(`/sales/credit-notes/new?invoiceId=${inv.id}&type=FULL`)
+                        }
+                      >
+                        {t("sales:creditNotes.actions.createFullCreditNote")}
+                      </DropdownMenuItem>
+                      <DropdownMenuItem
+                        onSelect={() =>
+                          navigate(`/sales/credit-notes/new?invoiceId=${inv.id}&type=PARTIAL`)
+                        }
+                      >
+                        {t("sales:creditNotes.actions.createPartialCreditNote")}
+                      </DropdownMenuItem>
+                    </DropdownMenuContent>
+                  </DropdownMenu>
+                </Can>
+              )}
+
               <Button
                 type="button"
                 variant="ghost"
@@ -300,7 +358,13 @@ export function InvoicesListPage() {
     { id: "EN_VALIDATION", ...(kpis ? { count: kpis.en_validation_count } : {}) },
     { id: "VALIDEE" },
     { id: "UNPAID_OVERDUE" },
-    { id: "PAID" }
+    { id: "PAID" },
+    {
+      id: "CANCELLED_BY_CREDIT_NOTE",
+      ...(kpis && kpis.annulees_par_avoir_count > 0
+        ? { count: kpis.annulees_par_avoir_count }
+        : {})
+    }
   ];
 
   return (

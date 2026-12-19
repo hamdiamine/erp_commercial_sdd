@@ -313,6 +313,19 @@ class InMemoryInvoicesTestHarness {
         }
         if (params.statutReglement) {
           filtered = filtered.filter((inv) => inv.statut_reglement === params.statutReglement);
+          if (params.statutReglement !== "ANNULEE_PAR_AVOIR" && !params.statutFacture) {
+            filtered = filtered.filter((inv) => inv.statut_facture !== "ANNULEE_PAR_AVOIR");
+          }
+        }
+        if (params.echuesUniquement) {
+          filtered = filtered.filter(
+            (inv) =>
+              inv.statut_facture === "VALIDEE" &&
+              (inv.statut_reglement === "NON_REGLEE" ||
+                inv.statut_reglement === "REGLEE_PARTIELLEMENT") &&
+              tndStringToMillimesBigInt(inv.reliquat_tnd) > 0n &&
+              inv.date_echeance.toISOString().slice(0, 10) < params.todayIso
+          );
         }
         if (params.clientId) {
           filtered = filtered.filter((inv) => inv.client_id === params.clientId);
@@ -325,9 +338,22 @@ class InMemoryInvoicesTestHarness {
         }
         const enCoursCount = all.filter((i) => i.statut_facture === "EN_COURS").length;
         const enValidationCount = all.filter((i) => i.statut_facture === "EN_VALIDATION").length;
+        const annuleesParAvoirCount = all.filter(
+          (i) => i.statut_facture === "ANNULEE_PAR_AVOIR"
+        ).length;
         const caValide = all
           .filter((i) => i.statut_facture === "VALIDEE")
           .reduce((acc, i) => acc + tndStringToMillimesBigInt(i.net_a_payer_ttc), 0n);
+        const impayeEchu = all
+          .filter(
+            (i) =>
+              i.statut_facture === "VALIDEE" &&
+              (i.statut_reglement === "NON_REGLEE" ||
+                i.statut_reglement === "REGLEE_PARTIELLEMENT") &&
+              tndStringToMillimesBigInt(i.reliquat_tnd) > 0n &&
+              i.date_echeance.toISOString().slice(0, 10) < params.todayIso
+          )
+          .reduce((acc, i) => acc + tndStringToMillimesBigInt(i.reliquat_tnd), 0n);
 
         return {
           items: filtered.slice((params.page - 1) * params.limit, params.page * params.limit),
@@ -336,7 +362,8 @@ class InMemoryInvoicesTestHarness {
             en_cours_count: enCoursCount,
             en_validation_count: enValidationCount,
             ca_valide_mois_ttc: millimesBigIntToTndString(caValide),
-            reliquat_impaye_echu_tnd: "0.000"
+            reliquat_impaye_echu_tnd: millimesBigIntToTndString(impayeEchu),
+            annulees_par_avoir_count: annuleesParAvoirCount
           }
         };
       },
@@ -437,6 +464,8 @@ class InMemoryInvoicesTestHarness {
           timbre_fiscal: data.timbre_fiscal,
           montant_ttc: data.montant_ttc,
           net_a_payer_ttc: data.net_a_payer_ttc,
+          montant_avoirs_tnd: "0.000",
+          montant_regle_tnd: "0.000",
           reliquat_tnd: "0.000",
           vat_suspension_applied: data.vat_suspension_applied,
           vat_suspension_cert_snapshot: data.vat_suspension_cert_snapshot,
@@ -1046,6 +1075,93 @@ describe("Sales Flow Lot 3 — Invoices (com_facture, com_echeancier_paiement, P
     expect(eventTypes).toContain("commercial.invoice.created");
     expect(eventTypes).toContain("commercial.invoice.validated");
     expect(eventTypes).toContain("commercial.invoice.validation_cancelled");
+
+    await app.close();
+  });
+
+  it("excludes ANNULEE_PAR_AVOIR invoices from overdue/paid filters and KPIs, and exposes them in dedicated filter", async () => {
+    const harness = new InMemoryInvoicesTestHarness();
+    const publisher = new InMemoryCommercialEventPublisher();
+    const app = buildApp({
+      eventPublisher: publisher,
+      salesPricingRepository: harness.createSalesPricingRepo(),
+      invoicesRepository: harness.createInvoicesRepo()
+    });
+
+    // Create & validate 2 invoices with past due date
+    const createInv = async (dateFacture: string) => {
+      const res = await app.inject({
+        method: "POST",
+        url: "/api/sales/invoices",
+        headers: headersFor(TENANT_A, USER_A),
+        payload: {
+          client_id: CLIENT_A,
+          date_facture: dateFacture,
+          modalite_paiement_id: PAYTERM_3X,
+          lignes: [{ article_id: ART_LOCKED, quantite: "1.000" }]
+        }
+      });
+      expect(res.statusCode).toBe(201);
+      const val = await app.inject({
+        method: "POST",
+        url: `/api/sales/invoices/${res.json().id}/validate`,
+        headers: headersFor(TENANT_A, USER_A)
+      });
+      expect(val.statusCode).toBe(200);
+      return val.json();
+    };
+
+    const invCancelled = await createInv("2025-01-10");
+    const invOverdue = await createInv("2025-01-15");
+
+    // Mark invCancelled as ANNULEE_PAR_AVOIR (simulating FULL credit note)
+    const cancelledRec = harness.invoices.get(invCancelled.id)!;
+    cancelledRec.statut_facture = "ANNULEE_PAR_AVOIR";
+    cancelledRec.statut_reglement = "ANNULEE_PAR_AVOIR";
+    cancelledRec.montant_avoirs_tnd = cancelledRec.net_a_payer_ttc;
+    cancelledRec.montant_regle_tnd = "0.000";
+    cancelledRec.reliquat_tnd = "0.000";
+
+    // List all -> KPIs must exclude invCancelled from ca_valide_mois_ttc & reliquat_impaye_echu_tnd
+    const allRes = await app.inject({
+      method: "GET",
+      url: "/api/sales/invoices",
+      headers: headersFor(TENANT_A, USER_A)
+    });
+    expect(allRes.statusCode).toBe(200);
+    const allBody = allRes.json();
+    expect(allBody.kpis.annulees_par_avoir_count).toBe(1);
+    expect(allBody.kpis.ca_valide_mois_ttc).toBe(invOverdue.net_a_payer_ttc);
+    expect(allBody.kpis.reliquat_impaye_echu_tnd).toBe(invOverdue.reliquat_tnd);
+
+    // Paid filter (statutReglement=REGLEE_TOTALEMENT) must NOT include invCancelled
+    const paidRes = await app.inject({
+      method: "GET",
+      url: "/api/sales/invoices?statutReglement=REGLEE_TOTALEMENT",
+      headers: headersFor(TENANT_A, USER_A)
+    });
+    expect(paidRes.statusCode).toBe(200);
+    expect(paidRes.json().data).toHaveLength(0);
+
+    // Overdue filter (echuesUniquement=true) must NOT include invCancelled
+    const overdueRes = await app.inject({
+      method: "GET",
+      url: "/api/sales/invoices?echuesUniquement=true",
+      headers: headersFor(TENANT_A, USER_A)
+    });
+    expect(overdueRes.statusCode).toBe(200);
+    expect(overdueRes.json().data.map((d: { id: string }) => d.id)).toEqual([invOverdue.id]);
+
+    // Dedicated ANNULEE_PAR_AVOIR filter returns invCancelled with est_echue = false
+    const cancelledFilterRes = await app.inject({
+      method: "GET",
+      url: "/api/sales/invoices?statutFacture=ANNULEE_PAR_AVOIR",
+      headers: headersFor(TENANT_A, USER_A)
+    });
+    expect(cancelledFilterRes.statusCode).toBe(200);
+    expect(cancelledFilterRes.json().data).toHaveLength(1);
+    expect(cancelledFilterRes.json().data[0].id).toBe(invCancelled.id);
+    expect(cancelledFilterRes.json().data[0].est_echue).toBe(false);
 
     await app.close();
   });

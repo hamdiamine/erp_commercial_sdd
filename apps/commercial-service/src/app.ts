@@ -117,6 +117,13 @@ import {
 } from "./modules/invoices/invoices.repository.js";
 import { registerInvoicesRoutes } from "./modules/invoices/invoices.route.js";
 import { InvoicesService } from "./modules/invoices/invoices.service.js";
+import { CreditNotesController } from "./modules/credit-notes/credit-notes.controller.js";
+import {
+  PrismaCreditNotesRepository,
+  type CreditNotesRepository
+} from "./modules/credit-notes/credit-notes.repository.js";
+import { registerCreditNotesRoutes } from "./modules/credit-notes/credit-notes.route.js";
+import { CreditNotesService } from "./modules/credit-notes/credit-notes.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -139,6 +146,7 @@ export interface CommercialAppDeps {
   quotesRepository?: QuotesRepository;
   ordersRepository?: OrdersRepository;
   invoicesRepository?: InvoicesRepository;
+  creditNotesRepository?: CreditNotesRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -181,6 +189,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.ordersRepository ?? new PrismaOrdersRepository(prisma);
   const invoicesRepository =
     deps.invoicesRepository ?? new PrismaInvoicesRepository(prisma);
+  const creditNotesRepository =
+    deps.creditNotesRepository ?? new PrismaCreditNotesRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -254,6 +264,12 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   );
   const invoicesController = new InvoicesController(invoicesService);
 
+  const creditNotesService = new CreditNotesService(
+    creditNotesRepository,
+    eventPublisher
+  );
+  const creditNotesController = new CreditNotesController(creditNotesService);
+
   const app = Fastify({
     logger: false
   });
@@ -284,6 +300,7 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerQuotesRoutes(app, quotesController);
   registerOrdersRoutes(app, ordersController);
   registerInvoicesRoutes(app, invoicesController);
+  registerCreditNotesRoutes(app, creditNotesController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();

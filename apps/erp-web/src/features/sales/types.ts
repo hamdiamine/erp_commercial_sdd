@@ -414,14 +414,24 @@ export interface UpdateSalesOrderPayload {
 // Sales Invoices (Lot 3)
 // ============================================================================
 
-export type InvoiceStatus = "EN_COURS" | "EN_VALIDATION" | "VALIDEE" | "ANNULEE";
+export type InvoiceStatus =
+  | "EN_COURS"
+  | "EN_VALIDATION"
+  | "VALIDEE"
+  | "ANNULEE"
+  | "ANNULEE_PAR_AVOIR";
 
 export type PaymentSettlementStatus =
   | "NON_REGLEE"
   | "REGLEE_PARTIELLEMENT"
-  | "REGLEE_TOTALEMENT";
+  | "REGLEE_TOTALEMENT"
+  | "ANNULEE_PAR_AVOIR";
 
-export type PaymentScheduleStatus = "EN_ATTENTE" | "REGLEE_PARTIELLEMENT" | "REGLEE";
+export type PaymentScheduleStatus =
+  | "EN_ATTENTE"
+  | "REGLEE_PARTIELLEMENT"
+  | "REGLEE"
+  | "ANNULEE";
 
 export interface SalesInvoiceLineDto {
   id: string;
@@ -464,6 +474,16 @@ export interface PaymentScheduleDto {
   montant_tnd: string;
   montant_regle_tnd: string;
   statut: PaymentScheduleStatus;
+}
+
+export interface InvoiceCreditNoteLinkDto {
+  id: string;
+  avoir_id: string;
+  reference_avoir: string;
+  date_avoir: string;
+  type_avoir: CreditNoteType;
+  statut: CreditNoteStatus;
+  montant_impute_tnd: string;
 }
 
 export interface InvoicePaymentTermSummary {
@@ -518,6 +538,8 @@ export interface SalesInvoiceDto {
   timbre_fiscal: string;
   montant_ttc: string;
   net_a_payer_ttc: string;
+  montant_avoirs_tnd: string;
+  montant_regle_tnd: string;
   reliquat_tnd: string;
   vat_suspension_applied: boolean;
   vat_suspension_cert_snapshot: string | null;
@@ -580,6 +602,7 @@ export interface SalesInvoiceDto {
   formule_penalite?: InvoicePenaltyFormulaSummary | null;
   lignes: SalesInvoiceLineDto[];
   echeancier: PaymentScheduleDto[];
+  avoirs?: InvoiceCreditNoteLinkDto[];
 }
 
 export interface SalesInvoiceKpisDto {
@@ -587,6 +610,7 @@ export interface SalesInvoiceKpisDto {
   en_validation_count: number;
   ca_valide_mois_ttc: string;
   reliquat_impaye_echu_tnd: string;
+  annulees_par_avoir_count: number;
 }
 
 export interface PaginatedSalesInvoicesResponse {
@@ -639,5 +663,195 @@ export interface UpdateSalesInvoicePayload {
   penalite_motif_surcharge?: string | null;
   notes?: string | null;
   lignes?: SalesInvoiceLinePayload[];
+  version_lock?: number;
+}
+
+// ============================================================================
+// Sales Credit Notes (Lot 4)
+// ============================================================================
+
+export type CreditNoteType = "FULL" | "PARTIAL";
+export type CreditNoteNature = "QUANTITATIF" | "FINANCIER";
+export type CreditNoteStatus = "EN_COURS" | "EN_VALIDATION" | "VALIDEE" | "ANNULEE";
+
+export interface SalesCreditNoteLineDto {
+  id: string;
+  ordre: number;
+  facture_id: string | null;
+  facture_ligne_id: string | null;
+  article_id: string | null;
+  code_article_snapshot: string;
+  designation_snapshot_fr: string;
+  designation_snapshot_ar: string | null;
+  designation_complementaire: string | null;
+  unite_code_snapshot: string;
+  quantite: string;
+  prix_unitaire_ht: string;
+  discount_type: LineDiscountType;
+  taux_remise_pct: string;
+  remise_fixe_tnd: string;
+  soumis_fodec: boolean;
+  tva_id: string;
+  tva_code_snapshot: string;
+  taux_tva_theorique: string;
+  taux_tva_effectif: string;
+  brut_ht: string;
+  montant_remise: string;
+  net_ht: string;
+  montant_fodec: string;
+  base_tva: string;
+  montant_tva: string;
+  montant_ttc: string;
+}
+
+export interface CreditNoteInvoiceLinkDto {
+  id: string;
+  facture_id: string;
+  montant_impute_tnd: string;
+  reference_facture: string | null;
+  date_facture: string | null;
+  montant_ttc: string | null;
+  net_a_payer_ttc: string | null;
+  reliquat_tnd: string | null;
+  statut_facture: InvoiceStatus | null;
+  statut_reglement: PaymentSettlementStatus | null;
+}
+
+export interface SalesCreditNoteDto {
+  id: string;
+  tenant_id: string;
+  reference_avoir: string;
+  has_legal_number: boolean;
+  exercice_comptable: number;
+  client_id: string;
+  client: {
+    id: string;
+    code_client: string;
+    raison_sociale: string;
+    matricule_fiscal: string;
+    encours_autorise_tnd: string;
+    encours_consomme_tnd: string;
+  };
+  type_avoir: CreditNoteType;
+  nature_avoir: CreditNoteNature;
+  date_avoir: string;
+  motif_id: string;
+  motif: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  };
+  commentaire_motif: string | null;
+  rembourser_timbre: boolean;
+  accounting_sign: number;
+  montant_brut_ht: string;
+  total_remise: string;
+  montant_ht: string;
+  montant_fodec: string;
+  total_base_tva: string;
+  montant_tva: string;
+  total_tva_suspendue: string;
+  timbre_fiscal: string;
+  montant_ttc: string;
+  vat_suspension_applied: boolean;
+  vat_suspension_cert_snapshot: string | null;
+  vat_suspension_po_snapshot: string | null;
+  montant_lettres_fr: string | null;
+  montant_lettres_ar: string | null;
+  ventilation_tva: VatBreakdownItemDto[];
+  client_snapshot: SalesInvoiceDto["client_snapshot"];
+  notes: string | null;
+  statut: CreditNoteStatus;
+  validated_by: string | null;
+  validated_at: string | null;
+  created_at: string;
+  created_by: string;
+  updated_at: string;
+  updated_by: string;
+  version_lock: number;
+  lignes: SalesCreditNoteLineDto[];
+  factures: CreditNoteInvoiceLinkDto[];
+}
+
+export interface SalesCreditNoteKpisDto {
+  en_cours_count: number;
+  en_validation_count: number;
+  total_valides_mois_tnd: string;
+  full_count: number;
+  partial_count: number;
+}
+
+export interface PaginatedSalesCreditNotesResponse {
+  data: SalesCreditNoteDto[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    totalPages: number;
+  };
+  kpis: SalesCreditNoteKpisDto;
+}
+
+export interface CreditNoteAllocationPayload {
+  facture_id: string;
+  montant_impute_tnd: string;
+}
+
+export interface CreditNoteLinePayload {
+  facture_id?: string | null;
+  facture_ligne_id?: string | null;
+  article_id?: string | null;
+  code_article_snapshot?: string;
+  designation_snapshot_fr?: string;
+  designation_snapshot_ar?: string | null;
+  designation_complementaire?: string | null;
+  unite_code_snapshot?: string;
+  quantite: string;
+  prix_unitaire_ht: string;
+  discount_type?: LineDiscountType;
+  taux_remise_pct?: string;
+  remise_fixe_tnd?: string;
+  soumis_fodec?: boolean;
+  tva_id: string;
+}
+
+export interface CreateSalesCreditNotePayload {
+  client_id: string;
+  date_avoir: string;
+  type_avoir: CreditNoteType;
+  nature_avoir: CreditNoteNature;
+  motif_id: string;
+  commentaire_motif?: string | null;
+  rembourser_timbre?: boolean;
+  notes?: string | null;
+  allocations: CreditNoteAllocationPayload[];
+  lignes: CreditNoteLinePayload[];
+}
+
+export interface CreateCreditNoteFromInvoicePayload {
+  type_avoir?: CreditNoteType;
+  nature_avoir?: CreditNoteNature;
+  date_avoir?: string;
+  motif_id: string;
+  commentaire_motif?: string | null;
+  rembourser_timbre?: boolean;
+  notes?: string | null;
+  lignes?: Array<{
+    facture_ligne_id: string;
+    quantite: string;
+  }>;
+}
+
+export interface UpdateSalesCreditNotePayload {
+  date_avoir?: string;
+  type_avoir?: CreditNoteType;
+  nature_avoir?: CreditNoteNature;
+  motif_id?: string;
+  commentaire_motif?: string | null;
+  rembourser_timbre?: boolean;
+  notes?: string | null;
+  allocations?: CreditNoteAllocationPayload[];
+  lignes?: CreditNoteLinePayload[];
   version_lock?: number;
 }

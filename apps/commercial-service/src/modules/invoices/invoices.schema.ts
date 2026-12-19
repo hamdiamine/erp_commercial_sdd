@@ -8,13 +8,15 @@ export const invoiceStatusEnumSchema = z.enum([
   "EN_COURS",
   "EN_VALIDATION",
   "VALIDEE",
-  "ANNULEE"
+  "ANNULEE",
+  "ANNULEE_PAR_AVOIR"
 ]);
 
 export const paymentSettlementStatusEnumSchema = z.enum([
   "NON_REGLEE",
   "REGLEE_PARTIELLEMENT",
-  "REGLEE_TOTALEMENT"
+  "REGLEE_TOTALEMENT",
+  "ANNULEE_PAR_AVOIR"
 ]);
 
 export const invoiceIdParamsSchema = z.object({

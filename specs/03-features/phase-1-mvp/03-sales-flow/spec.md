@@ -125,8 +125,9 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
 | `LineDiscountType` | `NONE`, `PERCENT`, `FIXED` |
 | `QuoteStatus` | `EN_COURS`, `EN_VALIDATION`, `VALIDE`, `REJETE`, `EXPIRE`, `CONVERTI` |
 | `OrderStatus` | `EN_COURS`, `BLOQUEE_ENCOURS`, `LIVREE_PARTIELLEMENT`, `LIVREE`, `SOLDEE`, `EN_ANNULATION`, `ANNULEE` |
-| `InvoiceStatus` | `BROUILLON`, `A_VALIDER`, `VALIDEE`, `ANNULEE_AVANT_REGLEMENT` |
-| `PaymentSettlementStatus` | `NON_REGLEE`, `REGLEE_PARTIELLEMENT`, `REGLEE_TOTALEMENT` |
+| `InvoiceStatus` | `BROUILLON`, `A_VALIDER`, `VALIDEE`, `ANNULEE_AVANT_REGLEMENT`, `ANNULEE_PAR_AVOIR` |
+| `PaymentSettlementStatus` | `NON_REGLEE`, `REGLEE_PARTIELLEMENT`, `REGLEE_TOTALEMENT`, `ANNULEE_PAR_AVOIR` |
+| `PaymentScheduleStatus` | `NON_REGLEE`, `REGLEE_PARTIELLEMENT`, `REGLEE_TOTALEMENT`, `ANNULEE` |
 | `CreditNoteType` | `FULL`, `PARTIAL` |
 | `CreditNoteNature` | `QUANTITE`, `FINANCIER` |
 | `CreditNoteStatus` | `BROUILLON`, `VALIDE`, `LETTRE` |
@@ -233,7 +234,10 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
 | `timbre_fiscal_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` |
 | `vat_suspension_applied` | `BOOLEAN` | `NOT NULL`, défaut `false` |
 | `vat_suspension_cert_snapshot` / `vat_suspension_po_snapshot` | `VARCHAR(80)?` | Mentions légales figées sur la facture |
-| Totaux fiscaux (`@repo/fiscal-tn`) | `DECIMAL(15,3)` | `total_brut_ht`, `total_remise`, `total_net_ht`, `total_fodec`, `total_base_tva`, `total_tva`, `total_tva_suspendue`, `total_ttc`, `net_a_payer_ttc` (`total_ttc + penalite_appliquee_tnd`), `reliquat_tnd` |
+| Totaux fiscaux (`@repo/fiscal-tn`) | `DECIMAL(15,3)` | `total_brut_ht`, `total_remise`, `total_net_ht`, `total_fodec`, `total_base_tva`, `total_tva`, `total_tva_suspendue`, `total_ttc`, `net_a_payer_ttc` (`total_ttc + penalite_appliquee_tnd`) |
+| `montant_avoirs_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` — cumul des avoirs validés affectés à la facture (strictement séparé des règlements) |
+| `montant_regle_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` — cumul des règlements réels encaissés sur la facture (jamais incrémenté par un avoir) |
+| `reliquat_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` — **formule invariante :** `reliquat_tnd = net_a_payer_ttc - montant_avoirs_tnd - montant_regle_tnd` *(soit `total_ttc - montant_avoirs_tnd - montant_regle_tnd` hors pénalité)* |
 | `montant_lettres_fr` / `montant_lettres_ar` | `TEXT?` | Calculés et figés à la validation |
 | `vat_breakdown_json` / `client_snapshot_json` / `tenant_snapshot_json` | `JSONB` | Figés à la validation |
 | `motif_rejet_id` / `commentaire_rejet` | `UUID?` / `TEXT?` | En cas de rejet lors de `A_VALIDER` |
@@ -254,7 +258,7 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
 | `date_echeance` | `DATE` | `NOT NULL` (calculée selon `RG-MOD-01` : `base_calcul_echeance`, `tranches_json[].jours`, `fin_de_mois`) |
 | `montant_tnd` | `DECIMAL(15,3)` | `NOT NULL`, `> 0` — contrainte `SUM(montant_tnd) === facture.net_a_payer_ttc` |
 | `montant_regle_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` |
-| `statut` | `PaymentSettlementStatus` | `NOT NULL`, défaut `NON_REGLEE` |
+| `statut` | `PaymentScheduleStatus` | `NOT NULL`, défaut `NON_REGLEE` (`ANNULEE` sur les tranches non réglées en cas d'annulation totale de la facture par avoir) |
 
 ### 4.6 Avoirs Clients : `SalesCreditNote` (`com_avoir`), `SalesCreditNoteLine` (`com_avoir_ligne`) & `CreditNoteInvoiceLink` (`com_avoir_facture`)
 #### `SalesCreditNote` (`com_avoir`)
@@ -310,13 +314,13 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
   1. Vérifie que `date_facture` appartient à un exercice fiscal `OPEN`.
   2. Recalcule tous les totaux via `@repo/fiscal-tn` (garantie zéro écart).
   3. Attribue le numéro légal continu sans trou depuis `com_sequence_document` (`SELECT ... FOR UPDATE`).
-  4. Fige `client_snapshot_json`, `tenant_snapshot_json`, `vat_breakdown_json`, `montant_lettres_fr`, `montant_lettres_ar`, `reliquat_tnd = net_a_payer_ttc`.
+  4. Fige `client_snapshot_json`, `tenant_snapshot_json`, `vat_breakdown_json`, `montant_lettres_fr`, `montant_lettres_ar`, `montant_avoirs_tnd = 0.000`, `montant_regle_tnd = 0.000`, `reliquat_tnd = net_a_payer_ttc`.
   5. Génère les tranches de `com_echeancier_paiement` depuis `ref_modalite_paiement` (`RG-MOD-01`, avec ajustement de l'éventuel millime résiduel sur la dernière tranche afin que `SUM(montant_tnd) === net_a_payer_ttc`).
   6. Recalcule `ref_client.encours_consomme_tnd`.
   7. Passe le statut à `VALIDEE` et publie `commercial.invoice.validated`.
 - **Immuabilité légale stricte :**
-  - Une facture `VALIDEE` rejette tout `PATCH` / `DELETE` (`409 Conflict`, `ERR-FAC-IMMUTABLE`).
-  - L'annulation de validation (`POST /api/sales/invoices/{id}/cancel-validation`, requiert `invoice:cancel_validation`) n'est autorisée **que si** `statut === VALIDEE` ET `reliquat_tnd === net_a_payer_ttc` (aucun règlement, aucun avoir lié) ; sinon rejet `409 Conflict` (`ERR-FAC-IMMUTABLE-USE-CREDIT-NOTE`) imposant l'émission d'une **Facture d'Avoir**.
+  - Une facture `VALIDEE` ou `ANNULEE_PAR_AVOIR` rejette tout `PATCH` / `DELETE` (`409 Conflict`, `ERR-FAC-IMMUTABLE`).
+  - L'annulation de validation (`POST /api/sales/invoices/{id}/cancel-validation`, requiert `invoice:cancel_validation`) n'est autorisée **que si** `statut === VALIDEE` ET `montant_regle_tnd === 0.000` ET `montant_avoirs_tnd === 0.000` (aucun règlement, aucun avoir lié) ; sinon rejet `409 Conflict` (`ERR-FAC-IMMUTABLE-USE-CREDIT-NOTE`) imposant l'émission d'une **Facture d'Avoir**.
 - **PDF Légal Tunisien (`GET /api/sales/invoices/{id}/pdf`) :**
   Mentions obligatoires : Raison sociale, adresse, MF, RNE, RIB et logo de la société (`tenant_snapshot_json`) ; Raison sociale, adresse, MF et RNE du client (`client_snapshot_json`) ; N° légal sans trou, date facture, N° commande origine ; tableau détaillé (Code, Désignation, Qté, Unité, PU HT, Remise, Net HT, TVA %) ; mentions d'attestation de suspension TVA + N° bon de commande visé si `vat_suspension_applied = true` ; tableau récapitulatif **Ventilation TVA par taux** ; FODEC ; Timbre Fiscal ; Pénalité de retard (si > 0) ; **Net à payer TTC en chiffres et en toutes lettres (FR et/ou AR selon langue)** ; tableau de l'échéancier de paiement.
 
@@ -338,7 +342,20 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
   1. Vérifie exercice fiscal `OPEN` et contrôle plafond `SUM(avoirs) <= facture.net_a_payer_ttc` sous verrou sur les factures liées.
   2. Attribue le numéro séquentiel continu sans trou (`AV-AAAA-NNNNN`).
   3. Fige les snapshots et montants en lettres FR/AR.
-  4. Met à jour pour chaque facture liée : `reliquat_tnd = max(0, reliquat_tnd - montant_affecte_tnd)`, `statut_reglement` (`REGLEE_TOTALEMENT` si `0`, `REGLEE_PARTIELLEMENT` si `0 < reliquat < net_a_payer_ttc`, `NON_REGLEE` sinon), les tranches `com_echeancier_paiement` (imputation FIFO par date d'échéance) et `ref_client.encours_consomme_tnd`.
+  4. Met à jour pour chaque facture liée (un avoir n'est **jamais** un règlement : il n'incrémente jamais `montant_regle_tnd`) :
+     - Incrémente `montant_avoirs_tnd = montant_avoirs_tnd + montant_affecte_tnd` et recalcule l'invariant `reliquat_tnd = max(0.000, net_a_payer_ttc - montant_avoirs_tnd - montant_regle_tnd)`.
+     - **Cas 1 — Avoir Total (ou cumul d'avoirs couvrant 100 % du `net_a_payer_ttc` avec `montant_regle_tnd === 0.000`) :**
+       - `com_facture.statut` passe à **`ANNULEE_PAR_AVOIR`**.
+       - `com_facture.statut_reglement` passe à **`ANNULEE_PAR_AVOIR`** (jamais `REGLEE_TOTALEMENT`).
+       - `com_facture.reliquat_tnd` passe à `0.000` et toutes les tranches non réglées de `com_echeancier_paiement` passent au statut **`ANNULEE`**.
+     - **Cas 2 — Avoir Partiel (`0 < montant_avoirs_tnd < net_a_payer_ttc`) :**
+       - `com_facture.statut` reste **`VALIDEE`**.
+       - `com_facture.reliquat_tnd` est décrémenté du montant de l'avoir.
+       - `com_facture.statut_reglement` est recalculé **uniquement au regard des règlements réels** (`montant_regle_tnd`) et du reliquat net :
+         - Si `montant_regle_tnd === 0.000` et `reliquat_tnd > 0.000` → reste **`NON_REGLEE`** (jamais `REGLEE_PARTIELLEMENT`).
+         - Si `montant_regle_tnd > 0.000` et `reliquat_tnd > 0.000` → **`REGLEE_PARTIELLEMENT`**.
+         - Si `montant_regle_tnd > 0.000` et `reliquat_tnd === 0.000` → **`REGLEE_TOTALEMENT`**.
+     - Recalcule `ref_client.encours_consomme_tnd` (les factures `ANNULEE_PAR_AVOIR` et la part créditée par avoir n'entrent plus dans l'encours consommé).
   5. Passe l'avoir au statut `LETTRE` (ou `VALIDE` si non affecté) et publie `commercial.credit_note.validated`.
 
 ---
@@ -416,14 +433,16 @@ Chaque liste partage une architecture cohérente haute densité :
 1. **Bandeau de 4 KPIs synthétiques (en haut de page) :**
    - *Devis :* Montant en cours (TND), À valider (nb), Taux de conversion (%), Total validé du mois (TND).
    - *Commandes :* Encours commandes ouvertes (TND), Bloquées encours (nb, alerte Rose), En attente annulation (nb), Total du mois (TND).
-   - *Factures :* CA TTC du mois (TND), À valider (nb), Impayées / Échues (TND, alerte Rose), Encaissées (TND).
+   - *Factures :* CA TTC du mois (TND), À valider (nb), Impayées / Échues (TND, alerte Rose — **exclut** les factures `ANNULEE_PAR_AVOIR`), Encaissées (TND — **exclut** les factures `ANNULEE_PAR_AVOIR`, basé sur les règlements réels).
    - *Avoirs :* Total avoirs du mois (TND), Brouillons (nb), Lettrés (nb), Impact net client (TND).
 2. **Barre d'onglets filtres rapides en 1 clic :**
-   - *Tous* | *Brouillons / En cours* | *À valider* | *Validés* | *Bloqués / Expirés* (avec compteurs `tabular-nums`).
+   - *Devis / Commandes / Avoirs :* *Tous* | *Brouillons / En cours* | *À valider* | *Validés* | *Bloqués / Expirés* (avec compteurs `tabular-nums`).
+   - *Factures :* *Toutes* | *Brouillons* | *À valider* | *Impayées / Échues* | *Réglées* | ***Annulées par avoir*** (onglet/filtre dédié ; les factures `ANNULEE_PAR_AVOIR` n'apparaissent **jamais** dans *Réglées* ni dans *Impayées / Échues*).
 3. **Barre de recherche & filtres combinés :**
    - Recherche instantanée debounced (N° document, Code/Raison sociale Client, Matricule Fiscal) + sélecteur de période (`date_debut`..`date_fin`) + filtre client/commercial.
 4. **DataTable `@tanstack/react-table` avec actions contextuelles directes en ligne :**
-   - Badges sémantiques normés (Emerald = Validé/Payé/Converti, Sky = Brouillon/En cours, Amber = À valider/Partiel/Expiré, Rose = Bloqué/Rejeté/Échu/Annulé).
+   - Badges sémantiques normés (Emerald = Validé/Payé/Converti, Sky = Brouillon/En cours, Amber = À valider/Partiel/Expiré, Rose = Bloqué/Rejeté/Échu/Annulé, badge dédié **« Annulée par avoir »** FR / AR pour `ANNULEE_PAR_AVOIR`).
+   - Sur toute facture `VALIDEE` ayant `montant_avoirs_tnd > 0`, affichage d'un **indicateur discret du montant déjà crédité par avoir** (`dir="ltr" tabular-nums`) en complément du reliquat net à régler (`reliquat_tnd`), aussi bien dans la liste que dans le récapitulatif financier du workspace Facture.
    - Boutons/menu d'action rapide sans quitter la liste : *Convertir en commande*, *Réviser vN+1*, *Débloquer encours*, *Facturer*, *Créer Avoir*, *Télécharger PDF*.
 
 ### 8.3 Éditeur de Document Commercial « Zéro Friction » (Workspace Plein Écran)

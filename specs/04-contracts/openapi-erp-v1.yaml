@@ -2921,7 +2921,7 @@ paths:
   /api/sales/invoices:
     get:
       tags: [Sales - Invoices]
-      summary: Lister les factures clients du tenant courant
+      summary: Lister les factures clients du tenant courant (KPIs Encaissées / Impayées excluent ANNULEE_PAR_AVOIR)
       x-required-permission: sales:read
       parameters:
         - name: page
@@ -3214,7 +3214,7 @@ paths:
   /api/sales/credit-notes/{id}/validate:
     post:
       tags: [Sales - CreditNotes]
-      summary: Valider et lettrer définitivement un avoir (numéro sans trou, contrôle plafond, mise à jour reliquats et encours)
+      summary: Valider et lettrer définitivement un avoir (numéro sans trou, contrôle plafond, mise à jour montant_avoirs_tnd/reliquat_tnd, transition ANNULEE_PAR_AVOIR si avoir total sans règlement, recalcul statut_reglement sur règlements réels et encours)
       x-required-permission: credit_note:validate
       parameters:
         - $ref: '#/components/parameters/ResourceId'
@@ -5386,11 +5386,15 @@ components:
 
     InvoiceStatus:
       type: string
-      enum: [BROUILLON, A_VALIDER, VALIDEE, ANNULEE_AVANT_REGLEMENT]
+      enum: [BROUILLON, A_VALIDER, VALIDEE, ANNULEE_AVANT_REGLEMENT, ANNULEE_PAR_AVOIR]
 
     PaymentSettlementStatus:
       type: string
-      enum: [NON_REGLEE, REGLEE_PARTIELLEMENT, REGLEE_TOTALEMENT]
+      enum: [NON_REGLEE, REGLEE_PARTIELLEMENT, REGLEE_TOTALEMENT, ANNULEE_PAR_AVOIR]
+
+    PaymentScheduleStatus:
+      type: string
+      enum: [NON_REGLEE, REGLEE_PARTIELLEMENT, REGLEE_TOTALEMENT, ANNULEE]
 
     CreditNoteType:
       type: string
@@ -5849,7 +5853,7 @@ components:
         date_echeance: { type: string, format: date }
         montant_tnd: { $ref: '#/components/schemas/TndAmountString' }
         montant_regle_tnd: { $ref: '#/components/schemas/TndAmountString' }
-        statut: { $ref: '#/components/schemas/PaymentSettlementStatus' }
+        statut: { $ref: '#/components/schemas/PaymentScheduleStatus' }
 
     SalesInvoice:
       type: object
@@ -5868,6 +5872,8 @@ components:
         - timbre_fiscal_tnd
         - total_ttc
         - net_a_payer_ttc
+        - montant_avoirs_tnd
+        - montant_regle_tnd
         - reliquat_tnd
         - lignes
         - echeancier
@@ -5904,7 +5910,15 @@ components:
         total_tva_suspendue: { $ref: '#/components/schemas/TndAmountString' }
         total_ttc: { $ref: '#/components/schemas/TndAmountString' }
         net_a_payer_ttc: { $ref: '#/components/schemas/TndAmountString' }
-        reliquat_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        montant_avoirs_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+          description: Cumul des avoirs validés affectés à la facture (défaut "0.000", strictement séparé des règlements)
+        montant_regle_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+          description: Cumul des règlements réels encaissés sur la facture (défaut "0.000", jamais incrémenté par un avoir)
+        reliquat_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+          description: Formule invariante net_a_payer_ttc - montant_avoirs_tnd - montant_regle_tnd
         montant_lettres_fr: { type: string, nullable: true }
         montant_lettres_ar: { type: string, nullable: true }
         vat_breakdown:

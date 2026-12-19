@@ -33,6 +33,7 @@ import { useFiscalYearsQuery } from "../features/company/hooks.js";
 import { useQuotesPendingBadgeQuery } from "../features/sales/quotes-hooks.js";
 import { useOrdersAlertBadgeQuery } from "../features/sales/orders-hooks.js";
 import { useInvoicesPendingBadgeQuery } from "../features/sales/invoices-hooks.js";
+import { useCreditNotesPendingBadgeQuery } from "../features/sales/credit-notes-hooks.js";
 import { LanguageThemeControls } from "./language-theme-controls.js";
 import {
   SIDEBAR_NAV_ENTRIES,
@@ -168,7 +169,9 @@ function SidebarNav({
   entries: readonly NavEntry[];
   collapsed: boolean;
   idPrefix: string;
-  badges?: Partial<Record<"quotesPending" | "ordersAlerts" | "invoicesPending", number>>;
+  badges?: Partial<
+    Record<"quotesPending" | "ordersAlerts" | "invoicesPending" | "creditNotesPending", number>
+  >;
   onNavigate?: () => void;
 }) {
   const { t } = useTranslation("common");
@@ -321,13 +324,29 @@ export function AppShell() {
       permissions.includes("invoice:validate") ||
       permissions.includes("sales.invoices.validate"));
   const pendingInvoicesBadgeQuery = useInvoicesPendingBadgeQuery(canSeeSalesInvoices);
+  const canSeeSalesCreditNotes =
+    Boolean(user) &&
+    permissions.includes("menu:sales") &&
+    (permissions.includes("sales:read") ||
+      permissions.includes("sales.credit_notes.read") ||
+      permissions.includes("credit_note:create") ||
+      permissions.includes("sales.credit_notes.write") ||
+      permissions.includes("credit_note:validate") ||
+      permissions.includes("sales.credit_notes.validate"));
+  const pendingCreditNotesBadgeQuery = useCreditNotesPendingBadgeQuery(canSeeSalesCreditNotes);
   const sidebarBadges = React.useMemo(
     () => ({
       quotesPending: pendingQuotesBadgeQuery.data ?? 0,
       ordersAlerts: ordersAlertBadgeQuery.data ?? 0,
-      invoicesPending: pendingInvoicesBadgeQuery.data ?? 0
+      invoicesPending: pendingInvoicesBadgeQuery.data ?? 0,
+      creditNotesPending: pendingCreditNotesBadgeQuery.data ?? 0
     }),
-    [pendingQuotesBadgeQuery.data, ordersAlertBadgeQuery.data, pendingInvoicesBadgeQuery.data]
+    [
+      pendingQuotesBadgeQuery.data,
+      ordersAlertBadgeQuery.data,
+      pendingInvoicesBadgeQuery.data,
+      pendingCreditNotesBadgeQuery.data
+    ]
   );
   const logoutMutation = useLogoutMutation();
 

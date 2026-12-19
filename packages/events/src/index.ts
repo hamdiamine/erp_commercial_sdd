@@ -359,6 +359,27 @@ export const commercialCreditNoteCreatedEventSchema = baseEventEnvelopeSchema.ex
   })
 });
 
+export const commercialCreditNoteValidatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.credit_note.validated"),
+  payload: z.object({
+    credit_note_id: z.string().uuid(),
+    credit_note_number: z.string().min(1),
+    customer_id: z.string().uuid(),
+    type_avoir: z.enum(["FULL", "PARTIAL"]),
+    total_ttc: tndAmountStringSchema,
+    refund_stamp_duty: z.boolean(),
+    allocations: z
+      .array(
+        z.object({
+          facture_id: z.string().uuid(),
+          montant_affecte_tnd: tndAmountStringSchema
+        })
+      )
+      .min(1),
+    validated_at: z.string().datetime()
+  })
+});
+
 export const commercialPaymentRecordedEventSchema = baseEventEnvelopeSchema.extend({
   event_type: z.literal("commercial.payment.recorded"),
   payload: z.object({
@@ -393,6 +414,7 @@ export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialInvoiceValidatedEventSchema,
   commercialInvoiceValidationCancelledEventSchema,
   commercialCreditNoteCreatedEventSchema,
+  commercialCreditNoteValidatedEventSchema,
   commercialPaymentRecordedEventSchema
 ]);
 
@@ -435,6 +457,7 @@ export type CommercialInvoiceValidationCancelledEvent = z.infer<
   typeof commercialInvoiceValidationCancelledEventSchema
 >;
 export type CommercialCreditNoteCreatedEvent = z.infer<typeof commercialCreditNoteCreatedEventSchema>;
+export type CommercialCreditNoteValidatedEvent = z.infer<typeof commercialCreditNoteValidatedEventSchema>;
 export type CommercialPaymentRecordedEvent = z.infer<typeof commercialPaymentRecordedEventSchema>;
 export type CommercialEvent = z.infer<typeof commercialEventSchema>;
 
@@ -464,6 +487,7 @@ export const kafkaEventSchema = z.discriminatedUnion("event_type", [
   commercialInvoiceValidatedEventSchema,
   commercialInvoiceValidationCancelledEventSchema,
   commercialCreditNoteCreatedEventSchema,
+  commercialCreditNoteValidatedEventSchema,
   commercialPaymentRecordedEventSchema
 ]);
 

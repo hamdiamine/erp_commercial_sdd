@@ -632,6 +632,8 @@ exports.Prisma.SalesInvoiceScalarFieldEnum = {
   timbre_fiscal: 'timbre_fiscal',
   montant_ttc: 'montant_ttc',
   net_a_payer_ttc: 'net_a_payer_ttc',
+  montant_avoirs_tnd: 'montant_avoirs_tnd',
+  montant_regle_tnd: 'montant_regle_tnd',
   reliquat_tnd: 'reliquat_tnd',
   vat_suspension_applied: 'vat_suspension_applied',
   vat_suspension_cert_snapshot: 'vat_suspension_cert_snapshot',
@@ -699,6 +701,88 @@ exports.Prisma.PaymentScheduleScalarFieldEnum = {
   montant_tnd: 'montant_tnd',
   montant_regle_tnd: 'montant_regle_tnd',
   statut: 'statut'
+};
+
+exports.Prisma.SalesCreditNoteScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  reference_avoir: 'reference_avoir',
+  has_legal_number: 'has_legal_number',
+  exercice_comptable: 'exercice_comptable',
+  client_id: 'client_id',
+  type_avoir: 'type_avoir',
+  nature_avoir: 'nature_avoir',
+  date_avoir: 'date_avoir',
+  motif_id: 'motif_id',
+  commentaire_motif: 'commentaire_motif',
+  rembourser_timbre: 'rembourser_timbre',
+  accounting_sign: 'accounting_sign',
+  montant_brut_ht: 'montant_brut_ht',
+  total_remise: 'total_remise',
+  montant_ht: 'montant_ht',
+  montant_fodec: 'montant_fodec',
+  total_base_tva: 'total_base_tva',
+  montant_tva: 'montant_tva',
+  total_tva_suspendue: 'total_tva_suspendue',
+  timbre_fiscal: 'timbre_fiscal',
+  montant_ttc: 'montant_ttc',
+  vat_suspension_applied: 'vat_suspension_applied',
+  vat_suspension_cert_snapshot: 'vat_suspension_cert_snapshot',
+  vat_suspension_po_snapshot: 'vat_suspension_po_snapshot',
+  montant_lettres_fr: 'montant_lettres_fr',
+  montant_lettres_ar: 'montant_lettres_ar',
+  ventilation_tva_json: 'ventilation_tva_json',
+  client_snapshot_json: 'client_snapshot_json',
+  tenant_snapshot_json: 'tenant_snapshot_json',
+  notes: 'notes',
+  statut: 'statut',
+  validated_by: 'validated_by',
+  validated_at: 'validated_at',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.SalesCreditNoteLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  avoir_id: 'avoir_id',
+  ordre: 'ordre',
+  facture_id: 'facture_id',
+  facture_ligne_id: 'facture_ligne_id',
+  article_id: 'article_id',
+  code_article_snapshot: 'code_article_snapshot',
+  designation_snapshot_fr: 'designation_snapshot_fr',
+  designation_snapshot_ar: 'designation_snapshot_ar',
+  designation_complementaire: 'designation_complementaire',
+  unite_code_snapshot: 'unite_code_snapshot',
+  quantite: 'quantite',
+  prix_unitaire_ht: 'prix_unitaire_ht',
+  discount_type: 'discount_type',
+  taux_remise_pct: 'taux_remise_pct',
+  remise_fixe_tnd: 'remise_fixe_tnd',
+  soumis_fodec: 'soumis_fodec',
+  tva_id: 'tva_id',
+  tva_code_snapshot: 'tva_code_snapshot',
+  taux_tva_theorique: 'taux_tva_theorique',
+  taux_tva_effectif: 'taux_tva_effectif',
+  brut_ht: 'brut_ht',
+  montant_remise: 'montant_remise',
+  net_ht: 'net_ht',
+  montant_fodec: 'montant_fodec',
+  base_tva: 'base_tva',
+  montant_tva: 'montant_tva',
+  montant_ttc: 'montant_ttc'
+};
+
+exports.Prisma.CreditNoteInvoiceLinkScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  avoir_id: 'avoir_id',
+  facture_id: 'facture_id',
+  montant_impute_tnd: 'montant_impute_tnd'
 };
 
 exports.Prisma.SortOrder = {
@@ -856,19 +940,39 @@ exports.InvoiceStatus = exports.$Enums.InvoiceStatus = {
   EN_COURS: 'EN_COURS',
   EN_VALIDATION: 'EN_VALIDATION',
   VALIDEE: 'VALIDEE',
-  ANNULEE: 'ANNULEE'
+  ANNULEE: 'ANNULEE',
+  ANNULEE_PAR_AVOIR: 'ANNULEE_PAR_AVOIR'
 };
 
 exports.PaymentSettlementStatus = exports.$Enums.PaymentSettlementStatus = {
   NON_REGLEE: 'NON_REGLEE',
   REGLEE_PARTIELLEMENT: 'REGLEE_PARTIELLEMENT',
-  REGLEE_TOTALEMENT: 'REGLEE_TOTALEMENT'
+  REGLEE_TOTALEMENT: 'REGLEE_TOTALEMENT',
+  ANNULEE_PAR_AVOIR: 'ANNULEE_PAR_AVOIR'
 };
 
 exports.PaymentScheduleStatus = exports.$Enums.PaymentScheduleStatus = {
   EN_ATTENTE: 'EN_ATTENTE',
   REGLEE_PARTIELLEMENT: 'REGLEE_PARTIELLEMENT',
-  REGLEE: 'REGLEE'
+  REGLEE: 'REGLEE',
+  ANNULEE: 'ANNULEE'
+};
+
+exports.CreditNoteType = exports.$Enums.CreditNoteType = {
+  FULL: 'FULL',
+  PARTIAL: 'PARTIAL'
+};
+
+exports.CreditNoteNature = exports.$Enums.CreditNoteNature = {
+  QUANTITATIF: 'QUANTITATIF',
+  FINANCIER: 'FINANCIER'
+};
+
+exports.CreditNoteStatus = exports.$Enums.CreditNoteStatus = {
+  EN_COURS: 'EN_COURS',
+  EN_VALIDATION: 'EN_VALIDATION',
+  VALIDEE: 'VALIDEE',
+  ANNULEE: 'ANNULEE'
 };
 
 exports.Prisma.ModelName = {
@@ -897,7 +1001,10 @@ exports.Prisma.ModelName = {
   SalesOrderLine: 'SalesOrderLine',
   SalesInvoice: 'SalesInvoice',
   SalesInvoiceLine: 'SalesInvoiceLine',
-  PaymentSchedule: 'PaymentSchedule'
+  PaymentSchedule: 'PaymentSchedule',
+  SalesCreditNote: 'SalesCreditNote',
+  SalesCreditNoteLine: 'SalesCreditNoteLine',
+  CreditNoteInvoiceLink: 'CreditNoteInvoiceLink'
 };
 
 /**

@@ -337,7 +337,8 @@
       "EN_VALIDATION": "À valider",
       "VALIDEE": "Validées",
       "UNPAID_OVERDUE": "Non réglées / Échues",
-      "PAID": "Réglées"
+      "PAID": "Réglées",
+      "CANCELLED_BY_CREDIT_NOTE": "Annulées par avoir"
     },
     "filters": {
       "dateFrom": "Date début",
@@ -347,18 +348,21 @@
       "EN_COURS": "En cours",
       "EN_VALIDATION": "À valider",
       "VALIDEE": "Validée",
-      "ANNULEE": "Annulée"
+      "ANNULEE": "Annulée",
+      "ANNULEE_PAR_AVOIR": "Annulée par avoir"
     },
     "settlements": {
       "NON_REGLEE": "Non réglée",
       "REGLEE_PARTIELLEMENT": "Partielle",
       "REGLEE_TOTALEMENT": "Réglée",
+      "ANNULEE_PAR_AVOIR": "Annulée par avoir",
       "OVERDUE": "Échue"
     },
     "scheduleStatuses": {
       "EN_ATTENTE": "En attente",
       "REGLEE_PARTIELLEMENT": "Partielle",
-      "REGLEE": "Réglée"
+      "REGLEE": "Réglée",
+      "ANNULEE": "Annulée"
     },
     "table": {
       "reference": "Référence",
@@ -366,6 +370,7 @@
       "client": "Client / MF",
       "dates": "Date / Échéance",
       "totalAndBalance": "Total TTC / Reliquat",
+      "credited": "Avoirs",
       "reliquat": "Reliquat",
       "status": "Statuts"
     },
@@ -376,7 +381,8 @@
       "validate": "Valider",
       "validateInvoice": "Valider la facture",
       "cancelValidation": "Annuler validation",
-      "previewPdf": "Aperçu PDF"
+      "previewPdf": "Aperçu PDF",
+      "createCreditNote": "Créer un Avoir"
     },
     "header": {
       "clientSection": "Client & Régime Fiscal",
@@ -414,11 +420,18 @@
       "stampDuty": "Timbre Fiscal",
       "penalty": "Pénalité de retard",
       "netToPayTtc": "Net à Payer TTC",
+      "totalTtc": "Total TTC",
+      "creditNotesImputed": "Avoirs imputés (-)",
+      "amountPaid": "Montant réglé (-)",
+      "remainingBalance": "Net restant à payer (Reliquat)",
       "amountInWordsLabel": "Arrêté à la somme de :"
     },
     "alerts": {
       "vatSuspensionExpired": "Attention : l'attestation de suspension de TVA du client est expirée à la date de facture. La TVA standard sera appliquée.",
-      "lastCancelReason": "Dernier motif d'annulation de validation :"
+      "lastCancelReason": "Dernier motif d'annulation de validation :",
+      "cancelledByCreditNoteTitle": "Facture annulée par avoir",
+      "cancelledByCreditNoteDescription": "Cette facture a été intégralement annulée par avoir. Elle n'est plus due et son échéancier non réglé a été annulé.",
+      "linkedCreditNotesLabel": "Avoir(s) correspondant(s) :"
     },
     "modals": {
       "validate": {
@@ -460,6 +473,154 @@
       "submitted": "Facture soumise à validation.",
       "validated": "Facture validée sous la référence légale {{reference}}.",
       "validationCancelled": "Validation annulée : la facture est repassée En cours."
+    }
+  },
+  "creditNotes": {
+    "status": {
+      "EN_COURS": "En cours",
+      "EN_VALIDATION": "À valider",
+      "VALIDEE": "Validé",
+      "ANNULEE": "Annulé"
+    },
+    "type": {
+      "FULL": "TOTAL",
+      "PARTIAL": "PARTIEL"
+    },
+    "nature": {
+      "QUANTITATIF": "Quantitatif (Retour)",
+      "FINANCIER": "Financier (Remise / Geste)"
+    },
+    "stepper": {
+      "EN_COURS": "En cours",
+      "EN_VALIDATION": "Validation",
+      "VALIDEE": "Validé"
+    },
+    "list": {
+      "title": "Avoirs Clients",
+      "subtitle": "Gestion des factures d'avoir, remboursement du timbre fiscal et lettrage multi-factures.",
+      "searchPlaceholder": "Rechercher par réf. avoir, client, MF ou réf. facture...",
+      "dateFrom": "Date début",
+      "dateTo": "Date fin",
+      "emptyTitle": "Aucun avoir client",
+      "emptySubtitle": "Créez un avoir depuis une facture validée ou via le bouton Nouvel Avoir."
+    },
+    "workspace": {
+      "newTitle": "Nouvel Avoir Client"
+    },
+    "kpis": {
+      "inProgress": "En cours",
+      "pendingValidation": "À valider",
+      "monthValidatedTotal": "Avoirs validés (mois)",
+      "fullVsPartial": "Total / Partiel"
+    },
+    "tabs": {
+      "ALL": "Tous",
+      "EN_COURS": "En cours",
+      "EN_VALIDATION": "À valider",
+      "VALIDEE": "Validés"
+    },
+    "table": {
+      "reference": "Référence",
+      "type": "Type",
+      "originInvoices": "Facture(s) d'origine",
+      "client": "Client",
+      "date": "Date",
+      "totalCredited": "Total TTC crédité",
+      "stampRefunded": "Timbre remboursé",
+      "status": "Statut"
+    },
+    "actions": {
+      "newCreditNote": "Nouvel Avoir",
+      "createFullCreditNote": "Avoir Total",
+      "createPartialCreditNote": "Avoir Partiel",
+      "openControl": "Ouvrir / Contrôler",
+      "validate": "Valider",
+      "validateCreditNote": "Valider l'avoir",
+      "submit": "Soumettre à validation",
+      "save": "Enregistrer",
+      "previewPdf": "Aperçu PDF"
+    },
+    "fields": {
+      "client": "Client",
+      "date": "Date d'avoir",
+      "type": "Type d'avoir",
+      "nature": "Nature",
+      "reason": "Motif de l'avoir",
+      "reasonPlaceholder": "Sélectionner un motif...",
+      "reasonComment": "Commentaire motif",
+      "reasonCommentPlaceholder": "Précisions sur le retour ou le geste commercial...",
+      "refundStampDuty": "Rembourser le timbre fiscal",
+      "refundStampDutyTooltip": "En fiscalité tunisienne, le timbre fiscal est remboursé par défaut sur un Avoir Total et conservé sur un Avoir Partiel.",
+      "notes": "Notes / Observations",
+      "notesPlaceholder": "Notes internes ou observations complémentaires..."
+    },
+    "allocations": {
+      "title": "Factures Imputées (Lettrage)",
+      "selectInvoice": "Sélectionner une facture validée...",
+      "addInvoice": "Ajouter",
+      "empty": "Sélectionnez un client puis ajoutez une ou plusieurs factures validées à imputer.",
+      "invoiceRef": "Référence Facture",
+      "totalTtc": "Total TTC",
+      "balanceBefore": "Reliquat avant",
+      "imputedAmount": "Montant imputé",
+      "balanceAfter": "Reliquat après"
+    },
+    "lines": {
+      "title": "Lignes de l'avoir",
+      "addLine": "Ajouter une ligne",
+      "defaultFinancialLabel": "Remise commerciale / Avoir financier",
+      "code": "Code",
+      "designation": "Désignation",
+      "quantity": "Quantité",
+      "unitPriceHt": "PU HT (TND)",
+      "discountPct": "Remise %",
+      "vat": "TVA",
+      "totalTtc": "TTC (TND)"
+    },
+    "footer": {
+      "impactTitle": "Impact Encours Client & Mentions",
+      "creditAmount": "Montant crédité (Avoir)",
+      "amountInWords": "Net à créditer en toutes lettres"
+    },
+    "summary": {
+      "title": "Récapitulatif Financier",
+      "grossHt": "Brut HT",
+      "discounts": "Remises",
+      "netHt": "Net HT",
+      "fodec": "FODEC",
+      "vatBreakdown": "Ventilation TVA par taux",
+      "stampDuty": "Timbre Fiscal",
+      "totalCreditTtc": "Total Avoir TTC"
+    },
+    "validation": {
+      "clientRequired": "Veuillez sélectionner un client.",
+      "reasonRequired": "Veuillez sélectionner un motif d'avoir obligatoire.",
+      "invoiceRequired": "Veuillez rattacher au moins une facture validée.",
+      "lineRequired": "Veuillez saisir au moins une ligne.",
+      "exceedsInvoice": "Le montant imputé dépasse le reliquat disponible d'une facture.",
+      "allocationSumMismatch": "La somme des montants imputés doit correspondre exactement au Total Avoir TTC."
+    },
+    "modals": {
+      "validate": {
+        "title": "Confirmer la validation de l'avoir",
+        "description": "La validation attribue un numéro légal définitif sans trou (AVO-AAAA-NNNNN), fige l'avoir ({{reference}}) et met à jour atomiquement les reliquats factures et l'encours client.",
+        "customerImpactTitle": "Impact sur l'encours de {{client}}",
+        "encoursBefore": "Encours consommé avant avoir",
+        "encoursAfter": "Encours consommé après avoir",
+        "invoicesImpactTitle": "Mise à jour des reliquats factures",
+        "confirm": "Valider définitivement"
+      },
+      "pdf": {
+        "title": "Aperçu PDF — Facture d'Avoir",
+        "print": "Imprimer",
+        "download": "Télécharger PDF"
+      }
+    },
+    "toasts": {
+      "created": "Avoir client créé en brouillon.",
+      "updated": "Avoir client enregistré.",
+      "submitted": "Avoir soumis à validation.",
+      "validated": "Avoir validé sous la référence légale {{reference}}."
     }
   }
 }

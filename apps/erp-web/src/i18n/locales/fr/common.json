@@ -13,6 +13,7 @@
     "quotes": "Devis Clients",
     "orders": "Commandes Clients",
     "invoices": "Factures Clients",
+    "creditNotes": "Avoirs Clients",
     "companySettings": "Paramètres Société",
     "users": "Utilisateurs",
     "roles": "Rôles & Permissions",

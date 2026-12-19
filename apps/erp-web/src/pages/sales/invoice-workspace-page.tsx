@@ -6,6 +6,7 @@ import {
   ArrowLeft,
   CheckCircle2,
   Copy,
+  FileMinus2,
   FileText,
   Loader2,
   Lock,
@@ -26,6 +27,10 @@ import {
   CardContent,
   CardHeader,
   CardTitle,
+  DropdownMenu,
+  DropdownMenuContent,
+  DropdownMenuItem,
+  DropdownMenuTrigger,
   Input,
   Label,
   Skeleton,
@@ -207,7 +212,7 @@ export function InvoiceWorkspacePage() {
   const activeLang: "fr" | "ar" = i18n.language === "ar" ? "ar" : "fr";
 
   const invoiceQuery = useInvoiceDetailQuery(id, !isNew);
-  const customersQuery = useCustomersQuery({ limit: 200, statut: "ACTIF" });
+  const customersQuery = useCustomersQuery({ limit: 100, statut: "ACTIF" });
   const articlesQuery = useCatalogItemsListQuery("ACTIF");
   const paymentTermsQuery = usePaymentTermsQuery({ statut: "ACTIF" });
   const penaltyFormulasQuery = usePenaltyFormulasQuery({ statut: "ACTIF" });
@@ -821,7 +826,9 @@ export function InvoiceWorkspacePage() {
 
           {!isNew &&
             invoice?.statut_facture === "VALIDEE" &&
-            invoice.statut_reglement === "NON_REGLEE" && (
+            invoice.statut_reglement === "NON_REGLEE" &&
+            Number(invoice.montant_avoirs_tnd) === 0 &&
+            Number(invoice.montant_regle_tnd) === 0 && (
               <Can
                 anyOf={[
                   "invoice:cancel_validation",
@@ -842,6 +849,40 @@ export function InvoiceWorkspacePage() {
               </Can>
             )}
 
+          {!isNew && invoice && invoice.statut_facture === "VALIDEE" && Number(invoice.reliquat_tnd) > 0 && (
+            <Can anyOf={["credit_note:create", "sales.credit_notes.write"]}>
+              <DropdownMenu>
+                <DropdownMenuTrigger asChild>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    className="gap-1.5"
+                  >
+                    <FileMinus2 className="h-4 w-4" />
+                    <span>{t("sales:invoices.actions.createCreditNote")}</span>
+                  </Button>
+                </DropdownMenuTrigger>
+                <DropdownMenuContent align="end">
+                  <DropdownMenuItem
+                    onSelect={() =>
+                      navigate(`/sales/credit-notes/new?invoiceId=${invoice.id}&type=FULL`)
+                    }
+                  >
+                    {t("sales:creditNotes.actions.createFullCreditNote")}
+                  </DropdownMenuItem>
+                  <DropdownMenuItem
+                    onSelect={() =>
+                      navigate(`/sales/credit-notes/new?invoiceId=${invoice.id}&type=PARTIAL`)
+                    }
+                  >
+                    {t("sales:creditNotes.actions.createPartialCreditNote")}
+                  </DropdownMenuItem>
+                </DropdownMenuContent>
+              </DropdownMenu>
+            </Can>
+          )}
+
           {!isNew && invoice && (
             <Button
               type="button"
@@ -856,6 +897,43 @@ export function InvoiceWorkspacePage() {
           )}
         </div>
       </div>
+
+      {/* Cancelled by Credit Note Banner */}
+      {invoice?.statut_facture === "ANNULEE_PAR_AVOIR" && (
+        <div className="flex flex-col gap-2 rounded-md border border-violet-500/40 bg-violet-500/10 px-4 py-3 text-xs text-violet-900 dark:text-violet-200 sm:flex-row sm:items-center sm:justify-between">
+          <div className="flex items-start gap-2.5">
+            <FileMinus2 className="mt-0.5 h-4 w-4 shrink-0 text-violet-600 dark:text-violet-300" />
+            <div className="space-y-0.5">
+              <p className="font-semibold">
+                {t("sales:invoices.alerts.cancelledByCreditNoteTitle")}
+              </p>
+              <p className="text-violet-800/90 dark:text-violet-200/90">
+                {t("sales:invoices.alerts.cancelledByCreditNoteDescription")}
+              </p>
+            </div>
+          </div>
+          {invoice.avoirs && invoice.avoirs.length > 0 && (
+            <div className="flex flex-wrap items-center gap-1.5 ps-6 sm:ps-0">
+              <span className="font-medium text-violet-800 dark:text-violet-300">
+                {t("sales:invoices.alerts.linkedCreditNotesLabel")}
+              </span>
+              {invoice.avoirs.map((link) => (
+                <Link
+                  key={link.id}
+                  to={`/sales/credit-notes/${link.avoir_id}`}
+                  dir="ltr"
+                  className="inline-flex items-center gap-1 rounded-md border border-violet-500/40 bg-background/80 px-2 py-1 font-mono text-xs font-semibold text-violet-700 hover:bg-violet-500/15 dark:text-violet-300 tabular-nums"
+                >
+                  <span>{link.reference_avoir}</span>
+                  <span className="text-[11px] font-normal text-muted-foreground">
+                    (-{link.montant_impute_tnd} TND)
+                  </span>
+                </Link>
+              ))}
+            </div>
+          )}
+        </div>
+      )}
 
       {/* VAT Suspension Expired Warning */}
       {liveFiscal?.vat_suspension.reason === "EXPIRED" && (
@@ -1357,7 +1435,8 @@ export function InvoiceWorkspacePage() {
                         <th className="px-3 py-1.5 text-end font-medium">
                           {t("sales:invoices.schedule.amount")}
                         </th>
-                        {invoice?.statut_facture === "VALIDEE" && (
+                        {(invoice?.statut_facture === "VALIDEE" ||
+                          invoice?.statut_facture === "ANNULEE_PAR_AVOIR") && (
                           <th className="px-3 py-1.5 text-end font-medium">
                             {t("sales:invoices.table.status")}
                           </th>
@@ -1369,8 +1448,14 @@ export function InvoiceWorkspacePage() {
                         const persisted = invoice?.echeancier.find(
                           (e) => e.numero_tranche === row.numero_tranche
                         );
+                        const isCancelledTranche = persisted?.statut === "ANNULEE";
                         return (
-                          <tr key={row.numero_tranche}>
+                          <tr
+                            key={row.numero_tranche}
+                            className={cn(
+                              isCancelledTranche && "bg-muted/30 text-muted-foreground line-through"
+                            )}
+                          >
                             <td className="px-3 py-1.5">
                               #{row.numero_tranche} ({row.pourcentage}%)
                             </td>
@@ -1380,11 +1465,13 @@ export function InvoiceWorkspacePage() {
                             <td dir="ltr" className="px-3 py-1.5 text-end font-medium tabular-nums">
                               {row.montant_tnd} TND
                             </td>
-                            {invoice?.statut_facture === "VALIDEE" && persisted && (
-                              <td className="px-3 py-1.5 text-end">
-                                <ScheduleStatusBadge status={persisted.statut} />
-                              </td>
-                            )}
+                            {(invoice?.statut_facture === "VALIDEE" ||
+                              invoice?.statut_facture === "ANNULEE_PAR_AVOIR") &&
+                              persisted && (
+                                <td className="px-3 py-1.5 text-end">
+                                  <ScheduleStatusBadge status={persisted.statut} />
+                                </td>
+                              )}
                           </tr>
                         );
                       })}
@@ -1509,6 +1596,54 @@ export function InvoiceWorkspacePage() {
                 {netAPayerTtcStr} TND
               </span>
             </div>
+
+            {invoice &&
+              (invoice.statut_facture === "VALIDEE" ||
+                invoice.statut_facture === "ANNULEE_PAR_AVOIR") &&
+              (Number(invoice.montant_avoirs_tnd) > 0 || Number(invoice.montant_regle_tnd) > 0) && (
+                <div className="space-y-1.5 rounded-md border border-border bg-muted/30 p-3">
+                  <div className="flex justify-between">
+                    <span className="text-muted-foreground">
+                      {t("sales:invoices.summary.totalTtc")}
+                    </span>
+                    <span dir="ltr" className="font-medium tabular-nums">
+                      {invoice.net_a_payer_ttc} TND
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-violet-700 dark:text-violet-300">
+                    <span>{t("sales:invoices.summary.creditNotesImputed")}</span>
+                    <span dir="ltr" className="font-medium tabular-nums">
+                      - {invoice.montant_avoirs_tnd} TND
+                    </span>
+                  </div>
+                  <div className="flex justify-between text-emerald-700 dark:text-emerald-400">
+                    <span>{t("sales:invoices.summary.amountPaid")}</span>
+                    <span dir="ltr" className="font-medium tabular-nums">
+                      - {invoice.montant_regle_tnd} TND
+                    </span>
+                  </div>
+                  <div className="flex justify-between border-t border-border pt-1.5 font-bold text-foreground">
+                    <span>{t("sales:invoices.summary.remainingBalance")}</span>
+                    <span dir="ltr" className="tabular-nums">
+                      {invoice.reliquat_tnd} TND
+                    </span>
+                  </div>
+                  {invoice.avoirs && invoice.avoirs.length > 0 && (
+                    <div className="flex flex-wrap items-center gap-1.5 border-t border-border pt-2">
+                      {invoice.avoirs.map((link) => (
+                        <Link
+                          key={link.id}
+                          to={`/sales/credit-notes/${link.avoir_id}`}
+                          dir="ltr"
+                          className="inline-flex items-center gap-1 rounded border border-violet-500/30 bg-violet-500/10 px-1.5 py-0.5 font-mono text-[11px] font-medium text-violet-700 hover:bg-violet-500/20 dark:text-violet-300 tabular-nums"
+                        >
+                          {link.reference_avoir} (-{link.montant_impute_tnd})
+                        </Link>
+                      ))}
+                    </div>
+                  )}
+                </div>
+              )}
 
             {invoice?.motif_annulation_validation && (
               <div className="flex items-start gap-2 rounded-md border border-rose-500/30 bg-rose-500/5 p-2.5 text-[11px] text-rose-700 dark:text-rose-300">

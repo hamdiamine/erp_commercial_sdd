@@ -124,7 +124,16 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/parameters$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "parameters:manage", "sales:read", "sales.invoices.read", "sales.invoices.write"]
+      anyOf: [
+        "referentials:read",
+        "parameters:manage",
+        "sales:read",
+        "sales.invoices.read",
+        "sales.invoices.write",
+        "sales.credit_notes.read",
+        "sales.credit_notes.write",
+        "credit_note:create"
+      ]
     },
     target: "commercial"
   },
@@ -252,7 +261,18 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/vat$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "taxes:manage", "products:manage", "price_lists:manage", "sales:read", "sales.invoices.read", "sales.invoices.write"]
+      anyOf: [
+        "referentials:read",
+        "taxes:manage",
+        "products:manage",
+        "price_lists:manage",
+        "sales:read",
+        "sales.invoices.read",
+        "sales.invoices.write",
+        "sales.credit_notes.read",
+        "sales.credit_notes.write",
+        "credit_note:create"
+      ]
     },
     target: "commercial"
   },
@@ -468,7 +488,16 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/reasons-dunning$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "reasons_dunning:manage", "customers:manage", "sales:read", "quote:validate"]
+      anyOf: [
+        "referentials:read",
+        "reasons_dunning:manage",
+        "customers:manage",
+        "sales:read",
+        "quote:validate",
+        "sales.credit_notes.read",
+        "sales.credit_notes.write",
+        "credit_note:create"
+      ]
     },
     target: "commercial"
   },
@@ -539,7 +568,19 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: /^\/api\/referentials\/customers$/,
-    access: { kind: "permissions", anyOf: ["referentials:read", "customers:manage", "sales:read", "sales.invoices.read", "sales.invoices.write"] },
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "referentials:read",
+        "customers:manage",
+        "sales:read",
+        "sales.invoices.read",
+        "sales.invoices.write",
+        "sales.credit_notes.read",
+        "sales.credit_notes.write",
+        "credit_note:create"
+      ]
+    },
     target: "commercial"
   },
   {
@@ -930,6 +971,103 @@ const ROUTE_RULES: readonly RouteRule[] = [
         "sales.invoices.write",
         "invoice:validate",
         "sales.invoices.validate"
+      ]
+    },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Sales Flow Lot 4 (Credit Notes)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/sales\/credit-notes$/,
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.credit_notes.read",
+        "credit_note:create",
+        "sales.credit_notes.write",
+        "credit_note:validate",
+        "sales.credit_notes.validate"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/sales\/credit-notes$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["credit_note:create", "sales.credit_notes.write"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/credit-notes/from-invoice/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["credit_note:create", "sales.credit_notes.write"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/sales/credit-notes/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.credit_notes.read",
+        "credit_note:create",
+        "sales.credit_notes.write",
+        "credit_note:validate",
+        "sales.credit_notes.validate"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/sales/credit-notes/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["credit_note:create", "sales.credit_notes.write"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/credit-notes/${UUID_SEG}/submit$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["credit_note:create", "sales.credit_notes.write"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/credit-notes/${UUID_SEG}/validate$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["credit_note:validate", "sales.credit_notes.validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/sales/credit-notes/${UUID_SEG}/pdf$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "sales:read",
+        "sales.credit_notes.read",
+        "credit_note:create",
+        "sales.credit_notes.write",
+        "credit_note:validate",
+        "sales.credit_notes.validate"
       ]
     },
     target: "commercial"

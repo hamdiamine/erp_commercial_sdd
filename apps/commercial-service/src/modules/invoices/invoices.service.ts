@@ -8,6 +8,8 @@ import {
   type VatBreakdownItem
 } from "@repo/domain";
 import type {
+  CreditNoteStatus,
+  CreditNoteType,
   InvoiceStatus,
   LineDiscountType,
   PaymentScheduleStatus,
@@ -98,6 +100,16 @@ export interface PaymentScheduleDto {
   statut: PaymentScheduleStatus;
 }
 
+export interface InvoiceCreditNoteLinkDto {
+  id: string;
+  avoir_id: string;
+  reference_avoir: string;
+  date_avoir: string;
+  type_avoir: CreditNoteType;
+  statut: CreditNoteStatus;
+  montant_impute_tnd: string;
+}
+
 export interface InvoiceClientSnapshot {
   code_client: string;
   raison_sociale: string;
@@ -146,6 +158,8 @@ export interface InvoiceDto {
   timbre_fiscal: string;
   montant_ttc: string;
   net_a_payer_ttc: string;
+  montant_avoirs_tnd: string;
+  montant_regle_tnd: string;
   reliquat_tnd: string;
   vat_suspension_applied: boolean;
   vat_suspension_cert_snapshot: string | null;
@@ -194,6 +208,7 @@ export interface InvoiceDto {
   formule_penalite?: InvoicePenaltyFormulaRecord | null;
   lignes: InvoiceLineDto[];
   echeancier: PaymentScheduleDto[];
+  avoirs: InvoiceCreditNoteLinkDto[];
 }
 
 export interface PaginatedInvoicesDto {
@@ -400,6 +415,8 @@ function toDto(record: InvoiceRecord, todayIso: string): InvoiceDto {
   const estEchue =
     record.statut_facture === "VALIDEE" &&
     record.statut_reglement !== "REGLEE_TOTALEMENT" &&
+    record.statut_reglement !== "ANNULEE_PAR_AVOIR" &&
+    tndStringToMillimesBigInt(record.reliquat_tnd) > 0n &&
     dateEcheanceIso < todayIso;
 
   return {
@@ -432,6 +449,8 @@ function toDto(record: InvoiceRecord, todayIso: string): InvoiceDto {
     timbre_fiscal: record.timbre_fiscal,
     montant_ttc: record.montant_ttc,
     net_a_payer_ttc: record.net_a_payer_ttc,
+    montant_avoirs_tnd: record.montant_avoirs_tnd,
+    montant_regle_tnd: record.montant_regle_tnd,
     reliquat_tnd: record.reliquat_tnd,
     vat_suspension_applied: record.vat_suspension_applied,
     vat_suspension_cert_snapshot: record.vat_suspension_cert_snapshot,
@@ -487,7 +506,16 @@ function toDto(record: InvoiceRecord, todayIso: string): InvoiceDto {
       ? { formule_penalite: record.formule_penalite }
       : {}),
     lignes: record.lignes.map(mapLineDto),
-    echeancier: record.echeancier.map(mapScheduleDto)
+    echeancier: record.echeancier.map(mapScheduleDto),
+    avoirs: (record.avoirs ?? []).map((link) => ({
+      id: link.id,
+      avoir_id: link.avoir_id,
+      reference_avoir: link.reference_avoir,
+      date_avoir: formatIsoDate(link.date_avoir),
+      type_avoir: link.type_avoir,
+      statut: link.statut,
+      montant_impute_tnd: link.montant_impute_tnd
+    }))
   };
 }
 
@@ -1624,8 +1652,17 @@ export class InvoicesService {
 
     const netAPayerMillimes = tndStringToMillimesBigInt(existing.net_a_payer_ttc);
     const reliquatMillimes = tndStringToMillimesBigInt(existing.reliquat_tnd);
+    const avoirsMillimes = tndStringToMillimesBigInt(existing.montant_avoirs_tnd);
+    const regleMillimes = tndStringToMillimesBigInt(existing.montant_regle_tnd);
+
+    const hasCreditNotes = this.repository.hasActiveCreditNotes
+      ? await this.repository.hasActiveCreditNotes(ctx.tenantId, existing.id)
+      : false;
 
     if (
+      hasCreditNotes ||
+      avoirsMillimes > 0n ||
+      regleMillimes > 0n ||
       existing.statut_reglement !== "NON_REGLEE" ||
       reliquatMillimes !== netAPayerMillimes
     ) {

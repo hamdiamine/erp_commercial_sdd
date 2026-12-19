@@ -6,6 +6,7 @@ import {
   Calculator,
   ClipboardList,
   CreditCard,
+  FileMinus2,
   FileSpreadsheet,
   FileText,
   FolderTree,
@@ -32,7 +33,7 @@ export interface NavLeafItem {
   readonly icon: NavIcon;
   readonly permission?: string;
   readonly anyOf?: readonly string[];
-  readonly badgeKey?: "quotesPending" | "ordersAlerts" | "invoicesPending";
+  readonly badgeKey?: "quotesPending" | "ordersAlerts" | "invoicesPending" | "creditNotesPending";
 }
 
 export interface NavGroupItem {
@@ -104,6 +105,21 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
           "sales.invoices.validate"
         ],
         badgeKey: "invoicesPending"
+      },
+      {
+        kind: "item",
+        to: "/sales/credit-notes",
+        labelKey: "nav.creditNotes",
+        icon: FileMinus2,
+        anyOf: [
+          "sales:read",
+          "sales.credit_notes.read",
+          "credit_note:create",
+          "sales.credit_notes.write",
+          "credit_note:validate",
+          "sales.credit_notes.validate"
+        ],
+        badgeKey: "creditNotesPending"
       }
     ]
   },
