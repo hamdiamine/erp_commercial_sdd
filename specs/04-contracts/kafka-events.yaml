@@ -116,6 +116,30 @@ channels:
         $ref: '#/components/messages/CommercialCreditNoteValidated'
       paymentRecorded:
         $ref: '#/components/messages/CommercialPaymentRecorded'
+      paymentAllocated:
+        $ref: '#/components/messages/CommercialPaymentAllocated'
+      paymentDeallocated:
+        $ref: '#/components/messages/CommercialPaymentDeallocated'
+      paymentCleared:
+        $ref: '#/components/messages/CommercialPaymentCleared'
+      paymentBounced:
+        $ref: '#/components/messages/CommercialPaymentBounced'
+      paymentCancelled:
+        $ref: '#/components/messages/CommercialPaymentCancelled'
+      paymentWithholdingCertReceived:
+        $ref: '#/components/messages/CommercialPaymentWithholdingCertReceived'
+      remittanceCreated:
+        $ref: '#/components/messages/CommercialRemittanceCreated'
+      remittanceSubmitted:
+        $ref: '#/components/messages/CommercialRemittanceSubmitted'
+      remittanceClosed:
+        $ref: '#/components/messages/CommercialRemittanceClosed'
+      cashSessionOpened:
+        $ref: '#/components/messages/CommercialCashSessionOpened'
+      cashSessionMovementRecorded:
+        $ref: '#/components/messages/CommercialCashSessionMovementRecorded'
+      cashSessionClosed:
+        $ref: '#/components/messages/CommercialCashSessionClosed'
 
 operations:
   publishAuthEvents:
@@ -222,6 +246,7 @@ components:
         - PAYMENT_TERM
         - REASON_ACTION
         - PENALTY_FORMULA
+        - TREASURY_ACCOUNT
       description: Type d'entité référentielle concernée par l'événement d'audit.
 
   messages:
@@ -471,7 +496,7 @@ components:
 
     CommercialPaymentRecorded:
       name: commercial.payment.recorded
-      title: Enregistrement d'un règlement client
+      title: Enregistrement d'un règlement client (avec RS et lettrage optionnels)
       payload:
         allOf:
           - $ref: '#/components/schemas/EventEnvelope'
@@ -483,29 +508,36 @@ components:
                 type: object
                 required:
                   - payment_id
-                  - invoice_id
+                  - numero_reglement
                   - customer_id
-                  - amount
-                  - payment_method
-                  - paid_at
+                  - mode_reglement
+                  - statut
+                  - montant_encaisse_tnd
+                  - montant_rs_tnd
+                  - montant_total_tnd
+                  - montant_lettre_tnd
+                  - solde_non_lettre_tnd
+                  - alerte_plafond_especes
+                  - date_reglement
                 properties:
-                  payment_id:
-                    type: string
-                    format: uuid
-                  invoice_id:
-                    type: string
-                    format: uuid
-                  customer_id:
-                    type: string
-                    format: uuid
-                  amount:
-                    $ref: '#/components/schemas/TndAmountString'
-                  payment_method:
-                    type: string
-                    enum: [CASH, BANK_TRANSFER, CHECK]
-                  paid_at:
-                    type: string
-                    format: date-time
+                  payment_id: { type: string, format: uuid }
+                  numero_reglement: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  mode_reglement: { type: string, enum: [ESPECES, VIREMENT, CHEQUE, EFFET_TRAITE] }
+                  statut: { type: string, enum: [EN_PORTEFEUILLE, ENCAISSE] }
+                  compte_tresorerie_id: { type: string, format: uuid, nullable: true }
+                  session_caisse_id: { type: string, format: uuid, nullable: true }
+                  montant_encaisse_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  montant_rs_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  montant_total_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  montant_lettre_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  solde_non_lettre_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  alerte_plafond_especes: { type: boolean }
+                  reference_piece: { type: string, nullable: true }
+                  date_reglement: { type: string, format: date }
+                  allocated_invoice_ids:
+                    type: array
+                    items: { type: string, format: uuid }
 
     CommercialReferentialCreated:
       name: commercial.referential.created
@@ -1117,3 +1149,282 @@ components:
                   invoice_number: { type: string }
                   customer_id: { type: string, format: uuid }
                   new_status: { type: string, enum: [FACTURE_PARTIELLEMENT, FACTURE] }
+
+    CommercialPaymentAllocated:
+      name: commercial.payment.allocated
+      title: Lettrage (ou imputation d'avance) d'un règlement sur une ou plusieurs factures
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.payment.allocated
+              payload:
+                type: object
+                required: [payment_id, numero_reglement, customer_id, allocations, solde_non_lettre_tnd]
+                properties:
+                  payment_id: { type: string, format: uuid }
+                  numero_reglement: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  solde_non_lettre_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  allocations:
+                    type: array
+                    items:
+                      type: object
+                      required: [allocation_id, invoice_id, montant_impute_tnd]
+                      properties:
+                        allocation_id: { type: string, format: uuid }
+                        invoice_id: { type: string, format: uuid }
+                        montant_impute_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    CommercialPaymentDeallocated:
+      name: commercial.payment.deallocated
+      title: Délettrage motivé d'une ligne d'imputation règlement/facture
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.payment.deallocated
+              payload:
+                type: object
+                required: [payment_id, allocation_id, invoice_id, customer_id, montant_desimpute_tnd, motif]
+                properties:
+                  payment_id: { type: string, format: uuid }
+                  allocation_id: { type: string, format: uuid }
+                  invoice_id: { type: string, format: uuid }
+                  customer_id: { type: string, format: uuid }
+                  montant_desimpute_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  motif: { type: string }
+
+    CommercialPaymentCleared:
+      name: commercial.payment.cleared
+      title: Encaissement bancaire effectif d'un chèque ou d'une traite
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.payment.cleared
+              payload:
+                type: object
+                required: [payment_id, numero_reglement, customer_id, compte_banque_id, montant_encaisse_tnd, date_encaissement]
+                properties:
+                  payment_id: { type: string, format: uuid }
+                  numero_reglement: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  compte_banque_id: { type: string, format: uuid }
+                  bordereau_id: { type: string, format: uuid, nullable: true }
+                  montant_encaisse_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  encours_libere_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  date_encaissement: { type: string, format: date }
+
+    CommercialPaymentBounced:
+      name: commercial.payment.bounced
+      title: Déclaration d'impayé / rejet bancaire d'un chèque ou d'une traite (réouverture factures & encours)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.payment.bounced
+              payload:
+                type: object
+                required: [payment_id, numero_reglement, customer_id, montant_encaisse_tnd, motif_rejet, date_rejet, reopened_invoices]
+                properties:
+                  payment_id: { type: string, format: uuid }
+                  numero_reglement: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  bordereau_id: { type: string, format: uuid, nullable: true }
+                  montant_encaisse_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  frais_rejet_tnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+                  motif_rejet_id: { type: string, format: uuid, nullable: true }
+                  motif_rejet: { type: string }
+                  date_rejet: { type: string, format: date }
+                  encours_restaure_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  reopened_invoices:
+                    type: array
+                    items:
+                      type: object
+                      required: [invoice_id, new_reliquat_tnd, new_statut_reglement]
+                      properties:
+                        invoice_id: { type: string, format: uuid }
+                        new_reliquat_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                        new_statut_reglement: { type: string, enum: [NON_REGLEE, REGLEE_PARTIELLEMENT] }
+
+    CommercialPaymentCancelled:
+      name: commercial.payment.cancelled
+      title: Annulation motivée d'un règlement client
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.payment.cancelled
+              payload:
+                type: object
+                required: [payment_id, numero_reglement, customer_id, motif, cancelled_at]
+                properties:
+                  payment_id: { type: string, format: uuid }
+                  numero_reglement: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  motif: { type: string }
+                  cancelled_at: { type: string, format: date-time }
+
+    CommercialPaymentWithholdingCertReceived:
+      name: commercial.payment.withholding_cert_received
+      title: Réception et enregistrement d'un certificat de Retenue à la Source (RS)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.payment.withholding_cert_received
+              payload:
+                type: object
+                required: [payment_id, numero_reglement, customer_id, montant_rs_tnd, numero_certificat_rs, date_certificat_rs]
+                properties:
+                  payment_id: { type: string, format: uuid }
+                  numero_reglement: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  montant_rs_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  numero_certificat_rs: { type: string }
+                  date_certificat_rs: { type: string, format: date }
+
+    CommercialRemittanceCreated:
+      name: commercial.remittance.created
+      title: Création d'un brouillon de bordereau de remise en banque
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.remittance.created
+              payload:
+                type: object
+                required: [remittance_id, compte_banque_id, type_bordereau, nb_pieces, montant_total_tnd]
+                properties:
+                  remittance_id: { type: string, format: uuid }
+                  compte_banque_id: { type: string, format: uuid }
+                  type_bordereau: { type: string, enum: [CHEQUE, EFFET_ENCAISSEMENT, EFFET_ESCOMPTE] }
+                  nb_pieces: { type: integer }
+                  montant_total_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    CommercialRemittanceSubmitted:
+      name: commercial.remittance.submitted
+      title: Validation et remise en banque effective d'un bordereau
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.remittance.submitted
+              payload:
+                type: object
+                required: [remittance_id, numero_bordereau, compte_banque_id, type_bordereau, date_remise, nb_pieces, montant_total_tnd, payment_ids]
+                properties:
+                  remittance_id: { type: string, format: uuid }
+                  numero_bordereau: { type: string }
+                  compte_banque_id: { type: string, format: uuid }
+                  type_bordereau: { type: string, enum: [CHEQUE, EFFET_ENCAISSEMENT, EFFET_ESCOMPTE] }
+                  date_remise: { type: string, format: date }
+                  nb_pieces: { type: integer }
+                  montant_total_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  payment_ids:
+                    type: array
+                    items: { type: string, format: uuid }
+
+    CommercialRemittanceClosed:
+      name: commercial.remittance.closed
+      title: Clôture automatique d'un bordereau de remise (toutes les pièces soldées)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.remittance.closed
+              payload:
+                type: object
+                required: [remittance_id, numero_bordereau, nb_cleared, nb_bounced, closed_at]
+                properties:
+                  remittance_id: { type: string, format: uuid }
+                  numero_bordereau: { type: string }
+                  nb_cleared: { type: integer }
+                  nb_bounced: { type: integer }
+                  closed_at: { type: string, format: date-time }
+
+    CommercialCashSessionOpened:
+      name: commercial.cash_session.opened
+      title: Ouverture d'une session de caisse
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.cash_session.opened
+              payload:
+                type: object
+                required: [session_id, compte_caisse_id, caissier_user_id, fond_caisse_ouverture_tnd, date_ouverture]
+                properties:
+                  session_id: { type: string, format: uuid }
+                  compte_caisse_id: { type: string, format: uuid }
+                  caissier_user_id: { type: string, format: uuid }
+                  fond_caisse_ouverture_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  date_ouverture: { type: string, format: date-time }
+
+    CommercialCashSessionMovementRecorded:
+      name: commercial.cash_session.movement_recorded
+      title: Enregistrement d'un mouvement manuel d'appoint ou de retrait sur session de caisse
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.cash_session.movement_recorded
+              payload:
+                type: object
+                required: [session_id, movement_id, compte_caisse_id, type_mouvement, sens, montant_tnd, motif]
+                properties:
+                  session_id: { type: string, format: uuid }
+                  movement_id: { type: string, format: uuid }
+                  compte_caisse_id: { type: string, format: uuid }
+                  type_mouvement: { type: string, enum: [APPOINT_ENTREE, RETRAIT_TRANSFERT] }
+                  sens: { type: string, enum: [ENTREE, SORTIE] }
+                  montant_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  motif: { type: string }
+
+    CommercialCashSessionClosed:
+      name: commercial.cash_session.closed
+      title: Clôture Z définitive d'une session de caisse (avec écart éventuel)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.cash_session.closed
+              payload:
+                type: object
+                required: [session_id, compte_caisse_id, fond_caisse_ouverture_tnd, total_entrees_tnd, total_sorties_tnd, solde_theorique_tnd, solde_reel_compte_tnd, ecart_tnd, date_cloture]
+                properties:
+                  session_id: { type: string, format: uuid }
+                  compte_caisse_id: { type: string, format: uuid }
+                  fond_caisse_ouverture_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  total_entrees_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  total_sorties_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  solde_theorique_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  solde_reel_compte_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  ecart_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  justification_ecart: { type: string, nullable: true }
+                  date_cloture: { type: string, format: date-time }

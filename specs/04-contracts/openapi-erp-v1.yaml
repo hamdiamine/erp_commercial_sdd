@@ -59,6 +59,14 @@ tags:
     description: Gestion des Factures Clients (numérotation sans trou, verrouillage prix, pénalités AST, échéancier, immuabilité, PDF légal TN)
   - name: Sales - CreditNotes
     description: Gestion des Avoirs Clients (FULL/PARTIAL, multi-factures, timbre fiscal, lettrage)
+  - name: Treasury - Accounts
+    description: Comptes de trésorerie (CAISSE / BANQUE) et journal immuable des mouvements
+  - name: Payments
+    description: Règlements clients, Retenue à la Source (RS), lettrage multi-factures, avances, sort bancaire et reçu PDF
+  - name: Treasury - Remittances
+    description: Portefeuille chèques/traites et bordereaux de remise en banque (avec PDF guichet)
+  - name: Treasury - Sessions
+    description: Sessions de caisse optionnelles (ouverture unique, appoint/retrait, Clôture Z et Rapport Z PDF)
 
 security:
   - bearerAuth: []
@@ -3619,6 +3627,694 @@ paths:
                 type: string
                 format: binary
 
+  # =========================================================================
+  # TRÉSORERIE & ENCAISSEMENTS (04-payments-collections)
+  # =========================================================================
+
+  /api/treasury/accounts:
+    get:
+      tags: [Treasury - Accounts]
+      summary: Lister les comptes de trésorerie (CAISSE / BANQUE) du tenant courant
+      x-required-permission: treasury:read
+      parameters:
+        - name: type_compte
+          in: query
+          schema: { $ref: '#/components/schemas/TreasuryAccountType' }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/ActiveStatus' }
+        - name: gestion_session_requise
+          in: query
+          schema: { type: boolean }
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: Liste des comptes de trésorerie avec solde courant
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/TreasuryAccount' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Treasury - Accounts]
+      summary: Créer un compte de trésorerie (CAISSE ou BANQUE)
+      x-required-permission: treasury:accounts_manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateTreasuryAccountRequest' }
+      responses:
+        '201':
+          description: Compte de trésorerie créé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TreasuryAccount' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/treasury/accounts/{id}:
+    get:
+      tags: [Treasury - Accounts]
+      summary: Consulter le détail d'un compte de trésorerie
+      x-required-permission: treasury:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du compte de trésorerie
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TreasuryAccount' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Treasury - Accounts]
+      summary: Mettre à jour un compte de trésorerie (solde_courant_tnd strictement en lecture seule)
+      x-required-permission: treasury:accounts_manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateTreasuryAccountRequest' }
+      responses:
+        '200':
+          description: Compte mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TreasuryAccount' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/treasury/accounts/{id}/status:
+    patch:
+      tags: [Treasury - Accounts]
+      summary: Activer ou désactiver logiquement un compte de trésorerie
+      x-required-permission: treasury:accounts_manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [statut]
+              properties:
+                statut: { $ref: '#/components/schemas/ActiveStatus' }
+                version_lock: { type: integer }
+      responses:
+        '200':
+          description: Statut du compte mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TreasuryAccount' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/treasury/accounts/{id}/movements:
+    get:
+      tags: [Treasury - Accounts]
+      summary: Consulter le journal immuable des mouvements d'un compte de trésorerie
+      x-required-permission: treasury:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: date_debut
+          in: query
+          schema: { type: string, format: date }
+        - name: date_fin
+          in: query
+          schema: { type: string, format: date }
+        - name: type_mouvement
+          in: query
+          schema: { $ref: '#/components/schemas/TreasuryMovementType' }
+      responses:
+        '200':
+          description: Journal paginé des mouvements
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaginatedTreasuryMovementsResponse' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/payments:
+    get:
+      tags: [Payments]
+      summary: Lister les règlements clients avec filtres et KPIs synthétiques
+      x-required-permission: treasury:read
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: client_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: mode_reglement
+          in: query
+          schema: { $ref: '#/components/schemas/PaymentMethod' }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/PaymentStatus' }
+        - name: has_unallocated_balance
+          in: query
+          schema: { type: boolean }
+        - name: date_debut
+          in: query
+          schema: { type: string, format: date }
+        - name: date_fin
+          in: query
+          schema: { type: string, format: date }
+        - name: search
+          in: query
+          schema: { type: string }
+      responses:
+        '200':
+          description: Liste paginée des règlements clients
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaginatedCustomerPaymentsResponse' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Payments]
+      summary: Enregistrer un règlement client (avec RS optionnelle et lettrage multi-factures ou avance)
+      x-required-permission: payment:create
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateCustomerPaymentRequest' }
+      responses:
+        '201':
+          description: Règlement enregistré (ENCAISSE si Espèces/Virement, EN_PORTEFEUILLE si Chèque/Traite)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerPayment' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/payments/customers/{customerId}/unpaid-invoices:
+    get:
+      tags: [Payments]
+      summary: Récupérer les factures validées impayées (triées par échéance) et les avances disponibles d'un client
+      x-required-permission: treasury:read
+      parameters:
+        - name: customerId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Factures éligibles au lettrage, échéances et avances disponibles
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerUnpaidSummaryResponse' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/payments/{id}:
+    get:
+      tags: [Payments]
+      summary: Consulter le détail complet d'un règlement (RS, lettrages, bordereau lié)
+      x-required-permission: treasury:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du règlement
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerPayment' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/payments/{id}/withholding-certificate:
+    patch:
+      tags: [Payments]
+      summary: Enregistrer la réception du certificat de Retenue à la Source (EN_ATTENTE -> RECU)
+      x-required-permission: payment:create
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [numero_certificat_rs, date_certificat_rs]
+              properties:
+                numero_certificat_rs: { type: string, minLength: 1, maxLength: 80 }
+                date_certificat_rs: { type: string, format: date }
+      responses:
+        '200':
+          description: Certificat RS mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerPayment' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/payments/{id}/allocations:
+    post:
+      tags: [Payments]
+      summary: Lettrer ultérieurement tout ou partie du solde non lettré (avance) sur 1..N factures validées
+      x-required-permission: payment:allocate
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [allocations]
+              properties:
+                allocations:
+                  type: array
+                  minItems: 1
+                  items: { $ref: '#/components/schemas/PaymentAllocationInput' }
+      responses:
+        '200':
+          description: Lettrage appliqué atomiquement
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerPayment' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/payments/{id}/allocations/{allocationId}:
+    delete:
+      tags: [Payments]
+      summary: Délettrer de façon motivée une ligne d'imputation active (passage à ANNULE et réouverture facture)
+      x-required-permission: payment:allocate
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: allocationId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [motif]
+              properties:
+                motif: { type: string, minLength: 5, maxLength: 500 }
+      responses:
+        '200':
+          description: Ligne délettrée et facture recalculée
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerPayment' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/payments/{id}/clear:
+    post:
+      tags: [Payments]
+      summary: Marquer Encaissé un chèque ou une traite remis en banque (crédit banque + libération encours si A_L_ENCAISSEMENT)
+      x-required-permission: payment:clear_bounce
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                date_encaissement: { type: string, format: date }
+      responses:
+        '200':
+          description: Pièce marquée encaissée
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerPayment' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/payments/{id}/bounce:
+    post:
+      tags: [Payments]
+      summary: Déclarer Impayé / Rejeté un chèque ou une traite (réouverture atomique factures, échéancier & encours)
+      x-required-permission: payment:clear_bounce
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BouncePaymentRequest' }
+      responses:
+        '200':
+          description: Pièce déclarée impayée et factures ré-ouvertes
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerPayment' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/payments/{id}/cancel:
+    post:
+      tags: [Payments]
+      summary: Annuler de façon motivée un règlement éligible
+      x-required-permission: payment:cancel
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [motif]
+              properties:
+                motif: { type: string, minLength: 10, maxLength: 500 }
+      responses:
+        '200':
+          description: Règlement annulé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerPayment' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/payments/{id}/receipt-pdf:
+    get:
+      tags: [Payments]
+      summary: Générer et télécharger le Reçu de règlement PDF bilingue (FR/AR)
+      x-required-permission: treasury:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: lang
+          in: query
+          schema: { type: string, enum: [fr, ar], default: fr }
+      responses:
+        '200':
+          description: Reçu de règlement PDF
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/treasury/remittances/portfolio:
+    get:
+      tags: [Treasury - Remittances]
+      summary: Lister les chèques et traites EN_PORTEFEUILLE éligibles à la remise en banque
+      x-required-permission: treasury:read
+      parameters:
+        - name: mode_reglement
+          in: query
+          schema: { type: string, enum: [CHEQUE, EFFET_TRAITE] }
+        - name: due_filter
+          in: query
+          schema: { type: string, enum: [ALL, DUE_TODAY, THIS_WEEK, OVERDUE] }
+        - name: client_id
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Pièces en portefeuille et compteurs synthétiques
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaginatedCustomerPaymentsResponse' }
+
+  /api/treasury/remittances:
+    get:
+      tags: [Treasury - Remittances]
+      summary: Lister les bordereaux de remise en banque
+      x-required-permission: treasury:read
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/RemittanceStatus' }
+        - name: compte_banque_id
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Liste paginée des bordereaux de remise
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaginatedBankRemittancesResponse' }
+    post:
+      tags: [Treasury - Remittances]
+      summary: Créer un bordereau de remise en banque (BROUILLON) à partir de pièces EN_PORTEFEUILLE
+      x-required-permission: remittance:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateBankRemittanceRequest' }
+      responses:
+        '201':
+          description: Bordereau créé en brouillon
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BankRemittance' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/treasury/remittances/{id}:
+    get:
+      tags: [Treasury - Remittances]
+      summary: Consulter le détail d'un bordereau de remise et ses pièces
+      x-required-permission: treasury:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du bordereau
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BankRemittance' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Treasury - Remittances]
+      summary: Modifier un bordereau au statut BROUILLON
+      x-required-permission: remittance:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateBankRemittanceRequest' }
+      responses:
+        '200':
+          description: Bordereau mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BankRemittance' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/treasury/remittances/{id}/submit:
+    post:
+      tags: [Treasury - Remittances]
+      summary: Valider un bordereau et basculer atomiquement toutes ses pièces à REMIS_EN_BANQUE
+      x-required-permission: remittance:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Bordereau remis en banque (BOR-AAAA-NNNNN)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BankRemittance' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/treasury/remittances/{id}/pdf:
+    get:
+      tags: [Treasury - Remittances]
+      summary: Générer le Bordereau de Remise PDF imprimable pour dépôt au guichet bancaire
+      x-required-permission: treasury:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: lang
+          in: query
+          schema: { type: string, enum: [fr, ar], default: fr }
+      responses:
+        '200':
+          description: Bordereau de remise PDF
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/treasury/sessions:
+    get:
+      tags: [Treasury - Sessions]
+      summary: Lister les sessions de caisse (ouvertes et clôturées)
+      x-required-permission: treasury:read
+      parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: compte_caisse_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/CashSessionStatus' }
+      responses:
+        '200':
+          description: Liste paginée des sessions de caisse
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PaginatedCashSessionsResponse' }
+
+  /api/treasury/sessions/active:
+    get:
+      tags: [Treasury - Sessions]
+      summary: Récupérer la session OUVERTE pour un compte caisse donné (ou toutes les sessions ouvertes du tenant)
+      x-required-permission: treasury:read
+      parameters:
+        - name: compte_caisse_id
+          in: query
+          schema: { type: string, format: uuid }
+      responses:
+        '200':
+          description: Session(s) active(s)
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/CashSession' }
+
+  /api/treasury/sessions/open:
+    post:
+      tags: [Treasury - Sessions]
+      summary: Ouvrir une nouvelle session de caisse (unicité stricte d'une session OUVERTE par caisse)
+      x-required-permission: cash_session:operate
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/OpenCashSessionRequest' }
+      responses:
+        '201':
+          description: Session de caisse ouverte
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CashSession' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/treasury/sessions/{id}:
+    get:
+      tags: [Treasury - Sessions]
+      summary: Consulter le détail d'une session de caisse et ses mouvements
+      x-required-permission: treasury:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail complet de la session de caisse
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CashSession' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/treasury/sessions/{id}/movements:
+    post:
+      tags: [Treasury - Sessions]
+      summary: Saisir un mouvement manuel d'appoint (ENTREE) ou de retrait/transfert (SORTIE) sur une session ouverte
+      x-required-permission: cash_session:operate
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateCashSessionMovementRequest' }
+      responses:
+        '201':
+          description: Mouvement enregistré et soldes mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/TreasuryMovement' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/treasury/sessions/{id}/close:
+    post:
+      tags: [Treasury - Sessions]
+      summary: Exécuter la Clôture Z définitive d'une session de caisse (comptage réel + écart éventuel)
+      x-required-permission: cash_session:close
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CloseCashSessionRequest' }
+      responses:
+        '200':
+          description: Session clôturée définitivement
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CashSession' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/treasury/sessions/{id}/z-report-pdf:
+    get:
+      tags: [Treasury - Sessions]
+      summary: Générer et télécharger le Rapport de Clôture Z PDF d'une session clôturée
+      x-required-permission: treasury:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: lang
+          in: query
+          schema: { type: string, enum: [fr, ar], default: fr }
+      responses:
+        '200':
+          description: Rapport de Clôture Z PDF
+          content:
+            application/pdf:
+              schema: { type: string, format: binary }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -6782,3 +7478,422 @@ components:
         kpis:
           type: object
           additionalProperties: true
+
+    # =======================================================================
+    # SCHÉMAS TRÉSORERIE & ENCAISSEMENTS (04-payments-collections)
+    # =======================================================================
+
+    TreasuryAccountType:
+      type: string
+      enum: [CAISSE, BANQUE]
+
+    TreasuryMovementType:
+      type: string
+      enum: [ENCAISSEMENT, REMISE_BANQUE, REJET_IMPAYE, APPOINT_ENTREE, RETRAIT_TRANSFERT, ECART_CAISSE]
+
+    TreasuryMovementDirection:
+      type: string
+      enum: [ENTREE, SORTIE]
+
+    PaymentStatus:
+      type: string
+      enum: [BROUILLON, EN_PORTEFEUILLE, REMIS_EN_BANQUE, ENCAISSE, IMPAYE, ANNULE]
+
+    AllocationStatus:
+      type: string
+      enum: [ACTIF, ANNULE]
+
+    WithholdingTaxBase:
+      type: string
+      enum: [TTC, HT]
+
+    WithholdingCertStatus:
+      type: string
+      enum: [EN_ATTENTE, RECU]
+
+    RemittanceType:
+      type: string
+      enum: [CHEQUE, EFFET_ENCAISSEMENT, EFFET_ESCOMPTE]
+
+    RemittanceStatus:
+      type: string
+      enum: [BROUILLON, REMIS, CLOTURE]
+
+    CashSessionStatus:
+      type: string
+      enum: [OUVERTE, CLOTUREE]
+
+    TreasuryAccount:
+      type: object
+      required:
+        - id
+        - tenant_id
+        - code
+        - libelle_fr
+        - type_compte
+        - devise
+        - solde_initial_tnd
+        - solde_courant_tnd
+        - gestion_session_requise
+        - statut
+        - version_lock
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        code: { type: string, maxLength: 30 }
+        libelle_fr: { type: string, maxLength: 150 }
+        libelle_ar: { type: string, maxLength: 150, nullable: true }
+        type_compte: { $ref: '#/components/schemas/TreasuryAccountType' }
+        devise: { type: string, enum: [TND] }
+        banque_nom: { type: string, maxLength: 120, nullable: true }
+        rib_iban: { type: string, maxLength: 34, nullable: true }
+        agence: { type: string, maxLength: 120, nullable: true }
+        solde_initial_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        solde_courant_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        gestion_session_requise: { type: boolean }
+        statut: { $ref: '#/components/schemas/ActiveStatus' }
+        version_lock: { type: integer }
+
+    CreateTreasuryAccountRequest:
+      type: object
+      required: [code, libelle_fr, type_compte]
+      properties:
+        code: { type: string, minLength: 2, maxLength: 30 }
+        libelle_fr: { type: string, minLength: 2, maxLength: 150 }
+        libelle_ar: { type: string, maxLength: 150, nullable: true }
+        type_compte: { $ref: '#/components/schemas/TreasuryAccountType' }
+        banque_nom: { type: string, maxLength: 120, nullable: true }
+        rib_iban: { type: string, maxLength: 34, nullable: true }
+        agence: { type: string, maxLength: 120, nullable: true }
+        solde_initial_tnd: { $ref: '#/components/schemas/TndAmountString', default: '0.000' }
+        gestion_session_requise: { type: boolean, default: false }
+
+    UpdateTreasuryAccountRequest:
+      type: object
+      properties:
+        libelle_fr: { type: string, minLength: 2, maxLength: 150 }
+        libelle_ar: { type: string, maxLength: 150, nullable: true }
+        banque_nom: { type: string, maxLength: 120, nullable: true }
+        rib_iban: { type: string, maxLength: 34, nullable: true }
+        agence: { type: string, maxLength: 120, nullable: true }
+        gestion_session_requise: { type: boolean }
+        version_lock: { type: integer }
+
+    TreasuryMovement:
+      type: object
+      required:
+        - id
+        - tenant_id
+        - compte_tresorerie_id
+        - type_mouvement
+        - sens
+        - montant_tnd
+        - solde_avant_tnd
+        - solde_apres_tnd
+        - date_mouvement
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        compte_tresorerie_id: { type: string, format: uuid }
+        session_caisse_id: { type: string, format: uuid, nullable: true }
+        reglement_id: { type: string, format: uuid, nullable: true }
+        bordereau_id: { type: string, format: uuid, nullable: true }
+        type_mouvement: { $ref: '#/components/schemas/TreasuryMovementType' }
+        sens: { $ref: '#/components/schemas/TreasuryMovementDirection' }
+        montant_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        solde_avant_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        solde_apres_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        date_mouvement: { type: string, format: date-time }
+        reference_externe: { type: string, nullable: true }
+        motif: { type: string, nullable: true }
+        created_by: { type: string, format: uuid }
+
+    PaginatedTreasuryMovementsResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/TreasuryMovement' }
+        meta: { $ref: '#/components/schemas/PaginationMeta' }
+
+    WithholdingTaxInput:
+      type: object
+      required: [taux_rs_pct, assiette_type, montant_assiette_tnd]
+      properties:
+        taux_rs_pct: { type: string, pattern: '^\d{1,3}(\.\d{1,2})?$' }
+        assiette_type: { $ref: '#/components/schemas/WithholdingTaxBase' }
+        montant_assiette_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        montant_rs_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        numero_certificat_rs: { type: string, maxLength: 80, nullable: true }
+        date_certificat_rs: { type: string, format: date, nullable: true }
+
+    WithholdingTaxDto:
+      type: object
+      required: [id, taux_rs_pct, assiette_type, montant_assiette_tnd, montant_rs_tnd, statut_certificat]
+      properties:
+        id: { type: string, format: uuid }
+        taux_rs_pct: { type: string }
+        assiette_type: { $ref: '#/components/schemas/WithholdingTaxBase' }
+        montant_assiette_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        montant_rs_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        numero_certificat_rs: { type: string, nullable: true }
+        date_certificat_rs: { type: string, format: date, nullable: true }
+        statut_certificat: { $ref: '#/components/schemas/WithholdingCertStatus' }
+
+    PaymentAllocationInput:
+      type: object
+      required: [facture_id, montant_impute_tnd]
+      properties:
+        facture_id: { type: string, format: uuid }
+        echeance_id: { type: string, format: uuid, nullable: true }
+        montant_impute_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    PaymentAllocationDto:
+      type: object
+      required: [id, facture_id, montant_impute_tnd, date_lettrage, statut]
+      properties:
+        id: { type: string, format: uuid }
+        facture_id: { type: string, format: uuid }
+        reference_facture: { type: string }
+        echeance_id: { type: string, format: uuid, nullable: true }
+        montant_impute_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        date_lettrage: { type: string, format: date-time }
+        statut: { $ref: '#/components/schemas/AllocationStatus' }
+        motif_annulation: { type: string, nullable: true }
+
+    CreateCustomerPaymentRequest:
+      type: object
+      required: [client_id, date_reglement, mode_reglement, montant_encaisse_tnd]
+      properties:
+        client_id: { type: string, format: uuid }
+        date_reglement: { type: string, format: date }
+        mode_reglement: { $ref: '#/components/schemas/PaymentMethod' }
+        compte_tresorerie_id: { type: string, format: uuid, nullable: true }
+        montant_encaisse_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        reference_piece: { type: string, maxLength: 80, nullable: true }
+        banque_emettrice: { type: string, maxLength: 120, nullable: true }
+        tireur: { type: string, maxLength: 150, nullable: true }
+        date_echeance_piece: { type: string, format: date, nullable: true }
+        notes: { type: string, nullable: true }
+        withholding_tax: { $ref: '#/components/schemas/WithholdingTaxInput' }
+        allocations:
+          type: array
+          items: { $ref: '#/components/schemas/PaymentAllocationInput' }
+
+    BouncePaymentRequest:
+      type: object
+      properties:
+        motif_rejet_id: { type: string, format: uuid, nullable: true }
+        motif_rejet: { type: string, minLength: 5, maxLength: 500 }
+        date_rejet: { type: string, format: date }
+        frais_rejet_tnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+
+    CustomerPayment:
+      type: object
+      required:
+        - id
+        - tenant_id
+        - numero_reglement
+        - exercice_comptable
+        - client_id
+        - date_reglement
+        - mode_reglement
+        - montant_encaisse_tnd
+        - montant_rs_tnd
+        - montant_total_tnd
+        - montant_lettre_tnd
+        - solde_non_lettre_tnd
+        - statut
+        - alerte_plafond_especes
+        - version_lock
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_reglement: { type: string }
+        exercice_comptable: { type: integer }
+        client_id: { type: string, format: uuid }
+        date_reglement: { type: string, format: date }
+        mode_reglement: { $ref: '#/components/schemas/PaymentMethod' }
+        compte_tresorerie_id: { type: string, format: uuid, nullable: true }
+        session_caisse_id: { type: string, format: uuid, nullable: true }
+        montant_encaisse_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        montant_rs_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        montant_total_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        montant_lettre_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        solde_non_lettre_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        reference_piece: { type: string, nullable: true }
+        banque_emettrice: { type: string, nullable: true }
+        tireur: { type: string, nullable: true }
+        date_echeance_piece: { type: string, format: date, nullable: true }
+        statut: { $ref: '#/components/schemas/PaymentStatus' }
+        alerte_plafond_especes: { type: boolean }
+        date_encaissement: { type: string, format: date, nullable: true }
+        motif_rejet_id: { type: string, format: uuid, nullable: true }
+        motif_rejet: { type: string, nullable: true }
+        date_rejet: { type: string, format: date, nullable: true }
+        frais_rejet_tnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+        notes: { type: string, nullable: true }
+        withholding_tax: { $ref: '#/components/schemas/WithholdingTaxDto' }
+        allocations:
+          type: array
+          items: { $ref: '#/components/schemas/PaymentAllocationDto' }
+        version_lock: { type: integer }
+
+    PaginatedCustomerPaymentsResponse:
+      type: object
+      required: [data, meta, kpis]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/CustomerPayment' }
+        meta: { $ref: '#/components/schemas/PaginationMeta' }
+        kpis:
+          type: object
+          additionalProperties: true
+
+    CustomerUnpaidSummaryResponse:
+      type: object
+      required: [customer_id, encours_autorise_tnd, encours_consomme_tnd, total_advances_tnd, unpaid_invoices, available_advances]
+      properties:
+        customer_id: { type: string, format: uuid }
+        encours_autorise_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        encours_consomme_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        total_advances_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        unpaid_invoices:
+          type: array
+          items:
+            type: object
+            required: [id, reference_facture, date_facture, date_echeance, net_a_payer_ttc, montant_regle_tnd, reliquat_tnd, is_overdue]
+            properties:
+              id: { type: string, format: uuid }
+              reference_facture: { type: string }
+              date_facture: { type: string, format: date }
+              date_echeance: { type: string, format: date }
+              net_a_payer_ttc: { $ref: '#/components/schemas/TndAmountString' }
+              montant_regle_tnd: { $ref: '#/components/schemas/TndAmountString' }
+              reliquat_tnd: { $ref: '#/components/schemas/TndAmountString' }
+              taux_rs_defaut: { type: string }
+              is_overdue: { type: boolean }
+        available_advances:
+          type: array
+          items:
+            type: object
+            required: [id, numero_reglement, date_reglement, solde_non_lettre_tnd]
+            properties:
+              id: { type: string, format: uuid }
+              numero_reglement: { type: string }
+              date_reglement: { type: string, format: date }
+              solde_non_lettre_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    CreateBankRemittanceRequest:
+      type: object
+      required: [compte_banque_id, type_bordereau, date_remise, payment_ids]
+      properties:
+        compte_banque_id: { type: string, format: uuid }
+        type_bordereau: { $ref: '#/components/schemas/RemittanceType' }
+        date_remise: { type: string, format: date }
+        notes: { type: string, nullable: true }
+        payment_ids:
+          type: array
+          minItems: 1
+          items: { type: string, format: uuid }
+
+    BankRemittance:
+      type: object
+      required: [id, tenant_id, numero_bordereau, compte_banque_id, type_bordereau, date_remise, statut, nb_pieces, montant_total_tnd, version_lock]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_bordereau: { type: string }
+        compte_banque_id: { type: string, format: uuid }
+        type_bordereau: { $ref: '#/components/schemas/RemittanceType' }
+        date_remise: { type: string, format: date }
+        statut: { $ref: '#/components/schemas/RemittanceStatus' }
+        nb_pieces: { type: integer }
+        montant_total_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        notes: { type: string, nullable: true }
+        submitted_at: { type: string, format: date-time, nullable: true }
+        closed_at: { type: string, format: date-time, nullable: true }
+        lignes:
+          type: array
+          items:
+            type: object
+            required: [id, reglement_id, montant_tnd]
+            properties:
+              id: { type: string, format: uuid }
+              reglement_id: { type: string, format: uuid }
+              montant_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        version_lock: { type: integer }
+
+    PaginatedBankRemittancesResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/BankRemittance' }
+        meta: { $ref: '#/components/schemas/PaginationMeta' }
+
+    OpenCashSessionRequest:
+      type: object
+      required: [compte_caisse_id, fond_caisse_ouverture_tnd]
+      properties:
+        compte_caisse_id: { type: string, format: uuid }
+        fond_caisse_ouverture_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    CreateCashSessionMovementRequest:
+      type: object
+      required: [type_mouvement, montant_tnd, motif]
+      properties:
+        type_mouvement: { type: string, enum: [APPOINT_ENTREE, RETRAIT_TRANSFERT] }
+        montant_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        motif: { type: string, minLength: 5, maxLength: 500 }
+        compte_destination_id: { type: string, format: uuid, nullable: true }
+
+    CloseCashSessionRequest:
+      type: object
+      required: [solde_reel_compte_tnd]
+      properties:
+        solde_reel_compte_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        justification_ecart: { type: string, minLength: 10, maxLength: 500, nullable: true }
+
+    CashSession:
+      type: object
+      required:
+        - id
+        - tenant_id
+        - compte_caisse_id
+        - caissier_user_id
+        - date_ouverture
+        - statut
+        - fond_caisse_ouverture_tnd
+        - total_entrees_tnd
+        - total_sorties_tnd
+        - solde_theorique_tnd
+        - version_lock
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        compte_caisse_id: { type: string, format: uuid }
+        caissier_user_id: { type: string, format: uuid }
+        date_ouverture: { type: string, format: date-time }
+        date_cloture: { type: string, format: date-time, nullable: true }
+        statut: { $ref: '#/components/schemas/CashSessionStatus' }
+        fond_caisse_ouverture_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        total_entrees_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        total_sorties_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        solde_theorique_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        solde_reel_compte_tnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+        ecart_tnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+        justification_ecart: { type: string, nullable: true }
+        version_lock: { type: integer }
+
+    PaginatedCashSessionsResponse:
+      type: object
+      required: [data, meta]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/CashSession' }
+        meta: { $ref: '#/components/schemas/PaginationMeta' }
