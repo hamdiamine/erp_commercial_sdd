@@ -78,5 +78,55 @@
     "valeur_string": "false",
     "modifiable": true,
     "description": "Si activé, interdit la facturation directe sans Bon de Livraison pour les articles de type bien matériel (les prestations de services restent libres)."
+  },
+  {
+    "code": "PLAFOND_PAIEMENT_ESPECES_TND",
+    "libelle_fr": "Plafond de paiement en espèces (TND)",
+    "libelle_ar": "سقف الدفع نقداً (دينار تونسي)",
+    "type_valeur": "DECIMAL_MILLIMES",
+    "valeur_numerique": "5000.000",
+    "valeur_string": null,
+    "modifiable": true,
+    "description": "Plafond configurable d'un règlement client en espèces (TND). Valeur 0.000 = contrôle désactivé."
+  },
+  {
+    "code": "PLAFOND_PAIEMENT_ESPECES_MODE",
+    "libelle_fr": "Mode de contrôle du plafond espèces",
+    "libelle_ar": "نمط مراقبة سقف الدفع نقداً",
+    "type_valeur": "STRING",
+    "valeur_numerique": null,
+    "valeur_string": "ALERTE",
+    "modifiable": true,
+    "description": "Comportement en cas de dépassement du plafond espèces : ALERTE ou BLOCAGE."
+  },
+  {
+    "code": "RS_TAUX_DEFAUT_PCT",
+    "libelle_fr": "Taux de Retenue à la Source par défaut (%)",
+    "libelle_ar": "نسبة الخصم من المورد الافتراضية (%)",
+    "type_valeur": "PERCENT",
+    "valeur_numerique": "1.000",
+    "valeur_string": null,
+    "modifiable": true,
+    "description": "Taux de Retenue à la Source (RS) de repli lorsque la modalité de paiement ne définit pas de taux RS."
+  },
+  {
+    "code": "RS_ASSIETTE_DEFAUT",
+    "libelle_fr": "Assiette par défaut de la Retenue à la Source",
+    "libelle_ar": "الأساس الافتراضي للخصم من المورد",
+    "type_valeur": "STRING",
+    "valeur_numerique": null,
+    "valeur_string": "TTC",
+    "modifiable": true,
+    "description": "Assiette de calcul de la Retenue à la Source (TTC ou HT)."
+  },
+  {
+    "code": "ENCOURS_LIBERATION_CHEQUE_TRAITE",
+    "libelle_fr": "Libération encours client sur chèque/traite",
+    "libelle_ar": "تحرير سقف الحريف عند استلام شيك أو كمبيالة",
+    "type_valeur": "STRING",
+    "valeur_numerique": null,
+    "valeur_string": "A_LA_RECEPTION",
+    "modifiable": true,
+    "description": "Politique de libération de l'encours consommé client pour les chèques et traites : A_LA_RECEPTION ou A_L_ENCAISSEMENT."
   }
 ]

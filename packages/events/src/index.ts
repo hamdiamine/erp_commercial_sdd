@@ -105,7 +105,8 @@ export const referentialEntityTypeSchema = z.enum([
   "PRICE_LIST",
   "PAYMENT_TERM",
   "REASON_ACTION",
-  "PENALTY_FORMULA"
+  "PENALTY_FORMULA",
+  "TREASURY_ACCOUNT"
 ]);
 
 export type ReferentialEntityType = z.infer<typeof referentialEntityTypeSchema>;
@@ -449,11 +450,73 @@ export const commercialPaymentRecordedEventSchema = baseEventEnvelopeSchema.exte
   event_type: z.literal("commercial.payment.recorded"),
   payload: z.object({
     payment_id: z.string().uuid(),
+    numero_reglement: z.string().min(1),
+    customer_id: z.string().uuid(),
+    mode_reglement: z.enum(["ESPECES", "VIREMENT", "CHEQUE", "EFFET_TRAITE"]),
+    statut: z.enum(["EN_PORTEFEUILLE", "ENCAISSE"]),
+    compte_tresorerie_id: z.string().uuid().nullable().optional(),
+    session_caisse_id: z.string().uuid().nullable().optional(),
+    montant_encaisse_tnd: tndAmountStringSchema,
+    montant_rs_tnd: tndAmountStringSchema,
+    montant_total_tnd: tndAmountStringSchema,
+    montant_lettre_tnd: tndAmountStringSchema,
+    solde_non_lettre_tnd: tndAmountStringSchema,
+    alerte_plafond_especes: z.boolean(),
+    date_reglement: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
+  })
+});
+
+export const commercialPaymentAllocatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.payment.allocated"),
+  payload: z.object({
+    payment_id: z.string().uuid(),
+    numero_reglement: z.string().min(1),
+    customer_id: z.string().uuid(),
+    solde_non_lettre_tnd: tndAmountStringSchema,
+    allocations: z
+      .array(
+        z.object({
+          allocation_id: z.string().uuid(),
+          invoice_id: z.string().uuid(),
+          montant_impute_tnd: tndAmountStringSchema
+        })
+      )
+      .min(1)
+  })
+});
+
+export const commercialPaymentDeallocatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.payment.deallocated"),
+  payload: z.object({
+    payment_id: z.string().uuid(),
+    allocation_id: z.string().uuid(),
     invoice_id: z.string().uuid(),
     customer_id: z.string().uuid(),
-    amount: tndAmountStringSchema,
-    payment_method: z.enum(["CASH", "BANK_TRANSFER", "CHECK"]),
-    paid_at: z.string().datetime()
+    montant_desimpute_tnd: tndAmountStringSchema,
+    motif: z.string().min(1)
+  })
+});
+
+export const commercialPaymentCancelledEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.payment.cancelled"),
+  payload: z.object({
+    payment_id: z.string().uuid(),
+    numero_reglement: z.string().min(1),
+    customer_id: z.string().uuid(),
+    motif: z.string().min(1),
+    cancelled_at: z.string().datetime()
+  })
+});
+
+export const commercialPaymentWithholdingCertReceivedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.payment.withholding_cert_received"),
+  payload: z.object({
+    payment_id: z.string().uuid(),
+    numero_reglement: z.string().min(1),
+    customer_id: z.string().uuid(),
+    montant_rs_tnd: tndAmountStringSchema,
+    numero_certificat_rs: z.string().min(1),
+    date_certificat_rs: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
   })
 });
 
@@ -485,7 +548,11 @@ export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialInvoiceValidationCancelledEventSchema,
   commercialCreditNoteCreatedEventSchema,
   commercialCreditNoteValidatedEventSchema,
-  commercialPaymentRecordedEventSchema
+  commercialPaymentRecordedEventSchema,
+  commercialPaymentAllocatedEventSchema,
+  commercialPaymentDeallocatedEventSchema,
+  commercialPaymentCancelledEventSchema,
+  commercialPaymentWithholdingCertReceivedEventSchema
 ]);
 
 export type CommercialReferentialCreatedEvent = z.infer<
@@ -544,6 +611,18 @@ export type CommercialInvoiceValidationCancelledEvent = z.infer<
 export type CommercialCreditNoteCreatedEvent = z.infer<typeof commercialCreditNoteCreatedEventSchema>;
 export type CommercialCreditNoteValidatedEvent = z.infer<typeof commercialCreditNoteValidatedEventSchema>;
 export type CommercialPaymentRecordedEvent = z.infer<typeof commercialPaymentRecordedEventSchema>;
+export type CommercialPaymentAllocatedEvent = z.infer<
+  typeof commercialPaymentAllocatedEventSchema
+>;
+export type CommercialPaymentDeallocatedEvent = z.infer<
+  typeof commercialPaymentDeallocatedEventSchema
+>;
+export type CommercialPaymentCancelledEvent = z.infer<
+  typeof commercialPaymentCancelledEventSchema
+>;
+export type CommercialPaymentWithholdingCertReceivedEvent = z.infer<
+  typeof commercialPaymentWithholdingCertReceivedEventSchema
+>;
 export type CommercialEvent = z.infer<typeof commercialEventSchema>;
 
 export const kafkaEventSchema = z.discriminatedUnion("event_type", [
@@ -578,7 +657,11 @@ export const kafkaEventSchema = z.discriminatedUnion("event_type", [
   commercialInvoiceValidationCancelledEventSchema,
   commercialCreditNoteCreatedEventSchema,
   commercialCreditNoteValidatedEventSchema,
-  commercialPaymentRecordedEventSchema
+  commercialPaymentRecordedEventSchema,
+  commercialPaymentAllocatedEventSchema,
+  commercialPaymentDeallocatedEventSchema,
+  commercialPaymentCancelledEventSchema,
+  commercialPaymentWithholdingCertReceivedEventSchema
 ]);
 
 export type KafkaEvent = z.infer<typeof kafkaEventSchema>;

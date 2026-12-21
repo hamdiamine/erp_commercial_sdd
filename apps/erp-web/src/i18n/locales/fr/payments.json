@@ -1,0 +1,148 @@
+{
+  "list": {
+    "title": "Règlements Clients",
+    "subtitle": "Suivi des encaissements, retenues à la source, avances et lettrage factures",
+    "newPayment": "Nouveau Règlement",
+    "kpis": {
+      "collectedMonth": "Encaissé du mois",
+      "inPortfolio": "En portefeuille",
+      "unallocatedAdvances": "Avances non lettrées",
+      "totalWithholding": "Total RS collectée",
+      "piecesCount": "{{count}} pièce(s)",
+      "advancesCount": "{{count}} avance(s)",
+      "pendingCerts": "{{count}} certificat(s) en attente"
+    },
+    "tabs": {
+      "ALL": "Tous",
+      "ENCAISSE": "Encaissés",
+      "EN_PORTEFEUILLE": "En portefeuille",
+      "UNALLOCATED": "Avances non lettrées",
+      "RS_PENDING": "RS en attente",
+      "ANNULE": "Annulés"
+    },
+    "filters": {
+      "searchPlaceholder": "Rechercher par N°, client, MF ou réf. pièce...",
+      "allModes": "Tous les modes",
+      "dateFrom": "Du",
+      "dateTo": "Au"
+    },
+    "table": {
+      "number": "N° Règlement",
+      "date": "Date",
+      "customer": "Client",
+      "modeRef": "Mode & Réf. pièce",
+      "amounts": "Encaissé / RS",
+      "allocation": "Lettré / Non lettré",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "empty": {
+      "title": "Aucun règlement trouvé",
+      "description": "Enregistrez un règlement client ou ajustez vos filtres de recherche."
+    }
+  },
+  "modes": {
+    "ESPECES": "Espèces",
+    "VIREMENT": "Virement",
+    "CHEQUE": "Chèque",
+    "EFFET_TRAITE": "Effet / Traite"
+  },
+  "statuses": {
+    "BROUILLON": "Brouillon",
+    "EN_PORTEFEUILLE": "En portefeuille",
+    "REMIS_EN_BANQUE": "Remis en banque",
+    "ENCAISSE": "Encaissé",
+    "IMPAYE": "Impayé",
+    "ANNULE": "Annulé"
+  },
+  "certStatuses": {
+    "EN_ATTENTE": "Certificat en attente",
+    "RECU": "Certificat reçu"
+  },
+  "actions": {
+    "collect": "Encaisser",
+    "openMatch": "Ouvrir / Lettrer",
+    "receiptPdf": "Reçu PDF",
+    "rsCertificate": "Certificat RS",
+    "cancel": "Annuler",
+    "autoFifo": "Répartition automatique FIFO",
+    "clearAllocations": "Vider",
+    "recordPayment": "Enregistrer le règlement",
+    "allocateAdvance": "Imputer le solde non lettré",
+    "deallocate": "Délettrer"
+  },
+  "workspace": {
+    "newTitle": "Nouveau Règlement & Lettrage",
+    "detailTitle": "Règlement {{number}}",
+    "customerSection": "Client & Mode de règlement",
+    "customer": "Client",
+    "selectCustomer": "Sélectionner un client...",
+    "dateReglement": "Date de règlement",
+    "modeReglement": "Mode de règlement",
+    "treasuryAccount": "Compte de trésorerie",
+    "selectAccount": "Sélectionner un compte...",
+    "referencePiece": "Référence pièce / N°",
+    "banqueEmettrice": "Banque émettrice",
+    "tireur": "Tireur",
+    "dateEcheancePiece": "Date d'échéance pièce",
+    "notes": "Observations",
+    "customerContext": {
+      "creditUsed": "Encours consommé",
+      "unpaidTotal": "Factures impayées",
+      "overdueTotal": "Échues",
+      "advancesAvailable": "Avances disponibles"
+    },
+    "cashLimitAlert": "Attention : le montant en espèces dépasse le plafond configuré ({{limit}} TND).",
+    "cashLimitBlocked": "Blocage : le montant en espèces dépasse le plafond légal configuré ({{limit}} TND).",
+    "amountsSection": "Montants & Retenue à la Source (RS)",
+    "montantEncaisse": "Montant encaissé (TND)",
+    "applyRs": "Appliquer une Retenue à la Source (RS)",
+    "tauxRsPct": "Taux RS (%)",
+    "assietteType": "Assiette",
+    "montantAssiette": "Montant assiette (TND)",
+    "montantRs": "Montant RS (TND)",
+    "certAlreadyReceived": "Certificat RS déjà reçu",
+    "numeroCertificatRs": "N° certificat RS",
+    "dateCertificatRs": "Date du certificat",
+    "summary": {
+      "collected": "Net encaissé",
+      "rs": "Retenue à la Source",
+      "available": "Total disponible à lettrer",
+      "allocated": "Total lettré",
+      "unallocated": "Solde non lettré (Avance)"
+    },
+    "advanceNotice": "Ce règlement sera enregistré avec un solde non lettré (Avance / Acompte client) imputable ultérieurement.",
+    "invoicesSection": "Factures impayées du client (Lettrage)",
+    "noOpenInvoices": "Aucune facture validée avec reliquat pour ce client.",
+    "selectCustomerFirst": "Sélectionnez un client pour afficher ses factures impayées.",
+    "invoiceCols": {
+      "reference": "N° Facture",
+      "date": "Date",
+      "dueDate": "Échéance",
+      "totalTtc": "Net TTC",
+      "reliquat": "Reliquat",
+      "allocate": "Montant imputé (TND)"
+    },
+    "overdueBadge": "Échue (+{{days}} j)",
+    "allocationsHistory": "Lignes de lettrage",
+    "noAllocations": "Aucune imputation enregistrée sur ce règlement.",
+    "cancelledAllocation": "Délettrée",
+    "toasts": {
+      "created": "Règlement enregistré avec succès",
+      "allocated": "Imputation enregistrée avec succès",
+      "deallocated": "Ligne délettrée avec succès",
+      "certUpdated": "Certificat RS enregistré",
+      "cancelled": "Règlement annulé avec succès"
+    }
+  },
+  "dialogs": {
+    "certTitle": "Enregistrer le certificat de Retenue à la Source",
+    "certDescription": "Renseignez les références du certificat remis par le client.",
+    "deallocateTitle": "Délettrer la facture {{invoice}}",
+    "deallocateDescription": "La facture sera ré-ouverte et le montant restitué au solde non lettré du règlement.",
+    "cancelTitle": "Annuler le règlement {{number}}",
+    "cancelDescription": "Cette action contre-passe les lettrages actifs, le mouvement de trésorerie et l'encours client.",
+    "motifLabel": "Motif (minimum 10 caractères)",
+    "motifPlaceholder": "Précisez la raison de cette opération..."
+  }
+}

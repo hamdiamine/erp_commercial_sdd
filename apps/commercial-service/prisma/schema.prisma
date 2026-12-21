@@ -93,6 +93,51 @@ enum SalesDocumentType {
   DELIVERY_NOTE
   INVOICE
   CREDIT_NOTE
+  PAYMENT
+  REMITTANCE
+}
+
+enum TreasuryAccountType {
+  CAISSE
+  BANQUE
+}
+
+enum TreasuryMovementType {
+  ENCAISSEMENT
+  REMISE_BANQUE
+  REJET_IMPAYE
+  APPOINT_ENTREE
+  RETRAIT_TRANSFERT
+  ECART_CAISSE
+}
+
+enum TreasuryMovementDirection {
+  ENTREE
+  SORTIE
+}
+
+enum PaymentStatus {
+  BROUILLON
+  EN_PORTEFEUILLE
+  REMIS_EN_BANQUE
+  ENCAISSE
+  IMPAYE
+  ANNULE
+}
+
+enum AllocationStatus {
+  ACTIF
+  ANNULE
+}
+
+enum WithholdingTaxBase {
+  TTC
+  HT
+}
+
+enum WithholdingCertStatus {
+  EN_ATTENTE
+  RECU
 }
 
 enum TariffSource {
@@ -540,6 +585,7 @@ model ReasonAction {
   rejected_quotes     SalesQuote[]
   closed_orders       SalesOrder[]
   credit_notes        SalesCreditNote[]
+  rejected_payments   CustomerPayment[] @relation("PaymentRejectionReason")
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -619,6 +665,7 @@ model Customer {
   delivery_notes    DeliveryNote[]
   invoices          SalesInvoice[]
   credit_notes      SalesCreditNote[]
+  payments          CustomerPayment[]
 
   @@unique([tenant_id, code_client])
   @@index([tenant_id])
@@ -1003,6 +1050,7 @@ model SalesInvoice {
   delivery_note_links InvoiceDeliveryNoteLink[]
   credit_note_links   CreditNoteInvoiceLink[]
   credit_note_lines   SalesCreditNoteLine[]
+  payment_allocations PaymentAllocation[]
 
   @@unique([tenant_id, reference_facture])
   @@index([tenant_id])
@@ -1078,7 +1126,8 @@ model PaymentSchedule {
   montant_regle_tnd Decimal               @default(0.000) @db.Decimal(15, 3)
   statut            PaymentScheduleStatus @default(EN_ATTENTE)
 
-  facture SalesInvoice @relation(fields: [facture_id], references: [id], onDelete: Cascade)
+  facture             SalesInvoice        @relation(fields: [facture_id], references: [id], onDelete: Cascade)
+  payment_allocations PaymentAllocation[]
 
   @@unique([tenant_id, facture_id, numero_tranche])
   @@index([tenant_id, facture_id])
@@ -1316,4 +1365,161 @@ model InvoiceDeliveryNoteLink {
   @@index([tenant_id, facture_id])
   @@index([tenant_id, bon_livraison_id])
   @@map("com_facture_bl")
+}
+
+model TreasuryAccount {
+  id                      String              @id @default(uuid()) @db.Uuid
+  tenant_id               String              @db.Uuid
+  code                    String              @db.VarChar(30)
+  libelle_fr              String              @db.VarChar(150)
+  libelle_ar              String?             @db.VarChar(150)
+  type_compte             TreasuryAccountType
+  devise                  String              @default("TND") @db.Char(3)
+  banque_nom              String?             @db.VarChar(120)
+  rib_iban                String?             @db.VarChar(34)
+  agence                  String?             @db.VarChar(120)
+  solde_initial_tnd       Decimal             @default(0.000) @db.Decimal(15, 3)
+  solde_courant_tnd       Decimal             @default(0.000) @db.Decimal(15, 3)
+  gestion_session_requise Boolean             @default(false)
+  statut                  ActiveStatus        @default(ACTIF)
+  created_at              DateTime            @default(now()) @db.Timestamptz(6)
+  created_by              String              @db.Uuid
+  updated_at              DateTime            @updatedAt @db.Timestamptz(6)
+  updated_by              String              @db.Uuid
+  version_lock            Int                 @default(1)
+
+  movements TreasuryMovement[]
+  payments  CustomerPayment[]
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, type_compte, statut])
+  @@map("ref_compte_tresorerie")
+}
+
+model TreasuryMovement {
+  id                   String                    @id @default(uuid()) @db.Uuid
+  tenant_id            String                    @db.Uuid
+  compte_tresorerie_id String                    @db.Uuid
+  session_caisse_id    String?                   @db.Uuid
+  reglement_id         String?                   @db.Uuid
+  bordereau_id         String?                   @db.Uuid
+  type_mouvement       TreasuryMovementType
+  sens                 TreasuryMovementDirection
+  montant_tnd          Decimal                   @db.Decimal(15, 3)
+  solde_avant_tnd      Decimal                   @db.Decimal(15, 3)
+  solde_apres_tnd      Decimal                   @db.Decimal(15, 3)
+  date_mouvement       DateTime                  @default(now()) @db.Timestamptz(6)
+  reference_externe    String?                   @db.VarChar(80)
+  motif                String?                   @db.Text
+  created_at           DateTime                  @default(now()) @db.Timestamptz(6)
+  created_by           String                    @db.Uuid
+
+  compte    TreasuryAccount  @relation(fields: [compte_tresorerie_id], references: [id], onDelete: Restrict)
+  reglement CustomerPayment? @relation(fields: [reglement_id], references: [id], onDelete: Restrict)
+
+  @@index([tenant_id, compte_tresorerie_id, date_mouvement])
+  @@index([tenant_id, session_caisse_id])
+  @@index([tenant_id, reglement_id])
+  @@map("tres_mouvement_compte")
+}
+
+model CustomerPayment {
+  id                     String        @id @default(uuid()) @db.Uuid
+  tenant_id              String        @db.Uuid
+  numero_reglement       String        @db.VarChar(30)
+  exercice_comptable     Int
+  client_id              String        @db.Uuid
+  date_reglement         DateTime      @db.Date
+  mode_reglement         PaymentMethod
+  compte_tresorerie_id   String?       @db.Uuid
+  session_caisse_id      String?       @db.Uuid
+  montant_encaisse_tnd   Decimal       @db.Decimal(15, 3)
+  montant_rs_tnd         Decimal       @default(0.000) @db.Decimal(15, 3)
+  montant_total_tnd      Decimal       @db.Decimal(15, 3)
+  montant_lettre_tnd     Decimal       @default(0.000) @db.Decimal(15, 3)
+  solde_non_lettre_tnd   Decimal       @db.Decimal(15, 3)
+  reference_piece        String?       @db.VarChar(80)
+  banque_emettrice       String?       @db.VarChar(120)
+  tireur                 String?       @db.VarChar(150)
+  date_echeance_piece    DateTime?     @db.Date
+  statut                 PaymentStatus
+  alerte_plafond_especes Boolean       @default(false)
+  encours_libere_tnd     Decimal       @default(0.000) @db.Decimal(15, 3)
+  date_encaissement      DateTime?     @db.Date
+  motif_rejet_id         String?       @db.Uuid
+  motif_rejet            String?       @db.Text
+  date_rejet             DateTime?     @db.Date
+  frais_rejet_tnd        Decimal?      @db.Decimal(15, 3)
+  notes                  String?       @db.Text
+  montant_lettres_fr     String?       @db.Text
+  montant_lettres_ar     String?       @db.Text
+  created_at             DateTime      @default(now()) @db.Timestamptz(6)
+  created_by             String        @db.Uuid
+  updated_at             DateTime      @updatedAt @db.Timestamptz(6)
+  updated_by             String        @db.Uuid
+  version_lock           Int           @default(1)
+
+  client         Customer            @relation(fields: [client_id], references: [id], onDelete: Restrict)
+  compte         TreasuryAccount?    @relation(fields: [compte_tresorerie_id], references: [id], onDelete: Restrict)
+  motif_rejet_ref ReasonAction?      @relation("PaymentRejectionReason", fields: [motif_rejet_id], references: [id], onDelete: Restrict)
+  withholding_tax WithholdingTax?
+  allocations    PaymentAllocation[]
+  movements      TreasuryMovement[]
+
+  @@unique([tenant_id, numero_reglement])
+  @@index([tenant_id])
+  @@index([tenant_id, client_id])
+  @@index([tenant_id, statut])
+  @@index([tenant_id, mode_reglement, date_echeance_piece])
+  @@index([tenant_id, date_reglement])
+  @@map("com_reglement")
+}
+
+model WithholdingTax {
+  id                   String                @id @default(uuid()) @db.Uuid
+  tenant_id            String                @db.Uuid
+  reglement_id         String                @unique @db.Uuid
+  taux_rs_pct          Decimal               @db.Decimal(5, 2)
+  assiette_type        WithholdingTaxBase    @default(TTC)
+  montant_assiette_tnd Decimal               @db.Decimal(15, 3)
+  montant_rs_tnd       Decimal               @db.Decimal(15, 3)
+  numero_certificat_rs String?               @db.VarChar(80)
+  date_certificat_rs   DateTime?             @db.Date
+  statut_certificat    WithholdingCertStatus @default(EN_ATTENTE)
+  created_at           DateTime              @default(now()) @db.Timestamptz(6)
+  created_by           String                @db.Uuid
+  updated_at           DateTime              @updatedAt @db.Timestamptz(6)
+  updated_by           String                @db.Uuid
+  version_lock         Int                   @default(1)
+
+  reglement CustomerPayment @relation(fields: [reglement_id], references: [id], onDelete: Cascade)
+
+  @@index([tenant_id, statut_certificat])
+  @@map("com_retenue_source")
+}
+
+model PaymentAllocation {
+  id                 String           @id @default(uuid()) @db.Uuid
+  tenant_id          String           @db.Uuid
+  reglement_id       String           @db.Uuid
+  facture_id         String           @db.Uuid
+  echeance_id        String?          @db.Uuid
+  montant_impute_tnd Decimal          @db.Decimal(15, 3)
+  date_lettrage      DateTime         @default(now()) @db.Timestamptz(6)
+  statut             AllocationStatus @default(ACTIF)
+  cancelled_at       DateTime?        @db.Timestamptz(6)
+  cancelled_by       String?          @db.Uuid
+  motif_annulation   String?          @db.Text
+  created_at         DateTime         @default(now()) @db.Timestamptz(6)
+  created_by         String           @db.Uuid
+
+  reglement CustomerPayment  @relation(fields: [reglement_id], references: [id], onDelete: Restrict)
+  facture   SalesInvoice     @relation(fields: [facture_id], references: [id], onDelete: Restrict)
+  echeance  PaymentSchedule? @relation(fields: [echeance_id], references: [id], onDelete: Restrict)
+
+  @@index([tenant_id, reglement_id])
+  @@index([tenant_id, facture_id])
+  @@index([tenant_id, statut])
+  @@map("com_reglement_lettrage")
 }

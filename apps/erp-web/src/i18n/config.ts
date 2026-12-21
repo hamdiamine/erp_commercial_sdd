@@ -8,6 +8,10 @@ import frReferentials from "./locales/fr/referentials.json";
 import arReferentials from "./locales/ar/referentials.json";
 import frSales from "./locales/fr/sales.json";
 import arSales from "./locales/ar/sales.json";
+import frTreasury from "./locales/fr/treasury.json";
+import arTreasury from "./locales/ar/treasury.json";
+import frPayments from "./locales/fr/payments.json";
+import arPayments from "./locales/ar/payments.json";
 import frErrors from "./locales/fr/errors.json";
 import arErrors from "./locales/ar/errors.json";
 
@@ -49,6 +53,8 @@ void i18n.use(initReactI18next).init({
       auth: frAuth,
       referentials: frReferentials,
       sales: frSales,
+      treasury: frTreasury,
+      payments: frPayments,
       errors: frErrors
     },
     ar: {
@@ -56,13 +62,15 @@ void i18n.use(initReactI18next).init({
       auth: arAuth,
       referentials: arReferentials,
       sales: arSales,
+      treasury: arTreasury,
+      payments: arPayments,
       errors: arErrors
     }
   },
   lng: initialLanguage,
   fallbackLng: "fr",
   defaultNS: "common",
-  ns: ["common", "auth", "referentials", "sales", "errors"],
+  ns: ["common", "auth", "referentials", "sales", "treasury", "payments", "errors"],
   interpolation: {
     escapeValue: false
   }

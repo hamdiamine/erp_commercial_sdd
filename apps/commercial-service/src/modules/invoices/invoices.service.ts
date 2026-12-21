@@ -2620,9 +2620,13 @@ export class InvoicesService {
     const hasCreditNotes = this.repository.hasActiveCreditNotes
       ? await this.repository.hasActiveCreditNotes(ctx.tenantId, existing.id)
       : false;
+    const hasPaymentAllocations = this.repository.hasActivePaymentAllocations
+      ? await this.repository.hasActivePaymentAllocations(ctx.tenantId, existing.id)
+      : false;
 
     if (
       hasCreditNotes ||
+      hasPaymentAllocations ||
       avoirsMillimes > 0n ||
       regleMillimes > 0n ||
       existing.statut_reglement !== "NON_REGLEE" ||

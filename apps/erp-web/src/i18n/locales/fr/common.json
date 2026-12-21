@@ -7,6 +7,7 @@
     "home": "Tableau de bord",
     "groups": {
       "sales": "Ventes",
+      "treasury": "Trésorerie & Règlements",
       "security": "Sécurité",
       "settings": "Paramétrage"
     },
@@ -15,6 +16,8 @@
     "deliveryNotes": "Bons de Livraison",
     "invoices": "Factures Clients",
     "creditNotes": "Avoirs Clients",
+    "payments": "Règlements Clients",
+    "treasuryAccounts": "Comptes de Trésorerie",
     "companySettings": "Paramètres Société",
     "users": "Utilisateurs",
     "roles": "Rôles & Permissions",

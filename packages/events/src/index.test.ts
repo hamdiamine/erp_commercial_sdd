@@ -64,6 +64,30 @@ describe("@repo/events contract schemas", () => {
     expect(result.success).toBe(true);
   });
 
+  it("validates commercial.payment.recorded and allocation events", () => {
+    const recorded = commercialEventSchema.safeParse({
+      ...SAMPLE_ENVELOPE,
+      event_type: "commercial.payment.recorded",
+      payload: {
+        payment_id: "66666666-6666-4666-8666-666666666666",
+        numero_reglement: "REG-2026-00001",
+        customer_id: "77777777-7777-4777-8777-777777777777",
+        mode_reglement: "VIREMENT",
+        statut: "ENCAISSE",
+        compte_tresorerie_id: "88888888-8888-4888-8888-888888888888",
+        session_caisse_id: null,
+        montant_encaisse_tnd: "990.000",
+        montant_rs_tnd: "10.000",
+        montant_total_tnd: "1000.000",
+        montant_lettre_tnd: "1000.000",
+        solde_non_lettre_tnd: "0.000",
+        alerte_plafond_especes: false,
+        date_reglement: "2026-06-15"
+      }
+    });
+    expect(recorded.success).toBe(true);
+  });
+
   it("rejects events missing required envelope fields", () => {
     const result = kafkaEventSchema.safeParse({
       event_type: "auth.user.logged_in",

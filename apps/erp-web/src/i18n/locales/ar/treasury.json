@@ -1,0 +1,87 @@
+{
+  "accounts": {
+    "title": "حسابات الخزينة",
+    "subtitle": "إدارة الصناديق النقدية والحسابات البنكية للشركة",
+    "newAccount": "حساب جديد",
+    "editAccount": "تعديل الحساب",
+    "kpis": {
+      "totalCash": "إجمالي الصناديق",
+      "totalBanks": "إجمالي البنوك",
+      "totalTreasury": "إجمالي الخزينة",
+      "accountsCount": "{{count}} حساب نشط"
+    },
+    "filters": {
+      "searchPlaceholder": "بحث بالرمز، التسمية، البنك أو المعرف البنكي...",
+      "allTypes": "جميع الأنواع",
+      "allStatuses": "جميع الحالات"
+    },
+    "types": {
+      "CAISSE": "صندوق",
+      "BANQUE": "بنك"
+    },
+    "statuses": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط"
+    },
+    "badges": {
+      "sessionRequired": "يتطلب جلسة صندوق"
+    },
+    "table": {
+      "code": "الرمز",
+      "label": "التسمية",
+      "type": "النوع",
+      "bankRib": "البنك / المعرف البنكي",
+      "currentBalance": "الرصيد الحالي",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "actions": {
+      "movements": "الحركات",
+      "edit": "تعديل",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "form": {
+      "code": "الرمز",
+      "libelleFr": "التسمية (بالفرنسية)",
+      "libelleAr": "التسمية (بالعربية)",
+      "typeCompte": "نوع الحساب",
+      "soldeInitial": "الرصيد الافتتاحي (د.ت)",
+      "banqueNom": "اسم البنك",
+      "ribIban": "المعرف البنكي RIB / IBAN",
+      "agence": "الوكالة",
+      "gestionSessionRequise": "اشتراط فتح جلسة صندوق",
+      "gestionSessionHelp": "عند التفعيل، تتطلب التحصيلات النقدية على هذا الصندوق جلسة مفتوحة.",
+      "soldeCourantReadOnly": "الرصيد الحالي (للقراءة فقط)",
+      "saveSuccess": "تم حفظ حساب الخزينة بنجاح",
+      "statusSuccess": "تم تحديث حالة الحساب"
+    },
+    "movements": {
+      "title": "سجل الحركات",
+      "subtitle": "السجل الثابت للمداخيل والمصاريف على الحساب",
+      "empty": "لا توجد حركات مسجلة على هذا الحساب.",
+      "date": "التاريخ",
+      "type": "النوع",
+      "reference": "المرجع / السبب",
+      "direction": "الاتجاه",
+      "amount": "المبلغ (د.ت)",
+      "balanceAfter": "الرصيد بعد الحركة",
+      "types": {
+        "ENCAISSEMENT": "تحصيل",
+        "REMISE_BANQUE": "إيداع بنكي",
+        "REJET_IMPAYE": "رفض / إلغاء",
+        "APPOINT_ENTREE": "تغذية صندوق",
+        "RETRAIT_TRANSFERT": "سحب / تحويل",
+        "ECART_CAISSE": "فارق صندوق"
+      },
+      "directions": {
+        "ENTREE": "مدخول",
+        "SORTIE": "مصروف"
+      }
+    },
+    "empty": {
+      "title": "لا توجد حسابات خزينة",
+      "description": "أنشئ أول صندوق أو حساب بنكي لبدء تسجيل التحصيلات."
+    }
+  }
+}

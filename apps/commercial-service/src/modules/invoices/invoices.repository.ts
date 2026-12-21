@@ -592,6 +592,7 @@ export interface InvoicesRepository {
   validateAtomic(params: ValidateInvoiceAtomicParams): Promise<InvoiceRecord>;
   cancelValidationAtomic(params: CancelValidationAtomicParams): Promise<InvoiceRecord>;
   hasActiveCreditNotes?(tenantId: string, invoiceId: string): Promise<boolean>;
+  hasActivePaymentAllocations?(tenantId: string, invoiceId: string): Promise<boolean>;
   findDeliveryNotesForInvoicing?(
     tenantId: string,
     deliveryNoteIds: string[]
@@ -1710,6 +1711,17 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         avoir: {
           statut: { not: "ANNULEE" }
         }
+      }
+    });
+    return count > 0;
+  }
+
+  async hasActivePaymentAllocations(tenantId: string, invoiceId: string): Promise<boolean> {
+    const count = await this.db.paymentAllocation.count({
+      where: {
+        tenant_id: tenantId,
+        facture_id: invoiceId,
+        statut: "ACTIF"
       }
     });
     return count > 0;

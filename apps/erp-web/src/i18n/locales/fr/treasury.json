@@ -1,0 +1,87 @@
+{
+  "accounts": {
+    "title": "Comptes de Trésorerie",
+    "subtitle": "Gestion des caisses espèces et comptes bancaires de la société",
+    "newAccount": "Nouveau compte",
+    "editAccount": "Modifier le compte",
+    "kpis": {
+      "totalCash": "Total Caisses",
+      "totalBanks": "Total Banques",
+      "totalTreasury": "Total Trésorerie",
+      "accountsCount": "{{count}} compte(s) actif(s)"
+    },
+    "filters": {
+      "searchPlaceholder": "Rechercher par code, libellé, banque ou RIB...",
+      "allTypes": "Tous les types",
+      "allStatuses": "Tous les statuts"
+    },
+    "types": {
+      "CAISSE": "Caisse",
+      "BANQUE": "Banque"
+    },
+    "statuses": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif"
+    },
+    "badges": {
+      "sessionRequired": "Session requise"
+    },
+    "table": {
+      "code": "Code",
+      "label": "Libellé",
+      "type": "Type",
+      "bankRib": "Banque / RIB",
+      "currentBalance": "Solde courant",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "actions": {
+      "movements": "Mouvements",
+      "edit": "Modifier",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "form": {
+      "code": "Code",
+      "libelleFr": "Libellé (FR)",
+      "libelleAr": "Libellé (AR)",
+      "typeCompte": "Type de compte",
+      "soldeInitial": "Solde initial (TND)",
+      "banqueNom": "Nom de la banque",
+      "ribIban": "RIB / IBAN",
+      "agence": "Agence",
+      "gestionSessionRequise": "Exiger une session de caisse ouverte",
+      "gestionSessionHelp": "Si activé, les encaissements espèces sur cette caisse nécessitent une session ouverte.",
+      "soldeCourantReadOnly": "Solde courant (lecture seule)",
+      "saveSuccess": "Compte de trésorerie enregistré avec succès",
+      "statusSuccess": "Statut du compte mis à jour"
+    },
+    "movements": {
+      "title": "Journal des mouvements",
+      "subtitle": "Historique immuable des entrées et sorties du compte",
+      "empty": "Aucun mouvement enregistré sur ce compte.",
+      "date": "Date",
+      "type": "Type",
+      "reference": "Référence / Motif",
+      "direction": "Sens",
+      "amount": "Montant (TND)",
+      "balanceAfter": "Solde après",
+      "types": {
+        "ENCAISSEMENT": "Encaissement",
+        "REMISE_BANQUE": "Remise banque",
+        "REJET_IMPAYE": "Rejet / Annulation",
+        "APPOINT_ENTREE": "Appoint",
+        "RETRAIT_TRANSFERT": "Retrait / Transfert",
+        "ECART_CAISSE": "Écart de caisse"
+      },
+      "directions": {
+        "ENTREE": "Entrée",
+        "SORTIE": "Sortie"
+      }
+    },
+    "empty": {
+      "title": "Aucun compte de trésorerie",
+      "description": "Créez votre première caisse ou compte bancaire pour commencer les encaissements."
+    }
+  }
+}

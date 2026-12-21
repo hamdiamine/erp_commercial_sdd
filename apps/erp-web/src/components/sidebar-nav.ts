@@ -22,7 +22,8 @@ import {
   SlidersHorizontal,
   Tags,
   Truck,
-  Users
+  Users,
+  Wallet
 } from "lucide-react";
 
 export type NavIcon = React.ComponentType<{ className?: string }>;
@@ -141,6 +142,29 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
           "sales.credit_notes.validate"
         ],
         badgeKey: "creditNotesPending"
+      }
+    ]
+  },
+  {
+    kind: "group",
+    id: "treasury",
+    labelKey: "nav.groups.treasury",
+    icon: Wallet,
+    requiredPermission: "menu:treasury",
+    children: [
+      {
+        kind: "item",
+        to: "/treasury/payments",
+        labelKey: "nav.payments",
+        icon: CreditCard,
+        anyOf: ["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]
+      },
+      {
+        kind: "item",
+        to: "/treasury/accounts",
+        labelKey: "nav.treasuryAccounts",
+        icon: Building2,
+        anyOf: ["treasury:read", "treasury:accounts_manage"]
       }
     ]
   },

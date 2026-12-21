@@ -1,0 +1,148 @@
+{
+  "list": {
+    "title": "مدفوعات الحرفاء",
+    "subtitle": "متابعة التحصيلات، الخصم من المورد، التسبيقات ومطابقة الفواتير",
+    "newPayment": "تسجيل خلاص جديد",
+    "kpis": {
+      "collectedMonth": "المحصل هذا الشهر",
+      "inPortfolio": "في الحافظة",
+      "unallocatedAdvances": "تسبيقات غير مطابقة",
+      "totalWithholding": "إجمالي الخصم من المورد",
+      "piecesCount": "{{count}} وثيقة",
+      "advancesCount": "{{count}} تسبيق",
+      "pendingCerts": "{{count}} شهادة في الانتظار"
+    },
+    "tabs": {
+      "ALL": "الكل",
+      "ENCAISSE": "محصلة",
+      "EN_PORTEFEUILLE": "في الحافظة",
+      "UNALLOCATED": "تسبيقات غير مطابقة",
+      "RS_PENDING": "شهادات RS منتظرة",
+      "ANNULE": "ملغاة"
+    },
+    "filters": {
+      "searchPlaceholder": "بحث بالرقم، الحريف، المعرف الجبائي أو مرجع الوثيقة...",
+      "allModes": "جميع طرق الدفع",
+      "dateFrom": "من",
+      "dateTo": "إلى"
+    },
+    "table": {
+      "number": "رقم الخلاص",
+      "date": "التاريخ",
+      "customer": "الحريف",
+      "modeRef": "الطريقة والمرجع",
+      "amounts": "المحصل / RS",
+      "allocation": "المطابق / المتبقي",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "empty": {
+      "title": "لا توجد مدفوعات",
+      "description": "سجل خلاصاً جديداً أو قم بتعديل معايير البحث."
+    }
+  },
+  "modes": {
+    "ESPECES": "نقداً",
+    "VIREMENT": "تحويل بنكي",
+    "CHEQUE": "شيك",
+    "EFFET_TRAITE": "كمبيالة"
+  },
+  "statuses": {
+    "BROUILLON": "مسودة",
+    "EN_PORTEFEUILLE": "في الحافظة",
+    "REMIS_EN_BANQUE": "مودع بالبنك",
+    "ENCAISSE": "محصل",
+    "IMPAYE": "مرفوض",
+    "ANNULE": "ملغى"
+  },
+  "certStatuses": {
+    "EN_ATTENTE": "شهادة في الانتظار",
+    "RECU": "تم استلام الشهادة"
+  },
+  "actions": {
+    "collect": "تحصيل",
+    "openMatch": "فتح / مطابقة",
+    "receiptPdf": "وصل PDF",
+    "rsCertificate": "شهادة RS",
+    "cancel": "إلغاء",
+    "autoFifo": "توزيع تلقائي بالأقدمية FIFO",
+    "clearAllocations": "تفريغ",
+    "recordPayment": "حفظ الخلاص",
+    "allocateAdvance": "مطابقة الرصيد غير المطابق",
+    "deallocate": "إلغاء المطابقة"
+  },
+  "workspace": {
+    "newTitle": "خلاص جديد ومطابقة الفواتير",
+    "detailTitle": "خلاص رقم {{number}}",
+    "customerSection": "الحريف وطريقة الدفع",
+    "customer": "الحريف",
+    "selectCustomer": "اختر حريفاً...",
+    "dateReglement": "تاريخ الخلاص",
+    "modeReglement": "طريقة الدفع",
+    "treasuryAccount": "حساب الخزينة",
+    "selectAccount": "اختر حساباً...",
+    "referencePiece": "رقم / مرجع الوثيقة",
+    "banqueEmettrice": "البنك المصدر",
+    "tireur": "الساحب",
+    "dateEcheancePiece": "تاريخ استحقاق الوثيقة",
+    "notes": "ملاحظات",
+    "customerContext": {
+      "creditUsed": "السقف المستهلك",
+      "unpaidTotal": "فواتير غير خالصة",
+      "overdueTotal": "متأخرة",
+      "advancesAvailable": "تسبيقات متاحة"
+    },
+    "cashLimitAlert": "تنبيه: المبلغ النقدي يتجاوز السقف المحدد ({{limit}} د.ت).",
+    "cashLimitBlocked": "حظر: المبلغ النقدي يتجاوز السقف القانوني المحدد ({{limit}} د.ت).",
+    "amountsSection": "المبالغ والخصم من المورد (RS)",
+    "montantEncaisse": "المبلغ المحصل (د.ت)",
+    "applyRs": "تطبيق الخصم من المورد (RS)",
+    "tauxRsPct": "نسبة الخصم (%)",
+    "assietteType": "الأساس",
+    "montantAssiette": "مبلغ الأساس (د.ت)",
+    "montantRs": "مبلغ الخصم من المورد (د.ت)",
+    "certAlreadyReceived": "تم استلام شهادة RS مسبقاً",
+    "numeroCertificatRs": "رقم شهادة RS",
+    "dateCertificatRs": "تاريخ الشهادة",
+    "summary": {
+      "collected": "الصافي المحصل",
+      "rs": "الخصم من المورد",
+      "available": "الإجمالي المتاح للمطابقة",
+      "allocated": "الإجمالي المطابق",
+      "unallocated": "الرصيد غير المطابق (تسبيق)"
+    },
+    "advanceNotice": "سيتم تسجيل هذا الخلاص مع رصيد غير مطابق (تسبيق حريف) يمكن مطابقته لاحقاً.",
+    "invoicesSection": "الفواتير غير الخالصة للحريف (المطابقة)",
+    "noOpenInvoices": "لا توجد فواتير مصادق عليها بمتبقٍ لهذا الحريف.",
+    "selectCustomerFirst": "اختر حريفاً لعرض فواتيره غير الخالصة.",
+    "invoiceCols": {
+      "reference": "رقم الفاتورة",
+      "date": "التاريخ",
+      "dueDate": "الاستحقاق",
+      "totalTtc": "الصافي TTC",
+      "reliquat": "المتبقي",
+      "allocate": "المبلغ المطابق (د.ت)"
+    },
+    "overdueBadge": "متأخرة (+{{days}} ي)",
+    "allocationsHistory": "سطور المطابقة",
+    "noAllocations": "لا توجد مطابقات مسجلة على هذا الخلاص.",
+    "cancelledAllocation": "ملغاة",
+    "toasts": {
+      "created": "تم تسجيل الخلاص بنجاح",
+      "allocated": "تمت المطابقة بنجاح",
+      "deallocated": "تم إلغاء المطابقة بنجاح",
+      "certUpdated": "تم تسجيل شهادة الخصم من المورد",
+      "cancelled": "تم إلغاء الخلاص بنجاح"
+    }
+  },
+  "dialogs": {
+    "certTitle": "تسجيل شهادة الخصم من المورد",
+    "certDescription": "أدخل مراجع الشهادة المسلمة من طرف الحريف.",
+    "deallocateTitle": "إلغاء مطابقة الفاتورة {{invoice}}",
+    "deallocateDescription": "سيتم إعادة فتح الفاتورة وإرجاع المبلغ إلى الرصيد غير المطابق للخلاص.",
+    "cancelTitle": "إلغاء الخلاص {{number}}",
+    "cancelDescription": "سيؤدي هذا الإجراء إلى عكس المطابقات النشطة وحركة الخزينة وسقف الحريف.",
+    "motifLabel": "السبب (10 أحرف على الأقل)",
+    "motifPlaceholder": "اذكر سبب هذا الإجراء..."
+  }
+}

@@ -12,6 +12,7 @@ import {
   type PriceListStatus,
   type ReasonUsageCategory,
   type RiskLevel,
+  type TreasuryAccountType,
   type TriggerMode
 } from "../src/generated/prisma/index.js";
 
@@ -739,6 +740,46 @@ const DEFAULT_PENALTY_FORMULAS: readonly DefaultPenaltyFormulaSeedRecord[] = [
   }
 ];
 
+export interface DefaultTreasuryAccountSeedRecord {
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+  type_compte: TreasuryAccountType;
+  devise: string;
+  banque_nom: string | null;
+  rib_iban: string | null;
+  agence: string | null;
+  solde_initial_tnd: string;
+  gestion_session_requise: boolean;
+}
+
+const DEFAULT_TREASURY_ACCOUNTS: readonly DefaultTreasuryAccountSeedRecord[] = [
+  {
+    code: "CAISSE-PRINC",
+    libelle_fr: "Caisse Principale",
+    libelle_ar: "الصندوق الرئيسي",
+    type_compte: "CAISSE",
+    devise: "TND",
+    banque_nom: null,
+    rib_iban: null,
+    agence: null,
+    solde_initial_tnd: "0.000",
+    gestion_session_requise: false
+  },
+  {
+    code: "BNQ-PRINC",
+    libelle_fr: "Banque Principale",
+    libelle_ar: "البنك الرئيسي",
+    type_compte: "BANQUE",
+    devise: "TND",
+    banque_nom: "BIAT",
+    rib_iban: "08001000123456789012",
+    agence: "Tunis Centre",
+    solde_initial_tnd: "0.000",
+    gestion_session_requise: false
+  }
+];
+
 export async function seedTenantReferentials(
   prisma: PrismaClient,
   tenantId: string,
@@ -758,6 +799,7 @@ export async function seedTenantReferentials(
   demoCustomersCount: number;
   demoPriceListsCount: number;
   penaltyFormulasCount: number;
+  treasuryAccountsCount: number;
 }> {
   const vocabularyTypes = loadVocabularyTypeReferenceData();
   const generalParameters = loadGeneralParameterReferenceData();
@@ -1294,6 +1336,36 @@ export async function seedTenantReferentials(
         }
       });
     }
+
+    for (const account of DEFAULT_TREASURY_ACCOUNTS) {
+      const normalizedCode = account.code.trim().toUpperCase();
+      await tx.treasuryAccount.upsert({
+        where: {
+          tenant_id_code: {
+            tenant_id: tenantId,
+            code: normalizedCode
+          }
+        },
+        update: {},
+        create: {
+          tenant_id: tenantId,
+          code: normalizedCode,
+          libelle_fr: account.libelle_fr,
+          libelle_ar: account.libelle_ar,
+          type_compte: account.type_compte,
+          devise: account.devise,
+          banque_nom: account.banque_nom,
+          rib_iban: account.rib_iban,
+          agence: account.agence,
+          solde_initial_tnd: account.solde_initial_tnd,
+          solde_courant_tnd: account.solde_initial_tnd,
+          gestion_session_requise: account.gestion_session_requise,
+          statut: "ACTIF",
+          created_by: actorUserId,
+          updated_by: actorUserId
+        }
+      });
+    }
   });
 
   return {
@@ -1310,7 +1382,8 @@ export async function seedTenantReferentials(
     customerCategoriesCount: DEFAULT_CUSTOMER_CATEGORIES.length,
     demoCustomersCount: DEMO_CUSTOMERS.length,
     demoPriceListsCount: DEMO_PRICE_LISTS.length,
-    penaltyFormulasCount: DEFAULT_PENALTY_FORMULAS.length
+    penaltyFormulasCount: DEFAULT_PENALTY_FORMULAS.length,
+    treasuryAccountsCount: DEFAULT_TREASURY_ACCOUNTS.length
   };
 }
 

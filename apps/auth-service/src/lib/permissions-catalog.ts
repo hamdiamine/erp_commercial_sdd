@@ -69,5 +69,17 @@ export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
   { code: "sales.credit_notes.read", type: "ACTION", module: "SALES", label_key: "permissions.sales.creditNotesRead" },
   { code: "sales.credit_notes.write", type: "ACTION", module: "SALES", label_key: "permissions.sales.creditNotesWrite" },
   { code: "sales.credit_notes.validate", type: "ACTION", module: "SALES", label_key: "permissions.sales.creditNotesValidate" },
-  { code: "payment:record", type: "ACTION", module: "SALES", label_key: "permissions.sales.paymentRecord" }
+  { code: "payment:record", type: "ACTION", module: "SALES", label_key: "permissions.sales.paymentRecord" },
+
+  // Module TREASURY (04-payments-collections)
+  { code: "menu:treasury", type: "MENU", module: "TREASURY", label_key: "permissions.treasury.menuTreasury" },
+  { code: "treasury:read", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.read" },
+  { code: "treasury:accounts_manage", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.accountsManage" },
+  { code: "payment:create", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.paymentCreate" },
+  { code: "payment:allocate", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.paymentAllocate" },
+  { code: "payment:cancel", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.paymentCancel" },
+  { code: "payment:clear_bounce", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.paymentClearBounce" },
+  { code: "remittance:manage", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.remittanceManage" },
+  { code: "cash_session:operate", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.cashSessionOperate" },
+  { code: "cash_session:close", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.cashSessionClose" }
 ] as const;

@@ -135,7 +135,9 @@ const ROUTE_RULES: readonly RouteRule[] = [
         "sales.invoices.write",
         "sales.credit_notes.read",
         "sales.credit_notes.write",
-        "credit_note:create"
+        "credit_note:create",
+        "treasury:read",
+        "payment:create"
       ]
     },
     target: "commercial"
@@ -587,7 +589,10 @@ const ROUTE_RULES: readonly RouteRule[] = [
         "sales.invoices.write",
         "sales.credit_notes.read",
         "sales.credit_notes.write",
-        "credit_note:create"
+        "credit_note:create",
+        "treasury:read",
+        "payment:create",
+        "payment:allocate"
       ]
     },
     target: "commercial"
@@ -1210,6 +1215,121 @@ const ROUTE_RULES: readonly RouteRule[] = [
         "credit_note:validate",
         "sales.credit_notes.validate"
       ]
+    },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Treasury & Payments Lot 1 (04-payments-collections)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/treasury\/accounts$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["treasury:read", "treasury:accounts_manage", "payment:create"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/treasury\/accounts$/,
+    access: { kind: "permissions", anyOf: ["treasury:accounts_manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/treasury/accounts/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["treasury:read", "treasury:accounts_manage", "payment:create"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/treasury/accounts/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["treasury:accounts_manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/treasury/accounts/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["treasury:accounts_manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/treasury/accounts/${UUID_SEG}/movements$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["treasury:read", "treasury:accounts_manage"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/payments$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/payments$/,
+    access: { kind: "permissions", anyOf: ["payment:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/payments/customers/${UUID_SEG}/unpaid-invoices$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["treasury:read", "payment:create", "payment:allocate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/payments/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/payments/${UUID_SEG}/allocations$`),
+    access: { kind: "permissions", anyOf: ["payment:allocate"] },
+    target: "commercial"
+  },
+  {
+    method: "DELETE",
+    pattern: new RegExp(`^/api/payments/${UUID_SEG}/allocations/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["payment:allocate"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/payments/${UUID_SEG}/withholding-certificate$`),
+    access: { kind: "permissions", anyOf: ["payment:create"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/payments/${UUID_SEG}/cancel$`),
+    access: { kind: "permissions", anyOf: ["payment:cancel"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/payments/${UUID_SEG}/receipt-pdf$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["treasury:read", "payment:create", "payment:allocate"]
     },
     target: "commercial"
   }

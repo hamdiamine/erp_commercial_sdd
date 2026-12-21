@@ -131,6 +131,20 @@ import {
 } from "./modules/credit-notes/credit-notes.repository.js";
 import { registerCreditNotesRoutes } from "./modules/credit-notes/credit-notes.route.js";
 import { CreditNotesService } from "./modules/credit-notes/credit-notes.service.js";
+import { TreasuryAccountsController } from "./modules/treasury-accounts/treasury-accounts.controller.js";
+import {
+  PrismaTreasuryAccountsRepository,
+  type TreasuryAccountsRepository
+} from "./modules/treasury-accounts/treasury-accounts.repository.js";
+import { registerTreasuryAccountsRoutes } from "./modules/treasury-accounts/treasury-accounts.route.js";
+import { TreasuryAccountsService } from "./modules/treasury-accounts/treasury-accounts.service.js";
+import { PaymentsController } from "./modules/payments/payments.controller.js";
+import {
+  PrismaPaymentsRepository,
+  type PaymentsRepository
+} from "./modules/payments/payments.repository.js";
+import { registerPaymentsRoutes } from "./modules/payments/payments.route.js";
+import { PaymentsService } from "./modules/payments/payments.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -155,6 +169,8 @@ export interface CommercialAppDeps {
   deliveryNotesRepository?: DeliveryNotesRepository;
   invoicesRepository?: InvoicesRepository;
   creditNotesRepository?: CreditNotesRepository;
+  treasuryAccountsRepository?: TreasuryAccountsRepository;
+  paymentsRepository?: PaymentsRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -201,6 +217,10 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.invoicesRepository ?? new PrismaInvoicesRepository(prisma);
   const creditNotesRepository =
     deps.creditNotesRepository ?? new PrismaCreditNotesRepository(prisma);
+  const treasuryAccountsRepository =
+    deps.treasuryAccountsRepository ?? new PrismaTreasuryAccountsRepository(prisma);
+  const paymentsRepository =
+    deps.paymentsRepository ?? new PrismaPaymentsRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -288,6 +308,15 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   );
   const creditNotesController = new CreditNotesController(creditNotesService);
 
+  const treasuryAccountsService = new TreasuryAccountsService(
+    treasuryAccountsRepository,
+    eventPublisher
+  );
+  const treasuryAccountsController = new TreasuryAccountsController(treasuryAccountsService);
+
+  const paymentsService = new PaymentsService(paymentsRepository, eventPublisher);
+  const paymentsController = new PaymentsController(paymentsService);
+
   const app = Fastify({
     logger: false
   });
@@ -320,6 +349,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerDeliveryNotesRoutes(app, deliveryNotesController);
   registerInvoicesRoutes(app, invoicesController);
   registerCreditNotesRoutes(app, creditNotesController);
+  registerTreasuryAccountsRoutes(app, treasuryAccountsController);
+  registerPaymentsRoutes(app, paymentsController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();

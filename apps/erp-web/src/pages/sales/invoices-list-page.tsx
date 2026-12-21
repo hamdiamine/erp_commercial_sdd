@@ -21,7 +21,8 @@ import {
   RefreshCw,
   Search,
   TrendingUp,
-  Truck
+  Truck,
+  Wallet
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -306,6 +307,20 @@ export function InvoicesListPage() {
                   >
                     <CheckCircle2 className="h-3.5 w-3.5" />
                     <span>{t("sales:invoices.actions.validate")}</span>
+                  </Button>
+                </Can>
+              )}
+
+              {inv.statut_facture === "VALIDEE" && Number(inv.reliquat_tnd) > 0 && (
+                <Can permission="payment:create">
+                  <Button
+                    type="button"
+                    size="sm"
+                    onClick={() => navigate(`/treasury/payments/new?invoiceId=${inv.id}`)}
+                    className="h-8 gap-1 bg-emerald-600 px-2.5 text-xs text-white hover:bg-emerald-700"
+                  >
+                    <Wallet className="h-3.5 w-3.5" />
+                    <span>{t("payments:actions.collect")}</span>
                   </Button>
                 </Can>
               )}

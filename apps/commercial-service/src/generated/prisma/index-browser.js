@@ -880,6 +880,118 @@ exports.Prisma.InvoiceDeliveryNoteLinkScalarFieldEnum = {
   bon_livraison_id: 'bon_livraison_id'
 };
 
+exports.Prisma.TreasuryAccountScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  type_compte: 'type_compte',
+  devise: 'devise',
+  banque_nom: 'banque_nom',
+  rib_iban: 'rib_iban',
+  agence: 'agence',
+  solde_initial_tnd: 'solde_initial_tnd',
+  solde_courant_tnd: 'solde_courant_tnd',
+  gestion_session_requise: 'gestion_session_requise',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.TreasuryMovementScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  compte_tresorerie_id: 'compte_tresorerie_id',
+  session_caisse_id: 'session_caisse_id',
+  reglement_id: 'reglement_id',
+  bordereau_id: 'bordereau_id',
+  type_mouvement: 'type_mouvement',
+  sens: 'sens',
+  montant_tnd: 'montant_tnd',
+  solde_avant_tnd: 'solde_avant_tnd',
+  solde_apres_tnd: 'solde_apres_tnd',
+  date_mouvement: 'date_mouvement',
+  reference_externe: 'reference_externe',
+  motif: 'motif',
+  created_at: 'created_at',
+  created_by: 'created_by'
+};
+
+exports.Prisma.CustomerPaymentScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  numero_reglement: 'numero_reglement',
+  exercice_comptable: 'exercice_comptable',
+  client_id: 'client_id',
+  date_reglement: 'date_reglement',
+  mode_reglement: 'mode_reglement',
+  compte_tresorerie_id: 'compte_tresorerie_id',
+  session_caisse_id: 'session_caisse_id',
+  montant_encaisse_tnd: 'montant_encaisse_tnd',
+  montant_rs_tnd: 'montant_rs_tnd',
+  montant_total_tnd: 'montant_total_tnd',
+  montant_lettre_tnd: 'montant_lettre_tnd',
+  solde_non_lettre_tnd: 'solde_non_lettre_tnd',
+  reference_piece: 'reference_piece',
+  banque_emettrice: 'banque_emettrice',
+  tireur: 'tireur',
+  date_echeance_piece: 'date_echeance_piece',
+  statut: 'statut',
+  alerte_plafond_especes: 'alerte_plafond_especes',
+  encours_libere_tnd: 'encours_libere_tnd',
+  date_encaissement: 'date_encaissement',
+  motif_rejet_id: 'motif_rejet_id',
+  motif_rejet: 'motif_rejet',
+  date_rejet: 'date_rejet',
+  frais_rejet_tnd: 'frais_rejet_tnd',
+  notes: 'notes',
+  montant_lettres_fr: 'montant_lettres_fr',
+  montant_lettres_ar: 'montant_lettres_ar',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.WithholdingTaxScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  reglement_id: 'reglement_id',
+  taux_rs_pct: 'taux_rs_pct',
+  assiette_type: 'assiette_type',
+  montant_assiette_tnd: 'montant_assiette_tnd',
+  montant_rs_tnd: 'montant_rs_tnd',
+  numero_certificat_rs: 'numero_certificat_rs',
+  date_certificat_rs: 'date_certificat_rs',
+  statut_certificat: 'statut_certificat',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.PaymentAllocationScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  reglement_id: 'reglement_id',
+  facture_id: 'facture_id',
+  echeance_id: 'echeance_id',
+  montant_impute_tnd: 'montant_impute_tnd',
+  date_lettrage: 'date_lettrage',
+  statut: 'statut',
+  cancelled_at: 'cancelled_at',
+  cancelled_by: 'cancelled_by',
+  motif_annulation: 'motif_annulation',
+  created_at: 'created_at',
+  created_by: 'created_by'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -993,7 +1105,9 @@ exports.SalesDocumentType = exports.$Enums.SalesDocumentType = {
   ORDER: 'ORDER',
   DELIVERY_NOTE: 'DELIVERY_NOTE',
   INVOICE: 'INVOICE',
-  CREDIT_NOTE: 'CREDIT_NOTE'
+  CREDIT_NOTE: 'CREDIT_NOTE',
+  PAYMENT: 'PAYMENT',
+  REMITTANCE: 'REMITTANCE'
 };
 
 exports.QuoteStatus = exports.$Enums.QuoteStatus = {
@@ -1085,6 +1199,49 @@ exports.DeliveryNoteStatus = exports.$Enums.DeliveryNoteStatus = {
   ANNULE: 'ANNULE'
 };
 
+exports.TreasuryAccountType = exports.$Enums.TreasuryAccountType = {
+  CAISSE: 'CAISSE',
+  BANQUE: 'BANQUE'
+};
+
+exports.TreasuryMovementType = exports.$Enums.TreasuryMovementType = {
+  ENCAISSEMENT: 'ENCAISSEMENT',
+  REMISE_BANQUE: 'REMISE_BANQUE',
+  REJET_IMPAYE: 'REJET_IMPAYE',
+  APPOINT_ENTREE: 'APPOINT_ENTREE',
+  RETRAIT_TRANSFERT: 'RETRAIT_TRANSFERT',
+  ECART_CAISSE: 'ECART_CAISSE'
+};
+
+exports.TreasuryMovementDirection = exports.$Enums.TreasuryMovementDirection = {
+  ENTREE: 'ENTREE',
+  SORTIE: 'SORTIE'
+};
+
+exports.PaymentStatus = exports.$Enums.PaymentStatus = {
+  BROUILLON: 'BROUILLON',
+  EN_PORTEFEUILLE: 'EN_PORTEFEUILLE',
+  REMIS_EN_BANQUE: 'REMIS_EN_BANQUE',
+  ENCAISSE: 'ENCAISSE',
+  IMPAYE: 'IMPAYE',
+  ANNULE: 'ANNULE'
+};
+
+exports.WithholdingTaxBase = exports.$Enums.WithholdingTaxBase = {
+  TTC: 'TTC',
+  HT: 'HT'
+};
+
+exports.WithholdingCertStatus = exports.$Enums.WithholdingCertStatus = {
+  EN_ATTENTE: 'EN_ATTENTE',
+  RECU: 'RECU'
+};
+
+exports.AllocationStatus = exports.$Enums.AllocationStatus = {
+  ACTIF: 'ACTIF',
+  ANNULE: 'ANNULE'
+};
+
 exports.Prisma.ModelName = {
   GeneralParameter: 'GeneralParameter',
   VocabularyType: 'VocabularyType',
@@ -1117,7 +1274,12 @@ exports.Prisma.ModelName = {
   CreditNoteInvoiceLink: 'CreditNoteInvoiceLink',
   DeliveryNote: 'DeliveryNote',
   DeliveryNoteLine: 'DeliveryNoteLine',
-  InvoiceDeliveryNoteLink: 'InvoiceDeliveryNoteLink'
+  InvoiceDeliveryNoteLink: 'InvoiceDeliveryNoteLink',
+  TreasuryAccount: 'TreasuryAccount',
+  TreasuryMovement: 'TreasuryMovement',
+  CustomerPayment: 'CustomerPayment',
+  WithholdingTax: 'WithholdingTax',
+  PaymentAllocation: 'PaymentAllocation'
 };
 
 /**

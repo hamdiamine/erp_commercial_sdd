@@ -34,6 +34,9 @@ import { InvoicesListPage } from "./pages/sales/invoices-list-page.js";
 import { InvoiceWorkspacePage } from "./pages/sales/invoice-workspace-page.js";
 import { CreditNotesListPage } from "./pages/sales/credit-notes-list-page.js";
 import { CreditNoteWorkspacePage } from "./pages/sales/credit-note-workspace-page.js";
+import { TreasuryAccountsPage } from "./pages/treasury/treasury-accounts-page.js";
+import { PaymentsListPage } from "./pages/treasury/payments-list-page.js";
+import { PaymentWorkspacePage } from "./pages/treasury/payment-workspace-page.js";
 import { RolesPage } from "./pages/roles-page.js";
 import { UsersPage } from "./pages/users-page.js";
 import { ThemeProvider } from "./providers/theme-provider.js";
@@ -257,6 +260,42 @@ export function App() {
                   }
                 />
                 <Route
+                  path="treasury/accounts"
+                  element={
+                    <ProtectedRoute anyOf={["treasury:read", "treasury:accounts_manage"]}>
+                      <TreasuryAccountsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="treasury/payments"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]}
+                    >
+                      <PaymentsListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="treasury/payments/new"
+                  element={
+                    <ProtectedRoute permission="payment:create">
+                      <PaymentWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="treasury/payments/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]}
+                    >
+                      <PaymentWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
                   path="sales/credit-notes/:id"
                   element={
                     <ProtectedRoute
@@ -270,6 +309,42 @@ export function App() {
                       ]}
                     >
                       <CreditNoteWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="treasury/accounts"
+                  element={
+                    <ProtectedRoute anyOf={["treasury:read", "treasury:accounts_manage"]}>
+                      <TreasuryAccountsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="treasury/payments"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]}
+                    >
+                      <PaymentsListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="treasury/payments/new"
+                  element={
+                    <ProtectedRoute permission="payment:create">
+                      <PaymentWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="treasury/payments/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]}
+                    >
+                      <PaymentWorkspacePage />
                     </ProtectedRoute>
                   }
                 />

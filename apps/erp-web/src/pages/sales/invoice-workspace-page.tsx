@@ -16,7 +16,8 @@ import {
   Send,
   ShieldAlert,
   Sparkles,
-  Trash2
+  Trash2,
+  Wallet
 } from "lucide-react";
 import { toast } from "sonner";
 import { amountToWordsTnd, calculateDocumentTotals, type FiscalLineInput } from "@repo/fiscal-tn";
@@ -893,6 +894,20 @@ export function InvoiceWorkspacePage() {
                 </Button>
               </Can>
             )}
+
+          {!isNew && invoice && invoice.statut_facture === "VALIDEE" && Number(invoice.reliquat_tnd) > 0 && (
+            <Can permission="payment:create">
+              <Button
+                type="button"
+                size="sm"
+                onClick={() => navigate(`/treasury/payments/new?invoiceId=${invoice.id}`)}
+                className="gap-1.5 bg-emerald-600 text-white hover:bg-emerald-700"
+              >
+                <Wallet className="h-4 w-4" />
+                <span>{t("payments:actions.collect")}</span>
+              </Button>
+            </Can>
+          )}
 
           {!isNew && invoice && invoice.statut_facture === "VALIDEE" && Number(invoice.reliquat_tnd) > 0 && (
             <Can anyOf={["credit_note:create", "sales.credit_notes.write"]}>
