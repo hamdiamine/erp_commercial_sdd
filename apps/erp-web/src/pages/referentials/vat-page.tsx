@@ -35,6 +35,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
 import {
@@ -334,13 +335,16 @@ export function VatPage() {
           <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="vat-code">{t("referentials:vat.fields.code")} *</Label>
+                <Label htmlFor="vat-code" required>
+                  {t("referentials:vat.fields.code")}
+                </Label>
                 <Input
                   id="vat-code"
                   dir="ltr"
                   className="font-mono uppercase tabular-nums"
                   placeholder="TVA-19"
                   disabled={isSubmitting}
+                  aria-required="true"
                   {...form.register("code")}
                 />
                 {form.formState.errors.code && (
@@ -349,13 +353,16 @@ export function VatPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="vat-taux">{t("referentials:vat.fields.taux")} *</Label>
+                <Label htmlFor="vat-taux" required>
+                  {t("referentials:vat.fields.taux")}
+                </Label>
                 <Input
                   id="vat-taux"
                   dir="ltr"
                   className="font-mono tabular-nums"
                   placeholder="19.00"
                   disabled={isSubmitting}
+                  aria-required="true"
                   {...form.register("taux")}
                 />
                 {form.formState.errors.taux && (
@@ -365,11 +372,14 @@ export function VatPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="vat-libelle">{t("referentials:vat.fields.libelle")} *</Label>
+              <Label htmlFor="vat-libelle" required>
+                {t("referentials:vat.fields.libelle")}
+              </Label>
               <Input
                 id="vat-libelle"
                 placeholder="TVA Standard 19 %"
                 disabled={isSubmitting}
+                aria-required="true"
                 {...form.register("libelle")}
               />
               {form.formState.errors.libelle && (
@@ -387,6 +397,8 @@ export function VatPage() {
                 {...form.register("libelle_ar")}
               />
             </div>
+
+            <RequiredFieldsLegend />
 
             <DialogFooter>
               <Button

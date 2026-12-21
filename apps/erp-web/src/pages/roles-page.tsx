@@ -37,6 +37,7 @@ import {
   cn
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../components/page-states.js";
+import { RequiredFieldsLegend } from "../components/required-fields-legend.js";
 import {
   useCreateRoleMutation,
   useDeleteRoleMutation,
@@ -444,10 +445,14 @@ export function RolesPage() {
             noValidate
           >
             <div className="space-y-1.5">
-              <Label htmlFor="role-name">{t("auth:roles.fields.name")}</Label>
+              <Label htmlFor="role-name" required>
+                {t("auth:roles.fields.name")}
+              </Label>
               <Input
                 id="role-name"
                 placeholder={t("auth:roles.fields.namePlaceholder")}
+                aria-required="true"
+                aria-invalid={Boolean(roleForm.formState.errors.name)}
                 {...roleForm.register("name")}
               />
               {roleForm.formState.errors.name?.message && (
@@ -465,6 +470,8 @@ export function RolesPage() {
                 {...roleForm.register("description")}
               />
             </div>
+
+            <RequiredFieldsLegend />
 
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setRoleDialogOpen(false)}>

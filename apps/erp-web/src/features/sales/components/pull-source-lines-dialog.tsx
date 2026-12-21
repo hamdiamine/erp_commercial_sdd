@@ -20,9 +20,11 @@ import {
   DialogHeader,
   DialogTitle,
   Input,
+  RequiredMark,
   Skeleton,
   cn
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 
 export interface PullSourceLine {
   id: string;
@@ -520,7 +522,10 @@ export function PullSourceLinesDialog({
                       <th className="w-9 px-2.5 py-2 text-center" />
                       <th className="px-2.5 py-2 text-start">{t("sales:pull.colArticle")}</th>
                       <th className="px-2.5 py-2 text-end">{t("sales:pull.colRemaining")}</th>
-                      <th className="w-32 px-2.5 py-2 text-end">{t("sales:pull.colQtyToPull")}</th>
+                      <th className="w-32 px-2.5 py-2 text-end">
+                        {t("sales:pull.colQtyToPull")}
+                        <RequiredMark />
+                      </th>
                     </tr>
                   </thead>
                   <tbody className="divide-y divide-border">
@@ -579,6 +584,7 @@ export function PullSourceLinesDialog({
                               max={line.remainingQty}
                               dir="ltr"
                               disabled={!state.checked}
+                              aria-required={state.checked}
                               value={state.qty}
                               onChange={(e) => handleQtyChange(line, e.target.value)}
                               className={cn(
@@ -598,15 +604,16 @@ export function PullSourceLinesDialog({
         </div>
 
         <DialogFooter className="flex flex-col-reverse gap-2 border-t border-border pt-3 sm:flex-row sm:items-center sm:justify-between">
-          <div className="text-xs text-muted-foreground">
+          <div className="space-y-1 text-xs text-muted-foreground">
             {activeSelectedLines.length > 0 && (
-              <span>
+              <div>
                 {t("sales:pull.summaryReady", {
                   lines: activeSelectedLines.length,
                   docs: selectedDocIds.length
                 })}
-              </span>
+              </div>
             )}
+            <RequiredFieldsLegend />
           </div>
           <div className="flex items-center justify-end gap-2">
             <Button

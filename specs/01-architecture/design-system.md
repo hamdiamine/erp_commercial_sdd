@@ -74,7 +74,7 @@ Direction artistique : **Clean Modern SaaS** — neutres Slate froids pour le co
 ## 3. Catalogue de Composants (`packages/ui`)
 
 - **Tableaux de données ERP :** `@tanstack/react-table` + `Table` shadcn — tri multi-colonnes, filtres combinés, pagination côté serveur, états vides illustrés et skeletons de chargement.
-- **Formulaires :** `react-hook-form` + `zod` + `Form` shadcn — validation inline claire et messages d'erreur traduits via le namespace `errors`.
+- **Formulaires :** `react-hook-form` + `zod` + `Form` shadcn — validation inline claire et messages d'erreur traduits via le namespace `errors`. Les composants partagés `<Label required />` et `<FormLabel required />` centralisent le rendu de l'astérisque obligatoire (`<span className="text-destructive ms-1" aria-hidden="true">*</span>`), en coordination avec `aria-required="true"` sur le champ de saisie associé (zéro `*` dans les fichiers de locales).
 - **Feedback & Statuts :**
   - `Sonner` : toasts non bloquants (création, sauvegarde, erreurs réseau).
   - `AlertDialog` : confirmations obligatoires sur actions irréversibles (ex. validation légale définitive d'une facture immuable, émission d'un avoir).
@@ -120,6 +120,27 @@ La sidebar du Back-Office ERP structure les écrans d'administration et de param
   2. **Empty State :** Message clair + CTA primaire contextuel (si autorisé par RBAC).
   3. **Error State :** Message lisible traduit + bouton « Réessayer ».
   4. **Success :** Rendu complet des données.
+
+### 4.2 Standard UI/UX des Champs Obligatoires (`*`) — `apps/erp-web`
+
+Afin de garantir une lisibilité homogène et zéro ambiguïté lors de la saisie métier, tous les écrans de `apps/erp-web` respectent les règles suivantes :
+
+- **Indicateur visuel obligatoire (`*`) — Correspondance `1:1` avec Zod / contrat API :**
+  - Tout champ requis par le contrat API / schéma Zod dans un formulaire, un panneau de détails, un tiroir (`Sheet`), une modale (`Dialog`) ou un workspace plein écran **doit** afficher un astérisque rouge (`*`, classe `text-destructive`) dans son libellé.
+  - Dans les **grilles de saisie tabulaires** (lignes de Devis, Commandes, BL, Factures, Avoirs, Fiches Tarifs, tranches de Modalités de paiement), les en-têtes de colonnes obligatoires doivent également afficher l'astérisque `*` selon le même standard visuel.
+- **Centralisation technique & Accessibilité :**
+  - Interdiction formelle d'inscrire `*` en dur dans les clés de traduction FR/AR (`locales/fr`, `locales/ar`).
+  - L'astérisque est rendu exclusivement par le composant partagé `<Label required />` / `<FormLabel required />` via `<span className="text-destructive ms-1" aria-hidden="true">*</span>`, assurant un espacement logique identique en **LTR (FR)** et **RTL (AR)** ainsi qu'un contraste conforme WCAG AA en **Light / Dark mode**.
+  - Chaque contrôle de saisie requis expose l'attribut `aria-required="true"`.
+- **Champs conditionnellement obligatoires (temps réel) :**
+  - Lorsqu'une règle métier rend un champ obligatoire de manière conditionnelle, la prop `required` (et `aria-required`) doit être évaluée **dynamiquement** afin que l'astérisque `*` apparaisse ou disparaisse immédiatement selon la saisie utilisateur :
+    - `matricule_fiscal` si `type_client !== 'PHYSIQUE'`
+    - `attestation_suspension_num` et `attestation_suspension_date_fin` si `regime_tva === 'SUSPENDED'`
+    - `delai_apres_echeance_j` et `ordre_escalade` pour une relance automatique
+    - `client_id` / `categorie_client_id` selon la portée d'une fiche tarif
+    - `motif` dans les modales de rejet, déblocage ou annulation
+- **Légende discrète obligatoire :**
+  - Les formulaires et modales de saisie affichant au moins un champ requis doivent inclure de manière discrète (`text-xs text-muted-foreground`, astérisque en `text-destructive`) la mention `* Champs obligatoires` en français et `* حقول إلزامية` en arabe.
 
 ---
 

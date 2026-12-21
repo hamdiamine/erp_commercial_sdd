@@ -29,6 +29,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import {
   useOpenPricingPeriodMutation,
@@ -303,20 +304,21 @@ export function PricingPeriodsSheet({
 
                         <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
                           <div className="space-y-1.5">
-                            <Label htmlFor="new-period-date-debut">
+                            <Label htmlFor="new-period-date-debut" required>
                               {t("referentials:pricing.periodsSheet.startDateLabel")}
                             </Label>
                             <Input
                               id="new-period-date-debut"
                               type="date"
                               dir="ltr"
+                              aria-required="true"
                               className="tabular-nums"
                               {...form.register("date_debut")}
                             />
                           </div>
 
                           <div className="space-y-1.5">
-                            <Label htmlFor="new-period-price-ht">
+                            <Label htmlFor="new-period-price-ht" required>
                               {t("referentials:pricing.periodsSheet.priceHtLabel")}
                             </Label>
                             <Input
@@ -325,17 +327,19 @@ export function PricingPeriodsSheet({
                               inputMode="decimal"
                               dir="ltr"
                               placeholder="0.000"
+                              aria-required="true"
                               className="font-mono tabular-nums"
                               {...form.register("prix_unitaire_ht")}
                             />
                           </div>
 
                           <div className="space-y-1.5">
-                            <Label htmlFor="new-period-tva">
+                            <Label htmlFor="new-period-tva" required>
                               {t("referentials:pricing.periodsSheet.vatLabel")}
                             </Label>
                             <select
                               id="new-period-tva"
+                              aria-required="true"
                               className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                               {...form.register("tva_id")}
                             >
@@ -370,6 +374,8 @@ export function PricingPeriodsSheet({
                             </span>
                           </div>
                         )}
+
+                        <RequiredFieldsLegend />
 
                         <div className="flex items-center justify-end gap-2">
                           <Button

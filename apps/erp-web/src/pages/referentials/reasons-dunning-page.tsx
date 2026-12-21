@@ -32,6 +32,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
 import {
@@ -420,7 +421,9 @@ export function ReasonsDunningPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="rd-code">{t("referentials:reasonsDunning.dialog.codeLabel")}</Label>
+                <Label htmlFor="rd-code" required>
+                  {t("referentials:reasonsDunning.dialog.codeLabel")}
+                </Label>
                 <Input
                   id="rd-code"
                   dir="ltr"
@@ -429,15 +432,17 @@ export function ReasonsDunningPage() {
                   onChange={(e) => setFormState((s) => ({ ...s, code: e.target.value }))}
                   placeholder={t("referentials:reasonsDunning.dialog.codePlaceholder")}
                   required
+                  aria-required="true"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="rd-category">
+                <Label htmlFor="rd-category" required>
                   {t("referentials:reasonsDunning.dialog.categoryLabel")}
                 </Label>
                 <select
                   id="rd-category"
+                  aria-required="true"
                   value={formState.categorie_usage}
                   onChange={(e) =>
                     setFormState((s) => ({
@@ -458,7 +463,7 @@ export function ReasonsDunningPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="rd-label-fr">
+                <Label htmlFor="rd-label-fr" required>
                   {t("referentials:reasonsDunning.dialog.labelFrLabel")}
                 </Label>
                 <Input
@@ -467,6 +472,7 @@ export function ReasonsDunningPage() {
                   onChange={(e) => setFormState((s) => ({ ...s, libelle_fr: e.target.value }))}
                   placeholder={t("referentials:reasonsDunning.dialog.labelFrPlaceholder")}
                   required
+                  aria-required="true"
                 />
               </div>
 
@@ -536,9 +542,8 @@ export function ReasonsDunningPage() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="rd-delay">
+                    <Label htmlFor="rd-delay" required={isAutoRecovery}>
                       {t("referentials:reasonsDunning.dialog.delayLabel")}
-                      {isAutoRecovery ? " *" : ""}
                     </Label>
                     <Input
                       id="rd-delay"
@@ -552,13 +557,13 @@ export function ReasonsDunningPage() {
                         setFormState((s) => ({ ...s, delai_apres_echeance_j: e.target.value }))
                       }
                       required={isAutoRecovery}
+                      aria-required={isAutoRecovery}
                     />
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="rd-order">
+                    <Label htmlFor="rd-order" required={isAutoRecovery}>
                       {t("referentials:reasonsDunning.dialog.escalationOrderLabel")}
-                      {isAutoRecovery ? " *" : ""}
                     </Label>
                     <Input
                       id="rd-order"
@@ -572,6 +577,7 @@ export function ReasonsDunningPage() {
                         setFormState((s) => ({ ...s, ordre_escalade: e.target.value }))
                       }
                       required={isAutoRecovery}
+                      aria-required={isAutoRecovery}
                     />
                   </div>
                 </div>
@@ -583,6 +589,8 @@ export function ReasonsDunningPage() {
                 )}
               </div>
             )}
+
+            <RequiredFieldsLegend />
 
             <DialogFooter>
               <Button

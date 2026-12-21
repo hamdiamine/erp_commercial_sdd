@@ -1594,25 +1594,31 @@ export class InvoicesService {
       ? await this.repository.findOrderForInvoicing(ctx.tenantId, singleOrderId)
       : null;
 
-    // Default payment term: client's default payment term when BLs span multiple orders or direct lines
-    const paymentTermId =
+    // Default payment term: explicit > singleOrder/client default > tenant's first active payment term
+    let paymentTermId =
       body.modalitePaiementId ??
       body.modalite_paiement_id ??
       (isSingleOrder
         ? (singleOrder?.modalite_paiement_id ?? customer.modalite_paiement_id)
         : customer.modalite_paiement_id);
 
-    if (!paymentTermId) {
+    let paymentTerm: InvoicePaymentTermRecord | null = null;
+    if (paymentTermId) {
+      paymentTerm = await this.repository.findPaymentTermById(ctx.tenantId, paymentTermId);
+      if (!paymentTerm) {
+        throw new AppError(404, "NOT_FOUND", "Modalité de paiement introuvable");
+      }
+    } else if (this.repository.findDefaultPaymentTerm) {
+      paymentTerm = await this.repository.findDefaultPaymentTerm(ctx.tenantId);
+      paymentTermId = paymentTerm?.id ?? null;
+    }
+
+    if (!paymentTerm || !paymentTermId) {
       throw new AppError(
         400,
         "ERR-FAC-PAYMENT-TERM-REQUIRED",
         "Veuillez spécifier une modalité de paiement pour cette facture"
       );
-    }
-
-    const paymentTerm = await this.repository.findPaymentTermById(ctx.tenantId, paymentTermId);
-    if (!paymentTerm) {
-      throw new AppError(404, "NOT_FOUND", "Modalité de paiement introuvable");
     }
 
     const blLinesById = new Map(allBlLines.map((l) => [l.id, l]));

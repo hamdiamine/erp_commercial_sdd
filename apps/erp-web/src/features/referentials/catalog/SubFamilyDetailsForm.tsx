@@ -25,6 +25,7 @@ import {
   Separator,
   Textarea
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 import type {
   ActiveStatus,
   ArticleFamily,
@@ -219,12 +220,15 @@ export function SubFamilyDetailsForm({
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="sf-code">{t("referentials:catalog.fields.code")} *</Label>
+              <Label htmlFor="sf-code" required>
+                {t("referentials:catalog.fields.code")}
+              </Label>
               <Input
                 id="sf-code"
                 dir="ltr"
                 className="font-mono uppercase tabular-nums"
                 disabled={!canManage || isSubmitting}
+                aria-required="true"
                 {...form.register("code")}
               />
               {form.formState.errors.code && (
@@ -233,10 +237,13 @@ export function SubFamilyDetailsForm({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="sf-famille">{t("referentials:catalog.fields.famille")} *</Label>
+              <Label htmlFor="sf-famille" required>
+                {t("referentials:catalog.fields.famille")}
+              </Label>
               <select
                 id="sf-famille"
                 disabled={!canManage || isSubmitting}
+                aria-required="true"
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 {...form.register("famille_id")}
               >
@@ -282,10 +289,13 @@ export function SubFamilyDetailsForm({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="sf-libelle-fr">{t("referentials:catalog.fields.libelleFr")} *</Label>
+              <Label htmlFor="sf-libelle-fr" required>
+                {t("referentials:catalog.fields.libelleFr")}
+              </Label>
               <Input
                 id="sf-libelle-fr"
                 disabled={!canManage || isSubmitting}
+                aria-required="true"
                 {...form.register("libelle_fr")}
               />
               {form.formState.errors.libelle_fr && (
@@ -313,6 +323,8 @@ export function SubFamilyDetailsForm({
               {...form.register("description")}
             />
           </div>
+
+          <RequiredFieldsLegend />
 
           <Separator />
 

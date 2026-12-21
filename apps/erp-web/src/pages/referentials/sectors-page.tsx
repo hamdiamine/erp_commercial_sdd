@@ -35,6 +35,7 @@ import {
   cn
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
 import {
@@ -492,6 +493,8 @@ export function SectorsPage() {
   };
 
   const isSaving = createMutation.isPending || updateMutation.isPending;
+  const isCodeImmutable =
+    panelMode.kind === "edit" && Boolean(selectedSector?.is_code_immutable);
 
   return (
     <div className="mx-auto max-w-7xl space-y-6">
@@ -672,16 +675,16 @@ export function SectorsPage() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     {/* Code (LTR isolated) */}
                     <div className="space-y-1.5 text-start">
-                      <Label htmlFor="sector-code">{t("referentials:sectors.fields.code")}</Label>
+                      <Label htmlFor="sector-code" required={!isCodeImmutable}>
+                        {t("referentials:sectors.fields.code")}
+                      </Label>
                       <Input
                         id="sector-code"
                         dir="ltr"
                         className="font-mono tabular-nums"
                         placeholder={t("referentials:sectors.fields.codePlaceholder")}
-                        disabled={
-                          !canManage ||
-                          (panelMode.kind === "edit" && Boolean(selectedSector?.is_code_immutable))
-                        }
+                        disabled={!canManage || isCodeImmutable}
+                        aria-required={!isCodeImmutable}
                         aria-invalid={Boolean(form.formState.errors.code)}
                         {...form.register("code")}
                       />
@@ -699,12 +702,13 @@ export function SectorsPage() {
 
                     {/* Dynamic Type d'entité (TYPE_ENTITE) */}
                     <div className="space-y-1.5 text-start">
-                      <Label htmlFor="sector-type-entite">
+                      <Label htmlFor="sector-type-entite" required>
                         {t("referentials:sectors.fields.typeEntite")}
                       </Label>
                       <select
                         id="sector-type-entite"
                         disabled={!canManage || selectableEntityTypes.length === 0}
+                        aria-required="true"
                         aria-invalid={Boolean(form.formState.errors.type_entite_id)}
                         className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:cursor-not-allowed disabled:opacity-50"
                         {...form.register("type_entite_id")}
@@ -734,13 +738,14 @@ export function SectorsPage() {
                   <div className="grid gap-4 sm:grid-cols-2">
                     {/* Libellé FR */}
                     <div className="space-y-1.5 text-start">
-                      <Label htmlFor="sector-libelle-fr">
+                      <Label htmlFor="sector-libelle-fr" required>
                         {t("referentials:sectors.fields.libelleFr")}
                       </Label>
                       <Input
                         id="sector-libelle-fr"
                         placeholder={t("referentials:sectors.fields.libelleFrPlaceholder")}
                         disabled={!canManage}
+                        aria-required="true"
                         aria-invalid={Boolean(form.formState.errors.libelle_fr)}
                         {...form.register("libelle_fr")}
                       />
@@ -823,6 +828,8 @@ export function SectorsPage() {
                       {...form.register("description")}
                     />
                   </div>
+
+                  {canManage && <RequiredFieldsLegend />}
 
                   <Separator />
 

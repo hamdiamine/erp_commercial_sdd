@@ -16,6 +16,7 @@ import {
   Label
 } from "@repo/ui";
 import { LanguageThemeControls } from "../components/language-theme-controls.js";
+import { RequiredFieldsLegend } from "../components/required-fields-legend.js";
 import { useLoginMutation, usePermissions } from "../features/auth/use-permissions.js";
 import { getApiErrorTranslationKey } from "../lib/api-client.js";
 
@@ -96,13 +97,16 @@ export function LoginPage() {
               )}
 
               <div className="space-y-1.5">
-                <Label htmlFor="login-email">{t("auth:login.emailLabel")}</Label>
+                <Label htmlFor="login-email" required>
+                  {t("auth:login.emailLabel")}
+                </Label>
                 <Input
                   id="login-email"
                   type="email"
                   dir="ltr"
                   autoComplete="email"
                   placeholder={t("auth:login.emailPlaceholder")}
+                  aria-required="true"
                   aria-invalid={Boolean(errors.email)}
                   {...register("email")}
                 />
@@ -112,13 +116,16 @@ export function LoginPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="login-password">{t("auth:login.passwordLabel")}</Label>
+                <Label htmlFor="login-password" required>
+                  {t("auth:login.passwordLabel")}
+                </Label>
                 <Input
                   id="login-password"
                   type="password"
                   dir="ltr"
                   autoComplete="current-password"
                   placeholder={t("auth:login.passwordPlaceholder")}
+                  aria-required="true"
                   aria-invalid={Boolean(errors.password)}
                   {...register("password")}
                 />
@@ -140,6 +147,8 @@ export function LoginPage() {
                   {...register("tenant_tax_id")}
                 />
               </div>
+
+              <RequiredFieldsLegend />
 
               <Button type="submit" className="w-full" disabled={loginMutation.isPending}>
                 {loginMutation.isPending ? t("auth:login.submitting") : t("auth:login.submit")}

@@ -33,6 +33,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import {
   useCreatePenaltyFormulaMutation,
@@ -442,11 +443,14 @@ export function PenaltyFormulasPage() {
 
             <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
               <div className="space-y-1.5">
-                <Label htmlFor="pen-code">{t("referentials:penaltyFormulas.fields.code")}</Label>
+                <Label htmlFor="pen-code" required={!editingItem}>
+                  {t("referentials:penaltyFormulas.fields.code")}
+                </Label>
                 <Input
                   id="pen-code"
                   dir="ltr"
                   required
+                  aria-required={!editingItem}
                   disabled={Boolean(editingItem)}
                   value={form.code}
                   onChange={(e) => setForm((prev) => ({ ...prev, code: e.target.value }))}
@@ -455,12 +459,13 @@ export function PenaltyFormulasPage() {
               </div>
 
               <div className="space-y-1.5 md:col-span-2">
-                <Label htmlFor="pen-intitule">
+                <Label htmlFor="pen-intitule" required>
                   {t("referentials:penaltyFormulas.fields.intitule")}
                 </Label>
                 <Input
                   id="pen-intitule"
                   required
+                  aria-required="true"
                   value={form.intitule}
                   onChange={(e) => setForm((prev) => ({ ...prev, intitule: e.target.value }))}
                   placeholder={t("referentials:penaltyFormulas.fields.intitulePlaceholder")}
@@ -470,7 +475,7 @@ export function PenaltyFormulasPage() {
 
             {/* Expression + Clickable Whitelist Badges */}
             <div className="space-y-2">
-              <Label htmlFor="pen-expression">
+              <Label htmlFor="pen-expression" required>
                 {t("referentials:penaltyFormulas.fields.expression")}
               </Label>
               <Input
@@ -478,6 +483,7 @@ export function PenaltyFormulasPage() {
                 id="pen-expression"
                 dir="ltr"
                 required
+                aria-required="true"
                 value={form.expression}
                 onChange={(e) => setForm((prev) => ({ ...prev, expression: e.target.value }))}
                 placeholder={t("referentials:penaltyFormulas.fields.expressionPlaceholder")}
@@ -540,7 +546,7 @@ export function PenaltyFormulasPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="pen-plafond">
+                <Label htmlFor="pen-plafond" required>
                   {t("referentials:penaltyFormulas.fields.plafond")}
                 </Label>
                 <Input
@@ -551,6 +557,7 @@ export function PenaltyFormulasPage() {
                   max="100"
                   dir="ltr"
                   required
+                  aria-required="true"
                   value={form.plafond_pct}
                   onChange={(e) => setForm((prev) => ({ ...prev, plafond_pct: e.target.value }))}
                   className="tabular-nums"
@@ -558,7 +565,7 @@ export function PenaltyFormulasPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="pen-franchise">
+                <Label htmlFor="pen-franchise" required>
                   {t("referentials:penaltyFormulas.fields.franchise")}
                 </Label>
                 <Input
@@ -568,6 +575,7 @@ export function PenaltyFormulasPage() {
                   min="0"
                   dir="ltr"
                   required
+                  aria-required="true"
                   value={form.jours_franchise}
                   onChange={(e) =>
                     setForm((prev) => ({ ...prev, jours_franchise: e.target.value }))
@@ -620,12 +628,13 @@ export function PenaltyFormulasPage() {
 
               <div className="grid grid-cols-1 gap-3 md:grid-cols-3">
                 <div className="space-y-1">
-                  <Label htmlFor="sim-ht" className="text-xs">
+                  <Label htmlFor="sim-ht" className="text-xs" required>
                     {t("referentials:penaltyFormulas.simulator.montantHt")}
                   </Label>
                   <Input
                     id="sim-ht"
                     dir="ltr"
+                    aria-required="true"
                     value={simulator.montant_ht_tnd}
                     onChange={(e) =>
                       setSimulator((prev) => ({ ...prev, montant_ht_tnd: e.target.value }))
@@ -648,7 +657,7 @@ export function PenaltyFormulasPage() {
                   />
                 </div>
                 <div className="space-y-1">
-                  <Label htmlFor="sim-days" className="text-xs">
+                  <Label htmlFor="sim-days" className="text-xs" required>
                     {t("referentials:penaltyFormulas.simulator.nbJoursRetard")}
                   </Label>
                   <Input
@@ -657,6 +666,7 @@ export function PenaltyFormulasPage() {
                     min="0"
                     step="1"
                     dir="ltr"
+                    aria-required="true"
                     value={simulator.nb_jours_retard}
                     onChange={(e) =>
                       setSimulator((prev) => ({ ...prev, nb_jours_retard: e.target.value }))
@@ -697,6 +707,8 @@ export function PenaltyFormulasPage() {
                 </div>
               ) : null}
             </div>
+
+            <RequiredFieldsLegend />
 
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>

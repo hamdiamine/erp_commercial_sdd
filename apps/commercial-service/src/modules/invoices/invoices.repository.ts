@@ -569,6 +569,7 @@ export interface InvoicesRepository {
     tenantId: string,
     paymentTermId: string
   ): Promise<InvoicePaymentTermRecord | null>;
+  findDefaultPaymentTerm?(tenantId: string): Promise<InvoicePaymentTermRecord | null>;
   findPenaltyFormulaById(
     tenantId: string,
     formulaId: string
@@ -1121,6 +1122,26 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
   ): Promise<InvoicePaymentTermRecord | null> {
     const row = await this.db.paymentTerm.findFirst({
       where: { id: paymentTermId, tenant_id: tenantId }
+    });
+    if (!row) return null;
+    return {
+      id: row.id,
+      code: row.code,
+      libelle_fr: row.libelle_fr,
+      libelle_ar: row.libelle_ar,
+      nb_jours: row.nb_jours,
+      fin_de_mois: row.fin_de_mois,
+      nb_echeances: row.nb_echeances,
+      tranches_json: Array.isArray(row.tranches_json)
+        ? (row.tranches_json as unknown as PaymentTranche[])
+        : []
+    };
+  }
+
+  async findDefaultPaymentTerm(tenantId: string): Promise<InvoicePaymentTermRecord | null> {
+    const row = await this.db.paymentTerm.findFirst({
+      where: { tenant_id: tenantId, statut: "ACTIF" },
+      orderBy: { created_at: "asc" }
     });
     if (!row) return null;
     return {

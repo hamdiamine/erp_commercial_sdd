@@ -24,6 +24,7 @@ import {
   Label,
   Separator
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 import type {
   ActiveStatus,
   ArticleFamily,
@@ -179,12 +180,15 @@ export function FamilyDetailsForm({
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="fam-code">{t("referentials:catalog.fields.code")} *</Label>
+              <Label htmlFor="fam-code" required>
+                {t("referentials:catalog.fields.code")}
+              </Label>
               <Input
                 id="fam-code"
                 dir="ltr"
                 className="font-mono uppercase tabular-nums"
                 disabled={!canManage || isSubmitting}
+                aria-required="true"
                 {...form.register("code")}
               />
               {form.formState.errors.code && (
@@ -193,10 +197,13 @@ export function FamilyDetailsForm({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="fam-nature">{t("referentials:catalog.fields.nature")} *</Label>
+              <Label htmlFor="fam-nature" required>
+                {t("referentials:catalog.fields.nature")}
+              </Label>
               <select
                 id="fam-nature"
                 disabled={!canManage || isSubmitting || activeNatures.length === 0}
+                aria-required="true"
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 {...form.register("nature_id")}
               >
@@ -217,10 +224,13 @@ export function FamilyDetailsForm({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="fam-libelle-fr">{t("referentials:catalog.fields.libelleFr")} *</Label>
+              <Label htmlFor="fam-libelle-fr" required>
+                {t("referentials:catalog.fields.libelleFr")}
+              </Label>
               <Input
                 id="fam-libelle-fr"
                 disabled={!canManage || isSubmitting}
+                aria-required="true"
                 {...form.register("libelle_fr")}
               />
               {form.formState.errors.libelle_fr && (
@@ -241,10 +251,13 @@ export function FamilyDetailsForm({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
             <div className="space-y-1.5">
-              <Label htmlFor="fam-tva">{t("referentials:catalog.fields.tauxTvaDefaut")} *</Label>
+              <Label htmlFor="fam-tva" required>
+                {t("referentials:catalog.fields.tauxTvaDefaut")}
+              </Label>
               <select
                 id="fam-tva"
                 disabled={!canManage || isSubmitting || activeVatRates.length === 0}
+                aria-required="true"
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 {...form.register("tva_defaut_id")}
               >
@@ -263,13 +276,16 @@ export function FamilyDetailsForm({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="fam-compte">{t("referentials:catalog.fields.compteProduit")} *</Label>
+              <Label htmlFor="fam-compte" required>
+                {t("referentials:catalog.fields.compteProduit")}
+              </Label>
               <Input
                 id="fam-compte"
                 dir="ltr"
                 className="font-mono tabular-nums"
                 placeholder="706100"
                 disabled={!canManage || isSubmitting}
+                aria-required="true"
                 {...form.register("compte_produit")}
               />
               {form.formState.errors.compte_produit && (
@@ -288,6 +304,8 @@ export function FamilyDetailsForm({
               />
             </div>
           </div>
+
+          <RequiredFieldsLegend />
 
           <Separator />
 

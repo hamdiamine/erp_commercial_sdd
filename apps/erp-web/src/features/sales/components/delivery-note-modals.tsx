@@ -1,6 +1,6 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { Download, Loader2, PackagePlus } from "lucide-react";
+import { Download, Loader2, PackagePlus, Printer } from "lucide-react";
 import {
   Badge,
   Button,
@@ -13,6 +13,7 @@ import {
   DialogTitle,
   Input,
   Label,
+  RequiredMark,
   Sheet,
   SheetContent,
   SheetDescription,
@@ -20,6 +21,7 @@ import {
   SheetTitle,
   Textarea
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 import {
   fetchDeliveryNotePdfBlob,
   useDeliverableOrderLinesQuery
@@ -62,7 +64,7 @@ export function CancelDeliveryNoteDialog({
         </DialogHeader>
 
         <div className="space-y-2 py-2">
-          <Label htmlFor="bl-cancel-reason">
+          <Label htmlFor="bl-cancel-reason" required>
             {t("sales:deliveryNotes.modals.cancelReasonLabel")}
           </Label>
           <Textarea
@@ -70,12 +72,15 @@ export function CancelDeliveryNoteDialog({
             value={motif}
             onChange={(e) => setMotif(e.target.value)}
             placeholder={t("sales:deliveryNotes.modals.cancelReasonPlaceholder")}
+            aria-required="true"
             rows={4}
           />
           <p className="text-xs text-muted-foreground" dir="ltr">
             {trimmed.length} / 10 min
           </p>
         </div>
+
+        <RequiredFieldsLegend />
 
         <DialogFooter className="gap-2">
           <Button
@@ -120,6 +125,7 @@ export function DeliveryNotePdfPreviewSheet({
   const [pdfUrl, setPdfUrl] = React.useState<string | null>(null);
   const [loading, setLoading] = React.useState(false);
   const [error, setError] = React.useState(false);
+  const iframeRef = React.useRef<HTMLIFrameElement | null>(null);
 
   React.useEffect(() => {
     setValued(initialValued);
@@ -156,6 +162,11 @@ export function DeliveryNotePdfPreviewSheet({
       }
     };
   }, [open, deliveryNoteId, lang, valued]);
+
+  const handlePrint = () => {
+    iframeRef.current?.contentWindow?.focus();
+    iframeRef.current?.contentWindow?.print();
+  };
 
   const handleDownload = () => {
     if (!pdfUrl) return;
@@ -211,6 +222,17 @@ export function DeliveryNotePdfPreviewSheet({
                 type="button"
                 size="sm"
                 variant="outline"
+                onClick={handlePrint}
+                disabled={!pdfUrl || loading}
+              >
+                <Printer className="me-1.5 h-4 w-4" />
+                {t("sales:invoices.modals.pdf.print")}
+              </Button>
+
+              <Button
+                type="button"
+                size="sm"
+                variant="outline"
                 onClick={handleDownload}
                 disabled={!pdfUrl || loading}
               >
@@ -233,6 +255,7 @@ export function DeliveryNotePdfPreviewSheet({
             </div>
           ) : (
             <iframe
+              ref={iframeRef}
               title={numeroBl}
               src={pdfUrl}
               className="h-full w-full border-0"
@@ -451,6 +474,7 @@ export function ImportOrderLinesDialog({
                         </th>
                         <th className="px-3 py-1.5 text-end font-medium">
                           {t("sales:deliveryNotes.modals.importQtyToDeliver")}
+                          <RequiredMark />
                         </th>
                       </tr>
                     </thead>
@@ -499,6 +523,7 @@ export function ImportOrderLinesDialog({
                                 type="text"
                                 dir="ltr"
                                 disabled={!checked}
+                                aria-required={checked}
                                 value={qtyVal}
                                 onChange={(e) =>
                                   setQtyMap((prev) => ({
@@ -521,6 +546,8 @@ export function ImportOrderLinesDialog({
             })
           )}
         </div>
+
+        <RequiredFieldsLegend />
 
         <DialogFooter className="gap-2">
           <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

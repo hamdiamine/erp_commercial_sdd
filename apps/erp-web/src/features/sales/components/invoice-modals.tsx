@@ -12,12 +12,14 @@ import {
   DialogTitle,
   Input,
   Label,
+  RequiredMark,
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
   SheetTitle
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 import { apiRequestBlob } from "../../../lib/api-client.js";
 import type { CreateInvoiceFromOrderPayload, SalesOrderDto } from "../types.js";
 
@@ -186,12 +188,13 @@ export function CancelInvoiceValidationDialog({
         </DialogHeader>
 
         <div className="space-y-2 py-2">
-          <Label htmlFor="cancel-validation-motif">
-            {t("sales:invoices.modals.cancelValidation.motifLabel")} *
+          <Label htmlFor="cancel-validation-motif" required>
+            {t("sales:invoices.modals.cancelValidation.motifLabel")}
           </Label>
           <textarea
             id="cancel-validation-motif"
             rows={3}
+            aria-required="true"
             value={motif}
             onChange={(e) => setMotif(e.target.value)}
             placeholder={t("sales:invoices.modals.cancelValidation.motifPlaceholder")}
@@ -201,6 +204,8 @@ export function CancelInvoiceValidationDialog({
             {t("sales:invoices.modals.cancelValidation.minLengthHint")}
           </p>
         </div>
+
+        <RequiredFieldsLegend />
 
         <DialogFooter className="gap-2">
           <Button
@@ -549,6 +554,7 @@ export function CreateInvoiceFromOrderDialog({
                       </th>
                       <th className="px-3 py-2 text-end font-medium">
                         {t("sales:invoices.modals.fromOrder.invoiceQty")}
+                        <RequiredMark />
                       </th>
                     </tr>
                   </thead>
@@ -573,6 +579,7 @@ export function CreateInvoiceFromOrderDialog({
                             <Input
                               type="text"
                               dir="ltr"
+                              aria-required="true"
                               value={val}
                               onChange={(e) =>
                                 setQtyMap((prev) => ({ ...prev, [line.id]: e.target.value }))
@@ -597,6 +604,8 @@ export function CreateInvoiceFromOrderDialog({
             </>
           )}
         </div>
+
+        {mode === "ORDER_REMAINING" && <RequiredFieldsLegend />}
 
         <DialogFooter className="gap-2">
           <Button

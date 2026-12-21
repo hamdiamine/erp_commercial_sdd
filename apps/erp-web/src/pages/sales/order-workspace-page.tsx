@@ -37,12 +37,14 @@ import {
   CardTitle,
   Input,
   Label,
+  RequiredMark,
   Separator,
   Skeleton,
   Textarea,
   cn
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
@@ -922,12 +924,15 @@ export function OrderWorkspacePage() {
         )}
       </div>
 
+      {isEditable && <RequiredFieldsLegend />}
+
       {/* Compact 2-Column Header */}
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-semibold">
               {t("sales:quotes.header.clientSection")}
+              {isEditable && <RequiredMark />}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -986,7 +991,7 @@ export function OrderWorkspacePage() {
           <CardContent className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="order-date" className="text-xs">
+                <Label htmlFor="order-date" required={isEditable} className="text-xs">
                   {t("sales:orders.header.dateCommande")}
                 </Label>
                 <Input
@@ -994,6 +999,7 @@ export function OrderWorkspacePage() {
                   type="date"
                   value={dateCommande}
                   disabled={!isNew}
+                  aria-required="true"
                   onChange={(e) => setDateCommande(e.target.value)}
                   dir="ltr"
                   className="h-9 tabular-nums"
@@ -1001,7 +1007,7 @@ export function OrderWorkspacePage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="order-delivery-date" className="text-xs">
+                <Label htmlFor="order-delivery-date" required={isEditable} className="text-xs">
                   {t("sales:orders.header.deliveryDate")}
                 </Label>
                 <Input
@@ -1010,6 +1016,7 @@ export function OrderWorkspacePage() {
                   value={dateLivraison}
                   min={dateCommande}
                   disabled={!isEditable}
+                  aria-required="true"
                   onChange={(e) => setDateLivraison(e.target.value)}
                   dir="ltr"
                   className="h-9 tabular-nums"
@@ -1019,13 +1026,14 @@ export function OrderWorkspacePage() {
 
             <div className="grid gap-3 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="order-payment-term" className="text-xs">
+                <Label htmlFor="order-payment-term" required={isEditable} className="text-xs">
                   {t("sales:quotes.header.paymentTerm")}
                 </Label>
                 <select
                   id="order-payment-term"
                   value={modalitePaiementId}
                   disabled={!isEditable}
+                  aria-required="true"
                   onChange={(e) => setModalitePaiementId(e.target.value)}
                   className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground disabled:opacity-60"
                 >
@@ -1111,8 +1119,12 @@ export function OrderWorkspacePage() {
                   <th className="w-10 px-3 py-2 text-start">#</th>
                   <th className="min-w-[240px] px-3 py-2 text-start">
                     {t("sales:quotes.lines.article")}
+                    {isEditable && <RequiredMark />}
                   </th>
-                  <th className="w-24 px-2 py-2 text-end">{t("sales:orders.lines.qtyOrdered")}</th>
+                  <th className="w-24 px-2 py-2 text-end">
+                    {t("sales:orders.lines.qtyOrdered")}
+                    {isEditable && <RequiredMark />}
+                  </th>
                   {!isNew && (
                     <>
                       <th className="w-20 px-2 py-2 text-end">
@@ -1170,6 +1182,7 @@ export function OrderWorkspacePage() {
                         <Input
                           value={line.qte_commandee}
                           disabled={!isEditable}
+                          aria-required="true"
                           dir="ltr"
                           onChange={(e) =>
                             setLines((prev) =>

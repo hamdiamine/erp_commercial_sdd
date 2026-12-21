@@ -34,6 +34,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../components/page-states.js";
+import { RequiredFieldsLegend } from "../components/required-fields-legend.js";
 import { Can } from "../features/auth/can.js";
 import { useRolesQuery } from "../features/roles/hooks.js";
 import {
@@ -379,8 +380,15 @@ export function UsersPage() {
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="create-first-name">{t("auth:users.fields.firstName")}</Label>
-                  <Input id="create-first-name" {...createForm.register("first_name")} />
+                  <Label htmlFor="create-first-name" required>
+                    {t("auth:users.fields.firstName")}
+                  </Label>
+                  <Input
+                    id="create-first-name"
+                    aria-required="true"
+                    aria-invalid={Boolean(createForm.formState.errors.first_name)}
+                    {...createForm.register("first_name")}
+                  />
                   {createForm.formState.errors.first_name?.message && (
                     <p className="text-xs text-destructive">
                       {t(createForm.formState.errors.first_name.message)}
@@ -388,8 +396,15 @@ export function UsersPage() {
                   )}
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="create-last-name">{t("auth:users.fields.lastName")}</Label>
-                  <Input id="create-last-name" {...createForm.register("last_name")} />
+                  <Label htmlFor="create-last-name" required>
+                    {t("auth:users.fields.lastName")}
+                  </Label>
+                  <Input
+                    id="create-last-name"
+                    aria-required="true"
+                    aria-invalid={Boolean(createForm.formState.errors.last_name)}
+                    {...createForm.register("last_name")}
+                  />
                   {createForm.formState.errors.last_name?.message && (
                     <p className="text-xs text-destructive">
                       {t(createForm.formState.errors.last_name.message)}
@@ -399,8 +414,17 @@ export function UsersPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="create-email">{t("auth:users.fields.email")}</Label>
-                <Input id="create-email" type="email" dir="ltr" {...createForm.register("email")} />
+                <Label htmlFor="create-email" required>
+                  {t("auth:users.fields.email")}
+                </Label>
+                <Input
+                  id="create-email"
+                  type="email"
+                  dir="ltr"
+                  aria-required="true"
+                  aria-invalid={Boolean(createForm.formState.errors.email)}
+                  {...createForm.register("email")}
+                />
                 {createForm.formState.errors.email?.message && (
                   <p className="text-xs text-destructive">
                     {t(createForm.formState.errors.email.message)}
@@ -409,11 +433,15 @@ export function UsersPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="create-password">{t("auth:users.fields.password")}</Label>
+                <Label htmlFor="create-password" required>
+                  {t("auth:users.fields.password")}
+                </Label>
                 <Input
                   id="create-password"
                   type="password"
                   dir="ltr"
+                  aria-required="true"
+                  aria-invalid={Boolean(createForm.formState.errors.password)}
                   {...createForm.register("password")}
                 />
                 {createForm.formState.errors.password?.message && (
@@ -424,12 +452,16 @@ export function UsersPage() {
               </div>
 
               <div className="space-y-2">
-                <Label>{t("auth:users.fields.roles")}</Label>
+                <Label required>{t("auth:users.fields.roles")}</Label>
                 <Controller
                   control={createForm.control}
                   name="role_ids"
                   render={({ field }) => (
-                    <div className="space-y-2 rounded-md border border-border p-3">
+                    <div
+                      role="group"
+                      aria-required="true"
+                      className="space-y-2 rounded-md border border-border p-3"
+                    >
                       {(rolesQuery.data ?? []).map((role) => {
                         const checked = field.value.includes(role.id);
                         return (
@@ -466,6 +498,8 @@ export function UsersPage() {
                 )}
               </div>
 
+              <RequiredFieldsLegend />
+
               <div className="flex justify-end gap-2 pt-2">
                 <Button type="button" variant="outline" onClick={() => setSheetOpen(false)}>
                   {t("common:actions.cancel")}
@@ -485,12 +519,36 @@ export function UsersPage() {
             >
               <div className="grid gap-4 sm:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="edit-first-name">{t("auth:users.fields.firstName")}</Label>
-                  <Input id="edit-first-name" {...editForm.register("first_name")} />
+                  <Label htmlFor="edit-first-name" required>
+                    {t("auth:users.fields.firstName")}
+                  </Label>
+                  <Input
+                    id="edit-first-name"
+                    aria-required="true"
+                    aria-invalid={Boolean(editForm.formState.errors.first_name)}
+                    {...editForm.register("first_name")}
+                  />
+                  {editForm.formState.errors.first_name?.message && (
+                    <p className="text-xs text-destructive">
+                      {t(editForm.formState.errors.first_name.message)}
+                    </p>
+                  )}
                 </div>
                 <div className="space-y-1.5">
-                  <Label htmlFor="edit-last-name">{t("auth:users.fields.lastName")}</Label>
-                  <Input id="edit-last-name" {...editForm.register("last_name")} />
+                  <Label htmlFor="edit-last-name" required>
+                    {t("auth:users.fields.lastName")}
+                  </Label>
+                  <Input
+                    id="edit-last-name"
+                    aria-required="true"
+                    aria-invalid={Boolean(editForm.formState.errors.last_name)}
+                    {...editForm.register("last_name")}
+                  />
+                  {editForm.formState.errors.last_name?.message && (
+                    <p className="text-xs text-destructive">
+                      {t(editForm.formState.errors.last_name.message)}
+                    </p>
+                  )}
                 </div>
               </div>
 
@@ -512,12 +570,16 @@ export function UsersPage() {
               </div>
 
               <div className="space-y-2">
-                <Label>{t("auth:users.fields.roles")}</Label>
+                <Label required>{t("auth:users.fields.roles")}</Label>
                 <Controller
                   control={editForm.control}
                   name="role_ids"
                   render={({ field }) => (
-                    <div className="space-y-2 rounded-md border border-border p-3">
+                    <div
+                      role="group"
+                      aria-required="true"
+                      className="space-y-2 rounded-md border border-border p-3"
+                    >
                       {(rolesQuery.data ?? []).map((role) => {
                         const checked = field.value.includes(role.id);
                         return (
@@ -553,6 +615,8 @@ export function UsersPage() {
                   </p>
                 )}
               </div>
+
+              <RequiredFieldsLegend />
 
               <div className="flex justify-end gap-2 pt-2">
                 <Button type="button" variant="outline" onClick={() => setSheetOpen(false)}>

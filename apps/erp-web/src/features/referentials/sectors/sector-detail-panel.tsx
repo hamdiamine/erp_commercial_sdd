@@ -24,6 +24,7 @@ import {
   Separator,
   Textarea
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 import { apiRequest } from "../../../lib/api-client.js";
 import type { PaginatedUsersResponse } from "../../../lib/types.js";
 import { usePermissions } from "../../auth/use-permissions.js";
@@ -243,8 +244,8 @@ export function SectorDetailPanel({
           {/* Code & Type */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="sector-code" className="flex items-center gap-1.5">
-                <span>{t("referentials:sectors.fields.code")} *</span>
+              <Label htmlFor="sector-code" className="flex items-center gap-1.5" required>
+                <span>{t("referentials:sectors.fields.code")}</span>
                 {isCodeLocked && <Lock className="h-3.5 w-3.5 text-muted-foreground" />}
               </Label>
               <Input
@@ -254,6 +255,7 @@ export function SectorDetailPanel({
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder={t("referentials:sectors.fields.codePlaceholder")}
+                aria-required="true"
                 required
                 minLength={2}
                 maxLength={20}
@@ -267,14 +269,15 @@ export function SectorDetailPanel({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="sector-type">
-                {t("referentials:sectors.fields.typeEntite")} *
+              <Label htmlFor="sector-type" required>
+                {t("referentials:sectors.fields.typeEntite")}
               </Label>
               <select
                 id="sector-type"
                 value={typeEntite}
                 onChange={(e) => setTypeEntite(e.target.value as SectorEntityType)}
                 disabled={isReadOnly}
+                aria-required="true"
                 required
                 className={selectClassName}
               >
@@ -290,8 +293,8 @@ export function SectorDetailPanel({
           {/* Libellé FR & Libellé AR */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="sector-libelle-fr">
-                {t("referentials:sectors.fields.libelleFr")} *
+              <Label htmlFor="sector-libelle-fr" required>
+                {t("referentials:sectors.fields.libelleFr")}
               </Label>
               <Input
                 id="sector-libelle-fr"
@@ -299,6 +302,7 @@ export function SectorDetailPanel({
                 value={libelleFr}
                 onChange={(e) => setLibelleFr(e.target.value)}
                 placeholder={t("referentials:sectors.fields.libelleFrPlaceholder")}
+                aria-required="true"
                 required
                 minLength={3}
                 maxLength={120}
@@ -325,14 +329,15 @@ export function SectorDetailPanel({
           {/* Gouvernorat & Parent */}
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="sector-gouvernorat">
-                {t("referentials:sectors.fields.gouvernorat")} *
+              <Label htmlFor="sector-gouvernorat" required>
+                {t("referentials:sectors.fields.gouvernorat")}
               </Label>
               <select
                 id="sector-gouvernorat"
                 value={gouvernorat}
                 onChange={(e) => setGouvernorat(e.target.value)}
                 disabled={isReadOnly}
+                aria-required="true"
                 required
                 className={selectClassName}
               >
@@ -413,6 +418,8 @@ export function SectorDetailPanel({
               disabled={isReadOnly}
             />
           </div>
+
+          <RequiredFieldsLegend />
         </CardContent>
 
         <Separator />

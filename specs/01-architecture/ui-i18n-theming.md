@@ -22,6 +22,7 @@
   - `fiscal` : TVA, FODEC, Timbre fiscal, suspension TVA, libellés légaux.
   - `errors` : messages d'erreur API et validations Zod.
 - **Synchronisation DOM :** Tout changement de langue met à jour dynamiquement les attributs racine `<html lang="fr|ar" dir="ltr|rtl">` et charge la police associée (`Inter` / `IBM Plex Sans Arabic`).
+- **Hygiène i18n — Zéro `*` dans les locales :** Interdiction formelle d'inclure l'astérisque `*` en dur dans les fichiers de traduction (`locales/fr`, `locales/ar`) pour les libellés de champs ou d'en-têtes de colonnes. L'indicateur obligatoire est injecté exclusivement par `<Label required />` / `<FormLabel required />`. Le namespace `common` fournit la clé dédiée pour la légende discrète des formulaires (`Champs obligatoires` / `حقول إلزامية`, préfixée visuellement par `*` en `text-destructive`).
 
 ### Storefront E-Commerce (`apps/storefront` — Next.js App Router SSR — V4)
 - **Bibliothèque :** `next-intl`.
@@ -54,4 +55,5 @@
 - Mise en page construite exclusivement avec les propriétés logiques Tailwind (`ms-*`, `me-*`, `ps-*`, `pe-*`, `start-*`, `end-*`, `text-start`, `text-end`, `rounded-s-*`, `rounded-e-*`).
 - **Miroir directionnel :** Toute icône porteuse de sens spatial (flèches de navigation, chevrons d'ouverture/fermeture d'accordéons de sidebar, icône retour, icône déconnexion/ouverture latérale) applique `rtl:rotate-180` (ou une rotation cohérente entre l'état replié et déplié).
 - **Indentation hiérarchique (Sidebar / TreeView) :** Les sous-éléments des menus accordéons (**Sécurité**, **Paramétrage**) et des arborescences utilisent exclusivement des marges/bordures logiques (`ms-*`, `ps-*`, `border-s`) et un alignement `text-start` afin de s'inverser proprement en mode arabe (`dir="rtl"`).
+- **Indicateur de champ obligatoire (`*`) en LTR / RTL & Dark / Light :** L'astérisque rendu par `<Label required />` / `<FormLabel required />` utilise exclusivement la marge logique `ms-1` et le token sémantique `text-destructive` (`<span className="text-destructive ms-1" aria-hidden="true">*</span>`), garantissant son positionnement naturel après le libellé en français (à droite) comme en arabe (à gauche) ainsi qu'un contraste WCAG AA dans les deux thèmes.
 - Les composants Radix (`Sheet`, `DropdownMenu`, `Popover`, `Select`) reçoivent la direction active via `<DirectionProvider dir={dir}>` afin d'inverser automatiquement les animations et alignements.

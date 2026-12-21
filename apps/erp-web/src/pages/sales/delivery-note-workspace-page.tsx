@@ -33,6 +33,7 @@ import {
   CardTitle,
   Input,
   Label,
+  RequiredMark,
   Separator,
   Skeleton,
   Switch,
@@ -40,6 +41,7 @@ import {
   cn
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
@@ -762,6 +764,8 @@ export function DeliveryNoteWorkspacePage() {
         </div>
       </div>
 
+      {!isReadOnly && <RequiredFieldsLegend />}
+
       {/* Mode Switch + Header Card */}
       <Card>
         <CardContent className="space-y-5 p-5">
@@ -808,7 +812,7 @@ export function DeliveryNoteWorkspacePage() {
 
           <div className="grid gap-4 md:grid-cols-2">
             <div className="space-y-1.5">
-              <Label>{t("sales:deliveryNotes.workspace.client")}</Label>
+              <Label required={!isReadOnly}>{t("sales:deliveryNotes.workspace.client")}</Label>
               <CustomerCombobox
                 customers={customers}
                 value={clientId}
@@ -823,12 +827,15 @@ export function DeliveryNoteWorkspacePage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="bl-date">{t("sales:deliveryNotes.workspace.dateLivraison")}</Label>
+              <Label htmlFor="bl-date" required={!isReadOnly}>
+                {t("sales:deliveryNotes.workspace.dateLivraison")}
+              </Label>
               <Input
                 id="bl-date"
                 type="date"
                 dir="ltr"
                 disabled={isReadOnly}
+                aria-required="true"
                 value={dateLivraison}
                 onChange={(e) => setDateLivraison(e.target.value)}
               />
@@ -970,8 +977,14 @@ export function DeliveryNoteWorkspacePage() {
             <table className="w-full text-sm">
               <thead className="border-y border-border bg-muted/40 text-xs text-muted-foreground">
                 <tr>
-                  <th className="px-3 py-2 text-start">{t("sales:deliveryNotes.workspace.article")}</th>
-                  <th className="w-28 px-2 py-2 text-end">{t("sales:deliveryNotes.workspace.qteLivree")}</th>
+                  <th className="px-3 py-2 text-start">
+                    {t("sales:deliveryNotes.workspace.article")}
+                    {!isReadOnly && <RequiredMark />}
+                  </th>
+                  <th className="w-28 px-2 py-2 text-end">
+                    {t("sales:deliveryNotes.workspace.qteLivree")}
+                    {!isReadOnly && <RequiredMark />}
+                  </th>
                   <th className="w-24 px-2 py-2 text-end">{t("sales:deliveryNotes.workspace.qteFacturee")}</th>
                   {!isPv && (
                     <th className="w-40 px-2 py-2 text-start">
@@ -1030,6 +1043,7 @@ export function DeliveryNoteWorkspacePage() {
                           type="text"
                           dir="ltr"
                           disabled={isReadOnly}
+                          aria-required="true"
                           value={line.qte_livree}
                           onChange={(e) =>
                             setLines((prev) =>

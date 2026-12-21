@@ -28,6 +28,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomerCategoriesQuery } from "../../features/referentials/customer-categories-hooks.js";
@@ -511,11 +512,12 @@ export function PricingPage() {
 
             {/* Article */}
             <div className="space-y-1.5">
-              <Label htmlFor="create-pricing-article">
+              <Label htmlFor="create-pricing-article" required>
                 {t("referentials:pricing.createDialog.articleLabel")}
               </Label>
               <select
                 id="create-pricing-article"
+                aria-required="true"
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 {...form.register("article_id")}
               >
@@ -580,11 +582,12 @@ export function PricingPage() {
 
             {/* VAT (pre-filled from article family's default VAT) */}
             <div className="space-y-1.5">
-              <Label htmlFor="create-pricing-vat">
+              <Label htmlFor="create-pricing-vat" required>
                 {t("referentials:pricing.createDialog.vatLabel")}
               </Label>
               <select
                 id="create-pricing-vat"
+                aria-required="true"
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                 {...form.register("tva_id")}
               >
@@ -600,7 +603,7 @@ export function PricingPage() {
             {/* Price HT (TND 3 decimals LTR) & Date Début */}
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="create-pricing-price">
+                <Label htmlFor="create-pricing-price" required>
                   {t("referentials:pricing.createDialog.priceHtLabel")}
                 </Label>
                 <Input
@@ -609,24 +612,28 @@ export function PricingPage() {
                   inputMode="decimal"
                   dir="ltr"
                   placeholder="0.000"
+                  aria-required="true"
                   className="font-mono tabular-nums"
                   {...form.register("prix_unitaire_ht")}
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="create-pricing-date">
+                <Label htmlFor="create-pricing-date" required>
                   {t("referentials:pricing.createDialog.startDateLabel")}
                 </Label>
                 <Input
                   id="create-pricing-date"
                   type="date"
                   dir="ltr"
+                  aria-required="true"
                   className="tabular-nums"
                   {...form.register("date_debut")}
                 />
               </div>
             </div>
+
+            <RequiredFieldsLegend />
 
             <DialogFooter className="gap-2 sm:gap-0">
               <Button type="button" variant="outline" onClick={() => setCreateOpen(false)}>

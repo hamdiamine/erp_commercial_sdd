@@ -18,6 +18,7 @@ import {
   SheetTitle,
   Textarea
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 import { apiRequestBlob, getApiErrorTranslationKey } from "../../../lib/api-client.js";
 import { useReasonsDunningQuery } from "../../referentials/reasons-dunning-hooks.js";
 import {
@@ -102,7 +103,7 @@ export function OrderUnblockDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="order-unblock-reason">
+            <Label htmlFor="order-unblock-reason" required>
               {t("sales:orders.modals.unblockReasonLabel")}
             </Label>
             <Textarea
@@ -112,10 +113,13 @@ export function OrderUnblockDialog({
               placeholder={t("sales:orders.modals.unblockReasonPlaceholder")}
               rows={3}
               required
+              aria-required="true"
               minLength={10}
               maxLength={1000}
             />
           </div>
+
+          <RequiredFieldsLegend />
 
           <DialogFooter className="gap-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
@@ -203,7 +207,9 @@ export function OrderCloseDialog({
           </div>
 
           <div className="space-y-2">
-            <Label htmlFor="order-close-reason">{t("sales:orders.modals.reasonLabel")}</Label>
+            <Label htmlFor="order-close-reason" required>
+              {t("sales:orders.modals.reasonLabel")}
+            </Label>
             {reasons.length === 0 ? (
               <p className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
                 {t("sales:orders.modals.noReasons")}
@@ -214,6 +220,7 @@ export function OrderCloseDialog({
                 value={motifId}
                 onChange={(e) => setMotifId(e.target.value)}
                 required
+                aria-required="true"
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground"
               >
                 <option value="">{t("sales:orders.modals.reasonPlaceholder")}</option>
@@ -236,6 +243,8 @@ export function OrderCloseDialog({
               rows={3}
             />
           </div>
+
+          <RequiredFieldsLegend />
 
           <DialogFooter className="gap-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>
@@ -315,7 +324,9 @@ export function OrderCancelRequestDialog({
           </DialogHeader>
 
           <div className="space-y-2">
-            <Label htmlFor="order-cancel-reason">{t("sales:orders.modals.reasonLabel")}</Label>
+            <Label htmlFor="order-cancel-reason" required>
+              {t("sales:orders.modals.reasonLabel")}
+            </Label>
             {reasons.length === 0 ? (
               <p className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
                 {t("sales:orders.modals.noReasons")}
@@ -326,6 +337,7 @@ export function OrderCancelRequestDialog({
                 value={motifId}
                 onChange={(e) => setMotifId(e.target.value)}
                 required
+                aria-required="true"
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground"
               >
                 <option value="">{t("sales:orders.modals.reasonPlaceholder")}</option>
@@ -348,6 +360,8 @@ export function OrderCancelRequestDialog({
               rows={3}
             />
           </div>
+
+          <RequiredFieldsLegend />
 
           <DialogFooter className="gap-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

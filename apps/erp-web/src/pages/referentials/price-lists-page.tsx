@@ -25,6 +25,7 @@ import {
   DialogTitle,
   Input,
   Label,
+  RequiredMark,
   Skeleton,
   Table,
   TableBody,
@@ -34,6 +35,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomerCategoriesQuery } from "../../features/referentials/customer-categories-hooks.js";
@@ -619,11 +621,14 @@ export function PriceListsPage() {
 
               <div className="grid grid-cols-1 gap-4 md:grid-cols-3">
                 <div className="space-y-1.5">
-                  <Label htmlFor="pl-code">{t("referentials:priceLists.fields.code")}</Label>
+                  <Label htmlFor="pl-code" required={!editingItem}>
+                    {t("referentials:priceLists.fields.code")}
+                  </Label>
                   <Input
                     id="pl-code"
                     dir="ltr"
                     required
+                    aria-required={!editingItem}
                     disabled={Boolean(editingItem)}
                     value={form.code}
                     onChange={(e) => setForm((prev) => ({ ...prev, code: e.target.value }))}
@@ -632,10 +637,13 @@ export function PriceListsPage() {
                 </div>
 
                 <div className="space-y-1.5 md:col-span-2">
-                  <Label htmlFor="pl-intitule">{t("referentials:priceLists.fields.intitule")}</Label>
+                  <Label htmlFor="pl-intitule" required>
+                    {t("referentials:priceLists.fields.intitule")}
+                  </Label>
                   <Input
                     id="pl-intitule"
                     required
+                    aria-required="true"
                     value={form.intitule}
                     onChange={(e) => setForm((prev) => ({ ...prev, intitule: e.target.value }))}
                     placeholder={t("referentials:priceLists.fields.intitulePlaceholder")}
@@ -643,9 +651,12 @@ export function PriceListsPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="pl-portee">{t("referentials:priceLists.fields.portee")}</Label>
+                  <Label htmlFor="pl-portee" required>
+                    {t("referentials:priceLists.fields.portee")}
+                  </Label>
                   <select
                     id="pl-portee"
+                    aria-required="true"
                     value={form.portee}
                     onChange={(e) => handleScopeChange(e.target.value as PriceListScope)}
                     className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground"
@@ -660,12 +671,13 @@ export function PriceListsPage() {
 
                 {form.portee === "CATEGORIE_CLIENT" ? (
                   <div className="space-y-1.5 md:col-span-2">
-                    <Label htmlFor="pl-category">
+                    <Label htmlFor="pl-category" required>
                       {t("referentials:priceLists.fields.category")}
                     </Label>
                     <select
                       id="pl-category"
                       required
+                      aria-required="true"
                       value={form.categorie_client_id}
                       onChange={(e) =>
                         setForm((prev) => ({ ...prev, categorie_client_id: e.target.value }))
@@ -686,10 +698,13 @@ export function PriceListsPage() {
 
                 {form.portee === "CLIENT" || form.portee === "CONTRAT" ? (
                   <div className="space-y-1.5 md:col-span-2">
-                    <Label htmlFor="pl-client">{t("referentials:priceLists.fields.client")}</Label>
+                    <Label htmlFor="pl-client" required>
+                      {t("referentials:priceLists.fields.client")}
+                    </Label>
                     <select
                       id="pl-client"
                       required
+                      aria-required="true"
                       value={form.client_id}
                       onChange={(e) => setForm((prev) => ({ ...prev, client_id: e.target.value }))}
                       className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground"
@@ -712,7 +727,7 @@ export function PriceListsPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="pl-date-debut">
+                  <Label htmlFor="pl-date-debut" required>
                     {t("referentials:priceLists.fields.dateDebut")}
                   </Label>
                   <Input
@@ -720,18 +735,22 @@ export function PriceListsPage() {
                     type="date"
                     dir="ltr"
                     required
+                    aria-required="true"
                     value={form.date_debut}
                     onChange={(e) => setForm((prev) => ({ ...prev, date_debut: e.target.value }))}
                   />
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="pl-date-fin">{t("referentials:priceLists.fields.dateFin")}</Label>
+                  <Label htmlFor="pl-date-fin" required>
+                    {t("referentials:priceLists.fields.dateFin")}
+                  </Label>
                   <Input
                     id="pl-date-fin"
                     type="date"
                     dir="ltr"
                     required
+                    aria-required="true"
                     value={form.date_fin}
                     onChange={(e) => setForm((prev) => ({ ...prev, date_fin: e.target.value }))}
                   />
@@ -763,6 +782,7 @@ export function PriceListsPage() {
                 <div>
                   <h2 className="text-sm font-semibold text-foreground">
                     {t("referentials:priceLists.dialog.linesSection")}
+                    {form.statut === "ACTIVE" ? <RequiredMark /> : null}
                   </h2>
                   <p className="text-xs text-muted-foreground">
                     {t("referentials:priceLists.dialog.linesHint")}
@@ -795,15 +815,19 @@ export function PriceListsPage() {
                       <TableRow>
                         <TableHead className="min-w-[220px]">
                           {t("referentials:priceLists.fields.article")}
+                          <RequiredMark />
                         </TableHead>
                         <TableHead className="w-[120px]">
                           {t("referentials:priceLists.fields.qteMin")}
+                          <RequiredMark />
                         </TableHead>
                         <TableHead className="w-[120px]">
                           {t("referentials:priceLists.fields.qteMax")}
+                          <RequiredMark />
                         </TableHead>
                         <TableHead className="w-[140px]">
                           {t("referentials:priceLists.fields.prixHt")}
+                          <RequiredMark />
                         </TableHead>
                         <TableHead className="w-[110px]">
                           {t("referentials:priceLists.fields.remisePct")}
@@ -817,6 +841,7 @@ export function PriceListsPage() {
                           <TableCell>
                             <select
                               required
+                              aria-required="true"
                               aria-label={t("referentials:priceLists.fields.article")}
                               value={line.article_id}
                               onChange={(e) =>
@@ -841,6 +866,7 @@ export function PriceListsPage() {
                             <Input
                               dir="ltr"
                               required
+                              aria-required="true"
                               value={line.qte_min}
                               onChange={(e) =>
                                 handleLineFieldChange(index, "qte_min", e.target.value)
@@ -853,6 +879,7 @@ export function PriceListsPage() {
                             <Input
                               dir="ltr"
                               required
+                              aria-required="true"
                               value={line.qte_max}
                               onChange={(e) =>
                                 handleLineFieldChange(index, "qte_max", e.target.value)
@@ -865,6 +892,7 @@ export function PriceListsPage() {
                             <Input
                               dir="ltr"
                               required
+                              aria-required="true"
                               value={line.prix_unitaire_ht}
                               onChange={(e) =>
                                 handleLineFieldChange(index, "prix_unitaire_ht", e.target.value)
@@ -903,6 +931,8 @@ export function PriceListsPage() {
                 </div>
               )}
             </div>
+
+            <RequiredFieldsLegend />
 
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setDialogOpen(false)}>
@@ -947,25 +977,27 @@ export function PriceListsPage() {
             ) : null}
 
             <div className="space-y-1.5">
-              <Label htmlFor="dup-code">
+              <Label htmlFor="dup-code" required>
                 {t("referentials:priceLists.duplicateDialog.newCode")}
               </Label>
               <Input
                 id="dup-code"
                 dir="ltr"
                 required
+                aria-required="true"
                 value={duplicateForm.code}
                 onChange={(e) => setDuplicateForm((prev) => ({ ...prev, code: e.target.value }))}
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="dup-intitule">
+              <Label htmlFor="dup-intitule" required>
                 {t("referentials:priceLists.duplicateDialog.newIntitule")}
               </Label>
               <Input
                 id="dup-intitule"
                 required
+                aria-required="true"
                 value={duplicateForm.intitule}
                 onChange={(e) =>
                   setDuplicateForm((prev) => ({ ...prev, intitule: e.target.value }))
@@ -975,7 +1007,7 @@ export function PriceListsPage() {
 
             <div className="grid grid-cols-2 gap-3">
               <div className="space-y-1.5">
-                <Label htmlFor="dup-start">
+                <Label htmlFor="dup-start" required>
                   {t("referentials:priceLists.duplicateDialog.dateDebut")}
                 </Label>
                 <Input
@@ -983,6 +1015,7 @@ export function PriceListsPage() {
                   type="date"
                   dir="ltr"
                   required
+                  aria-required="true"
                   value={duplicateForm.date_debut}
                   onChange={(e) =>
                     setDuplicateForm((prev) => ({ ...prev, date_debut: e.target.value }))
@@ -991,7 +1024,7 @@ export function PriceListsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="dup-end">
+                <Label htmlFor="dup-end" required>
                   {t("referentials:priceLists.duplicateDialog.dateFin")}
                 </Label>
                 <Input
@@ -999,6 +1032,7 @@ export function PriceListsPage() {
                   type="date"
                   dir="ltr"
                   required
+                  aria-required="true"
                   value={duplicateForm.date_fin}
                   onChange={(e) =>
                     setDuplicateForm((prev) => ({ ...prev, date_fin: e.target.value }))
@@ -1026,6 +1060,8 @@ export function PriceListsPage() {
                 {t("referentials:priceLists.duplicateDialog.revisionHint")}
               </p>
             </div>
+
+            <RequiredFieldsLegend />
 
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setDuplicateTarget(null)}>

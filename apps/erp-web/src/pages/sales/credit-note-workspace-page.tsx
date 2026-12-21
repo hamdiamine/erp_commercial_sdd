@@ -27,9 +27,11 @@ import {
   CardTitle,
   Input,
   Label,
+  RequiredMark,
   Skeleton,
   cn
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
 import { useGeneralParametersQuery } from "../../features/referentials/parameters-hooks.js";
@@ -796,13 +798,15 @@ export function CreditNoteWorkspacePage() {
         </div>
       </div>
 
+      {!isReadOnly && <RequiredFieldsLegend />}
+
       {/* Compact 2-Column Header */}
       <Card>
         <CardContent className="grid grid-cols-1 gap-4 p-4 lg:grid-cols-2">
           {/* Column 1: Client, Date, Type, Nature */}
           <div className="space-y-3">
             <div className="space-y-1.5">
-              <Label>{t("sales:creditNotes.fields.client")}</Label>
+              <Label required={!isReadOnly}>{t("sales:creditNotes.fields.client")}</Label>
               <CustomerCombobox
                 customers={customers}
                 value={clientId}
@@ -817,12 +821,15 @@ export function CreditNoteWorkspacePage() {
 
             <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
               <div className="space-y-1.5">
-                <Label htmlFor="cn-date">{t("sales:creditNotes.fields.date")}</Label>
+                <Label htmlFor="cn-date" required={!isReadOnly}>
+                  {t("sales:creditNotes.fields.date")}
+                </Label>
                 <Input
                   id="cn-date"
                   type="date"
                   value={dateAvoir}
                   disabled={isReadOnly}
+                  aria-required="true"
                   onChange={(e) => setDateAvoir(e.target.value)}
                 />
               </div>
@@ -860,11 +867,14 @@ export function CreditNoteWorkspacePage() {
           {/* Column 2: Reason, Comment, Refund Stamp Duty Switch */}
           <div className="space-y-3">
             <div className="space-y-1.5">
-              <Label htmlFor="cn-motif">{t("sales:creditNotes.fields.reason")} *</Label>
+              <Label htmlFor="cn-motif" required={!isReadOnly}>
+                {t("sales:creditNotes.fields.reason")}
+              </Label>
               <select
                 id="cn-motif"
                 value={motifId}
                 disabled={isReadOnly}
+                aria-required="true"
                 onChange={(e) => setMotifId(e.target.value)}
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
               >
@@ -921,6 +931,7 @@ export function CreditNoteWorkspacePage() {
         <CardHeader className="flex flex-row items-center justify-between space-y-0 pb-3">
           <CardTitle className="text-base font-semibold">
             {t("sales:creditNotes.allocations.title")}
+            {!isReadOnly && <RequiredMark />}
           </CardTitle>
 
           {!isReadOnly && clientId && (
@@ -974,6 +985,7 @@ export function CreditNoteWorkspacePage() {
                     </th>
                     <th className="px-3 py-2 text-end font-medium">
                       {t("sales:creditNotes.allocations.imputedAmount")}
+                      {!isReadOnly && <RequiredMark />}
                     </th>
                     <th className="px-3 py-2 text-end font-medium">
                       {t("sales:creditNotes.allocations.balanceAfter")}
@@ -1009,6 +1021,7 @@ export function CreditNoteWorkspacePage() {
                             dir="ltr"
                             value={alloc.montant_impute_tnd}
                             disabled={isReadOnly || allocations.length === 1}
+                            aria-required="true"
                             onChange={(e) => {
                               const val = e.target.value;
                               setAllocations((prev) =>
@@ -1101,18 +1114,22 @@ export function CreditNoteWorkspacePage() {
                   </th>
                   <th className="px-2.5 py-2 text-start font-medium">
                     {t("sales:creditNotes.lines.designation")}
+                    {!isReadOnly && <RequiredMark />}
                   </th>
                   <th className="w-28 px-2.5 py-2 text-end font-medium">
                     {t("sales:creditNotes.lines.quantity")}
+                    {!isReadOnly && <RequiredMark />}
                   </th>
                   <th className="w-32 px-2.5 py-2 text-end font-medium">
                     {t("sales:creditNotes.lines.unitPriceHt")}
+                    {!isReadOnly && <RequiredMark />}
                   </th>
                   <th className="w-24 px-2.5 py-2 text-end font-medium">
                     {t("sales:creditNotes.lines.discountPct")}
                   </th>
                   <th className="w-24 px-2.5 py-2 text-start font-medium">
                     {t("sales:creditNotes.lines.vat")}
+                    {!isReadOnly && <RequiredMark />}
                   </th>
                   <th className="w-28 px-2.5 py-2 text-end font-medium">
                     {t("sales:creditNotes.lines.totalTtc")}
@@ -1143,6 +1160,7 @@ export function CreditNoteWorkspacePage() {
                         ) : (
                           <Input
                             value={line.designation_snapshot_fr}
+                            aria-required="true"
                             onChange={(e) => {
                               const v = e.target.value;
                               setLines((prev) =>
@@ -1162,6 +1180,7 @@ export function CreditNoteWorkspacePage() {
                           dir="ltr"
                           value={line.quantite}
                           disabled={isReadOnly || isFullLockedLines}
+                          aria-required="true"
                           onChange={(e) => {
                             const v = e.target.value;
                             setLines((prev) =>
@@ -1186,6 +1205,7 @@ export function CreditNoteWorkspacePage() {
                           dir="ltr"
                           value={line.prix_unitaire_ht}
                           disabled={isReadOnly || isFullLockedLines}
+                          aria-required="true"
                           onChange={(e) => {
                             const v = e.target.value;
                             setLines((prev) =>
@@ -1221,6 +1241,7 @@ export function CreditNoteWorkspacePage() {
                         <select
                           value={line.tva_id}
                           disabled={isReadOnly || isFullLockedLines}
+                          aria-required="true"
                           onChange={(e) => {
                             const v = e.target.value;
                             setLines((prev) =>

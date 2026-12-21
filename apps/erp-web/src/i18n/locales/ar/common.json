@@ -63,6 +63,9 @@
     "back": "رجوع",
     "actions": "الإجراءات"
   },
+  "forms": {
+    "requiredFieldsLegend": "حقول إلزامية"
+  },
   "pagination": {
     "pageOf": "الصفحة {{page}} من {{totalPages}}",
     "previous": "السابق",

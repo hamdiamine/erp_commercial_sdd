@@ -26,6 +26,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
 import {
   useGeneralParametersQuery,
@@ -304,7 +305,7 @@ export function ParametersPage() {
 
               {isNumericType(editingParam.type_valeur) ? (
                 <div className="space-y-1.5">
-                  <Label htmlFor="param-numeric-value">
+                  <Label htmlFor="param-numeric-value" required>
                     {t("referentials:parameters.fields.numericValue")}
                   </Label>
                   <Input
@@ -313,6 +314,7 @@ export function ParametersPage() {
                     onChange={(e) => setNumericValue(e.target.value)}
                     dir="ltr"
                     className="font-mono tabular-nums"
+                    aria-required="true"
                     required
                   />
                 </div>
@@ -329,13 +331,14 @@ export function ParametersPage() {
                 </div>
               ) : (
                 <div className="space-y-1.5">
-                  <Label htmlFor="param-string-value">
+                  <Label htmlFor="param-string-value" required>
                     {t("referentials:parameters.fields.stringValue")}
                   </Label>
                   <Input
                     id="param-string-value"
                     value={stringValue}
                     onChange={(e) => setStringValue(e.target.value)}
+                    aria-required="true"
                     required
                   />
                 </div>
@@ -349,6 +352,8 @@ export function ParametersPage() {
                   {formError}
                 </div>
               )}
+
+              {editingParam.type_valeur !== "BOOLEAN" && <RequiredFieldsLegend />}
 
               <DialogFooter>
                 <Button

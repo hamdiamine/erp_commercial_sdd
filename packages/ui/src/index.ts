@@ -12,7 +12,7 @@ export {
 export { Badge, badgeVariants, type BadgeProps } from "./components/badge.js";
 export { Separator } from "./components/separator.js";
 export { Input, type InputProps } from "./components/input.js";
-export { Label } from "./components/label.js";
+export { Label, RequiredMark, type LabelProps } from "./components/label.js";
 export { Textarea, type TextareaProps } from "./components/textarea.js";
 export { Checkbox } from "./components/checkbox.js";
 export { Switch } from "./components/switch.js";

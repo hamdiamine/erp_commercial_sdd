@@ -33,6 +33,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
 import type { Vocabulary, VocabularyType } from "../../features/referentials/types.js";
 import {
@@ -395,7 +396,9 @@ export function VocabulariesPage() {
             )}
 
             <div className="space-y-1.5">
-              <Label htmlFor="vocab-code">{t("referentials:vocabularies.fields.code")}</Label>
+              <Label htmlFor="vocab-code" required>
+                {t("referentials:vocabularies.fields.code")}
+              </Label>
               <Input
                 id="vocab-code"
                 dir="ltr"
@@ -403,18 +406,20 @@ export function VocabulariesPage() {
                 value={code}
                 onChange={(e) => setCode(e.target.value)}
                 placeholder={t("referentials:vocabularies.fields.codePlaceholder")}
+                aria-required="true"
                 required
               />
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="vocab-libelle-fr">
+              <Label htmlFor="vocab-libelle-fr" required>
                 {t("referentials:vocabularies.fields.libelleFr")}
               </Label>
               <Input
                 id="vocab-libelle-fr"
                 value={libelleFr}
                 onChange={(e) => setLibelleFr(e.target.value)}
+                aria-required="true"
                 required
               />
             </div>
@@ -445,6 +450,8 @@ export function VocabulariesPage() {
                 onChange={(e) => setOrdreAffichage(e.target.value)}
               />
             </div>
+
+            <RequiredFieldsLegend />
 
             <DialogFooter>
               <Button type="button" variant="outline" onClick={() => setModalOpen(false)}>

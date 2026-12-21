@@ -33,10 +33,12 @@ import {
   DropdownMenuTrigger,
   Input,
   Label,
+  RequiredMark,
   Skeleton,
   Switch,
   cn
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
@@ -332,6 +334,12 @@ export function InvoiceWorkspacePage() {
     () => penaltyFormulas.find((f) => f.id === formulePenaliteId) ?? null,
     [penaltyFormulas, formulePenaliteId]
   );
+
+  const isPenaltyOverrideMotifRequired =
+    Boolean(selectedFormula?.modifiable_facture) &&
+    penaliteAppliqueeInput.trim() !== "" &&
+    decimalToMillimes(penaliteAppliqueeInput) !==
+      decimalToMillimes(invoice?.penalite_calculee_tnd ?? "0.000");
 
   // Auto-detect valant_bl on blank invoice when a material article is added (unless user toggled it)
   React.useEffect(() => {
@@ -980,6 +988,8 @@ export function InvoiceWorkspacePage() {
         </div>
       )}
 
+      {isEditable && <RequiredFieldsLegend />}
+
       {/* Compact 2-Column Header */}
       <div className="grid gap-4 lg:grid-cols-2">
         <Card>
@@ -990,7 +1000,7 @@ export function InvoiceWorkspacePage() {
           </CardHeader>
           <CardContent className="space-y-3">
             <div className="space-y-1.5">
-              <Label>{t("sales:quotes.header.client")} *</Label>
+              <Label required={isEditable}>{t("sales:quotes.header.client")}</Label>
               <CustomerCombobox
                 customers={customers}
                 value={clientId}
@@ -1075,14 +1085,15 @@ export function InvoiceWorkspacePage() {
           <CardContent className="space-y-3">
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="space-y-1">
-                <Label htmlFor="inv-date" className="text-xs">
-                  {t("sales:invoices.header.dateFacture")} *
+                <Label htmlFor="inv-date" required={isEditable} className="text-xs">
+                  {t("sales:invoices.header.dateFacture")}
                 </Label>
                 <Input
                   id="inv-date"
                   type="date"
                   dir="ltr"
                   disabled={!isEditable}
+                  aria-required="true"
                   value={dateFacture}
                   onChange={(e) => setDateFacture(e.target.value)}
                   className="h-9 text-xs tabular-nums"
@@ -1090,12 +1101,13 @@ export function InvoiceWorkspacePage() {
               </div>
 
               <div className="space-y-1">
-                <Label htmlFor="inv-payment-term" className="text-xs">
-                  {t("sales:quotes.header.paymentTerm")} *
+                <Label htmlFor="inv-payment-term" required={isEditable} className="text-xs">
+                  {t("sales:quotes.header.paymentTerm")}
                 </Label>
                 <select
                   id="inv-payment-term"
                   disabled={!isEditable}
+                  aria-required="true"
                   value={modalitePaiementId}
                   onChange={(e) => setModalitePaiementId(e.target.value)}
                   className="flex h-9 w-full rounded-md border border-input bg-background px-2.5 text-xs text-foreground"
@@ -1229,13 +1241,18 @@ export function InvoiceWorkspacePage() {
                         />
                       </div>
                       <div className="space-y-1">
-                        <Label htmlFor="inv-penalty-motif" className="text-[11px]">
+                        <Label
+                          htmlFor="inv-penalty-motif"
+                          required={isPenaltyOverrideMotifRequired}
+                          className="text-[11px]"
+                        >
                           {t("sales:invoices.penalty.overrideReason")}
                         </Label>
                         <Input
                           id="inv-penalty-motif"
                           type="text"
                           disabled={!isEditable}
+                          aria-required={isPenaltyOverrideMotifRequired}
                           value={penaliteMotifSurcharge}
                           onChange={(e) => setPenaliteMotifSurcharge(e.target.value)}
                           placeholder={t("sales:invoices.penalty.overrideReasonPlaceholder")}
@@ -1282,9 +1299,11 @@ export function InvoiceWorkspacePage() {
                 <tr>
                   <th className="px-3 py-2 text-start font-medium min-w-[230px]">
                     {t("sales:quotes.lines.article")}
+                    {isEditable && <RequiredMark />}
                   </th>
                   <th className="px-2 py-2 text-end font-medium w-24">
                     {t("sales:quotes.lines.quantity")}
+                    {isEditable && <RequiredMark />}
                   </th>
                   <th className="px-2 py-2 text-end font-medium w-32">
                     {t("sales:quotes.lines.unitPriceHt")}
@@ -1358,6 +1377,7 @@ export function InvoiceWorkspacePage() {
                             type="text"
                             dir="ltr"
                             disabled={!isEditable}
+                            aria-required="true"
                             value={line.quantite}
                             onChange={(e) =>
                               setLines((prev) =>

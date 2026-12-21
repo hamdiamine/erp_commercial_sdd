@@ -12,6 +12,7 @@ import {
   Label,
   Textarea
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 import { getApiErrorTranslationKey } from "../../../lib/api-client.js";
 import { useReasonsDunningQuery } from "../../referentials/reasons-dunning-hooks.js";
 import { useRejectQuoteMutation } from "../quotes-hooks.js";
@@ -78,7 +79,9 @@ export function QuoteRejectDialog({
           </DialogHeader>
 
           <div className="space-y-2">
-            <Label htmlFor="quote-reject-reason">{t("sales:quotes.rejectModal.reasonLabel")}</Label>
+            <Label htmlFor="quote-reject-reason" required>
+              {t("sales:quotes.rejectModal.reasonLabel")}
+            </Label>
             {reasons.length === 0 ? (
               <p className="rounded-md border border-destructive/40 bg-destructive/10 px-3 py-2 text-xs text-destructive">
                 {t("sales:quotes.rejectModal.noReasons")}
@@ -89,6 +92,7 @@ export function QuoteRejectDialog({
                 value={motifId}
                 onChange={(e) => setMotifId(e.target.value)}
                 required
+                aria-required="true"
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
               >
                 <option value="">{t("sales:quotes.rejectModal.reasonPlaceholder")}</option>
@@ -114,6 +118,8 @@ export function QuoteRejectDialog({
               maxLength={1000}
             />
           </div>
+
+          <RequiredFieldsLegend />
 
           <DialogFooter className="gap-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

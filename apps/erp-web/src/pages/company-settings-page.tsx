@@ -33,6 +33,7 @@ import {
   Textarea
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../components/page-states.js";
+import { RequiredFieldsLegend } from "../components/required-fields-legend.js";
 import { Can } from "../features/auth/can.js";
 import { usePermissions } from "../features/auth/use-permissions.js";
 import {
@@ -198,12 +199,13 @@ export function CompanySettingsPage() {
             <form onSubmit={companyForm.handleSubmit(onSaveCompany)} className="space-y-4">
               <div className="grid gap-4 md:grid-cols-2">
                 <div className="space-y-1.5">
-                  <Label htmlFor="company-name">
+                  <Label htmlFor="company-name" required>
                     {t("referentials:company.fields.companyName")}
                   </Label>
                   <Input
                     id="company-name"
                     disabled={!canEditTenant}
+                    aria-required="true"
                     aria-invalid={Boolean(companyForm.formState.errors.company_name)}
                     {...companyForm.register("company_name")}
                   />
@@ -215,12 +217,15 @@ export function CompanySettingsPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="company-tax-id">{t("referentials:company.fields.taxId")}</Label>
+                  <Label htmlFor="company-tax-id" required>
+                    {t("referentials:company.fields.taxId")}
+                  </Label>
                   <Input
                     id="company-tax-id"
                     dir="ltr"
                     className="tabular-nums"
                     disabled={!canEditTenant}
+                    aria-required="true"
                     aria-invalid={Boolean(companyForm.formState.errors.tax_id)}
                     {...companyForm.register("tax_id")}
                   />
@@ -289,7 +294,8 @@ export function CompanySettingsPage() {
               </div>
 
               <Can permission="tenant:settings">
-                <div className="flex justify-end">
+                <div className="flex items-center justify-between gap-4">
+                  <RequiredFieldsLegend />
                   <Button type="submit" disabled={updateTenantMutation.isPending}>
                     {updateTenantMutation.isPending
                       ? t("common:actions.saving")
@@ -333,7 +339,7 @@ export function CompanySettingsPage() {
                   noValidate
                 >
                   <div className="space-y-1.5">
-                    <Label htmlFor="fy-label">
+                    <Label htmlFor="fy-label" required>
                       {t("referentials:fiscalYears.fields.label")}
                     </Label>
                     <Input
@@ -341,6 +347,8 @@ export function CompanySettingsPage() {
                       dir="ltr"
                       className="tabular-nums"
                       placeholder={t("referentials:fiscalYears.fields.labelPlaceholder")}
+                      aria-required="true"
+                      aria-invalid={Boolean(fyForm.formState.errors.label)}
                       {...fyForm.register("label")}
                     />
                     {fyForm.formState.errors.label?.message && (
@@ -352,7 +360,7 @@ export function CompanySettingsPage() {
 
                   <div className="grid gap-4 sm:grid-cols-2">
                     <div className="space-y-1.5">
-                      <Label htmlFor="fy-start">
+                      <Label htmlFor="fy-start" required>
                         {t("referentials:fiscalYears.fields.startDate")}
                       </Label>
                       <Input
@@ -360,6 +368,8 @@ export function CompanySettingsPage() {
                         type="date"
                         dir="ltr"
                         className="tabular-nums"
+                        aria-required="true"
+                        aria-invalid={Boolean(fyForm.formState.errors.start_date)}
                         {...fyForm.register("start_date")}
                       />
                       {fyForm.formState.errors.start_date?.message && (
@@ -370,7 +380,7 @@ export function CompanySettingsPage() {
                     </div>
 
                     <div className="space-y-1.5">
-                      <Label htmlFor="fy-end">
+                      <Label htmlFor="fy-end" required>
                         {t("referentials:fiscalYears.fields.endDate")}
                       </Label>
                       <Input
@@ -378,6 +388,8 @@ export function CompanySettingsPage() {
                         type="date"
                         dir="ltr"
                         className="tabular-nums"
+                        aria-required="true"
+                        aria-invalid={Boolean(fyForm.formState.errors.end_date)}
                         {...fyForm.register("end_date")}
                       />
                       {fyForm.formState.errors.end_date?.message && (
@@ -404,6 +416,8 @@ export function CompanySettingsPage() {
                       )}
                     />
                   </div>
+
+                  <RequiredFieldsLegend />
 
                   <DialogFooter>
                     <Button

@@ -36,6 +36,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import {
   useCreateCustomerCategoryMutation,
@@ -444,12 +445,13 @@ export function CustomerCategoriesPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="cat-code">
+                <Label htmlFor="cat-code" required>
                   {t("referentials:customerCategories.sheet.codeLabel")}
                 </Label>
                 <Input
                   id="cat-code"
                   dir="ltr"
+                  aria-required="true"
                   className="font-mono uppercase tabular-nums"
                   placeholder={t("referentials:customerCategories.sheet.codePlaceholder")}
                   {...form.register("code")}
@@ -457,11 +459,12 @@ export function CustomerCategoriesPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="cat-risk">
+                <Label htmlFor="cat-risk" required>
                   {t("referentials:customerCategories.sheet.riskLevelLabel")}
                 </Label>
                 <select
                   id="cat-risk"
+                  aria-required="true"
                   className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                   {...form.register("niveau_risque")}
                 >
@@ -477,11 +480,12 @@ export function CustomerCategoriesPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="cat-label-fr">
+              <Label htmlFor="cat-label-fr" required>
                 {t("referentials:customerCategories.sheet.labelFrLabel")}
               </Label>
               <Input
                 id="cat-label-fr"
+                aria-required="true"
                 placeholder={t("referentials:customerCategories.sheet.labelFrPlaceholder")}
                 {...form.register("libelle_fr")}
               />
@@ -501,7 +505,7 @@ export function CustomerCategoriesPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="cat-encours">
+                <Label htmlFor="cat-encours" required>
                   {t("referentials:customerCategories.sheet.defaultCreditLabel")}
                 </Label>
                 <Input
@@ -509,6 +513,7 @@ export function CustomerCategoriesPage() {
                   type="text"
                   inputMode="decimal"
                   dir="ltr"
+                  aria-required="true"
                   className="font-mono tabular-nums"
                   {...form.register("encours_defaut_tnd")}
                 />
@@ -530,7 +535,7 @@ export function CustomerCategoriesPage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="cat-delay">
+              <Label htmlFor="cat-delay" required>
                 {t("referentials:customerCategories.sheet.alertDelayLabel")}
               </Label>
               <Input
@@ -538,6 +543,7 @@ export function CustomerCategoriesPage() {
                 type="number"
                 min={1}
                 dir="ltr"
+                aria-required="true"
                 className="font-mono tabular-nums"
                 {...form.register("delai_alerte_contentieux_j", { valueAsNumber: true })}
               />
@@ -576,6 +582,8 @@ export function CustomerCategoriesPage() {
                 ))}
               </select>
             </div>
+
+            <RequiredFieldsLegend />
 
             <div className="flex items-center justify-end gap-2 pt-4">
               <Button type="button" variant="outline" onClick={() => setSheetOpen(false)}>

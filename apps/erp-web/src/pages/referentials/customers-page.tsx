@@ -38,6 +38,7 @@ import {
   cn
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
 import { useCustomerCategoriesQuery } from "../../features/referentials/customer-categories-hooks.js";
@@ -771,11 +772,12 @@ export function CustomersPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="cust-type">
+                    <Label htmlFor="cust-type" required>
                       {t("referentials:customers.sheet.typeLabel")}
                     </Label>
                     <select
                       id="cust-type"
+                      aria-required="true"
                       className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       {...form.register("type_client")}
                     >
@@ -789,9 +791,12 @@ export function CustomersPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="cust-name">{t("referentials:customers.sheet.nameLabel")}</Label>
+                  <Label htmlFor="cust-name" required>
+                    {t("referentials:customers.sheet.nameLabel")}
+                  </Label>
                   <Input
                     id="cust-name"
+                    aria-required="true"
                     placeholder={t("referentials:customers.sheet.namePlaceholder")}
                     className={cn(form.formState.errors.raison_sociale && "border-destructive")}
                     {...form.register("raison_sociale")}
@@ -805,10 +810,13 @@ export function CustomersPage() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="cust-mf">{t("referentials:customers.sheet.taxIdLabel")}</Label>
+                    <Label htmlFor="cust-mf" required>
+                      {t("referentials:customers.sheet.taxIdLabel")}
+                    </Label>
                     <Input
                       id="cust-mf"
                       dir="ltr"
+                      aria-required="true"
                       className={cn(
                         "font-mono uppercase tabular-nums",
                         form.formState.errors.matricule_fiscal && "border-destructive"
@@ -861,12 +869,13 @@ export function CustomersPage() {
                     <div className="space-y-3 rounded-md border border-border bg-muted/30 p-3">
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
-                          <Label htmlFor="cust-cert">
+                          <Label htmlFor="cust-cert" required={watchedExonereTva}>
                             {t("referentials:customers.sheet.certNumberLabel")}
                           </Label>
                           <Input
                             id="cust-cert"
                             dir="ltr"
+                            aria-required={watchedExonereTva}
                             className="font-mono tabular-nums"
                             placeholder={t("referentials:customers.sheet.certNumberPlaceholder")}
                             {...form.register("vat_suspension_cert_number")}
@@ -889,26 +898,28 @@ export function CustomersPage() {
 
                       <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                         <div className="space-y-1.5">
-                          <Label htmlFor="cust-valid-from">
+                          <Label htmlFor="cust-valid-from" required={watchedExonereTva}>
                             {t("referentials:customers.sheet.validFromLabel")}
                           </Label>
                           <Input
                             id="cust-valid-from"
                             type="date"
                             dir="ltr"
+                            aria-required={watchedExonereTva}
                             className="tabular-nums"
                             {...form.register("vat_suspension_valid_from")}
                           />
                         </div>
 
                         <div className="space-y-1.5">
-                          <Label htmlFor="cust-valid-until">
+                          <Label htmlFor="cust-valid-until" required={watchedExonereTva}>
                             {t("referentials:customers.sheet.validUntilLabel")}
                           </Label>
                           <Input
                             id="cust-valid-until"
                             type="date"
                             dir="ltr"
+                            aria-required={watchedExonereTva}
                             className="tabular-nums"
                             {...form.register("vat_suspension_valid_until")}
                           />
@@ -955,11 +966,12 @@ export function CustomersPage() {
             <div className={cn("space-y-4", activeTab !== "financial" && "hidden")}>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="cust-category">
+                    <Label htmlFor="cust-category" required>
                       {t("referentials:customers.sheet.categoryLabel")}
                     </Label>
                     <select
                       id="cust-category"
+                      aria-required="true"
                       className={cn(
                         "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         form.formState.errors.categorie_client_id && "border-destructive"
@@ -983,11 +995,12 @@ export function CustomersPage() {
                   </div>
 
                   <div className="space-y-1.5">
-                    <Label htmlFor="cust-risk">
+                    <Label htmlFor="cust-risk" required>
                       {t("referentials:customers.sheet.riskLevelLabel")}
                     </Label>
                     <select
                       id="cust-risk"
+                      aria-required="true"
                       className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       {...form.register("niveau_risque")}
                     >
@@ -1004,11 +1017,12 @@ export function CustomersPage() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="cust-sector">
+                    <Label htmlFor="cust-sector" required>
                       {t("referentials:customers.sheet.sectorLabel")}
                     </Label>
                     <select
                       id="cust-sector"
+                      aria-required="true"
                       className={cn(
                         "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
                         form.formState.errors.secteur_zone_id && "border-destructive"
@@ -1052,7 +1066,7 @@ export function CustomersPage() {
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
-                    <Label htmlFor="cust-credit-auth">
+                    <Label htmlFor="cust-credit-auth" required>
                       {t("referentials:customers.sheet.creditAuthorizedLabel")}
                     </Label>
                     <Input
@@ -1060,6 +1074,7 @@ export function CustomersPage() {
                       type="text"
                       inputMode="decimal"
                       dir="ltr"
+                      aria-required="true"
                       className={cn(
                         "font-mono tabular-nums",
                         form.formState.errors.encours_autorise_tnd && "border-destructive"
@@ -1093,12 +1108,13 @@ export function CustomersPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="cust-commercial-user">
+                  <Label htmlFor="cust-commercial-user" required>
                     {t("referentials:customers.sheet.commercialUserLabel")}
                   </Label>
                   <Input
                     id="cust-commercial-user"
                     dir="ltr"
+                    aria-required="true"
                     className={cn(
                       "font-mono text-xs tabular-nums",
                       form.formState.errors.commercial_user_id && "border-destructive"
@@ -1116,11 +1132,14 @@ export function CustomersPage() {
             {/* Tab 3: Contacts & Address */}
             <div className={cn("space-y-4", activeTab !== "contacts" && "hidden")}>
                 <div className="space-y-1.5">
-                  <Label htmlFor="cust-email">{t("referentials:customers.sheet.emailLabel")}</Label>
+                  <Label htmlFor="cust-email" required>
+                    {t("referentials:customers.sheet.emailLabel")}
+                  </Label>
                   <Input
                     id="cust-email"
                     type="email"
                     dir="ltr"
+                    aria-required="true"
                     placeholder={t("referentials:customers.sheet.emailPlaceholder")}
                     className={cn(form.formState.errors.email_facturation && "border-destructive")}
                     {...form.register("email_facturation")}
@@ -1133,11 +1152,14 @@ export function CustomersPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="cust-phone">{t("referentials:customers.sheet.phoneLabel")}</Label>
+                  <Label htmlFor="cust-phone" required>
+                    {t("referentials:customers.sheet.phoneLabel")}
+                  </Label>
                   <Input
                     id="cust-phone"
                     type="tel"
                     dir="ltr"
+                    aria-required="true"
                     className={cn(
                       "font-mono tabular-nums",
                       form.formState.errors.telephone && "border-destructive"
@@ -1153,12 +1175,13 @@ export function CustomersPage() {
                 </div>
 
                 <div className="space-y-1.5">
-                  <Label htmlFor="cust-address">
+                  <Label htmlFor="cust-address" required>
                     {t("referentials:customers.sheet.addressLabel")}
                   </Label>
                   <Textarea
                     id="cust-address"
                     rows={3}
+                    aria-required="true"
                     placeholder={t("referentials:customers.sheet.addressPlaceholder")}
                     className={cn(form.formState.errors.adresse && "border-destructive")}
                     {...form.register("adresse")}
@@ -1170,6 +1193,8 @@ export function CustomersPage() {
                   )}
                 </div>
             </div>
+
+            <RequiredFieldsLegend />
 
             <div className="flex items-center justify-end gap-2 pt-4">
               <Button type="button" variant="outline" onClick={() => setSheetOpen(false)}>

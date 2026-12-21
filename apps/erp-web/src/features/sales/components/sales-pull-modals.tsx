@@ -5,6 +5,7 @@ import { toast } from "sonner";
 import { Input, Label } from "@repo/ui";
 import { getApiErrorTranslationKey } from "../../../lib/api-client.js";
 import { useCustomersQuery } from "../../referentials/customers-hooks.js";
+import { usePaymentTermsQuery } from "../../referentials/payment-terms-hooks.js";
 import { useQuotesListQuery } from "../quotes-hooks.js";
 import { useConvertQuoteToOrderMutation, useOrdersListQuery } from "../orders-hooks.js";
 import {
@@ -552,20 +553,24 @@ export function PullDeliveryNotesToInvoiceDialog({
   open: boolean;
   onOpenChange: (open: boolean) => void;
 }) {
-  const { t } = useTranslation(["sales", "common", "errors"]);
+  const { t, i18n } = useTranslation(["sales", "common", "errors"]);
+  const isAr = i18n.language === "ar";
   const navigate = useNavigate();
 
   const [searchQuery, setSearchQuery] = React.useState("");
   const [clientFilterId, setClientFilterId] = React.useState("");
+  const [modalitePaiementId, setModalitePaiementId] = React.useState("");
 
   React.useEffect(() => {
     if (open) {
       setSearchQuery("");
       setClientFilterId("");
+      setModalitePaiementId("");
     }
   }, [open]);
 
   const customersQuery = useCustomersQuery({ limit: 100 });
+  const paymentTermsQuery = usePaymentTermsQuery({ statut: "ACTIF" });
   const blsQuery = useDeliveryNotesListQuery(
     {
       limit: 100,
@@ -615,6 +620,7 @@ export function PullDeliveryNotesToInvoiceDialog({
       const created = await createInvoiceFromBlsMutation.mutateAsync({
         deliveryNoteIds: selectedDocIds,
         dateFacture: todayIso(),
+        ...(modalitePaiementId ? { modalitePaiementId } : {}),
         lignes: selectedLines.map((l) => ({
           bl_ligne_id: l.lineId,
           quantite: l.quantite
@@ -650,6 +656,26 @@ export function PullDeliveryNotesToInvoiceDialog({
       searchPlaceholder={t("sales:pull.searchPlaceholder")}
       emptyText={t("sales:pull.blsToInvoice.empty")}
       confirmLabel={t("sales:pull.blsToInvoice.confirm")}
+      extraHeaderContent={
+        <div className="flex flex-col gap-1.5 sm:flex-row sm:items-center sm:gap-3 rounded-md border border-border bg-muted/30 px-3 py-2">
+          <Label htmlFor="pull-bls-payment-term" className="shrink-0 text-xs font-medium">
+            {t("sales:quotes.header.paymentTerm")}
+          </Label>
+          <select
+            id="pull-bls-payment-term"
+            value={modalitePaiementId}
+            onChange={(e) => setModalitePaiementId(e.target.value)}
+            className="flex h-8 max-w-xs w-full rounded-md border border-input bg-background px-2.5 text-xs text-foreground"
+          >
+            <option value="">{t("sales:quotes.header.selectPaymentTerm")}</option>
+            {(paymentTermsQuery.data ?? []).map((pt) => (
+              <option key={pt.id} value={pt.id}>
+                {pt.code} — {isAr && pt.libelle_ar ? pt.libelle_ar : pt.libelle_fr}
+              </option>
+            ))}
+          </select>
+        </div>
+      }
       onConfirm={handleConfirm}
     />
   );

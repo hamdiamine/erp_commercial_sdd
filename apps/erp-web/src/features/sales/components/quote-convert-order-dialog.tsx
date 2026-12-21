@@ -11,8 +11,10 @@ import {
   DialogHeader,
   DialogTitle,
   Input,
-  Label
+  Label,
+  RequiredMark
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 import { getApiErrorTranslationKey } from "../../../lib/api-client.js";
 import { useConvertQuoteToOrderMutation } from "../orders-hooks.js";
 import type { SalesOrderDto, SalesQuoteDto } from "../types.js";
@@ -190,6 +192,7 @@ export function QuoteConvertOrderDialog({
                     </th>
                     <th className="w-32 px-2 py-2 text-end">
                       {t("sales:quotes.convertModal.qtyToOrderCol")}
+                      <RequiredMark />
                     </th>
                   </tr>
                 </thead>
@@ -235,6 +238,7 @@ export function QuoteConvertOrderDialog({
                             max={st.maxQty}
                             dir="ltr"
                             disabled={!st.checked}
+                            aria-required={st.checked}
                             value={st.quantite}
                             onChange={(e) => handleQtyChange(line.id, e.target.value)}
                             className={`h-8 text-end font-mono text-xs tabular-nums ${
@@ -254,6 +258,8 @@ export function QuoteConvertOrderDialog({
               </p>
             )}
           </div>
+
+          <RequiredFieldsLegend />
 
           <DialogFooter className="gap-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

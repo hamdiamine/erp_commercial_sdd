@@ -26,6 +26,7 @@ import {
   Separator,
   Switch
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 import type {
   ArticleFamily,
   ArticleService,
@@ -275,12 +276,15 @@ export function ArticleDetailsForm({
         <form onSubmit={form.handleSubmit(onSubmit)} className="space-y-4">
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="art-code">{t("referentials:catalog.fields.code")} *</Label>
+              <Label htmlFor="art-code" required>
+                {t("referentials:catalog.fields.code")}
+              </Label>
               <Input
                 id="art-code"
                 dir="ltr"
                 className="font-mono uppercase tabular-nums"
                 disabled={!canManage || isSubmitting}
+                aria-required="true"
                 {...form.register("code")}
               />
               {form.formState.errors.code && (
@@ -289,10 +293,13 @@ export function ArticleDetailsForm({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="art-type">{t("referentials:catalog.fields.typeArticle")} *</Label>
+              <Label htmlFor="art-type" required>
+                {t("referentials:catalog.fields.typeArticle")}
+              </Label>
               <select
                 id="art-type"
                 disabled={!canManage || isSubmitting || activeArticleTypes.length === 0}
+                aria-required="true"
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 {...form.register("type_article_id")}
               >
@@ -315,10 +322,13 @@ export function ArticleDetailsForm({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="art-des-fr">{t("referentials:catalog.fields.designationFr")} *</Label>
+              <Label htmlFor="art-des-fr" required>
+                {t("referentials:catalog.fields.designationFr")}
+              </Label>
               <Input
                 id="art-des-fr"
                 disabled={!canManage || isSubmitting}
+                aria-required="true"
                 {...form.register("designation_fr")}
               />
               {form.formState.errors.designation_fr && (
@@ -339,10 +349,13 @@ export function ArticleDetailsForm({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="art-famille">{t("referentials:catalog.fields.famille")} *</Label>
+              <Label htmlFor="art-famille" required>
+                {t("referentials:catalog.fields.famille")}
+              </Label>
               <select
                 id="art-famille"
                 disabled={!canManage || isSubmitting}
+                aria-required="true"
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 {...form.register("famille_id")}
               >
@@ -355,10 +368,13 @@ export function ArticleDetailsForm({
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="art-sf">{t("referentials:catalog.fields.sousFamille")} *</Label>
+              <Label htmlFor="art-sf" required>
+                {t("referentials:catalog.fields.sousFamille")}
+              </Label>
               <select
                 id="art-sf"
                 disabled={!canManage || isSubmitting || filteredSubFamilies.length === 0}
+                aria-required="true"
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 {...form.register("sous_famille_id")}
               >
@@ -376,10 +392,13 @@ export function ArticleDetailsForm({
 
           <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
             <div className="space-y-1.5">
-              <Label htmlFor="art-unite">{t("referentials:catalog.fields.unite")} *</Label>
+              <Label htmlFor="art-unite" required>
+                {t("referentials:catalog.fields.unite")}
+              </Label>
               <select
                 id="art-unite"
                 disabled={!canManage || isSubmitting || activeUnits.length === 0}
+                aria-required="true"
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
                 {...form.register("unite_id")}
               >
@@ -517,6 +536,8 @@ export function ArticleDetailsForm({
               </div>
             )}
           />
+
+          <RequiredFieldsLegend />
 
           <Separator />
 

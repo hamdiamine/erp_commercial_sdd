@@ -63,6 +63,9 @@
     "back": "Retour",
     "actions": "Actions"
   },
+  "forms": {
+    "requiredFieldsLegend": "Champs obligatoires"
+  },
   "pagination": {
     "pageOf": "Page {{page}} sur {{totalPages}}",
     "previous": "Précédent",

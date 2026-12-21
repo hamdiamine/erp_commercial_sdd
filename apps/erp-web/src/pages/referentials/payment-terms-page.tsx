@@ -23,6 +23,7 @@ import {
   DialogTitle,
   Input,
   Label,
+  RequiredMark,
   Skeleton,
   Switch,
   Table,
@@ -33,6 +34,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
 import {
@@ -520,7 +522,9 @@ export function PaymentTermsPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="pt-code">{t("referentials:paymentTerms.dialog.codeLabel")}</Label>
+                <Label htmlFor="pt-code" required>
+                  {t("referentials:paymentTerms.dialog.codeLabel")}
+                </Label>
                 <Input
                   id="pt-code"
                   dir="ltr"
@@ -529,15 +533,17 @@ export function PaymentTermsPage() {
                   onChange={(e) => setFormState((s) => ({ ...s, code: e.target.value }))}
                   placeholder={t("referentials:paymentTerms.dialog.codePlaceholder")}
                   required
+                  aria-required="true"
                 />
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="pt-method">
+                <Label htmlFor="pt-method" required>
                   {t("referentials:paymentTerms.dialog.methodLabel")}
                 </Label>
                 <select
                   id="pt-method"
+                  aria-required="true"
                   value={formState.mode_reglement}
                   onChange={(e) =>
                     setFormState((s) => ({
@@ -558,7 +564,7 @@ export function PaymentTermsPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
               <div className="space-y-1.5">
-                <Label htmlFor="pt-label-fr">
+                <Label htmlFor="pt-label-fr" required>
                   {t("referentials:paymentTerms.dialog.labelFrLabel")}
                 </Label>
                 <Input
@@ -567,6 +573,7 @@ export function PaymentTermsPage() {
                   onChange={(e) => setFormState((s) => ({ ...s, libelle_fr: e.target.value }))}
                   placeholder={t("referentials:paymentTerms.dialog.labelFrPlaceholder")}
                   required
+                  aria-required="true"
                 />
               </div>
 
@@ -586,9 +593,12 @@ export function PaymentTermsPage() {
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-3">
               <div className="space-y-1.5">
-                <Label htmlFor="pt-base">{t("referentials:paymentTerms.dialog.baseLabel")}</Label>
+                <Label htmlFor="pt-base" required>
+                  {t("referentials:paymentTerms.dialog.baseLabel")}
+                </Label>
                 <select
                   id="pt-base"
+                  aria-required="true"
                   value={formState.base_calcul_echeance}
                   onChange={(e) =>
                     setFormState((s) => ({
@@ -607,7 +617,9 @@ export function PaymentTermsPage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="pt-days">{t("referentials:paymentTerms.dialog.daysLabel")}</Label>
+                <Label htmlFor="pt-days" required>
+                  {t("referentials:paymentTerms.dialog.daysLabel")}
+                </Label>
                 <Input
                   id="pt-days"
                   type="number"
@@ -618,6 +630,7 @@ export function PaymentTermsPage() {
                   value={formState.nb_jours}
                   onChange={(e) => setFormState((s) => ({ ...s, nb_jours: e.target.value }))}
                   required
+                  aria-required="true"
                 />
               </div>
 
@@ -659,6 +672,7 @@ export function PaymentTermsPage() {
                     {formState.tranches.length}
                   </span>
                   )
+                  <RequiredMark />
                 </span>
                 <Button type="button" variant="outline" size="sm" onClick={addTrancheRow}>
                   <Plus className="me-1.5 h-3.5 w-3.5" aria-hidden="true" />
@@ -673,7 +687,7 @@ export function PaymentTermsPage() {
                     className="grid grid-cols-12 items-end gap-2 rounded-md bg-muted/20 p-2"
                   >
                     <div className="col-span-5 space-y-1">
-                      <Label htmlFor={`tranche-pct-${idx}`} className="text-xs">
+                      <Label htmlFor={`tranche-pct-${idx}`} className="text-xs" required>
                         {t("referentials:paymentTerms.dialog.tranchePctLabel")}
                       </Label>
                       <Input
@@ -687,10 +701,11 @@ export function PaymentTermsPage() {
                         value={row.pct}
                         onChange={(e) => updateTrancheRow(idx, "pct", e.target.value)}
                         required
+                        aria-required="true"
                       />
                     </div>
                     <div className="col-span-5 space-y-1">
-                      <Label htmlFor={`tranche-jours-${idx}`} className="text-xs">
+                      <Label htmlFor={`tranche-jours-${idx}`} className="text-xs" required>
                         {t("referentials:paymentTerms.dialog.trancheDaysLabel")}
                       </Label>
                       <Input
@@ -703,6 +718,7 @@ export function PaymentTermsPage() {
                         value={row.jours}
                         onChange={(e) => updateTrancheRow(idx, "jours", e.target.value)}
                         required
+                        aria-required="true"
                       />
                     </div>
                     <div className="col-span-2 flex justify-end">
@@ -748,6 +764,8 @@ export function PaymentTermsPage() {
                 </span>
               </div>
             </div>
+
+            <RequiredFieldsLegend />
 
             <DialogFooter>
               <Button

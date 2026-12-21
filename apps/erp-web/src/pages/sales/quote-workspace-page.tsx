@@ -38,6 +38,7 @@ import {
   CardTitle,
   Input,
   Label,
+  RequiredMark,
   Separator,
   Skeleton,
   Switch,
@@ -45,6 +46,7 @@ import {
   cn
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
@@ -1064,6 +1066,8 @@ export function QuoteWorkspacePage() {
         )}
       </div>
 
+      {isEditable && <RequiredFieldsLegend />}
+
       {/* Compact 2-Column Header Card */}
       <div className="grid gap-4 lg:grid-cols-2">
         {/* Column 1: Client + Credit Gauge + Fiscal Badges */}
@@ -1071,6 +1075,7 @@ export function QuoteWorkspacePage() {
           <CardHeader className="pb-3">
             <CardTitle className="text-sm font-semibold">
               {t("sales:quotes.header.clientSection")}
+              {isEditable && <RequiredMark />}
             </CardTitle>
           </CardHeader>
           <CardContent className="space-y-4">
@@ -1183,7 +1188,7 @@ export function QuoteWorkspacePage() {
           <CardContent className="space-y-4">
             <div className="grid gap-3 sm:grid-cols-3">
               <div className="space-y-1.5">
-                <Label htmlFor="quote-date-devis" className="text-xs">
+                <Label htmlFor="quote-date-devis" required={isEditable} className="text-xs">
                   {t("sales:quotes.header.dateDevis")}
                 </Label>
                 <Input
@@ -1191,6 +1196,7 @@ export function QuoteWorkspacePage() {
                   type="date"
                   value={dateDevis}
                   disabled={!isEditable}
+                  aria-required="true"
                   onChange={(e) => handleDateDevisChange(e.target.value)}
                   dir="ltr"
                   className="h-9 tabular-nums"
@@ -1218,7 +1224,7 @@ export function QuoteWorkspacePage() {
               </div>
 
               <div className="space-y-1.5">
-                <Label htmlFor="quote-delivery-date" className="text-xs">
+                <Label htmlFor="quote-delivery-date" required={isEditable} className="text-xs">
                   {t("sales:quotes.header.deliveryDate")}
                 </Label>
                 <Input
@@ -1227,6 +1233,7 @@ export function QuoteWorkspacePage() {
                   value={dateLivraison}
                   min={dateDevis}
                   disabled={!isEditable}
+                  aria-required="true"
                   onChange={(e) => setDateLivraison(e.target.value)}
                   dir="ltr"
                   className="h-9 tabular-nums"
@@ -1235,13 +1242,14 @@ export function QuoteWorkspacePage() {
             </div>
 
             <div className="space-y-1.5">
-              <Label htmlFor="quote-payment-term" className="text-xs">
+              <Label htmlFor="quote-payment-term" required={isEditable} className="text-xs">
                 {t("sales:quotes.header.paymentTerm")}
               </Label>
               <select
                 id="quote-payment-term"
                 value={modalitePaiementId}
                 disabled={!isEditable}
+                aria-required="true"
                 onChange={(e) => setModalitePaiementId(e.target.value)}
                 className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
               >
@@ -1307,8 +1315,12 @@ export function QuoteWorkspacePage() {
                   <th className="w-10 px-3 py-2 text-start">#</th>
                   <th className="min-w-[260px] px-3 py-2 text-start">
                     {t("sales:quotes.lines.article")}
+                    {isEditable && <RequiredMark />}
                   </th>
-                  <th className="w-28 px-2 py-2 text-end">{t("sales:quotes.lines.quantity")}</th>
+                  <th className="w-28 px-2 py-2 text-end">
+                    {t("sales:quotes.lines.quantity")}
+                    {isEditable && <RequiredMark />}
+                  </th>
                   <th className="w-20 px-2 py-2 text-start">{t("sales:quotes.lines.unit")}</th>
                   <th className="w-36 px-2 py-2 text-end">{t("sales:quotes.lines.unitPriceHt")}</th>
                   <th className="w-24 px-2 py-2 text-end">{t("sales:quotes.lines.discountPct")}</th>
@@ -1387,6 +1399,7 @@ export function QuoteWorkspacePage() {
                         <Input
                           value={line.quantite}
                           disabled={!isEditable}
+                          aria-required="true"
                           dir="ltr"
                           onChange={(e) =>
                             setLines((prev) =>

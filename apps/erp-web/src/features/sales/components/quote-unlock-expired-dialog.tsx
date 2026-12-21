@@ -13,6 +13,7 @@ import {
   Label,
   Textarea
 } from "@repo/ui";
+import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 import { getApiErrorTranslationKey } from "../../../lib/api-client.js";
 import { useUnlockExpiredQuoteMutation } from "../quotes-hooks.js";
 
@@ -71,7 +72,7 @@ export function QuoteUnlockExpiredDialog({
           </DialogHeader>
 
           <div className="space-y-2">
-            <Label htmlFor="quote-unlock-expired-motif">
+            <Label htmlFor="quote-unlock-expired-motif" required>
               {t("sales:quotes.unlockExpiredModal.reasonLabel")}
             </Label>
             <Textarea
@@ -82,6 +83,7 @@ export function QuoteUnlockExpiredDialog({
               rows={3}
               maxLength={1000}
               required
+              aria-required="true"
             />
             <p className="text-[11px] text-muted-foreground">
               {t("sales:quotes.unlockExpiredModal.minCharsHint", {
@@ -90,6 +92,8 @@ export function QuoteUnlockExpiredDialog({
               })}
             </p>
           </div>
+
+          <RequiredFieldsLegend />
 
           <DialogFooter className="gap-2">
             <Button type="button" variant="outline" onClick={() => onOpenChange(false)}>

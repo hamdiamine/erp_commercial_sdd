@@ -1,5 +1,5 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
-import { apiRequest } from "../../lib/api-client.js";
+import { apiRequest, apiRequestBlob } from "../../lib/api-client.js";
 import { SALES_ORDERS_KEY } from "./orders-hooks.js";
 import type {
   CreateDeliveryNoteFromOrderPayload,
@@ -184,12 +184,5 @@ export async function fetchDeliveryNotePdfBlob(
   if (valued !== undefined) {
     params.set("valued", valued ? "true" : "false");
   }
-  const response = await fetch(`/api/sales/delivery-notes/${id}/pdf?${params.toString()}`, {
-    method: "GET",
-    credentials: "include"
-  });
-  if (!response.ok) {
-    throw new Error("PDF_FETCH_FAILED");
-  }
-  return response.blob();
+  return apiRequestBlob(`/api/sales/delivery-notes/${id}/pdf?${params.toString()}`);
 }
