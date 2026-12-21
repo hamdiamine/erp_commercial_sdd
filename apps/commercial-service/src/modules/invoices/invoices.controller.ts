@@ -5,7 +5,9 @@ import type {
   CreateInvoiceBody,
   CreateInvoiceFromDeliveryNotesBody,
   CreateInvoiceFromOrderBody,
+  CreateInvoiceFromQuoteBody,
   FromOrderParams,
+  FromQuoteParams,
   InvoiceIdParams,
   InvoicePdfQuery,
   ListInvoicesQuery,
@@ -34,6 +36,17 @@ export class InvoicesController {
     const ctx = extractTenantContext(request);
     const body = request.body as CreateInvoiceBody;
     const created = await this.service.create(ctx, body);
+    return reply.status(201).send(created);
+  };
+
+  createFromQuote = async (
+    request: FastifyRequest,
+    reply: FastifyReply
+  ): Promise<FastifyReply> => {
+    const ctx = extractTenantContext(request);
+    const params = request.params as FromQuoteParams;
+    const body = request.body as CreateInvoiceFromQuoteBody;
+    const created = await this.service.createFromQuote(ctx, params.quoteId, body);
     return reply.status(201).send(created);
   };
 

@@ -95,6 +95,8 @@
     "ERR-FAC-BL-MIXED-CLIENTS": "Tous les bons de livraison sélectionnés doivent appartenir au même client.",
     "ERR-FAC-BL-NOT-VALIDATED": "Seuls les bons de livraison validés (ou partiellement facturés) peuvent être facturés.",
     "ERR-FAC-BL-REQUIRED-FOR-GOODS": "Un Bon de Livraison est obligatoire avant facturation des biens matériels pour cette société.",
+    "ERR-FAC-EXCEEDS-QUOTE": "La quantité facturée dépasse le reliquat disponible sur le devis.",
+    "ERR-FAC-VALANT-BL-CONFLICT": "Une facture déjà rattachée à des Bons de Livraison ne peut pas être marquée comme « Facture valant BL ».",
     "ERR-FAC-PRICE-LOCKED": "Le prix unitaire HT de cet article est verrouillé en facturation et ne peut pas être modifié.",
     "ERR-FAC-PENALTY-LOCKED": "La surcharge manuelle de la pénalité n'est pas autorisée par cette formule.",
     "ERR-FAC-IMMUTABLE": "Cette facture n'est plus modifiable dans son statut actuel (immuabilité légale).",

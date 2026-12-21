@@ -42,13 +42,15 @@ import {
   type InvoiceTenantSnapshot,
   type OrderForInvoicingRecord,
   type PaymentScheduleRecord,
-  type PaymentScheduleWriteData
+  type PaymentScheduleWriteData,
+  type QuoteForInvoicingLine
 } from "./invoices.repository.js";
 import type {
   CancelValidationBody,
   CreateInvoiceBody,
   CreateInvoiceFromDeliveryNotesBody,
   CreateInvoiceFromOrderBody,
+  CreateInvoiceFromQuoteBody,
   InvoiceLineInput,
   ListInvoicesQuery,
   UpdateInvoiceBody
@@ -62,6 +64,7 @@ export interface InvoiceActorContext {
 
 export interface InvoiceLineDto {
   id: string;
+  devis_ligne_id: string | null;
   commande_ligne_id: string | null;
   bl_ligne_id: string | null;
   ordre: number;
@@ -145,7 +148,9 @@ export interface InvoiceDto {
   reference_facture: string;
   has_legal_number: boolean;
   exercice_comptable: number;
+  devis_id: string | null;
   commande_id: string | null;
+  valant_bl: boolean;
   client_id: string;
   secteur_zone_id: string;
   modalite_paiement_id: string;
@@ -191,6 +196,11 @@ export interface InvoiceDto {
   updated_at: string;
   updated_by: string;
   version_lock: number;
+  devis?: {
+    id: string;
+    numero_devis: string;
+    version_num: number;
+  } | null;
   commande?: {
     id: string;
     numero_commande: string;
@@ -381,6 +391,7 @@ export function buildPaymentSchedule(
 function mapLineDto(line: InvoiceLineRecord): InvoiceLineDto {
   return {
     id: line.id,
+    devis_ligne_id: line.devis_ligne_id ?? null,
     commande_ligne_id: line.commande_ligne_id,
     bl_ligne_id: line.bl_ligne_id ?? null,
     ordre: line.ordre,
@@ -441,7 +452,9 @@ function toDto(record: InvoiceRecord, todayIso: string): InvoiceDto {
     reference_facture: record.reference_facture,
     has_legal_number: record.has_legal_number,
     exercice_comptable: record.exercice_comptable,
+    devis_id: record.devis_id ?? null,
     commande_id: record.commande_id,
+    valant_bl: Boolean(record.valant_bl),
     client_id: record.client_id,
     secteur_zone_id: record.secteur_zone_id,
     modalite_paiement_id: record.modalite_paiement_id,
@@ -489,6 +502,7 @@ function toDto(record: InvoiceRecord, todayIso: string): InvoiceDto {
     updated_at: record.updated_at.toISOString(),
     updated_by: record.updated_by,
     version_lock: record.version_lock,
+    ...(record.devis !== undefined ? { devis: record.devis } : {}),
     ...(record.commande !== undefined ? { commande: record.commande } : {}),
     commandes_liees:
       record.commandes_liees ?? (record.commande ? [record.commande] : []),
@@ -614,12 +628,24 @@ export class InvoicesService {
     return toDto(record, getTodayIso());
   }
 
+  private async resolveDefaultValantBl(
+    tenantId: string,
+    articleIds: string[],
+    explicit?: boolean
+  ): Promise<boolean> {
+    if (explicit !== undefined) return explicit;
+    if (!this.repository.findGoodsArticleIds || articleIds.length === 0) return false;
+    const goodsIds = await this.repository.findGoodsArticleIds(tenantId, articleIds);
+    return goodsIds.size > 0;
+  }
+
   private async computeLinesAndTotals(params: {
     ctx: InvoiceActorContext;
     customer: InvoiceCustomerSummaryRecord;
     dateFactureIso: string;
     lignesInput: InvoiceLineInput[];
     order?: OrderForInvoicingRecord | null;
+    quoteLineById?: Map<string, QuoteForInvoicingLine>;
     blLineById?: Map<string, DeliveryNoteForInvoicingLine>;
     fodecRateBps: number;
     stampDutyMillimes: number;
@@ -668,6 +694,7 @@ export class InvoicesService {
     const fiscalLines: FiscalLineInput[] = [];
     const preparedMeta: Array<{
       ordre: number;
+      devis_ligne_id: string | null;
       commande_ligne_id: string | null;
       bl_ligne_id: string | null;
       article_id: string;
@@ -714,6 +741,9 @@ export class InvoicesService {
       const linkedBlLine = lineInput.bl_ligne_id
         ? params.blLineById?.get(lineInput.bl_ligne_id) ?? null
         : null;
+      const linkedQuoteLine = lineInput.devis_ligne_id
+        ? params.quoteLineById?.get(lineInput.devis_ligne_id) ?? null
+        : null;
 
       let resolvedPriceStr: string;
       let tarifSource: TariffSource;
@@ -746,6 +776,24 @@ export class InvoicesService {
         tarifSourceId = linkedBlLine.tarif_source_id;
         resolvedTvaId = linkedBlLine.tva_id;
         resolvedRemisePct = linkedBlLine.taux_remise_pct;
+
+        if (prixVerrouille && lineInput.prix_unitaire_ht !== undefined) {
+          const submittedMillimes = tndStringToMillimesBigInt(lineInput.prix_unitaire_ht);
+          const expectedMillimes = tndStringToMillimesBigInt(resolvedPriceStr);
+          if (submittedMillimes !== expectedMillimes) {
+            throw new AppError(
+              400,
+              "ERR-FAC-PRICE-LOCKED",
+              `Le prix unitaire HT de l'article ${article.code} est verrouillé en facturation (${resolvedPriceStr} TND)`
+            );
+          }
+        }
+      } else if (linkedQuoteLine) {
+        resolvedPriceStr = linkedQuoteLine.prix_unitaire_ht;
+        tarifSource = linkedQuoteLine.tarif_source;
+        tarifSourceId = linkedQuoteLine.tarif_source_id;
+        resolvedTvaId = linkedQuoteLine.tva_id;
+        resolvedRemisePct = linkedQuoteLine.taux_remise_pct;
 
         if (prixVerrouille && lineInput.prix_unitaire_ht !== undefined) {
           const submittedMillimes = tndStringToMillimesBigInt(lineInput.prix_unitaire_ht);
@@ -862,6 +910,7 @@ export class InvoicesService {
 
       preparedMeta.push({
         ordre: idx + 1,
+        devis_ligne_id: lineInput.devis_ligne_id ?? null,
         commande_ligne_id: lineInput.commande_ligne_id ?? null,
         bl_ligne_id: lineInput.bl_ligne_id ?? null,
         article_id: article.id,
@@ -1073,12 +1122,19 @@ export class InvoicesService {
 
     const exercice = Number(body.date_facture.slice(0, 4));
     const tempRef = `BROUIL-FAC-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+    const valantBl = await this.resolveDefaultValantBl(
+      ctx.tenantId,
+      linesWrite.map((l) => l.article_id),
+      body.valant_bl
+    );
 
     const created = await this.repository.create({
       tenant_id: ctx.tenantId,
       reference_facture: tempRef,
       exercice_comptable: exercice,
+      devis_id: null,
       commande_id: null,
+      valant_bl: valantBl,
       client_id: customer.id,
       secteur_zone_id: customer.secteur_zone_id,
       modalite_paiement_id: paymentTerm.id,
@@ -1389,11 +1445,29 @@ export class InvoicesService {
     const exercice = Number(dateFactureIso.slice(0, 4));
     const tempRef = `BROUIL-FAC-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
 
+    if (linkedDeliveryNoteIds.length > 0 && body?.valant_bl === true) {
+      throw new AppError(
+        400,
+        "ERR-FAC-VALANT-BL-CONFLICT",
+        "Une facture rattachée à des Bons de Livraison ne peut pas être marquée comme « Facture valant BL »"
+      );
+    }
+    const valantBl =
+      linkedDeliveryNoteIds.length > 0
+        ? false
+        : await this.resolveDefaultValantBl(
+            ctx.tenantId,
+            linesWrite.map((l) => l.article_id),
+            body?.valant_bl
+          );
+
     const created = await this.repository.create({
       tenant_id: ctx.tenantId,
       reference_facture: tempRef,
       exercice_comptable: exercice,
+      devis_id: null,
       commande_id: order.id,
+      valant_bl: valantBl,
       client_id: customer.id,
       secteur_zone_id: order.secteur_zone_id,
       modalite_paiement_id: paymentTerm.id,
@@ -1632,11 +1706,21 @@ export class InvoicesService {
     const { lastDueDate } = buildPaymentSchedule(dateFactureIso, paymentTerm, netAPayerMillimes);
     const dateFacture = parseIsoDate(dateFactureIso);
 
+    if (body.valant_bl === true) {
+      throw new AppError(
+        400,
+        "ERR-FAC-VALANT-BL-CONFLICT",
+        "Une facture rattachée à des Bons de Livraison ne peut pas être marquée comme « Facture valant BL »"
+      );
+    }
+
     const created = await this.repository.create({
       tenant_id: ctx.tenantId,
       reference_facture: `BROUIL-FAC-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
       exercice_comptable: dateFacture.getUTCFullYear(),
+      devis_id: null,
       commande_id: singleOrderId,
+      valant_bl: false,
       client_id: customer.id,
       secteur_zone_id: primaryBl.secteur_zone_id,
       modalite_paiement_id: paymentTerm.id,
@@ -1697,6 +1781,283 @@ export class InvoicesService {
     return toDto(created, getTodayIso());
   }
 
+  async createFromQuote(
+    ctx: InvoiceActorContext,
+    quoteId: string,
+    body?: CreateInvoiceFromQuoteBody
+  ): Promise<InvoiceDto> {
+    if (!this.repository.findQuoteForInvoicing || !this.repository.createFromQuoteAtomic) {
+      throw new AppError(
+        501,
+        "NOT_IMPLEMENTED",
+        "Conversion directe Devis → Facture non supportée par ce repository"
+      );
+    }
+
+    const quote = await this.repository.findQuoteForInvoicing(ctx.tenantId, quoteId);
+    if (!quote) {
+      throw new AppError(404, "NOT_FOUND", "Devis introuvable");
+    }
+
+    if (quote.statut === "CONVERTI") {
+      throw new AppError(
+        409,
+        "ERR-DEV-ALREADY-CONVERTED",
+        "Ce devis a déjà été intégralement converti"
+      );
+    }
+
+    const dateFactureIso = body?.date_facture ?? body?.dateFacture ?? getTodayIso();
+    const dateExpirationIso = formatIsoDate(quote.date_expiration);
+    const isExpired = quote.statut === "EXPIRE" || dateExpirationIso < dateFactureIso;
+
+    if (isExpired && !quote.expiration_debloquee) {
+      throw new AppError(
+        409,
+        "ERR-CMD-002",
+        "Impossible de facturer un devis expiré sans déblocage préalable"
+      );
+    }
+
+    const statusAllowed =
+      quote.statut === "VALIDE" ||
+      quote.statut === "CONVERTI_PARTIELLEMENT" ||
+      (quote.statut === "EXPIRE" && quote.expiration_debloquee);
+
+    if (!statusAllowed) {
+      throw new AppError(
+        409,
+        "ERR-SALES-INVALID-TRANSITION",
+        "Seul un devis VALIDE ou CONVERTI_PARTIELLEMENT peut être facturé directement"
+      );
+    }
+
+    const customer = await this.repository.findCustomerById(ctx.tenantId, quote.client_id);
+    if (!customer) {
+      throw new AppError(404, "NOT_FOUND", "Client introuvable");
+    }
+    if (
+      customer.statut === "BLOQUE_RECOUVREMENT" ||
+      customer.statut === "CONTENTIEUX" ||
+      customer.statut === "INACTIF"
+    ) {
+      throw new AppError(
+        403,
+        "ERR-CMD-001",
+        "Création interdite : le client est bloqué en recouvrement, contentieux ou inactif"
+      );
+    }
+
+    const paymentTermId =
+      body?.modalite_paiement_id ?? body?.modalitePaiementId ?? quote.modalite_paiement_id;
+    const paymentTerm = await this.repository.findPaymentTermById(ctx.tenantId, paymentTermId);
+    if (!paymentTerm) {
+      throw new AppError(404, "NOT_FOUND", "Modalité de paiement introuvable");
+    }
+
+    const quoteLineMap = new Map(quote.lignes.map((l) => [l.id, l]));
+    const requestedLines = body?.lignes ?? body?.lines;
+    const selectedInputs: InvoiceLineInput[] = [];
+
+    if (!requestedLines) {
+      for (const ql of quote.lignes) {
+        const totalMilli = tndStringToMillimesBigInt(ql.quantite);
+        const orderedMilli = tndStringToMillimesBigInt(ql.qte_commandee);
+        const directInvoicedMilli = tndStringToMillimesBigInt(ql.qte_facturee_directe);
+        const consumedMilli = orderedMilli + directInvoicedMilli;
+        const remainingMilli = totalMilli > consumedMilli ? totalMilli - consumedMilli : 0n;
+        if (remainingMilli > 0n) {
+          selectedInputs.push({
+            devis_ligne_id: ql.id,
+            article_id: ql.article_id,
+            designation_complementaire: ql.designation_complementaire,
+            quantite: millimesBigIntToTndString(remainingMilli),
+            prix_unitaire_ht: ql.prix_unitaire_ht,
+            discount_type: ql.discount_type,
+            taux_remise_pct: Number(ql.taux_remise_pct),
+            remise_fixe_tnd: ql.remise_fixe_tnd,
+            tva_id: ql.tva_id
+          });
+        }
+      }
+      if (selectedInputs.length === 0) {
+        throw new AppError(
+          409,
+          "ERR-DEV-ALREADY-CONVERTED",
+          "Aucun reliquat restant à facturer sur ce devis"
+        );
+      }
+    } else {
+      const seenLineIds = new Set<string>();
+      for (const reqLine of requestedLines) {
+        const devisLigneId = reqLine.devis_ligne_id ?? reqLine.devisLigneId!;
+        if (seenLineIds.has(devisLigneId)) {
+          throw new AppError(
+            400,
+            "VALIDATION_ERROR",
+            "Une même ligne de devis ne peut pas être sélectionnée plusieurs fois"
+          );
+        }
+        seenLineIds.add(devisLigneId);
+
+        const ql = quoteLineMap.get(devisLigneId);
+        if (!ql) {
+          throw new AppError(
+            400,
+            "VALIDATION_ERROR",
+            `La ligne de devis ${devisLigneId} n'appartient pas à ce devis`
+          );
+        }
+
+        const qtyStr =
+          typeof reqLine.quantite === "number"
+            ? millimesBigIntToTndString(BigInt(Math.round(reqLine.quantite * 1000)))
+            : normalizeDecimal(reqLine.quantite, 3);
+        const qtyMilli = tndStringToMillimesBigInt(qtyStr);
+        if (qtyMilli <= 0n) {
+          throw new AppError(400, "VALIDATION_ERROR", "La quantité facturée doit être positive");
+        }
+
+        const totalMilli = tndStringToMillimesBigInt(ql.quantite);
+        const orderedMilli = tndStringToMillimesBigInt(ql.qte_commandee);
+        const directInvoicedMilli = tndStringToMillimesBigInt(ql.qte_facturee_directe);
+        const consumedMilli = orderedMilli + directInvoicedMilli;
+        const remainingMilli = totalMilli > consumedMilli ? totalMilli - consumedMilli : 0n;
+
+        if (qtyMilli > remainingMilli) {
+          throw new AppError(
+            400,
+            "ERR-FAC-EXCEEDS-QUOTE",
+            `La quantité demandée (${qtyStr}) dépasse le reliquat disponible (${millimesBigIntToTndString(remainingMilli)}) pour l'article ${ql.code_article_snapshot}`
+          );
+        }
+
+        selectedInputs.push({
+          devis_ligne_id: ql.id,
+          article_id: ql.article_id,
+          designation_complementaire:
+            reqLine.designation_complementaire !== undefined
+              ? reqLine.designation_complementaire
+              : ql.designation_complementaire,
+          quantite: qtyStr,
+          prix_unitaire_ht: ql.prix_unitaire_ht,
+          discount_type: ql.discount_type,
+          taux_remise_pct: Number(ql.taux_remise_pct),
+          remise_fixe_tnd: ql.remise_fixe_tnd,
+          tva_id: ql.tva_id
+        });
+      }
+    }
+
+    if (this.repository.isBlRequiredForGoods && this.repository.findGoodsArticleIds) {
+      const blRequired = await this.repository.isBlRequiredForGoods(ctx.tenantId);
+      if (blRequired) {
+        const goodsIds = await this.repository.findGoodsArticleIds(
+          ctx.tenantId,
+          selectedInputs.map((l) => l.article_id)
+        );
+        if (goodsIds.size > 0) {
+          throw new AppError(
+            400,
+            "ERR-FAC-BL-REQUIRED-FOR-GOODS",
+            "Le paramètre BL_OBLIGATOIRE_POUR_BIENS est activé : les biens matériels doivent faire l'objet d'un Bon de Livraison avant facturation"
+          );
+        }
+      }
+    }
+
+    const fiscalParams = await this.repository.getTenantFiscalParams(ctx.tenantId);
+    const tenantSnapshot = await this.repository.getTenantCompanySnapshot(ctx.tenantId);
+
+    const { linesWrite, fiscal } = await this.computeLinesAndTotals({
+      ctx,
+      customer,
+      dateFactureIso,
+      lignesInput: selectedInputs,
+      quoteLineById: quoteLineMap,
+      fodecRateBps: fiscalParams.fodecRateBps,
+      stampDutyMillimes: fiscalParams.stampDutyMillimes
+    });
+
+    const montantHt = millimesBigIntToTndString(BigInt(fiscal.totals.total_net_ht_millimes));
+    const montantTtc = millimesBigIntToTndString(BigInt(fiscal.totals.total_ttc_millimes));
+    const netAPayerMillimes = BigInt(fiscal.totals.total_ttc_millimes);
+    const netAPayerTtc = millimesBigIntToTndString(netAPayerMillimes);
+
+    const { lastDueDate } = buildPaymentSchedule(dateFactureIso, paymentTerm, netAPayerMillimes);
+    const dateFacture = parseIsoDate(dateFactureIso);
+    const explicitValantBl = body?.valant_bl ?? body?.valantBl;
+    const valantBl = await this.resolveDefaultValantBl(
+      ctx.tenantId,
+      linesWrite.map((l) => l.article_id),
+      explicitValantBl
+    );
+
+    const created = await this.repository.createFromQuoteAtomic(
+      {
+        tenant_id: ctx.tenantId,
+        reference_facture: `BROUIL-FAC-${crypto.randomUUID().slice(0, 8).toUpperCase()}`,
+        exercice_comptable: dateFacture.getUTCFullYear(),
+        devis_id: quote.id,
+        commande_id: null,
+        valant_bl: valantBl,
+        client_id: customer.id,
+        secteur_zone_id: customer.secteur_zone_id,
+        modalite_paiement_id: paymentTerm.id,
+        formule_penalite_id: null,
+        date_facture: dateFacture,
+        date_echeance: lastDueDate,
+        nb_jours_retard_penalite: 0,
+        penalite_calculee_tnd: "0.000",
+        penalite_appliquee_tnd: "0.000",
+        penalite_surchargee: false,
+        penalite_motif_surcharge: null,
+        montant_brut_ht: millimesBigIntToTndString(BigInt(fiscal.totals.total_gross_ht_millimes)),
+        total_remise: millimesBigIntToTndString(BigInt(fiscal.totals.total_discount_millimes)),
+        montant_ht: montantHt,
+        montant_fodec: millimesBigIntToTndString(BigInt(fiscal.totals.total_fodec_millimes)),
+        total_base_tva: millimesBigIntToTndString(BigInt(fiscal.totals.total_vat_base_millimes)),
+        montant_tva: millimesBigIntToTndString(BigInt(fiscal.totals.total_vat_millimes)),
+        total_tva_suspendue: millimesBigIntToTndString(
+          BigInt(fiscal.totals.total_suspended_vat_millimes)
+        ),
+        timbre_fiscal_applique: fiscal.stamp_duty_applied,
+        timbre_fiscal: millimesBigIntToTndString(BigInt(fiscal.totals.stamp_duty_millimes)),
+        montant_ttc: montantTtc,
+        net_a_payer_ttc: netAPayerTtc,
+        vat_suspension_applied: fiscal.vat_suspension.applied,
+        vat_suspension_cert_snapshot: fiscal.vat_suspension.certificate_number,
+        vat_suspension_po_snapshot: fiscal.vat_suspension.purchase_order_ref,
+        montant_lettres_fr: amountToWordsTnd(netAPayerMillimes, "fr"),
+        montant_lettres_ar: amountToWordsTnd(netAPayerMillimes, "ar"),
+        ventilation_tva_json: fiscal.vat_breakdown,
+        client_snapshot_json: buildClientSnapshot(customer),
+        tenant_snapshot_json: tenantSnapshot,
+        notes: body?.notes !== undefined ? body.notes : quote.notes,
+        user_id: ctx.userId,
+        lignes: linesWrite
+      },
+      quote.id
+    );
+
+    await this.eventPublisher.publish({
+      event_id: crypto.randomUUID(),
+      event_type: "commercial.invoice.created",
+      event_version: 1,
+      timestamp: new Date().toISOString(),
+      tenant_id: ctx.tenantId,
+      user_id: ctx.userId,
+      correlation_id: ctx.correlationId,
+      payload: {
+        invoice_id: created.id,
+        customer_id: created.client_id,
+        total_ttc: created.net_a_payer_ttc
+      }
+    });
+
+    return toDto(created, getTodayIso());
+  }
+
   async update(
     ctx: InvoiceActorContext,
     id: string,
@@ -1744,6 +2105,7 @@ export class InvoicesService {
     const lignesInput: InvoiceLineInput[] =
       body.lignes ??
       existing.lignes.map((line) => ({
+        devis_ligne_id: line.devis_ligne_id ?? null,
         commande_ligne_id: line.commande_ligne_id,
         bl_ligne_id: line.bl_ligne_id ?? null,
         article_id: line.article_id,
@@ -1757,6 +2119,15 @@ export class InvoicesService {
       }));
 
     const updateLinkedBlIds = (existing.delivery_notes ?? []).map((d) => d.bon_livraison_id);
+    const nextValantBl =
+      body.valant_bl !== undefined ? body.valant_bl : Boolean(existing.valant_bl);
+    if (nextValantBl === true && updateLinkedBlIds.length > 0) {
+      throw new AppError(
+        400,
+        "ERR-FAC-VALANT-BL-CONFLICT",
+        "Une facture rattachée à des Bons de Livraison ne peut pas être marquée comme « Facture valant BL »"
+      );
+    }
     const updateLinkedBls =
       updateLinkedBlIds.length > 0 && this.repository.findDeliveryNotesForInvoicing
         ? await this.repository.findDeliveryNotesForInvoicing(ctx.tenantId, updateLinkedBlIds)
@@ -1870,6 +2241,7 @@ export class InvoicesService {
       montant_lettres_ar: amountToWordsTnd(netAPayerMillimes, "ar"),
       ventilation_tva_json: fiscal.vat_breakdown,
       client_snapshot_json: buildClientSnapshot(customer),
+      valant_bl: nextValantBl,
       notes: body.notes !== undefined ? body.notes : existing.notes,
       user_id: ctx.userId,
       lignes: linesWrite

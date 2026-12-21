@@ -349,7 +349,8 @@ class InMemoryQuotesRepository implements QuotesRepository {
         id: crypto.randomUUID(),
         tenant_id: data.tenant_id,
         devis_id: id,
-        qte_commandee: "0.000"
+        qte_commandee: "0.000",
+        qte_facturee_directe: "0.000"
       })),
       converted_orders: []
     };
@@ -387,7 +388,8 @@ class InMemoryQuotesRepository implements QuotesRepository {
       id: crypto.randomUUID(),
       tenant_id: tenantId,
       devis_id: id,
-      qte_commandee: "0.000"
+      qte_commandee: "0.000",
+      qte_facturee_directe: "0.000"
     }));
     return q;
   }

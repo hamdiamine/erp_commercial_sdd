@@ -3301,6 +3301,38 @@ paths:
         '409':
           $ref: '#/components/responses/Conflict'
 
+  /api/sales/invoices/from-quote/{quoteId}:
+    post:
+      tags: [Sales - Invoices]
+      summary: Mode C — Convertir directement un Devis (VALIDE ou CONVERTI_PARTIELLEMENT) en facture brouillon avec protection anti-double conversion
+      x-required-permission: invoice:create
+      parameters:
+        - name: quoteId
+          in: path
+          required: true
+          schema: { type: string, format: uuid }
+      requestBody:
+        required: false
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateInvoiceFromQuoteRequest'
+      responses:
+        '201':
+          description: Brouillon de facture créé depuis le devis (qte_facturee_directe incrémentée et statut devis mis à jour en transaction)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SalesInvoice'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
   /api/sales/invoices/{id}:
     get:
       tags: [Sales - Invoices]
@@ -3338,6 +3370,19 @@ paths:
                 $ref: '#/components/schemas/SalesInvoice'
         '400':
           $ref: '#/components/responses/BadRequest'
+        '409':
+          $ref: '#/components/responses/Conflict'
+    delete:
+      tags: [Sales - Invoices]
+      summary: Supprimer / annuler une facture brouillon (EN_COURS uniquement ; libère qte_facturee_directe et réajuste com_devis.statut si issue d'un devis ; retourne 409 ERR-FAC-IMMUTABLE si validée)
+      x-required-permission: invoice:create
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '204':
+          description: Brouillon de facture supprimé et éventuelles quantités devis libérées
+        '404':
+          $ref: '#/components/responses/NotFound'
         '409':
           $ref: '#/components/responses/Conflict'
 
@@ -3430,7 +3475,7 @@ paths:
   /api/sales/invoices/{id}/pdf:
     get:
       tags: [Sales - Invoices]
-      summary: Générer et télécharger le PDF légal tunisien de la facture
+      summary: Générer et télécharger le PDF légal tunisien de la facture (titre « FACTURE / BON DE LIVRAISON » + double cadre signature/cachet de réception client si valant_bl = true)
       x-required-permission: sales:read
       parameters:
         - $ref: '#/components/parameters/ResourceId'
@@ -5875,7 +5920,8 @@ components:
         unite_code_snapshot: { type: string }
         quantite: { type: string }
         qte_commandee: { type: string, description: "Cumul déjà converti en commande(s) sur une ligne de devis" }
-        devis_ligne_id: { type: string, format: uuid, nullable: true }
+        qte_facturee_directe: { type: string, description: "Cumul déjà facturé directement depuis une ligne de devis sans commande (reliquat_devis = quantite - qte_commandee - qte_facturee_directe)" }
+        devis_ligne_id: { type: string, format: uuid, nullable: true, description: "Lien vers com_devis_ligne sur une ligne de commande ou une ligne de facture issue directement d'un devis" }
         prix_unitaire_ht: { $ref: '#/components/schemas/TndAmountString' }
         tarif_source: { $ref: '#/components/schemas/TariffSource' }
         tarif_source_id: { type: string, format: uuid, nullable: true }
@@ -6103,6 +6149,9 @@ components:
           description: Optionnel — par défaut DELIVERED_ONLY si la commande possède des lignes de BL validées non facturées, sinon ORDER_REMAINING.
         date_facture: { type: string, format: date }
         modalite_paiement_id: { type: string, format: uuid }
+        valant_bl:
+          type: boolean
+          description: Optionnel — pré-coché à true en mode ORDER_REMAINING si au moins une ligne est matérielle ; forcé à false (400 ERR-FAC-VALANT-BL-CONFLICT si true) en mode DELIVERED_ONLY.
         nb_jours_retard_penalite: { type: integer, minimum: 0, default: 0 }
         lignes:
           type: array
@@ -6441,6 +6490,26 @@ components:
               bl_ligne_id: { type: string, format: uuid }
               quantite: { type: string, pattern: '^\d+(\.\d{1,3})?$' }
 
+    CreateInvoiceFromQuoteRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        dateFacture: { type: string, format: date }
+        modalitePaiementId: { type: string, format: uuid }
+        valantBl:
+          type: boolean
+          description: Optionnel — pré-coché à true par défaut si au moins une ligne porte sur un article matériel (non-service).
+        lines:
+          type: array
+          description: Optionnel — si omis, facture 100 % du reliquat_devis disponible (quantite - qte_commandee - qte_facturee_directe) de toutes les lignes du devis.
+          minItems: 1
+          items:
+            type: object
+            required: [devisLigneId, quantite]
+            properties:
+              devisLigneId: { type: string, format: uuid }
+              quantite: { type: number, exclusiveMinimum: 0 }
+
     CreateSalesInvoiceRequest:
       type: object
       additionalProperties: false
@@ -6449,6 +6518,9 @@ components:
         client_id: { type: string, format: uuid }
         date_facture: { type: string, format: date }
         modalite_paiement_id: { type: string, format: uuid }
+        valant_bl:
+          type: boolean
+          description: Optionnel — pré-coché à true par défaut si au moins une ligne porte sur un article matériel (non-service).
         formule_penalite_id: { type: string, format: uuid, nullable: true }
         nb_jours_retard_penalite: { type: integer, minimum: 0, default: 0 }
         penalite_appliquee_tnd: { $ref: '#/components/schemas/TndAmountString' }
@@ -6465,6 +6537,9 @@ components:
       properties:
         date_facture: { type: string, format: date }
         modalite_paiement_id: { type: string, format: uuid }
+        valant_bl:
+          type: boolean
+          description: Modifiable librement en brouillon (EN_COURS) sauf si la facture est rattachée à 1..N BL (400 ERR-FAC-VALANT-BL-CONFLICT si true).
         formule_penalite_id: { type: string, format: uuid, nullable: true }
         nb_jours_retard_penalite: { type: integer, minimum: 0 }
         penalite_appliquee_tnd: { $ref: '#/components/schemas/TndAmountString' }
@@ -6499,6 +6574,7 @@ components:
         - date_facture
         - statut
         - statut_reglement
+        - valant_bl
         - total_net_ht
         - total_fodec
         - total_tva
@@ -6516,7 +6592,9 @@ components:
         tenant_id: { type: string, format: uuid }
         numero_facture: { type: string }
         exercice: { type: integer }
+        devis_id: { type: string, format: uuid, nullable: true, description: "Devis d'origine en cas de conversion directe Devis → Facture" }
         commande_id: { type: string, format: uuid, nullable: true }
+        valant_bl: { type: boolean, description: "Indique si la facture vaut Bon de Livraison à l'impression PDF (toujours false si com_facture_bl non vide)" }
         references_bc_client:
           type: array
           description: Liste des références BC client uniques non nulles des commandes couvertes par cette facture

@@ -57,7 +57,7 @@ import type {
 } from "../../features/referentials/types.js";
 import { ApiError } from "../../lib/api-client.js";
 
-const TND_AMOUNT_REGEX = /^\d+(\.\d{1,3})?$/;
+const TND_AMOUNT_REGEX = /^\d+([.,]\d{1,3})?$/;
 
 function normalizeToMillimes(raw: string): string {
   const trimmed = raw.trim().replace(",", ".");
@@ -109,6 +109,30 @@ const customerFormSchema = z.object({
 });
 
 type CustomerFormValues = z.infer<typeof customerFormSchema>;
+
+const FIELD_TAB_MAP: Record<keyof CustomerFormValues, SheetTab> = {
+  code_client: "identityFiscal",
+  type_client: "identityFiscal",
+  raison_sociale: "identityFiscal",
+  matricule_fiscal: "identityFiscal",
+  registre_rne: "identityFiscal",
+  exonere_tva: "identityFiscal",
+  fodec_exempt: "identityFiscal",
+  stamp_duty_exempt: "identityFiscal",
+  vat_suspension_cert_number: "identityFiscal",
+  vat_suspension_po_ref: "identityFiscal",
+  vat_suspension_valid_from: "identityFiscal",
+  vat_suspension_valid_until: "identityFiscal",
+  categorie_client_id: "financial",
+  niveau_risque: "financial",
+  secteur_zone_id: "financial",
+  commercial_user_id: "financial",
+  modalite_paiement_id: "financial",
+  encours_autorise_tnd: "financial",
+  email_facturation: "contacts",
+  telephone: "contacts",
+  adresse: "contacts"
+};
 
 export function CustomersPage() {
   const { t, i18n } = useTranslation(["referentials", "common", "errors"]);
@@ -262,61 +286,90 @@ export function CustomersPage() {
     setSheetOpen(true);
   };
 
-  const onSubmit = form.handleSubmit(async (values) => {
-    setApiError(null);
-    const commonPayload = {
-      raison_sociale: values.raison_sociale.trim(),
-      type_client: values.type_client,
-      matricule_fiscal: values.matricule_fiscal.trim().toUpperCase(),
-      registre_rne: values.registre_rne?.trim() ? values.registre_rne.trim() : null,
-      email_facturation: values.email_facturation.trim(),
-      telephone: values.telephone.trim(),
-      adresse: values.adresse.trim(),
-      categorie_client_id: values.categorie_client_id,
-      niveau_risque: values.niveau_risque,
-      secteur_zone_id: values.secteur_zone_id,
-      commercial_user_id: values.commercial_user_id,
-      modalite_paiement_id: values.modalite_paiement_id ? values.modalite_paiement_id : null,
-      encours_autorise_tnd: normalizeToMillimes(values.encours_autorise_tnd),
-      exonere_tva: values.exonere_tva,
-      fodec_exempt: values.fodec_exempt,
-      stamp_duty_exempt: values.stamp_duty_exempt,
-      vat_suspension_cert_number: values.vat_suspension_cert_number?.trim()
-        ? values.vat_suspension_cert_number.trim()
-        : null,
-      vat_suspension_po_ref: values.vat_suspension_po_ref?.trim()
-        ? values.vat_suspension_po_ref.trim()
-        : null,
-      vat_suspension_valid_from: values.vat_suspension_valid_from
-        ? values.vat_suspension_valid_from
-        : null,
-      vat_suspension_valid_until: values.vat_suspension_valid_until
-        ? values.vat_suspension_valid_until
-        : null
-    };
+  const onSubmit = form.handleSubmit(
+    async (values) => {
+      setApiError(null);
+      const commonPayload = {
+        raison_sociale: values.raison_sociale.trim(),
+        type_client: values.type_client,
+        matricule_fiscal: values.matricule_fiscal.trim().toUpperCase(),
+        registre_rne: values.registre_rne?.trim() ? values.registre_rne.trim() : null,
+        email_facturation: values.email_facturation.trim(),
+        telephone: values.telephone.trim(),
+        adresse: values.adresse.trim(),
+        categorie_client_id: values.categorie_client_id,
+        niveau_risque: values.niveau_risque,
+        secteur_zone_id: values.secteur_zone_id,
+        commercial_user_id: values.commercial_user_id,
+        modalite_paiement_id: values.modalite_paiement_id ? values.modalite_paiement_id : null,
+        encours_autorise_tnd: normalizeToMillimes(values.encours_autorise_tnd),
+        exonere_tva: values.exonere_tva,
+        fodec_exempt: values.fodec_exempt,
+        stamp_duty_exempt: values.stamp_duty_exempt,
+        vat_suspension_cert_number: values.vat_suspension_cert_number?.trim()
+          ? values.vat_suspension_cert_number.trim()
+          : null,
+        vat_suspension_po_ref: values.vat_suspension_po_ref?.trim()
+          ? values.vat_suspension_po_ref.trim()
+          : null,
+        vat_suspension_valid_from: values.vat_suspension_valid_from
+          ? values.vat_suspension_valid_from
+          : null,
+        vat_suspension_valid_until: values.vat_suspension_valid_until
+          ? values.vat_suspension_valid_until
+          : null
+      };
 
-    try {
-      if (editingCustomer) {
-        await updateMut.mutateAsync({
-          id: editingCustomer.id,
-          ...commonPayload,
-          version_lock: editingCustomer.version_lock
-        });
-        toast.success(t("referentials:customers.toasts.updated"));
-      } else {
-        await createMut.mutateAsync({
-          ...(values.code_client?.trim()
-            ? { code_client: values.code_client.trim().toUpperCase() }
-            : {}),
-          ...commonPayload
-        });
-        toast.success(t("referentials:customers.toasts.created"));
+      try {
+        if (editingCustomer) {
+          await updateMut.mutateAsync({
+            id: editingCustomer.id,
+            ...commonPayload,
+            version_lock: editingCustomer.version_lock
+          });
+          toast.success(t("referentials:customers.toasts.updated"));
+        } else {
+          await createMut.mutateAsync({
+            ...(values.code_client?.trim()
+              ? { code_client: values.code_client.trim().toUpperCase() }
+              : {}),
+            ...commonPayload
+          });
+          toast.success(t("referentials:customers.toasts.created"));
+        }
+        setSheetOpen(false);
+      } catch (err) {
+        setApiError(resolveApiError(err));
       }
-      setSheetOpen(false);
-    } catch (err) {
-      setApiError(resolveApiError(err));
+    },
+    (errors) => {
+      const errorKeys = Object.keys(errors) as Array<keyof CustomerFormValues>;
+      if (errorKeys.length === 0) return;
+
+      const fieldLabelMap: Partial<Record<keyof CustomerFormValues, string>> = {
+        raison_sociale: t("referentials:customers.sheet.nameLabel"),
+        matricule_fiscal: t("referentials:customers.sheet.taxIdLabel"),
+        categorie_client_id: t("referentials:customers.sheet.categoryLabel"),
+        secteur_zone_id: t("referentials:customers.sheet.sectorLabel"),
+        encours_autorise_tnd: t("referentials:customers.sheet.creditAuthorizedLabel"),
+        commercial_user_id: t("referentials:customers.sheet.commercialUserLabel"),
+        email_facturation: t("referentials:customers.sheet.emailLabel"),
+        telephone: t("referentials:customers.sheet.phoneLabel"),
+        adresse: t("referentials:customers.sheet.addressLabel")
+      };
+
+      const firstErrorField = errorKeys[0]!;
+      const targetTab = FIELD_TAB_MAP[firstErrorField];
+      if (targetTab && targetTab !== activeTab) {
+        setActiveTab(targetTab);
+      }
+
+      const labels = errorKeys.map((k) => fieldLabelMap[k] ?? String(k));
+      const msg = `${t("errors:api.VALIDATION_ERROR")} : ${labels.join(", ")}`;
+      setApiError(msg);
+      toast.error(msg);
     }
-  });
+  );
 
   const confirmToggleStatus = async () => {
     if (!statusTarget) return;
@@ -661,26 +714,38 @@ export function CustomersPage() {
             role="tablist"
             className="mt-4 grid grid-cols-3 gap-1 rounded-md border border-border bg-muted/40 p-1"
           >
-            {(["identityFiscal", "financial", "contacts"] as const).map((tabKey) => (
-              <button
-                key={tabKey}
-                type="button"
-                role="tab"
-                aria-selected={activeTab === tabKey}
-                onClick={() => setActiveTab(tabKey)}
-                className={cn(
-                  "rounded-sm px-2.5 py-1.5 text-xs font-medium transition-colors",
-                  activeTab === tabKey
-                    ? "bg-background text-foreground shadow-sm"
-                    : "text-muted-foreground hover:text-foreground"
-                )}
-              >
-                {t(`referentials:customers.tabs.${tabKey}`)}
-              </button>
-            ))}
+            {(["identityFiscal", "financial", "contacts"] as const).map((tabKey) => {
+              const hasTabError = (
+                Object.keys(form.formState.errors) as Array<keyof CustomerFormValues>
+              ).some((field) => FIELD_TAB_MAP[field] === tabKey);
+              return (
+                <button
+                  key={tabKey}
+                  type="button"
+                  role="tab"
+                  aria-selected={activeTab === tabKey}
+                  onClick={() => setActiveTab(tabKey)}
+                  className={cn(
+                    "inline-flex items-center justify-center gap-1.5 rounded-sm px-2.5 py-1.5 text-xs font-medium transition-colors",
+                    activeTab === tabKey
+                      ? "bg-background text-foreground shadow-sm"
+                      : "text-muted-foreground hover:text-foreground",
+                    hasTabError && "text-destructive"
+                  )}
+                >
+                  <span>{t(`referentials:customers.tabs.${tabKey}`)}</span>
+                  {hasTabError && (
+                    <span
+                      aria-hidden="true"
+                      className="h-1.5 w-1.5 shrink-0 rounded-full bg-destructive"
+                    />
+                  )}
+                </button>
+              );
+            })}
           </div>
 
-          <form onSubmit={onSubmit} className="mt-5 space-y-4">
+          <form onSubmit={onSubmit} noValidate className="mt-5 space-y-4">
             {apiError && (
               <div className="flex items-start gap-2 rounded-md border border-destructive/40 bg-destructive/10 p-3 text-sm text-destructive">
                 <AlertCircle className="mt-0.5 h-4 w-4 shrink-0" />
@@ -689,8 +754,7 @@ export function CustomersPage() {
             )}
 
             {/* Tab 1: Identity & Fiscal / VAT Suspension */}
-            {activeTab === "identityFiscal" && (
-              <div className="space-y-4">
+            <div className={cn("space-y-4", activeTab !== "identityFiscal" && "hidden")}>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <Label htmlFor="cust-code">
@@ -729,8 +793,14 @@ export function CustomersPage() {
                   <Input
                     id="cust-name"
                     placeholder={t("referentials:customers.sheet.namePlaceholder")}
+                    className={cn(form.formState.errors.raison_sociale && "border-destructive")}
                     {...form.register("raison_sociale")}
                   />
+                  {form.formState.errors.raison_sociale && (
+                    <p className="text-xs text-destructive">
+                      {form.formState.errors.raison_sociale.message}
+                    </p>
+                  )}
                 </div>
 
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
@@ -739,10 +809,18 @@ export function CustomersPage() {
                     <Input
                       id="cust-mf"
                       dir="ltr"
-                      className="font-mono uppercase tabular-nums"
+                      className={cn(
+                        "font-mono uppercase tabular-nums",
+                        form.formState.errors.matricule_fiscal && "border-destructive"
+                      )}
                       placeholder={t("referentials:customers.sheet.taxIdPlaceholder")}
                       {...form.register("matricule_fiscal")}
                     />
+                    {form.formState.errors.matricule_fiscal && (
+                      <p className="text-xs text-destructive">
+                        {form.formState.errors.matricule_fiscal.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-1.5">
@@ -871,12 +949,10 @@ export function CustomersPage() {
                     />
                   </div>
                 </div>
-              </div>
-            )}
+            </div>
 
             {/* Tab 2: Financial & Credit Limits */}
-            {activeTab === "financial" && (
-              <div className="space-y-4">
+            <div className={cn("space-y-4", activeTab !== "financial" && "hidden")}>
                 <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                   <div className="space-y-1.5">
                     <Label htmlFor="cust-category">
@@ -884,7 +960,10 @@ export function CustomersPage() {
                     </Label>
                     <select
                       id="cust-category"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className={cn(
+                        "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        form.formState.errors.categorie_client_id && "border-destructive"
+                      )}
                       {...form.register("categorie_client_id")}
                     >
                       <option value="">
@@ -896,6 +975,11 @@ export function CustomersPage() {
                         </option>
                       ))}
                     </select>
+                    {form.formState.errors.categorie_client_id && (
+                      <p className="text-xs text-destructive">
+                        {form.formState.errors.categorie_client_id.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-1.5">
@@ -925,7 +1009,10 @@ export function CustomersPage() {
                     </Label>
                     <select
                       id="cust-sector"
-                      className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                      className={cn(
+                        "flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring",
+                        form.formState.errors.secteur_zone_id && "border-destructive"
+                      )}
                       {...form.register("secteur_zone_id")}
                     >
                       <option value="">
@@ -937,6 +1024,11 @@ export function CustomersPage() {
                         </option>
                       ))}
                     </select>
+                    {form.formState.errors.secteur_zone_id && (
+                      <p className="text-xs text-destructive">
+                        {form.formState.errors.secteur_zone_id.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-1.5">
@@ -968,9 +1060,17 @@ export function CustomersPage() {
                       type="text"
                       inputMode="decimal"
                       dir="ltr"
-                      className="font-mono tabular-nums"
+                      className={cn(
+                        "font-mono tabular-nums",
+                        form.formState.errors.encours_autorise_tnd && "border-destructive"
+                      )}
                       {...form.register("encours_autorise_tnd")}
                     />
+                    {form.formState.errors.encours_autorise_tnd && (
+                      <p className="text-xs text-destructive">
+                        {form.formState.errors.encours_autorise_tnd.message}
+                      </p>
+                    )}
                   </div>
 
                   <div className="space-y-1.5">
@@ -999,16 +1099,22 @@ export function CustomersPage() {
                   <Input
                     id="cust-commercial-user"
                     dir="ltr"
-                    className="font-mono text-xs tabular-nums"
+                    className={cn(
+                      "font-mono text-xs tabular-nums",
+                      form.formState.errors.commercial_user_id && "border-destructive"
+                    )}
                     {...form.register("commercial_user_id")}
                   />
+                  {form.formState.errors.commercial_user_id && (
+                    <p className="text-xs text-destructive">
+                      {form.formState.errors.commercial_user_id.message}
+                    </p>
+                  )}
                 </div>
-              </div>
-            )}
+            </div>
 
             {/* Tab 3: Contacts & Address */}
-            {activeTab === "contacts" && (
-              <div className="space-y-4">
+            <div className={cn("space-y-4", activeTab !== "contacts" && "hidden")}>
                 <div className="space-y-1.5">
                   <Label htmlFor="cust-email">{t("referentials:customers.sheet.emailLabel")}</Label>
                   <Input
@@ -1016,8 +1122,14 @@ export function CustomersPage() {
                     type="email"
                     dir="ltr"
                     placeholder={t("referentials:customers.sheet.emailPlaceholder")}
+                    className={cn(form.formState.errors.email_facturation && "border-destructive")}
                     {...form.register("email_facturation")}
                   />
+                  {form.formState.errors.email_facturation && (
+                    <p className="text-xs text-destructive">
+                      {form.formState.errors.email_facturation.message}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-1.5">
@@ -1026,10 +1138,18 @@ export function CustomersPage() {
                     id="cust-phone"
                     type="tel"
                     dir="ltr"
-                    className="font-mono tabular-nums"
+                    className={cn(
+                      "font-mono tabular-nums",
+                      form.formState.errors.telephone && "border-destructive"
+                    )}
                     placeholder={t("referentials:customers.sheet.phonePlaceholder")}
                     {...form.register("telephone")}
                   />
+                  {form.formState.errors.telephone && (
+                    <p className="text-xs text-destructive">
+                      {form.formState.errors.telephone.message}
+                    </p>
+                  )}
                 </div>
 
                 <div className="space-y-1.5">
@@ -1040,11 +1160,16 @@ export function CustomersPage() {
                     id="cust-address"
                     rows={3}
                     placeholder={t("referentials:customers.sheet.addressPlaceholder")}
+                    className={cn(form.formState.errors.adresse && "border-destructive")}
                     {...form.register("adresse")}
                   />
+                  {form.formState.errors.adresse && (
+                    <p className="text-xs text-destructive">
+                      {form.formState.errors.adresse.message}
+                    </p>
+                  )}
                 </div>
-              </div>
-            )}
+            </div>
 
             <div className="flex items-center justify-end gap-2 pt-4">
               <Button type="button" variant="outline" onClick={() => setSheetOpen(false)}>

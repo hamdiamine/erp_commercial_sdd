@@ -20,6 +20,11 @@ export const quoteIdParamsSchema = z.object({
   id: z.string().uuid()
 });
 
+const booleanQuerySchema = z
+  .union([z.boolean(), z.enum(["true", "false", "1", "0"])])
+  .transform((v) => v === true || v === "true" || v === "1")
+  .optional();
+
 export const listQuotesQuerySchema = z.object({
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(20),
@@ -31,7 +36,9 @@ export const listQuotesQuerySchema = z.object({
   date_from: z.string().regex(ISO_DATE_REGEX).optional(),
   dateFrom: z.string().regex(ISO_DATE_REGEX).optional(),
   date_to: z.string().regex(ISO_DATE_REGEX).optional(),
-  dateTo: z.string().regex(ISO_DATE_REGEX).optional()
+  dateTo: z.string().regex(ISO_DATE_REGEX).optional(),
+  convertiblesOnly: booleanQuerySchema,
+  convertibles_only: booleanQuerySchema
 });
 
 export const quoteLineInputSchema = z

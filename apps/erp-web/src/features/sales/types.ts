@@ -74,6 +74,7 @@ export interface SalesQuoteLineDto {
   unite_code_snapshot: string;
   quantite: string;
   qte_commandee: string;
+  qte_facturee_directe?: string;
   qte_reliquat: string;
   prix_unitaire_ht: string;
   tarif_source: TariffSource;
@@ -487,6 +488,7 @@ export interface SalesInvoiceLineDto {
   unite_code_snapshot: string;
   quantite: string;
   qte_commandee: string;
+  qte_facturee_directe?: string;
   qte_reliquat: string;
   prix_unitaire_ht: string;
   prix_verrouille: boolean;
@@ -558,7 +560,9 @@ export interface SalesInvoiceDto {
   reference_facture: string;
   has_legal_number: boolean;
   exercice_comptable: number;
+  devis_id: string | null;
   commande_id: string | null;
+  valant_bl: boolean;
   client_id: string;
   secteur_zone_id: string;
   modalite_paiement_id: string;
@@ -618,6 +622,11 @@ export interface SalesInvoiceDto {
   updated_at: string;
   updated_by: string;
   version_lock: number;
+  devis?: {
+    id: string;
+    numero_devis: string;
+    version_num: number;
+  } | null;
   commande?: {
     id: string;
     numero_commande: string;
@@ -683,6 +692,7 @@ export interface PaginatedSalesInvoicesResponse {
 }
 
 export interface SalesInvoiceLinePayload extends SalesQuoteLinePayload {
+  devis_ligne_id?: string | null;
   commande_ligne_id?: string | null;
   include_linked_elements?: boolean;
 }
@@ -695,6 +705,7 @@ export interface CreateSalesInvoicePayload {
   nb_jours_retard_penalite?: number;
   penalite_appliquee_tnd?: string;
   penalite_motif_surcharge?: string | null;
+  valant_bl?: boolean;
   notes?: string | null;
   lignes: SalesInvoiceLinePayload[];
 }
@@ -707,9 +718,22 @@ export interface CreateInvoiceFromOrderPayload {
   modalite_paiement_id?: string;
   formule_penalite_id?: string | null;
   nb_jours_retard_penalite?: number;
+  valant_bl?: boolean;
   notes?: string | null;
   lignes?: Array<{
     commande_ligne_id: string;
+    quantite: string;
+    designation_complementaire?: string | null;
+  }>;
+}
+
+export interface CreateInvoiceFromQuotePayload {
+  date_facture?: string;
+  modalite_paiement_id?: string;
+  valant_bl?: boolean;
+  notes?: string | null;
+  lignes?: Array<{
+    devis_ligne_id: string;
     quantite: string;
     designation_complementaire?: string | null;
   }>;
@@ -722,6 +746,7 @@ export interface UpdateSalesInvoicePayload {
   nb_jours_retard_penalite?: number;
   penalite_appliquee_tnd?: string | null;
   penalite_motif_surcharge?: string | null;
+  valant_bl?: boolean;
   notes?: string | null;
   lignes?: SalesInvoiceLinePayload[];
   version_lock?: number;
@@ -748,6 +773,7 @@ export interface SalesCreditNoteLineDto {
   unite_code_snapshot: string;
   quantite: string;
   qte_commandee: string;
+  qte_facturee_directe?: string;
   qte_reliquat: string;
   prix_unitaire_ht: string;
   discount_type: LineDiscountType;
@@ -1152,4 +1178,9 @@ export interface CreateInvoiceFromDeliveryNotesPayload {
   dateFacture?: string;
   modalitePaiementId?: string;
   notes?: string | null;
+  lignes?: Array<{
+    bl_ligne_id: string;
+    quantite: string;
+    designation_complementaire?: string | null;
+  }>;
 }

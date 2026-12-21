@@ -11,8 +11,10 @@ import type {
   PaymentSettlementStatus,
   Prisma,
   PrismaClient,
+  QuoteStatus,
   TariffSource
 } from "../../generated/prisma/index.js";
+import { AppError } from "../../lib/errors.js";
 import type { PaymentTranche } from "../payment-terms/payment-terms.schema.js";
 import type { QuoteVatRateRecord } from "../quotes/quotes.repository.js";
 
@@ -83,6 +85,7 @@ export interface InvoiceLineRecord {
   id: string;
   tenant_id: string;
   facture_id: string;
+  devis_ligne_id?: string | null;
   commande_ligne_id: string | null;
   bl_ligne_id?: string | null;
   ordre: number;
@@ -210,13 +213,21 @@ export interface InvoiceLinkedOrderSummary {
   statut: OrderStatus;
 }
 
+export interface InvoiceLinkedQuoteSummary {
+  id: string;
+  numero_devis: string;
+  version_num: number;
+}
+
 export interface InvoiceRecord {
   id: string;
   tenant_id: string;
   reference_facture: string;
   has_legal_number: boolean;
   exercice_comptable: number;
+  devis_id?: string | null;
   commande_id: string | null;
+  valant_bl?: boolean;
   client_id: string;
   secteur_zone_id: string;
   modalite_paiement_id: string;
@@ -261,6 +272,7 @@ export interface InvoiceRecord {
   updated_at: Date;
   updated_by: string;
   version_lock: number;
+  devis?: InvoiceLinkedQuoteSummary | null;
   commande?: InvoiceLinkedOrderSummary | null;
   commandes_liees?: InvoiceLinkedOrderSummary[];
   client?: InvoiceCustomerSummaryRecord;
@@ -273,6 +285,7 @@ export interface InvoiceRecord {
 }
 
 export interface InvoiceLineWriteData {
+  devis_ligne_id?: string | null;
   commande_ligne_id: string | null;
   bl_ligne_id?: string | null;
   ordre: number;
@@ -310,6 +323,44 @@ export interface PaymentScheduleWriteData {
   pourcentage: string;
   date_echeance: Date;
   montant_tnd: string;
+}
+
+export interface QuoteForInvoicingLine {
+  id: string;
+  ordre: number;
+  article_id: string;
+  code_article_snapshot: string;
+  designation_snapshot_fr: string;
+  designation_snapshot_ar: string | null;
+  designation_complementaire: string | null;
+  unite_code_snapshot: string;
+  quantite: string;
+  qte_commandee: string;
+  qte_facturee_directe: string;
+  prix_unitaire_ht: string;
+  tarif_source: TariffSource;
+  tarif_source_id: string | null;
+  discount_type: LineDiscountType;
+  taux_remise_pct: string;
+  remise_fixe_tnd: string;
+  remise_depasse_plafond: boolean;
+  soumis_fodec: boolean;
+  tva_id: string;
+}
+
+export interface QuoteForInvoicingRecord {
+  id: string;
+  tenant_id: string;
+  numero_devis: string;
+  version_num: number;
+  client_id: string;
+  date_devis: Date;
+  date_expiration: Date;
+  expiration_debloquee: boolean;
+  modalite_paiement_id: string;
+  statut: QuoteStatus;
+  notes: string | null;
+  lignes: QuoteForInvoicingLine[];
 }
 
 export interface OrderForInvoicingLine {
@@ -383,7 +434,9 @@ export interface CreateInvoiceData {
   tenant_id: string;
   reference_facture: string;
   exercice_comptable: number;
+  devis_id?: string | null;
   commande_id: string | null;
+  valant_bl?: boolean;
   client_id: string;
   secteur_zone_id: string;
   modalite_paiement_id: string;
@@ -449,6 +502,7 @@ export interface UpdateInvoiceData {
   montant_lettres_ar: string;
   ventilation_tva_json: unknown;
   client_snapshot_json: unknown;
+  valant_bl?: boolean;
   notes: string | null;
   user_id: string;
   deliveryNoteIds?: string[];
@@ -520,6 +574,8 @@ export interface InvoicesRepository {
     formulaId: string
   ): Promise<InvoicePenaltyFormulaRecord | null>;
   findOrderForInvoicing(tenantId: string, orderId: string): Promise<OrderForInvoicingRecord | null>;
+  findQuoteForInvoicing?(tenantId: string, quoteId: string): Promise<QuoteForInvoicingRecord | null>;
+  createFromQuoteAtomic?(data: CreateInvoiceData, quoteId: string): Promise<InvoiceRecord>;
   findArticlesMeta(tenantId: string, articleIds: string[]): Promise<Map<string, InvoiceArticleMeta>>;
   findVatRateById(tenantId: string, vatId: string): Promise<QuoteVatRateRecord | null>;
   getTenantFiscalParams(tenantId: string): Promise<InvoiceFiscalParamsRecord>;
@@ -589,6 +645,13 @@ export function formatInvoiceNumber(format: string, exercice: number, seq: numbe
 // ============================================================================
 
 const invoiceInclude = {
+  devis: {
+    select: {
+      id: true,
+      numero_devis: true,
+      version_num: true
+    }
+  },
   commande: {
     select: {
       id: true,
@@ -732,7 +795,9 @@ function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
     reference_facture: row.reference_facture,
     has_legal_number: row.has_legal_number,
     exercice_comptable: row.exercice_comptable,
+    devis_id: row.devis_id,
     commande_id: row.commande_id,
+    valant_bl: row.valant_bl,
     client_id: row.client_id,
     secteur_zone_id: row.secteur_zone_id,
     modalite_paiement_id: row.modalite_paiement_id,
@@ -777,6 +842,7 @@ function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
     updated_at: row.updated_at,
     updated_by: row.updated_by,
     version_lock: row.version_lock,
+    devis: row.devis,
     commande: row.commande,
     commandes_liees: Array.from(linkedOrdersMap.values()),
     client: {
@@ -831,6 +897,7 @@ function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
       id: line.id,
       tenant_id: line.tenant_id,
       facture_id: line.facture_id,
+      devis_ligne_id: line.devis_ligne_id,
       commande_ligne_id: line.commande_ligne_id,
       bl_ligne_id: line.bl_ligne_id,
       ordre: line.ordre,
@@ -1258,7 +1325,9 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         reference_facture: data.reference_facture,
         has_legal_number: false,
         exercice_comptable: data.exercice_comptable,
+        devis_id: data.devis_id ?? null,
         commande_id: data.commande_id,
+        valant_bl: data.valant_bl ?? false,
         client_id: data.client_id,
         secteur_zone_id: data.secteur_zone_id,
         modalite_paiement_id: data.modalite_paiement_id,
@@ -1310,6 +1379,7 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         lignes: {
           create: data.lignes.map((line) => ({
             tenant_id: data.tenant_id,
+            devis_ligne_id: line.devis_ligne_id ?? null,
             commande_ligne_id: line.commande_ligne_id,
             bl_ligne_id: line.bl_ligne_id ?? null,
             ordre: line.ordre,
@@ -1386,12 +1456,14 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
           montant_lettres_ar: data.montant_lettres_ar,
           ventilation_tva_json: data.ventilation_tva_json as Prisma.InputJsonValue,
           client_snapshot_json: data.client_snapshot_json as Prisma.InputJsonValue,
+          ...(data.valant_bl !== undefined ? { valant_bl: data.valant_bl } : {}),
           notes: data.notes,
           updated_by: data.user_id,
           version_lock: { increment: 1 },
           lignes: {
             create: data.lignes.map((line) => ({
               tenant_id: tenantId,
+              devis_ligne_id: line.devis_ligne_id ?? null,
               commande_ligne_id: line.commande_ligne_id,
               bl_ligne_id: line.bl_ligne_id ?? null,
               ordre: line.ordre,
@@ -1981,5 +2053,225 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
       }
     }
     return result;
+  }
+
+  async findQuoteForInvoicing(
+    tenantId: string,
+    quoteId: string
+  ): Promise<QuoteForInvoicingRecord | null> {
+    const row = await this.db.salesQuote.findFirst({
+      where: { tenant_id: tenantId, id: quoteId },
+      include: {
+        lignes: {
+          orderBy: { ordre: "asc" }
+        }
+      }
+    });
+    if (!row) return null;
+    return {
+      id: row.id,
+      tenant_id: row.tenant_id,
+      numero_devis: row.numero_devis,
+      version_num: row.version_num,
+      client_id: row.client_id,
+      date_devis: row.date_devis,
+      date_expiration: row.date_expiration,
+      expiration_debloquee: row.expiration_debloquee,
+      modalite_paiement_id: row.modalite_paiement_id,
+      statut: row.statut,
+      notes: row.notes,
+      lignes: row.lignes.map((l) => ({
+        id: l.id,
+        ordre: l.ordre,
+        article_id: l.article_id,
+        code_article_snapshot: l.code_article_snapshot,
+        designation_snapshot_fr: l.designation_snapshot_fr,
+        designation_snapshot_ar: l.designation_snapshot_ar,
+        designation_complementaire: l.designation_complementaire,
+        unite_code_snapshot: l.unite_code_snapshot,
+        quantite: l.quantite.toFixed(3),
+        qte_commandee: l.qte_commandee.toFixed(3),
+        qte_facturee_directe: l.qte_facturee_directe.toFixed(3),
+        prix_unitaire_ht: l.prix_unitaire_ht.toFixed(3),
+        tarif_source: l.tarif_source,
+        tarif_source_id: l.tarif_source_id,
+        discount_type: l.discount_type,
+        taux_remise_pct: l.taux_remise_pct.toFixed(2),
+        remise_fixe_tnd: l.remise_fixe_tnd.toFixed(3),
+        remise_depasse_plafond: l.remise_depasse_plafond,
+        soumis_fodec: l.soumis_fodec,
+        tva_id: l.tva_id
+      }))
+    };
+  }
+
+  async createFromQuoteAtomic(data: CreateInvoiceData, quoteId: string): Promise<InvoiceRecord> {
+    return this.db.$transaction(async (tx) => {
+      // 1. Lock quote row for update
+      await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT "id"
+        FROM "com_devis"
+        WHERE "id" = ${quoteId}::uuid AND "tenant_id" = ${data.tenant_id}::uuid
+        FOR UPDATE
+      `;
+
+      const quoteLines = await tx.salesQuoteLine.findMany({
+        where: { tenant_id: data.tenant_id, devis_id: quoteId },
+        select: { id: true, quantite: true, qte_commandee: true, qte_facturee_directe: true }
+      });
+
+      const lineStateMap = new Map(
+        quoteLines.map((ql) => [
+          ql.id,
+          {
+            quantite: tndStringToMillimesBigInt(ql.quantite.toFixed(3)),
+            qte_commandee: tndStringToMillimesBigInt(ql.qte_commandee.toFixed(3)),
+            qte_facturee_directe: tndStringToMillimesBigInt(ql.qte_facturee_directe.toFixed(3))
+          }
+        ])
+      );
+
+      const increments = new Map<string, bigint>();
+      for (const fl of data.lignes) {
+        if (!fl.devis_ligne_id) continue;
+        const st = lineStateMap.get(fl.devis_ligne_id);
+        if (!st) {
+          throw new AppError(400, "VALIDATION_ERROR", "Ligne de devis introuvable");
+        }
+        const addQty = tndStringToMillimesBigInt(fl.quantite);
+        const nextConsumed =
+          st.qte_commandee +
+          st.qte_facturee_directe +
+          (increments.get(fl.devis_ligne_id) ?? 0n) +
+          addQty;
+        if (nextConsumed > st.quantite) {
+          throw new AppError(
+            400,
+            "ERR-FAC-EXCEEDS-QUOTE",
+            "La quantité facturée dépasse le reliquat disponible sur le devis"
+          );
+        }
+        increments.set(fl.devis_ligne_id, (increments.get(fl.devis_ligne_id) ?? 0n) + addQty);
+      }
+
+      for (const [quoteLineId, addQty] of increments.entries()) {
+        const st = lineStateMap.get(quoteLineId)!;
+        const nextDirectInvoiced = st.qte_facturee_directe + addQty;
+        st.qte_facturee_directe = nextDirectInvoiced;
+        await tx.salesQuoteLine.update({
+          where: { id: quoteLineId },
+          data: { qte_facturee_directe: millimesBigIntToTndString(nextDirectInvoiced) }
+        });
+      }
+
+      const allFullyConverted =
+        quoteLines.length > 0 &&
+        quoteLines.every((ql) => {
+          const st = lineStateMap.get(ql.id)!;
+          return st.qte_commandee + st.qte_facturee_directe >= st.quantite;
+        });
+
+      const nextQuoteStatus: QuoteStatus = allFullyConverted
+        ? "CONVERTI"
+        : "CONVERTI_PARTIELLEMENT";
+
+      await tx.salesQuote.update({
+        where: { id: quoteId, tenant_id: data.tenant_id },
+        data: {
+          statut: nextQuoteStatus,
+          updated_by: data.user_id,
+          version_lock: { increment: 1 }
+        }
+      });
+
+      const created = await tx.salesInvoice.create({
+        data: {
+          tenant_id: data.tenant_id,
+          reference_facture: data.reference_facture,
+          has_legal_number: false,
+          exercice_comptable: data.exercice_comptable,
+          devis_id: quoteId,
+          commande_id: null,
+          valant_bl: data.valant_bl ?? false,
+          client_id: data.client_id,
+          secteur_zone_id: data.secteur_zone_id,
+          modalite_paiement_id: data.modalite_paiement_id,
+          formule_penalite_id: data.formule_penalite_id,
+          date_facture: data.date_facture,
+          date_echeance: data.date_echeance,
+          nb_jours_retard_penalite: data.nb_jours_retard_penalite,
+          penalite_calculee_tnd: data.penalite_calculee_tnd,
+          penalite_appliquee_tnd: data.penalite_appliquee_tnd,
+          penalite_surchargee: data.penalite_surchargee,
+          penalite_motif_surcharge: data.penalite_motif_surcharge,
+          montant_brut_ht: data.montant_brut_ht,
+          total_remise: data.total_remise,
+          montant_ht: data.montant_ht,
+          montant_fodec: data.montant_fodec,
+          total_base_tva: data.total_base_tva,
+          montant_tva: data.montant_tva,
+          total_tva_suspendue: data.total_tva_suspendue,
+          timbre_fiscal_applique: data.timbre_fiscal_applique,
+          timbre_fiscal: data.timbre_fiscal,
+          montant_ttc: data.montant_ttc,
+          net_a_payer_ttc: data.net_a_payer_ttc,
+          montant_avoirs_tnd: "0.000",
+          montant_regle_tnd: "0.000",
+          reliquat_tnd: "0.000",
+          vat_suspension_applied: data.vat_suspension_applied,
+          vat_suspension_cert_snapshot: data.vat_suspension_cert_snapshot,
+          vat_suspension_po_snapshot: data.vat_suspension_po_snapshot,
+          montant_lettres_fr: data.montant_lettres_fr,
+          montant_lettres_ar: data.montant_lettres_ar,
+          ventilation_tva_json: data.ventilation_tva_json as Prisma.InputJsonValue,
+          client_snapshot_json: data.client_snapshot_json as Prisma.InputJsonValue,
+          tenant_snapshot_json: data.tenant_snapshot_json as Prisma.InputJsonValue,
+          notes: data.notes,
+          statut_facture: "EN_COURS",
+          statut_reglement: "NON_REGLEE",
+          created_by: data.user_id,
+          updated_by: data.user_id,
+          lignes: {
+            create: data.lignes.map((line) => ({
+              tenant_id: data.tenant_id,
+              devis_ligne_id: line.devis_ligne_id ?? null,
+              commande_ligne_id: line.commande_ligne_id,
+              bl_ligne_id: line.bl_ligne_id ?? null,
+              ordre: line.ordre,
+              article_id: line.article_id,
+              code_article_snapshot: line.code_article_snapshot,
+              designation_snapshot_fr: line.designation_snapshot_fr,
+              designation_snapshot_ar: line.designation_snapshot_ar,
+              designation_complementaire: line.designation_complementaire,
+              unite_code_snapshot: line.unite_code_snapshot,
+              quantite: line.quantite,
+              prix_unitaire_ht: line.prix_unitaire_ht,
+              prix_verrouille: line.prix_verrouille,
+              tarif_source: line.tarif_source,
+              tarif_source_id: line.tarif_source_id,
+              discount_type: line.discount_type,
+              taux_remise_pct: line.taux_remise_pct,
+              remise_fixe_tnd: line.remise_fixe_tnd,
+              remise_depasse_plafond: line.remise_depasse_plafond,
+              soumis_fodec: line.soumis_fodec,
+              tva_id: line.tva_id,
+              tva_code_snapshot: line.tva_code_snapshot,
+              taux_tva_theorique: line.taux_tva_theorique,
+              taux_tva_effectif: line.taux_tva_effectif,
+              brut_ht: line.brut_ht,
+              montant_remise: line.montant_remise,
+              net_ht: line.net_ht,
+              montant_fodec: line.montant_fodec,
+              base_tva: line.base_tva,
+              montant_tva: line.montant_tva,
+              montant_ttc: line.montant_ttc
+            }))
+          }
+        },
+        include: invoiceInclude
+      });
+
+      return mapInvoice(created);
+    });
   }
 }

@@ -20,6 +20,7 @@ export interface ListQuotesFilters {
   client_id?: string;
   date_from?: string;
   date_to?: string;
+  convertiblesOnly?: boolean;
 }
 
 export function useQuotesListQuery(filters: ListQuotesFilters = {}, enabled = true) {
@@ -35,6 +36,7 @@ export function useQuotesListQuery(filters: ListQuotesFilters = {}, enabled = tr
       if (filters.client_id) params.set("client_id", filters.client_id);
       if (filters.date_from) params.set("date_from", filters.date_from);
       if (filters.date_to) params.set("date_to", filters.date_to);
+      if (filters.convertiblesOnly) params.set("convertiblesOnly", "true");
       const qs = params.toString();
       return apiRequest<PaginatedSalesQuotesResponse>(`/api/sales/quotes${qs ? `?${qs}` : ""}`);
     }

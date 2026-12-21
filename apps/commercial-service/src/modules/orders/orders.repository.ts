@@ -773,6 +773,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
         unite_code_snapshot: l.unite_code_snapshot,
         quantite: l.quantite.toFixed(3),
         qte_commandee: l.qte_commandee.toFixed(3),
+        qte_facturee_directe: l.qte_facturee_directe.toFixed(3),
         prix_unitaire_ht: l.prix_unitaire_ht.toFixed(3),
         tarif_source: l.tarif_source,
         tarif_source_id: l.tarif_source_id,
@@ -1029,7 +1030,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
 
         const quoteLines = await tx.salesQuoteLine.findMany({
           where: { tenant_id: data.tenant_id, devis_id: data.devis_id },
-          select: { id: true, quantite: true, qte_commandee: true }
+          select: { id: true, quantite: true, qte_commandee: true, qte_facturee_directe: true }
         });
 
         const quoteLineMap = new Map(
@@ -1037,7 +1038,8 @@ export class PrismaOrdersRepository implements OrdersRepository {
             ql.id,
             {
               quantite: tndStringToMillimesBigInt(ql.quantite.toFixed(3)),
-              qte_commandee: tndStringToMillimesBigInt(ql.qte_commandee.toFixed(3))
+              qte_commandee: tndStringToMillimesBigInt(ql.qte_commandee.toFixed(3)),
+              qte_facturee_directe: tndStringToMillimesBigInt(ql.qte_facturee_directe.toFixed(3))
             }
           ])
         );
@@ -1050,8 +1052,12 @@ export class PrismaOrdersRepository implements OrdersRepository {
             throw new AppError(400, "VALIDATION_ERROR", "Ligne de devis introuvable");
           }
           const addQty = tndStringToMillimesBigInt(ol.qte_commandee);
-          const nextOrdered = ql.qte_commandee + (increments.get(ol.devis_ligne_id) ?? 0n) + addQty;
-          if (nextOrdered > ql.quantite) {
+          const nextConsumed =
+            ql.qte_commandee +
+            ql.qte_facturee_directe +
+            (increments.get(ol.devis_ligne_id) ?? 0n) +
+            addQty;
+          if (nextConsumed > ql.quantite) {
             throw new AppError(
               400,
               "ERR-CMD-EXCEEDS-QUOTE",
@@ -1071,13 +1077,13 @@ export class PrismaOrdersRepository implements OrdersRepository {
           });
         }
 
-        const allFullyOrdered =
+        const allFullyConverted =
           quoteLines.length > 0 &&
           quoteLines.every((ql) => {
             const state = quoteLineMap.get(ql.id)!;
-            return state.qte_commandee >= state.quantite;
+            return state.qte_commandee + state.qte_facturee_directe >= state.quantite;
           });
-        const nextQuoteStatus: QuoteStatus = allFullyOrdered
+        const nextQuoteStatus: QuoteStatus = allFullyConverted
           ? "CONVERTI"
           : "CONVERTI_PARTIELLEMENT";
 
@@ -1467,7 +1473,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
             date_expiration: true,
             expiration_debloquee: true,
             lignes: {
-              select: { id: true, quantite: true, qte_commandee: true }
+              select: { id: true, quantite: true, qte_commandee: true, qte_facturee_directe: true }
             }
           }
         });
@@ -1480,10 +1486,11 @@ export class PrismaOrdersRepository implements OrdersRepository {
             decrements.set(ol.devis_ligne_id, (decrements.get(ol.devis_ligne_id) ?? 0n) + qty);
           }
 
-          let anyOrdered = false;
-          let allFullyOrdered = quote.lignes.length > 0;
+          let anyConverted = false;
+          let allFullyConverted = quote.lignes.length > 0;
           for (const ql of quote.lignes) {
             const current = tndStringToMillimesBigInt(ql.qte_commandee.toFixed(3));
+            const directInvoiced = tndStringToMillimesBigInt(ql.qte_facturee_directe.toFixed(3));
             const dec = decrements.get(ql.id) ?? 0n;
             const next = current > dec ? current - dec : 0n;
             if (dec > 0n) {
@@ -1492,19 +1499,20 @@ export class PrismaOrdersRepository implements OrdersRepository {
                 data: { qte_commandee: millimesBigIntToTndString(next) }
               });
             }
-            if (next > 0n) anyOrdered = true;
-            if (next < tndStringToMillimesBigInt(ql.quantite.toFixed(3))) {
-              allFullyOrdered = false;
+            const totalConsumed = next + directInvoiced;
+            if (totalConsumed > 0n) anyConverted = true;
+            if (totalConsumed < tndStringToMillimesBigInt(ql.quantite.toFixed(3))) {
+              allFullyConverted = false;
             }
           }
 
           const todayIso = new Date().toISOString().slice(0, 10);
           const quoteExpIso = quote.date_expiration.toISOString().slice(0, 10);
           let nextQuoteStatus: QuoteStatus;
-          if (!anyOrdered) {
+          if (!anyConverted) {
             nextQuoteStatus =
               quoteExpIso < todayIso && !quote.expiration_debloquee ? "EXPIRE" : "VALIDE";
-          } else if (allFullyOrdered) {
+          } else if (allFullyConverted) {
             nextQuoteStatus = "CONVERTI";
           } else {
             nextQuoteStatus = "CONVERTI_PARTIELLEMENT";

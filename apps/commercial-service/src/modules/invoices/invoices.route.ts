@@ -7,7 +7,9 @@ import {
   createInvoiceBodySchema,
   createInvoiceFromDeliveryNotesBodySchema,
   createInvoiceFromOrderBodySchema,
+  createInvoiceFromQuoteBodySchema,
   fromOrderParamsSchema,
+  fromQuoteParamsSchema,
   invoiceIdParamsSchema,
   invoicePdfQuerySchema,
   listInvoicesQuerySchema,
@@ -38,6 +40,20 @@ export function registerInvoicesRoutes(
       ]
     },
     controller.create
+  );
+
+  app.post(
+    "/api/sales/invoices/from-quote/:quoteId",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({
+          params: fromQuoteParamsSchema,
+          body: createInvoiceFromQuoteBodySchema
+        })
+      ]
+    },
+    controller.createFromQuote
   );
 
   app.post(

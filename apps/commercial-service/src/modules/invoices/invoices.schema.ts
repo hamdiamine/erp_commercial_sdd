@@ -27,6 +27,10 @@ export const fromOrderParamsSchema = z.object({
   orderId: z.string().uuid()
 });
 
+export const fromQuoteParamsSchema = z.object({
+  quoteId: z.string().uuid()
+});
+
 const booleanQuerySchema = z
   .union([z.boolean(), z.enum(["true", "false", "1", "0"])])
   .transform((v) => v === true || v === "true" || v === "1")
@@ -54,6 +58,7 @@ export const listInvoicesQuerySchema = z.object({
 });
 
 export const invoiceLineInputSchema = quoteLineInputSchema.extend({
+  devis_ligne_id: z.string().uuid().nullable().optional(),
   commande_ligne_id: z.string().uuid().nullable().optional(),
   bl_ligne_id: z.string().uuid().nullable().optional(),
   include_linked_elements: z.boolean().optional()
@@ -71,6 +76,7 @@ export const createInvoiceBodySchema = z
       .regex(DECIMAL_3_REGEX, "Format TND attendu (3 décimales max)")
       .optional(),
     penalite_motif_surcharge: z.string().trim().max(1000).nullable().optional(),
+    valant_bl: z.boolean().optional(),
     notes: z.string().trim().max(4000).nullable().optional(),
     lignes: z
       .array(invoiceLineInputSchema)
@@ -100,8 +106,40 @@ export const createInvoiceFromOrderBodySchema = z
       .regex(DECIMAL_3_REGEX, "Format TND attendu (3 décimales max)")
       .optional(),
     penalite_motif_surcharge: z.string().trim().max(1000).nullable().optional(),
+    valant_bl: z.boolean().optional(),
     notes: z.string().trim().max(4000).nullable().optional(),
     lignes: z.array(invoiceFromOrderLineSelectionSchema).min(1).optional()
+  })
+  .strict()
+  .optional();
+
+export const invoiceFromQuoteLineSelectionSchema = z
+  .object({
+    devis_ligne_id: z.string().uuid().optional(),
+    devisLigneId: z.string().uuid().optional(),
+    quantite: z.union([
+      z.string().regex(DECIMAL_3_REGEX, "Format quantité invalide"),
+      z.number().positive("La quantité doit être positive")
+    ]),
+    designation_complementaire: z.string().trim().max(300).nullable().optional()
+  })
+  .strict()
+  .refine((d) => Boolean(d.devis_ligne_id ?? d.devisLigneId), {
+    message: "devis_ligne_id ou devisLigneId est obligatoire",
+    path: ["devis_ligne_id"]
+  });
+
+export const createInvoiceFromQuoteBodySchema = z
+  .object({
+    date_facture: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD").optional(),
+    dateFacture: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD").optional(),
+    modalite_paiement_id: z.string().uuid().optional(),
+    modalitePaiementId: z.string().uuid().optional(),
+    valant_bl: z.boolean().optional(),
+    valantBl: z.boolean().optional(),
+    notes: z.string().trim().max(4000).nullable().optional(),
+    lignes: z.array(invoiceFromQuoteLineSelectionSchema).min(1).optional(),
+    lines: z.array(invoiceFromQuoteLineSelectionSchema).min(1).optional()
   })
   .strict()
   .optional();
@@ -122,6 +160,7 @@ export const createInvoiceFromDeliveryNotesBodySchema = z
     modalitePaiementId: z.string().uuid().optional(),
     modalite_paiement_id: z.string().uuid().optional(),
     formule_penalite_id: z.string().uuid().nullable().optional(),
+    valant_bl: z.boolean().optional(),
     notes: z.string().trim().max(4000).nullable().optional(),
     lignes: z.array(invoiceFromDeliveryNoteLineSelectionSchema).min(1).optional()
   })
@@ -139,6 +178,7 @@ export const updateInvoiceBodySchema = z
       .nullable()
       .optional(),
     penalite_motif_surcharge: z.string().trim().max(1000).nullable().optional(),
+    valant_bl: z.boolean().optional(),
     notes: z.string().trim().max(4000).nullable().optional(),
     lignes: z.array(invoiceLineInputSchema).min(1).optional(),
     version_lock: z.number().int().min(1).optional()
@@ -161,10 +201,12 @@ export const invoicePdfQuerySchema = z.object({
 
 export type InvoiceIdParams = z.infer<typeof invoiceIdParamsSchema>;
 export type FromOrderParams = z.infer<typeof fromOrderParamsSchema>;
+export type FromQuoteParams = z.infer<typeof fromQuoteParamsSchema>;
 export type ListInvoicesQuery = z.infer<typeof listInvoicesQuerySchema>;
 export type InvoiceLineInput = z.infer<typeof invoiceLineInputSchema>;
 export type CreateInvoiceBody = z.infer<typeof createInvoiceBodySchema>;
 export type CreateInvoiceFromOrderBody = z.infer<typeof createInvoiceFromOrderBodySchema>;
+export type CreateInvoiceFromQuoteBody = z.infer<typeof createInvoiceFromQuoteBodySchema>;
 export type CreateInvoiceFromDeliveryNotesBody = z.infer<
   typeof createInvoiceFromDeliveryNotesBodySchema
 >;

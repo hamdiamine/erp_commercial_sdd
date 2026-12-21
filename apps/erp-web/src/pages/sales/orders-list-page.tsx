@@ -40,8 +40,10 @@ import {
 } from "@repo/ui";
 import { toast } from "sonner";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { SplitButton } from "../../components/ui/split-button.js";
 import { Can } from "../../features/auth/can.js";
 import { CreateInvoiceFromOrderDialog } from "../../features/sales/components/invoice-modals.js";
+import { PullQuoteToOrderDialog } from "../../features/sales/components/sales-pull-modals.js";
 import { useCreateInvoiceFromOrderMutation } from "../../features/sales/invoices-hooks.js";
 import {
   OrderCancelDecideDialog,
@@ -80,6 +82,7 @@ export function OrdersListPage() {
   const [decideCancelTarget, setDecideCancelTarget] = React.useState<SalesOrderDto | null>(null);
   const [pdfTarget, setPdfTarget] = React.useState<SalesOrderDto | null>(null);
   const [invoiceTarget, setInvoiceTarget] = React.useState<SalesOrderDto | null>(null);
+  const [pullQuoteOpen, setPullQuoteOpen] = React.useState(false);
   const createInvoiceFromOrderMutation = useCreateInvoiceFromOrderMutation();
 
   const handleConfirmCreateInvoice = async (
@@ -361,14 +364,29 @@ export function OrdersListPage() {
         </div>
 
         <Can anyOf={["order:create", "sales.orders.write"]}>
-          <Button
-            type="button"
-            onClick={() => navigate("/sales/orders/new")}
-            className="gap-2 self-start sm:self-auto"
-          >
-            <Plus className="h-4 w-4" />
-            <span>{t("sales:orders.newOrder")}</span>
-          </Button>
+          <SplitButton
+            label={t("sales:orders.newOrder")}
+            icon={<Plus className="h-4 w-4" />}
+            onPrimaryClick={() => navigate("/sales/orders/new")}
+            menuAriaLabel={t("sales:orders.newOrderMenuAria")}
+            className="self-start sm:self-auto"
+            items={[
+              {
+                id: "blank",
+                label: t("sales:orders.splitMenu.blank"),
+                icon: <Plus className="h-4 w-4" />,
+                onSelect: () => navigate("/sales/orders/new")
+              },
+              {
+                id: "from-quote",
+                label: t("sales:orders.splitMenu.fromQuote"),
+                description: t("sales:orders.splitMenu.fromQuoteHint"),
+                icon: <FileText className="h-4 w-4" />,
+                separatorBefore: true,
+                onSelect: () => setPullQuoteOpen(true)
+              }
+            ]}
+          />
         </Can>
       </div>
 
@@ -667,6 +685,11 @@ export function OrdersListPage() {
         order={invoiceTarget}
         isPending={createInvoiceFromOrderMutation.isPending}
         onConfirm={handleConfirmCreateInvoice}
+      />
+
+      <PullQuoteToOrderDialog
+        open={pullQuoteOpen}
+        onOpenChange={setPullQuoteOpen}
       />
     </div>
   );

@@ -771,6 +771,7 @@ model SalesQuote {
   motif_rejet         ReasonAction?    @relation(fields: [motif_rejet_id], references: [id], onDelete: Restrict)
   lignes              SalesQuoteLine[]
   converted_orders    SalesOrder[]
+  converted_invoices  SalesInvoice[]
 
   @@unique([tenant_id, numero_devis, version_num])
   @@index([tenant_id])
@@ -794,6 +795,7 @@ model SalesQuoteLine {
   unite_code_snapshot        String           @db.VarChar(40)
   quantite                   Decimal          @db.Decimal(12, 3)
   qte_commandee              Decimal          @default(0.000) @db.Decimal(12, 3)
+  qte_facturee_directe       Decimal          @default(0.000) @db.Decimal(12, 3)
   prix_unitaire_ht           Decimal          @db.Decimal(15, 3)
   tarif_source               TariffSource
   tarif_source_id            String?          @db.Uuid
@@ -816,8 +818,9 @@ model SalesQuoteLine {
 
   devis       SalesQuote       @relation(fields: [devis_id], references: [id], onDelete: Cascade)
   article     ArticleService   @relation(fields: [article_id], references: [id], onDelete: Restrict)
-  tva         VatRate          @relation(fields: [tva_id], references: [id], onDelete: Restrict)
-  order_lines SalesOrderLine[]
+  tva           VatRate            @relation(fields: [tva_id], references: [id], onDelete: Restrict)
+  order_lines   SalesOrderLine[]
+  invoice_lines SalesInvoiceLine[]
 
   @@index([tenant_id, devis_id])
   @@index([tenant_id, article_id])
@@ -941,7 +944,9 @@ model SalesInvoice {
   reference_facture            String                  @db.VarChar(40)
   has_legal_number             Boolean                 @default(false)
   exercice_comptable           Int
+  devis_id                     String?                 @db.Uuid
   commande_id                  String?                 @db.Uuid
+  valant_bl                    Boolean                 @default(false)
   client_id                    String                  @db.Uuid
   secteur_zone_id              String                  @db.Uuid
   modalite_paiement_id         String                  @db.Uuid
@@ -987,6 +992,7 @@ model SalesInvoice {
   updated_by                   String                  @db.Uuid
   version_lock                 Int                     @default(1)
 
+  devis             SalesQuote?        @relation(fields: [devis_id], references: [id], onDelete: Restrict)
   commande          SalesOrder?        @relation(fields: [commande_id], references: [id], onDelete: Restrict)
   client            Customer           @relation(fields: [client_id], references: [id], onDelete: Restrict)
   secteur_zone      SectorZone         @relation(fields: [secteur_zone_id], references: [id], onDelete: Restrict)
@@ -1004,6 +1010,7 @@ model SalesInvoice {
   @@index([tenant_id, client_id])
   @@index([tenant_id, date_facture])
   @@index([tenant_id, date_echeance, statut_reglement])
+  @@index([tenant_id, devis_id])
   @@index([tenant_id, commande_id])
   @@map("com_facture")
 }
@@ -1012,6 +1019,7 @@ model SalesInvoiceLine {
   id                         String           @id @default(uuid()) @db.Uuid
   tenant_id                  String           @db.Uuid
   facture_id                 String           @db.Uuid
+  devis_ligne_id             String?          @db.Uuid
   commande_ligne_id          String?          @db.Uuid
   bl_ligne_id                String?          @db.Uuid
   ordre                      Int
@@ -1022,7 +1030,6 @@ model SalesInvoiceLine {
   designation_complementaire String?          @db.VarChar(300)
   unite_code_snapshot        String           @db.VarChar(40)
   quantite                   Decimal          @db.Decimal(12, 3)
-  qte_commandee              Decimal          @default(0.000) @db.Decimal(12, 3)
   prix_unitaire_ht           Decimal          @db.Decimal(15, 3)
   prix_verrouille            Boolean          @default(true)
   tarif_source               TariffSource
@@ -1045,6 +1052,7 @@ model SalesInvoiceLine {
   montant_ttc                Decimal          @db.Decimal(15, 3)
 
   facture           SalesInvoice          @relation(fields: [facture_id], references: [id], onDelete: Cascade)
+  devis_ligne       SalesQuoteLine?       @relation(fields: [devis_ligne_id], references: [id], onDelete: Restrict)
   commande_ligne    SalesOrderLine?       @relation(fields: [commande_ligne_id], references: [id], onDelete: Restrict)
   bl_ligne          DeliveryNoteLine?     @relation(fields: [bl_ligne_id], references: [id], onDelete: Restrict)
   article           ArticleService        @relation(fields: [article_id], references: [id], onDelete: Restrict)
@@ -1053,6 +1061,7 @@ model SalesInvoiceLine {
 
   @@index([tenant_id, facture_id])
   @@index([tenant_id, article_id])
+  @@index([tenant_id, devis_ligne_id])
   @@index([tenant_id, commande_ligne_id])
   @@index([tenant_id, bl_ligne_id])
   @@map("com_facture_ligne")
@@ -1146,7 +1155,6 @@ model SalesCreditNoteLine {
   designation_complementaire String?          @db.VarChar(300)
   unite_code_snapshot        String           @db.VarChar(40)
   quantite                   Decimal          @db.Decimal(12, 3)
-  qte_commandee              Decimal          @default(0.000) @db.Decimal(12, 3)
   prix_unitaire_ht           Decimal          @db.Decimal(15, 3)
   discount_type              LineDiscountType @default(PERCENT)
   taux_remise_pct            Decimal          @default(0.00) @db.Decimal(5, 2)

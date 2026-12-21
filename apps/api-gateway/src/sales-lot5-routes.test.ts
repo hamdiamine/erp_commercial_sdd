@@ -68,5 +68,13 @@ describe("API Gateway — Sales Flow Lot 5 (Delivery Notes & Multi-BL Consolidat
         anyOf: ["invoice:create", "sales.invoices.write"]
       }
     });
+
+    expect(resolveRoute("POST", `/api/sales/invoices/from-quote/${SAMPLE_UUID}`)).toEqual({
+      target: "commercial",
+      access: {
+        kind: "permissions",
+        anyOf: ["invoice:create", "sales.invoices.write"]
+      }
+    });
   });
 });

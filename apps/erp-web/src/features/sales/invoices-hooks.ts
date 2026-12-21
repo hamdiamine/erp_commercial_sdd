@@ -2,9 +2,11 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "../../lib/api-client.js";
 import { SALES_ORDERS_KEY } from "./orders-hooks.js";
 import { SALES_DELIVERY_NOTES_KEY } from "./delivery-notes-hooks.js";
+import { SALES_QUOTES_KEY } from "./quotes-hooks.js";
 import type {
   CreateInvoiceFromDeliveryNotesPayload,
   CreateInvoiceFromOrderPayload,
+  CreateInvoiceFromQuotePayload,
   CreateSalesInvoicePayload,
   InvoiceStatus,
   PaginatedSalesInvoicesResponse,
@@ -82,6 +84,27 @@ export function useCreateInvoiceMutation() {
       }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: SALES_INVOICES_KEY });
+    }
+  });
+}
+
+export function useCreateInvoiceFromQuoteMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({
+      quoteId,
+      payload
+    }: {
+      quoteId: string;
+      payload?: CreateInvoiceFromQuotePayload;
+    }) =>
+      apiRequest<SalesInvoiceDto>(`/api/sales/invoices/from-quote/${quoteId}`, {
+        method: "POST",
+        body: payload ?? {}
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: SALES_INVOICES_KEY });
+      void queryClient.invalidateQueries({ queryKey: SALES_QUOTES_KEY });
     }
   });
 }

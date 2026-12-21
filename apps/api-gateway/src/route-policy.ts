@@ -1029,6 +1029,12 @@ const ROUTE_RULES: readonly RouteRule[] = [
   },
   {
     method: "POST",
+    pattern: new RegExp(`^/api/sales/invoices/from-quote/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["invoice:create", "sales.invoices.write"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
     pattern: new RegExp(`^/api/sales/invoices/from-order/${UUID_SEG}$`),
     access: { kind: "permissions", anyOf: ["invoice:create", "sales.invoices.write"] },
     target: "commercial"

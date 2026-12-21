@@ -16,10 +16,10 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 | # | Module (`apps/commercial-service/src/modules/`) | Tables `commercial_db` | Responsabilité principale |
 | :-: | :--- | :--- | :--- |
 | 1 | `sales-pricing` | *(lecture référentiels `ref_*`)* | Résolution tarifaire & fiscale déterministe à `date_document`, plafonds de remise, éléments liés |
-| 2 | `sales-quotes` | `com_devis`, `com_devis_ligne`, `com_sequence_document` | Devis clients, versioning `v1..vN`, validation/rejet, expiration, génération `ref_fiche_tarif`, conversion en commande, PDF |
+| 2 | `sales-quotes` | `com_devis`, `com_devis_ligne`, `com_sequence_document` | Devis clients, versioning `v1..vN`, validation/rejet, expiration, génération `ref_fiche_tarif`, conversion en commande (`1:N`) ou facture directe, PDF |
 | 3 | `sales-orders` | `com_commande`, `com_commande_ligne`, `com_sequence_document` | Commandes clients, blocage encours & déblocage tracé, détection doublons articles, solde/annulation hiérarchique, recalcul encours client |
 | 4 | `sales-delivery-notes` | `com_bon_livraison`, `com_bon_livraison_ligne`, `com_facture_bl`, `com_sequence_document` | Bons de Livraison (`BON_LIVRAISON`) & PV de Réception (`PV_RECEPTION`), livraisons partielles/totales, BL directs, annulation contrôlée, PDF valorisé / non valorisé |
-| 5 | `sales-invoices` | `com_facture`, `com_facture_ligne`, `com_facture_bl`, `com_echeancier_paiement`, `com_sequence_document` | Factures légales TN (directes, depuis Commande ou consolidées depuis 1..N BL), numérotation continue sans trou par exercice, prix verrouillés, pénalités AST, échéancier, montant en lettres FR/AR, PDF légal |
+| 5 | `sales-invoices` | `com_facture`, `com_facture_ligne`, `com_facture_bl`, `com_echeancier_paiement`, `com_sequence_document` | Factures légales TN (directes, depuis Devis, depuis Commande ou consolidées depuis 1..N BL), option `valant_bl`, numérotation continue sans trou par exercice, prix verrouillés, pénalités AST, échéancier, montant en lettres FR/AR, PDF légal |
 | 6 | `sales-credit-notes` | `com_avoir`, `com_avoir_ligne`, `com_avoir_facture`, `com_sequence_document` | Avoirs `FULL`/`PARTIAL` (quantité ou financier), rattachement 1..N factures, remboursement timbre fiscal, lettrage & impact encours, PDF |
 
 ### 1.1 Dualité Matériel vs Services (Zéro Friction) & Paramètres Généraux
@@ -43,7 +43,7 @@ Le document `com_bon_livraison` supporte deux modes (`type_document`) :
 | :--- | :--- | :--- | :---: |
 | **Parcours 1 — Négoce complet** | Vente de matériel/biens avec commande | `Devis → Commande → 1..N BL (partiels ou total) → Facture consolidée → Avoir` | `BON_LIVRAISON` |
 | **Parcours 2 — Négoce direct / comptoir** | Livraison directe sans commande préalable | `BL direct → Facture (1..N BL) → Avoir` | `BON_LIVRAISON` |
-| **Parcours 3 — Services sans PV** | Prestations, abonnements, ventes comptoir | `Devis → Commande → Facture directe` ou `Facture directe` | *(aucun)* |
+| **Parcours 3 — Services / Vente directe sans BL** | Prestations, abonnements, ventes comptoir | `Devis → Facture directe`, `Devis → Commande → Facture directe` ou `Facture directe` (avec option `valant_bl`) | *(aucun)* |
 | **Parcours 4 — Services / Projets à jalons** | Prestations avec réception formelle client | `Devis → Commande → 1..N PV de Réception → Facture consolidée → Avoir` | `PV_RECEPTION` |
 
 ---
@@ -204,7 +204,9 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
 | Audit | Colonnes standard | `created_at`, `created_by`, `updated_at`, `updated_by`, `version_lock` |
 
 #### `SalesQuoteLine` (`com_devis_ligne`)
-- `id`, `tenant_id`, `devis_id` (FK `ON DELETE CASCADE`), `ordre` (`INT`), `article_id` (FK `ref_article_service`), `code_article_snapshot` (`VARCHAR(30)`), `designation_snapshot_fr` (`VARCHAR(200)`), `designation_snapshot_ar` (`VARCHAR(200)?`), `designation_complementaire` (`VARCHAR(300)?`), `unite_code_snapshot` (`VARCHAR(40)`), `quantite` (`DECIMAL(12,3)` > `0`), `qte_commandee` (`DECIMAL(12,3)`, `NOT NULL`, défaut `0.000` — cumul des quantités converties vers 1..N commandes), `prix_unitaire_ht` (`DECIMAL(15,3)` >= `0`), `tarif_source` (`TariffSource`), `tarif_source_id` (`UUID?`), `discount_type` (`LineDiscountType`, défaut `PERCENT`), `taux_remise_pct` (`DECIMAL(5,2)`, défaut `0.00`), `remise_fixe_tnd` (`DECIMAL(15,3)`, défaut `0.000`), `remise_depasse_plafond` (`BOOLEAN`, défaut `false`), `soumis_fodec` (`BOOLEAN`), `tva_id` (FK `ref_tva`), `tva_code_snapshot` (`VARCHAR(20)`), `taux_tva_theorique` (`DECIMAL(5,2)`), `taux_tva_effectif` (`DECIMAL(5,2)`), `brut_ht`, `montant_remise`, `net_ht`, `montant_fodec`, `base_tva`, `montant_tva`, `montant_ttc` (tous `DECIMAL(15,3)`).
+- `id`, `tenant_id`, `devis_id` (FK `ON DELETE CASCADE`), `ordre` (`INT`), `article_id` (FK `ref_article_service`), `code_article_snapshot` (`VARCHAR(30)`), `designation_snapshot_fr` (`VARCHAR(200)`), `designation_snapshot_ar` (`VARCHAR(200)?`), `designation_complementaire` (`VARCHAR(300)?`), `unite_code_snapshot` (`VARCHAR(40)`), `quantite` (`DECIMAL(12,3)` > `0`), `qte_commandee` (`DECIMAL(12,3)`, `NOT NULL`, défaut `0.000` — cumul des quantités converties vers 1..N commandes), `qte_facturee_directe` (`DECIMAL(12,3)`, `NOT NULL`, défaut `0.000` — cumul des quantités facturées directement depuis le devis sans passer par une commande), `prix_unitaire_ht` (`DECIMAL(15,3)` >= `0`), `tarif_source` (`TariffSource`), `tarif_source_id` (`UUID?`), `discount_type` (`LineDiscountType`, défaut `PERCENT`), `taux_remise_pct` (`DECIMAL(5,2)`, défaut `0.00`), `remise_fixe_tnd` (`DECIMAL(15,3)`, défaut `0.000`), `remise_depasse_plafond` (`BOOLEAN`, défaut `false`), `soumis_fodec` (`BOOLEAN`), `tva_id` (FK `ref_tva`), `tva_code_snapshot` (`VARCHAR(20)`), `taux_tva_theorique` (`DECIMAL(5,2)`), `taux_tva_effectif` (`DECIMAL(5,2)`), `brut_ht`, `montant_remise`, `net_ht`, `montant_fodec`, `base_tva`, `montant_tva`, `montant_ttc` (tous `DECIMAL(15,3)`).
+- **Formule invariante du reliquat disponible (anti-double conversion) :**
+  $$\text{reliquat\_devis} = \text{quantite} - \text{qte\_commandee} - \text{qte\_facturee\_directe}$$
 
 ### 4.4 Commandes Clients : `SalesOrder` (`com_commande`) & `SalesOrderLine` (`com_commande_ligne`)
 #### `SalesOrder` (`com_commande`)
@@ -285,7 +287,9 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
 | `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, exercice, statut)`, `(tenant_id, client_id)` |
 | `numero_facture` | `VARCHAR(40)` | `NOT NULL`, `UNIQUE (tenant_id, numero_facture)` — temporaire en brouillon, définitif sans trou à `VALIDEE` |
 | `exercice` | `INT` | `NOT NULL` |
-| `commande_id` | `UUID?` | FK → `com_commande(id)` (null si facturation directe) |
+| `devis_id` | `UUID?` | FK optionnelle → `com_devis(id)` (`ON DELETE RESTRICT`, renseigné en conversion directe `Devis → Facture`), indexé `(tenant_id, devis_id)` |
+| `commande_id` | `UUID?` | FK → `com_commande(id)` (null si facturation directe ou depuis devis) |
+| `valant_bl` | `BOOLEAN` | `NOT NULL`, défaut `false` — si `true`, la facture vaut Bon de Livraison à l'impression PDF ; forcé à `false` si rattachée à 1..N BL (`com_facture_bl` non vide) |
 | `client_id` | `UUID` | `NOT NULL`, FK → `ref_client(id)` |
 | `date_facture` | `DATE` | `NOT NULL` (doit appartenir à un exercice fiscal `OPEN`) |
 | `date_echeance_globale` | `DATE` | `NOT NULL` (dernière date d'échéance de l'échéancier) |
@@ -313,7 +317,7 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
 | Audit | Colonnes standard | Obligatoires |
 
 #### `SalesInvoiceLine` (`com_facture_ligne`)
-- Mêmes colonnes snapshot/fiscales que `com_devis_ligne` + `commande_ligne_id` (`UUID?`, FK → `com_commande_ligne(id)`) + `bl_ligne_id` (`UUID?`, FK → `com_bon_livraison_ligne(id)`, index `(tenant_id, bl_ligne_id)`) + `prix_verrouille` (`BOOLEAN`, copié de `ref_article_service.prix_verrouille_facture`).
+- Mêmes colonnes snapshot/fiscales que `com_devis_ligne` + `devis_ligne_id` (`UUID?`, FK optionnelle → `com_devis_ligne(id)`, `ON DELETE RESTRICT`, index `(tenant_id, devis_ligne_id)`) + `commande_ligne_id` (`UUID?`, FK → `com_commande_ligne(id)`) + `bl_ligne_id` (`UUID?`, FK → `com_bon_livraison_ligne(id)`, index `(tenant_id, bl_ligne_id)`) + `prix_verrouille` (`BOOLEAN`, copié de `ref_article_service.prix_verrouille_facture`).
 
 #### `PaymentSchedule` (`com_echeancier_paiement`)
 | Champ | Type SQL / Prisma | Contraintes & Règles |
@@ -353,17 +357,18 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
 - **Versioning (`v1..vN`) :** `POST /api/sales/quotes/{id}/revise` sur un devis `VALIDE`, `REJETE` ou `EXPIRE` clone l'en-tête et les lignes en `EN_COURS` avec le même `numero_devis`, `version_num = max(version_num) + 1`, `parent_devis_id = devis.id`.
 - **Expiration automatique & Déblocage tracé :**
   - Tout devis `VALIDE` dont `date_expiration < today` passe à `EXPIRE` (vérifié à la lecture/conversion et par tâche périodique quotidienne à 00:01 `Africa/Tunis`).
-  - Lors de toute tentative de conversion en commande, si `date_expiration < date_commande` (ou statut `EXPIRE`) et `expiration_debloquee === false`, la conversion est **bloquée automatiquement** (`409 Conflict`, `ERR-CMD-002`).
-  - Un utilisateur disposant de la permission RBAC dédiée **`sales.quotes.unlock_expired`** peut débloquer le devis via **`POST /api/sales/quotes/{id}/unlock-expired`** en fournissant un `motif_deblocage_expiration` obligatoire d'au moins **10 caractères** (`400 Bad Request` sinon). L'action trace `debloque_expiration_par = user_id`, `debloque_expiration_at = now()`, `motif_deblocage_expiration`, positionne `expiration_debloquee = true`, et publie `commercial.quote.expiration_unlocked` sur Kafka. Un devis ainsi débloqué peut ensuite être converti en 1..N commandes.
+  - Lors de toute tentative de conversion en commande ou en facture directe, si `date_expiration < date_document` (ou statut `EXPIRE`) et `expiration_debloquee === false`, la conversion est **bloquée automatiquement** (`409 Conflict`, `ERR-CMD-002`).
+  - Un utilisateur disposant de la permission RBAC dédiée **`sales.quotes.unlock_expired`** peut débloquer le devis via **`POST /api/sales/quotes/{id}/unlock-expired`** en fournissant un `motif_deblocage_expiration` obligatoire d'au moins **10 caractères** (`400 Bad Request` sinon). L'action trace `debloque_expiration_par = user_id`, `debloque_expiration_at = now()`, `motif_deblocage_expiration`, positionne `expiration_debloquee = true`, et publie `commercial.quote.expiration_unlocked` sur Kafka. Un devis ainsi débloqué peut ensuite être converti en 1..N commandes ou factures directes.
 - **Conversion Multi-Commandes (`1:N`) vers Commandes (`POST /api/sales/quotes/{id}/convert-to-order`) :**
   - Autorisée si `statut IN ('VALIDE', 'CONVERTI_PARTIELLEMENT')` (ou `EXPIRE` avec `expiration_debloquee === true`) et `date_expiration >= date_commande` (sauf `expiration_debloquee === true`). Si le devis est déjà totalement `CONVERTI`, rejette `409 Conflict` (`ERR-DEV-ALREADY-CONVERTED`).
-  - Accepte en entrée optionnelle `reference_bc_client` (`VARCHAR(100)?`) et une sélection `lignes?: [{ devis_ligne_id, quantite }]` (si `lignes` est omis, convertit 100 % du reliquat disponible de toutes les lignes du devis).
+  - Accepte en entrée optionnelle `reference_bc_client` (`VARCHAR(100)?`) et une sélection `lignes?: [{ devis_ligne_id, quantite }]` (si `lignes` est omis, convertit 100 % du `reliquat_devis` disponible de toutes les lignes du devis).
   - Exécutée dans une transaction ACID avec verrou `SELECT ... FOR UPDATE` sur le devis et ses lignes :
-    1. Contrôle strict par ligne : `quantite > 0` et `quantite <= (devis_ligne.quantite - devis_ligne.qte_commandee)` ; tout dépassement est rejeté avec `400 Bad Request` (`ERR-CMD-EXCEEDS-QUOTE`).
+    1. Contrôle strict par ligne sur l'invariant anti-double conversion : `quantite > 0` et `quantite <= reliquat_devis` (où `reliquat_devis = devis_ligne.quantite - devis_ligne.qte_commandee - devis_ligne.qte_facturee_directe`) ; tout dépassement est rejeté avec `400 Bad Request` (`ERR-CMD-EXCEEDS-QUOTE`).
     2. Crée la `com_commande` (`devis_id = devis.id`, `reference_bc_client`, héritage des prix/remises/TVA/modalités) et ses `com_commande_ligne` liées par `devis_ligne_id`.
     3. Incrémente atomiquement `com_devis_ligne.qte_commandee += quantite`.
-    4. Met à jour `com_devis.statut` : passe à **`CONVERTI`** si toutes les lignes atteignent `qte_commandee === quantite` ; sinon passe/reste à **`CONVERTI_PARTIELLEMENT`**.
-    5. Publie `commercial.quote.converted` et `commercial.order.created`.
+    4. Met à jour `com_devis.statut` : passe à **`CONVERTI`** si toutes les lignes atteignent `reliquat_devis === 0` (`qte_commandee + qte_facturee_directe === quantite`) ; sinon passe/reste à **`CONVERTI_PARTIELLEMENT`**.
+    5. Publie `commercial.quote.converted` (`target_type = ORDER`) et `commercial.order.created`.
+- **Conversion directe `Devis → Facture` (anti-double conversion) :** détaillée en section 5.4 (Mode C — `POST /api/sales/invoices/from-quote/{quoteId}`). Partage la même formule invariante `reliquat_devis = quantite - qte_commandee - qte_facturee_directe`, empêchant toute double conversion entre Commandes et Factures directes. Si une facture brouillon (`EN_COURS`) issue d'un devis est annulée ou supprimée avant validation, `qte_facturee_directe` est libérée atomiquement et `com_devis.statut` est réajusté (`CONVERTI` → `CONVERTI_PARTIELLEMENT`, ou `VALIDE` si toutes les lignes reviennent à `qte_commandee === 0` et `qte_facturee_directe === 0`).
 
 ### 5.2 Commandes Clients (`PROC-03` — `com_commande`)
 - **Blocage statut client (`ERR-CMD-001`) :** si `client.statut IN (BLOQUE_RECOUVREMENT, CONTENTIEUX, INACTIF)`, la création directe ou par conversion devis est immédiatement refusée (`403 Forbidden`, `ERR-CMD-001`).
@@ -417,24 +422,38 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
   - **Mode Valorisé (`valued=true`) :** affiche le tableau complet valorisé + ventilation TVA + FODEC + Total TTC (sans timbre fiscal).
   - **Mentions légales TN :** MF & RNE société/client, N° séquentiel sans trou, date de livraison, N° commande(s) origine, **et impression visible du ou des `N° BC Client` (`reference_bc_client` uniques non nuls des commandes couvertes par le BL)** ; en mode `BON_LIVRAISON` → titre *« Bon de Livraison » / « وصل تسليم »*, adresse de livraison, transporteur, immatriculation véhicule, nom chauffeur, N° série/lot ; en mode `PV_RECEPTION` → titre *« Procès-Verbal de Réception » / « محضر استلام »*, masquage des champs logistiques/transport ; **double cadre signature & cachet** *Expéditeur / Prestataire* et *Réceptionnaire / Client* (date, nom, signature/cachet).
 
-### 5.4 Factures Clients (`PROC-04` — `com_facture`) — Double Mode de Facturation (Par BL ou Par BC)
-- **Modes de création (zéro double facturation) :**
+### 5.4 Factures Clients (`PROC-04` — `com_facture`) — Multi-Sources (BL, Commande, Devis ou Direct) & Option `valant_bl`
+- **Modes de création (zéro double facturation / zéro double conversion) :**
   1. **Mode A — Facturer par BL (`POST /api/sales/invoices/from-delivery-notes`, requiert `invoice:create`) :**
      - Reçoit un tableau `deliveryNoteIds[]` (1..N UUIDs) appartenant au **même `tenant_id`** (`404` sinon) et au **même `client_id`** (`400 Bad Request`, `ERR-FAC-BL-MIXED-CLIENTS`), tous au statut **`VALIDE`** ou **`FACTURE_PARTIELLEMENT`** (`400 Bad Request`, `ERR-FAC-BL-NOT-VALIDATED`).
      - Reprend automatiquement les quantités livrées non encore facturées (`bl_ligne.qte_livree - bl_ligne.qte_facturee > 0`, avec facturation partielle possible `<= reliquat`), en conservant `bl_ligne_id` et `commande_ligne_id`, et crée les liaisons dans `com_facture_bl`.
      - **Modalité de paiement par défaut :** si non explicitement fournie dans la requête (notamment lorsque les BL couvrent plusieurs commandes), la facture hérite par défaut de **`ref_client.modalite_paiement_id`** (modifiable librement sur le brouillon de facture avant validation).
      - `com_facture.commande_id` est renseigné uniquement si tous les BL sélectionnés appartiennent à une seule et même commande, sinon `NULL` (traçabilité exacte portée par `com_facture_ligne.commande_ligne_id` et `bl_ligne_id`).
+     - `valant_bl` est **forcé à `false`** (cf. règle `valant_bl` ci-dessous).
   2. **Mode B — Facturer par Commande (`POST /api/sales/invoices/from-order/{orderId}`, requiert `invoice:create` ; alias historique `/api/sales/orders/{id}/create-invoice`) :**
      - Supporte le paramètre optionnel `mode` (`'DELIVERED_ONLY' | 'ORDER_REMAINING'`) avec détection automatique par défaut :
        - **Cas Matériel (`mode = 'DELIVERED_ONLY'`, sélectionné automatiquement par défaut si la commande possède des lignes de BL validées non encore facturées) :**
          - Rassemble **uniquement les quantités déjà livrées via BL validés** (`bl_ligne.qte_livree - bl_ligne.qte_facturee > 0`) appartenant à **cette commande** (`com_commande_ligne.commande_id = orderId`) — même si un BL concerné est un BL multi-commandes regroupant d'autres commandes, seules les lignes de *cette* commande sont reprises.
-         - Crée automatiquement les liens `com_facture_bl`, renseigne `bl_ligne_id` + `commande_ligne_id` sur chaque ligne de facture, rattache `com_facture.commande_id = orderId`, hérite la modalité/pénalité de la commande, et porte le **`reference_bc_client`** exact de la commande.
+         - Crée automatiquement les liens `com_facture_bl`, renseigne `bl_ligne_id` + `commande_ligne_id` sur chaque ligne de facture, rattache `com_facture.commande_id = orderId`, hérite la modalité/pénalité de la commande, porte le **`reference_bc_client`** exact de la commande, et force `valant_bl = false`.
        - **Cas Services ou reliquat hors BL (`mode = 'ORDER_REMAINING'`, sélectionné automatiquement par défaut si la commande n'a aucun BL validé non facturé, ou sur choix explicite de l'utilisateur) :**
          - Facture directement le reliquat non livré et non facturé de la commande, strictement plafonné par ligne contre toute double facturation :
            $$\text{qte\_facturable\_directe} = \text{qte\_commandee} - \text{qte\_soldee} - \text{qte\_facturee} - \text{qte\_livree\_non\_facturee}$$
            *(où `qte_livree_non_facturee = SUM(bl_ligne.qte_livree - bl_ligne.qte_facturee)` sur les BL validés / partiellement facturés rattachés à cette ligne).* Toute tentative dépassant ce plafond est rejetée (`409 Conflict`, `ERR-CMD-OVER-INVOICING-WITH-BL`).
          - Si le paramètre tenant `BL_OBLIGATOIRE_POUR_BIENS = true` et qu'au moins une ligne en mode `ORDER_REMAINING` porte sur un article de type **bien matériel**, la facturation directe sans BL est rejetée (`400 Bad Request`, `ERR-FAC-BL-REQUIRED-FOR-GOODS`).
-  3. **Facturation directe (`POST /api/sales/invoices`) :** saisie libre avec résolution tarifaire automatique (soumise au contrôle `BL_OBLIGATOIRE_POUR_BIENS` uniquement pour les articles biens matériels si le paramètre est activé ; 100 % libre pour les services et par défaut).
+  3. **Mode C — Facturer directement depuis un Devis (`POST /api/sales/invoices/from-quote/{quoteId}`, requiert `invoice:create`) :**
+     - Accepte en entrée `{ dateFacture?: string, modalitePaiementId?: string, valantBl?: boolean, lines?: Array<{ devisLigneId: string, quantite: number }> }` (si `lines` est omis, facture 100 % du `reliquat_devis` disponible sur toutes les lignes du devis).
+     - Exécuté dans une transaction ACID avec verrou `SELECT ... FOR UPDATE` sur le devis et ses lignes :
+       1. Vérifie que le devis appartient au même `tenant_id` (`404` sinon), que `statut IN ('VALIDE', 'CONVERTI_PARTIELLEMENT')` (ou `EXPIRE` avec `expiration_debloquee === true` ; si déjà `CONVERTI`, rejette `409 Conflict`, `ERR-DEV-ALREADY-CONVERTED`), et qu'il n'est pas expiré (`date_expiration >= dateFacture` ou `expiration_debloquee === true`, sinon `409 Conflict`, `ERR-CMD-002`).
+       2. Vérifie que le client n'est pas bloqué (`BLOQUE_RECOUVREMENT` / `CONTENTIEUX` / `INACTIF` → `403 Forbidden`, `ERR-CMD-001`) et applique le contrôle `BL_OBLIGATOIRE_POUR_BIENS` si activé pour les biens matériels (`400`, `ERR-FAC-BL-REQUIRED-FOR-GOODS`).
+       3. Contrôle strict par ligne sur la formule invariante anti-double conversion : `quantite > 0` et `quantite <= reliquat_devis` (`reliquat_devis = quantite_devis - qte_commandee - qte_facturee_directe`) ; tout dépassement est rejeté avec `400 Bad Request` (`ERR-FAC-EXCEEDS-QUOTE`).
+       4. Crée le brouillon `com_facture` (`devis_id = devis.id`, `commande_id = null`, héritage des prix/remises/TVA/modalités du devis, `valant_bl` selon la règle ci-dessous) et ses `com_facture_ligne` liées par `devis_ligne_id`.
+       5. Incrémente atomiquement `com_devis_ligne.qte_facturee_directe += quantite` et met à jour `com_devis.statut` : **`CONVERTI`** si toutes les lignes ont `reliquat_devis === 0`, sinon **`CONVERTI_PARTIELLEMENT`**.
+       6. Publie `commercial.quote.converted` (`target_type = INVOICE`) et `commercial.invoice.created` (`billing_mode = FROM_QUOTE`).
+     - **Libération sur annulation / suppression d'un brouillon (`EN_COURS`) :** si une facture brouillon issue d'un devis (`devis_id !== null`, `statut === EN_COURS`) est annulée ou supprimée (`DELETE /api/sales/invoices/{id}`) avant validation définitive, la transaction verrouille le devis et ses lignes, décrémente `com_devis_ligne.qte_facturee_directe -= facture_ligne.quantite`, et réajuste `com_devis.statut` (`CONVERTI` → `CONVERTI_PARTIELLEMENT`, ou `VALIDE` si toutes les lignes ont `qte_commandee === 0` et `qte_facturee_directe === 0`).
+  4. **Facturation directe (`POST /api/sales/invoices`) :** saisie libre avec résolution tarifaire automatique (soumise au contrôle `BL_OBLIGATOIRE_POUR_BIENS` uniquement pour les articles biens matériels si le paramètre est activé ; 100 % libre pour les services et par défaut).
+- **Option `Facture valant Bon de Livraison` (`valant_bl`) — Règle métier & pré-remplissage intelligent :**
+  - **Facture rattachée à 1..N BL (`com_facture_bl` non vide, i.e. `from-delivery-notes` ou `from-order` en mode `DELIVERED_ONLY`) :** `valant_bl` est **forcé à `false`** et non modifiable. Toute tentative d'activer `valant_bl = true` (à la création ou via `PATCH /api/sales/invoices/{id}`) est rejetée avec **`400 Bad Request` (`ERR-FAC-VALANT-BL-CONFLICT`)**.
+  - **Facture vierge, depuis un Devis (`from-quote`), ou depuis une Commande sans BL (`mode = ORDER_REMAINING`) :** lorsque `valant_bl` n'est pas explicitement imposé dans la requête, il est **pré-coché automatiquement à `true`** si au moins une ligne porte sur un article de nature/type matériel (non-service : `BIEN` / `MARCHANDISE` / `PRODUIT_FINI` / `MATERIEL`), et à `false` si toutes les lignes sont des prestations de services. Il reste **librement modifiable** par l'utilisateur tant que la facture est en brouillon (`EN_COURS` / `BROUILLON`), puis figé de manière immuable à la validation (`VALIDEE`).
 - **Verrouillage des prix (`prix_verrouille_facture`) :** toute ligne dont l'article a `prix_verrouille_facture === true` interdit la modification manuelle de `prix_unitaire_ht` (`400 Bad Request`, `ERR-FAC-PRICE-LOCKED`).
 - **Pénalité de retard (`ref_formule_penalite` + moteur AST sécurisé) :**
   - Si `formule_penalite_id` est présente et `nb_jours_retard_penalite > 0`, le backend évalue l'expression AST sécurisée (sans `eval`) avec `MONTANT_HT = total_net_ht`, `MONTANT_TTC = total_ttc`, `NB_JOURS_RETARD = nb_jours_retard_penalite`, `TAUX_FIXE`, `PLAFOND_PCT`, `jours_franchise`, produisant `penalite_calculee_tnd`.
@@ -453,7 +472,10 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
   - Une facture `VALIDEE` ou `ANNULEE_PAR_AVOIR` rejette tout `PATCH` / `DELETE` (`409 Conflict`, `ERR-FAC-IMMUTABLE`).
   - L'annulation de validation (`POST /api/sales/invoices/{id}/cancel-validation`, requiert `invoice:cancel_validation`) n'est autorisée **que si** `statut === VALIDEE` ET `montant_regle_tnd === 0.000` ET `montant_avoirs_tnd === 0.000` (aucun règlement, aucun avoir lié) ; sinon rejet `409 Conflict` (`ERR-FAC-IMMUTABLE-USE-CREDIT-NOTE`) imposant l'émission d'une **Facture d'Avoir**.
 - **PDF Légal Tunisien (`GET /api/sales/invoices/{id}/pdf`) :**
-  Mentions obligatoires : Raison sociale, adresse, MF, RNE, RIB et logo de la société (`tenant_snapshot_json`) ; Raison sociale, adresse, MF et RNE du client (`client_snapshot_json`) ; N° légal sans trou, date facture, N° commande(s) origine, **impression visible de tous les `N° BC Client` (`reference_bc_client` uniques non nuls des commandes couvertes)**, **et automatiquement la liste des N° de BL / PV rattachés avec leurs dates (`com_facture_bl`) lorsque la facture provient d'un ou plusieurs BL** ; tableau détaillé (Code, Désignation, Qté, Unité, PU HT, Remise, Net HT, TVA %) ; mentions d'attestation de suspension TVA + N° bon de commande visé si `vat_suspension_applied = true` ; tableau récapitulatif **Ventilation TVA par taux** ; FODEC ; Timbre Fiscal ; Pénalité de retard (si > 0) ; **Net à payer TTC en chiffres et en toutes lettres (FR et/ou AR selon langue)** ; tableau de l'échéancier de paiement.
+  - **En-tête conditionnel selon `valant_bl` :**
+    - Si `valant_bl === false` : titre standard **« FACTURE »** (FR) / **« فاتورة »** (AR).
+    - Si `valant_bl === true` : titre **« FACTURE / BON DE LIVRAISON »** (FR) / **« فاتورة / وصل تسليم »** (AR) + ajout en bas de page du **double cadre signature & cachet de réception client** (avec champ **date de réception**).
+  - Mentions obligatoires : Raison sociale, adresse, MF, RNE, RIB et logo de la société (`tenant_snapshot_json`) ; Raison sociale, adresse, MF et RNE du client (`client_snapshot_json`) ; N° légal sans trou, date facture, N° devis ou commande(s) origine, **impression visible de tous les `N° BC Client` (`reference_bc_client` uniques non nuls des commandes couvertes)**, **et automatiquement la liste des N° de BL / PV rattachés avec leurs dates (`com_facture_bl`) lorsque la facture provient d'un ou plusieurs BL** ; tableau détaillé (Code, Désignation, Qté, Unité, PU HT, Remise, Net HT, TVA %) ; mentions d'attestation de suspension TVA + N° bon de commande visé si `vat_suspension_applied = true` ; tableau récapitulatif **Ventilation TVA par taux** ; FODEC ; Timbre Fiscal ; Pénalité de retard (si > 0) ; **Net à payer TTC en chiffres et en toutes lettres (FR et/ou AR selon langue)** ; tableau de l'échéancier de paiement.
 
 ### 5.5 Avoirs Clients (`PROC-04` — `com_avoir`)
 - **Types & Rattachement :**
@@ -499,9 +521,11 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
 | `ERR-SALES-NO-ACTIVE-PRICE` | `400` | Aucun tarif actif trouvé pour un article à prix verrouillé en facturation |
 | `ERR-SALES-INVALID-TRANSITION` | `409` | Transition d'état interdite pour le statut actuel du document |
 | `ERR-DEV-NOT-EDITABLE` | `409` | Modification tentée sur un devis dont `statut !== EN_COURS` |
-| `ERR-DEV-EXPIRED` / `ERR-CMD-002` | `409` | Tentative de conversion d'un devis expiré (`date_expiration < date_commande`) sans déblocage tracé (`expiration_debloquee = false`) |
-| `ERR-DEV-ALREADY-CONVERTED` | `409` | Devis déjà totalement converti en commande(s) (aucun reliquat disponible) |
-| `ERR-CMD-EXCEEDS-QUOTE` | `400` | Quantité commandée supérieure au reliquat disponible de la ligne devis (`devis_ligne.quantite - devis_ligne.qte_commandee`) |
+| `ERR-DEV-EXPIRED` / `ERR-CMD-002` | `409` | Tentative de conversion d'un devis expiré (`date_expiration < date_document`) en commande ou facture directe sans déblocage tracé (`expiration_debloquee = false`) |
+| `ERR-DEV-ALREADY-CONVERTED` | `409` | Devis déjà totalement converti en commande(s) et/ou facture(s) directe(s) (`reliquat_devis === 0` sur toutes les lignes) |
+| `ERR-CMD-EXCEEDS-QUOTE` | `400` | Quantité commandée supérieure au reliquat disponible de la ligne devis (`quantite - qte_commandee - qte_facturee_directe`) |
+| `ERR-FAC-EXCEEDS-QUOTE` | `400` | Quantité facturée directement depuis le devis supérieure au reliquat disponible de la ligne devis (`quantite - qte_commandee - qte_facturee_directe`) |
+| `ERR-FAC-VALANT-BL-CONFLICT` | `400` | Tentative d'activer `valant_bl = true` sur une facture rattachée à un ou plusieurs BL (`com_facture_bl` non vide) |
 | `ERR-CMD-001` | `403` | Création commande interdite : client `BLOQUE_RECOUVREMENT`, `CONTENTIEUX` ou `INACTIF` |
 | `ERR-CMD-CREDIT-BLOCKED` | `409` | Action facturation/livraison bloquée tant que la commande est `BLOQUEE_ENCOURS` |
 | `ERR-CMD-SELF-APPROVE-FORBIDDEN` | `403` | Le valideur d'annulation de commande ne peut pas être le demandeur |
@@ -586,9 +610,25 @@ Chaque liste partage une architecture cohérente haute densité :
    - *Devis / Commandes / Avoirs :* *Tous* | *Brouillons / En cours* | *À valider* | *Validés* | *Bloqués / Expirés* (avec compteurs `tabular-nums`).
    - *Bons de Livraison :* *Tous* | *Brouillons* | *À facturer (`VALIDE`)* | *Facturés partiellement* | *Facturés* | *Annulés* + filtre rapide par type (`BON_LIVRAISON` / `PV_RECEPTION`).
    - *Factures :* *Toutes* | *Brouillons* | *À valider* | *Impayées / Échues* | *Réglées* | ***Annulées par avoir*** (onglet/filtre dédié ; les factures `ANNULEE_PAR_AVOIR` n'apparaissent **jamais** dans *Réglées* ni dans *Impayées / Échues*).
-3. **Barre de recherche & filtres combinés :**
+3. **Barre d'actions « Split Button » (Mode « Tirage » / Pull) sur les 3 écrans de liste :**
+   Le bouton simple « Nouveau » est remplacé par un **Split Button** accessible au clavier et compatible FR/AR RTL (primitive Radix `DropdownMenu` via `@repo/ui`, bordures/rayons logiques `rounded-s-md` / `rounded-e-md`, séparateur vertical, icône chevron `▾`) sur les listes **Commandes**, **Bons de Livraison** et **Factures** :
+   - **Commandes Clients (`/sales/orders`) :**
+     - Clic principal : **`+ Nouvelle Commande`** → ouvre immédiatement le workspace d'une commande vierge (`/sales/orders/new`).
+     - Menu flèche `▾` : *Commande vierge* | *Depuis un Devis* (ouvre la modale de tirage Devis).
+   - **Bons de Livraison (`/sales/delivery-notes`) :**
+     - Clic principal : **`+ Nouveau BL / PV`** → ouvre immédiatement le workspace d'un BL / PV vierge (`/sales/delivery-notes/new`).
+     - Menu flèche `▾` : *BL / PV vierge* | *Depuis une ou plusieurs Commandes* (ouvre la modale de tirage Commandes).
+   - **Factures Clients (`/sales/invoices`) :**
+     - Clic principal : **`+ Nouvelle Facture`** → ouvre immédiatement le workspace d'une facture vierge (`/sales/invoices/new`).
+     - Menu flèche `▾` : *Facture vierge* | *Depuis un Devis* | *Depuis une Commande* | *Depuis un ou plusieurs BL* (ouvre la modale de tirage correspondante).
+4. **Modale / Tiroir de sélection unifié (Mode « Tirage » / Pull) :**
+   - **Filtre Client** en haut de la modale ; en mode multi-documents (*multi-commandes* ou *multi-BL*), dès que le 1er document est coché, le filtre Client se **verrouille automatiquement** sur le client de ce 1er document (interdisant le mélange de clients dès l'UI).
+   - **Recherche instantanée** (N° document, **`N° BC Client`**, Raison sociale / Code Client, Matricule Fiscal) avec **focus clavier automatique** à l'ouverture de la modale.
+   - **Affichage des lignes éligibles** (convertibles / livrables / facturables) **pré-cochées à 100 % du reliquat disponible**, avec quantités éditables **plafonnées au reliquat en temps réel** (validation immédiate, `dir="ltr" tabular-nums`).
+   - **Champ `N° BC Client` (`reference_bc_client`)** directement accessible en haut de la modale lors d'un tirage **`Devis → Commande`**.
+5. **Barre de recherche & filtres combinés :**
    - Recherche instantanée debounced (N° document, **`N° BC Client` / `reference_bc_client`** sur Commandes, Code/Raison sociale Client, Matricule Fiscal) + sélecteur de période (`date_debut`..`date_fin`) + filtre client/commercial.
-4. **DataTable `@tanstack/react-table` avec actions contextuelles directes en ligne :**
+6. **DataTable `@tanstack/react-table` avec actions contextuelles directes en ligne :**
    - Badges sémantiques normés (Emerald = Validé/Payé/Converti/Facturé, Sky = Brouillon/En cours, Amber = À valider/Partiel/Expiré, Rose = Bloqué/Rejeté/Échu/Annulé, badge dédié **« Annulée par avoir »** FR / AR pour `ANNULEE_PAR_AVOIR`, badge distinct `BL` / `PV` sur les bons de livraison).
    - Sur la liste **Bons de Livraison** : **sélection multiple par cases à cocher** sur les lignes `VALIDE` / `FACTURE_PARTIELLEMENT` + **barre/bouton flottant contextuel « Facturer les N BL sélectionnés »** (activé sous permission `invoice:create`, avec contrôle instantané d'homogénéité client avant appel à `POST /api/sales/invoices/from-delivery-notes`).
    - Sur toute facture `VALIDEE` ayant `montant_avoirs_tnd > 0`, affichage d'un **indicateur discret du montant déjà crédité par avoir** (`dir="ltr" tabular-nums`) en complément du reliquat net à régler (`reliquat_tnd`), aussi bien dans la liste que dans le récapitulatif financier du workspace Facture.
@@ -606,6 +646,10 @@ Toute création/édition/consultation de Devis, Commande, Bon de Livraison / PV,
      - **Badge fiscal client :** affiche immédiatement le régime (`TVA Standard`, `Suspension TVA valide jusqu'au JJ/MM/AAAA`, ou alerte Rose `Suspension TVA expirée le JJ/MM/AAAA`, plus badges `Exonéré FODEC` / `Exonéré Timbre`).
      - Blocage immédiat et message explicite sur Commande si `client.statut IN (BLOQUE_RECOUVREMENT, CONTENTIEUX)`.
    - Métadonnées document : `date_document`, `date_livraison_prevue` / `duree_validite_jours`, **`reference_bc_client`** (`N° BC Client`, champ texte optionnel `dir="ltr"` sur Commande, affiché également dans la liste Commandes et en lecture seule/résumé sur BL & Factures), `modalite_paiement_id` (pré-remplie depuis client), `formule_penalite_id` (sur Commande/Facture), switch `convertir_fiche_tarif` (sur Devis).
+   - **Spécificité Workspace Facture — Option `Facture valant Bon de Livraison` (`valant_bl`) :**
+     - Switch / case à cocher explicite *« Facture valant Bon de Livraison »* (`فاتورة تقوم مقام وصل تسليم` en AR) dans l'en-tête du workspace Facture.
+     - Pré-coché automatiquement à `true` lorsque la facture est créée vierge, depuis un Devis, ou depuis une Commande sans BL (`ORDER_REMAINING`) et contient au moins un article de nature/type matériel (non-service) ; librement modifiable tant que le statut est brouillon (`EN_COURS`).
+     - **Désactivé et forcé à `false`** (avec infobulle explicative) dès que la facture est rattachée à un ou plusieurs BL (`com_facture_bl` non vide).
    - **Spécificités Workspace Bon de Livraison / PV de Réception :**
      - **Switch de mode `Bon de Livraison` / `PV de Réception`** : en mode `BON_LIVRAISON`, affiche la section logistique (`adresse_livraison`, `transporteur`, `immatriculation_vehicule`, `nom_chauffeur`) et la colonne optionnelle `N° Série / Lot` dans la grille ; en mode `PV_RECEPTION`, masque automatiquement ces champs logistiques.
      - **Toggle `Imprimer valorisé` (`imprimer_valorise`)** initialisé depuis `BL_IMPRESSION_VALORISEE_DEFAUT`, et sélecteur rapide *Valorisé / Non valorisé* directement dans le tiroir d'aperçu PDF.

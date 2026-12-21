@@ -280,6 +280,38 @@
 - **Then** `qte_facturee` est incrémenté atomiquement sur **chaque `com_bon_livraison_ligne` ET sur chaque `com_commande_ligne`** liée (`CMD-A` et `CMD-B`)
 - **And** `GET /api/sales/invoices/{id}/pdf` imprime visiblement les deux références **`BC-CLI-A`** et **`BC-CLI-B`** ainsi que les N° des deux BL.
 
+### AC-FAC-07 — Conversion Directe `Devis → Facture` Partielle puis `Devis → Commande` sur Reliquat Restant (Anti-Double Conversion) & Libération Brouillon
+- **Given** un devis `DEV-2026-00050` au statut `VALIDE` (non expiré) pour le client `CL-01` contenant une ligne `DL1` (`ART-01`, `quantite = "10.000"`, `qte_commandee = "0.000"`, `qte_facturee_directe = "0.000"`)
+- **When** un utilisateur (`invoice:create`) appelle `POST /api/sales/invoices/from-quote/{DEV.id}` avec `lines = [{ devisLigneId: DL1.id, quantite: 4 }]`
+- **Then** un brouillon de facture `FAC_D1` est créé avec `devis_id = DEV.id`, `devis_ligne_id = DL1.id`, `quantite = "4.000"`, `DL1.qte_facturee_directe` passe atomiquement à `"4.000"` (`reliquat_devis = 10 - 0 - 4 = 6.000`), et `DEV-2026-00050.statut` passe à **`CONVERTI_PARTIELLEMENT`**
+- **When** on tente une nouvelle facturation directe depuis ce devis pour `quantite = 7` sur `DL1` (`7 > reliquat_devis = 6`)
+- **Then** l'API rejette avec `400 Bad Request` (`ERR-FAC-EXCEEDS-QUOTE`)
+- **When** on convertit le reliquat restant du devis en commande (`POST /api/sales/quotes/{DEV.id}/convert-to-order`) pour `quantite = "6.000"` sur `DL1`
+- **Then** la commande est créée, `DL1.qte_commandee` passe à `"6.000"`, `reliquat_devis = 10 - 6 - 4 = 0.000`, et `DEV-2026-00050.statut` bascule atomiquement à **`CONVERTI`** (toute conversion supplémentaire en commande ou facture directe est rejetée avec `409 Conflict`, `ERR-DEV-ALREADY-CONVERTED`)
+- **When** sur un second devis `DEV_EXP` expiré (`expiration_debloquee = false`), on tente `POST /api/sales/invoices/from-quote/{DEV_EXP.id}`
+- **Then** l'API rejette avec `409 Conflict` (`ERR-CMD-002`)
+- **When** la facture brouillon `FAC_D1` (au statut `EN_COURS`, non validée) est supprimée/annulée (`DELETE /api/sales/invoices/{FAC_D1.id}`)
+- **Then** `DL1.qte_facturee_directe` est libérée atomiquement à `"0.000"` (`reliquat_devis` redevient `"4.000"`) et `DEV-2026-00050.statut` est réajusté automatiquement à **`CONVERTI_PARTIELLEMENT`** (ou **`VALIDE`** si `qte_commandee === 0` et `qte_facturee_directe === 0` sur toutes les lignes).
+
+### AC-FAC-08 — Option `Facture valant Bon de Livraison` (`valant_bl`), Pré-Remplissage Intelligent, Conflit BL & PDF Légal
+- **Cas 1 — Pré-remplissage intelligent & édition en brouillon :**
+  - **Given** un article bien matériel `ART-MAT-01` et un article prestation de service `ART-SRV-01`
+  - **When** on crée une facture vierge (`POST /api/sales/invoices`), depuis un Devis (`POST /api/sales/invoices/from-quote/{id}`), ou depuis une Commande sans BL (`mode = ORDER_REMAINING`) contenant `ART-MAT-01` sans imposer `valant_bl`
+  - **Then** `valant_bl` est initialisé par défaut à **`true`** et reste modifiable librement via `PATCH /api/sales/invoices/{id}` tant que la facture est au statut brouillon (`EN_COURS`)
+  - **When** on crée une facture ne contenant que `ART-SRV-01` (service pur) sans imposer `valant_bl`
+  - **Then** `valant_bl` est initialisé à **`false`** (et reste modifiable en brouillon).
+- **Cas 2 — Rendu PDF conditionnel (`GET /api/sales/invoices/{id}/pdf`) :**
+  - **Given** une facture validée `FAC_VBL` avec `valant_bl = true` et une facture validée `FAC_STD` avec `valant_bl = false`
+  - **When** on télécharge `GET /api/sales/invoices/{FAC_VBL.id}/pdf?lang=fr` et `?lang=ar`
+  - **Then** le PDF porte le titre **« FACTURE / BON DE LIVRAISON »** (FR) / **« فاتورة / وصل تسليم »** (AR) et inclut en bas de page le **double cadre signature & cachet de réception client** avec champ **date de réception**
+  - **When** on télécharge `GET /api/sales/invoices/{FAC_STD.id}/pdf?lang=fr` et `?lang=ar`
+  - **Then** le PDF porte le titre standard **« FACTURE »** (FR) / **« فاتورة »** (AR) sans le double cadre de réception BL.
+- **Cas 3 — Rejet `valant_bl = true` sur facture issue de BL (`ERR-FAC-VALANT-BL-CONFLICT`) :**
+  - **Given** une facture `FAC_BL` créée depuis un ou plusieurs BL (`POST /api/sales/invoices/from-delivery-notes` ou `from-order` en mode `DELIVERED_ONLY`, `com_facture_bl` non vide)
+  - **Then** `FAC_BL.valant_bl` est forcé à **`false`**
+  - **When** un utilisateur tente d'activer `valant_bl = true` via `PATCH /api/sales/invoices/{FAC_BL.id}`
+  - **Then** l'API rejette avec `400 Bad Request` (`ERR-FAC-VALANT-BL-CONFLICT`).
+
 ---
 
 ## 7. Cycle de Vie Avoirs Clients (`PROC-04` — `/api/sales/credit-notes`)
@@ -374,3 +406,19 @@
 - **Given** une commande dans `/sales/orders/:id`
 - **When** l'utilisateur clique sur **« Facturer »**
 - **Then** le mode adapté est pré-sélectionné automatiquement (`DELIVERED_ONLY` si des BL validés non facturés existent, sinon `ORDER_REMAINING` pour les services), et un sélecteur de mode n'est affiché que lorsqu'un choix réel existe entre quantités livrées par BL et reliquat commande directe.
+
+### AC-UX-07 — Split Button & Modale de Sélection Unifiée (Mode « Tirage » / Pull) sur Commandes, BL & Factures
+- **Given** un utilisateur connecté naviguant successivement sur `/sales/orders`, `/sales/delivery-notes` et `/sales/invoices` (en mode FR LTR et AR RTL)
+- **When** il clique sur la partie principale du **Split Button** (`+ Nouvelle Commande`, `+ Nouveau BL / PV`, `+ Nouvelle Facture`)
+- **Then** le workspace de création vierge correspondant s'ouvre immédiatement sans étape intermédiaire
+- **When** il ouvre le menu déroulant `▾` (Radix `DropdownMenu`, navigable au clavier) sur chacune des 3 listes
+- **Then** les entrées exactes suivantes s'affichent (traduites FR/AR, sans texte en dur, propriétés logiques RTL) :
+  - **Commandes :** *Commande vierge*, *Depuis un Devis*
+  - **Bons de Livraison :** *BL / PV vierge*, *Depuis une ou plusieurs Commandes*
+  - **Factures :** *Facture vierge*, *Depuis un Devis*, *Depuis une Commande*, *Depuis un ou plusieurs BL*
+- **When** il choisit *Depuis un Devis* sur Commandes (ou *Depuis une ou plusieurs Commandes* sur BL, ou *Depuis un ou plusieurs BL* sur Factures)
+- **Then** la **modale / tiroir de sélection unifié** s'ouvre avec :
+  - le **focus clavier automatique** sur la barre de recherche instantanée (N° document, N° BC Client, Client, MF) ;
+  - un **filtre Client** en haut qui se **verrouille automatiquement** sur le client du 1er document coché en mode multi-commandes ou multi-BL ;
+  - les lignes éligibles **pré-cochées à 100 % du reliquat**, avec quantités éditables (`dir="ltr" tabular-nums`) **plafonnées en temps réel** au reliquat disponible ;
+  - le champ **`N° BC Client`** directement accessible dans la modale pour le tirage `Devis → Commande`.

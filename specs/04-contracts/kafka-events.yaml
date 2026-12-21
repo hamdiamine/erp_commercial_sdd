@@ -349,6 +349,10 @@ components:
                   customer_id:
                     type: string
                     format: uuid
+                  source_quote_id:
+                    type: string
+                    format: uuid
+                    nullable: true
                   source_delivery_note_ids:
                     type: array
                     items:
@@ -361,7 +365,9 @@ components:
                       format: uuid
                   billing_mode:
                     type: string
-                    enum: [DELIVERED_ONLY, ORDER_REMAINING, FROM_DELIVERY_NOTES, DIRECT]
+                    enum: [DELIVERED_ONLY, ORDER_REMAINING, FROM_DELIVERY_NOTES, FROM_QUOTE, DIRECT]
+                  valant_bl:
+                    type: boolean
                   total_ttc:
                     $ref: '#/components/schemas/TndAmountString'
 
@@ -396,6 +402,10 @@ components:
                   customer_id:
                     type: string
                     format: uuid
+                  source_quote_id:
+                    type: string
+                    format: uuid
+                    nullable: true
                   source_delivery_note_ids:
                     type: array
                     items:
@@ -408,7 +418,9 @@ components:
                       format: uuid
                   billing_mode:
                     type: string
-                    enum: [DELIVERED_ONLY, ORDER_REMAINING, FROM_DELIVERY_NOTES, DIRECT]
+                    enum: [DELIVERED_ONLY, ORDER_REMAINING, FROM_DELIVERY_NOTES, FROM_QUOTE, DIRECT]
+                  valant_bl:
+                    type: boolean
                   total_ht:
                     $ref: '#/components/schemas/TndAmountString'
                   total_fodec:
@@ -819,7 +831,7 @@ components:
 
     CommercialQuoteConverted:
       name: commercial.quote.converted
-      title: Conversion totale ou partielle (1:N) d'un devis en commande client
+      title: Conversion totale ou partielle (1:N) d'un devis en commande client ou en facture directe
       payload:
         allOf:
           - $ref: '#/components/schemas/EventEnvelope'
@@ -829,12 +841,15 @@ components:
                 const: commercial.quote.converted
               payload:
                 type: object
-                required: [quote_id, numero_devis, order_id, numero_commande, customer_id]
+                required: [quote_id, numero_devis, target_type, customer_id]
                 properties:
                   quote_id: { type: string, format: uuid }
                   numero_devis: { type: string }
-                  order_id: { type: string, format: uuid }
-                  numero_commande: { type: string }
+                  target_type: { type: string, enum: [ORDER, INVOICE] }
+                  order_id: { type: string, format: uuid, nullable: true }
+                  numero_commande: { type: string, nullable: true }
+                  invoice_id: { type: string, format: uuid, nullable: true }
+                  numero_facture: { type: string, nullable: true }
                   reference_bc_client: { type: string, nullable: true }
                   customer_id: { type: string, format: uuid }
                   quote_new_status: { type: string, enum: [CONVERTI_PARTIELLEMENT, CONVERTI] }

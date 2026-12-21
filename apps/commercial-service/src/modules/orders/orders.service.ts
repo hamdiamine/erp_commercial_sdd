@@ -928,7 +928,9 @@ export class OrdersService {
       for (const ql of quote.lignes) {
         const totalQty = decimalToScaledBigInt(ql.quantite, 3);
         const orderedQty = decimalToScaledBigInt(ql.qte_commandee ?? "0.000", 3);
-        const remaining = totalQty > orderedQty ? totalQty - orderedQty : 0n;
+        const directInvoicedQty = decimalToScaledBigInt(ql.qte_facturee_directe ?? "0.000", 3);
+        const consumedQty = orderedQty + directInvoicedQty;
+        const remaining = totalQty > consumedQty ? totalQty - consumedQty : 0n;
         if (remaining > 0n) {
           lineInputs.push({
             devis_ligne_id: ql.id,
@@ -980,7 +982,9 @@ export class OrdersService {
 
         const totalQty = decimalToScaledBigInt(ql.quantite, 3);
         const orderedQty = decimalToScaledBigInt(ql.qte_commandee ?? "0.000", 3);
-        const remaining = totalQty > orderedQty ? totalQty - orderedQty : 0n;
+        const directInvoicedQty = decimalToScaledBigInt(ql.qte_facturee_directe ?? "0.000", 3);
+        const consumedQty = orderedQty + directInvoicedQty;
+        const remaining = totalQty > consumedQty ? totalQty - consumedQty : 0n;
         if (qtyScaled > remaining) {
           throw new AppError(
             400,

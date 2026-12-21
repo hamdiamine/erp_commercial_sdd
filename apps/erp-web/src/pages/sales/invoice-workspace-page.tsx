@@ -34,6 +34,7 @@ import {
   Input,
   Label,
   Skeleton,
+  Switch,
   cn
 } from "@repo/ui";
 import { Can } from "../../features/auth/can.js";
@@ -233,6 +234,8 @@ export function InvoiceWorkspacePage() {
   const [penaliteAppliqueeInput, setPenaliteAppliqueeInput] = React.useState<string>("");
   const [penaliteMotifSurcharge, setPenaliteMotifSurcharge] = React.useState<string>("");
   const [notes, setNotes] = React.useState("");
+  const [valantBl, setValantBl] = React.useState(false);
+  const valantBlTouchedRef = React.useRef(false);
   const [lines, setLines] = React.useState<EditableInvoiceLine[]>(() => [createEmptyInvoiceLine()]);
 
   const [validateDialogOpen, setValidateDialogOpen] = React.useState(false);
@@ -244,6 +247,7 @@ export function InvoiceWorkspacePage() {
   const invoice = invoiceQuery.data;
   const currentStatus: InvoiceStatus = invoice?.statut_facture ?? "EN_COURS";
   const isEditable = isNew || currentStatus === "EN_COURS";
+  const hasLinkedDeliveryNotes = Boolean(invoice?.delivery_notes && invoice.delivery_notes.length > 0);
 
   const customers = React.useMemo(() => customersQuery.data?.data ?? [], [customersQuery.data]);
   const articles = React.useMemo(() => articlesQuery.data ?? [], [articlesQuery.data]);
@@ -285,6 +289,8 @@ export function InvoiceWorkspacePage() {
     setPenaliteAppliqueeInput(invoice.penalite_surchargee ? invoice.penalite_appliquee_tnd : "");
     setPenaliteMotifSurcharge(invoice.penalite_motif_surcharge ?? "");
     setNotes(invoice.notes ?? "");
+    setValantBl(Boolean(invoice.valant_bl));
+    valantBlTouchedRef.current = true;
     setLines(
       invoice.lignes.map((l) => ({
         localId: l.id,
@@ -326,6 +332,20 @@ export function InvoiceWorkspacePage() {
     () => penaltyFormulas.find((f) => f.id === formulePenaliteId) ?? null,
     [penaltyFormulas, formulePenaliteId]
   );
+
+  // Auto-detect valant_bl on blank invoice when a material article is added (unless user toggled it)
+  React.useEffect(() => {
+    if (!isNew || valantBlTouchedRef.current || hasLinkedDeliveryNotes) return;
+    const goodsCodes = new Set(["BIEN", "MARCHANDISE", "PRODUIT_FINI", "MATERIEL"]);
+    const hasGoods = lines.some((l) => {
+      if (!l.article_id) return false;
+      const art = articles.find((a) => a.id === l.article_id);
+      if (!art) return false;
+      const typeCode = art.type_article?.code?.toUpperCase() ?? "";
+      return goodsCodes.has(typeCode);
+    });
+    setValantBl(hasGoods);
+  }, [isNew, hasLinkedDeliveryNotes, lines, articles]);
 
   // Live @repo/fiscal-tn calculation
   const liveFiscal = React.useMemo(() => {
@@ -584,6 +604,7 @@ export function InvoiceWorkspacePage() {
                 penalite_motif_surcharge: penaliteMotifSurcharge.trim() || null
               }
             : {}),
+          valant_bl: valantBl,
           notes: notes.trim() || null,
           lignes: linesPayload
         });
@@ -605,6 +626,7 @@ export function InvoiceWorkspacePage() {
                   penalite_motif_surcharge: penaliteMotifSurcharge.trim() || null
                 }
               : {}),
+            valant_bl: hasLinkedDeliveryNotes ? false : valantBl,
             notes: notes.trim() || null,
             lignes: linesPayload,
             version_lock: invoice.version_lock
@@ -1001,11 +1023,24 @@ export function InvoiceWorkspacePage() {
               </div>
             )}
 
-            {/* Compact Badges: N° BC Client & N° BL */}
+            {/* Compact Badges: Devis d'origine, N° BC Client & N° BL */}
             {invoice &&
-              ((invoice.references_bc_client && invoice.references_bc_client.length > 0) ||
+              (Boolean(invoice.devis) ||
+                (invoice.references_bc_client && invoice.references_bc_client.length > 0) ||
                 (invoice.delivery_notes && invoice.delivery_notes.length > 0)) && (
                 <div className="flex flex-wrap items-center gap-1.5 border-t border-border pt-2.5 text-xs">
+                  {invoice.devis && (
+                    <Link
+                      to={`/sales/quotes/${invoice.devis.id}`}
+                      dir="ltr"
+                      className="inline-flex items-center gap-1 rounded-md border border-indigo-500/30 bg-indigo-500/10 px-2 py-0.5 font-mono text-[11px] font-medium text-indigo-700 hover:underline dark:text-indigo-300 tabular-nums"
+                    >
+                      <FileText className="h-3 w-3" />
+                      <span>
+                        {t("sales:invoices.header.originQuoteLabel")}: {invoice.devis.numero_devis}
+                      </span>
+                    </Link>
+                  )}
                   {(invoice.references_bc_client ?? []).map((poRef) => (
                     <Badge
                       key={`po-${poRef}`}
@@ -1084,6 +1119,42 @@ export function InvoiceWorkspacePage() {
                   className="h-9 bg-muted/50 text-xs tabular-nums"
                 />
               </div>
+            </div>
+
+            {/* Facture valant Bon de Livraison (valant_bl) switch */}
+            <div
+              title={
+                hasLinkedDeliveryNotes
+                  ? t("sales:invoices.header.valantBlDisabledTooltip")
+                  : undefined
+              }
+              className="flex items-start justify-between gap-3 rounded-md border border-border bg-muted/20 px-3 py-2.5"
+            >
+              <div className="space-y-0.5">
+                <Label
+                  htmlFor="inv-valant-bl"
+                  className={cn(
+                    "text-xs font-medium",
+                    hasLinkedDeliveryNotes && "text-muted-foreground"
+                  )}
+                >
+                  {t("sales:invoices.header.valantBlLabel")}
+                </Label>
+                <p className="text-[11px] text-muted-foreground">
+                  {hasLinkedDeliveryNotes
+                    ? t("sales:invoices.header.valantBlDisabledTooltip")
+                    : t("sales:invoices.header.valantBlHint")}
+                </p>
+              </div>
+              <Switch
+                id="inv-valant-bl"
+                checked={hasLinkedDeliveryNotes ? false : valantBl}
+                disabled={!isEditable || hasLinkedDeliveryNotes}
+                onCheckedChange={(checked) => {
+                  valantBlTouchedRef.current = true;
+                  setValantBl(checked);
+                }}
+              />
             </div>
 
             {/* Penalty Block */}

@@ -28,7 +28,9 @@ import {
   TableRow
 } from "@repo/ui";
 import { Can } from "../../features/auth/can.js";
+import { SplitButton } from "../../components/ui/split-button.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
+import { PullOrdersToDeliveryNoteDialog } from "../../features/sales/components/sales-pull-modals.js";
 import {
   useDeliveryNotesListQuery,
   useValidateDeliveryNoteMutation
@@ -60,6 +62,7 @@ export function DeliveryNotesListPage() {
   const [page, setPage] = React.useState(1);
 
   const [selectedMap, setSelectedMap] = React.useState<Record<string, DeliveryNoteDto>>({});
+  const [pullOrdersOpen, setPullOrdersOpen] = React.useState(false);
   const [pdfPreview, setPdfPreview] = React.useState<{
     open: boolean;
     id: string | null;
@@ -175,12 +178,29 @@ export function DeliveryNotesListPage() {
         </div>
 
         <Can anyOf={["delivery_note:create", "sales.delivery_notes.write"]}>
-          <Button asChild>
-            <Link to="/sales/delivery-notes/new">
-              <Plus className="me-2 h-4 w-4" />
-              {t("sales:deliveryNotes.newButton")}
-            </Link>
-          </Button>
+          <SplitButton
+            label={t("sales:deliveryNotes.newButton")}
+            icon={<Plus className="h-4 w-4" />}
+            onPrimaryClick={() => navigate("/sales/delivery-notes/new")}
+            menuAriaLabel={t("sales:deliveryNotes.newMenuAria")}
+            className="self-start sm:self-auto"
+            items={[
+              {
+                id: "blank",
+                label: t("sales:deliveryNotes.splitMenu.blank"),
+                icon: <Plus className="h-4 w-4" />,
+                onSelect: () => navigate("/sales/delivery-notes/new")
+              },
+              {
+                id: "from-orders",
+                label: t("sales:deliveryNotes.splitMenu.fromOrders"),
+                description: t("sales:deliveryNotes.splitMenu.fromOrdersHint"),
+                icon: <ClipboardCheck className="h-4 w-4" />,
+                separatorBefore: true,
+                onSelect: () => setPullOrdersOpen(true)
+              }
+            ]}
+          />
         </Can>
       </div>
 
@@ -571,6 +591,11 @@ export function DeliveryNotesListPage() {
         deliveryNoteId={pdfPreview.id}
         numeroBl={pdfPreview.numero}
         initialValued={pdfPreview.valued}
+      />
+
+      <PullOrdersToDeliveryNoteDialog
+        open={pullOrdersOpen}
+        onOpenChange={setPullOrdersOpen}
       />
     </div>
   );

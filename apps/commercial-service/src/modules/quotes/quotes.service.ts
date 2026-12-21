@@ -79,6 +79,7 @@ export interface QuoteLineDto {
   unite_code_snapshot: string;
   quantite: string;
   qte_commandee: string;
+  qte_facturee_directe: string;
   qte_reliquat: string;
   prix_unitaire_ht: string;
   tarif_source: TariffSource;
@@ -333,7 +334,9 @@ function scaledBigIntToDecimalString(value: bigint): string {
 function toLineDto(line: QuoteLineRecord): QuoteLineDto {
   const qty = decimalToScaledBigInt(line.quantite, 3);
   const ordered = decimalToScaledBigInt(line.qte_commandee ?? "0.000", 3);
-  const remaining = qty > ordered ? qty - ordered : 0n;
+  const directlyInvoiced = decimalToScaledBigInt(line.qte_facturee_directe ?? "0.000", 3);
+  const consumed = ordered + directlyInvoiced;
+  const remaining = qty > consumed ? qty - consumed : 0n;
 
   return {
     id: line.id,
@@ -346,6 +349,7 @@ function toLineDto(line: QuoteLineRecord): QuoteLineDto {
     unite_code_snapshot: line.unite_code_snapshot,
     quantite: line.quantite,
     qte_commandee: scaledBigIntToDecimalString(ordered),
+    qte_facturee_directe: scaledBigIntToDecimalString(directlyInvoiced),
     qte_reliquat: scaledBigIntToDecimalString(remaining),
     prix_unitaire_ht: line.prix_unitaire_ht,
     tarif_source: line.tarif_source,
@@ -769,6 +773,7 @@ export class QuotesService {
     const clientId = query.client_id ?? query.clientId;
     const dateFromRaw = query.date_from ?? query.dateFrom;
     const dateToRaw = query.date_to ?? query.dateTo;
+    const convertiblesOnly = query.convertiblesOnly ?? query.convertibles_only;
 
     const { rows, total, kpis } = await this.repository.list(ctx.tenantId, {
       page: query.page,
@@ -777,7 +782,8 @@ export class QuotesService {
       statut: query.statut,
       clientId,
       dateFrom: dateFromRaw ? parseIsoDateUtc(dateFromRaw) : undefined,
-      dateTo: dateToRaw ? parseIsoDateUtc(dateToRaw) : undefined
+      dateTo: dateToRaw ? parseIsoDateUtc(dateToRaw) : undefined,
+      convertiblesOnly
     });
 
     const totalPages = Math.max(1, Math.ceil(total / query.limit));

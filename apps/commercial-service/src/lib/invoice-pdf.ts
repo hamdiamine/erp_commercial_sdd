@@ -57,16 +57,24 @@ export async function generateInvoicePdfBuffer(
         { width: 310 }
       );
 
+    const isValantBl = Boolean(invoice.valant_bl);
+    const baseTitle = isValantBl
+      ? _lang === "ar"
+        ? "FACTURE / BON DE LIVRAISON — فاتورة / وصل تسليم"
+        : "FACTURE / BON DE LIVRAISON"
+      : _lang === "ar"
+        ? "FACTURE — فاتورة"
+        : "FACTURE";
     const titleLabel =
-      invoice.statut_facture === "VALIDEE" ? "FACTURE" : "FACTURE (PROVISOIRE)";
+      invoice.statut_facture === "VALIDEE" ? baseTitle : `${baseTitle} (PROVISOIRE)`;
 
     doc
       .fillColor("#ffffff")
       .font("Helvetica-Bold")
-      .fontSize(13)
-      .text(titleLabel, 365, 46, { width: 175, align: "right" })
+      .fontSize(isValantBl ? 10.5 : 13)
+      .text(titleLabel, 330, 46, { width: 210, align: "right" })
       .fontSize(10.5)
-      .text(`N° ${invoice.reference_facture}`, 365, 65, { width: 175, align: "right" })
+      .text(`N° ${invoice.reference_facture}`, 340, 65, { width: 200, align: "right" })
       .font("Helvetica")
       .fontSize(8.5)
       .fillColor("#cbd5e1")
@@ -158,9 +166,11 @@ export async function generateInvoicePdfBuffer(
         ? `Commandes N° ${linkedOrderNumbers.join(", ")}`
         : linkedOrderNumbers.length === 1
           ? `Commande N° ${linkedOrderNumbers[0]!}`
-          : hasBls
-            ? "Consolidation BL"
-            : "Facturation directe";
+          : invoice.devis
+            ? `Devis N° ${invoice.devis.numero_devis} (v${String(invoice.devis.version_num)})`
+            : hasBls
+              ? "Consolidation BL"
+              : "Facturation directe";
 
     doc
       .fillColor("#0f172a")
@@ -398,12 +408,72 @@ export async function generateInvoicePdfBuffer(
         { width: pageWidth }
       );
 
+    let afterWordsY = bottomY + 18;
     if (invoice.notes && invoice.notes.trim().length > 0) {
       doc
         .fillColor("#475569")
         .font("Helvetica")
         .fontSize(8)
-        .text(`Observations : ${invoice.notes.trim()}`, 40, bottomY + 18, { width: pageWidth });
+        .text(`Observations : ${invoice.notes.trim()}`, 40, afterWordsY, { width: pageWidth });
+      afterWordsY += 22;
+    }
+
+    // 6. Bloc Décharge / Réception Client si Facture valant Bon de Livraison
+    if (isValantBl) {
+      let sigY = afterWordsY + 10;
+      if (sigY + 92 > doc.page.height - 40) {
+        doc.addPage();
+        sigY = 48;
+      }
+
+      const halfW = (pageWidth - 16) / 2;
+      const boxH = 84;
+
+      // Left box: Expéditeur / Vendeur
+      doc
+        .fillColor("#f8fafc")
+        .rect(40, sigY, halfW, boxH)
+        .fill()
+        .strokeColor("#cbd5e1")
+        .lineWidth(0.75)
+        .rect(40, sigY, halfW, boxH)
+        .stroke();
+
+      doc
+        .fillColor("#0f172a")
+        .font("Helvetica-Bold")
+        .fontSize(8.5)
+        .text("CACHET & SIGNATURE EXPEDITEUR", 50, sigY + 8, { width: halfW - 20 })
+        .font("Helvetica")
+        .fontSize(8)
+        .fillColor("#475569")
+        .text(`Date d'expedition : ${invoice.date_facture}`, 50, sigY + 24, { width: halfW - 20 });
+
+      // Right box: Décharge / Réception Client
+      const rightSigX = 40 + halfW + 16;
+      doc
+        .fillColor("#f8fafc")
+        .rect(rightSigX, sigY, halfW, boxH)
+        .fill()
+        .strokeColor("#0f172a")
+        .lineWidth(0.9)
+        .rect(rightSigX, sigY, halfW, boxH)
+        .stroke();
+
+      doc
+        .fillColor("#0f172a")
+        .font("Helvetica-Bold")
+        .fontSize(8.5)
+        .text("DECHARGE / RECEPTION CLIENT", rightSigX + 10, sigY + 8, { width: halfW - 20 })
+        .font("Helvetica")
+        .fontSize(8)
+        .fillColor("#334155")
+        .text("Date de reception : ____ / ____ / ________", rightSigX + 10, sigY + 24, {
+          width: halfW - 20
+        })
+        .text("Signature & Cachet du Client :", rightSigX + 10, sigY + 40, {
+          width: halfW - 20
+        });
     }
 
     doc.end();

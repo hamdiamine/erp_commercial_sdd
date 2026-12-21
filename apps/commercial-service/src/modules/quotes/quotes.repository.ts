@@ -58,6 +58,7 @@ export interface QuoteLineRecord {
   unite_code_snapshot: string;
   quantite: string;
   qte_commandee: string;
+  qte_facturee_directe: string;
   prix_unitaire_ht: string;
   tarif_source: TariffSource;
   tarif_source_id: string | null;
@@ -255,6 +256,7 @@ export interface QuoteListFilters {
   clientId?: string | undefined;
   dateFrom?: Date | undefined;
   dateTo?: Date | undefined;
+  convertiblesOnly?: boolean | undefined;
 }
 
 export interface QuoteKpisRecord {
@@ -508,6 +510,7 @@ function mapQuoteRecord(row: PrismaQuoteWithRelations): QuoteRecord {
       unite_code_snapshot: l.unite_code_snapshot,
       quantite: l.quantite.toFixed(3),
       qte_commandee: l.qte_commandee.toFixed(3),
+      qte_facturee_directe: l.qte_facturee_directe.toFixed(3),
       prix_unitaire_ht: l.prix_unitaire_ht.toFixed(3),
       tarif_source: l.tarif_source,
       tarif_source_id: l.tarif_source_id,
@@ -594,7 +597,16 @@ export class PrismaQuotesRepository implements QuotesRepository {
   ): Promise<{ rows: QuoteRecord[]; total: number; kpis: QuoteKpisRecord }> {
     const where: Prisma.SalesQuoteWhereInput = {
       tenant_id: tenantId,
-      ...(filters.statut ? { statut: filters.statut } : {}),
+      ...(filters.convertiblesOnly
+        ? {
+            OR: [
+              { statut: { in: ["VALIDE", "CONVERTI_PARTIELLEMENT"] } },
+              { statut: "EXPIRE", expiration_debloquee: true }
+            ]
+          }
+        : filters.statut
+          ? { statut: filters.statut }
+          : {}),
       ...(filters.clientId ? { client_id: filters.clientId } : {}),
       ...(filters.dateFrom || filters.dateTo
         ? {
@@ -606,16 +618,20 @@ export class PrismaQuotesRepository implements QuotesRepository {
         : {}),
       ...(filters.search && filters.search.trim().length > 0
         ? {
-            OR: [
-              { numero_devis: { contains: filters.search.trim(), mode: "insensitive" } },
+            AND: [
               {
-                client: {
-                  OR: [
-                    { raison_sociale: { contains: filters.search.trim(), mode: "insensitive" } },
-                    { code_client: { contains: filters.search.trim(), mode: "insensitive" } },
-                    { matricule_fiscal: { contains: filters.search.trim(), mode: "insensitive" } }
-                  ]
-                }
+                OR: [
+                  { numero_devis: { contains: filters.search.trim(), mode: "insensitive" } },
+                  {
+                    client: {
+                      OR: [
+                        { raison_sociale: { contains: filters.search.trim(), mode: "insensitive" } },
+                        { code_client: { contains: filters.search.trim(), mode: "insensitive" } },
+                        { matricule_fiscal: { contains: filters.search.trim(), mode: "insensitive" } }
+                      ]
+                    }
+                  }
+                ]
               }
             ]
           }
@@ -627,25 +643,56 @@ export class PrismaQuotesRepository implements QuotesRepository {
     const now = new Date();
     const monthStart = new Date(Date.UTC(now.getUTCFullYear(), now.getUTCMonth(), 1));
 
-    const [rows, total, allForKpis] = await Promise.all([
-      this.prisma.salesQuote.findMany({
+    const hasRemainingLine = (q: QuoteRecord): boolean =>
+      q.lignes.some((l) => {
+        const toMillimes = (s: string) => {
+          const [i = "0", f = "000"] = s.split(".");
+          return BigInt(`${i}${f.padEnd(3, "0").slice(0, 3)}`);
+        };
+        const qty = toMillimes(l.quantite);
+        const ordered = toMillimes(l.qte_commandee);
+        const invoiced = toMillimes(l.qte_facturee_directe);
+        return qty > ordered + invoiced;
+      });
+
+    let mappedRows: QuoteRecord[];
+    let total: number;
+
+    const allForKpisPromise = this.prisma.salesQuote.findMany({
+      where: { tenant_id: tenantId },
+      select: {
+        statut: true,
+        total_ttc: true,
+        validated_at: true,
+        date_devis: true
+      }
+    });
+
+    if (filters.convertiblesOnly) {
+      const candidates = await this.prisma.salesQuote.findMany({
         where,
         include: QUOTE_INCLUDE,
-        orderBy: [{ created_at: "desc" }, { numero_devis: "desc" }, { version_num: "desc" }],
-        skip,
-        take: filters.limit
-      }),
-      this.prisma.salesQuote.count({ where }),
-      this.prisma.salesQuote.findMany({
-        where: { tenant_id: tenantId },
-        select: {
-          statut: true,
-          total_ttc: true,
-          validated_at: true,
-          date_devis: true
-        }
-      })
-    ]);
+        orderBy: [{ created_at: "desc" }, { numero_devis: "desc" }, { version_num: "desc" }]
+      });
+      const filtered = candidates.map(mapQuoteRecord).filter(hasRemainingLine);
+      total = filtered.length;
+      mappedRows = filtered.slice(skip, skip + filters.limit);
+    } else {
+      const [rows, count] = await Promise.all([
+        this.prisma.salesQuote.findMany({
+          where,
+          include: QUOTE_INCLUDE,
+          orderBy: [{ created_at: "desc" }, { numero_devis: "desc" }, { version_num: "desc" }],
+          skip,
+          take: filters.limit
+        }),
+        this.prisma.salesQuote.count({ where })
+      ]);
+      mappedRows = rows.map(mapQuoteRecord);
+      total = count;
+    }
+
+    const allForKpis = await allForKpisPromise;
 
     let enCoursCount = 0;
     let aValiderCount = 0;
@@ -693,7 +740,7 @@ export class PrismaQuotesRepository implements QuotesRepository {
       decidedCount > 0 ? ((totalConverted / decidedCount) * 100).toFixed(1) : "0.0";
 
     return {
-      rows: rows.map(mapQuoteRecord),
+      rows: mappedRows,
       total,
       kpis: {
         total_count: allForKpis.length,

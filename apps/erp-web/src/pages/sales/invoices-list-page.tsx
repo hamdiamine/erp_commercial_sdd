@@ -10,6 +10,7 @@ import {
 import {
   AlertTriangle,
   CheckCircle2,
+  ClipboardList,
   Clock,
   Eye,
   FileCheck2,
@@ -19,7 +20,8 @@ import {
   Plus,
   RefreshCw,
   Search,
-  TrendingUp
+  TrendingUp,
+  Truck
 } from "lucide-react";
 import { toast } from "sonner";
 import {
@@ -43,10 +45,16 @@ import {
   cn
 } from "@repo/ui";
 import { Can } from "../../features/auth/can.js";
+import { SplitButton } from "../../components/ui/split-button.js";
 import {
   InvoicePdfPreviewSheet,
   ValidateInvoiceConfirmDialog
 } from "../../features/sales/components/invoice-modals.js";
+import {
+  PullDeliveryNotesToInvoiceDialog,
+  PullOrderToInvoiceDialog,
+  PullQuoteToInvoiceDialog
+} from "../../features/sales/components/sales-pull-modals.js";
 import {
   InvoiceStatusBadge,
   SettlementStatusBadge
@@ -81,6 +89,9 @@ export function InvoicesListPage() {
 
   const [pdfTarget, setPdfTarget] = React.useState<SalesInvoiceDto | null>(null);
   const [validateTarget, setValidateTarget] = React.useState<SalesInvoiceDto | null>(null);
+  const [pullQuoteOpen, setPullQuoteOpen] = React.useState(false);
+  const [pullOrderOpen, setPullOrderOpen] = React.useState(false);
+  const [pullBlsOpen, setPullBlsOpen] = React.useState(false);
 
   React.useEffect(() => {
     const timer = window.setTimeout(() => {
@@ -145,6 +156,14 @@ export function InvoicesListPage() {
                   {t("sales:invoices.table.fromOrder")}{" "}
                   <span dir="ltr" className="font-mono tabular-nums">
                     {inv.commande.numero_commande}
+                  </span>
+                </div>
+              )}
+              {!inv.commande && inv.devis && (
+                <div className="text-[11px] text-muted-foreground">
+                  {t("sales:invoices.table.fromQuote")}{" "}
+                  <span dir="ltr" className="font-mono tabular-nums">
+                    {inv.devis.numero_devis}
                   </span>
                 </div>
               )}
@@ -378,14 +397,43 @@ export function InvoicesListPage() {
         </div>
 
         <Can anyOf={["invoice:create", "sales.invoices.write"]}>
-          <Button
-            type="button"
-            onClick={() => navigate("/sales/invoices/new")}
-            className="gap-2 self-start sm:self-auto"
-          >
-            <Plus className="h-4 w-4" />
-            <span>{t("sales:invoices.newInvoice")}</span>
-          </Button>
+          <SplitButton
+            label={t("sales:invoices.newInvoice")}
+            icon={<Plus className="h-4 w-4" />}
+            onPrimaryClick={() => navigate("/sales/invoices/new")}
+            menuAriaLabel={t("sales:invoices.newInvoiceMenuAria")}
+            className="self-start sm:self-auto"
+            items={[
+              {
+                id: "blank",
+                label: t("sales:invoices.splitMenu.blank"),
+                icon: <Plus className="h-4 w-4" />,
+                onSelect: () => navigate("/sales/invoices/new")
+              },
+              {
+                id: "from-quote",
+                label: t("sales:invoices.splitMenu.fromQuote"),
+                description: t("sales:invoices.splitMenu.fromQuoteHint"),
+                icon: <FileText className="h-4 w-4" />,
+                separatorBefore: true,
+                onSelect: () => setPullQuoteOpen(true)
+              },
+              {
+                id: "from-order",
+                label: t("sales:invoices.splitMenu.fromOrder"),
+                description: t("sales:invoices.splitMenu.fromOrderHint"),
+                icon: <ClipboardList className="h-4 w-4" />,
+                onSelect: () => setPullOrderOpen(true)
+              },
+              {
+                id: "from-bls",
+                label: t("sales:invoices.splitMenu.fromDeliveryNotes"),
+                description: t("sales:invoices.splitMenu.fromDeliveryNotesHint"),
+                icon: <Truck className="h-4 w-4" />,
+                onSelect: () => setPullBlsOpen(true)
+              }
+            ]}
+          />
         </Can>
       </div>
 
@@ -672,6 +720,21 @@ export function InvoicesListPage() {
         }
         isPending={validateMutation.isPending}
         onConfirm={handleConfirmValidate}
+      />
+
+      <PullQuoteToInvoiceDialog
+        open={pullQuoteOpen}
+        onOpenChange={setPullQuoteOpen}
+      />
+
+      <PullOrderToInvoiceDialog
+        open={pullOrderOpen}
+        onOpenChange={setPullOrderOpen}
+      />
+
+      <PullDeliveryNotesToInvoiceDialog
+        open={pullBlsOpen}
+        onOpenChange={setPullBlsOpen}
       />
     </div>
   );

@@ -222,6 +222,12 @@
     "title": "Commandes Clients",
     "subtitle": "Pilotez vos commandes clients avec contrôle atomique de l'encours, détection de doublons et suivi de reliquat.",
     "newOrder": "Nouvelle Commande",
+    "newOrderMenuAria": "Autres options de création de commande",
+    "splitMenu": {
+      "blank": "Commande vierge",
+      "fromQuote": "Depuis un Devis",
+      "fromQuoteHint": "Sélectionner un devis validé avec reliquat"
+    },
     "createTitle": "Nouvelle Commande Client",
     "backToList": "Retour aux commandes",
     "emptyTitle": "Aucune commande client",
@@ -354,7 +360,17 @@
   "invoices": {
     "title": "Factures Clients",
     "subtitle": "Facturation légale tunisienne, numérotation sans trou, échéanciers et suivi des impayés.",
-    "newInvoice": "+ Nouvelle Facture",
+    "newInvoice": "Nouvelle Facture",
+    "newInvoiceMenuAria": "Autres options de création de facture",
+    "splitMenu": {
+      "blank": "Facture vierge",
+      "fromQuote": "Depuis un Devis",
+      "fromQuoteHint": "Facturation directe depuis un devis validé",
+      "fromOrder": "Depuis une Commande",
+      "fromOrderHint": "Reprendre les lignes d'une commande ouverte",
+      "fromDeliveryNotes": "Depuis un ou plusieurs BL",
+      "fromDeliveryNotesHint": "Consolider un ou plusieurs BL validés du même client"
+    },
     "searchPlaceholder": "Rechercher par Référence, Client ou Matricule Fiscal...",
     "kpis": {
       "inProgress": "En cours",
@@ -400,6 +416,7 @@
     "table": {
       "reference": "Référence",
       "fromOrder": "Commande",
+      "fromQuote": "Devis",
       "client": "Client / MF",
       "dates": "Date / Échéance",
       "totalAndBalance": "Total TTC / Reliquat",
@@ -420,6 +437,10 @@
     "header": {
       "clientSection": "Client & Régime Fiscal",
       "termsAndPenalty": "Dates, Modalité & Pénalité de retard",
+      "originQuoteLabel": "Devis d'origine",
+      "valantBlLabel": "Facture valant Bon de Livraison (Facture / BL)",
+      "valantBlHint": "Imprime « FACTURE / BON DE LIVRAISON » avec bloc décharge et réception client.",
+      "valantBlDisabledTooltip": "Désactivé car cette facture est déjà rattachée à des Bons de Livraison",
       "dateFacture": "Date facture",
       "dateEcheance": "Échéance globale",
       "vatStandard": "TVA Standard",
@@ -665,6 +686,12 @@
     "title": "Bons de Livraison & PV de Réception",
     "subtitle": "Suivez les livraisons de matériel, les PV de réception de services et consolidez 1 à N BL en une seule facture.",
     "newButton": "Nouveau BL / PV",
+    "newMenuAria": "Autres options de création de bon de livraison",
+    "splitMenu": {
+      "blank": "BL / PV vierge",
+      "fromOrders": "Depuis une ou plusieurs Commandes",
+      "fromOrdersHint": "Regrouper des lignes livrables de commandes du même client"
+    },
     "deliverFromOrder": "Livrer (Créer BL)",
     "sourceDeliveryNotes": "BL / PV d'origine",
     "types": {
@@ -788,6 +815,52 @@
     "empty": {
       "title": "Aucun bon de livraison",
       "description": "Créez un BL direct, un PV de réception ou livrez une commande client existante."
+    }
+  },
+  "pull": {
+    "clientFilterLabel": "Filtrer par client",
+    "allClients": "Tous les clients",
+    "resetClientLock": "Réinitialiser",
+    "searchPlaceholder": "Rechercher N° document, N° BC Client, Client, MF...",
+    "eligibleDocuments": "Documents éligibles ({{count}})",
+    "selectedDocsCount": "{{count}} sélectionné(s)",
+    "loadError": "Impossible de charger les documents éligibles.",
+    "linesHeader": "Lignes sélectionnées ({{count}})",
+    "linesHint": "Pré-cochées à 100 % du reliquat — quantités ajustables",
+    "selectDocumentPrompt": "Sélectionnez un document à gauche pour afficher et ajuster ses lignes.",
+    "colArticle": "Article",
+    "colRemaining": "Reliquat",
+    "colQtyToPull": "Quantité",
+    "summaryReady": "{{lines}} ligne(s) issue(s) de {{docs}} document(s)",
+    "quoteToOrder": {
+      "title": "Nouvelle Commande depuis un Devis",
+      "description": "Choisissez un devis convertible, renseignez éventuellement le N° BC Client et ajustez les quantités à commander.",
+      "empty": "Aucun devis convertible avec reliquat disponible.",
+      "confirm": "Créer la commande"
+    },
+    "ordersToBl": {
+      "title": "Nouveau BL depuis une ou plusieurs Commandes",
+      "description": "Cochez une ou plusieurs commandes du même client puis ajustez les quantités à livrer.",
+      "empty": "Aucune commande ouverte avec reliquat livrable.",
+      "confirm": "Créer le Bon de Livraison"
+    },
+    "quoteToInvoice": {
+      "title": "Nouvelle Facture depuis un Devis",
+      "description": "Sélectionnez un devis validé avec reliquat pour générer directement un brouillon de facture.",
+      "empty": "Aucun devis convertible avec reliquat disponible.",
+      "confirm": "Créer la facture"
+    },
+    "orderToInvoice": {
+      "title": "Nouvelle Facture depuis une Commande",
+      "description": "Sélectionnez une commande ouverte et ajustez les lignes à facturer.",
+      "empty": "Aucune commande facturable disponible.",
+      "confirm": "Créer la facture"
+    },
+    "blsToInvoice": {
+      "title": "Nouvelle Facture depuis un ou plusieurs BL",
+      "description": "Cochez un ou plusieurs BL validés du même client pour les consolider en une seule facture.",
+      "empty": "Aucun bon de livraison validé en attente de facturation.",
+      "confirm": "Facturer les BL sélectionnés"
     }
   }
 }
