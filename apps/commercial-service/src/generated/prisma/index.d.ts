@@ -59,6 +59,21 @@ export type ArticleSubFamily = $Result.DefaultSelection<Prisma.$ArticleSubFamily
  */
 export type ArticleService = $Result.DefaultSelection<Prisma.$ArticleServicePayload>
 /**
+ * Model CharacteristicProfile
+ * 
+ */
+export type CharacteristicProfile = $Result.DefaultSelection<Prisma.$CharacteristicProfilePayload>
+/**
+ * Model CharacteristicProfileLine
+ * 
+ */
+export type CharacteristicProfileLine = $Result.DefaultSelection<Prisma.$CharacteristicProfileLinePayload>
+/**
+ * Model ArticleCharacteristic
+ * 
+ */
+export type ArticleCharacteristic = $Result.DefaultSelection<Prisma.$ArticleCharacteristicPayload>
+/**
  * Model Pricing
  * 
  */
@@ -858,6 +873,36 @@ export class PrismaClient<
   get articleService(): Prisma.ArticleServiceDelegate<ExtArgs, ClientOptions>;
 
   /**
+   * `prisma.characteristicProfile`: Exposes CRUD operations for the **CharacteristicProfile** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CharacteristicProfiles
+    * const characteristicProfiles = await prisma.characteristicProfile.findMany()
+    * ```
+    */
+  get characteristicProfile(): Prisma.CharacteristicProfileDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.characteristicProfileLine`: Exposes CRUD operations for the **CharacteristicProfileLine** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more CharacteristicProfileLines
+    * const characteristicProfileLines = await prisma.characteristicProfileLine.findMany()
+    * ```
+    */
+  get characteristicProfileLine(): Prisma.CharacteristicProfileLineDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.articleCharacteristic`: Exposes CRUD operations for the **ArticleCharacteristic** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more ArticleCharacteristics
+    * const articleCharacteristics = await prisma.articleCharacteristic.findMany()
+    * ```
+    */
+  get articleCharacteristic(): Prisma.ArticleCharacteristicDelegate<ExtArgs, ClientOptions>;
+
+  /**
    * `prisma.pricing`: Exposes CRUD operations for the **Pricing** model.
     * Example usage:
     * ```ts
@@ -1586,6 +1631,9 @@ export namespace Prisma {
     ArticleFamily: 'ArticleFamily',
     ArticleSubFamily: 'ArticleSubFamily',
     ArticleService: 'ArticleService',
+    CharacteristicProfile: 'CharacteristicProfile',
+    CharacteristicProfileLine: 'CharacteristicProfileLine',
+    ArticleCharacteristic: 'ArticleCharacteristic',
     Pricing: 'Pricing',
     PricingPeriod: 'PricingPeriod',
     PaymentTerm: 'PaymentTerm',
@@ -1632,7 +1680,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction" | "customerCategory" | "customer" | "priceList" | "priceListLine" | "penaltyFormula" | "documentSequence" | "salesQuote" | "salesQuoteLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "paymentSchedule" | "salesCreditNote" | "salesCreditNoteLine" | "creditNoteInvoiceLink" | "deliveryNote" | "deliveryNoteLine" | "invoiceDeliveryNoteLink" | "treasuryAccount" | "treasuryMovement" | "customerPayment" | "withholdingTax" | "paymentAllocation"
+      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "characteristicProfile" | "characteristicProfileLine" | "articleCharacteristic" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction" | "customerCategory" | "customer" | "priceList" | "priceListLine" | "penaltyFormula" | "documentSequence" | "salesQuote" | "salesQuoteLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "paymentSchedule" | "salesCreditNote" | "salesCreditNoteLine" | "creditNoteInvoiceLink" | "deliveryNote" | "deliveryNoteLine" | "invoiceDeliveryNoteLink" | "treasuryAccount" | "treasuryMovement" | "customerPayment" | "withholdingTax" | "paymentAllocation"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -2299,6 +2347,228 @@ export namespace Prisma {
           count: {
             args: Prisma.ArticleServiceCountArgs<ExtArgs>
             result: $Utils.Optional<ArticleServiceCountAggregateOutputType> | number
+          }
+        }
+      }
+      CharacteristicProfile: {
+        payload: Prisma.$CharacteristicProfilePayload<ExtArgs>
+        fields: Prisma.CharacteristicProfileFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CharacteristicProfileFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfilePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CharacteristicProfileFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfilePayload>
+          }
+          findFirst: {
+            args: Prisma.CharacteristicProfileFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfilePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CharacteristicProfileFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfilePayload>
+          }
+          findMany: {
+            args: Prisma.CharacteristicProfileFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfilePayload>[]
+          }
+          create: {
+            args: Prisma.CharacteristicProfileCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfilePayload>
+          }
+          createMany: {
+            args: Prisma.CharacteristicProfileCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CharacteristicProfileCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfilePayload>[]
+          }
+          delete: {
+            args: Prisma.CharacteristicProfileDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfilePayload>
+          }
+          update: {
+            args: Prisma.CharacteristicProfileUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfilePayload>
+          }
+          deleteMany: {
+            args: Prisma.CharacteristicProfileDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CharacteristicProfileUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CharacteristicProfileUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfilePayload>[]
+          }
+          upsert: {
+            args: Prisma.CharacteristicProfileUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfilePayload>
+          }
+          aggregate: {
+            args: Prisma.CharacteristicProfileAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCharacteristicProfile>
+          }
+          groupBy: {
+            args: Prisma.CharacteristicProfileGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CharacteristicProfileGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CharacteristicProfileCountArgs<ExtArgs>
+            result: $Utils.Optional<CharacteristicProfileCountAggregateOutputType> | number
+          }
+        }
+      }
+      CharacteristicProfileLine: {
+        payload: Prisma.$CharacteristicProfileLinePayload<ExtArgs>
+        fields: Prisma.CharacteristicProfileLineFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.CharacteristicProfileLineFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfileLinePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.CharacteristicProfileLineFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfileLinePayload>
+          }
+          findFirst: {
+            args: Prisma.CharacteristicProfileLineFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfileLinePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.CharacteristicProfileLineFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfileLinePayload>
+          }
+          findMany: {
+            args: Prisma.CharacteristicProfileLineFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfileLinePayload>[]
+          }
+          create: {
+            args: Prisma.CharacteristicProfileLineCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfileLinePayload>
+          }
+          createMany: {
+            args: Prisma.CharacteristicProfileLineCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.CharacteristicProfileLineCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfileLinePayload>[]
+          }
+          delete: {
+            args: Prisma.CharacteristicProfileLineDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfileLinePayload>
+          }
+          update: {
+            args: Prisma.CharacteristicProfileLineUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfileLinePayload>
+          }
+          deleteMany: {
+            args: Prisma.CharacteristicProfileLineDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.CharacteristicProfileLineUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.CharacteristicProfileLineUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfileLinePayload>[]
+          }
+          upsert: {
+            args: Prisma.CharacteristicProfileLineUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$CharacteristicProfileLinePayload>
+          }
+          aggregate: {
+            args: Prisma.CharacteristicProfileLineAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateCharacteristicProfileLine>
+          }
+          groupBy: {
+            args: Prisma.CharacteristicProfileLineGroupByArgs<ExtArgs>
+            result: $Utils.Optional<CharacteristicProfileLineGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.CharacteristicProfileLineCountArgs<ExtArgs>
+            result: $Utils.Optional<CharacteristicProfileLineCountAggregateOutputType> | number
+          }
+        }
+      }
+      ArticleCharacteristic: {
+        payload: Prisma.$ArticleCharacteristicPayload<ExtArgs>
+        fields: Prisma.ArticleCharacteristicFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.ArticleCharacteristicFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleCharacteristicPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.ArticleCharacteristicFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleCharacteristicPayload>
+          }
+          findFirst: {
+            args: Prisma.ArticleCharacteristicFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleCharacteristicPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.ArticleCharacteristicFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleCharacteristicPayload>
+          }
+          findMany: {
+            args: Prisma.ArticleCharacteristicFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleCharacteristicPayload>[]
+          }
+          create: {
+            args: Prisma.ArticleCharacteristicCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleCharacteristicPayload>
+          }
+          createMany: {
+            args: Prisma.ArticleCharacteristicCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.ArticleCharacteristicCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleCharacteristicPayload>[]
+          }
+          delete: {
+            args: Prisma.ArticleCharacteristicDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleCharacteristicPayload>
+          }
+          update: {
+            args: Prisma.ArticleCharacteristicUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleCharacteristicPayload>
+          }
+          deleteMany: {
+            args: Prisma.ArticleCharacteristicDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.ArticleCharacteristicUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.ArticleCharacteristicUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleCharacteristicPayload>[]
+          }
+          upsert: {
+            args: Prisma.ArticleCharacteristicUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$ArticleCharacteristicPayload>
+          }
+          aggregate: {
+            args: Prisma.ArticleCharacteristicAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateArticleCharacteristic>
+          }
+          groupBy: {
+            args: Prisma.ArticleCharacteristicGroupByArgs<ExtArgs>
+            result: $Utils.Optional<ArticleCharacteristicGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.ArticleCharacteristicCountArgs<ExtArgs>
+            result: $Utils.Optional<ArticleCharacteristicCountAggregateOutputType> | number
           }
         }
       }
@@ -4479,6 +4749,9 @@ export namespace Prisma {
     articleFamily?: ArticleFamilyOmit
     articleSubFamily?: ArticleSubFamilyOmit
     articleService?: ArticleServiceOmit
+    characteristicProfile?: CharacteristicProfileOmit
+    characteristicProfileLine?: CharacteristicProfileLineOmit
+    articleCharacteristic?: ArticleCharacteristicOmit
     pricing?: PricingOmit
     pricingPeriod?: PricingPeriodOmit
     paymentTerm?: PaymentTermOmit
@@ -4588,10 +4861,12 @@ export namespace Prisma {
 
   export type VocabularyTypeCountOutputType = {
     vocabularies: number
+    characteristic_profile_lines: number
   }
 
   export type VocabularyTypeCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     vocabularies?: boolean | VocabularyTypeCountOutputTypeCountVocabulariesArgs
+    characteristic_profile_lines?: boolean | VocabularyTypeCountOutputTypeCountCharacteristic_profile_linesArgs
   }
 
   // Custom InputTypes
@@ -4612,6 +4887,13 @@ export namespace Prisma {
     where?: VocabularyWhereInput
   }
 
+  /**
+   * VocabularyTypeCountOutputType without action
+   */
+  export type VocabularyTypeCountOutputTypeCountCharacteristic_profile_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CharacteristicProfileLineWhereInput
+  }
+
 
   /**
    * Count Type VocabularyCountOutputType
@@ -4623,8 +4905,16 @@ export namespace Prisma {
     sectors: number
     family_natures: number
     article_types: number
+    article_brands: number
+    article_models: number
     article_units: number
     article_index_entities: number
+    characteristic_profiles_type: number
+    characteristic_profiles_brand: number
+    characteristic_profiles_model: number
+    characteristic_profile_lines_type: number
+    article_characteristics_type: number
+    article_characteristics_value: number
   }
 
   export type VocabularyCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -4633,8 +4923,16 @@ export namespace Prisma {
     sectors?: boolean | VocabularyCountOutputTypeCountSectorsArgs
     family_natures?: boolean | VocabularyCountOutputTypeCountFamily_naturesArgs
     article_types?: boolean | VocabularyCountOutputTypeCountArticle_typesArgs
+    article_brands?: boolean | VocabularyCountOutputTypeCountArticle_brandsArgs
+    article_models?: boolean | VocabularyCountOutputTypeCountArticle_modelsArgs
     article_units?: boolean | VocabularyCountOutputTypeCountArticle_unitsArgs
     article_index_entities?: boolean | VocabularyCountOutputTypeCountArticle_index_entitiesArgs
+    characteristic_profiles_type?: boolean | VocabularyCountOutputTypeCountCharacteristic_profiles_typeArgs
+    characteristic_profiles_brand?: boolean | VocabularyCountOutputTypeCountCharacteristic_profiles_brandArgs
+    characteristic_profiles_model?: boolean | VocabularyCountOutputTypeCountCharacteristic_profiles_modelArgs
+    characteristic_profile_lines_type?: boolean | VocabularyCountOutputTypeCountCharacteristic_profile_lines_typeArgs
+    article_characteristics_type?: boolean | VocabularyCountOutputTypeCountArticle_characteristics_typeArgs
+    article_characteristics_value?: boolean | VocabularyCountOutputTypeCountArticle_characteristics_valueArgs
   }
 
   // Custom InputTypes
@@ -4686,6 +4984,20 @@ export namespace Prisma {
   /**
    * VocabularyCountOutputType without action
    */
+  export type VocabularyCountOutputTypeCountArticle_brandsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleServiceWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountArticle_modelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleServiceWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
   export type VocabularyCountOutputTypeCountArticle_unitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ArticleServiceWhereInput
   }
@@ -4695,6 +5007,48 @@ export namespace Prisma {
    */
   export type VocabularyCountOutputTypeCountArticle_index_entitiesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: ArticleServiceWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountCharacteristic_profiles_typeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CharacteristicProfileWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountCharacteristic_profiles_brandArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CharacteristicProfileWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountCharacteristic_profiles_modelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CharacteristicProfileWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountCharacteristic_profile_lines_typeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CharacteristicProfileLineWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountArticle_characteristics_typeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleCharacteristicWhereInput
+  }
+
+  /**
+   * VocabularyCountOutputType without action
+   */
+  export type VocabularyCountOutputTypeCountArticle_characteristics_valueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleCharacteristicWhereInput
   }
 
 
@@ -4944,6 +5298,7 @@ export namespace Prisma {
    */
 
   export type ArticleServiceCountOutputType = {
+    caracteristiques: number
     pricings: number
     price_list_lines: number
     quote_lines: number
@@ -4954,6 +5309,7 @@ export namespace Prisma {
   }
 
   export type ArticleServiceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    caracteristiques?: boolean | ArticleServiceCountOutputTypeCountCaracteristiquesArgs
     pricings?: boolean | ArticleServiceCountOutputTypeCountPricingsArgs
     price_list_lines?: boolean | ArticleServiceCountOutputTypeCountPrice_list_linesArgs
     quote_lines?: boolean | ArticleServiceCountOutputTypeCountQuote_linesArgs
@@ -4972,6 +5328,13 @@ export namespace Prisma {
      * Select specific fields to fetch from the ArticleServiceCountOutputType
      */
     select?: ArticleServiceCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * ArticleServiceCountOutputType without action
+   */
+  export type ArticleServiceCountOutputTypeCountCaracteristiquesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleCharacteristicWhereInput
   }
 
   /**
@@ -5021,6 +5384,37 @@ export namespace Prisma {
    */
   export type ArticleServiceCountOutputTypeCountCredit_note_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SalesCreditNoteLineWhereInput
+  }
+
+
+  /**
+   * Count Type CharacteristicProfileCountOutputType
+   */
+
+  export type CharacteristicProfileCountOutputType = {
+    lignes: number
+  }
+
+  export type CharacteristicProfileCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lignes?: boolean | CharacteristicProfileCountOutputTypeCountLignesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * CharacteristicProfileCountOutputType without action
+   */
+  export type CharacteristicProfileCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileCountOutputType
+     */
+    select?: CharacteristicProfileCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * CharacteristicProfileCountOutputType without action
+   */
+  export type CharacteristicProfileCountOutputTypeCountLignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CharacteristicProfileLineWhereInput
   }
 
 
@@ -7332,6 +7726,7 @@ export namespace Prisma {
     updated_by?: boolean
     version_lock?: boolean
     vocabularies?: boolean | VocabularyType$vocabulariesArgs<ExtArgs>
+    characteristic_profile_lines?: boolean | VocabularyType$characteristic_profile_linesArgs<ExtArgs>
     _count?: boolean | VocabularyTypeCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["vocabularyType"]>
 
@@ -7383,6 +7778,7 @@ export namespace Prisma {
   export type VocabularyTypeOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "libelle_fr" | "libelle_ar" | "is_hierarchical" | "is_system" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["vocabularyType"]>
   export type VocabularyTypeInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     vocabularies?: boolean | VocabularyType$vocabulariesArgs<ExtArgs>
+    characteristic_profile_lines?: boolean | VocabularyType$characteristic_profile_linesArgs<ExtArgs>
     _count?: boolean | VocabularyTypeCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type VocabularyTypeIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -7392,6 +7788,7 @@ export namespace Prisma {
     name: "VocabularyType"
     objects: {
       vocabularies: Prisma.$VocabularyPayload<ExtArgs>[]
+      characteristic_profile_lines: Prisma.$CharacteristicProfileLinePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -7801,6 +8198,7 @@ export namespace Prisma {
   export interface Prisma__VocabularyTypeClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     vocabularies<T extends VocabularyType$vocabulariesArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyType$vocabulariesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    characteristic_profile_lines<T extends VocabularyType$characteristic_profile_linesArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyType$characteristic_profile_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -8254,6 +8652,30 @@ export namespace Prisma {
   }
 
   /**
+   * VocabularyType.characteristic_profile_lines
+   */
+  export type VocabularyType$characteristic_profile_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    where?: CharacteristicProfileLineWhereInput
+    orderBy?: CharacteristicProfileLineOrderByWithRelationInput | CharacteristicProfileLineOrderByWithRelationInput[]
+    cursor?: CharacteristicProfileLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CharacteristicProfileLineScalarFieldEnum | CharacteristicProfileLineScalarFieldEnum[]
+  }
+
+  /**
    * VocabularyType without action
    */
   export type VocabularyTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8544,8 +8966,16 @@ export namespace Prisma {
     sectors?: boolean | Vocabulary$sectorsArgs<ExtArgs>
     family_natures?: boolean | Vocabulary$family_naturesArgs<ExtArgs>
     article_types?: boolean | Vocabulary$article_typesArgs<ExtArgs>
+    article_brands?: boolean | Vocabulary$article_brandsArgs<ExtArgs>
+    article_models?: boolean | Vocabulary$article_modelsArgs<ExtArgs>
     article_units?: boolean | Vocabulary$article_unitsArgs<ExtArgs>
     article_index_entities?: boolean | Vocabulary$article_index_entitiesArgs<ExtArgs>
+    characteristic_profiles_type?: boolean | Vocabulary$characteristic_profiles_typeArgs<ExtArgs>
+    characteristic_profiles_brand?: boolean | Vocabulary$characteristic_profiles_brandArgs<ExtArgs>
+    characteristic_profiles_model?: boolean | Vocabulary$characteristic_profiles_modelArgs<ExtArgs>
+    characteristic_profile_lines_type?: boolean | Vocabulary$characteristic_profile_lines_typeArgs<ExtArgs>
+    article_characteristics_type?: boolean | Vocabulary$article_characteristics_typeArgs<ExtArgs>
+    article_characteristics_value?: boolean | Vocabulary$article_characteristics_valueArgs<ExtArgs>
     _count?: boolean | VocabularyCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["vocabulary"]>
 
@@ -8607,8 +9037,16 @@ export namespace Prisma {
     sectors?: boolean | Vocabulary$sectorsArgs<ExtArgs>
     family_natures?: boolean | Vocabulary$family_naturesArgs<ExtArgs>
     article_types?: boolean | Vocabulary$article_typesArgs<ExtArgs>
+    article_brands?: boolean | Vocabulary$article_brandsArgs<ExtArgs>
+    article_models?: boolean | Vocabulary$article_modelsArgs<ExtArgs>
     article_units?: boolean | Vocabulary$article_unitsArgs<ExtArgs>
     article_index_entities?: boolean | Vocabulary$article_index_entitiesArgs<ExtArgs>
+    characteristic_profiles_type?: boolean | Vocabulary$characteristic_profiles_typeArgs<ExtArgs>
+    characteristic_profiles_brand?: boolean | Vocabulary$characteristic_profiles_brandArgs<ExtArgs>
+    characteristic_profiles_model?: boolean | Vocabulary$characteristic_profiles_modelArgs<ExtArgs>
+    characteristic_profile_lines_type?: boolean | Vocabulary$characteristic_profile_lines_typeArgs<ExtArgs>
+    article_characteristics_type?: boolean | Vocabulary$article_characteristics_typeArgs<ExtArgs>
+    article_characteristics_value?: boolean | Vocabulary$article_characteristics_valueArgs<ExtArgs>
     _count?: boolean | VocabularyCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type VocabularyIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8627,8 +9065,16 @@ export namespace Prisma {
       sectors: Prisma.$SectorZonePayload<ExtArgs>[]
       family_natures: Prisma.$ArticleFamilyPayload<ExtArgs>[]
       article_types: Prisma.$ArticleServicePayload<ExtArgs>[]
+      article_brands: Prisma.$ArticleServicePayload<ExtArgs>[]
+      article_models: Prisma.$ArticleServicePayload<ExtArgs>[]
       article_units: Prisma.$ArticleServicePayload<ExtArgs>[]
       article_index_entities: Prisma.$ArticleServicePayload<ExtArgs>[]
+      characteristic_profiles_type: Prisma.$CharacteristicProfilePayload<ExtArgs>[]
+      characteristic_profiles_brand: Prisma.$CharacteristicProfilePayload<ExtArgs>[]
+      characteristic_profiles_model: Prisma.$CharacteristicProfilePayload<ExtArgs>[]
+      characteristic_profile_lines_type: Prisma.$CharacteristicProfileLinePayload<ExtArgs>[]
+      article_characteristics_type: Prisma.$ArticleCharacteristicPayload<ExtArgs>[]
+      article_characteristics_value: Prisma.$ArticleCharacteristicPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -9044,8 +9490,16 @@ export namespace Prisma {
     sectors<T extends Vocabulary$sectorsArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$sectorsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     family_natures<T extends Vocabulary$family_naturesArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$family_naturesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     article_types<T extends Vocabulary$article_typesArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$article_typesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    article_brands<T extends Vocabulary$article_brandsArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$article_brandsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    article_models<T extends Vocabulary$article_modelsArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$article_modelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     article_units<T extends Vocabulary$article_unitsArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$article_unitsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     article_index_entities<T extends Vocabulary$article_index_entitiesArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$article_index_entitiesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    characteristic_profiles_type<T extends Vocabulary$characteristic_profiles_typeArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$characteristic_profiles_typeArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    characteristic_profiles_brand<T extends Vocabulary$characteristic_profiles_brandArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$characteristic_profiles_brandArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    characteristic_profiles_model<T extends Vocabulary$characteristic_profiles_modelArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$characteristic_profiles_modelArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    characteristic_profile_lines_type<T extends Vocabulary$characteristic_profile_lines_typeArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$characteristic_profile_lines_typeArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    article_characteristics_type<T extends Vocabulary$article_characteristics_typeArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$article_characteristics_typeArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    article_characteristics_value<T extends Vocabulary$article_characteristics_valueArgs<ExtArgs> = {}>(args?: Subset<T, Vocabulary$article_characteristics_valueArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -9604,6 +10058,54 @@ export namespace Prisma {
   }
 
   /**
+   * Vocabulary.article_brands
+   */
+  export type Vocabulary$article_brandsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    where?: ArticleServiceWhereInput
+    orderBy?: ArticleServiceOrderByWithRelationInput | ArticleServiceOrderByWithRelationInput[]
+    cursor?: ArticleServiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleServiceScalarFieldEnum | ArticleServiceScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.article_models
+   */
+  export type Vocabulary$article_modelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleService
+     */
+    select?: ArticleServiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleService
+     */
+    omit?: ArticleServiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleServiceInclude<ExtArgs> | null
+    where?: ArticleServiceWhereInput
+    orderBy?: ArticleServiceOrderByWithRelationInput | ArticleServiceOrderByWithRelationInput[]
+    cursor?: ArticleServiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleServiceScalarFieldEnum | ArticleServiceScalarFieldEnum[]
+  }
+
+  /**
    * Vocabulary.article_units
    */
   export type Vocabulary$article_unitsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -9649,6 +10151,150 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: ArticleServiceScalarFieldEnum | ArticleServiceScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.characteristic_profiles_type
+   */
+  export type Vocabulary$characteristic_profiles_typeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    where?: CharacteristicProfileWhereInput
+    orderBy?: CharacteristicProfileOrderByWithRelationInput | CharacteristicProfileOrderByWithRelationInput[]
+    cursor?: CharacteristicProfileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CharacteristicProfileScalarFieldEnum | CharacteristicProfileScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.characteristic_profiles_brand
+   */
+  export type Vocabulary$characteristic_profiles_brandArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    where?: CharacteristicProfileWhereInput
+    orderBy?: CharacteristicProfileOrderByWithRelationInput | CharacteristicProfileOrderByWithRelationInput[]
+    cursor?: CharacteristicProfileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CharacteristicProfileScalarFieldEnum | CharacteristicProfileScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.characteristic_profiles_model
+   */
+  export type Vocabulary$characteristic_profiles_modelArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    where?: CharacteristicProfileWhereInput
+    orderBy?: CharacteristicProfileOrderByWithRelationInput | CharacteristicProfileOrderByWithRelationInput[]
+    cursor?: CharacteristicProfileWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CharacteristicProfileScalarFieldEnum | CharacteristicProfileScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.characteristic_profile_lines_type
+   */
+  export type Vocabulary$characteristic_profile_lines_typeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    where?: CharacteristicProfileLineWhereInput
+    orderBy?: CharacteristicProfileLineOrderByWithRelationInput | CharacteristicProfileLineOrderByWithRelationInput[]
+    cursor?: CharacteristicProfileLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CharacteristicProfileLineScalarFieldEnum | CharacteristicProfileLineScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.article_characteristics_type
+   */
+  export type Vocabulary$article_characteristics_typeArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    where?: ArticleCharacteristicWhereInput
+    orderBy?: ArticleCharacteristicOrderByWithRelationInput | ArticleCharacteristicOrderByWithRelationInput[]
+    cursor?: ArticleCharacteristicWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleCharacteristicScalarFieldEnum | ArticleCharacteristicScalarFieldEnum[]
+  }
+
+  /**
+   * Vocabulary.article_characteristics_value
+   */
+  export type Vocabulary$article_characteristics_valueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    where?: ArticleCharacteristicWhereInput
+    orderBy?: ArticleCharacteristicOrderByWithRelationInput | ArticleCharacteristicOrderByWithRelationInput[]
+    cursor?: ArticleCharacteristicWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleCharacteristicScalarFieldEnum | ArticleCharacteristicScalarFieldEnum[]
   }
 
   /**
@@ -16185,6 +16831,8 @@ export namespace Prisma {
     tenant_id: string | null
     code: string | null
     type_article_id: string | null
+    marque_id: string | null
+    modele_id: string | null
     designation_fr: string | null
     designation_ar: string | null
     famille_id: string | null
@@ -16206,6 +16854,8 @@ export namespace Prisma {
     tenant_id: string | null
     code: string | null
     type_article_id: string | null
+    marque_id: string | null
+    modele_id: string | null
     designation_fr: string | null
     designation_ar: string | null
     famille_id: string | null
@@ -16227,6 +16877,8 @@ export namespace Prisma {
     tenant_id: number
     code: number
     type_article_id: number
+    marque_id: number
+    modele_id: number
     designation_fr: number
     designation_ar: number
     famille_id: number
@@ -16259,6 +16911,8 @@ export namespace Prisma {
     tenant_id?: true
     code?: true
     type_article_id?: true
+    marque_id?: true
+    modele_id?: true
     designation_fr?: true
     designation_ar?: true
     famille_id?: true
@@ -16280,6 +16934,8 @@ export namespace Prisma {
     tenant_id?: true
     code?: true
     type_article_id?: true
+    marque_id?: true
+    modele_id?: true
     designation_fr?: true
     designation_ar?: true
     famille_id?: true
@@ -16301,6 +16957,8 @@ export namespace Prisma {
     tenant_id?: true
     code?: true
     type_article_id?: true
+    marque_id?: true
+    modele_id?: true
     designation_fr?: true
     designation_ar?: true
     famille_id?: true
@@ -16410,6 +17068,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id: string | null
+    modele_id: string | null
     designation_fr: string
     designation_ar: string | null
     famille_id: string
@@ -16451,6 +17111,8 @@ export namespace Prisma {
     tenant_id?: boolean
     code?: boolean
     type_article_id?: boolean
+    marque_id?: boolean
+    modele_id?: boolean
     designation_fr?: boolean
     designation_ar?: boolean
     famille_id?: boolean
@@ -16469,8 +17131,11 @@ export namespace Prisma {
     famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
     sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
     type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | ArticleService$marqueArgs<ExtArgs>
+    modele?: boolean | ArticleService$modeleArgs<ExtArgs>
     unite?: boolean | VocabularyDefaultArgs<ExtArgs>
     type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
+    caracteristiques?: boolean | ArticleService$caracteristiquesArgs<ExtArgs>
     pricings?: boolean | ArticleService$pricingsArgs<ExtArgs>
     price_list_lines?: boolean | ArticleService$price_list_linesArgs<ExtArgs>
     quote_lines?: boolean | ArticleService$quote_linesArgs<ExtArgs>
@@ -16486,6 +17151,8 @@ export namespace Prisma {
     tenant_id?: boolean
     code?: boolean
     type_article_id?: boolean
+    marque_id?: boolean
+    modele_id?: boolean
     designation_fr?: boolean
     designation_ar?: boolean
     famille_id?: boolean
@@ -16504,6 +17171,8 @@ export namespace Prisma {
     famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
     sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
     type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | ArticleService$marqueArgs<ExtArgs>
+    modele?: boolean | ArticleService$modeleArgs<ExtArgs>
     unite?: boolean | VocabularyDefaultArgs<ExtArgs>
     type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
   }, ExtArgs["result"]["articleService"]>
@@ -16513,6 +17182,8 @@ export namespace Prisma {
     tenant_id?: boolean
     code?: boolean
     type_article_id?: boolean
+    marque_id?: boolean
+    modele_id?: boolean
     designation_fr?: boolean
     designation_ar?: boolean
     famille_id?: boolean
@@ -16531,6 +17202,8 @@ export namespace Prisma {
     famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
     sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
     type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | ArticleService$marqueArgs<ExtArgs>
+    modele?: boolean | ArticleService$modeleArgs<ExtArgs>
     unite?: boolean | VocabularyDefaultArgs<ExtArgs>
     type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
   }, ExtArgs["result"]["articleService"]>
@@ -16540,6 +17213,8 @@ export namespace Prisma {
     tenant_id?: boolean
     code?: boolean
     type_article_id?: boolean
+    marque_id?: boolean
+    modele_id?: boolean
     designation_fr?: boolean
     designation_ar?: boolean
     famille_id?: boolean
@@ -16557,13 +17232,16 @@ export namespace Prisma {
     version_lock?: boolean
   }
 
-  export type ArticleServiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "type_article_id" | "designation_fr" | "designation_ar" | "famille_id" | "sous_famille_id" | "unite_id" | "type_entite_indexation_id" | "soumis_fodec" | "prix_verrouille_facture" | "elements_lies_ids" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["articleService"]>
+  export type ArticleServiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "type_article_id" | "marque_id" | "modele_id" | "designation_fr" | "designation_ar" | "famille_id" | "sous_famille_id" | "unite_id" | "type_entite_indexation_id" | "soumis_fodec" | "prix_verrouille_facture" | "elements_lies_ids" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["articleService"]>
   export type ArticleServiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
     sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
     type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | ArticleService$marqueArgs<ExtArgs>
+    modele?: boolean | ArticleService$modeleArgs<ExtArgs>
     unite?: boolean | VocabularyDefaultArgs<ExtArgs>
     type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
+    caracteristiques?: boolean | ArticleService$caracteristiquesArgs<ExtArgs>
     pricings?: boolean | ArticleService$pricingsArgs<ExtArgs>
     price_list_lines?: boolean | ArticleService$price_list_linesArgs<ExtArgs>
     quote_lines?: boolean | ArticleService$quote_linesArgs<ExtArgs>
@@ -16577,6 +17255,8 @@ export namespace Prisma {
     famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
     sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
     type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | ArticleService$marqueArgs<ExtArgs>
+    modele?: boolean | ArticleService$modeleArgs<ExtArgs>
     unite?: boolean | VocabularyDefaultArgs<ExtArgs>
     type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
   }
@@ -16584,6 +17264,8 @@ export namespace Prisma {
     famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
     sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
     type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | ArticleService$marqueArgs<ExtArgs>
+    modele?: boolean | ArticleService$modeleArgs<ExtArgs>
     unite?: boolean | VocabularyDefaultArgs<ExtArgs>
     type_entite_indexation?: boolean | ArticleService$type_entite_indexationArgs<ExtArgs>
   }
@@ -16594,8 +17276,11 @@ export namespace Prisma {
       famille: Prisma.$ArticleFamilyPayload<ExtArgs>
       sous_famille: Prisma.$ArticleSubFamilyPayload<ExtArgs>
       type_article: Prisma.$VocabularyPayload<ExtArgs>
+      marque: Prisma.$VocabularyPayload<ExtArgs> | null
+      modele: Prisma.$VocabularyPayload<ExtArgs> | null
       unite: Prisma.$VocabularyPayload<ExtArgs>
       type_entite_indexation: Prisma.$VocabularyPayload<ExtArgs> | null
+      caracteristiques: Prisma.$ArticleCharacteristicPayload<ExtArgs>[]
       pricings: Prisma.$PricingPayload<ExtArgs>[]
       price_list_lines: Prisma.$PriceListLinePayload<ExtArgs>[]
       quote_lines: Prisma.$SalesQuoteLinePayload<ExtArgs>[]
@@ -16609,6 +17294,8 @@ export namespace Prisma {
       tenant_id: string
       code: string
       type_article_id: string
+      marque_id: string | null
+      modele_id: string | null
       designation_fr: string
       designation_ar: string | null
       famille_id: string
@@ -17021,8 +17708,11 @@ export namespace Prisma {
     famille<T extends ArticleFamilyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleFamilyDefaultArgs<ExtArgs>>): Prisma__ArticleFamilyClient<$Result.GetResult<Prisma.$ArticleFamilyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     sous_famille<T extends ArticleSubFamilyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleSubFamilyDefaultArgs<ExtArgs>>): Prisma__ArticleSubFamilyClient<$Result.GetResult<Prisma.$ArticleSubFamilyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     type_article<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    marque<T extends ArticleService$marqueArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$marqueArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    modele<T extends ArticleService$modeleArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$modeleArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     unite<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     type_entite_indexation<T extends ArticleService$type_entite_indexationArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$type_entite_indexationArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    caracteristiques<T extends ArticleService$caracteristiquesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$caracteristiquesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     pricings<T extends ArticleService$pricingsArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$pricingsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PricingPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     price_list_lines<T extends ArticleService$price_list_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$price_list_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PriceListLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     quote_lines<T extends ArticleService$quote_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$quote_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesQuoteLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -17063,6 +17753,8 @@ export namespace Prisma {
     readonly tenant_id: FieldRef<"ArticleService", 'String'>
     readonly code: FieldRef<"ArticleService", 'String'>
     readonly type_article_id: FieldRef<"ArticleService", 'String'>
+    readonly marque_id: FieldRef<"ArticleService", 'String'>
+    readonly modele_id: FieldRef<"ArticleService", 'String'>
     readonly designation_fr: FieldRef<"ArticleService", 'String'>
     readonly designation_ar: FieldRef<"ArticleService", 'String'>
     readonly famille_id: FieldRef<"ArticleService", 'String'>
@@ -17474,6 +18166,44 @@ export namespace Prisma {
   }
 
   /**
+   * ArticleService.marque
+   */
+  export type ArticleService$marqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vocabulary
+     */
+    select?: VocabularySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vocabulary
+     */
+    omit?: VocabularyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VocabularyInclude<ExtArgs> | null
+    where?: VocabularyWhereInput
+  }
+
+  /**
+   * ArticleService.modele
+   */
+  export type ArticleService$modeleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vocabulary
+     */
+    select?: VocabularySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vocabulary
+     */
+    omit?: VocabularyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VocabularyInclude<ExtArgs> | null
+    where?: VocabularyWhereInput
+  }
+
+  /**
    * ArticleService.type_entite_indexation
    */
   export type ArticleService$type_entite_indexationArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17490,6 +18220,30 @@ export namespace Prisma {
      */
     include?: VocabularyInclude<ExtArgs> | null
     where?: VocabularyWhereInput
+  }
+
+  /**
+   * ArticleService.caracteristiques
+   */
+  export type ArticleService$caracteristiquesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    where?: ArticleCharacteristicWhereInput
+    orderBy?: ArticleCharacteristicOrderByWithRelationInput | ArticleCharacteristicOrderByWithRelationInput[]
+    cursor?: ArticleCharacteristicWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: ArticleCharacteristicScalarFieldEnum | ArticleCharacteristicScalarFieldEnum[]
   }
 
   /**
@@ -17676,6 +18430,3571 @@ export namespace Prisma {
      * Choose, which related nodes to fetch as well
      */
     include?: ArticleServiceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CharacteristicProfile
+   */
+
+  export type AggregateCharacteristicProfile = {
+    _count: CharacteristicProfileCountAggregateOutputType | null
+    _avg: CharacteristicProfileAvgAggregateOutputType | null
+    _sum: CharacteristicProfileSumAggregateOutputType | null
+    _min: CharacteristicProfileMinAggregateOutputType | null
+    _max: CharacteristicProfileMaxAggregateOutputType | null
+  }
+
+  export type CharacteristicProfileAvgAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type CharacteristicProfileSumAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type CharacteristicProfileMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    type_article_id: string | null
+    marque_id: string | null
+    modele_id: string | null
+    heriter_parent: boolean | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type CharacteristicProfileMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    type_article_id: string | null
+    marque_id: string | null
+    modele_id: string | null
+    heriter_parent: boolean | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type CharacteristicProfileCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    type_article_id: number
+    marque_id: number
+    modele_id: number
+    heriter_parent: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type CharacteristicProfileAvgAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type CharacteristicProfileSumAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type CharacteristicProfileMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    type_article_id?: true
+    marque_id?: true
+    modele_id?: true
+    heriter_parent?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type CharacteristicProfileMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    type_article_id?: true
+    marque_id?: true
+    modele_id?: true
+    heriter_parent?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type CharacteristicProfileCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    type_article_id?: true
+    marque_id?: true
+    modele_id?: true
+    heriter_parent?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type CharacteristicProfileAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CharacteristicProfile to aggregate.
+     */
+    where?: CharacteristicProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CharacteristicProfiles to fetch.
+     */
+    orderBy?: CharacteristicProfileOrderByWithRelationInput | CharacteristicProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CharacteristicProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CharacteristicProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CharacteristicProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CharacteristicProfiles
+    **/
+    _count?: true | CharacteristicProfileCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CharacteristicProfileAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CharacteristicProfileSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CharacteristicProfileMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CharacteristicProfileMaxAggregateInputType
+  }
+
+  export type GetCharacteristicProfileAggregateType<T extends CharacteristicProfileAggregateArgs> = {
+        [P in keyof T & keyof AggregateCharacteristicProfile]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCharacteristicProfile[P]>
+      : GetScalarType<T[P], AggregateCharacteristicProfile[P]>
+  }
+
+
+
+
+  export type CharacteristicProfileGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CharacteristicProfileWhereInput
+    orderBy?: CharacteristicProfileOrderByWithAggregationInput | CharacteristicProfileOrderByWithAggregationInput[]
+    by: CharacteristicProfileScalarFieldEnum[] | CharacteristicProfileScalarFieldEnum
+    having?: CharacteristicProfileScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CharacteristicProfileCountAggregateInputType | true
+    _avg?: CharacteristicProfileAvgAggregateInputType
+    _sum?: CharacteristicProfileSumAggregateInputType
+    _min?: CharacteristicProfileMinAggregateInputType
+    _max?: CharacteristicProfileMaxAggregateInputType
+  }
+
+  export type CharacteristicProfileGroupByOutputType = {
+    id: string
+    tenant_id: string
+    type_article_id: string
+    marque_id: string | null
+    modele_id: string | null
+    heriter_parent: boolean
+    statut: $Enums.ActiveStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: CharacteristicProfileCountAggregateOutputType | null
+    _avg: CharacteristicProfileAvgAggregateOutputType | null
+    _sum: CharacteristicProfileSumAggregateOutputType | null
+    _min: CharacteristicProfileMinAggregateOutputType | null
+    _max: CharacteristicProfileMaxAggregateOutputType | null
+  }
+
+  type GetCharacteristicProfileGroupByPayload<T extends CharacteristicProfileGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CharacteristicProfileGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CharacteristicProfileGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CharacteristicProfileGroupByOutputType[P]>
+            : GetScalarType<T[P], CharacteristicProfileGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CharacteristicProfileSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    type_article_id?: boolean
+    marque_id?: boolean
+    modele_id?: boolean
+    heriter_parent?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | CharacteristicProfile$marqueArgs<ExtArgs>
+    modele?: boolean | CharacteristicProfile$modeleArgs<ExtArgs>
+    lignes?: boolean | CharacteristicProfile$lignesArgs<ExtArgs>
+    _count?: boolean | CharacteristicProfileCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["characteristicProfile"]>
+
+  export type CharacteristicProfileSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    type_article_id?: boolean
+    marque_id?: boolean
+    modele_id?: boolean
+    heriter_parent?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | CharacteristicProfile$marqueArgs<ExtArgs>
+    modele?: boolean | CharacteristicProfile$modeleArgs<ExtArgs>
+  }, ExtArgs["result"]["characteristicProfile"]>
+
+  export type CharacteristicProfileSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    type_article_id?: boolean
+    marque_id?: boolean
+    modele_id?: boolean
+    heriter_parent?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | CharacteristicProfile$marqueArgs<ExtArgs>
+    modele?: boolean | CharacteristicProfile$modeleArgs<ExtArgs>
+  }, ExtArgs["result"]["characteristicProfile"]>
+
+  export type CharacteristicProfileSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    type_article_id?: boolean
+    marque_id?: boolean
+    modele_id?: boolean
+    heriter_parent?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type CharacteristicProfileOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "type_article_id" | "marque_id" | "modele_id" | "heriter_parent" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["characteristicProfile"]>
+  export type CharacteristicProfileInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | CharacteristicProfile$marqueArgs<ExtArgs>
+    modele?: boolean | CharacteristicProfile$modeleArgs<ExtArgs>
+    lignes?: boolean | CharacteristicProfile$lignesArgs<ExtArgs>
+    _count?: boolean | CharacteristicProfileCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type CharacteristicProfileIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | CharacteristicProfile$marqueArgs<ExtArgs>
+    modele?: boolean | CharacteristicProfile$modeleArgs<ExtArgs>
+  }
+  export type CharacteristicProfileIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    type_article?: boolean | VocabularyDefaultArgs<ExtArgs>
+    marque?: boolean | CharacteristicProfile$marqueArgs<ExtArgs>
+    modele?: boolean | CharacteristicProfile$modeleArgs<ExtArgs>
+  }
+
+  export type $CharacteristicProfilePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CharacteristicProfile"
+    objects: {
+      type_article: Prisma.$VocabularyPayload<ExtArgs>
+      marque: Prisma.$VocabularyPayload<ExtArgs> | null
+      modele: Prisma.$VocabularyPayload<ExtArgs> | null
+      lignes: Prisma.$CharacteristicProfileLinePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      type_article_id: string
+      marque_id: string | null
+      modele_id: string | null
+      heriter_parent: boolean
+      statut: $Enums.ActiveStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["characteristicProfile"]>
+    composites: {}
+  }
+
+  type CharacteristicProfileGetPayload<S extends boolean | null | undefined | CharacteristicProfileDefaultArgs> = $Result.GetResult<Prisma.$CharacteristicProfilePayload, S>
+
+  type CharacteristicProfileCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CharacteristicProfileFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CharacteristicProfileCountAggregateInputType | true
+    }
+
+  export interface CharacteristicProfileDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CharacteristicProfile'], meta: { name: 'CharacteristicProfile' } }
+    /**
+     * Find zero or one CharacteristicProfile that matches the filter.
+     * @param {CharacteristicProfileFindUniqueArgs} args - Arguments to find a CharacteristicProfile
+     * @example
+     * // Get one CharacteristicProfile
+     * const characteristicProfile = await prisma.characteristicProfile.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CharacteristicProfileFindUniqueArgs>(args: SelectSubset<T, CharacteristicProfileFindUniqueArgs<ExtArgs>>): Prisma__CharacteristicProfileClient<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CharacteristicProfile that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CharacteristicProfileFindUniqueOrThrowArgs} args - Arguments to find a CharacteristicProfile
+     * @example
+     * // Get one CharacteristicProfile
+     * const characteristicProfile = await prisma.characteristicProfile.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CharacteristicProfileFindUniqueOrThrowArgs>(args: SelectSubset<T, CharacteristicProfileFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CharacteristicProfileClient<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CharacteristicProfile that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileFindFirstArgs} args - Arguments to find a CharacteristicProfile
+     * @example
+     * // Get one CharacteristicProfile
+     * const characteristicProfile = await prisma.characteristicProfile.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CharacteristicProfileFindFirstArgs>(args?: SelectSubset<T, CharacteristicProfileFindFirstArgs<ExtArgs>>): Prisma__CharacteristicProfileClient<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CharacteristicProfile that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileFindFirstOrThrowArgs} args - Arguments to find a CharacteristicProfile
+     * @example
+     * // Get one CharacteristicProfile
+     * const characteristicProfile = await prisma.characteristicProfile.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CharacteristicProfileFindFirstOrThrowArgs>(args?: SelectSubset<T, CharacteristicProfileFindFirstOrThrowArgs<ExtArgs>>): Prisma__CharacteristicProfileClient<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CharacteristicProfiles that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CharacteristicProfiles
+     * const characteristicProfiles = await prisma.characteristicProfile.findMany()
+     * 
+     * // Get first 10 CharacteristicProfiles
+     * const characteristicProfiles = await prisma.characteristicProfile.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const characteristicProfileWithIdOnly = await prisma.characteristicProfile.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CharacteristicProfileFindManyArgs>(args?: SelectSubset<T, CharacteristicProfileFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CharacteristicProfile.
+     * @param {CharacteristicProfileCreateArgs} args - Arguments to create a CharacteristicProfile.
+     * @example
+     * // Create one CharacteristicProfile
+     * const CharacteristicProfile = await prisma.characteristicProfile.create({
+     *   data: {
+     *     // ... data to create a CharacteristicProfile
+     *   }
+     * })
+     * 
+     */
+    create<T extends CharacteristicProfileCreateArgs>(args: SelectSubset<T, CharacteristicProfileCreateArgs<ExtArgs>>): Prisma__CharacteristicProfileClient<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CharacteristicProfiles.
+     * @param {CharacteristicProfileCreateManyArgs} args - Arguments to create many CharacteristicProfiles.
+     * @example
+     * // Create many CharacteristicProfiles
+     * const characteristicProfile = await prisma.characteristicProfile.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CharacteristicProfileCreateManyArgs>(args?: SelectSubset<T, CharacteristicProfileCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CharacteristicProfiles and returns the data saved in the database.
+     * @param {CharacteristicProfileCreateManyAndReturnArgs} args - Arguments to create many CharacteristicProfiles.
+     * @example
+     * // Create many CharacteristicProfiles
+     * const characteristicProfile = await prisma.characteristicProfile.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CharacteristicProfiles and only return the `id`
+     * const characteristicProfileWithIdOnly = await prisma.characteristicProfile.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CharacteristicProfileCreateManyAndReturnArgs>(args?: SelectSubset<T, CharacteristicProfileCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CharacteristicProfile.
+     * @param {CharacteristicProfileDeleteArgs} args - Arguments to delete one CharacteristicProfile.
+     * @example
+     * // Delete one CharacteristicProfile
+     * const CharacteristicProfile = await prisma.characteristicProfile.delete({
+     *   where: {
+     *     // ... filter to delete one CharacteristicProfile
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CharacteristicProfileDeleteArgs>(args: SelectSubset<T, CharacteristicProfileDeleteArgs<ExtArgs>>): Prisma__CharacteristicProfileClient<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CharacteristicProfile.
+     * @param {CharacteristicProfileUpdateArgs} args - Arguments to update one CharacteristicProfile.
+     * @example
+     * // Update one CharacteristicProfile
+     * const characteristicProfile = await prisma.characteristicProfile.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CharacteristicProfileUpdateArgs>(args: SelectSubset<T, CharacteristicProfileUpdateArgs<ExtArgs>>): Prisma__CharacteristicProfileClient<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CharacteristicProfiles.
+     * @param {CharacteristicProfileDeleteManyArgs} args - Arguments to filter CharacteristicProfiles to delete.
+     * @example
+     * // Delete a few CharacteristicProfiles
+     * const { count } = await prisma.characteristicProfile.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CharacteristicProfileDeleteManyArgs>(args?: SelectSubset<T, CharacteristicProfileDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CharacteristicProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CharacteristicProfiles
+     * const characteristicProfile = await prisma.characteristicProfile.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CharacteristicProfileUpdateManyArgs>(args: SelectSubset<T, CharacteristicProfileUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CharacteristicProfiles and returns the data updated in the database.
+     * @param {CharacteristicProfileUpdateManyAndReturnArgs} args - Arguments to update many CharacteristicProfiles.
+     * @example
+     * // Update many CharacteristicProfiles
+     * const characteristicProfile = await prisma.characteristicProfile.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CharacteristicProfiles and only return the `id`
+     * const characteristicProfileWithIdOnly = await prisma.characteristicProfile.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CharacteristicProfileUpdateManyAndReturnArgs>(args: SelectSubset<T, CharacteristicProfileUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CharacteristicProfile.
+     * @param {CharacteristicProfileUpsertArgs} args - Arguments to update or create a CharacteristicProfile.
+     * @example
+     * // Update or create a CharacteristicProfile
+     * const characteristicProfile = await prisma.characteristicProfile.upsert({
+     *   create: {
+     *     // ... data to create a CharacteristicProfile
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CharacteristicProfile we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CharacteristicProfileUpsertArgs>(args: SelectSubset<T, CharacteristicProfileUpsertArgs<ExtArgs>>): Prisma__CharacteristicProfileClient<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CharacteristicProfiles.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileCountArgs} args - Arguments to filter CharacteristicProfiles to count.
+     * @example
+     * // Count the number of CharacteristicProfiles
+     * const count = await prisma.characteristicProfile.count({
+     *   where: {
+     *     // ... the filter for the CharacteristicProfiles we want to count
+     *   }
+     * })
+    **/
+    count<T extends CharacteristicProfileCountArgs>(
+      args?: Subset<T, CharacteristicProfileCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CharacteristicProfileCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CharacteristicProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CharacteristicProfileAggregateArgs>(args: Subset<T, CharacteristicProfileAggregateArgs>): Prisma.PrismaPromise<GetCharacteristicProfileAggregateType<T>>
+
+    /**
+     * Group by CharacteristicProfile.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CharacteristicProfileGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CharacteristicProfileGroupByArgs['orderBy'] }
+        : { orderBy?: CharacteristicProfileGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CharacteristicProfileGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCharacteristicProfileGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CharacteristicProfile model
+   */
+  readonly fields: CharacteristicProfileFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CharacteristicProfile.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CharacteristicProfileClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    type_article<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    marque<T extends CharacteristicProfile$marqueArgs<ExtArgs> = {}>(args?: Subset<T, CharacteristicProfile$marqueArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    modele<T extends CharacteristicProfile$modeleArgs<ExtArgs> = {}>(args?: Subset<T, CharacteristicProfile$modeleArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    lignes<T extends CharacteristicProfile$lignesArgs<ExtArgs> = {}>(args?: Subset<T, CharacteristicProfile$lignesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CharacteristicProfile model
+   */
+  interface CharacteristicProfileFieldRefs {
+    readonly id: FieldRef<"CharacteristicProfile", 'String'>
+    readonly tenant_id: FieldRef<"CharacteristicProfile", 'String'>
+    readonly type_article_id: FieldRef<"CharacteristicProfile", 'String'>
+    readonly marque_id: FieldRef<"CharacteristicProfile", 'String'>
+    readonly modele_id: FieldRef<"CharacteristicProfile", 'String'>
+    readonly heriter_parent: FieldRef<"CharacteristicProfile", 'Boolean'>
+    readonly statut: FieldRef<"CharacteristicProfile", 'ActiveStatus'>
+    readonly created_at: FieldRef<"CharacteristicProfile", 'DateTime'>
+    readonly created_by: FieldRef<"CharacteristicProfile", 'String'>
+    readonly updated_at: FieldRef<"CharacteristicProfile", 'DateTime'>
+    readonly updated_by: FieldRef<"CharacteristicProfile", 'String'>
+    readonly version_lock: FieldRef<"CharacteristicProfile", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CharacteristicProfile findUnique
+   */
+  export type CharacteristicProfileFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which CharacteristicProfile to fetch.
+     */
+    where: CharacteristicProfileWhereUniqueInput
+  }
+
+  /**
+   * CharacteristicProfile findUniqueOrThrow
+   */
+  export type CharacteristicProfileFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which CharacteristicProfile to fetch.
+     */
+    where: CharacteristicProfileWhereUniqueInput
+  }
+
+  /**
+   * CharacteristicProfile findFirst
+   */
+  export type CharacteristicProfileFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which CharacteristicProfile to fetch.
+     */
+    where?: CharacteristicProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CharacteristicProfiles to fetch.
+     */
+    orderBy?: CharacteristicProfileOrderByWithRelationInput | CharacteristicProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CharacteristicProfiles.
+     */
+    cursor?: CharacteristicProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CharacteristicProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CharacteristicProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CharacteristicProfiles.
+     */
+    distinct?: CharacteristicProfileScalarFieldEnum | CharacteristicProfileScalarFieldEnum[]
+  }
+
+  /**
+   * CharacteristicProfile findFirstOrThrow
+   */
+  export type CharacteristicProfileFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which CharacteristicProfile to fetch.
+     */
+    where?: CharacteristicProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CharacteristicProfiles to fetch.
+     */
+    orderBy?: CharacteristicProfileOrderByWithRelationInput | CharacteristicProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CharacteristicProfiles.
+     */
+    cursor?: CharacteristicProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CharacteristicProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CharacteristicProfiles.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CharacteristicProfiles.
+     */
+    distinct?: CharacteristicProfileScalarFieldEnum | CharacteristicProfileScalarFieldEnum[]
+  }
+
+  /**
+   * CharacteristicProfile findMany
+   */
+  export type CharacteristicProfileFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    /**
+     * Filter, which CharacteristicProfiles to fetch.
+     */
+    where?: CharacteristicProfileWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CharacteristicProfiles to fetch.
+     */
+    orderBy?: CharacteristicProfileOrderByWithRelationInput | CharacteristicProfileOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CharacteristicProfiles.
+     */
+    cursor?: CharacteristicProfileWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CharacteristicProfiles from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CharacteristicProfiles.
+     */
+    skip?: number
+    distinct?: CharacteristicProfileScalarFieldEnum | CharacteristicProfileScalarFieldEnum[]
+  }
+
+  /**
+   * CharacteristicProfile create
+   */
+  export type CharacteristicProfileCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CharacteristicProfile.
+     */
+    data: XOR<CharacteristicProfileCreateInput, CharacteristicProfileUncheckedCreateInput>
+  }
+
+  /**
+   * CharacteristicProfile createMany
+   */
+  export type CharacteristicProfileCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CharacteristicProfiles.
+     */
+    data: CharacteristicProfileCreateManyInput | CharacteristicProfileCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CharacteristicProfile createManyAndReturn
+   */
+  export type CharacteristicProfileCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * The data used to create many CharacteristicProfiles.
+     */
+    data: CharacteristicProfileCreateManyInput | CharacteristicProfileCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CharacteristicProfile update
+   */
+  export type CharacteristicProfileUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CharacteristicProfile.
+     */
+    data: XOR<CharacteristicProfileUpdateInput, CharacteristicProfileUncheckedUpdateInput>
+    /**
+     * Choose, which CharacteristicProfile to update.
+     */
+    where: CharacteristicProfileWhereUniqueInput
+  }
+
+  /**
+   * CharacteristicProfile updateMany
+   */
+  export type CharacteristicProfileUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CharacteristicProfiles.
+     */
+    data: XOR<CharacteristicProfileUpdateManyMutationInput, CharacteristicProfileUncheckedUpdateManyInput>
+    /**
+     * Filter which CharacteristicProfiles to update
+     */
+    where?: CharacteristicProfileWhereInput
+    /**
+     * Limit how many CharacteristicProfiles to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CharacteristicProfile updateManyAndReturn
+   */
+  export type CharacteristicProfileUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * The data used to update CharacteristicProfiles.
+     */
+    data: XOR<CharacteristicProfileUpdateManyMutationInput, CharacteristicProfileUncheckedUpdateManyInput>
+    /**
+     * Filter which CharacteristicProfiles to update
+     */
+    where?: CharacteristicProfileWhereInput
+    /**
+     * Limit how many CharacteristicProfiles to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CharacteristicProfile upsert
+   */
+  export type CharacteristicProfileUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CharacteristicProfile to update in case it exists.
+     */
+    where: CharacteristicProfileWhereUniqueInput
+    /**
+     * In case the CharacteristicProfile found by the `where` argument doesn't exist, create a new CharacteristicProfile with this data.
+     */
+    create: XOR<CharacteristicProfileCreateInput, CharacteristicProfileUncheckedCreateInput>
+    /**
+     * In case the CharacteristicProfile was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CharacteristicProfileUpdateInput, CharacteristicProfileUncheckedUpdateInput>
+  }
+
+  /**
+   * CharacteristicProfile delete
+   */
+  export type CharacteristicProfileDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+    /**
+     * Filter which CharacteristicProfile to delete.
+     */
+    where: CharacteristicProfileWhereUniqueInput
+  }
+
+  /**
+   * CharacteristicProfile deleteMany
+   */
+  export type CharacteristicProfileDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CharacteristicProfiles to delete
+     */
+    where?: CharacteristicProfileWhereInput
+    /**
+     * Limit how many CharacteristicProfiles to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CharacteristicProfile.marque
+   */
+  export type CharacteristicProfile$marqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vocabulary
+     */
+    select?: VocabularySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vocabulary
+     */
+    omit?: VocabularyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VocabularyInclude<ExtArgs> | null
+    where?: VocabularyWhereInput
+  }
+
+  /**
+   * CharacteristicProfile.modele
+   */
+  export type CharacteristicProfile$modeleArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vocabulary
+     */
+    select?: VocabularySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vocabulary
+     */
+    omit?: VocabularyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VocabularyInclude<ExtArgs> | null
+    where?: VocabularyWhereInput
+  }
+
+  /**
+   * CharacteristicProfile.lignes
+   */
+  export type CharacteristicProfile$lignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    where?: CharacteristicProfileLineWhereInput
+    orderBy?: CharacteristicProfileLineOrderByWithRelationInput | CharacteristicProfileLineOrderByWithRelationInput[]
+    cursor?: CharacteristicProfileLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: CharacteristicProfileLineScalarFieldEnum | CharacteristicProfileLineScalarFieldEnum[]
+  }
+
+  /**
+   * CharacteristicProfile without action
+   */
+  export type CharacteristicProfileDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfile
+     */
+    select?: CharacteristicProfileSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfile
+     */
+    omit?: CharacteristicProfileOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model CharacteristicProfileLine
+   */
+
+  export type AggregateCharacteristicProfileLine = {
+    _count: CharacteristicProfileLineCountAggregateOutputType | null
+    _avg: CharacteristicProfileLineAvgAggregateOutputType | null
+    _sum: CharacteristicProfileLineSumAggregateOutputType | null
+    _min: CharacteristicProfileLineMinAggregateOutputType | null
+    _max: CharacteristicProfileLineMaxAggregateOutputType | null
+  }
+
+  export type CharacteristicProfileLineAvgAggregateOutputType = {
+    ordre_affichage: number | null
+  }
+
+  export type CharacteristicProfileLineSumAggregateOutputType = {
+    ordre_affichage: number | null
+  }
+
+  export type CharacteristicProfileLineMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    profil_id: string | null
+    type_caracteristique_id: string | null
+    saisie_libre: boolean | null
+    type_vocabulaire_id: string | null
+    obligatoire: boolean | null
+    ordre_affichage: number | null
+    unite_affichage: string | null
+    inclure_designation_pdf: boolean | null
+  }
+
+  export type CharacteristicProfileLineMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    profil_id: string | null
+    type_caracteristique_id: string | null
+    saisie_libre: boolean | null
+    type_vocabulaire_id: string | null
+    obligatoire: boolean | null
+    ordre_affichage: number | null
+    unite_affichage: string | null
+    inclure_designation_pdf: boolean | null
+  }
+
+  export type CharacteristicProfileLineCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    profil_id: number
+    type_caracteristique_id: number
+    saisie_libre: number
+    type_vocabulaire_id: number
+    obligatoire: number
+    ordre_affichage: number
+    unite_affichage: number
+    inclure_designation_pdf: number
+    _all: number
+  }
+
+
+  export type CharacteristicProfileLineAvgAggregateInputType = {
+    ordre_affichage?: true
+  }
+
+  export type CharacteristicProfileLineSumAggregateInputType = {
+    ordre_affichage?: true
+  }
+
+  export type CharacteristicProfileLineMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    profil_id?: true
+    type_caracteristique_id?: true
+    saisie_libre?: true
+    type_vocabulaire_id?: true
+    obligatoire?: true
+    ordre_affichage?: true
+    unite_affichage?: true
+    inclure_designation_pdf?: true
+  }
+
+  export type CharacteristicProfileLineMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    profil_id?: true
+    type_caracteristique_id?: true
+    saisie_libre?: true
+    type_vocabulaire_id?: true
+    obligatoire?: true
+    ordre_affichage?: true
+    unite_affichage?: true
+    inclure_designation_pdf?: true
+  }
+
+  export type CharacteristicProfileLineCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    profil_id?: true
+    type_caracteristique_id?: true
+    saisie_libre?: true
+    type_vocabulaire_id?: true
+    obligatoire?: true
+    ordre_affichage?: true
+    unite_affichage?: true
+    inclure_designation_pdf?: true
+    _all?: true
+  }
+
+  export type CharacteristicProfileLineAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CharacteristicProfileLine to aggregate.
+     */
+    where?: CharacteristicProfileLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CharacteristicProfileLines to fetch.
+     */
+    orderBy?: CharacteristicProfileLineOrderByWithRelationInput | CharacteristicProfileLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: CharacteristicProfileLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CharacteristicProfileLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CharacteristicProfileLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned CharacteristicProfileLines
+    **/
+    _count?: true | CharacteristicProfileLineCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: CharacteristicProfileLineAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: CharacteristicProfileLineSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: CharacteristicProfileLineMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: CharacteristicProfileLineMaxAggregateInputType
+  }
+
+  export type GetCharacteristicProfileLineAggregateType<T extends CharacteristicProfileLineAggregateArgs> = {
+        [P in keyof T & keyof AggregateCharacteristicProfileLine]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateCharacteristicProfileLine[P]>
+      : GetScalarType<T[P], AggregateCharacteristicProfileLine[P]>
+  }
+
+
+
+
+  export type CharacteristicProfileLineGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: CharacteristicProfileLineWhereInput
+    orderBy?: CharacteristicProfileLineOrderByWithAggregationInput | CharacteristicProfileLineOrderByWithAggregationInput[]
+    by: CharacteristicProfileLineScalarFieldEnum[] | CharacteristicProfileLineScalarFieldEnum
+    having?: CharacteristicProfileLineScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: CharacteristicProfileLineCountAggregateInputType | true
+    _avg?: CharacteristicProfileLineAvgAggregateInputType
+    _sum?: CharacteristicProfileLineSumAggregateInputType
+    _min?: CharacteristicProfileLineMinAggregateInputType
+    _max?: CharacteristicProfileLineMaxAggregateInputType
+  }
+
+  export type CharacteristicProfileLineGroupByOutputType = {
+    id: string
+    tenant_id: string
+    profil_id: string
+    type_caracteristique_id: string
+    saisie_libre: boolean
+    type_vocabulaire_id: string | null
+    obligatoire: boolean
+    ordre_affichage: number
+    unite_affichage: string | null
+    inclure_designation_pdf: boolean
+    _count: CharacteristicProfileLineCountAggregateOutputType | null
+    _avg: CharacteristicProfileLineAvgAggregateOutputType | null
+    _sum: CharacteristicProfileLineSumAggregateOutputType | null
+    _min: CharacteristicProfileLineMinAggregateOutputType | null
+    _max: CharacteristicProfileLineMaxAggregateOutputType | null
+  }
+
+  type GetCharacteristicProfileLineGroupByPayload<T extends CharacteristicProfileLineGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<CharacteristicProfileLineGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof CharacteristicProfileLineGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], CharacteristicProfileLineGroupByOutputType[P]>
+            : GetScalarType<T[P], CharacteristicProfileLineGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type CharacteristicProfileLineSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    profil_id?: boolean
+    type_caracteristique_id?: boolean
+    saisie_libre?: boolean
+    type_vocabulaire_id?: boolean
+    obligatoire?: boolean
+    ordre_affichage?: boolean
+    unite_affichage?: boolean
+    inclure_designation_pdf?: boolean
+    profil?: boolean | CharacteristicProfileDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_vocabulaire?: boolean | CharacteristicProfileLine$type_vocabulaireArgs<ExtArgs>
+  }, ExtArgs["result"]["characteristicProfileLine"]>
+
+  export type CharacteristicProfileLineSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    profil_id?: boolean
+    type_caracteristique_id?: boolean
+    saisie_libre?: boolean
+    type_vocabulaire_id?: boolean
+    obligatoire?: boolean
+    ordre_affichage?: boolean
+    unite_affichage?: boolean
+    inclure_designation_pdf?: boolean
+    profil?: boolean | CharacteristicProfileDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_vocabulaire?: boolean | CharacteristicProfileLine$type_vocabulaireArgs<ExtArgs>
+  }, ExtArgs["result"]["characteristicProfileLine"]>
+
+  export type CharacteristicProfileLineSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    profil_id?: boolean
+    type_caracteristique_id?: boolean
+    saisie_libre?: boolean
+    type_vocabulaire_id?: boolean
+    obligatoire?: boolean
+    ordre_affichage?: boolean
+    unite_affichage?: boolean
+    inclure_designation_pdf?: boolean
+    profil?: boolean | CharacteristicProfileDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_vocabulaire?: boolean | CharacteristicProfileLine$type_vocabulaireArgs<ExtArgs>
+  }, ExtArgs["result"]["characteristicProfileLine"]>
+
+  export type CharacteristicProfileLineSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    profil_id?: boolean
+    type_caracteristique_id?: boolean
+    saisie_libre?: boolean
+    type_vocabulaire_id?: boolean
+    obligatoire?: boolean
+    ordre_affichage?: boolean
+    unite_affichage?: boolean
+    inclure_designation_pdf?: boolean
+  }
+
+  export type CharacteristicProfileLineOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "profil_id" | "type_caracteristique_id" | "saisie_libre" | "type_vocabulaire_id" | "obligatoire" | "ordre_affichage" | "unite_affichage" | "inclure_designation_pdf", ExtArgs["result"]["characteristicProfileLine"]>
+  export type CharacteristicProfileLineInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    profil?: boolean | CharacteristicProfileDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_vocabulaire?: boolean | CharacteristicProfileLine$type_vocabulaireArgs<ExtArgs>
+  }
+  export type CharacteristicProfileLineIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    profil?: boolean | CharacteristicProfileDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_vocabulaire?: boolean | CharacteristicProfileLine$type_vocabulaireArgs<ExtArgs>
+  }
+  export type CharacteristicProfileLineIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    profil?: boolean | CharacteristicProfileDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    type_vocabulaire?: boolean | CharacteristicProfileLine$type_vocabulaireArgs<ExtArgs>
+  }
+
+  export type $CharacteristicProfileLinePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "CharacteristicProfileLine"
+    objects: {
+      profil: Prisma.$CharacteristicProfilePayload<ExtArgs>
+      type_caracteristique: Prisma.$VocabularyPayload<ExtArgs>
+      type_vocabulaire: Prisma.$VocabularyTypePayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      profil_id: string
+      type_caracteristique_id: string
+      saisie_libre: boolean
+      type_vocabulaire_id: string | null
+      obligatoire: boolean
+      ordre_affichage: number
+      unite_affichage: string | null
+      inclure_designation_pdf: boolean
+    }, ExtArgs["result"]["characteristicProfileLine"]>
+    composites: {}
+  }
+
+  type CharacteristicProfileLineGetPayload<S extends boolean | null | undefined | CharacteristicProfileLineDefaultArgs> = $Result.GetResult<Prisma.$CharacteristicProfileLinePayload, S>
+
+  type CharacteristicProfileLineCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<CharacteristicProfileLineFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: CharacteristicProfileLineCountAggregateInputType | true
+    }
+
+  export interface CharacteristicProfileLineDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['CharacteristicProfileLine'], meta: { name: 'CharacteristicProfileLine' } }
+    /**
+     * Find zero or one CharacteristicProfileLine that matches the filter.
+     * @param {CharacteristicProfileLineFindUniqueArgs} args - Arguments to find a CharacteristicProfileLine
+     * @example
+     * // Get one CharacteristicProfileLine
+     * const characteristicProfileLine = await prisma.characteristicProfileLine.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends CharacteristicProfileLineFindUniqueArgs>(args: SelectSubset<T, CharacteristicProfileLineFindUniqueArgs<ExtArgs>>): Prisma__CharacteristicProfileLineClient<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one CharacteristicProfileLine that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {CharacteristicProfileLineFindUniqueOrThrowArgs} args - Arguments to find a CharacteristicProfileLine
+     * @example
+     * // Get one CharacteristicProfileLine
+     * const characteristicProfileLine = await prisma.characteristicProfileLine.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends CharacteristicProfileLineFindUniqueOrThrowArgs>(args: SelectSubset<T, CharacteristicProfileLineFindUniqueOrThrowArgs<ExtArgs>>): Prisma__CharacteristicProfileLineClient<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CharacteristicProfileLine that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileLineFindFirstArgs} args - Arguments to find a CharacteristicProfileLine
+     * @example
+     * // Get one CharacteristicProfileLine
+     * const characteristicProfileLine = await prisma.characteristicProfileLine.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends CharacteristicProfileLineFindFirstArgs>(args?: SelectSubset<T, CharacteristicProfileLineFindFirstArgs<ExtArgs>>): Prisma__CharacteristicProfileLineClient<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first CharacteristicProfileLine that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileLineFindFirstOrThrowArgs} args - Arguments to find a CharacteristicProfileLine
+     * @example
+     * // Get one CharacteristicProfileLine
+     * const characteristicProfileLine = await prisma.characteristicProfileLine.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends CharacteristicProfileLineFindFirstOrThrowArgs>(args?: SelectSubset<T, CharacteristicProfileLineFindFirstOrThrowArgs<ExtArgs>>): Prisma__CharacteristicProfileLineClient<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more CharacteristicProfileLines that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileLineFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all CharacteristicProfileLines
+     * const characteristicProfileLines = await prisma.characteristicProfileLine.findMany()
+     * 
+     * // Get first 10 CharacteristicProfileLines
+     * const characteristicProfileLines = await prisma.characteristicProfileLine.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const characteristicProfileLineWithIdOnly = await prisma.characteristicProfileLine.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends CharacteristicProfileLineFindManyArgs>(args?: SelectSubset<T, CharacteristicProfileLineFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a CharacteristicProfileLine.
+     * @param {CharacteristicProfileLineCreateArgs} args - Arguments to create a CharacteristicProfileLine.
+     * @example
+     * // Create one CharacteristicProfileLine
+     * const CharacteristicProfileLine = await prisma.characteristicProfileLine.create({
+     *   data: {
+     *     // ... data to create a CharacteristicProfileLine
+     *   }
+     * })
+     * 
+     */
+    create<T extends CharacteristicProfileLineCreateArgs>(args: SelectSubset<T, CharacteristicProfileLineCreateArgs<ExtArgs>>): Prisma__CharacteristicProfileLineClient<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many CharacteristicProfileLines.
+     * @param {CharacteristicProfileLineCreateManyArgs} args - Arguments to create many CharacteristicProfileLines.
+     * @example
+     * // Create many CharacteristicProfileLines
+     * const characteristicProfileLine = await prisma.characteristicProfileLine.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends CharacteristicProfileLineCreateManyArgs>(args?: SelectSubset<T, CharacteristicProfileLineCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many CharacteristicProfileLines and returns the data saved in the database.
+     * @param {CharacteristicProfileLineCreateManyAndReturnArgs} args - Arguments to create many CharacteristicProfileLines.
+     * @example
+     * // Create many CharacteristicProfileLines
+     * const characteristicProfileLine = await prisma.characteristicProfileLine.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many CharacteristicProfileLines and only return the `id`
+     * const characteristicProfileLineWithIdOnly = await prisma.characteristicProfileLine.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends CharacteristicProfileLineCreateManyAndReturnArgs>(args?: SelectSubset<T, CharacteristicProfileLineCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a CharacteristicProfileLine.
+     * @param {CharacteristicProfileLineDeleteArgs} args - Arguments to delete one CharacteristicProfileLine.
+     * @example
+     * // Delete one CharacteristicProfileLine
+     * const CharacteristicProfileLine = await prisma.characteristicProfileLine.delete({
+     *   where: {
+     *     // ... filter to delete one CharacteristicProfileLine
+     *   }
+     * })
+     * 
+     */
+    delete<T extends CharacteristicProfileLineDeleteArgs>(args: SelectSubset<T, CharacteristicProfileLineDeleteArgs<ExtArgs>>): Prisma__CharacteristicProfileLineClient<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one CharacteristicProfileLine.
+     * @param {CharacteristicProfileLineUpdateArgs} args - Arguments to update one CharacteristicProfileLine.
+     * @example
+     * // Update one CharacteristicProfileLine
+     * const characteristicProfileLine = await prisma.characteristicProfileLine.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends CharacteristicProfileLineUpdateArgs>(args: SelectSubset<T, CharacteristicProfileLineUpdateArgs<ExtArgs>>): Prisma__CharacteristicProfileLineClient<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more CharacteristicProfileLines.
+     * @param {CharacteristicProfileLineDeleteManyArgs} args - Arguments to filter CharacteristicProfileLines to delete.
+     * @example
+     * // Delete a few CharacteristicProfileLines
+     * const { count } = await prisma.characteristicProfileLine.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends CharacteristicProfileLineDeleteManyArgs>(args?: SelectSubset<T, CharacteristicProfileLineDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CharacteristicProfileLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileLineUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many CharacteristicProfileLines
+     * const characteristicProfileLine = await prisma.characteristicProfileLine.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends CharacteristicProfileLineUpdateManyArgs>(args: SelectSubset<T, CharacteristicProfileLineUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more CharacteristicProfileLines and returns the data updated in the database.
+     * @param {CharacteristicProfileLineUpdateManyAndReturnArgs} args - Arguments to update many CharacteristicProfileLines.
+     * @example
+     * // Update many CharacteristicProfileLines
+     * const characteristicProfileLine = await prisma.characteristicProfileLine.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more CharacteristicProfileLines and only return the `id`
+     * const characteristicProfileLineWithIdOnly = await prisma.characteristicProfileLine.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends CharacteristicProfileLineUpdateManyAndReturnArgs>(args: SelectSubset<T, CharacteristicProfileLineUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one CharacteristicProfileLine.
+     * @param {CharacteristicProfileLineUpsertArgs} args - Arguments to update or create a CharacteristicProfileLine.
+     * @example
+     * // Update or create a CharacteristicProfileLine
+     * const characteristicProfileLine = await prisma.characteristicProfileLine.upsert({
+     *   create: {
+     *     // ... data to create a CharacteristicProfileLine
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the CharacteristicProfileLine we want to update
+     *   }
+     * })
+     */
+    upsert<T extends CharacteristicProfileLineUpsertArgs>(args: SelectSubset<T, CharacteristicProfileLineUpsertArgs<ExtArgs>>): Prisma__CharacteristicProfileLineClient<$Result.GetResult<Prisma.$CharacteristicProfileLinePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of CharacteristicProfileLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileLineCountArgs} args - Arguments to filter CharacteristicProfileLines to count.
+     * @example
+     * // Count the number of CharacteristicProfileLines
+     * const count = await prisma.characteristicProfileLine.count({
+     *   where: {
+     *     // ... the filter for the CharacteristicProfileLines we want to count
+     *   }
+     * })
+    **/
+    count<T extends CharacteristicProfileLineCountArgs>(
+      args?: Subset<T, CharacteristicProfileLineCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], CharacteristicProfileLineCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a CharacteristicProfileLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileLineAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends CharacteristicProfileLineAggregateArgs>(args: Subset<T, CharacteristicProfileLineAggregateArgs>): Prisma.PrismaPromise<GetCharacteristicProfileLineAggregateType<T>>
+
+    /**
+     * Group by CharacteristicProfileLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {CharacteristicProfileLineGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends CharacteristicProfileLineGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: CharacteristicProfileLineGroupByArgs['orderBy'] }
+        : { orderBy?: CharacteristicProfileLineGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, CharacteristicProfileLineGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetCharacteristicProfileLineGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the CharacteristicProfileLine model
+   */
+  readonly fields: CharacteristicProfileLineFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for CharacteristicProfileLine.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__CharacteristicProfileLineClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    profil<T extends CharacteristicProfileDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CharacteristicProfileDefaultArgs<ExtArgs>>): Prisma__CharacteristicProfileClient<$Result.GetResult<Prisma.$CharacteristicProfilePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    type_caracteristique<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    type_vocabulaire<T extends CharacteristicProfileLine$type_vocabulaireArgs<ExtArgs> = {}>(args?: Subset<T, CharacteristicProfileLine$type_vocabulaireArgs<ExtArgs>>): Prisma__VocabularyTypeClient<$Result.GetResult<Prisma.$VocabularyTypePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the CharacteristicProfileLine model
+   */
+  interface CharacteristicProfileLineFieldRefs {
+    readonly id: FieldRef<"CharacteristicProfileLine", 'String'>
+    readonly tenant_id: FieldRef<"CharacteristicProfileLine", 'String'>
+    readonly profil_id: FieldRef<"CharacteristicProfileLine", 'String'>
+    readonly type_caracteristique_id: FieldRef<"CharacteristicProfileLine", 'String'>
+    readonly saisie_libre: FieldRef<"CharacteristicProfileLine", 'Boolean'>
+    readonly type_vocabulaire_id: FieldRef<"CharacteristicProfileLine", 'String'>
+    readonly obligatoire: FieldRef<"CharacteristicProfileLine", 'Boolean'>
+    readonly ordre_affichage: FieldRef<"CharacteristicProfileLine", 'Int'>
+    readonly unite_affichage: FieldRef<"CharacteristicProfileLine", 'String'>
+    readonly inclure_designation_pdf: FieldRef<"CharacteristicProfileLine", 'Boolean'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * CharacteristicProfileLine findUnique
+   */
+  export type CharacteristicProfileLineFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    /**
+     * Filter, which CharacteristicProfileLine to fetch.
+     */
+    where: CharacteristicProfileLineWhereUniqueInput
+  }
+
+  /**
+   * CharacteristicProfileLine findUniqueOrThrow
+   */
+  export type CharacteristicProfileLineFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    /**
+     * Filter, which CharacteristicProfileLine to fetch.
+     */
+    where: CharacteristicProfileLineWhereUniqueInput
+  }
+
+  /**
+   * CharacteristicProfileLine findFirst
+   */
+  export type CharacteristicProfileLineFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    /**
+     * Filter, which CharacteristicProfileLine to fetch.
+     */
+    where?: CharacteristicProfileLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CharacteristicProfileLines to fetch.
+     */
+    orderBy?: CharacteristicProfileLineOrderByWithRelationInput | CharacteristicProfileLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CharacteristicProfileLines.
+     */
+    cursor?: CharacteristicProfileLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CharacteristicProfileLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CharacteristicProfileLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CharacteristicProfileLines.
+     */
+    distinct?: CharacteristicProfileLineScalarFieldEnum | CharacteristicProfileLineScalarFieldEnum[]
+  }
+
+  /**
+   * CharacteristicProfileLine findFirstOrThrow
+   */
+  export type CharacteristicProfileLineFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    /**
+     * Filter, which CharacteristicProfileLine to fetch.
+     */
+    where?: CharacteristicProfileLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CharacteristicProfileLines to fetch.
+     */
+    orderBy?: CharacteristicProfileLineOrderByWithRelationInput | CharacteristicProfileLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for CharacteristicProfileLines.
+     */
+    cursor?: CharacteristicProfileLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CharacteristicProfileLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CharacteristicProfileLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of CharacteristicProfileLines.
+     */
+    distinct?: CharacteristicProfileLineScalarFieldEnum | CharacteristicProfileLineScalarFieldEnum[]
+  }
+
+  /**
+   * CharacteristicProfileLine findMany
+   */
+  export type CharacteristicProfileLineFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    /**
+     * Filter, which CharacteristicProfileLines to fetch.
+     */
+    where?: CharacteristicProfileLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of CharacteristicProfileLines to fetch.
+     */
+    orderBy?: CharacteristicProfileLineOrderByWithRelationInput | CharacteristicProfileLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing CharacteristicProfileLines.
+     */
+    cursor?: CharacteristicProfileLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` CharacteristicProfileLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` CharacteristicProfileLines.
+     */
+    skip?: number
+    distinct?: CharacteristicProfileLineScalarFieldEnum | CharacteristicProfileLineScalarFieldEnum[]
+  }
+
+  /**
+   * CharacteristicProfileLine create
+   */
+  export type CharacteristicProfileLineCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    /**
+     * The data needed to create a CharacteristicProfileLine.
+     */
+    data: XOR<CharacteristicProfileLineCreateInput, CharacteristicProfileLineUncheckedCreateInput>
+  }
+
+  /**
+   * CharacteristicProfileLine createMany
+   */
+  export type CharacteristicProfileLineCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many CharacteristicProfileLines.
+     */
+    data: CharacteristicProfileLineCreateManyInput | CharacteristicProfileLineCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * CharacteristicProfileLine createManyAndReturn
+   */
+  export type CharacteristicProfileLineCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * The data used to create many CharacteristicProfileLines.
+     */
+    data: CharacteristicProfileLineCreateManyInput | CharacteristicProfileLineCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CharacteristicProfileLine update
+   */
+  export type CharacteristicProfileLineUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    /**
+     * The data needed to update a CharacteristicProfileLine.
+     */
+    data: XOR<CharacteristicProfileLineUpdateInput, CharacteristicProfileLineUncheckedUpdateInput>
+    /**
+     * Choose, which CharacteristicProfileLine to update.
+     */
+    where: CharacteristicProfileLineWhereUniqueInput
+  }
+
+  /**
+   * CharacteristicProfileLine updateMany
+   */
+  export type CharacteristicProfileLineUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update CharacteristicProfileLines.
+     */
+    data: XOR<CharacteristicProfileLineUpdateManyMutationInput, CharacteristicProfileLineUncheckedUpdateManyInput>
+    /**
+     * Filter which CharacteristicProfileLines to update
+     */
+    where?: CharacteristicProfileLineWhereInput
+    /**
+     * Limit how many CharacteristicProfileLines to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * CharacteristicProfileLine updateManyAndReturn
+   */
+  export type CharacteristicProfileLineUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * The data used to update CharacteristicProfileLines.
+     */
+    data: XOR<CharacteristicProfileLineUpdateManyMutationInput, CharacteristicProfileLineUncheckedUpdateManyInput>
+    /**
+     * Filter which CharacteristicProfileLines to update
+     */
+    where?: CharacteristicProfileLineWhereInput
+    /**
+     * Limit how many CharacteristicProfileLines to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * CharacteristicProfileLine upsert
+   */
+  export type CharacteristicProfileLineUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    /**
+     * The filter to search for the CharacteristicProfileLine to update in case it exists.
+     */
+    where: CharacteristicProfileLineWhereUniqueInput
+    /**
+     * In case the CharacteristicProfileLine found by the `where` argument doesn't exist, create a new CharacteristicProfileLine with this data.
+     */
+    create: XOR<CharacteristicProfileLineCreateInput, CharacteristicProfileLineUncheckedCreateInput>
+    /**
+     * In case the CharacteristicProfileLine was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<CharacteristicProfileLineUpdateInput, CharacteristicProfileLineUncheckedUpdateInput>
+  }
+
+  /**
+   * CharacteristicProfileLine delete
+   */
+  export type CharacteristicProfileLineDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+    /**
+     * Filter which CharacteristicProfileLine to delete.
+     */
+    where: CharacteristicProfileLineWhereUniqueInput
+  }
+
+  /**
+   * CharacteristicProfileLine deleteMany
+   */
+  export type CharacteristicProfileLineDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which CharacteristicProfileLines to delete
+     */
+    where?: CharacteristicProfileLineWhereInput
+    /**
+     * Limit how many CharacteristicProfileLines to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * CharacteristicProfileLine.type_vocabulaire
+   */
+  export type CharacteristicProfileLine$type_vocabulaireArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the VocabularyType
+     */
+    select?: VocabularyTypeSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the VocabularyType
+     */
+    omit?: VocabularyTypeOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VocabularyTypeInclude<ExtArgs> | null
+    where?: VocabularyTypeWhereInput
+  }
+
+  /**
+   * CharacteristicProfileLine without action
+   */
+  export type CharacteristicProfileLineDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the CharacteristicProfileLine
+     */
+    select?: CharacteristicProfileLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the CharacteristicProfileLine
+     */
+    omit?: CharacteristicProfileLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: CharacteristicProfileLineInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model ArticleCharacteristic
+   */
+
+  export type AggregateArticleCharacteristic = {
+    _count: ArticleCharacteristicCountAggregateOutputType | null
+    _min: ArticleCharacteristicMinAggregateOutputType | null
+    _max: ArticleCharacteristicMaxAggregateOutputType | null
+  }
+
+  export type ArticleCharacteristicMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    article_id: string | null
+    type_caracteristique_id: string | null
+    valeur_texte: string | null
+    valeur_vocabulaire_id: string | null
+  }
+
+  export type ArticleCharacteristicMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    article_id: string | null
+    type_caracteristique_id: string | null
+    valeur_texte: string | null
+    valeur_vocabulaire_id: string | null
+  }
+
+  export type ArticleCharacteristicCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    article_id: number
+    type_caracteristique_id: number
+    valeur_texte: number
+    valeur_vocabulaire_id: number
+    _all: number
+  }
+
+
+  export type ArticleCharacteristicMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    article_id?: true
+    type_caracteristique_id?: true
+    valeur_texte?: true
+    valeur_vocabulaire_id?: true
+  }
+
+  export type ArticleCharacteristicMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    article_id?: true
+    type_caracteristique_id?: true
+    valeur_texte?: true
+    valeur_vocabulaire_id?: true
+  }
+
+  export type ArticleCharacteristicCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    article_id?: true
+    type_caracteristique_id?: true
+    valeur_texte?: true
+    valeur_vocabulaire_id?: true
+    _all?: true
+  }
+
+  export type ArticleCharacteristicAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleCharacteristic to aggregate.
+     */
+    where?: ArticleCharacteristicWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleCharacteristics to fetch.
+     */
+    orderBy?: ArticleCharacteristicOrderByWithRelationInput | ArticleCharacteristicOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: ArticleCharacteristicWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleCharacteristics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleCharacteristics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned ArticleCharacteristics
+    **/
+    _count?: true | ArticleCharacteristicCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: ArticleCharacteristicMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: ArticleCharacteristicMaxAggregateInputType
+  }
+
+  export type GetArticleCharacteristicAggregateType<T extends ArticleCharacteristicAggregateArgs> = {
+        [P in keyof T & keyof AggregateArticleCharacteristic]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateArticleCharacteristic[P]>
+      : GetScalarType<T[P], AggregateArticleCharacteristic[P]>
+  }
+
+
+
+
+  export type ArticleCharacteristicGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: ArticleCharacteristicWhereInput
+    orderBy?: ArticleCharacteristicOrderByWithAggregationInput | ArticleCharacteristicOrderByWithAggregationInput[]
+    by: ArticleCharacteristicScalarFieldEnum[] | ArticleCharacteristicScalarFieldEnum
+    having?: ArticleCharacteristicScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: ArticleCharacteristicCountAggregateInputType | true
+    _min?: ArticleCharacteristicMinAggregateInputType
+    _max?: ArticleCharacteristicMaxAggregateInputType
+  }
+
+  export type ArticleCharacteristicGroupByOutputType = {
+    id: string
+    tenant_id: string
+    article_id: string
+    type_caracteristique_id: string
+    valeur_texte: string | null
+    valeur_vocabulaire_id: string | null
+    _count: ArticleCharacteristicCountAggregateOutputType | null
+    _min: ArticleCharacteristicMinAggregateOutputType | null
+    _max: ArticleCharacteristicMaxAggregateOutputType | null
+  }
+
+  type GetArticleCharacteristicGroupByPayload<T extends ArticleCharacteristicGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<ArticleCharacteristicGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof ArticleCharacteristicGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], ArticleCharacteristicGroupByOutputType[P]>
+            : GetScalarType<T[P], ArticleCharacteristicGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type ArticleCharacteristicSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    article_id?: boolean
+    type_caracteristique_id?: boolean
+    valeur_texte?: boolean
+    valeur_vocabulaire_id?: boolean
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    valeur_vocabulaire?: boolean | ArticleCharacteristic$valeur_vocabulaireArgs<ExtArgs>
+  }, ExtArgs["result"]["articleCharacteristic"]>
+
+  export type ArticleCharacteristicSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    article_id?: boolean
+    type_caracteristique_id?: boolean
+    valeur_texte?: boolean
+    valeur_vocabulaire_id?: boolean
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    valeur_vocabulaire?: boolean | ArticleCharacteristic$valeur_vocabulaireArgs<ExtArgs>
+  }, ExtArgs["result"]["articleCharacteristic"]>
+
+  export type ArticleCharacteristicSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    article_id?: boolean
+    type_caracteristique_id?: boolean
+    valeur_texte?: boolean
+    valeur_vocabulaire_id?: boolean
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    valeur_vocabulaire?: boolean | ArticleCharacteristic$valeur_vocabulaireArgs<ExtArgs>
+  }, ExtArgs["result"]["articleCharacteristic"]>
+
+  export type ArticleCharacteristicSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    article_id?: boolean
+    type_caracteristique_id?: boolean
+    valeur_texte?: boolean
+    valeur_vocabulaire_id?: boolean
+  }
+
+  export type ArticleCharacteristicOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "article_id" | "type_caracteristique_id" | "valeur_texte" | "valeur_vocabulaire_id", ExtArgs["result"]["articleCharacteristic"]>
+  export type ArticleCharacteristicInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    valeur_vocabulaire?: boolean | ArticleCharacteristic$valeur_vocabulaireArgs<ExtArgs>
+  }
+  export type ArticleCharacteristicIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    valeur_vocabulaire?: boolean | ArticleCharacteristic$valeur_vocabulaireArgs<ExtArgs>
+  }
+  export type ArticleCharacteristicIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    type_caracteristique?: boolean | VocabularyDefaultArgs<ExtArgs>
+    valeur_vocabulaire?: boolean | ArticleCharacteristic$valeur_vocabulaireArgs<ExtArgs>
+  }
+
+  export type $ArticleCharacteristicPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "ArticleCharacteristic"
+    objects: {
+      article: Prisma.$ArticleServicePayload<ExtArgs>
+      type_caracteristique: Prisma.$VocabularyPayload<ExtArgs>
+      valeur_vocabulaire: Prisma.$VocabularyPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      article_id: string
+      type_caracteristique_id: string
+      valeur_texte: string | null
+      valeur_vocabulaire_id: string | null
+    }, ExtArgs["result"]["articleCharacteristic"]>
+    composites: {}
+  }
+
+  type ArticleCharacteristicGetPayload<S extends boolean | null | undefined | ArticleCharacteristicDefaultArgs> = $Result.GetResult<Prisma.$ArticleCharacteristicPayload, S>
+
+  type ArticleCharacteristicCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<ArticleCharacteristicFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: ArticleCharacteristicCountAggregateInputType | true
+    }
+
+  export interface ArticleCharacteristicDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['ArticleCharacteristic'], meta: { name: 'ArticleCharacteristic' } }
+    /**
+     * Find zero or one ArticleCharacteristic that matches the filter.
+     * @param {ArticleCharacteristicFindUniqueArgs} args - Arguments to find a ArticleCharacteristic
+     * @example
+     * // Get one ArticleCharacteristic
+     * const articleCharacteristic = await prisma.articleCharacteristic.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends ArticleCharacteristicFindUniqueArgs>(args: SelectSubset<T, ArticleCharacteristicFindUniqueArgs<ExtArgs>>): Prisma__ArticleCharacteristicClient<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one ArticleCharacteristic that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {ArticleCharacteristicFindUniqueOrThrowArgs} args - Arguments to find a ArticleCharacteristic
+     * @example
+     * // Get one ArticleCharacteristic
+     * const articleCharacteristic = await prisma.articleCharacteristic.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends ArticleCharacteristicFindUniqueOrThrowArgs>(args: SelectSubset<T, ArticleCharacteristicFindUniqueOrThrowArgs<ExtArgs>>): Prisma__ArticleCharacteristicClient<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleCharacteristic that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleCharacteristicFindFirstArgs} args - Arguments to find a ArticleCharacteristic
+     * @example
+     * // Get one ArticleCharacteristic
+     * const articleCharacteristic = await prisma.articleCharacteristic.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends ArticleCharacteristicFindFirstArgs>(args?: SelectSubset<T, ArticleCharacteristicFindFirstArgs<ExtArgs>>): Prisma__ArticleCharacteristicClient<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first ArticleCharacteristic that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleCharacteristicFindFirstOrThrowArgs} args - Arguments to find a ArticleCharacteristic
+     * @example
+     * // Get one ArticleCharacteristic
+     * const articleCharacteristic = await prisma.articleCharacteristic.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends ArticleCharacteristicFindFirstOrThrowArgs>(args?: SelectSubset<T, ArticleCharacteristicFindFirstOrThrowArgs<ExtArgs>>): Prisma__ArticleCharacteristicClient<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more ArticleCharacteristics that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleCharacteristicFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all ArticleCharacteristics
+     * const articleCharacteristics = await prisma.articleCharacteristic.findMany()
+     * 
+     * // Get first 10 ArticleCharacteristics
+     * const articleCharacteristics = await prisma.articleCharacteristic.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const articleCharacteristicWithIdOnly = await prisma.articleCharacteristic.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends ArticleCharacteristicFindManyArgs>(args?: SelectSubset<T, ArticleCharacteristicFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a ArticleCharacteristic.
+     * @param {ArticleCharacteristicCreateArgs} args - Arguments to create a ArticleCharacteristic.
+     * @example
+     * // Create one ArticleCharacteristic
+     * const ArticleCharacteristic = await prisma.articleCharacteristic.create({
+     *   data: {
+     *     // ... data to create a ArticleCharacteristic
+     *   }
+     * })
+     * 
+     */
+    create<T extends ArticleCharacteristicCreateArgs>(args: SelectSubset<T, ArticleCharacteristicCreateArgs<ExtArgs>>): Prisma__ArticleCharacteristicClient<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many ArticleCharacteristics.
+     * @param {ArticleCharacteristicCreateManyArgs} args - Arguments to create many ArticleCharacteristics.
+     * @example
+     * // Create many ArticleCharacteristics
+     * const articleCharacteristic = await prisma.articleCharacteristic.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends ArticleCharacteristicCreateManyArgs>(args?: SelectSubset<T, ArticleCharacteristicCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many ArticleCharacteristics and returns the data saved in the database.
+     * @param {ArticleCharacteristicCreateManyAndReturnArgs} args - Arguments to create many ArticleCharacteristics.
+     * @example
+     * // Create many ArticleCharacteristics
+     * const articleCharacteristic = await prisma.articleCharacteristic.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many ArticleCharacteristics and only return the `id`
+     * const articleCharacteristicWithIdOnly = await prisma.articleCharacteristic.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends ArticleCharacteristicCreateManyAndReturnArgs>(args?: SelectSubset<T, ArticleCharacteristicCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a ArticleCharacteristic.
+     * @param {ArticleCharacteristicDeleteArgs} args - Arguments to delete one ArticleCharacteristic.
+     * @example
+     * // Delete one ArticleCharacteristic
+     * const ArticleCharacteristic = await prisma.articleCharacteristic.delete({
+     *   where: {
+     *     // ... filter to delete one ArticleCharacteristic
+     *   }
+     * })
+     * 
+     */
+    delete<T extends ArticleCharacteristicDeleteArgs>(args: SelectSubset<T, ArticleCharacteristicDeleteArgs<ExtArgs>>): Prisma__ArticleCharacteristicClient<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one ArticleCharacteristic.
+     * @param {ArticleCharacteristicUpdateArgs} args - Arguments to update one ArticleCharacteristic.
+     * @example
+     * // Update one ArticleCharacteristic
+     * const articleCharacteristic = await prisma.articleCharacteristic.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends ArticleCharacteristicUpdateArgs>(args: SelectSubset<T, ArticleCharacteristicUpdateArgs<ExtArgs>>): Prisma__ArticleCharacteristicClient<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more ArticleCharacteristics.
+     * @param {ArticleCharacteristicDeleteManyArgs} args - Arguments to filter ArticleCharacteristics to delete.
+     * @example
+     * // Delete a few ArticleCharacteristics
+     * const { count } = await prisma.articleCharacteristic.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends ArticleCharacteristicDeleteManyArgs>(args?: SelectSubset<T, ArticleCharacteristicDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleCharacteristics.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleCharacteristicUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many ArticleCharacteristics
+     * const articleCharacteristic = await prisma.articleCharacteristic.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends ArticleCharacteristicUpdateManyArgs>(args: SelectSubset<T, ArticleCharacteristicUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more ArticleCharacteristics and returns the data updated in the database.
+     * @param {ArticleCharacteristicUpdateManyAndReturnArgs} args - Arguments to update many ArticleCharacteristics.
+     * @example
+     * // Update many ArticleCharacteristics
+     * const articleCharacteristic = await prisma.articleCharacteristic.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more ArticleCharacteristics and only return the `id`
+     * const articleCharacteristicWithIdOnly = await prisma.articleCharacteristic.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends ArticleCharacteristicUpdateManyAndReturnArgs>(args: SelectSubset<T, ArticleCharacteristicUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one ArticleCharacteristic.
+     * @param {ArticleCharacteristicUpsertArgs} args - Arguments to update or create a ArticleCharacteristic.
+     * @example
+     * // Update or create a ArticleCharacteristic
+     * const articleCharacteristic = await prisma.articleCharacteristic.upsert({
+     *   create: {
+     *     // ... data to create a ArticleCharacteristic
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the ArticleCharacteristic we want to update
+     *   }
+     * })
+     */
+    upsert<T extends ArticleCharacteristicUpsertArgs>(args: SelectSubset<T, ArticleCharacteristicUpsertArgs<ExtArgs>>): Prisma__ArticleCharacteristicClient<$Result.GetResult<Prisma.$ArticleCharacteristicPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of ArticleCharacteristics.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleCharacteristicCountArgs} args - Arguments to filter ArticleCharacteristics to count.
+     * @example
+     * // Count the number of ArticleCharacteristics
+     * const count = await prisma.articleCharacteristic.count({
+     *   where: {
+     *     // ... the filter for the ArticleCharacteristics we want to count
+     *   }
+     * })
+    **/
+    count<T extends ArticleCharacteristicCountArgs>(
+      args?: Subset<T, ArticleCharacteristicCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], ArticleCharacteristicCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a ArticleCharacteristic.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleCharacteristicAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends ArticleCharacteristicAggregateArgs>(args: Subset<T, ArticleCharacteristicAggregateArgs>): Prisma.PrismaPromise<GetArticleCharacteristicAggregateType<T>>
+
+    /**
+     * Group by ArticleCharacteristic.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {ArticleCharacteristicGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends ArticleCharacteristicGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: ArticleCharacteristicGroupByArgs['orderBy'] }
+        : { orderBy?: ArticleCharacteristicGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, ArticleCharacteristicGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetArticleCharacteristicGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the ArticleCharacteristic model
+   */
+  readonly fields: ArticleCharacteristicFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for ArticleCharacteristic.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__ArticleCharacteristicClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    article<T extends ArticleServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleServiceDefaultArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    type_caracteristique<T extends VocabularyDefaultArgs<ExtArgs> = {}>(args?: Subset<T, VocabularyDefaultArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    valeur_vocabulaire<T extends ArticleCharacteristic$valeur_vocabulaireArgs<ExtArgs> = {}>(args?: Subset<T, ArticleCharacteristic$valeur_vocabulaireArgs<ExtArgs>>): Prisma__VocabularyClient<$Result.GetResult<Prisma.$VocabularyPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the ArticleCharacteristic model
+   */
+  interface ArticleCharacteristicFieldRefs {
+    readonly id: FieldRef<"ArticleCharacteristic", 'String'>
+    readonly tenant_id: FieldRef<"ArticleCharacteristic", 'String'>
+    readonly article_id: FieldRef<"ArticleCharacteristic", 'String'>
+    readonly type_caracteristique_id: FieldRef<"ArticleCharacteristic", 'String'>
+    readonly valeur_texte: FieldRef<"ArticleCharacteristic", 'String'>
+    readonly valeur_vocabulaire_id: FieldRef<"ArticleCharacteristic", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * ArticleCharacteristic findUnique
+   */
+  export type ArticleCharacteristicFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleCharacteristic to fetch.
+     */
+    where: ArticleCharacteristicWhereUniqueInput
+  }
+
+  /**
+   * ArticleCharacteristic findUniqueOrThrow
+   */
+  export type ArticleCharacteristicFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleCharacteristic to fetch.
+     */
+    where: ArticleCharacteristicWhereUniqueInput
+  }
+
+  /**
+   * ArticleCharacteristic findFirst
+   */
+  export type ArticleCharacteristicFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleCharacteristic to fetch.
+     */
+    where?: ArticleCharacteristicWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleCharacteristics to fetch.
+     */
+    orderBy?: ArticleCharacteristicOrderByWithRelationInput | ArticleCharacteristicOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleCharacteristics.
+     */
+    cursor?: ArticleCharacteristicWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleCharacteristics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleCharacteristics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleCharacteristics.
+     */
+    distinct?: ArticleCharacteristicScalarFieldEnum | ArticleCharacteristicScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleCharacteristic findFirstOrThrow
+   */
+  export type ArticleCharacteristicFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleCharacteristic to fetch.
+     */
+    where?: ArticleCharacteristicWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleCharacteristics to fetch.
+     */
+    orderBy?: ArticleCharacteristicOrderByWithRelationInput | ArticleCharacteristicOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for ArticleCharacteristics.
+     */
+    cursor?: ArticleCharacteristicWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleCharacteristics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleCharacteristics.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of ArticleCharacteristics.
+     */
+    distinct?: ArticleCharacteristicScalarFieldEnum | ArticleCharacteristicScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleCharacteristic findMany
+   */
+  export type ArticleCharacteristicFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    /**
+     * Filter, which ArticleCharacteristics to fetch.
+     */
+    where?: ArticleCharacteristicWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of ArticleCharacteristics to fetch.
+     */
+    orderBy?: ArticleCharacteristicOrderByWithRelationInput | ArticleCharacteristicOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing ArticleCharacteristics.
+     */
+    cursor?: ArticleCharacteristicWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` ArticleCharacteristics from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` ArticleCharacteristics.
+     */
+    skip?: number
+    distinct?: ArticleCharacteristicScalarFieldEnum | ArticleCharacteristicScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleCharacteristic create
+   */
+  export type ArticleCharacteristicCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    /**
+     * The data needed to create a ArticleCharacteristic.
+     */
+    data: XOR<ArticleCharacteristicCreateInput, ArticleCharacteristicUncheckedCreateInput>
+  }
+
+  /**
+   * ArticleCharacteristic createMany
+   */
+  export type ArticleCharacteristicCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many ArticleCharacteristics.
+     */
+    data: ArticleCharacteristicCreateManyInput | ArticleCharacteristicCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * ArticleCharacteristic createManyAndReturn
+   */
+  export type ArticleCharacteristicCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * The data used to create many ArticleCharacteristics.
+     */
+    data: ArticleCharacteristicCreateManyInput | ArticleCharacteristicCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleCharacteristic update
+   */
+  export type ArticleCharacteristicUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    /**
+     * The data needed to update a ArticleCharacteristic.
+     */
+    data: XOR<ArticleCharacteristicUpdateInput, ArticleCharacteristicUncheckedUpdateInput>
+    /**
+     * Choose, which ArticleCharacteristic to update.
+     */
+    where: ArticleCharacteristicWhereUniqueInput
+  }
+
+  /**
+   * ArticleCharacteristic updateMany
+   */
+  export type ArticleCharacteristicUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update ArticleCharacteristics.
+     */
+    data: XOR<ArticleCharacteristicUpdateManyMutationInput, ArticleCharacteristicUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleCharacteristics to update
+     */
+    where?: ArticleCharacteristicWhereInput
+    /**
+     * Limit how many ArticleCharacteristics to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleCharacteristic updateManyAndReturn
+   */
+  export type ArticleCharacteristicUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * The data used to update ArticleCharacteristics.
+     */
+    data: XOR<ArticleCharacteristicUpdateManyMutationInput, ArticleCharacteristicUncheckedUpdateManyInput>
+    /**
+     * Filter which ArticleCharacteristics to update
+     */
+    where?: ArticleCharacteristicWhereInput
+    /**
+     * Limit how many ArticleCharacteristics to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * ArticleCharacteristic upsert
+   */
+  export type ArticleCharacteristicUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    /**
+     * The filter to search for the ArticleCharacteristic to update in case it exists.
+     */
+    where: ArticleCharacteristicWhereUniqueInput
+    /**
+     * In case the ArticleCharacteristic found by the `where` argument doesn't exist, create a new ArticleCharacteristic with this data.
+     */
+    create: XOR<ArticleCharacteristicCreateInput, ArticleCharacteristicUncheckedCreateInput>
+    /**
+     * In case the ArticleCharacteristic was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<ArticleCharacteristicUpdateInput, ArticleCharacteristicUncheckedUpdateInput>
+  }
+
+  /**
+   * ArticleCharacteristic delete
+   */
+  export type ArticleCharacteristicDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
+    /**
+     * Filter which ArticleCharacteristic to delete.
+     */
+    where: ArticleCharacteristicWhereUniqueInput
+  }
+
+  /**
+   * ArticleCharacteristic deleteMany
+   */
+  export type ArticleCharacteristicDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which ArticleCharacteristics to delete
+     */
+    where?: ArticleCharacteristicWhereInput
+    /**
+     * Limit how many ArticleCharacteristics to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * ArticleCharacteristic.valeur_vocabulaire
+   */
+  export type ArticleCharacteristic$valeur_vocabulaireArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Vocabulary
+     */
+    select?: VocabularySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Vocabulary
+     */
+    omit?: VocabularyOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: VocabularyInclude<ExtArgs> | null
+    where?: VocabularyWhereInput
+  }
+
+  /**
+   * ArticleCharacteristic without action
+   */
+  export type ArticleCharacteristicDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the ArticleCharacteristic
+     */
+    select?: ArticleCharacteristicSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the ArticleCharacteristic
+     */
+    omit?: ArticleCharacteristicOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: ArticleCharacteristicInclude<ExtArgs> | null
   }
 
 
@@ -57735,6 +62054,8 @@ export namespace Prisma {
     tenant_id: 'tenant_id',
     code: 'code',
     type_article_id: 'type_article_id',
+    marque_id: 'marque_id',
+    modele_id: 'modele_id',
     designation_fr: 'designation_fr',
     designation_ar: 'designation_ar',
     famille_id: 'famille_id',
@@ -57753,6 +62074,52 @@ export namespace Prisma {
   };
 
   export type ArticleServiceScalarFieldEnum = (typeof ArticleServiceScalarFieldEnum)[keyof typeof ArticleServiceScalarFieldEnum]
+
+
+  export const CharacteristicProfileScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    type_article_id: 'type_article_id',
+    marque_id: 'marque_id',
+    modele_id: 'modele_id',
+    heriter_parent: 'heriter_parent',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type CharacteristicProfileScalarFieldEnum = (typeof CharacteristicProfileScalarFieldEnum)[keyof typeof CharacteristicProfileScalarFieldEnum]
+
+
+  export const CharacteristicProfileLineScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    profil_id: 'profil_id',
+    type_caracteristique_id: 'type_caracteristique_id',
+    saisie_libre: 'saisie_libre',
+    type_vocabulaire_id: 'type_vocabulaire_id',
+    obligatoire: 'obligatoire',
+    ordre_affichage: 'ordre_affichage',
+    unite_affichage: 'unite_affichage',
+    inclure_designation_pdf: 'inclure_designation_pdf'
+  };
+
+  export type CharacteristicProfileLineScalarFieldEnum = (typeof CharacteristicProfileLineScalarFieldEnum)[keyof typeof CharacteristicProfileLineScalarFieldEnum]
+
+
+  export const ArticleCharacteristicScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    article_id: 'article_id',
+    type_caracteristique_id: 'type_caracteristique_id',
+    valeur_texte: 'valeur_texte',
+    valeur_vocabulaire_id: 'valeur_vocabulaire_id'
+  };
+
+  export type ArticleCharacteristicScalarFieldEnum = (typeof ArticleCharacteristicScalarFieldEnum)[keyof typeof ArticleCharacteristicScalarFieldEnum]
 
 
   export const PricingScalarFieldEnum: {
@@ -59276,6 +63643,7 @@ export namespace Prisma {
     updated_by?: UuidFilter<"VocabularyType"> | string
     version_lock?: IntFilter<"VocabularyType"> | number
     vocabularies?: VocabularyListRelationFilter
+    characteristic_profile_lines?: CharacteristicProfileLineListRelationFilter
   }
 
   export type VocabularyTypeOrderByWithRelationInput = {
@@ -59292,6 +63660,7 @@ export namespace Prisma {
     updated_by?: SortOrder
     version_lock?: SortOrder
     vocabularies?: VocabularyOrderByRelationAggregateInput
+    characteristic_profile_lines?: CharacteristicProfileLineOrderByRelationAggregateInput
   }
 
   export type VocabularyTypeWhereUniqueInput = Prisma.AtLeast<{
@@ -59312,6 +63681,7 @@ export namespace Prisma {
     updated_by?: UuidFilter<"VocabularyType"> | string
     version_lock?: IntFilter<"VocabularyType"> | number
     vocabularies?: VocabularyListRelationFilter
+    characteristic_profile_lines?: CharacteristicProfileLineListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type VocabularyTypeOrderByWithAggregationInput = {
@@ -59375,8 +63745,16 @@ export namespace Prisma {
     sectors?: SectorZoneListRelationFilter
     family_natures?: ArticleFamilyListRelationFilter
     article_types?: ArticleServiceListRelationFilter
+    article_brands?: ArticleServiceListRelationFilter
+    article_models?: ArticleServiceListRelationFilter
     article_units?: ArticleServiceListRelationFilter
     article_index_entities?: ArticleServiceListRelationFilter
+    characteristic_profiles_type?: CharacteristicProfileListRelationFilter
+    characteristic_profiles_brand?: CharacteristicProfileListRelationFilter
+    characteristic_profiles_model?: CharacteristicProfileListRelationFilter
+    characteristic_profile_lines_type?: CharacteristicProfileLineListRelationFilter
+    article_characteristics_type?: ArticleCharacteristicListRelationFilter
+    article_characteristics_value?: ArticleCharacteristicListRelationFilter
   }
 
   export type VocabularyOrderByWithRelationInput = {
@@ -59399,8 +63777,16 @@ export namespace Prisma {
     sectors?: SectorZoneOrderByRelationAggregateInput
     family_natures?: ArticleFamilyOrderByRelationAggregateInput
     article_types?: ArticleServiceOrderByRelationAggregateInput
+    article_brands?: ArticleServiceOrderByRelationAggregateInput
+    article_models?: ArticleServiceOrderByRelationAggregateInput
     article_units?: ArticleServiceOrderByRelationAggregateInput
     article_index_entities?: ArticleServiceOrderByRelationAggregateInput
+    characteristic_profiles_type?: CharacteristicProfileOrderByRelationAggregateInput
+    characteristic_profiles_brand?: CharacteristicProfileOrderByRelationAggregateInput
+    characteristic_profiles_model?: CharacteristicProfileOrderByRelationAggregateInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineOrderByRelationAggregateInput
+    article_characteristics_type?: ArticleCharacteristicOrderByRelationAggregateInput
+    article_characteristics_value?: ArticleCharacteristicOrderByRelationAggregateInput
   }
 
   export type VocabularyWhereUniqueInput = Prisma.AtLeast<{
@@ -59427,8 +63813,16 @@ export namespace Prisma {
     sectors?: SectorZoneListRelationFilter
     family_natures?: ArticleFamilyListRelationFilter
     article_types?: ArticleServiceListRelationFilter
+    article_brands?: ArticleServiceListRelationFilter
+    article_models?: ArticleServiceListRelationFilter
     article_units?: ArticleServiceListRelationFilter
     article_index_entities?: ArticleServiceListRelationFilter
+    characteristic_profiles_type?: CharacteristicProfileListRelationFilter
+    characteristic_profiles_brand?: CharacteristicProfileListRelationFilter
+    characteristic_profiles_model?: CharacteristicProfileListRelationFilter
+    characteristic_profile_lines_type?: CharacteristicProfileLineListRelationFilter
+    article_characteristics_type?: ArticleCharacteristicListRelationFilter
+    article_characteristics_value?: ArticleCharacteristicListRelationFilter
   }, "id" | "tenant_id_type_vocabulaire_id_code">
 
   export type VocabularyOrderByWithAggregationInput = {
@@ -60027,6 +64421,8 @@ export namespace Prisma {
     tenant_id?: UuidFilter<"ArticleService"> | string
     code?: StringFilter<"ArticleService"> | string
     type_article_id?: UuidFilter<"ArticleService"> | string
+    marque_id?: UuidNullableFilter<"ArticleService"> | string | null
+    modele_id?: UuidNullableFilter<"ArticleService"> | string | null
     designation_fr?: StringFilter<"ArticleService"> | string
     designation_ar?: StringNullableFilter<"ArticleService"> | string | null
     famille_id?: UuidFilter<"ArticleService"> | string
@@ -60045,8 +64441,11 @@ export namespace Prisma {
     famille?: XOR<ArticleFamilyScalarRelationFilter, ArticleFamilyWhereInput>
     sous_famille?: XOR<ArticleSubFamilyScalarRelationFilter, ArticleSubFamilyWhereInput>
     type_article?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    marque?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+    modele?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
     unite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
     type_entite_indexation?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+    caracteristiques?: ArticleCharacteristicListRelationFilter
     pricings?: PricingListRelationFilter
     price_list_lines?: PriceListLineListRelationFilter
     quote_lines?: SalesQuoteLineListRelationFilter
@@ -60061,6 +64460,8 @@ export namespace Prisma {
     tenant_id?: SortOrder
     code?: SortOrder
     type_article_id?: SortOrder
+    marque_id?: SortOrderInput | SortOrder
+    modele_id?: SortOrderInput | SortOrder
     designation_fr?: SortOrder
     designation_ar?: SortOrderInput | SortOrder
     famille_id?: SortOrder
@@ -60079,8 +64480,11 @@ export namespace Prisma {
     famille?: ArticleFamilyOrderByWithRelationInput
     sous_famille?: ArticleSubFamilyOrderByWithRelationInput
     type_article?: VocabularyOrderByWithRelationInput
+    marque?: VocabularyOrderByWithRelationInput
+    modele?: VocabularyOrderByWithRelationInput
     unite?: VocabularyOrderByWithRelationInput
     type_entite_indexation?: VocabularyOrderByWithRelationInput
+    caracteristiques?: ArticleCharacteristicOrderByRelationAggregateInput
     pricings?: PricingOrderByRelationAggregateInput
     price_list_lines?: PriceListLineOrderByRelationAggregateInput
     quote_lines?: SalesQuoteLineOrderByRelationAggregateInput
@@ -60099,6 +64503,8 @@ export namespace Prisma {
     tenant_id?: UuidFilter<"ArticleService"> | string
     code?: StringFilter<"ArticleService"> | string
     type_article_id?: UuidFilter<"ArticleService"> | string
+    marque_id?: UuidNullableFilter<"ArticleService"> | string | null
+    modele_id?: UuidNullableFilter<"ArticleService"> | string | null
     designation_fr?: StringFilter<"ArticleService"> | string
     designation_ar?: StringNullableFilter<"ArticleService"> | string | null
     famille_id?: UuidFilter<"ArticleService"> | string
@@ -60117,8 +64523,11 @@ export namespace Prisma {
     famille?: XOR<ArticleFamilyScalarRelationFilter, ArticleFamilyWhereInput>
     sous_famille?: XOR<ArticleSubFamilyScalarRelationFilter, ArticleSubFamilyWhereInput>
     type_article?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    marque?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+    modele?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
     unite?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
     type_entite_indexation?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+    caracteristiques?: ArticleCharacteristicListRelationFilter
     pricings?: PricingListRelationFilter
     price_list_lines?: PriceListLineListRelationFilter
     quote_lines?: SalesQuoteLineListRelationFilter
@@ -60133,6 +64542,8 @@ export namespace Prisma {
     tenant_id?: SortOrder
     code?: SortOrder
     type_article_id?: SortOrder
+    marque_id?: SortOrderInput | SortOrder
+    modele_id?: SortOrderInput | SortOrder
     designation_fr?: SortOrder
     designation_ar?: SortOrderInput | SortOrder
     famille_id?: SortOrder
@@ -60163,6 +64574,8 @@ export namespace Prisma {
     tenant_id?: UuidWithAggregatesFilter<"ArticleService"> | string
     code?: StringWithAggregatesFilter<"ArticleService"> | string
     type_article_id?: UuidWithAggregatesFilter<"ArticleService"> | string
+    marque_id?: UuidNullableWithAggregatesFilter<"ArticleService"> | string | null
+    modele_id?: UuidNullableWithAggregatesFilter<"ArticleService"> | string | null
     designation_fr?: StringWithAggregatesFilter<"ArticleService"> | string
     designation_ar?: StringNullableWithAggregatesFilter<"ArticleService"> | string | null
     famille_id?: UuidWithAggregatesFilter<"ArticleService"> | string
@@ -60178,6 +64591,263 @@ export namespace Prisma {
     updated_at?: DateTimeWithAggregatesFilter<"ArticleService"> | Date | string
     updated_by?: UuidWithAggregatesFilter<"ArticleService"> | string
     version_lock?: IntWithAggregatesFilter<"ArticleService"> | number
+  }
+
+  export type CharacteristicProfileWhereInput = {
+    AND?: CharacteristicProfileWhereInput | CharacteristicProfileWhereInput[]
+    OR?: CharacteristicProfileWhereInput[]
+    NOT?: CharacteristicProfileWhereInput | CharacteristicProfileWhereInput[]
+    id?: UuidFilter<"CharacteristicProfile"> | string
+    tenant_id?: UuidFilter<"CharacteristicProfile"> | string
+    type_article_id?: UuidFilter<"CharacteristicProfile"> | string
+    marque_id?: UuidNullableFilter<"CharacteristicProfile"> | string | null
+    modele_id?: UuidNullableFilter<"CharacteristicProfile"> | string | null
+    heriter_parent?: BoolFilter<"CharacteristicProfile"> | boolean
+    statut?: EnumActiveStatusFilter<"CharacteristicProfile"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"CharacteristicProfile"> | Date | string
+    created_by?: UuidFilter<"CharacteristicProfile"> | string
+    updated_at?: DateTimeFilter<"CharacteristicProfile"> | Date | string
+    updated_by?: UuidFilter<"CharacteristicProfile"> | string
+    version_lock?: IntFilter<"CharacteristicProfile"> | number
+    type_article?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    marque?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+    modele?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+    lignes?: CharacteristicProfileLineListRelationFilter
+  }
+
+  export type CharacteristicProfileOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    type_article_id?: SortOrder
+    marque_id?: SortOrderInput | SortOrder
+    modele_id?: SortOrderInput | SortOrder
+    heriter_parent?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    type_article?: VocabularyOrderByWithRelationInput
+    marque?: VocabularyOrderByWithRelationInput
+    modele?: VocabularyOrderByWithRelationInput
+    lignes?: CharacteristicProfileLineOrderByRelationAggregateInput
+  }
+
+  export type CharacteristicProfileWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: CharacteristicProfileWhereInput | CharacteristicProfileWhereInput[]
+    OR?: CharacteristicProfileWhereInput[]
+    NOT?: CharacteristicProfileWhereInput | CharacteristicProfileWhereInput[]
+    tenant_id?: UuidFilter<"CharacteristicProfile"> | string
+    type_article_id?: UuidFilter<"CharacteristicProfile"> | string
+    marque_id?: UuidNullableFilter<"CharacteristicProfile"> | string | null
+    modele_id?: UuidNullableFilter<"CharacteristicProfile"> | string | null
+    heriter_parent?: BoolFilter<"CharacteristicProfile"> | boolean
+    statut?: EnumActiveStatusFilter<"CharacteristicProfile"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"CharacteristicProfile"> | Date | string
+    created_by?: UuidFilter<"CharacteristicProfile"> | string
+    updated_at?: DateTimeFilter<"CharacteristicProfile"> | Date | string
+    updated_by?: UuidFilter<"CharacteristicProfile"> | string
+    version_lock?: IntFilter<"CharacteristicProfile"> | number
+    type_article?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    marque?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+    modele?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+    lignes?: CharacteristicProfileLineListRelationFilter
+  }, "id">
+
+  export type CharacteristicProfileOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    type_article_id?: SortOrder
+    marque_id?: SortOrderInput | SortOrder
+    modele_id?: SortOrderInput | SortOrder
+    heriter_parent?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: CharacteristicProfileCountOrderByAggregateInput
+    _avg?: CharacteristicProfileAvgOrderByAggregateInput
+    _max?: CharacteristicProfileMaxOrderByAggregateInput
+    _min?: CharacteristicProfileMinOrderByAggregateInput
+    _sum?: CharacteristicProfileSumOrderByAggregateInput
+  }
+
+  export type CharacteristicProfileScalarWhereWithAggregatesInput = {
+    AND?: CharacteristicProfileScalarWhereWithAggregatesInput | CharacteristicProfileScalarWhereWithAggregatesInput[]
+    OR?: CharacteristicProfileScalarWhereWithAggregatesInput[]
+    NOT?: CharacteristicProfileScalarWhereWithAggregatesInput | CharacteristicProfileScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"CharacteristicProfile"> | string
+    tenant_id?: UuidWithAggregatesFilter<"CharacteristicProfile"> | string
+    type_article_id?: UuidWithAggregatesFilter<"CharacteristicProfile"> | string
+    marque_id?: UuidNullableWithAggregatesFilter<"CharacteristicProfile"> | string | null
+    modele_id?: UuidNullableWithAggregatesFilter<"CharacteristicProfile"> | string | null
+    heriter_parent?: BoolWithAggregatesFilter<"CharacteristicProfile"> | boolean
+    statut?: EnumActiveStatusWithAggregatesFilter<"CharacteristicProfile"> | $Enums.ActiveStatus
+    created_at?: DateTimeWithAggregatesFilter<"CharacteristicProfile"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"CharacteristicProfile"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"CharacteristicProfile"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"CharacteristicProfile"> | string
+    version_lock?: IntWithAggregatesFilter<"CharacteristicProfile"> | number
+  }
+
+  export type CharacteristicProfileLineWhereInput = {
+    AND?: CharacteristicProfileLineWhereInput | CharacteristicProfileLineWhereInput[]
+    OR?: CharacteristicProfileLineWhereInput[]
+    NOT?: CharacteristicProfileLineWhereInput | CharacteristicProfileLineWhereInput[]
+    id?: UuidFilter<"CharacteristicProfileLine"> | string
+    tenant_id?: UuidFilter<"CharacteristicProfileLine"> | string
+    profil_id?: UuidFilter<"CharacteristicProfileLine"> | string
+    type_caracteristique_id?: UuidFilter<"CharacteristicProfileLine"> | string
+    saisie_libre?: BoolFilter<"CharacteristicProfileLine"> | boolean
+    type_vocabulaire_id?: UuidNullableFilter<"CharacteristicProfileLine"> | string | null
+    obligatoire?: BoolFilter<"CharacteristicProfileLine"> | boolean
+    ordre_affichage?: IntFilter<"CharacteristicProfileLine"> | number
+    unite_affichage?: StringNullableFilter<"CharacteristicProfileLine"> | string | null
+    inclure_designation_pdf?: BoolFilter<"CharacteristicProfileLine"> | boolean
+    profil?: XOR<CharacteristicProfileScalarRelationFilter, CharacteristicProfileWhereInput>
+    type_caracteristique?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    type_vocabulaire?: XOR<VocabularyTypeNullableScalarRelationFilter, VocabularyTypeWhereInput> | null
+  }
+
+  export type CharacteristicProfileLineOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    profil_id?: SortOrder
+    type_caracteristique_id?: SortOrder
+    saisie_libre?: SortOrder
+    type_vocabulaire_id?: SortOrderInput | SortOrder
+    obligatoire?: SortOrder
+    ordre_affichage?: SortOrder
+    unite_affichage?: SortOrderInput | SortOrder
+    inclure_designation_pdf?: SortOrder
+    profil?: CharacteristicProfileOrderByWithRelationInput
+    type_caracteristique?: VocabularyOrderByWithRelationInput
+    type_vocabulaire?: VocabularyTypeOrderByWithRelationInput
+  }
+
+  export type CharacteristicProfileLineWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_profil_id_type_caracteristique_id?: CharacteristicProfileLineTenant_idProfil_idType_caracteristique_idCompoundUniqueInput
+    AND?: CharacteristicProfileLineWhereInput | CharacteristicProfileLineWhereInput[]
+    OR?: CharacteristicProfileLineWhereInput[]
+    NOT?: CharacteristicProfileLineWhereInput | CharacteristicProfileLineWhereInput[]
+    tenant_id?: UuidFilter<"CharacteristicProfileLine"> | string
+    profil_id?: UuidFilter<"CharacteristicProfileLine"> | string
+    type_caracteristique_id?: UuidFilter<"CharacteristicProfileLine"> | string
+    saisie_libre?: BoolFilter<"CharacteristicProfileLine"> | boolean
+    type_vocabulaire_id?: UuidNullableFilter<"CharacteristicProfileLine"> | string | null
+    obligatoire?: BoolFilter<"CharacteristicProfileLine"> | boolean
+    ordre_affichage?: IntFilter<"CharacteristicProfileLine"> | number
+    unite_affichage?: StringNullableFilter<"CharacteristicProfileLine"> | string | null
+    inclure_designation_pdf?: BoolFilter<"CharacteristicProfileLine"> | boolean
+    profil?: XOR<CharacteristicProfileScalarRelationFilter, CharacteristicProfileWhereInput>
+    type_caracteristique?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    type_vocabulaire?: XOR<VocabularyTypeNullableScalarRelationFilter, VocabularyTypeWhereInput> | null
+  }, "id" | "tenant_id_profil_id_type_caracteristique_id">
+
+  export type CharacteristicProfileLineOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    profil_id?: SortOrder
+    type_caracteristique_id?: SortOrder
+    saisie_libre?: SortOrder
+    type_vocabulaire_id?: SortOrderInput | SortOrder
+    obligatoire?: SortOrder
+    ordre_affichage?: SortOrder
+    unite_affichage?: SortOrderInput | SortOrder
+    inclure_designation_pdf?: SortOrder
+    _count?: CharacteristicProfileLineCountOrderByAggregateInput
+    _avg?: CharacteristicProfileLineAvgOrderByAggregateInput
+    _max?: CharacteristicProfileLineMaxOrderByAggregateInput
+    _min?: CharacteristicProfileLineMinOrderByAggregateInput
+    _sum?: CharacteristicProfileLineSumOrderByAggregateInput
+  }
+
+  export type CharacteristicProfileLineScalarWhereWithAggregatesInput = {
+    AND?: CharacteristicProfileLineScalarWhereWithAggregatesInput | CharacteristicProfileLineScalarWhereWithAggregatesInput[]
+    OR?: CharacteristicProfileLineScalarWhereWithAggregatesInput[]
+    NOT?: CharacteristicProfileLineScalarWhereWithAggregatesInput | CharacteristicProfileLineScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"CharacteristicProfileLine"> | string
+    tenant_id?: UuidWithAggregatesFilter<"CharacteristicProfileLine"> | string
+    profil_id?: UuidWithAggregatesFilter<"CharacteristicProfileLine"> | string
+    type_caracteristique_id?: UuidWithAggregatesFilter<"CharacteristicProfileLine"> | string
+    saisie_libre?: BoolWithAggregatesFilter<"CharacteristicProfileLine"> | boolean
+    type_vocabulaire_id?: UuidNullableWithAggregatesFilter<"CharacteristicProfileLine"> | string | null
+    obligatoire?: BoolWithAggregatesFilter<"CharacteristicProfileLine"> | boolean
+    ordre_affichage?: IntWithAggregatesFilter<"CharacteristicProfileLine"> | number
+    unite_affichage?: StringNullableWithAggregatesFilter<"CharacteristicProfileLine"> | string | null
+    inclure_designation_pdf?: BoolWithAggregatesFilter<"CharacteristicProfileLine"> | boolean
+  }
+
+  export type ArticleCharacteristicWhereInput = {
+    AND?: ArticleCharacteristicWhereInput | ArticleCharacteristicWhereInput[]
+    OR?: ArticleCharacteristicWhereInput[]
+    NOT?: ArticleCharacteristicWhereInput | ArticleCharacteristicWhereInput[]
+    id?: UuidFilter<"ArticleCharacteristic"> | string
+    tenant_id?: UuidFilter<"ArticleCharacteristic"> | string
+    article_id?: UuidFilter<"ArticleCharacteristic"> | string
+    type_caracteristique_id?: UuidFilter<"ArticleCharacteristic"> | string
+    valeur_texte?: StringNullableFilter<"ArticleCharacteristic"> | string | null
+    valeur_vocabulaire_id?: UuidNullableFilter<"ArticleCharacteristic"> | string | null
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+    type_caracteristique?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    valeur_vocabulaire?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+  }
+
+  export type ArticleCharacteristicOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    article_id?: SortOrder
+    type_caracteristique_id?: SortOrder
+    valeur_texte?: SortOrderInput | SortOrder
+    valeur_vocabulaire_id?: SortOrderInput | SortOrder
+    article?: ArticleServiceOrderByWithRelationInput
+    type_caracteristique?: VocabularyOrderByWithRelationInput
+    valeur_vocabulaire?: VocabularyOrderByWithRelationInput
+  }
+
+  export type ArticleCharacteristicWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_article_id_type_caracteristique_id?: ArticleCharacteristicTenant_idArticle_idType_caracteristique_idCompoundUniqueInput
+    AND?: ArticleCharacteristicWhereInput | ArticleCharacteristicWhereInput[]
+    OR?: ArticleCharacteristicWhereInput[]
+    NOT?: ArticleCharacteristicWhereInput | ArticleCharacteristicWhereInput[]
+    tenant_id?: UuidFilter<"ArticleCharacteristic"> | string
+    article_id?: UuidFilter<"ArticleCharacteristic"> | string
+    type_caracteristique_id?: UuidFilter<"ArticleCharacteristic"> | string
+    valeur_texte?: StringNullableFilter<"ArticleCharacteristic"> | string | null
+    valeur_vocabulaire_id?: UuidNullableFilter<"ArticleCharacteristic"> | string | null
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+    type_caracteristique?: XOR<VocabularyScalarRelationFilter, VocabularyWhereInput>
+    valeur_vocabulaire?: XOR<VocabularyNullableScalarRelationFilter, VocabularyWhereInput> | null
+  }, "id" | "tenant_id_article_id_type_caracteristique_id">
+
+  export type ArticleCharacteristicOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    article_id?: SortOrder
+    type_caracteristique_id?: SortOrder
+    valeur_texte?: SortOrderInput | SortOrder
+    valeur_vocabulaire_id?: SortOrderInput | SortOrder
+    _count?: ArticleCharacteristicCountOrderByAggregateInput
+    _max?: ArticleCharacteristicMaxOrderByAggregateInput
+    _min?: ArticleCharacteristicMinOrderByAggregateInput
+  }
+
+  export type ArticleCharacteristicScalarWhereWithAggregatesInput = {
+    AND?: ArticleCharacteristicScalarWhereWithAggregatesInput | ArticleCharacteristicScalarWhereWithAggregatesInput[]
+    OR?: ArticleCharacteristicScalarWhereWithAggregatesInput[]
+    NOT?: ArticleCharacteristicScalarWhereWithAggregatesInput | ArticleCharacteristicScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"ArticleCharacteristic"> | string
+    tenant_id?: UuidWithAggregatesFilter<"ArticleCharacteristic"> | string
+    article_id?: UuidWithAggregatesFilter<"ArticleCharacteristic"> | string
+    type_caracteristique_id?: UuidWithAggregatesFilter<"ArticleCharacteristic"> | string
+    valeur_texte?: StringNullableWithAggregatesFilter<"ArticleCharacteristic"> | string | null
+    valeur_vocabulaire_id?: UuidNullableWithAggregatesFilter<"ArticleCharacteristic"> | string | null
   }
 
   export type PricingWhereInput = {
@@ -64699,6 +69369,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     vocabularies?: VocabularyCreateNestedManyWithoutVocabulary_typeInput
+    characteristic_profile_lines?: CharacteristicProfileLineCreateNestedManyWithoutType_vocabulaireInput
   }
 
   export type VocabularyTypeUncheckedCreateInput = {
@@ -64715,6 +69386,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     vocabularies?: VocabularyUncheckedCreateNestedManyWithoutVocabulary_typeInput
+    characteristic_profile_lines?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_vocabulaireInput
   }
 
   export type VocabularyTypeUpdateInput = {
@@ -64731,6 +69403,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     vocabularies?: VocabularyUpdateManyWithoutVocabulary_typeNestedInput
+    characteristic_profile_lines?: CharacteristicProfileLineUpdateManyWithoutType_vocabulaireNestedInput
   }
 
   export type VocabularyTypeUncheckedUpdateInput = {
@@ -64747,6 +69420,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     vocabularies?: VocabularyUncheckedUpdateManyWithoutVocabulary_typeNestedInput
+    characteristic_profile_lines?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_vocabulaireNestedInput
   }
 
   export type VocabularyTypeCreateManyInput = {
@@ -64813,8 +69487,16 @@ export namespace Prisma {
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyUncheckedCreateInput = {
@@ -64836,8 +69518,16 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyUpdateInput = {
@@ -64859,8 +69549,16 @@ export namespace Prisma {
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUncheckedUpdateInput = {
@@ -64882,8 +69580,16 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyCreateManyInput = {
@@ -65571,8 +70277,11 @@ export namespace Prisma {
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
@@ -65587,6 +70296,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -65602,6 +70313,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
@@ -65629,8 +70341,11 @@ export namespace Prisma {
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
@@ -65645,6 +70360,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -65660,6 +70377,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -65674,6 +70392,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -65713,6 +70433,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -65728,6 +70450,260 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CharacteristicProfileCreateInput = {
+    id?: string
+    tenant_id: string
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    type_article: VocabularyCreateNestedOneWithoutCharacteristic_profiles_typeInput
+    marque?: VocabularyCreateNestedOneWithoutCharacteristic_profiles_brandInput
+    modele?: VocabularyCreateNestedOneWithoutCharacteristic_profiles_modelInput
+    lignes?: CharacteristicProfileLineCreateNestedManyWithoutProfilInput
+  }
+
+  export type CharacteristicProfileUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutProfilInput
+  }
+
+  export type CharacteristicProfileUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    type_article?: VocabularyUpdateOneRequiredWithoutCharacteristic_profiles_typeNestedInput
+    marque?: VocabularyUpdateOneWithoutCharacteristic_profiles_brandNestedInput
+    modele?: VocabularyUpdateOneWithoutCharacteristic_profiles_modelNestedInput
+    lignes?: CharacteristicProfileLineUpdateManyWithoutProfilNestedInput
+  }
+
+  export type CharacteristicProfileUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: CharacteristicProfileLineUncheckedUpdateManyWithoutProfilNestedInput
+  }
+
+  export type CharacteristicProfileCreateManyInput = {
+    id?: string
+    tenant_id: string
+    type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type CharacteristicProfileUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CharacteristicProfileUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CharacteristicProfileLineCreateInput = {
+    id?: string
+    tenant_id: string
+    saisie_libre?: boolean
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+    profil: CharacteristicProfileCreateNestedOneWithoutLignesInput
+    type_caracteristique: VocabularyCreateNestedOneWithoutCharacteristic_profile_lines_typeInput
+    type_vocabulaire?: VocabularyTypeCreateNestedOneWithoutCharacteristic_profile_linesInput
+  }
+
+  export type CharacteristicProfileLineUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    profil_id: string
+    type_caracteristique_id: string
+    saisie_libre?: boolean
+    type_vocabulaire_id?: string | null
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+  }
+
+  export type CharacteristicProfileLineUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
+    profil?: CharacteristicProfileUpdateOneRequiredWithoutLignesNestedInput
+    type_caracteristique?: VocabularyUpdateOneRequiredWithoutCharacteristic_profile_lines_typeNestedInput
+    type_vocabulaire?: VocabularyTypeUpdateOneWithoutCharacteristic_profile_linesNestedInput
+  }
+
+  export type CharacteristicProfileLineUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    profil_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    type_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type CharacteristicProfileLineCreateManyInput = {
+    id?: string
+    tenant_id: string
+    profil_id: string
+    type_caracteristique_id: string
+    saisie_libre?: boolean
+    type_vocabulaire_id?: string | null
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+  }
+
+  export type CharacteristicProfileLineUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type CharacteristicProfileLineUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    profil_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    type_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ArticleCharacteristicCreateInput = {
+    id?: string
+    tenant_id: string
+    valeur_texte?: string | null
+    article: ArticleServiceCreateNestedOneWithoutCaracteristiquesInput
+    type_caracteristique: VocabularyCreateNestedOneWithoutArticle_characteristics_typeInput
+    valeur_vocabulaire?: VocabularyCreateNestedOneWithoutArticle_characteristics_valueInput
+  }
+
+  export type ArticleCharacteristicUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    type_caracteristique_id: string
+    valeur_texte?: string | null
+    valeur_vocabulaire_id?: string | null
+  }
+
+  export type ArticleCharacteristicUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+    article?: ArticleServiceUpdateOneRequiredWithoutCaracteristiquesNestedInput
+    type_caracteristique?: VocabularyUpdateOneRequiredWithoutArticle_characteristics_typeNestedInput
+    valeur_vocabulaire?: VocabularyUpdateOneWithoutArticle_characteristics_valueNestedInput
+  }
+
+  export type ArticleCharacteristicUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+    valeur_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ArticleCharacteristicCreateManyInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    type_caracteristique_id: string
+    valeur_texte?: string | null
+    valeur_vocabulaire_id?: string | null
+  }
+
+  export type ArticleCharacteristicUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ArticleCharacteristicUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+    valeur_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PricingCreateInput = {
@@ -71193,7 +76169,17 @@ export namespace Prisma {
     none?: VocabularyWhereInput
   }
 
+  export type CharacteristicProfileLineListRelationFilter = {
+    every?: CharacteristicProfileLineWhereInput
+    some?: CharacteristicProfileLineWhereInput
+    none?: CharacteristicProfileLineWhereInput
+  }
+
   export type VocabularyOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CharacteristicProfileLineOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -71291,6 +76277,18 @@ export namespace Prisma {
     none?: ArticleServiceWhereInput
   }
 
+  export type CharacteristicProfileListRelationFilter = {
+    every?: CharacteristicProfileWhereInput
+    some?: CharacteristicProfileWhereInput
+    none?: CharacteristicProfileWhereInput
+  }
+
+  export type ArticleCharacteristicListRelationFilter = {
+    every?: ArticleCharacteristicWhereInput
+    some?: ArticleCharacteristicWhereInput
+    none?: ArticleCharacteristicWhereInput
+  }
+
   export type VocabularyHierarchyOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -71304,6 +76302,14 @@ export namespace Prisma {
   }
 
   export type ArticleServiceOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type CharacteristicProfileOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type ArticleCharacteristicOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -71942,6 +76948,8 @@ export namespace Prisma {
     tenant_id?: SortOrder
     code?: SortOrder
     type_article_id?: SortOrder
+    marque_id?: SortOrder
+    modele_id?: SortOrder
     designation_fr?: SortOrder
     designation_ar?: SortOrder
     famille_id?: SortOrder
@@ -71968,6 +76976,8 @@ export namespace Prisma {
     tenant_id?: SortOrder
     code?: SortOrder
     type_article_id?: SortOrder
+    marque_id?: SortOrder
+    modele_id?: SortOrder
     designation_fr?: SortOrder
     designation_ar?: SortOrder
     famille_id?: SortOrder
@@ -71989,6 +76999,8 @@ export namespace Prisma {
     tenant_id?: SortOrder
     code?: SortOrder
     type_article_id?: SortOrder
+    marque_id?: SortOrder
+    modele_id?: SortOrder
     designation_fr?: SortOrder
     designation_ar?: SortOrder
     famille_id?: SortOrder
@@ -72045,9 +77057,158 @@ export namespace Prisma {
     _max?: NestedEnumArticleStatusFilter<$PrismaModel>
   }
 
+  export type CharacteristicProfileCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    type_article_id?: SortOrder
+    marque_id?: SortOrder
+    modele_id?: SortOrder
+    heriter_parent?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type CharacteristicProfileAvgOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type CharacteristicProfileMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    type_article_id?: SortOrder
+    marque_id?: SortOrder
+    modele_id?: SortOrder
+    heriter_parent?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type CharacteristicProfileMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    type_article_id?: SortOrder
+    marque_id?: SortOrder
+    modele_id?: SortOrder
+    heriter_parent?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type CharacteristicProfileSumOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type CharacteristicProfileScalarRelationFilter = {
+    is?: CharacteristicProfileWhereInput
+    isNot?: CharacteristicProfileWhereInput
+  }
+
+  export type VocabularyTypeNullableScalarRelationFilter = {
+    is?: VocabularyTypeWhereInput | null
+    isNot?: VocabularyTypeWhereInput | null
+  }
+
+  export type CharacteristicProfileLineTenant_idProfil_idType_caracteristique_idCompoundUniqueInput = {
+    tenant_id: string
+    profil_id: string
+    type_caracteristique_id: string
+  }
+
+  export type CharacteristicProfileLineCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    profil_id?: SortOrder
+    type_caracteristique_id?: SortOrder
+    saisie_libre?: SortOrder
+    type_vocabulaire_id?: SortOrder
+    obligatoire?: SortOrder
+    ordre_affichage?: SortOrder
+    unite_affichage?: SortOrder
+    inclure_designation_pdf?: SortOrder
+  }
+
+  export type CharacteristicProfileLineAvgOrderByAggregateInput = {
+    ordre_affichage?: SortOrder
+  }
+
+  export type CharacteristicProfileLineMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    profil_id?: SortOrder
+    type_caracteristique_id?: SortOrder
+    saisie_libre?: SortOrder
+    type_vocabulaire_id?: SortOrder
+    obligatoire?: SortOrder
+    ordre_affichage?: SortOrder
+    unite_affichage?: SortOrder
+    inclure_designation_pdf?: SortOrder
+  }
+
+  export type CharacteristicProfileLineMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    profil_id?: SortOrder
+    type_caracteristique_id?: SortOrder
+    saisie_libre?: SortOrder
+    type_vocabulaire_id?: SortOrder
+    obligatoire?: SortOrder
+    ordre_affichage?: SortOrder
+    unite_affichage?: SortOrder
+    inclure_designation_pdf?: SortOrder
+  }
+
+  export type CharacteristicProfileLineSumOrderByAggregateInput = {
+    ordre_affichage?: SortOrder
+  }
+
   export type ArticleServiceScalarRelationFilter = {
     is?: ArticleServiceWhereInput
     isNot?: ArticleServiceWhereInput
+  }
+
+  export type ArticleCharacteristicTenant_idArticle_idType_caracteristique_idCompoundUniqueInput = {
+    tenant_id: string
+    article_id: string
+    type_caracteristique_id: string
+  }
+
+  export type ArticleCharacteristicCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    article_id?: SortOrder
+    type_caracteristique_id?: SortOrder
+    valeur_texte?: SortOrder
+    valeur_vocabulaire_id?: SortOrder
+  }
+
+  export type ArticleCharacteristicMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    article_id?: SortOrder
+    type_caracteristique_id?: SortOrder
+    valeur_texte?: SortOrder
+    valeur_vocabulaire_id?: SortOrder
+  }
+
+  export type ArticleCharacteristicMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    article_id?: SortOrder
+    type_caracteristique_id?: SortOrder
+    valeur_texte?: SortOrder
+    valeur_vocabulaire_id?: SortOrder
   }
 
   export type CustomerCategoryNullableScalarRelationFilter = {
@@ -75728,11 +80889,25 @@ export namespace Prisma {
     connect?: VocabularyWhereUniqueInput | VocabularyWhereUniqueInput[]
   }
 
+  export type CharacteristicProfileLineCreateNestedManyWithoutType_vocabulaireInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutType_vocabulaireInput, CharacteristicProfileLineUncheckedCreateWithoutType_vocabulaireInput> | CharacteristicProfileLineCreateWithoutType_vocabulaireInput[] | CharacteristicProfileLineUncheckedCreateWithoutType_vocabulaireInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutType_vocabulaireInput | CharacteristicProfileLineCreateOrConnectWithoutType_vocabulaireInput[]
+    createMany?: CharacteristicProfileLineCreateManyType_vocabulaireInputEnvelope
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+  }
+
   export type VocabularyUncheckedCreateNestedManyWithoutVocabulary_typeInput = {
     create?: XOR<VocabularyCreateWithoutVocabulary_typeInput, VocabularyUncheckedCreateWithoutVocabulary_typeInput> | VocabularyCreateWithoutVocabulary_typeInput[] | VocabularyUncheckedCreateWithoutVocabulary_typeInput[]
     connectOrCreate?: VocabularyCreateOrConnectWithoutVocabulary_typeInput | VocabularyCreateOrConnectWithoutVocabulary_typeInput[]
     createMany?: VocabularyCreateManyVocabulary_typeInputEnvelope
     connect?: VocabularyWhereUniqueInput | VocabularyWhereUniqueInput[]
+  }
+
+  export type CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_vocabulaireInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutType_vocabulaireInput, CharacteristicProfileLineUncheckedCreateWithoutType_vocabulaireInput> | CharacteristicProfileLineCreateWithoutType_vocabulaireInput[] | CharacteristicProfileLineUncheckedCreateWithoutType_vocabulaireInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutType_vocabulaireInput | CharacteristicProfileLineCreateOrConnectWithoutType_vocabulaireInput[]
+    createMany?: CharacteristicProfileLineCreateManyType_vocabulaireInputEnvelope
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
   }
 
   export type VocabularyUpdateManyWithoutVocabulary_typeNestedInput = {
@@ -75749,6 +80924,20 @@ export namespace Prisma {
     deleteMany?: VocabularyScalarWhereInput | VocabularyScalarWhereInput[]
   }
 
+  export type CharacteristicProfileLineUpdateManyWithoutType_vocabulaireNestedInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutType_vocabulaireInput, CharacteristicProfileLineUncheckedCreateWithoutType_vocabulaireInput> | CharacteristicProfileLineCreateWithoutType_vocabulaireInput[] | CharacteristicProfileLineUncheckedCreateWithoutType_vocabulaireInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutType_vocabulaireInput | CharacteristicProfileLineCreateOrConnectWithoutType_vocabulaireInput[]
+    upsert?: CharacteristicProfileLineUpsertWithWhereUniqueWithoutType_vocabulaireInput | CharacteristicProfileLineUpsertWithWhereUniqueWithoutType_vocabulaireInput[]
+    createMany?: CharacteristicProfileLineCreateManyType_vocabulaireInputEnvelope
+    set?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    disconnect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    delete?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    update?: CharacteristicProfileLineUpdateWithWhereUniqueWithoutType_vocabulaireInput | CharacteristicProfileLineUpdateWithWhereUniqueWithoutType_vocabulaireInput[]
+    updateMany?: CharacteristicProfileLineUpdateManyWithWhereWithoutType_vocabulaireInput | CharacteristicProfileLineUpdateManyWithWhereWithoutType_vocabulaireInput[]
+    deleteMany?: CharacteristicProfileLineScalarWhereInput | CharacteristicProfileLineScalarWhereInput[]
+  }
+
   export type VocabularyUncheckedUpdateManyWithoutVocabulary_typeNestedInput = {
     create?: XOR<VocabularyCreateWithoutVocabulary_typeInput, VocabularyUncheckedCreateWithoutVocabulary_typeInput> | VocabularyCreateWithoutVocabulary_typeInput[] | VocabularyUncheckedCreateWithoutVocabulary_typeInput[]
     connectOrCreate?: VocabularyCreateOrConnectWithoutVocabulary_typeInput | VocabularyCreateOrConnectWithoutVocabulary_typeInput[]
@@ -75761,6 +80950,20 @@ export namespace Prisma {
     update?: VocabularyUpdateWithWhereUniqueWithoutVocabulary_typeInput | VocabularyUpdateWithWhereUniqueWithoutVocabulary_typeInput[]
     updateMany?: VocabularyUpdateManyWithWhereWithoutVocabulary_typeInput | VocabularyUpdateManyWithWhereWithoutVocabulary_typeInput[]
     deleteMany?: VocabularyScalarWhereInput | VocabularyScalarWhereInput[]
+  }
+
+  export type CharacteristicProfileLineUncheckedUpdateManyWithoutType_vocabulaireNestedInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutType_vocabulaireInput, CharacteristicProfileLineUncheckedCreateWithoutType_vocabulaireInput> | CharacteristicProfileLineCreateWithoutType_vocabulaireInput[] | CharacteristicProfileLineUncheckedCreateWithoutType_vocabulaireInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutType_vocabulaireInput | CharacteristicProfileLineCreateOrConnectWithoutType_vocabulaireInput[]
+    upsert?: CharacteristicProfileLineUpsertWithWhereUniqueWithoutType_vocabulaireInput | CharacteristicProfileLineUpsertWithWhereUniqueWithoutType_vocabulaireInput[]
+    createMany?: CharacteristicProfileLineCreateManyType_vocabulaireInputEnvelope
+    set?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    disconnect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    delete?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    update?: CharacteristicProfileLineUpdateWithWhereUniqueWithoutType_vocabulaireInput | CharacteristicProfileLineUpdateWithWhereUniqueWithoutType_vocabulaireInput[]
+    updateMany?: CharacteristicProfileLineUpdateManyWithWhereWithoutType_vocabulaireInput | CharacteristicProfileLineUpdateManyWithWhereWithoutType_vocabulaireInput[]
+    deleteMany?: CharacteristicProfileLineScalarWhereInput | CharacteristicProfileLineScalarWhereInput[]
   }
 
   export type VocabularyTypeCreateNestedOneWithoutVocabulariesInput = {
@@ -75804,6 +81007,20 @@ export namespace Prisma {
     connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
   }
 
+  export type ArticleServiceCreateNestedManyWithoutMarqueInput = {
+    create?: XOR<ArticleServiceCreateWithoutMarqueInput, ArticleServiceUncheckedCreateWithoutMarqueInput> | ArticleServiceCreateWithoutMarqueInput[] | ArticleServiceUncheckedCreateWithoutMarqueInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutMarqueInput | ArticleServiceCreateOrConnectWithoutMarqueInput[]
+    createMany?: ArticleServiceCreateManyMarqueInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type ArticleServiceCreateNestedManyWithoutModeleInput = {
+    create?: XOR<ArticleServiceCreateWithoutModeleInput, ArticleServiceUncheckedCreateWithoutModeleInput> | ArticleServiceCreateWithoutModeleInput[] | ArticleServiceUncheckedCreateWithoutModeleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutModeleInput | ArticleServiceCreateOrConnectWithoutModeleInput[]
+    createMany?: ArticleServiceCreateManyModeleInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
   export type ArticleServiceCreateNestedManyWithoutUniteInput = {
     create?: XOR<ArticleServiceCreateWithoutUniteInput, ArticleServiceUncheckedCreateWithoutUniteInput> | ArticleServiceCreateWithoutUniteInput[] | ArticleServiceUncheckedCreateWithoutUniteInput[]
     connectOrCreate?: ArticleServiceCreateOrConnectWithoutUniteInput | ArticleServiceCreateOrConnectWithoutUniteInput[]
@@ -75816,6 +81033,48 @@ export namespace Prisma {
     connectOrCreate?: ArticleServiceCreateOrConnectWithoutType_entite_indexationInput | ArticleServiceCreateOrConnectWithoutType_entite_indexationInput[]
     createMany?: ArticleServiceCreateManyType_entite_indexationInputEnvelope
     connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type CharacteristicProfileCreateNestedManyWithoutType_articleInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutType_articleInput, CharacteristicProfileUncheckedCreateWithoutType_articleInput> | CharacteristicProfileCreateWithoutType_articleInput[] | CharacteristicProfileUncheckedCreateWithoutType_articleInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutType_articleInput | CharacteristicProfileCreateOrConnectWithoutType_articleInput[]
+    createMany?: CharacteristicProfileCreateManyType_articleInputEnvelope
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+  }
+
+  export type CharacteristicProfileCreateNestedManyWithoutMarqueInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutMarqueInput, CharacteristicProfileUncheckedCreateWithoutMarqueInput> | CharacteristicProfileCreateWithoutMarqueInput[] | CharacteristicProfileUncheckedCreateWithoutMarqueInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutMarqueInput | CharacteristicProfileCreateOrConnectWithoutMarqueInput[]
+    createMany?: CharacteristicProfileCreateManyMarqueInputEnvelope
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+  }
+
+  export type CharacteristicProfileCreateNestedManyWithoutModeleInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutModeleInput, CharacteristicProfileUncheckedCreateWithoutModeleInput> | CharacteristicProfileCreateWithoutModeleInput[] | CharacteristicProfileUncheckedCreateWithoutModeleInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutModeleInput | CharacteristicProfileCreateOrConnectWithoutModeleInput[]
+    createMany?: CharacteristicProfileCreateManyModeleInputEnvelope
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+  }
+
+  export type CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutType_caracteristiqueInput, CharacteristicProfileLineUncheckedCreateWithoutType_caracteristiqueInput> | CharacteristicProfileLineCreateWithoutType_caracteristiqueInput[] | CharacteristicProfileLineUncheckedCreateWithoutType_caracteristiqueInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutType_caracteristiqueInput | CharacteristicProfileLineCreateOrConnectWithoutType_caracteristiqueInput[]
+    createMany?: CharacteristicProfileLineCreateManyType_caracteristiqueInputEnvelope
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+  }
+
+  export type ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutType_caracteristiqueInput, ArticleCharacteristicUncheckedCreateWithoutType_caracteristiqueInput> | ArticleCharacteristicCreateWithoutType_caracteristiqueInput[] | ArticleCharacteristicUncheckedCreateWithoutType_caracteristiqueInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutType_caracteristiqueInput | ArticleCharacteristicCreateOrConnectWithoutType_caracteristiqueInput[]
+    createMany?: ArticleCharacteristicCreateManyType_caracteristiqueInputEnvelope
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+  }
+
+  export type ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutValeur_vocabulaireInput, ArticleCharacteristicUncheckedCreateWithoutValeur_vocabulaireInput> | ArticleCharacteristicCreateWithoutValeur_vocabulaireInput[] | ArticleCharacteristicUncheckedCreateWithoutValeur_vocabulaireInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutValeur_vocabulaireInput | ArticleCharacteristicCreateOrConnectWithoutValeur_vocabulaireInput[]
+    createMany?: ArticleCharacteristicCreateManyValeur_vocabulaireInputEnvelope
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
   }
 
   export type VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput = {
@@ -75853,6 +81112,20 @@ export namespace Prisma {
     connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
   }
 
+  export type ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput = {
+    create?: XOR<ArticleServiceCreateWithoutMarqueInput, ArticleServiceUncheckedCreateWithoutMarqueInput> | ArticleServiceCreateWithoutMarqueInput[] | ArticleServiceUncheckedCreateWithoutMarqueInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutMarqueInput | ArticleServiceCreateOrConnectWithoutMarqueInput[]
+    createMany?: ArticleServiceCreateManyMarqueInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type ArticleServiceUncheckedCreateNestedManyWithoutModeleInput = {
+    create?: XOR<ArticleServiceCreateWithoutModeleInput, ArticleServiceUncheckedCreateWithoutModeleInput> | ArticleServiceCreateWithoutModeleInput[] | ArticleServiceUncheckedCreateWithoutModeleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutModeleInput | ArticleServiceCreateOrConnectWithoutModeleInput[]
+    createMany?: ArticleServiceCreateManyModeleInputEnvelope
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
   export type ArticleServiceUncheckedCreateNestedManyWithoutUniteInput = {
     create?: XOR<ArticleServiceCreateWithoutUniteInput, ArticleServiceUncheckedCreateWithoutUniteInput> | ArticleServiceCreateWithoutUniteInput[] | ArticleServiceUncheckedCreateWithoutUniteInput[]
     connectOrCreate?: ArticleServiceCreateOrConnectWithoutUniteInput | ArticleServiceCreateOrConnectWithoutUniteInput[]
@@ -75865,6 +81138,48 @@ export namespace Prisma {
     connectOrCreate?: ArticleServiceCreateOrConnectWithoutType_entite_indexationInput | ArticleServiceCreateOrConnectWithoutType_entite_indexationInput[]
     createMany?: ArticleServiceCreateManyType_entite_indexationInputEnvelope
     connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+  }
+
+  export type CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutType_articleInput, CharacteristicProfileUncheckedCreateWithoutType_articleInput> | CharacteristicProfileCreateWithoutType_articleInput[] | CharacteristicProfileUncheckedCreateWithoutType_articleInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutType_articleInput | CharacteristicProfileCreateOrConnectWithoutType_articleInput[]
+    createMany?: CharacteristicProfileCreateManyType_articleInputEnvelope
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+  }
+
+  export type CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutMarqueInput, CharacteristicProfileUncheckedCreateWithoutMarqueInput> | CharacteristicProfileCreateWithoutMarqueInput[] | CharacteristicProfileUncheckedCreateWithoutMarqueInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutMarqueInput | CharacteristicProfileCreateOrConnectWithoutMarqueInput[]
+    createMany?: CharacteristicProfileCreateManyMarqueInputEnvelope
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+  }
+
+  export type CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutModeleInput, CharacteristicProfileUncheckedCreateWithoutModeleInput> | CharacteristicProfileCreateWithoutModeleInput[] | CharacteristicProfileUncheckedCreateWithoutModeleInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutModeleInput | CharacteristicProfileCreateOrConnectWithoutModeleInput[]
+    createMany?: CharacteristicProfileCreateManyModeleInputEnvelope
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+  }
+
+  export type CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutType_caracteristiqueInput, CharacteristicProfileLineUncheckedCreateWithoutType_caracteristiqueInput> | CharacteristicProfileLineCreateWithoutType_caracteristiqueInput[] | CharacteristicProfileLineUncheckedCreateWithoutType_caracteristiqueInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutType_caracteristiqueInput | CharacteristicProfileLineCreateOrConnectWithoutType_caracteristiqueInput[]
+    createMany?: CharacteristicProfileLineCreateManyType_caracteristiqueInputEnvelope
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+  }
+
+  export type ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutType_caracteristiqueInput, ArticleCharacteristicUncheckedCreateWithoutType_caracteristiqueInput> | ArticleCharacteristicCreateWithoutType_caracteristiqueInput[] | ArticleCharacteristicUncheckedCreateWithoutType_caracteristiqueInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutType_caracteristiqueInput | ArticleCharacteristicCreateOrConnectWithoutType_caracteristiqueInput[]
+    createMany?: ArticleCharacteristicCreateManyType_caracteristiqueInputEnvelope
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+  }
+
+  export type ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutValeur_vocabulaireInput, ArticleCharacteristicUncheckedCreateWithoutValeur_vocabulaireInput> | ArticleCharacteristicCreateWithoutValeur_vocabulaireInput[] | ArticleCharacteristicUncheckedCreateWithoutValeur_vocabulaireInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutValeur_vocabulaireInput | ArticleCharacteristicCreateOrConnectWithoutValeur_vocabulaireInput[]
+    createMany?: ArticleCharacteristicCreateManyValeur_vocabulaireInputEnvelope
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
   }
 
   export type EnumActiveStatusFieldUpdateOperationsInput = {
@@ -75949,6 +81264,34 @@ export namespace Prisma {
     deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
   }
 
+  export type ArticleServiceUpdateManyWithoutMarqueNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutMarqueInput, ArticleServiceUncheckedCreateWithoutMarqueInput> | ArticleServiceCreateWithoutMarqueInput[] | ArticleServiceUncheckedCreateWithoutMarqueInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutMarqueInput | ArticleServiceCreateOrConnectWithoutMarqueInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutMarqueInput | ArticleServiceUpsertWithWhereUniqueWithoutMarqueInput[]
+    createMany?: ArticleServiceCreateManyMarqueInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutMarqueInput | ArticleServiceUpdateWithWhereUniqueWithoutMarqueInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutMarqueInput | ArticleServiceUpdateManyWithWhereWithoutMarqueInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type ArticleServiceUpdateManyWithoutModeleNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutModeleInput, ArticleServiceUncheckedCreateWithoutModeleInput> | ArticleServiceCreateWithoutModeleInput[] | ArticleServiceUncheckedCreateWithoutModeleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutModeleInput | ArticleServiceCreateOrConnectWithoutModeleInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutModeleInput | ArticleServiceUpsertWithWhereUniqueWithoutModeleInput[]
+    createMany?: ArticleServiceCreateManyModeleInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutModeleInput | ArticleServiceUpdateWithWhereUniqueWithoutModeleInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutModeleInput | ArticleServiceUpdateManyWithWhereWithoutModeleInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
   export type ArticleServiceUpdateManyWithoutUniteNestedInput = {
     create?: XOR<ArticleServiceCreateWithoutUniteInput, ArticleServiceUncheckedCreateWithoutUniteInput> | ArticleServiceCreateWithoutUniteInput[] | ArticleServiceUncheckedCreateWithoutUniteInput[]
     connectOrCreate?: ArticleServiceCreateOrConnectWithoutUniteInput | ArticleServiceCreateOrConnectWithoutUniteInput[]
@@ -75975,6 +81318,90 @@ export namespace Prisma {
     update?: ArticleServiceUpdateWithWhereUniqueWithoutType_entite_indexationInput | ArticleServiceUpdateWithWhereUniqueWithoutType_entite_indexationInput[]
     updateMany?: ArticleServiceUpdateManyWithWhereWithoutType_entite_indexationInput | ArticleServiceUpdateManyWithWhereWithoutType_entite_indexationInput[]
     deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type CharacteristicProfileUpdateManyWithoutType_articleNestedInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutType_articleInput, CharacteristicProfileUncheckedCreateWithoutType_articleInput> | CharacteristicProfileCreateWithoutType_articleInput[] | CharacteristicProfileUncheckedCreateWithoutType_articleInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutType_articleInput | CharacteristicProfileCreateOrConnectWithoutType_articleInput[]
+    upsert?: CharacteristicProfileUpsertWithWhereUniqueWithoutType_articleInput | CharacteristicProfileUpsertWithWhereUniqueWithoutType_articleInput[]
+    createMany?: CharacteristicProfileCreateManyType_articleInputEnvelope
+    set?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    disconnect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    delete?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    update?: CharacteristicProfileUpdateWithWhereUniqueWithoutType_articleInput | CharacteristicProfileUpdateWithWhereUniqueWithoutType_articleInput[]
+    updateMany?: CharacteristicProfileUpdateManyWithWhereWithoutType_articleInput | CharacteristicProfileUpdateManyWithWhereWithoutType_articleInput[]
+    deleteMany?: CharacteristicProfileScalarWhereInput | CharacteristicProfileScalarWhereInput[]
+  }
+
+  export type CharacteristicProfileUpdateManyWithoutMarqueNestedInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutMarqueInput, CharacteristicProfileUncheckedCreateWithoutMarqueInput> | CharacteristicProfileCreateWithoutMarqueInput[] | CharacteristicProfileUncheckedCreateWithoutMarqueInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutMarqueInput | CharacteristicProfileCreateOrConnectWithoutMarqueInput[]
+    upsert?: CharacteristicProfileUpsertWithWhereUniqueWithoutMarqueInput | CharacteristicProfileUpsertWithWhereUniqueWithoutMarqueInput[]
+    createMany?: CharacteristicProfileCreateManyMarqueInputEnvelope
+    set?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    disconnect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    delete?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    update?: CharacteristicProfileUpdateWithWhereUniqueWithoutMarqueInput | CharacteristicProfileUpdateWithWhereUniqueWithoutMarqueInput[]
+    updateMany?: CharacteristicProfileUpdateManyWithWhereWithoutMarqueInput | CharacteristicProfileUpdateManyWithWhereWithoutMarqueInput[]
+    deleteMany?: CharacteristicProfileScalarWhereInput | CharacteristicProfileScalarWhereInput[]
+  }
+
+  export type CharacteristicProfileUpdateManyWithoutModeleNestedInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutModeleInput, CharacteristicProfileUncheckedCreateWithoutModeleInput> | CharacteristicProfileCreateWithoutModeleInput[] | CharacteristicProfileUncheckedCreateWithoutModeleInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutModeleInput | CharacteristicProfileCreateOrConnectWithoutModeleInput[]
+    upsert?: CharacteristicProfileUpsertWithWhereUniqueWithoutModeleInput | CharacteristicProfileUpsertWithWhereUniqueWithoutModeleInput[]
+    createMany?: CharacteristicProfileCreateManyModeleInputEnvelope
+    set?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    disconnect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    delete?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    update?: CharacteristicProfileUpdateWithWhereUniqueWithoutModeleInput | CharacteristicProfileUpdateWithWhereUniqueWithoutModeleInput[]
+    updateMany?: CharacteristicProfileUpdateManyWithWhereWithoutModeleInput | CharacteristicProfileUpdateManyWithWhereWithoutModeleInput[]
+    deleteMany?: CharacteristicProfileScalarWhereInput | CharacteristicProfileScalarWhereInput[]
+  }
+
+  export type CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutType_caracteristiqueInput, CharacteristicProfileLineUncheckedCreateWithoutType_caracteristiqueInput> | CharacteristicProfileLineCreateWithoutType_caracteristiqueInput[] | CharacteristicProfileLineUncheckedCreateWithoutType_caracteristiqueInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutType_caracteristiqueInput | CharacteristicProfileLineCreateOrConnectWithoutType_caracteristiqueInput[]
+    upsert?: CharacteristicProfileLineUpsertWithWhereUniqueWithoutType_caracteristiqueInput | CharacteristicProfileLineUpsertWithWhereUniqueWithoutType_caracteristiqueInput[]
+    createMany?: CharacteristicProfileLineCreateManyType_caracteristiqueInputEnvelope
+    set?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    disconnect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    delete?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    update?: CharacteristicProfileLineUpdateWithWhereUniqueWithoutType_caracteristiqueInput | CharacteristicProfileLineUpdateWithWhereUniqueWithoutType_caracteristiqueInput[]
+    updateMany?: CharacteristicProfileLineUpdateManyWithWhereWithoutType_caracteristiqueInput | CharacteristicProfileLineUpdateManyWithWhereWithoutType_caracteristiqueInput[]
+    deleteMany?: CharacteristicProfileLineScalarWhereInput | CharacteristicProfileLineScalarWhereInput[]
+  }
+
+  export type ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutType_caracteristiqueInput, ArticleCharacteristicUncheckedCreateWithoutType_caracteristiqueInput> | ArticleCharacteristicCreateWithoutType_caracteristiqueInput[] | ArticleCharacteristicUncheckedCreateWithoutType_caracteristiqueInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutType_caracteristiqueInput | ArticleCharacteristicCreateOrConnectWithoutType_caracteristiqueInput[]
+    upsert?: ArticleCharacteristicUpsertWithWhereUniqueWithoutType_caracteristiqueInput | ArticleCharacteristicUpsertWithWhereUniqueWithoutType_caracteristiqueInput[]
+    createMany?: ArticleCharacteristicCreateManyType_caracteristiqueInputEnvelope
+    set?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    disconnect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    delete?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    update?: ArticleCharacteristicUpdateWithWhereUniqueWithoutType_caracteristiqueInput | ArticleCharacteristicUpdateWithWhereUniqueWithoutType_caracteristiqueInput[]
+    updateMany?: ArticleCharacteristicUpdateManyWithWhereWithoutType_caracteristiqueInput | ArticleCharacteristicUpdateManyWithWhereWithoutType_caracteristiqueInput[]
+    deleteMany?: ArticleCharacteristicScalarWhereInput | ArticleCharacteristicScalarWhereInput[]
+  }
+
+  export type ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutValeur_vocabulaireInput, ArticleCharacteristicUncheckedCreateWithoutValeur_vocabulaireInput> | ArticleCharacteristicCreateWithoutValeur_vocabulaireInput[] | ArticleCharacteristicUncheckedCreateWithoutValeur_vocabulaireInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutValeur_vocabulaireInput | ArticleCharacteristicCreateOrConnectWithoutValeur_vocabulaireInput[]
+    upsert?: ArticleCharacteristicUpsertWithWhereUniqueWithoutValeur_vocabulaireInput | ArticleCharacteristicUpsertWithWhereUniqueWithoutValeur_vocabulaireInput[]
+    createMany?: ArticleCharacteristicCreateManyValeur_vocabulaireInputEnvelope
+    set?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    disconnect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    delete?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    update?: ArticleCharacteristicUpdateWithWhereUniqueWithoutValeur_vocabulaireInput | ArticleCharacteristicUpdateWithWhereUniqueWithoutValeur_vocabulaireInput[]
+    updateMany?: ArticleCharacteristicUpdateManyWithWhereWithoutValeur_vocabulaireInput | ArticleCharacteristicUpdateManyWithWhereWithoutValeur_vocabulaireInput[]
+    deleteMany?: ArticleCharacteristicScalarWhereInput | ArticleCharacteristicScalarWhereInput[]
   }
 
   export type VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput = {
@@ -76047,6 +81474,34 @@ export namespace Prisma {
     deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
   }
 
+  export type ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutMarqueInput, ArticleServiceUncheckedCreateWithoutMarqueInput> | ArticleServiceCreateWithoutMarqueInput[] | ArticleServiceUncheckedCreateWithoutMarqueInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutMarqueInput | ArticleServiceCreateOrConnectWithoutMarqueInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutMarqueInput | ArticleServiceUpsertWithWhereUniqueWithoutMarqueInput[]
+    createMany?: ArticleServiceCreateManyMarqueInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutMarqueInput | ArticleServiceUpdateWithWhereUniqueWithoutMarqueInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutMarqueInput | ArticleServiceUpdateManyWithWhereWithoutMarqueInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutModeleInput, ArticleServiceUncheckedCreateWithoutModeleInput> | ArticleServiceCreateWithoutModeleInput[] | ArticleServiceUncheckedCreateWithoutModeleInput[]
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutModeleInput | ArticleServiceCreateOrConnectWithoutModeleInput[]
+    upsert?: ArticleServiceUpsertWithWhereUniqueWithoutModeleInput | ArticleServiceUpsertWithWhereUniqueWithoutModeleInput[]
+    createMany?: ArticleServiceCreateManyModeleInputEnvelope
+    set?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    disconnect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    delete?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    connect?: ArticleServiceWhereUniqueInput | ArticleServiceWhereUniqueInput[]
+    update?: ArticleServiceUpdateWithWhereUniqueWithoutModeleInput | ArticleServiceUpdateWithWhereUniqueWithoutModeleInput[]
+    updateMany?: ArticleServiceUpdateManyWithWhereWithoutModeleInput | ArticleServiceUpdateManyWithWhereWithoutModeleInput[]
+    deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
   export type ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput = {
     create?: XOR<ArticleServiceCreateWithoutUniteInput, ArticleServiceUncheckedCreateWithoutUniteInput> | ArticleServiceCreateWithoutUniteInput[] | ArticleServiceUncheckedCreateWithoutUniteInput[]
     connectOrCreate?: ArticleServiceCreateOrConnectWithoutUniteInput | ArticleServiceCreateOrConnectWithoutUniteInput[]
@@ -76073,6 +81528,90 @@ export namespace Prisma {
     update?: ArticleServiceUpdateWithWhereUniqueWithoutType_entite_indexationInput | ArticleServiceUpdateWithWhereUniqueWithoutType_entite_indexationInput[]
     updateMany?: ArticleServiceUpdateManyWithWhereWithoutType_entite_indexationInput | ArticleServiceUpdateManyWithWhereWithoutType_entite_indexationInput[]
     deleteMany?: ArticleServiceScalarWhereInput | ArticleServiceScalarWhereInput[]
+  }
+
+  export type CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutType_articleInput, CharacteristicProfileUncheckedCreateWithoutType_articleInput> | CharacteristicProfileCreateWithoutType_articleInput[] | CharacteristicProfileUncheckedCreateWithoutType_articleInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutType_articleInput | CharacteristicProfileCreateOrConnectWithoutType_articleInput[]
+    upsert?: CharacteristicProfileUpsertWithWhereUniqueWithoutType_articleInput | CharacteristicProfileUpsertWithWhereUniqueWithoutType_articleInput[]
+    createMany?: CharacteristicProfileCreateManyType_articleInputEnvelope
+    set?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    disconnect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    delete?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    update?: CharacteristicProfileUpdateWithWhereUniqueWithoutType_articleInput | CharacteristicProfileUpdateWithWhereUniqueWithoutType_articleInput[]
+    updateMany?: CharacteristicProfileUpdateManyWithWhereWithoutType_articleInput | CharacteristicProfileUpdateManyWithWhereWithoutType_articleInput[]
+    deleteMany?: CharacteristicProfileScalarWhereInput | CharacteristicProfileScalarWhereInput[]
+  }
+
+  export type CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutMarqueInput, CharacteristicProfileUncheckedCreateWithoutMarqueInput> | CharacteristicProfileCreateWithoutMarqueInput[] | CharacteristicProfileUncheckedCreateWithoutMarqueInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutMarqueInput | CharacteristicProfileCreateOrConnectWithoutMarqueInput[]
+    upsert?: CharacteristicProfileUpsertWithWhereUniqueWithoutMarqueInput | CharacteristicProfileUpsertWithWhereUniqueWithoutMarqueInput[]
+    createMany?: CharacteristicProfileCreateManyMarqueInputEnvelope
+    set?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    disconnect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    delete?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    update?: CharacteristicProfileUpdateWithWhereUniqueWithoutMarqueInput | CharacteristicProfileUpdateWithWhereUniqueWithoutMarqueInput[]
+    updateMany?: CharacteristicProfileUpdateManyWithWhereWithoutMarqueInput | CharacteristicProfileUpdateManyWithWhereWithoutMarqueInput[]
+    deleteMany?: CharacteristicProfileScalarWhereInput | CharacteristicProfileScalarWhereInput[]
+  }
+
+  export type CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutModeleInput, CharacteristicProfileUncheckedCreateWithoutModeleInput> | CharacteristicProfileCreateWithoutModeleInput[] | CharacteristicProfileUncheckedCreateWithoutModeleInput[]
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutModeleInput | CharacteristicProfileCreateOrConnectWithoutModeleInput[]
+    upsert?: CharacteristicProfileUpsertWithWhereUniqueWithoutModeleInput | CharacteristicProfileUpsertWithWhereUniqueWithoutModeleInput[]
+    createMany?: CharacteristicProfileCreateManyModeleInputEnvelope
+    set?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    disconnect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    delete?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    connect?: CharacteristicProfileWhereUniqueInput | CharacteristicProfileWhereUniqueInput[]
+    update?: CharacteristicProfileUpdateWithWhereUniqueWithoutModeleInput | CharacteristicProfileUpdateWithWhereUniqueWithoutModeleInput[]
+    updateMany?: CharacteristicProfileUpdateManyWithWhereWithoutModeleInput | CharacteristicProfileUpdateManyWithWhereWithoutModeleInput[]
+    deleteMany?: CharacteristicProfileScalarWhereInput | CharacteristicProfileScalarWhereInput[]
+  }
+
+  export type CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutType_caracteristiqueInput, CharacteristicProfileLineUncheckedCreateWithoutType_caracteristiqueInput> | CharacteristicProfileLineCreateWithoutType_caracteristiqueInput[] | CharacteristicProfileLineUncheckedCreateWithoutType_caracteristiqueInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutType_caracteristiqueInput | CharacteristicProfileLineCreateOrConnectWithoutType_caracteristiqueInput[]
+    upsert?: CharacteristicProfileLineUpsertWithWhereUniqueWithoutType_caracteristiqueInput | CharacteristicProfileLineUpsertWithWhereUniqueWithoutType_caracteristiqueInput[]
+    createMany?: CharacteristicProfileLineCreateManyType_caracteristiqueInputEnvelope
+    set?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    disconnect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    delete?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    update?: CharacteristicProfileLineUpdateWithWhereUniqueWithoutType_caracteristiqueInput | CharacteristicProfileLineUpdateWithWhereUniqueWithoutType_caracteristiqueInput[]
+    updateMany?: CharacteristicProfileLineUpdateManyWithWhereWithoutType_caracteristiqueInput | CharacteristicProfileLineUpdateManyWithWhereWithoutType_caracteristiqueInput[]
+    deleteMany?: CharacteristicProfileLineScalarWhereInput | CharacteristicProfileLineScalarWhereInput[]
+  }
+
+  export type ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutType_caracteristiqueInput, ArticleCharacteristicUncheckedCreateWithoutType_caracteristiqueInput> | ArticleCharacteristicCreateWithoutType_caracteristiqueInput[] | ArticleCharacteristicUncheckedCreateWithoutType_caracteristiqueInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutType_caracteristiqueInput | ArticleCharacteristicCreateOrConnectWithoutType_caracteristiqueInput[]
+    upsert?: ArticleCharacteristicUpsertWithWhereUniqueWithoutType_caracteristiqueInput | ArticleCharacteristicUpsertWithWhereUniqueWithoutType_caracteristiqueInput[]
+    createMany?: ArticleCharacteristicCreateManyType_caracteristiqueInputEnvelope
+    set?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    disconnect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    delete?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    update?: ArticleCharacteristicUpdateWithWhereUniqueWithoutType_caracteristiqueInput | ArticleCharacteristicUpdateWithWhereUniqueWithoutType_caracteristiqueInput[]
+    updateMany?: ArticleCharacteristicUpdateManyWithWhereWithoutType_caracteristiqueInput | ArticleCharacteristicUpdateManyWithWhereWithoutType_caracteristiqueInput[]
+    deleteMany?: ArticleCharacteristicScalarWhereInput | ArticleCharacteristicScalarWhereInput[]
+  }
+
+  export type ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutValeur_vocabulaireInput, ArticleCharacteristicUncheckedCreateWithoutValeur_vocabulaireInput> | ArticleCharacteristicCreateWithoutValeur_vocabulaireInput[] | ArticleCharacteristicUncheckedCreateWithoutValeur_vocabulaireInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutValeur_vocabulaireInput | ArticleCharacteristicCreateOrConnectWithoutValeur_vocabulaireInput[]
+    upsert?: ArticleCharacteristicUpsertWithWhereUniqueWithoutValeur_vocabulaireInput | ArticleCharacteristicUpsertWithWhereUniqueWithoutValeur_vocabulaireInput[]
+    createMany?: ArticleCharacteristicCreateManyValeur_vocabulaireInputEnvelope
+    set?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    disconnect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    delete?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    update?: ArticleCharacteristicUpdateWithWhereUniqueWithoutValeur_vocabulaireInput | ArticleCharacteristicUpdateWithWhereUniqueWithoutValeur_vocabulaireInput[]
+    updateMany?: ArticleCharacteristicUpdateManyWithWhereWithoutValeur_vocabulaireInput | ArticleCharacteristicUpdateManyWithWhereWithoutValeur_vocabulaireInput[]
+    deleteMany?: ArticleCharacteristicScalarWhereInput | ArticleCharacteristicScalarWhereInput[]
   }
 
   export type VocabularyCreateNestedOneWithoutChild_linksInput = {
@@ -76931,6 +82470,18 @@ export namespace Prisma {
     connect?: VocabularyWhereUniqueInput
   }
 
+  export type VocabularyCreateNestedOneWithoutArticle_brandsInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_brandsInput, VocabularyUncheckedCreateWithoutArticle_brandsInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_brandsInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type VocabularyCreateNestedOneWithoutArticle_modelsInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_modelsInput, VocabularyUncheckedCreateWithoutArticle_modelsInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_modelsInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
   export type VocabularyCreateNestedOneWithoutArticle_unitsInput = {
     create?: XOR<VocabularyCreateWithoutArticle_unitsInput, VocabularyUncheckedCreateWithoutArticle_unitsInput>
     connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_unitsInput
@@ -76941,6 +82492,13 @@ export namespace Prisma {
     create?: XOR<VocabularyCreateWithoutArticle_index_entitiesInput, VocabularyUncheckedCreateWithoutArticle_index_entitiesInput>
     connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_index_entitiesInput
     connect?: VocabularyWhereUniqueInput
+  }
+
+  export type ArticleCharacteristicCreateNestedManyWithoutArticleInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutArticleInput, ArticleCharacteristicUncheckedCreateWithoutArticleInput> | ArticleCharacteristicCreateWithoutArticleInput[] | ArticleCharacteristicUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutArticleInput | ArticleCharacteristicCreateOrConnectWithoutArticleInput[]
+    createMany?: ArticleCharacteristicCreateManyArticleInputEnvelope
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
   }
 
   export type PricingCreateNestedManyWithoutArticleInput = {
@@ -76990,6 +82548,13 @@ export namespace Prisma {
     connectOrCreate?: SalesCreditNoteLineCreateOrConnectWithoutArticleInput | SalesCreditNoteLineCreateOrConnectWithoutArticleInput[]
     createMany?: SalesCreditNoteLineCreateManyArticleInputEnvelope
     connect?: SalesCreditNoteLineWhereUniqueInput | SalesCreditNoteLineWhereUniqueInput[]
+  }
+
+  export type ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutArticleInput, ArticleCharacteristicUncheckedCreateWithoutArticleInput> | ArticleCharacteristicCreateWithoutArticleInput[] | ArticleCharacteristicUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutArticleInput | ArticleCharacteristicCreateOrConnectWithoutArticleInput[]
+    createMany?: ArticleCharacteristicCreateManyArticleInputEnvelope
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
   }
 
   export type PricingUncheckedCreateNestedManyWithoutArticleInput = {
@@ -77069,6 +82634,26 @@ export namespace Prisma {
     update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutArticle_typesInput, VocabularyUpdateWithoutArticle_typesInput>, VocabularyUncheckedUpdateWithoutArticle_typesInput>
   }
 
+  export type VocabularyUpdateOneWithoutArticle_brandsNestedInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_brandsInput, VocabularyUncheckedCreateWithoutArticle_brandsInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_brandsInput
+    upsert?: VocabularyUpsertWithoutArticle_brandsInput
+    disconnect?: VocabularyWhereInput | boolean
+    delete?: VocabularyWhereInput | boolean
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutArticle_brandsInput, VocabularyUpdateWithoutArticle_brandsInput>, VocabularyUncheckedUpdateWithoutArticle_brandsInput>
+  }
+
+  export type VocabularyUpdateOneWithoutArticle_modelsNestedInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_modelsInput, VocabularyUncheckedCreateWithoutArticle_modelsInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_modelsInput
+    upsert?: VocabularyUpsertWithoutArticle_modelsInput
+    disconnect?: VocabularyWhereInput | boolean
+    delete?: VocabularyWhereInput | boolean
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutArticle_modelsInput, VocabularyUpdateWithoutArticle_modelsInput>, VocabularyUncheckedUpdateWithoutArticle_modelsInput>
+  }
+
   export type VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput = {
     create?: XOR<VocabularyCreateWithoutArticle_unitsInput, VocabularyUncheckedCreateWithoutArticle_unitsInput>
     connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_unitsInput
@@ -77085,6 +82670,20 @@ export namespace Prisma {
     delete?: VocabularyWhereInput | boolean
     connect?: VocabularyWhereUniqueInput
     update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutArticle_index_entitiesInput, VocabularyUpdateWithoutArticle_index_entitiesInput>, VocabularyUncheckedUpdateWithoutArticle_index_entitiesInput>
+  }
+
+  export type ArticleCharacteristicUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutArticleInput, ArticleCharacteristicUncheckedCreateWithoutArticleInput> | ArticleCharacteristicCreateWithoutArticleInput[] | ArticleCharacteristicUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutArticleInput | ArticleCharacteristicCreateOrConnectWithoutArticleInput[]
+    upsert?: ArticleCharacteristicUpsertWithWhereUniqueWithoutArticleInput | ArticleCharacteristicUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: ArticleCharacteristicCreateManyArticleInputEnvelope
+    set?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    disconnect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    delete?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    update?: ArticleCharacteristicUpdateWithWhereUniqueWithoutArticleInput | ArticleCharacteristicUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: ArticleCharacteristicUpdateManyWithWhereWithoutArticleInput | ArticleCharacteristicUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: ArticleCharacteristicScalarWhereInput | ArticleCharacteristicScalarWhereInput[]
   }
 
   export type PricingUpdateManyWithoutArticleNestedInput = {
@@ -77185,6 +82784,20 @@ export namespace Prisma {
     deleteMany?: SalesCreditNoteLineScalarWhereInput | SalesCreditNoteLineScalarWhereInput[]
   }
 
+  export type ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<ArticleCharacteristicCreateWithoutArticleInput, ArticleCharacteristicUncheckedCreateWithoutArticleInput> | ArticleCharacteristicCreateWithoutArticleInput[] | ArticleCharacteristicUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutArticleInput | ArticleCharacteristicCreateOrConnectWithoutArticleInput[]
+    upsert?: ArticleCharacteristicUpsertWithWhereUniqueWithoutArticleInput | ArticleCharacteristicUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: ArticleCharacteristicCreateManyArticleInputEnvelope
+    set?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    disconnect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    delete?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    connect?: ArticleCharacteristicWhereUniqueInput | ArticleCharacteristicWhereUniqueInput[]
+    update?: ArticleCharacteristicUpdateWithWhereUniqueWithoutArticleInput | ArticleCharacteristicUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: ArticleCharacteristicUpdateManyWithWhereWithoutArticleInput | ArticleCharacteristicUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: ArticleCharacteristicScalarWhereInput | ArticleCharacteristicScalarWhereInput[]
+  }
+
   export type PricingUncheckedUpdateManyWithoutArticleNestedInput = {
     create?: XOR<PricingCreateWithoutArticleInput, PricingUncheckedCreateWithoutArticleInput> | PricingCreateWithoutArticleInput[] | PricingUncheckedCreateWithoutArticleInput[]
     connectOrCreate?: PricingCreateOrConnectWithoutArticleInput | PricingCreateOrConnectWithoutArticleInput[]
@@ -77281,6 +82894,182 @@ export namespace Prisma {
     update?: SalesCreditNoteLineUpdateWithWhereUniqueWithoutArticleInput | SalesCreditNoteLineUpdateWithWhereUniqueWithoutArticleInput[]
     updateMany?: SalesCreditNoteLineUpdateManyWithWhereWithoutArticleInput | SalesCreditNoteLineUpdateManyWithWhereWithoutArticleInput[]
     deleteMany?: SalesCreditNoteLineScalarWhereInput | SalesCreditNoteLineScalarWhereInput[]
+  }
+
+  export type VocabularyCreateNestedOneWithoutCharacteristic_profiles_typeInput = {
+    create?: XOR<VocabularyCreateWithoutCharacteristic_profiles_typeInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_typeInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutCharacteristic_profiles_typeInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type VocabularyCreateNestedOneWithoutCharacteristic_profiles_brandInput = {
+    create?: XOR<VocabularyCreateWithoutCharacteristic_profiles_brandInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_brandInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutCharacteristic_profiles_brandInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type VocabularyCreateNestedOneWithoutCharacteristic_profiles_modelInput = {
+    create?: XOR<VocabularyCreateWithoutCharacteristic_profiles_modelInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_modelInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutCharacteristic_profiles_modelInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type CharacteristicProfileLineCreateNestedManyWithoutProfilInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutProfilInput, CharacteristicProfileLineUncheckedCreateWithoutProfilInput> | CharacteristicProfileLineCreateWithoutProfilInput[] | CharacteristicProfileLineUncheckedCreateWithoutProfilInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutProfilInput | CharacteristicProfileLineCreateOrConnectWithoutProfilInput[]
+    createMany?: CharacteristicProfileLineCreateManyProfilInputEnvelope
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+  }
+
+  export type CharacteristicProfileLineUncheckedCreateNestedManyWithoutProfilInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutProfilInput, CharacteristicProfileLineUncheckedCreateWithoutProfilInput> | CharacteristicProfileLineCreateWithoutProfilInput[] | CharacteristicProfileLineUncheckedCreateWithoutProfilInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutProfilInput | CharacteristicProfileLineCreateOrConnectWithoutProfilInput[]
+    createMany?: CharacteristicProfileLineCreateManyProfilInputEnvelope
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+  }
+
+  export type VocabularyUpdateOneRequiredWithoutCharacteristic_profiles_typeNestedInput = {
+    create?: XOR<VocabularyCreateWithoutCharacteristic_profiles_typeInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_typeInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutCharacteristic_profiles_typeInput
+    upsert?: VocabularyUpsertWithoutCharacteristic_profiles_typeInput
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutCharacteristic_profiles_typeInput, VocabularyUpdateWithoutCharacteristic_profiles_typeInput>, VocabularyUncheckedUpdateWithoutCharacteristic_profiles_typeInput>
+  }
+
+  export type VocabularyUpdateOneWithoutCharacteristic_profiles_brandNestedInput = {
+    create?: XOR<VocabularyCreateWithoutCharacteristic_profiles_brandInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_brandInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutCharacteristic_profiles_brandInput
+    upsert?: VocabularyUpsertWithoutCharacteristic_profiles_brandInput
+    disconnect?: VocabularyWhereInput | boolean
+    delete?: VocabularyWhereInput | boolean
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutCharacteristic_profiles_brandInput, VocabularyUpdateWithoutCharacteristic_profiles_brandInput>, VocabularyUncheckedUpdateWithoutCharacteristic_profiles_brandInput>
+  }
+
+  export type VocabularyUpdateOneWithoutCharacteristic_profiles_modelNestedInput = {
+    create?: XOR<VocabularyCreateWithoutCharacteristic_profiles_modelInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_modelInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutCharacteristic_profiles_modelInput
+    upsert?: VocabularyUpsertWithoutCharacteristic_profiles_modelInput
+    disconnect?: VocabularyWhereInput | boolean
+    delete?: VocabularyWhereInput | boolean
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutCharacteristic_profiles_modelInput, VocabularyUpdateWithoutCharacteristic_profiles_modelInput>, VocabularyUncheckedUpdateWithoutCharacteristic_profiles_modelInput>
+  }
+
+  export type CharacteristicProfileLineUpdateManyWithoutProfilNestedInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutProfilInput, CharacteristicProfileLineUncheckedCreateWithoutProfilInput> | CharacteristicProfileLineCreateWithoutProfilInput[] | CharacteristicProfileLineUncheckedCreateWithoutProfilInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutProfilInput | CharacteristicProfileLineCreateOrConnectWithoutProfilInput[]
+    upsert?: CharacteristicProfileLineUpsertWithWhereUniqueWithoutProfilInput | CharacteristicProfileLineUpsertWithWhereUniqueWithoutProfilInput[]
+    createMany?: CharacteristicProfileLineCreateManyProfilInputEnvelope
+    set?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    disconnect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    delete?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    update?: CharacteristicProfileLineUpdateWithWhereUniqueWithoutProfilInput | CharacteristicProfileLineUpdateWithWhereUniqueWithoutProfilInput[]
+    updateMany?: CharacteristicProfileLineUpdateManyWithWhereWithoutProfilInput | CharacteristicProfileLineUpdateManyWithWhereWithoutProfilInput[]
+    deleteMany?: CharacteristicProfileLineScalarWhereInput | CharacteristicProfileLineScalarWhereInput[]
+  }
+
+  export type CharacteristicProfileLineUncheckedUpdateManyWithoutProfilNestedInput = {
+    create?: XOR<CharacteristicProfileLineCreateWithoutProfilInput, CharacteristicProfileLineUncheckedCreateWithoutProfilInput> | CharacteristicProfileLineCreateWithoutProfilInput[] | CharacteristicProfileLineUncheckedCreateWithoutProfilInput[]
+    connectOrCreate?: CharacteristicProfileLineCreateOrConnectWithoutProfilInput | CharacteristicProfileLineCreateOrConnectWithoutProfilInput[]
+    upsert?: CharacteristicProfileLineUpsertWithWhereUniqueWithoutProfilInput | CharacteristicProfileLineUpsertWithWhereUniqueWithoutProfilInput[]
+    createMany?: CharacteristicProfileLineCreateManyProfilInputEnvelope
+    set?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    disconnect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    delete?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    connect?: CharacteristicProfileLineWhereUniqueInput | CharacteristicProfileLineWhereUniqueInput[]
+    update?: CharacteristicProfileLineUpdateWithWhereUniqueWithoutProfilInput | CharacteristicProfileLineUpdateWithWhereUniqueWithoutProfilInput[]
+    updateMany?: CharacteristicProfileLineUpdateManyWithWhereWithoutProfilInput | CharacteristicProfileLineUpdateManyWithWhereWithoutProfilInput[]
+    deleteMany?: CharacteristicProfileLineScalarWhereInput | CharacteristicProfileLineScalarWhereInput[]
+  }
+
+  export type CharacteristicProfileCreateNestedOneWithoutLignesInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutLignesInput, CharacteristicProfileUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutLignesInput
+    connect?: CharacteristicProfileWhereUniqueInput
+  }
+
+  export type VocabularyCreateNestedOneWithoutCharacteristic_profile_lines_typeInput = {
+    create?: XOR<VocabularyCreateWithoutCharacteristic_profile_lines_typeInput, VocabularyUncheckedCreateWithoutCharacteristic_profile_lines_typeInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutCharacteristic_profile_lines_typeInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type VocabularyTypeCreateNestedOneWithoutCharacteristic_profile_linesInput = {
+    create?: XOR<VocabularyTypeCreateWithoutCharacteristic_profile_linesInput, VocabularyTypeUncheckedCreateWithoutCharacteristic_profile_linesInput>
+    connectOrCreate?: VocabularyTypeCreateOrConnectWithoutCharacteristic_profile_linesInput
+    connect?: VocabularyTypeWhereUniqueInput
+  }
+
+  export type CharacteristicProfileUpdateOneRequiredWithoutLignesNestedInput = {
+    create?: XOR<CharacteristicProfileCreateWithoutLignesInput, CharacteristicProfileUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: CharacteristicProfileCreateOrConnectWithoutLignesInput
+    upsert?: CharacteristicProfileUpsertWithoutLignesInput
+    connect?: CharacteristicProfileWhereUniqueInput
+    update?: XOR<XOR<CharacteristicProfileUpdateToOneWithWhereWithoutLignesInput, CharacteristicProfileUpdateWithoutLignesInput>, CharacteristicProfileUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type VocabularyUpdateOneRequiredWithoutCharacteristic_profile_lines_typeNestedInput = {
+    create?: XOR<VocabularyCreateWithoutCharacteristic_profile_lines_typeInput, VocabularyUncheckedCreateWithoutCharacteristic_profile_lines_typeInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutCharacteristic_profile_lines_typeInput
+    upsert?: VocabularyUpsertWithoutCharacteristic_profile_lines_typeInput
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutCharacteristic_profile_lines_typeInput, VocabularyUpdateWithoutCharacteristic_profile_lines_typeInput>, VocabularyUncheckedUpdateWithoutCharacteristic_profile_lines_typeInput>
+  }
+
+  export type VocabularyTypeUpdateOneWithoutCharacteristic_profile_linesNestedInput = {
+    create?: XOR<VocabularyTypeCreateWithoutCharacteristic_profile_linesInput, VocabularyTypeUncheckedCreateWithoutCharacteristic_profile_linesInput>
+    connectOrCreate?: VocabularyTypeCreateOrConnectWithoutCharacteristic_profile_linesInput
+    upsert?: VocabularyTypeUpsertWithoutCharacteristic_profile_linesInput
+    disconnect?: VocabularyTypeWhereInput | boolean
+    delete?: VocabularyTypeWhereInput | boolean
+    connect?: VocabularyTypeWhereUniqueInput
+    update?: XOR<XOR<VocabularyTypeUpdateToOneWithWhereWithoutCharacteristic_profile_linesInput, VocabularyTypeUpdateWithoutCharacteristic_profile_linesInput>, VocabularyTypeUncheckedUpdateWithoutCharacteristic_profile_linesInput>
+  }
+
+  export type ArticleServiceCreateNestedOneWithoutCaracteristiquesInput = {
+    create?: XOR<ArticleServiceCreateWithoutCaracteristiquesInput, ArticleServiceUncheckedCreateWithoutCaracteristiquesInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutCaracteristiquesInput
+    connect?: ArticleServiceWhereUniqueInput
+  }
+
+  export type VocabularyCreateNestedOneWithoutArticle_characteristics_typeInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_characteristics_typeInput, VocabularyUncheckedCreateWithoutArticle_characteristics_typeInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_characteristics_typeInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type VocabularyCreateNestedOneWithoutArticle_characteristics_valueInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_characteristics_valueInput, VocabularyUncheckedCreateWithoutArticle_characteristics_valueInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_characteristics_valueInput
+    connect?: VocabularyWhereUniqueInput
+  }
+
+  export type ArticleServiceUpdateOneRequiredWithoutCaracteristiquesNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutCaracteristiquesInput, ArticleServiceUncheckedCreateWithoutCaracteristiquesInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutCaracteristiquesInput
+    upsert?: ArticleServiceUpsertWithoutCaracteristiquesInput
+    connect?: ArticleServiceWhereUniqueInput
+    update?: XOR<XOR<ArticleServiceUpdateToOneWithWhereWithoutCaracteristiquesInput, ArticleServiceUpdateWithoutCaracteristiquesInput>, ArticleServiceUncheckedUpdateWithoutCaracteristiquesInput>
+  }
+
+  export type VocabularyUpdateOneRequiredWithoutArticle_characteristics_typeNestedInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_characteristics_typeInput, VocabularyUncheckedCreateWithoutArticle_characteristics_typeInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_characteristics_typeInput
+    upsert?: VocabularyUpsertWithoutArticle_characteristics_typeInput
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutArticle_characteristics_typeInput, VocabularyUpdateWithoutArticle_characteristics_typeInput>, VocabularyUncheckedUpdateWithoutArticle_characteristics_typeInput>
+  }
+
+  export type VocabularyUpdateOneWithoutArticle_characteristics_valueNestedInput = {
+    create?: XOR<VocabularyCreateWithoutArticle_characteristics_valueInput, VocabularyUncheckedCreateWithoutArticle_characteristics_valueInput>
+    connectOrCreate?: VocabularyCreateOrConnectWithoutArticle_characteristics_valueInput
+    upsert?: VocabularyUpsertWithoutArticle_characteristics_valueInput
+    disconnect?: VocabularyWhereInput | boolean
+    delete?: VocabularyWhereInput | boolean
+    connect?: VocabularyWhereUniqueInput
+    update?: XOR<XOR<VocabularyUpdateToOneWithWhereWithoutArticle_characteristics_valueInput, VocabularyUpdateWithoutArticle_characteristics_valueInput>, VocabularyUncheckedUpdateWithoutArticle_characteristics_valueInput>
   }
 
   export type ArticleServiceCreateNestedOneWithoutPricingsInput = {
@@ -81611,8 +87400,16 @@ export namespace Prisma {
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyUncheckedCreateWithoutVocabulary_typeInput = {
@@ -81633,8 +87430,16 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyCreateOrConnectWithoutVocabulary_typeInput = {
@@ -81644,6 +87449,40 @@ export namespace Prisma {
 
   export type VocabularyCreateManyVocabulary_typeInputEnvelope = {
     data: VocabularyCreateManyVocabulary_typeInput | VocabularyCreateManyVocabulary_typeInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CharacteristicProfileLineCreateWithoutType_vocabulaireInput = {
+    id?: string
+    tenant_id: string
+    saisie_libre?: boolean
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+    profil: CharacteristicProfileCreateNestedOneWithoutLignesInput
+    type_caracteristique: VocabularyCreateNestedOneWithoutCharacteristic_profile_lines_typeInput
+  }
+
+  export type CharacteristicProfileLineUncheckedCreateWithoutType_vocabulaireInput = {
+    id?: string
+    tenant_id: string
+    profil_id: string
+    type_caracteristique_id: string
+    saisie_libre?: boolean
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+  }
+
+  export type CharacteristicProfileLineCreateOrConnectWithoutType_vocabulaireInput = {
+    where: CharacteristicProfileLineWhereUniqueInput
+    create: XOR<CharacteristicProfileLineCreateWithoutType_vocabulaireInput, CharacteristicProfileLineUncheckedCreateWithoutType_vocabulaireInput>
+  }
+
+  export type CharacteristicProfileLineCreateManyType_vocabulaireInputEnvelope = {
+    data: CharacteristicProfileLineCreateManyType_vocabulaireInput | CharacteristicProfileLineCreateManyType_vocabulaireInput[]
     skipDuplicates?: boolean
   }
 
@@ -81682,6 +87521,38 @@ export namespace Prisma {
     version_lock?: IntFilter<"Vocabulary"> | number
   }
 
+  export type CharacteristicProfileLineUpsertWithWhereUniqueWithoutType_vocabulaireInput = {
+    where: CharacteristicProfileLineWhereUniqueInput
+    update: XOR<CharacteristicProfileLineUpdateWithoutType_vocabulaireInput, CharacteristicProfileLineUncheckedUpdateWithoutType_vocabulaireInput>
+    create: XOR<CharacteristicProfileLineCreateWithoutType_vocabulaireInput, CharacteristicProfileLineUncheckedCreateWithoutType_vocabulaireInput>
+  }
+
+  export type CharacteristicProfileLineUpdateWithWhereUniqueWithoutType_vocabulaireInput = {
+    where: CharacteristicProfileLineWhereUniqueInput
+    data: XOR<CharacteristicProfileLineUpdateWithoutType_vocabulaireInput, CharacteristicProfileLineUncheckedUpdateWithoutType_vocabulaireInput>
+  }
+
+  export type CharacteristicProfileLineUpdateManyWithWhereWithoutType_vocabulaireInput = {
+    where: CharacteristicProfileLineScalarWhereInput
+    data: XOR<CharacteristicProfileLineUpdateManyMutationInput, CharacteristicProfileLineUncheckedUpdateManyWithoutType_vocabulaireInput>
+  }
+
+  export type CharacteristicProfileLineScalarWhereInput = {
+    AND?: CharacteristicProfileLineScalarWhereInput | CharacteristicProfileLineScalarWhereInput[]
+    OR?: CharacteristicProfileLineScalarWhereInput[]
+    NOT?: CharacteristicProfileLineScalarWhereInput | CharacteristicProfileLineScalarWhereInput[]
+    id?: UuidFilter<"CharacteristicProfileLine"> | string
+    tenant_id?: UuidFilter<"CharacteristicProfileLine"> | string
+    profil_id?: UuidFilter<"CharacteristicProfileLine"> | string
+    type_caracteristique_id?: UuidFilter<"CharacteristicProfileLine"> | string
+    saisie_libre?: BoolFilter<"CharacteristicProfileLine"> | boolean
+    type_vocabulaire_id?: UuidNullableFilter<"CharacteristicProfileLine"> | string | null
+    obligatoire?: BoolFilter<"CharacteristicProfileLine"> | boolean
+    ordre_affichage?: IntFilter<"CharacteristicProfileLine"> | number
+    unite_affichage?: StringNullableFilter<"CharacteristicProfileLine"> | string | null
+    inclure_designation_pdf?: BoolFilter<"CharacteristicProfileLine"> | boolean
+  }
+
   export type VocabularyTypeCreateWithoutVocabulariesInput = {
     id?: string
     tenant_id: string
@@ -81695,6 +87566,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    characteristic_profile_lines?: CharacteristicProfileLineCreateNestedManyWithoutType_vocabulaireInput
   }
 
   export type VocabularyTypeUncheckedCreateWithoutVocabulariesInput = {
@@ -81710,6 +87582,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    characteristic_profile_lines?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_vocabulaireInput
   }
 
   export type VocabularyTypeCreateOrConnectWithoutVocabulariesInput = {
@@ -81892,8 +87765,11 @@ export namespace Prisma {
     version_lock?: number
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
@@ -81907,6 +87783,8 @@ export namespace Prisma {
     id?: string
     tenant_id: string
     code: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -81922,6 +87800,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
@@ -81938,6 +87817,150 @@ export namespace Prisma {
 
   export type ArticleServiceCreateManyType_articleInputEnvelope = {
     data: ArticleServiceCreateManyType_articleInput | ArticleServiceCreateManyType_articleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleServiceCreateWithoutMarqueInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutMarqueInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    modele_id?: string | null
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutMarqueInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutMarqueInput, ArticleServiceUncheckedCreateWithoutMarqueInput>
+  }
+
+  export type ArticleServiceCreateManyMarqueInputEnvelope = {
+    data: ArticleServiceCreateManyMarqueInput | ArticleServiceCreateManyMarqueInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleServiceCreateWithoutModeleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutModeleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    marque_id?: string | null
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutModeleInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutModeleInput, ArticleServiceUncheckedCreateWithoutModeleInput>
+  }
+
+  export type ArticleServiceCreateManyModeleInputEnvelope = {
+    data: ArticleServiceCreateManyModeleInput | ArticleServiceCreateManyModeleInput[]
     skipDuplicates?: boolean
   }
 
@@ -81959,7 +87982,10 @@ export namespace Prisma {
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
@@ -81974,6 +88000,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -81988,6 +88016,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
@@ -82025,7 +88054,10 @@ export namespace Prisma {
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
@@ -82040,6 +88072,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -82054,6 +88088,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
@@ -82070,6 +88105,212 @@ export namespace Prisma {
 
   export type ArticleServiceCreateManyType_entite_indexationInputEnvelope = {
     data: ArticleServiceCreateManyType_entite_indexationInput | ArticleServiceCreateManyType_entite_indexationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CharacteristicProfileCreateWithoutType_articleInput = {
+    id?: string
+    tenant_id: string
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    marque?: VocabularyCreateNestedOneWithoutCharacteristic_profiles_brandInput
+    modele?: VocabularyCreateNestedOneWithoutCharacteristic_profiles_modelInput
+    lignes?: CharacteristicProfileLineCreateNestedManyWithoutProfilInput
+  }
+
+  export type CharacteristicProfileUncheckedCreateWithoutType_articleInput = {
+    id?: string
+    tenant_id: string
+    marque_id?: string | null
+    modele_id?: string | null
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutProfilInput
+  }
+
+  export type CharacteristicProfileCreateOrConnectWithoutType_articleInput = {
+    where: CharacteristicProfileWhereUniqueInput
+    create: XOR<CharacteristicProfileCreateWithoutType_articleInput, CharacteristicProfileUncheckedCreateWithoutType_articleInput>
+  }
+
+  export type CharacteristicProfileCreateManyType_articleInputEnvelope = {
+    data: CharacteristicProfileCreateManyType_articleInput | CharacteristicProfileCreateManyType_articleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CharacteristicProfileCreateWithoutMarqueInput = {
+    id?: string
+    tenant_id: string
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    type_article: VocabularyCreateNestedOneWithoutCharacteristic_profiles_typeInput
+    modele?: VocabularyCreateNestedOneWithoutCharacteristic_profiles_modelInput
+    lignes?: CharacteristicProfileLineCreateNestedManyWithoutProfilInput
+  }
+
+  export type CharacteristicProfileUncheckedCreateWithoutMarqueInput = {
+    id?: string
+    tenant_id: string
+    type_article_id: string
+    modele_id?: string | null
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutProfilInput
+  }
+
+  export type CharacteristicProfileCreateOrConnectWithoutMarqueInput = {
+    where: CharacteristicProfileWhereUniqueInput
+    create: XOR<CharacteristicProfileCreateWithoutMarqueInput, CharacteristicProfileUncheckedCreateWithoutMarqueInput>
+  }
+
+  export type CharacteristicProfileCreateManyMarqueInputEnvelope = {
+    data: CharacteristicProfileCreateManyMarqueInput | CharacteristicProfileCreateManyMarqueInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CharacteristicProfileCreateWithoutModeleInput = {
+    id?: string
+    tenant_id: string
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    type_article: VocabularyCreateNestedOneWithoutCharacteristic_profiles_typeInput
+    marque?: VocabularyCreateNestedOneWithoutCharacteristic_profiles_brandInput
+    lignes?: CharacteristicProfileLineCreateNestedManyWithoutProfilInput
+  }
+
+  export type CharacteristicProfileUncheckedCreateWithoutModeleInput = {
+    id?: string
+    tenant_id: string
+    type_article_id: string
+    marque_id?: string | null
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutProfilInput
+  }
+
+  export type CharacteristicProfileCreateOrConnectWithoutModeleInput = {
+    where: CharacteristicProfileWhereUniqueInput
+    create: XOR<CharacteristicProfileCreateWithoutModeleInput, CharacteristicProfileUncheckedCreateWithoutModeleInput>
+  }
+
+  export type CharacteristicProfileCreateManyModeleInputEnvelope = {
+    data: CharacteristicProfileCreateManyModeleInput | CharacteristicProfileCreateManyModeleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type CharacteristicProfileLineCreateWithoutType_caracteristiqueInput = {
+    id?: string
+    tenant_id: string
+    saisie_libre?: boolean
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+    profil: CharacteristicProfileCreateNestedOneWithoutLignesInput
+    type_vocabulaire?: VocabularyTypeCreateNestedOneWithoutCharacteristic_profile_linesInput
+  }
+
+  export type CharacteristicProfileLineUncheckedCreateWithoutType_caracteristiqueInput = {
+    id?: string
+    tenant_id: string
+    profil_id: string
+    saisie_libre?: boolean
+    type_vocabulaire_id?: string | null
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+  }
+
+  export type CharacteristicProfileLineCreateOrConnectWithoutType_caracteristiqueInput = {
+    where: CharacteristicProfileLineWhereUniqueInput
+    create: XOR<CharacteristicProfileLineCreateWithoutType_caracteristiqueInput, CharacteristicProfileLineUncheckedCreateWithoutType_caracteristiqueInput>
+  }
+
+  export type CharacteristicProfileLineCreateManyType_caracteristiqueInputEnvelope = {
+    data: CharacteristicProfileLineCreateManyType_caracteristiqueInput | CharacteristicProfileLineCreateManyType_caracteristiqueInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleCharacteristicCreateWithoutType_caracteristiqueInput = {
+    id?: string
+    tenant_id: string
+    valeur_texte?: string | null
+    article: ArticleServiceCreateNestedOneWithoutCaracteristiquesInput
+    valeur_vocabulaire?: VocabularyCreateNestedOneWithoutArticle_characteristics_valueInput
+  }
+
+  export type ArticleCharacteristicUncheckedCreateWithoutType_caracteristiqueInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    valeur_texte?: string | null
+    valeur_vocabulaire_id?: string | null
+  }
+
+  export type ArticleCharacteristicCreateOrConnectWithoutType_caracteristiqueInput = {
+    where: ArticleCharacteristicWhereUniqueInput
+    create: XOR<ArticleCharacteristicCreateWithoutType_caracteristiqueInput, ArticleCharacteristicUncheckedCreateWithoutType_caracteristiqueInput>
+  }
+
+  export type ArticleCharacteristicCreateManyType_caracteristiqueInputEnvelope = {
+    data: ArticleCharacteristicCreateManyType_caracteristiqueInput | ArticleCharacteristicCreateManyType_caracteristiqueInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type ArticleCharacteristicCreateWithoutValeur_vocabulaireInput = {
+    id?: string
+    tenant_id: string
+    valeur_texte?: string | null
+    article: ArticleServiceCreateNestedOneWithoutCaracteristiquesInput
+    type_caracteristique: VocabularyCreateNestedOneWithoutArticle_characteristics_typeInput
+  }
+
+  export type ArticleCharacteristicUncheckedCreateWithoutValeur_vocabulaireInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    type_caracteristique_id: string
+    valeur_texte?: string | null
+  }
+
+  export type ArticleCharacteristicCreateOrConnectWithoutValeur_vocabulaireInput = {
+    where: ArticleCharacteristicWhereUniqueInput
+    create: XOR<ArticleCharacteristicCreateWithoutValeur_vocabulaireInput, ArticleCharacteristicUncheckedCreateWithoutValeur_vocabulaireInput>
+  }
+
+  export type ArticleCharacteristicCreateManyValeur_vocabulaireInputEnvelope = {
+    data: ArticleCharacteristicCreateManyValeur_vocabulaireInput | ArticleCharacteristicCreateManyValeur_vocabulaireInput[]
     skipDuplicates?: boolean
   }
 
@@ -82097,6 +88338,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    characteristic_profile_lines?: CharacteristicProfileLineUpdateManyWithoutType_vocabulaireNestedInput
   }
 
   export type VocabularyTypeUncheckedUpdateWithoutVocabulariesInput = {
@@ -82112,6 +88354,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    characteristic_profile_lines?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_vocabulaireNestedInput
   }
 
   export type VocabularyHierarchyUpsertWithWhereUniqueWithoutParentInput = {
@@ -82257,6 +88500,8 @@ export namespace Prisma {
     tenant_id?: UuidFilter<"ArticleService"> | string
     code?: StringFilter<"ArticleService"> | string
     type_article_id?: UuidFilter<"ArticleService"> | string
+    marque_id?: UuidNullableFilter<"ArticleService"> | string | null
+    modele_id?: UuidNullableFilter<"ArticleService"> | string | null
     designation_fr?: StringFilter<"ArticleService"> | string
     designation_ar?: StringNullableFilter<"ArticleService"> | string | null
     famille_id?: UuidFilter<"ArticleService"> | string
@@ -82272,6 +88517,38 @@ export namespace Prisma {
     updated_at?: DateTimeFilter<"ArticleService"> | Date | string
     updated_by?: UuidFilter<"ArticleService"> | string
     version_lock?: IntFilter<"ArticleService"> | number
+  }
+
+  export type ArticleServiceUpsertWithWhereUniqueWithoutMarqueInput = {
+    where: ArticleServiceWhereUniqueInput
+    update: XOR<ArticleServiceUpdateWithoutMarqueInput, ArticleServiceUncheckedUpdateWithoutMarqueInput>
+    create: XOR<ArticleServiceCreateWithoutMarqueInput, ArticleServiceUncheckedCreateWithoutMarqueInput>
+  }
+
+  export type ArticleServiceUpdateWithWhereUniqueWithoutMarqueInput = {
+    where: ArticleServiceWhereUniqueInput
+    data: XOR<ArticleServiceUpdateWithoutMarqueInput, ArticleServiceUncheckedUpdateWithoutMarqueInput>
+  }
+
+  export type ArticleServiceUpdateManyWithWhereWithoutMarqueInput = {
+    where: ArticleServiceScalarWhereInput
+    data: XOR<ArticleServiceUpdateManyMutationInput, ArticleServiceUncheckedUpdateManyWithoutMarqueInput>
+  }
+
+  export type ArticleServiceUpsertWithWhereUniqueWithoutModeleInput = {
+    where: ArticleServiceWhereUniqueInput
+    update: XOR<ArticleServiceUpdateWithoutModeleInput, ArticleServiceUncheckedUpdateWithoutModeleInput>
+    create: XOR<ArticleServiceCreateWithoutModeleInput, ArticleServiceUncheckedCreateWithoutModeleInput>
+  }
+
+  export type ArticleServiceUpdateWithWhereUniqueWithoutModeleInput = {
+    where: ArticleServiceWhereUniqueInput
+    data: XOR<ArticleServiceUpdateWithoutModeleInput, ArticleServiceUncheckedUpdateWithoutModeleInput>
+  }
+
+  export type ArticleServiceUpdateManyWithWhereWithoutModeleInput = {
+    where: ArticleServiceScalarWhereInput
+    data: XOR<ArticleServiceUpdateManyMutationInput, ArticleServiceUncheckedUpdateManyWithoutModeleInput>
   }
 
   export type ArticleServiceUpsertWithWhereUniqueWithoutUniteInput = {
@@ -82306,6 +88583,132 @@ export namespace Prisma {
     data: XOR<ArticleServiceUpdateManyMutationInput, ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationInput>
   }
 
+  export type CharacteristicProfileUpsertWithWhereUniqueWithoutType_articleInput = {
+    where: CharacteristicProfileWhereUniqueInput
+    update: XOR<CharacteristicProfileUpdateWithoutType_articleInput, CharacteristicProfileUncheckedUpdateWithoutType_articleInput>
+    create: XOR<CharacteristicProfileCreateWithoutType_articleInput, CharacteristicProfileUncheckedCreateWithoutType_articleInput>
+  }
+
+  export type CharacteristicProfileUpdateWithWhereUniqueWithoutType_articleInput = {
+    where: CharacteristicProfileWhereUniqueInput
+    data: XOR<CharacteristicProfileUpdateWithoutType_articleInput, CharacteristicProfileUncheckedUpdateWithoutType_articleInput>
+  }
+
+  export type CharacteristicProfileUpdateManyWithWhereWithoutType_articleInput = {
+    where: CharacteristicProfileScalarWhereInput
+    data: XOR<CharacteristicProfileUpdateManyMutationInput, CharacteristicProfileUncheckedUpdateManyWithoutType_articleInput>
+  }
+
+  export type CharacteristicProfileScalarWhereInput = {
+    AND?: CharacteristicProfileScalarWhereInput | CharacteristicProfileScalarWhereInput[]
+    OR?: CharacteristicProfileScalarWhereInput[]
+    NOT?: CharacteristicProfileScalarWhereInput | CharacteristicProfileScalarWhereInput[]
+    id?: UuidFilter<"CharacteristicProfile"> | string
+    tenant_id?: UuidFilter<"CharacteristicProfile"> | string
+    type_article_id?: UuidFilter<"CharacteristicProfile"> | string
+    marque_id?: UuidNullableFilter<"CharacteristicProfile"> | string | null
+    modele_id?: UuidNullableFilter<"CharacteristicProfile"> | string | null
+    heriter_parent?: BoolFilter<"CharacteristicProfile"> | boolean
+    statut?: EnumActiveStatusFilter<"CharacteristicProfile"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"CharacteristicProfile"> | Date | string
+    created_by?: UuidFilter<"CharacteristicProfile"> | string
+    updated_at?: DateTimeFilter<"CharacteristicProfile"> | Date | string
+    updated_by?: UuidFilter<"CharacteristicProfile"> | string
+    version_lock?: IntFilter<"CharacteristicProfile"> | number
+  }
+
+  export type CharacteristicProfileUpsertWithWhereUniqueWithoutMarqueInput = {
+    where: CharacteristicProfileWhereUniqueInput
+    update: XOR<CharacteristicProfileUpdateWithoutMarqueInput, CharacteristicProfileUncheckedUpdateWithoutMarqueInput>
+    create: XOR<CharacteristicProfileCreateWithoutMarqueInput, CharacteristicProfileUncheckedCreateWithoutMarqueInput>
+  }
+
+  export type CharacteristicProfileUpdateWithWhereUniqueWithoutMarqueInput = {
+    where: CharacteristicProfileWhereUniqueInput
+    data: XOR<CharacteristicProfileUpdateWithoutMarqueInput, CharacteristicProfileUncheckedUpdateWithoutMarqueInput>
+  }
+
+  export type CharacteristicProfileUpdateManyWithWhereWithoutMarqueInput = {
+    where: CharacteristicProfileScalarWhereInput
+    data: XOR<CharacteristicProfileUpdateManyMutationInput, CharacteristicProfileUncheckedUpdateManyWithoutMarqueInput>
+  }
+
+  export type CharacteristicProfileUpsertWithWhereUniqueWithoutModeleInput = {
+    where: CharacteristicProfileWhereUniqueInput
+    update: XOR<CharacteristicProfileUpdateWithoutModeleInput, CharacteristicProfileUncheckedUpdateWithoutModeleInput>
+    create: XOR<CharacteristicProfileCreateWithoutModeleInput, CharacteristicProfileUncheckedCreateWithoutModeleInput>
+  }
+
+  export type CharacteristicProfileUpdateWithWhereUniqueWithoutModeleInput = {
+    where: CharacteristicProfileWhereUniqueInput
+    data: XOR<CharacteristicProfileUpdateWithoutModeleInput, CharacteristicProfileUncheckedUpdateWithoutModeleInput>
+  }
+
+  export type CharacteristicProfileUpdateManyWithWhereWithoutModeleInput = {
+    where: CharacteristicProfileScalarWhereInput
+    data: XOR<CharacteristicProfileUpdateManyMutationInput, CharacteristicProfileUncheckedUpdateManyWithoutModeleInput>
+  }
+
+  export type CharacteristicProfileLineUpsertWithWhereUniqueWithoutType_caracteristiqueInput = {
+    where: CharacteristicProfileLineWhereUniqueInput
+    update: XOR<CharacteristicProfileLineUpdateWithoutType_caracteristiqueInput, CharacteristicProfileLineUncheckedUpdateWithoutType_caracteristiqueInput>
+    create: XOR<CharacteristicProfileLineCreateWithoutType_caracteristiqueInput, CharacteristicProfileLineUncheckedCreateWithoutType_caracteristiqueInput>
+  }
+
+  export type CharacteristicProfileLineUpdateWithWhereUniqueWithoutType_caracteristiqueInput = {
+    where: CharacteristicProfileLineWhereUniqueInput
+    data: XOR<CharacteristicProfileLineUpdateWithoutType_caracteristiqueInput, CharacteristicProfileLineUncheckedUpdateWithoutType_caracteristiqueInput>
+  }
+
+  export type CharacteristicProfileLineUpdateManyWithWhereWithoutType_caracteristiqueInput = {
+    where: CharacteristicProfileLineScalarWhereInput
+    data: XOR<CharacteristicProfileLineUpdateManyMutationInput, CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueInput>
+  }
+
+  export type ArticleCharacteristicUpsertWithWhereUniqueWithoutType_caracteristiqueInput = {
+    where: ArticleCharacteristicWhereUniqueInput
+    update: XOR<ArticleCharacteristicUpdateWithoutType_caracteristiqueInput, ArticleCharacteristicUncheckedUpdateWithoutType_caracteristiqueInput>
+    create: XOR<ArticleCharacteristicCreateWithoutType_caracteristiqueInput, ArticleCharacteristicUncheckedCreateWithoutType_caracteristiqueInput>
+  }
+
+  export type ArticleCharacteristicUpdateWithWhereUniqueWithoutType_caracteristiqueInput = {
+    where: ArticleCharacteristicWhereUniqueInput
+    data: XOR<ArticleCharacteristicUpdateWithoutType_caracteristiqueInput, ArticleCharacteristicUncheckedUpdateWithoutType_caracteristiqueInput>
+  }
+
+  export type ArticleCharacteristicUpdateManyWithWhereWithoutType_caracteristiqueInput = {
+    where: ArticleCharacteristicScalarWhereInput
+    data: XOR<ArticleCharacteristicUpdateManyMutationInput, ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueInput>
+  }
+
+  export type ArticleCharacteristicScalarWhereInput = {
+    AND?: ArticleCharacteristicScalarWhereInput | ArticleCharacteristicScalarWhereInput[]
+    OR?: ArticleCharacteristicScalarWhereInput[]
+    NOT?: ArticleCharacteristicScalarWhereInput | ArticleCharacteristicScalarWhereInput[]
+    id?: UuidFilter<"ArticleCharacteristic"> | string
+    tenant_id?: UuidFilter<"ArticleCharacteristic"> | string
+    article_id?: UuidFilter<"ArticleCharacteristic"> | string
+    type_caracteristique_id?: UuidFilter<"ArticleCharacteristic"> | string
+    valeur_texte?: StringNullableFilter<"ArticleCharacteristic"> | string | null
+    valeur_vocabulaire_id?: UuidNullableFilter<"ArticleCharacteristic"> | string | null
+  }
+
+  export type ArticleCharacteristicUpsertWithWhereUniqueWithoutValeur_vocabulaireInput = {
+    where: ArticleCharacteristicWhereUniqueInput
+    update: XOR<ArticleCharacteristicUpdateWithoutValeur_vocabulaireInput, ArticleCharacteristicUncheckedUpdateWithoutValeur_vocabulaireInput>
+    create: XOR<ArticleCharacteristicCreateWithoutValeur_vocabulaireInput, ArticleCharacteristicUncheckedCreateWithoutValeur_vocabulaireInput>
+  }
+
+  export type ArticleCharacteristicUpdateWithWhereUniqueWithoutValeur_vocabulaireInput = {
+    where: ArticleCharacteristicWhereUniqueInput
+    data: XOR<ArticleCharacteristicUpdateWithoutValeur_vocabulaireInput, ArticleCharacteristicUncheckedUpdateWithoutValeur_vocabulaireInput>
+  }
+
+  export type ArticleCharacteristicUpdateManyWithWhereWithoutValeur_vocabulaireInput = {
+    where: ArticleCharacteristicScalarWhereInput
+    data: XOR<ArticleCharacteristicUpdateManyMutationInput, ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireInput>
+  }
+
   export type VocabularyCreateWithoutChild_linksInput = {
     id?: string
     tenant_id: string
@@ -82324,8 +88727,16 @@ export namespace Prisma {
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyUncheckedCreateWithoutChild_linksInput = {
@@ -82346,8 +88757,16 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyCreateOrConnectWithoutChild_linksInput = {
@@ -82373,8 +88792,16 @@ export namespace Prisma {
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyUncheckedCreateWithoutParent_linksInput = {
@@ -82395,8 +88822,16 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyCreateOrConnectWithoutParent_linksInput = {
@@ -82433,8 +88868,16 @@ export namespace Prisma {
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutChild_linksInput = {
@@ -82455,8 +88898,16 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUpsertWithoutParent_linksInput = {
@@ -82488,8 +88939,16 @@ export namespace Prisma {
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutParent_linksInput = {
@@ -82510,8 +88969,16 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyCreateWithoutSectorsInput = {
@@ -82532,8 +88999,16 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
     family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyUncheckedCreateWithoutSectorsInput = {
@@ -82554,8 +89029,16 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
     family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyCreateOrConnectWithoutSectorsInput = {
@@ -83153,8 +89636,16 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
     family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutSectorsInput = {
@@ -83175,8 +89666,16 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
     family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type SectorZoneUpsertWithoutChildrenInput = {
@@ -84364,8 +90863,16 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
     article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyUncheckedCreateWithoutFamily_naturesInput = {
@@ -84386,8 +90893,16 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
     article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyCreateOrConnectWithoutFamily_naturesInput = {
@@ -84509,8 +91024,11 @@ export namespace Prisma {
     version_lock?: number
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
@@ -84525,6 +91043,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     sous_famille_id: string
@@ -84539,6 +91059,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
@@ -84587,8 +91108,16 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
     article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutFamily_naturesInput = {
@@ -84609,8 +91138,16 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
     article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VatRateUpsertWithoutFamiliesInput = {
@@ -84875,8 +91412,11 @@ export namespace Prisma {
     version_lock?: number
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
@@ -84891,6 +91431,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -84905,6 +91447,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
@@ -85162,8 +91705,16 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyUncheckedCreateWithoutArticle_typesInput = {
@@ -85184,13 +91735,151 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
     article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyCreateOrConnectWithoutArticle_typesInput = {
     where: VocabularyWhereUniqueInput
     create: XOR<VocabularyCreateWithoutArticle_typesInput, VocabularyUncheckedCreateWithoutArticle_typesInput>
+  }
+
+  export type VocabularyCreateWithoutArticle_brandsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutArticle_brandsInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutArticle_brandsInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutArticle_brandsInput, VocabularyUncheckedCreateWithoutArticle_brandsInput>
+  }
+
+  export type VocabularyCreateWithoutArticle_modelsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutArticle_modelsInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutArticle_modelsInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutArticle_modelsInput, VocabularyUncheckedCreateWithoutArticle_modelsInput>
   }
 
   export type VocabularyCreateWithoutArticle_unitsInput = {
@@ -85212,7 +91901,15 @@ export namespace Prisma {
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
     article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyUncheckedCreateWithoutArticle_unitsInput = {
@@ -85234,7 +91931,15 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
     article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyCreateOrConnectWithoutArticle_unitsInput = {
@@ -85261,7 +91966,15 @@ export namespace Prisma {
     sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyUncheckedCreateWithoutArticle_index_entitiesInput = {
@@ -85283,12 +91996,46 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
     family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
     article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
     article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
   }
 
   export type VocabularyCreateOrConnectWithoutArticle_index_entitiesInput = {
     where: VocabularyWhereUniqueInput
     create: XOR<VocabularyCreateWithoutArticle_index_entitiesInput, VocabularyUncheckedCreateWithoutArticle_index_entitiesInput>
+  }
+
+  export type ArticleCharacteristicCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    valeur_texte?: string | null
+    type_caracteristique: VocabularyCreateNestedOneWithoutArticle_characteristics_typeInput
+    valeur_vocabulaire?: VocabularyCreateNestedOneWithoutArticle_characteristics_valueInput
+  }
+
+  export type ArticleCharacteristicUncheckedCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    type_caracteristique_id: string
+    valeur_texte?: string | null
+    valeur_vocabulaire_id?: string | null
+  }
+
+  export type ArticleCharacteristicCreateOrConnectWithoutArticleInput = {
+    where: ArticleCharacteristicWhereUniqueInput
+    create: XOR<ArticleCharacteristicCreateWithoutArticleInput, ArticleCharacteristicUncheckedCreateWithoutArticleInput>
+  }
+
+  export type ArticleCharacteristicCreateManyArticleInputEnvelope = {
+    data: ArticleCharacteristicCreateManyArticleInput | ArticleCharacteristicCreateManyArticleInput[]
+    skipDuplicates?: boolean
   }
 
   export type PricingCreateWithoutArticleInput = {
@@ -85892,8 +92639,16 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutArticle_typesInput = {
@@ -85914,8 +92669,158 @@ export namespace Prisma {
     parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUpsertWithoutArticle_brandsInput = {
+    update: XOR<VocabularyUpdateWithoutArticle_brandsInput, VocabularyUncheckedUpdateWithoutArticle_brandsInput>
+    create: XOR<VocabularyCreateWithoutArticle_brandsInput, VocabularyUncheckedCreateWithoutArticle_brandsInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutArticle_brandsInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutArticle_brandsInput, VocabularyUncheckedUpdateWithoutArticle_brandsInput>
+  }
+
+  export type VocabularyUpdateWithoutArticle_brandsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutArticle_brandsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUpsertWithoutArticle_modelsInput = {
+    update: XOR<VocabularyUpdateWithoutArticle_modelsInput, VocabularyUncheckedUpdateWithoutArticle_modelsInput>
+    create: XOR<VocabularyCreateWithoutArticle_modelsInput, VocabularyUncheckedCreateWithoutArticle_modelsInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutArticle_modelsInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutArticle_modelsInput, VocabularyUncheckedUpdateWithoutArticle_modelsInput>
+  }
+
+  export type VocabularyUpdateWithoutArticle_modelsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutArticle_modelsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUpsertWithoutArticle_unitsInput = {
@@ -85948,7 +92853,15 @@ export namespace Prisma {
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
     article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutArticle_unitsInput = {
@@ -85970,7 +92883,15 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
     article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUpsertWithoutArticle_index_entitiesInput = {
@@ -86003,7 +92924,15 @@ export namespace Prisma {
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutArticle_index_entitiesInput = {
@@ -86025,7 +92954,31 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type ArticleCharacteristicUpsertWithWhereUniqueWithoutArticleInput = {
+    where: ArticleCharacteristicWhereUniqueInput
+    update: XOR<ArticleCharacteristicUpdateWithoutArticleInput, ArticleCharacteristicUncheckedUpdateWithoutArticleInput>
+    create: XOR<ArticleCharacteristicCreateWithoutArticleInput, ArticleCharacteristicUncheckedCreateWithoutArticleInput>
+  }
+
+  export type ArticleCharacteristicUpdateWithWhereUniqueWithoutArticleInput = {
+    where: ArticleCharacteristicWhereUniqueInput
+    data: XOR<ArticleCharacteristicUpdateWithoutArticleInput, ArticleCharacteristicUncheckedUpdateWithoutArticleInput>
+  }
+
+  export type ArticleCharacteristicUpdateManyWithWhereWithoutArticleInput = {
+    where: ArticleCharacteristicScalarWhereInput
+    data: XOR<ArticleCharacteristicUpdateManyMutationInput, ArticleCharacteristicUncheckedUpdateManyWithoutArticleInput>
   }
 
   export type PricingUpsertWithWhereUniqueWithoutArticleInput = {
@@ -86154,6 +93107,1168 @@ export namespace Prisma {
     data: XOR<SalesCreditNoteLineUpdateManyMutationInput, SalesCreditNoteLineUncheckedUpdateManyWithoutArticleInput>
   }
 
+  export type VocabularyCreateWithoutCharacteristic_profiles_typeInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutCharacteristic_profiles_typeInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutCharacteristic_profiles_typeInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutCharacteristic_profiles_typeInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_typeInput>
+  }
+
+  export type VocabularyCreateWithoutCharacteristic_profiles_brandInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutCharacteristic_profiles_brandInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutCharacteristic_profiles_brandInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutCharacteristic_profiles_brandInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_brandInput>
+  }
+
+  export type VocabularyCreateWithoutCharacteristic_profiles_modelInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutCharacteristic_profiles_modelInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutCharacteristic_profiles_modelInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutCharacteristic_profiles_modelInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_modelInput>
+  }
+
+  export type CharacteristicProfileLineCreateWithoutProfilInput = {
+    id?: string
+    tenant_id: string
+    saisie_libre?: boolean
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+    type_caracteristique: VocabularyCreateNestedOneWithoutCharacteristic_profile_lines_typeInput
+    type_vocabulaire?: VocabularyTypeCreateNestedOneWithoutCharacteristic_profile_linesInput
+  }
+
+  export type CharacteristicProfileLineUncheckedCreateWithoutProfilInput = {
+    id?: string
+    tenant_id: string
+    type_caracteristique_id: string
+    saisie_libre?: boolean
+    type_vocabulaire_id?: string | null
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+  }
+
+  export type CharacteristicProfileLineCreateOrConnectWithoutProfilInput = {
+    where: CharacteristicProfileLineWhereUniqueInput
+    create: XOR<CharacteristicProfileLineCreateWithoutProfilInput, CharacteristicProfileLineUncheckedCreateWithoutProfilInput>
+  }
+
+  export type CharacteristicProfileLineCreateManyProfilInputEnvelope = {
+    data: CharacteristicProfileLineCreateManyProfilInput | CharacteristicProfileLineCreateManyProfilInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type VocabularyUpsertWithoutCharacteristic_profiles_typeInput = {
+    update: XOR<VocabularyUpdateWithoutCharacteristic_profiles_typeInput, VocabularyUncheckedUpdateWithoutCharacteristic_profiles_typeInput>
+    create: XOR<VocabularyCreateWithoutCharacteristic_profiles_typeInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_typeInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutCharacteristic_profiles_typeInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutCharacteristic_profiles_typeInput, VocabularyUncheckedUpdateWithoutCharacteristic_profiles_typeInput>
+  }
+
+  export type VocabularyUpdateWithoutCharacteristic_profiles_typeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutCharacteristic_profiles_typeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUpsertWithoutCharacteristic_profiles_brandInput = {
+    update: XOR<VocabularyUpdateWithoutCharacteristic_profiles_brandInput, VocabularyUncheckedUpdateWithoutCharacteristic_profiles_brandInput>
+    create: XOR<VocabularyCreateWithoutCharacteristic_profiles_brandInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_brandInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutCharacteristic_profiles_brandInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutCharacteristic_profiles_brandInput, VocabularyUncheckedUpdateWithoutCharacteristic_profiles_brandInput>
+  }
+
+  export type VocabularyUpdateWithoutCharacteristic_profiles_brandInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutCharacteristic_profiles_brandInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUpsertWithoutCharacteristic_profiles_modelInput = {
+    update: XOR<VocabularyUpdateWithoutCharacteristic_profiles_modelInput, VocabularyUncheckedUpdateWithoutCharacteristic_profiles_modelInput>
+    create: XOR<VocabularyCreateWithoutCharacteristic_profiles_modelInput, VocabularyUncheckedCreateWithoutCharacteristic_profiles_modelInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutCharacteristic_profiles_modelInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutCharacteristic_profiles_modelInput, VocabularyUncheckedUpdateWithoutCharacteristic_profiles_modelInput>
+  }
+
+  export type VocabularyUpdateWithoutCharacteristic_profiles_modelInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutCharacteristic_profiles_modelInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type CharacteristicProfileLineUpsertWithWhereUniqueWithoutProfilInput = {
+    where: CharacteristicProfileLineWhereUniqueInput
+    update: XOR<CharacteristicProfileLineUpdateWithoutProfilInput, CharacteristicProfileLineUncheckedUpdateWithoutProfilInput>
+    create: XOR<CharacteristicProfileLineCreateWithoutProfilInput, CharacteristicProfileLineUncheckedCreateWithoutProfilInput>
+  }
+
+  export type CharacteristicProfileLineUpdateWithWhereUniqueWithoutProfilInput = {
+    where: CharacteristicProfileLineWhereUniqueInput
+    data: XOR<CharacteristicProfileLineUpdateWithoutProfilInput, CharacteristicProfileLineUncheckedUpdateWithoutProfilInput>
+  }
+
+  export type CharacteristicProfileLineUpdateManyWithWhereWithoutProfilInput = {
+    where: CharacteristicProfileLineScalarWhereInput
+    data: XOR<CharacteristicProfileLineUpdateManyMutationInput, CharacteristicProfileLineUncheckedUpdateManyWithoutProfilInput>
+  }
+
+  export type CharacteristicProfileCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    type_article: VocabularyCreateNestedOneWithoutCharacteristic_profiles_typeInput
+    marque?: VocabularyCreateNestedOneWithoutCharacteristic_profiles_brandInput
+    modele?: VocabularyCreateNestedOneWithoutCharacteristic_profiles_modelInput
+  }
+
+  export type CharacteristicProfileUncheckedCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type CharacteristicProfileCreateOrConnectWithoutLignesInput = {
+    where: CharacteristicProfileWhereUniqueInput
+    create: XOR<CharacteristicProfileCreateWithoutLignesInput, CharacteristicProfileUncheckedCreateWithoutLignesInput>
+  }
+
+  export type VocabularyCreateWithoutCharacteristic_profile_lines_typeInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutCharacteristic_profile_lines_typeInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutCharacteristic_profile_lines_typeInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutCharacteristic_profile_lines_typeInput, VocabularyUncheckedCreateWithoutCharacteristic_profile_lines_typeInput>
+  }
+
+  export type VocabularyTypeCreateWithoutCharacteristic_profile_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    is_hierarchical?: boolean
+    is_system?: boolean
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabularies?: VocabularyCreateNestedManyWithoutVocabulary_typeInput
+  }
+
+  export type VocabularyTypeUncheckedCreateWithoutCharacteristic_profile_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    is_hierarchical?: boolean
+    is_system?: boolean
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabularies?: VocabularyUncheckedCreateNestedManyWithoutVocabulary_typeInput
+  }
+
+  export type VocabularyTypeCreateOrConnectWithoutCharacteristic_profile_linesInput = {
+    where: VocabularyTypeWhereUniqueInput
+    create: XOR<VocabularyTypeCreateWithoutCharacteristic_profile_linesInput, VocabularyTypeUncheckedCreateWithoutCharacteristic_profile_linesInput>
+  }
+
+  export type CharacteristicProfileUpsertWithoutLignesInput = {
+    update: XOR<CharacteristicProfileUpdateWithoutLignesInput, CharacteristicProfileUncheckedUpdateWithoutLignesInput>
+    create: XOR<CharacteristicProfileCreateWithoutLignesInput, CharacteristicProfileUncheckedCreateWithoutLignesInput>
+    where?: CharacteristicProfileWhereInput
+  }
+
+  export type CharacteristicProfileUpdateToOneWithWhereWithoutLignesInput = {
+    where?: CharacteristicProfileWhereInput
+    data: XOR<CharacteristicProfileUpdateWithoutLignesInput, CharacteristicProfileUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type CharacteristicProfileUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    type_article?: VocabularyUpdateOneRequiredWithoutCharacteristic_profiles_typeNestedInput
+    marque?: VocabularyUpdateOneWithoutCharacteristic_profiles_brandNestedInput
+    modele?: VocabularyUpdateOneWithoutCharacteristic_profiles_modelNestedInput
+  }
+
+  export type CharacteristicProfileUncheckedUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type VocabularyUpsertWithoutCharacteristic_profile_lines_typeInput = {
+    update: XOR<VocabularyUpdateWithoutCharacteristic_profile_lines_typeInput, VocabularyUncheckedUpdateWithoutCharacteristic_profile_lines_typeInput>
+    create: XOR<VocabularyCreateWithoutCharacteristic_profile_lines_typeInput, VocabularyUncheckedCreateWithoutCharacteristic_profile_lines_typeInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutCharacteristic_profile_lines_typeInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutCharacteristic_profile_lines_typeInput, VocabularyUncheckedUpdateWithoutCharacteristic_profile_lines_typeInput>
+  }
+
+  export type VocabularyUpdateWithoutCharacteristic_profile_lines_typeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutCharacteristic_profile_lines_typeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyTypeUpsertWithoutCharacteristic_profile_linesInput = {
+    update: XOR<VocabularyTypeUpdateWithoutCharacteristic_profile_linesInput, VocabularyTypeUncheckedUpdateWithoutCharacteristic_profile_linesInput>
+    create: XOR<VocabularyTypeCreateWithoutCharacteristic_profile_linesInput, VocabularyTypeUncheckedCreateWithoutCharacteristic_profile_linesInput>
+    where?: VocabularyTypeWhereInput
+  }
+
+  export type VocabularyTypeUpdateToOneWithWhereWithoutCharacteristic_profile_linesInput = {
+    where?: VocabularyTypeWhereInput
+    data: XOR<VocabularyTypeUpdateWithoutCharacteristic_profile_linesInput, VocabularyTypeUncheckedUpdateWithoutCharacteristic_profile_linesInput>
+  }
+
+  export type VocabularyTypeUpdateWithoutCharacteristic_profile_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    is_hierarchical?: BoolFieldUpdateOperationsInput | boolean
+    is_system?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabularies?: VocabularyUpdateManyWithoutVocabulary_typeNestedInput
+  }
+
+  export type VocabularyTypeUncheckedUpdateWithoutCharacteristic_profile_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    is_hierarchical?: BoolFieldUpdateOperationsInput | boolean
+    is_system?: BoolFieldUpdateOperationsInput | boolean
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabularies?: VocabularyUncheckedUpdateManyWithoutVocabulary_typeNestedInput
+  }
+
+  export type ArticleServiceCreateWithoutCaracteristiquesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutCaracteristiquesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutCaracteristiquesInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutCaracteristiquesInput, ArticleServiceUncheckedCreateWithoutCaracteristiquesInput>
+  }
+
+  export type VocabularyCreateWithoutArticle_characteristics_typeInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutArticle_characteristics_typeInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedCreateNestedManyWithoutValeur_vocabulaireInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutArticle_characteristics_typeInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutArticle_characteristics_typeInput, VocabularyUncheckedCreateWithoutArticle_characteristics_typeInput>
+  }
+
+  export type VocabularyCreateWithoutArticle_characteristics_valueInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    vocabulary_type: VocabularyTypeCreateNestedOneWithoutVocabulariesInput
+    child_links?: VocabularyHierarchyCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicCreateNestedManyWithoutType_caracteristiqueInput
+  }
+
+  export type VocabularyUncheckedCreateWithoutArticle_characteristics_valueInput = {
+    id?: string
+    tenant_id: string
+    type_vocabulaire_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    ordre_affichage?: number
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    child_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutParentInput
+    parent_links?: VocabularyHierarchyUncheckedCreateNestedManyWithoutChildInput
+    sectors?: SectorZoneUncheckedCreateNestedManyWithoutType_entiteInput
+    family_natures?: ArticleFamilyUncheckedCreateNestedManyWithoutNatureInput
+    article_types?: ArticleServiceUncheckedCreateNestedManyWithoutType_articleInput
+    article_brands?: ArticleServiceUncheckedCreateNestedManyWithoutMarqueInput
+    article_models?: ArticleServiceUncheckedCreateNestedManyWithoutModeleInput
+    article_units?: ArticleServiceUncheckedCreateNestedManyWithoutUniteInput
+    article_index_entities?: ArticleServiceUncheckedCreateNestedManyWithoutType_entite_indexationInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedCreateNestedManyWithoutType_articleInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedCreateNestedManyWithoutMarqueInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedCreateNestedManyWithoutModeleInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedCreateNestedManyWithoutType_caracteristiqueInput
+  }
+
+  export type VocabularyCreateOrConnectWithoutArticle_characteristics_valueInput = {
+    where: VocabularyWhereUniqueInput
+    create: XOR<VocabularyCreateWithoutArticle_characteristics_valueInput, VocabularyUncheckedCreateWithoutArticle_characteristics_valueInput>
+  }
+
+  export type ArticleServiceUpsertWithoutCaracteristiquesInput = {
+    update: XOR<ArticleServiceUpdateWithoutCaracteristiquesInput, ArticleServiceUncheckedUpdateWithoutCaracteristiquesInput>
+    create: XOR<ArticleServiceCreateWithoutCaracteristiquesInput, ArticleServiceUncheckedCreateWithoutCaracteristiquesInput>
+    where?: ArticleServiceWhereInput
+  }
+
+  export type ArticleServiceUpdateToOneWithWhereWithoutCaracteristiquesInput = {
+    where?: ArticleServiceWhereInput
+    data: XOR<ArticleServiceUpdateWithoutCaracteristiquesInput, ArticleServiceUncheckedUpdateWithoutCaracteristiquesInput>
+  }
+
+  export type ArticleServiceUpdateWithoutCaracteristiquesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutCaracteristiquesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type VocabularyUpsertWithoutArticle_characteristics_typeInput = {
+    update: XOR<VocabularyUpdateWithoutArticle_characteristics_typeInput, VocabularyUncheckedUpdateWithoutArticle_characteristics_typeInput>
+    create: XOR<VocabularyCreateWithoutArticle_characteristics_typeInput, VocabularyUncheckedCreateWithoutArticle_characteristics_typeInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutArticle_characteristics_typeInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutArticle_characteristics_typeInput, VocabularyUncheckedUpdateWithoutArticle_characteristics_typeInput>
+  }
+
+  export type VocabularyUpdateWithoutArticle_characteristics_typeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutArticle_characteristics_typeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
+  }
+
+  export type VocabularyUpsertWithoutArticle_characteristics_valueInput = {
+    update: XOR<VocabularyUpdateWithoutArticle_characteristics_valueInput, VocabularyUncheckedUpdateWithoutArticle_characteristics_valueInput>
+    create: XOR<VocabularyCreateWithoutArticle_characteristics_valueInput, VocabularyUncheckedCreateWithoutArticle_characteristics_valueInput>
+    where?: VocabularyWhereInput
+  }
+
+  export type VocabularyUpdateToOneWithWhereWithoutArticle_characteristics_valueInput = {
+    where?: VocabularyWhereInput
+    data: XOR<VocabularyUpdateWithoutArticle_characteristics_valueInput, VocabularyUncheckedUpdateWithoutArticle_characteristics_valueInput>
+  }
+
+  export type VocabularyUpdateWithoutArticle_characteristics_valueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    vocabulary_type?: VocabularyTypeUpdateOneRequiredWithoutVocabulariesNestedInput
+    child_links?: VocabularyHierarchyUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+  }
+
+  export type VocabularyUncheckedUpdateWithoutArticle_characteristics_valueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_vocabulaire_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    child_links?: VocabularyHierarchyUncheckedUpdateManyWithoutParentNestedInput
+    parent_links?: VocabularyHierarchyUncheckedUpdateManyWithoutChildNestedInput
+    sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
+    family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
+    article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
+    article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
+    article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+  }
+
   export type ArticleServiceCreateWithoutPricingsInput = {
     id?: string
     tenant_id: string
@@ -86172,8 +94287,11 @@ export namespace Prisma {
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
     order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
@@ -86187,6 +94305,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -86202,6 +94322,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
     order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
@@ -86384,8 +94505,11 @@ export namespace Prisma {
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
     order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
@@ -86399,6 +94523,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -86414,6 +94540,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
     order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -89855,8 +97982,11 @@ export namespace Prisma {
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
     order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
@@ -89870,6 +98000,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -89885,6 +98017,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
     order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
@@ -89980,8 +98113,11 @@ export namespace Prisma {
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
     order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
@@ -89995,6 +98131,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -90010,6 +98148,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
     order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -91573,8 +99712,11 @@ export namespace Prisma {
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
@@ -91588,6 +99730,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -91603,6 +99747,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
@@ -91967,8 +100112,11 @@ export namespace Prisma {
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
@@ -91982,6 +100130,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -91997,6 +100147,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -93438,8 +101589,11 @@ export namespace Prisma {
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
@@ -93453,6 +101607,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -93468,6 +101624,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
@@ -93905,8 +102062,11 @@ export namespace Prisma {
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
@@ -93920,6 +102080,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -93935,6 +102097,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -95719,8 +103882,11 @@ export namespace Prisma {
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
@@ -95734,6 +103900,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -95749,6 +103917,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
@@ -96292,8 +104461,11 @@ export namespace Prisma {
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
@@ -96307,6 +104479,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -96322,6 +104496,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -97432,8 +105607,11 @@ export namespace Prisma {
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
@@ -97447,6 +105625,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -97462,6 +105642,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
@@ -97864,8 +106045,11 @@ export namespace Prisma {
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
@@ -97879,6 +106063,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -97894,6 +106080,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -99201,8 +107388,11 @@ export namespace Prisma {
     famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
     sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
     type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
     unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
     type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
     pricings?: PricingCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
@@ -99216,6 +107406,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -99231,6 +107423,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
     pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
     price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
     quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
@@ -99586,8 +107779,11 @@ export namespace Prisma {
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
@@ -99601,6 +107797,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -99616,6 +107814,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -101870,6 +110069,18 @@ export namespace Prisma {
     version_lock?: number
   }
 
+  export type CharacteristicProfileLineCreateManyType_vocabulaireInput = {
+    id?: string
+    tenant_id: string
+    profil_id: string
+    type_caracteristique_id: string
+    saisie_libre?: boolean
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+  }
+
   export type VocabularyUpdateWithoutVocabulary_typeInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
@@ -101888,8 +110099,16 @@ export namespace Prisma {
     sectors?: SectorZoneUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUncheckedUpdateWithoutVocabulary_typeInput = {
@@ -101910,8 +110129,16 @@ export namespace Prisma {
     sectors?: SectorZoneUncheckedUpdateManyWithoutType_entiteNestedInput
     family_natures?: ArticleFamilyUncheckedUpdateManyWithoutNatureNestedInput
     article_types?: ArticleServiceUncheckedUpdateManyWithoutType_articleNestedInput
+    article_brands?: ArticleServiceUncheckedUpdateManyWithoutMarqueNestedInput
+    article_models?: ArticleServiceUncheckedUpdateManyWithoutModeleNestedInput
     article_units?: ArticleServiceUncheckedUpdateManyWithoutUniteNestedInput
     article_index_entities?: ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationNestedInput
+    characteristic_profiles_type?: CharacteristicProfileUncheckedUpdateManyWithoutType_articleNestedInput
+    characteristic_profiles_brand?: CharacteristicProfileUncheckedUpdateManyWithoutMarqueNestedInput
+    characteristic_profiles_model?: CharacteristicProfileUncheckedUpdateManyWithoutModeleNestedInput
+    characteristic_profile_lines_type?: CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_type?: ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueNestedInput
+    article_characteristics_value?: ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireNestedInput
   }
 
   export type VocabularyUncheckedUpdateManyWithoutVocabulary_typeInput = {
@@ -101927,6 +110154,42 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CharacteristicProfileLineUpdateWithoutType_vocabulaireInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
+    profil?: CharacteristicProfileUpdateOneRequiredWithoutLignesNestedInput
+    type_caracteristique?: VocabularyUpdateOneRequiredWithoutCharacteristic_profile_lines_typeNestedInput
+  }
+
+  export type CharacteristicProfileLineUncheckedUpdateWithoutType_vocabulaireInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    profil_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type CharacteristicProfileLineUncheckedUpdateManyWithoutType_vocabulaireInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    profil_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type VocabularyHierarchyCreateManyParentInput = {
@@ -101984,6 +110247,54 @@ export namespace Prisma {
     id?: string
     tenant_id: string
     code: string
+    marque_id?: string | null
+    modele_id?: string | null
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateManyMarqueInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    modele_id?: string | null
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type ArticleServiceCreateManyModeleInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    marque_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -102006,6 +110317,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -102027,6 +110340,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -102041,6 +110356,76 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+  }
+
+  export type CharacteristicProfileCreateManyType_articleInput = {
+    id?: string
+    tenant_id: string
+    marque_id?: string | null
+    modele_id?: string | null
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type CharacteristicProfileCreateManyMarqueInput = {
+    id?: string
+    tenant_id: string
+    type_article_id: string
+    modele_id?: string | null
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type CharacteristicProfileCreateManyModeleInput = {
+    id?: string
+    tenant_id: string
+    type_article_id: string
+    marque_id?: string | null
+    heriter_parent?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type CharacteristicProfileLineCreateManyType_caracteristiqueInput = {
+    id?: string
+    tenant_id: string
+    profil_id: string
+    saisie_libre?: boolean
+    type_vocabulaire_id?: string | null
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+  }
+
+  export type ArticleCharacteristicCreateManyType_caracteristiqueInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    valeur_texte?: string | null
+    valeur_vocabulaire_id?: string | null
+  }
+
+  export type ArticleCharacteristicCreateManyValeur_vocabulaireInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    type_caracteristique_id: string
+    valeur_texte?: string | null
   }
 
   export type VocabularyHierarchyUpdateWithoutParentInput = {
@@ -102229,8 +110614,11 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
@@ -102244,6 +110632,8 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -102259,6 +110649,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -102272,6 +110663,178 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUpdateWithoutMarqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutMarqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutMarqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUpdateWithoutModeleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutModeleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateManyWithoutModeleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -102307,7 +110870,10 @@ export namespace Prisma {
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
@@ -102322,6 +110888,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -102336,6 +110904,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -102350,6 +110919,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -102384,7 +110955,10 @@ export namespace Prisma {
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
@@ -102399,6 +110973,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -102413,6 +110989,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -102427,6 +111004,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -102441,6 +111020,222 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CharacteristicProfileUpdateWithoutType_articleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    marque?: VocabularyUpdateOneWithoutCharacteristic_profiles_brandNestedInput
+    modele?: VocabularyUpdateOneWithoutCharacteristic_profiles_modelNestedInput
+    lignes?: CharacteristicProfileLineUpdateManyWithoutProfilNestedInput
+  }
+
+  export type CharacteristicProfileUncheckedUpdateWithoutType_articleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: CharacteristicProfileLineUncheckedUpdateManyWithoutProfilNestedInput
+  }
+
+  export type CharacteristicProfileUncheckedUpdateManyWithoutType_articleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CharacteristicProfileUpdateWithoutMarqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    type_article?: VocabularyUpdateOneRequiredWithoutCharacteristic_profiles_typeNestedInput
+    modele?: VocabularyUpdateOneWithoutCharacteristic_profiles_modelNestedInput
+    lignes?: CharacteristicProfileLineUpdateManyWithoutProfilNestedInput
+  }
+
+  export type CharacteristicProfileUncheckedUpdateWithoutMarqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: CharacteristicProfileLineUncheckedUpdateManyWithoutProfilNestedInput
+  }
+
+  export type CharacteristicProfileUncheckedUpdateManyWithoutMarqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CharacteristicProfileUpdateWithoutModeleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    type_article?: VocabularyUpdateOneRequiredWithoutCharacteristic_profiles_typeNestedInput
+    marque?: VocabularyUpdateOneWithoutCharacteristic_profiles_brandNestedInput
+    lignes?: CharacteristicProfileLineUpdateManyWithoutProfilNestedInput
+  }
+
+  export type CharacteristicProfileUncheckedUpdateWithoutModeleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: CharacteristicProfileLineUncheckedUpdateManyWithoutProfilNestedInput
+  }
+
+  export type CharacteristicProfileUncheckedUpdateManyWithoutModeleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    heriter_parent?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type CharacteristicProfileLineUpdateWithoutType_caracteristiqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
+    profil?: CharacteristicProfileUpdateOneRequiredWithoutLignesNestedInput
+    type_vocabulaire?: VocabularyTypeUpdateOneWithoutCharacteristic_profile_linesNestedInput
+  }
+
+  export type CharacteristicProfileLineUncheckedUpdateWithoutType_caracteristiqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    profil_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    type_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type CharacteristicProfileLineUncheckedUpdateManyWithoutType_caracteristiqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    profil_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    type_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type ArticleCharacteristicUpdateWithoutType_caracteristiqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+    article?: ArticleServiceUpdateOneRequiredWithoutCaracteristiquesNestedInput
+    valeur_vocabulaire?: VocabularyUpdateOneWithoutArticle_characteristics_valueNestedInput
+  }
+
+  export type ArticleCharacteristicUncheckedUpdateWithoutType_caracteristiqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+    valeur_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ArticleCharacteristicUncheckedUpdateManyWithoutType_caracteristiqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+    valeur_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ArticleCharacteristicUpdateWithoutValeur_vocabulaireInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+    article?: ArticleServiceUpdateOneRequiredWithoutCaracteristiquesNestedInput
+    type_caracteristique?: VocabularyUpdateOneRequiredWithoutArticle_characteristics_typeNestedInput
+  }
+
+  export type ArticleCharacteristicUncheckedUpdateWithoutValeur_vocabulaireInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ArticleCharacteristicUncheckedUpdateManyWithoutValeur_vocabulaireInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type SectorZoneCreateManyParentInput = {
@@ -104136,6 +112931,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     sous_famille_id: string
@@ -104227,8 +113024,11 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
@@ -104243,6 +113043,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     sous_famille_id?: StringFieldUpdateOperationsInput | string
@@ -104257,6 +113059,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -104271,6 +113074,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     sous_famille_id?: StringFieldUpdateOperationsInput | string
@@ -104310,6 +113115,8 @@ export namespace Prisma {
     tenant_id: string
     code: string
     type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
     designation_fr: string
     designation_ar?: string | null
     famille_id: string
@@ -104401,8 +113208,11 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
     type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
     unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
     type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
     pricings?: PricingUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
@@ -104417,6 +113227,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -104431,6 +113243,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
     pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
     price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
     quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
@@ -104445,6 +113258,8 @@ export namespace Prisma {
     tenant_id?: StringFieldUpdateOperationsInput | string
     code?: StringFieldUpdateOperationsInput | string
     type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
     designation_fr?: StringFieldUpdateOperationsInput | string
     designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
     famille_id?: StringFieldUpdateOperationsInput | string
@@ -104459,6 +113274,14 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleCharacteristicCreateManyArticleInput = {
+    id?: string
+    tenant_id: string
+    type_caracteristique_id: string
+    valeur_texte?: string | null
+    valeur_vocabulaire_id?: string | null
   }
 
   export type PricingCreateManyArticleInput = {
@@ -104653,6 +113476,30 @@ export namespace Prisma {
     base_tva: Decimal | DecimalJsLike | number | string
     montant_tva: Decimal | DecimalJsLike | number | string
     montant_ttc: Decimal | DecimalJsLike | number | string
+  }
+
+  export type ArticleCharacteristicUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+    type_caracteristique?: VocabularyUpdateOneRequiredWithoutArticle_characteristics_typeNestedInput
+    valeur_vocabulaire?: VocabularyUpdateOneWithoutArticle_characteristics_valueNestedInput
+  }
+
+  export type ArticleCharacteristicUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+    valeur_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type ArticleCharacteristicUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    valeur_texte?: NullableStringFieldUpdateOperationsInput | string | null
+    valeur_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type PricingUpdateWithoutArticleInput = {
@@ -105249,6 +114096,54 @@ export namespace Prisma {
     base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type CharacteristicProfileLineCreateManyProfilInput = {
+    id?: string
+    tenant_id: string
+    type_caracteristique_id: string
+    saisie_libre?: boolean
+    type_vocabulaire_id?: string | null
+    obligatoire?: boolean
+    ordre_affichage?: number
+    unite_affichage?: string | null
+    inclure_designation_pdf?: boolean
+  }
+
+  export type CharacteristicProfileLineUpdateWithoutProfilInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
+    type_caracteristique?: VocabularyUpdateOneRequiredWithoutCharacteristic_profile_lines_typeNestedInput
+    type_vocabulaire?: VocabularyTypeUpdateOneWithoutCharacteristic_profile_linesNestedInput
+  }
+
+  export type CharacteristicProfileLineUncheckedUpdateWithoutProfilInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    type_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
+  }
+
+  export type CharacteristicProfileLineUncheckedUpdateManyWithoutProfilInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_caracteristique_id?: StringFieldUpdateOperationsInput | string
+    saisie_libre?: BoolFieldUpdateOperationsInput | boolean
+    type_vocabulaire_id?: NullableStringFieldUpdateOperationsInput | string | null
+    obligatoire?: BoolFieldUpdateOperationsInput | boolean
+    ordre_affichage?: IntFieldUpdateOperationsInput | number
+    unite_affichage?: NullableStringFieldUpdateOperationsInput | string | null
+    inclure_designation_pdf?: BoolFieldUpdateOperationsInput | boolean
   }
 
   export type PricingPeriodCreateManyTarificationInput = {

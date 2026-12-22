@@ -4,6 +4,7 @@ import type {
   AssociateVocabularyChildrenBody,
   CreateVocabularyBody,
   ListVocabulariesQuery,
+  ListVocabularyChildrenQuery,
   UpdateVocabularyBody,
   UpdateVocabularyStatusBody,
   VocabularyChildParams,
@@ -37,7 +38,8 @@ export class VocabulariesController {
   listChildren = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {
     const ctx = extractTenantContext(request);
     const params = request.params as VocabularyIdParams;
-    const data = await this.service.listChildren(ctx, params.id);
+    const query = (request.query ?? {}) as ListVocabularyChildrenQuery;
+    const data = await this.service.listChildren(ctx, params.id, query);
     return reply.status(200).send({ data });
   };
 

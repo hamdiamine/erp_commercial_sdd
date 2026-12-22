@@ -292,6 +292,21 @@
       "tvaDefautPlaceholder": "Sélectionner une TVA (ref_tva)...",
       "naturePlaceholder": "Sélectionner une nature (NATURE_FAMILLE)...",
       "typeArticlePlaceholder": "Sélectionner un type (TYPE_ARTICLE)...",
+      "marque": "Marque",
+      "marquePlaceholder": "Aucune marque",
+      "modele": "Modèle",
+      "modelePlaceholder": "Aucun modèle",
+      "modeleDisabledHint": "Sélectionnez d'abord une marque.",
+      "characteristicsSectionTitle": "Caractéristiques techniques",
+      "characteristicsSectionSubtitle": "Champs dynamiques issus du profil de caractéristiques résolu.",
+      "characteristicsLoading": "Résolution du profil de caractéristiques...",
+      "characteristicsEmpty": "Aucun profil de caractéristiques actif n'est configuré pour cette combinaison.",
+      "characteristicsSelectPlaceholder": "Sélectionner une valeur...",
+      "characteristicSource": {
+        "TYPE_ARTICLE": "Hérité : Type",
+        "MARQUE": "Hérité : Marque",
+        "MODELE": "Niveau Modèle"
+      },
       "typeEntiteIndexation": "Type d'entité d'indexation tarifaire",
       "globalPricingOption": "Aucun (tarification globale / non indexée)",
       "typeEntiteIndexationHint": "Niveau d'entité autorisé dans la fenêtre Tarification pour indexer les prix de cet article.",
@@ -341,6 +356,91 @@
       "articleCreated": "Article / service créé avec succès.",
       "articleUpdated": "Article / service mis à jour avec succès.",
       "articleStatusUpdated": "Statut de l'article mis à jour."
+    }
+  },
+  "characteristicProfiles": {
+    "title": "Profils de Caractéristiques",
+    "subtitle": "Définissez les caractéristiques techniques par Type d'article, Marque et Modèle avec héritage hiérarchique.",
+    "newButton": "+ Nouveau profil",
+    "searchPlaceholder": "Rechercher par type d'article, marque ou modèle...",
+    "allTypes": "Tous les types d'article",
+    "allBrands": "Toutes les marques",
+    "allModels": "Tous les modèles",
+    "allStatuses": "Tous les statuts",
+    "anyBrand": "Toutes",
+    "anyModel": "Tous",
+    "emptyTitle": "Aucun profil de caractéristiques",
+    "emptyDescription": "Créez votre premier profil pour définir les attributs techniques dynamiques de vos articles.",
+    "createTitle": "Nouveau profil de caractéristiques",
+    "editTitle": "Modifier le profil de caractéristiques",
+    "readOnlyNotice": "Vous consultez ce profil en lecture seule.",
+    "columns": {
+      "typeArticle": "Type d'article",
+      "marque": "Marque",
+      "modele": "Modèle",
+      "inheritance": "Héritage",
+      "linesCount": "Caractéristiques",
+      "statut": "Statut",
+      "actions": "Actions"
+    },
+    "inheritance": {
+      "inherits": "Hérite du parent",
+      "replaces": "Remplace le parent",
+      "rootLevel": "Niveau racine"
+    },
+    "status": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif"
+    },
+    "fields": {
+      "typeArticle": "Type d'article",
+      "typeArticlePlaceholder": "Sélectionner un type d'article...",
+      "marque": "Marque",
+      "marquePlaceholder": "Toutes les marques (niveau Type)",
+      "modele": "Modèle",
+      "modelePlaceholder": "Tous les modèles (niveau Marque)",
+      "heriterParent": "Hériter des caractéristiques du niveau parent",
+      "heriterParentHint": "Si activé, fusionne avec le niveau parent en surchargeant les caractéristiques communes. Si désactivé, remplace intégralement le parent."
+    },
+    "lines": {
+      "title": "Lignes de caractéristiques",
+      "addLine": "+ Ajouter une caractéristique",
+      "empty": "Aucune caractéristique définie à ce niveau.",
+      "typeCaracteristique": "Type de caractéristique",
+      "typeCaracteristiquePlaceholder": "Sélectionner...",
+      "saisieLibre": "Saisie libre",
+      "typeVocabulaire": "Type de vocabulaire",
+      "typeVocabulairePlaceholder": "Sélectionner une liste...",
+      "obligatoire": "Obligatoire",
+      "unite": "Unité",
+      "ordre": "Ordre",
+      "inclurePdf": "PDF",
+      "removeLine": "Supprimer la ligne"
+    },
+    "preview": {
+      "title": "Aperçu du profil fusionné",
+      "show": "Afficher l'aperçu fusionné",
+      "hide": "Masquer l'aperçu fusionné",
+      "empty": "Aucune caractéristique résolue pour cette combinaison (enregistrez le profil pour l'inclure dans la résolution serveur).",
+      "sourceLevel": {
+        "TYPE_ARTICLE": "Type d'article",
+        "MARQUE": "Marque",
+        "MODELE": "Modèle"
+      },
+      "freeText": "Saisie libre",
+      "vocabList": "Liste fermée",
+      "requiredBadge": "Obligatoire",
+      "optionalBadge": "Optionnel"
+    },
+    "actions": {
+      "edit": "Modifier",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "toasts": {
+      "created": "Profil de caractéristiques créé avec succès.",
+      "updated": "Profil de caractéristiques mis à jour avec succès.",
+      "statusUpdated": "Statut du profil mis à jour."
     }
   },
   "vat": {

@@ -130,9 +130,19 @@ export const updateSubFamilyBodySchema = z.object({
   version_lock: z.number().int().min(1).optional()
 });
 
+export const articleCharacteristicInputSchema = z.object({
+  type_caracteristique_id: z.string().uuid(),
+  valeur_texte: z.string().trim().max(255).nullable().optional(),
+  valeur_vocabulaire_id: z.string().uuid().nullable().optional()
+});
+
+export type ArticleCharacteristicInput = z.infer<typeof articleCharacteristicInputSchema>;
+
 export const listItemsQuerySchema = z.object({
   famille_id: z.string().uuid().optional(),
   sous_famille_id: z.string().uuid().optional(),
+  marque_id: z.string().uuid().optional(),
+  modele_id: z.string().uuid().optional(),
   statut: articleStatusSchema.optional(),
   q: z.string().trim().min(1).max(120).optional(),
   search: z.string().trim().min(1).max(120).optional()
@@ -144,6 +154,8 @@ export const createItemBodySchema = z.object({
     .trim()
     .regex(/^[A-Za-z0-9_-]{2,30}$/, "Code must be 2-30 alphanumeric, '_' or '-' characters"),
   type_article_id: z.string().uuid(),
+  marque_id: z.string().uuid().nullable().optional(),
+  modele_id: z.string().uuid().nullable().optional(),
   designation_fr: z.string().trim().min(2).max(200),
   designation_ar: z.string().trim().max(200).nullable().optional(),
   famille_id: z.string().uuid(),
@@ -152,7 +164,8 @@ export const createItemBodySchema = z.object({
   type_entite_indexation_id: z.string().uuid().nullable().optional(),
   soumis_fodec: z.boolean().default(false),
   prix_verrouille_facture: z.boolean().default(true),
-  elements_lies_ids: z.array(z.string().uuid()).default([])
+  elements_lies_ids: z.array(z.string().uuid()).default([]),
+  caracteristiques: z.array(articleCharacteristicInputSchema).default([])
 });
 
 export const updateItemBodySchema = z.object({
@@ -162,6 +175,8 @@ export const updateItemBodySchema = z.object({
     .regex(/^[A-Za-z0-9_-]{2,30}$/, "Code must be 2-30 alphanumeric, '_' or '-' characters")
     .optional(),
   type_article_id: z.string().uuid().optional(),
+  marque_id: z.string().uuid().nullable().optional(),
+  modele_id: z.string().uuid().nullable().optional(),
   designation_fr: z.string().trim().min(2).max(200).optional(),
   designation_ar: z.string().trim().max(200).nullable().optional(),
   famille_id: z.string().uuid().optional(),
@@ -171,6 +186,7 @@ export const updateItemBodySchema = z.object({
   soumis_fodec: z.boolean().optional(),
   prix_verrouille_facture: z.boolean().optional(),
   elements_lies_ids: z.array(z.string().uuid()).optional(),
+  caracteristiques: z.array(articleCharacteristicInputSchema).optional(),
   version_lock: z.number().int().min(1).optional()
 });
 

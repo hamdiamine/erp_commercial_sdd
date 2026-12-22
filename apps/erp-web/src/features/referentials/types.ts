@@ -240,12 +240,33 @@ export interface ArticleSubFamily {
   version_lock: number;
 }
 
+export interface ArticleCharacteristic {
+  id: string;
+  tenant_id: string;
+  article_id: string;
+  type_caracteristique_id: string;
+  type_caracteristique: CatalogVocabularySummary;
+  valeur_texte: string | null;
+  valeur_vocabulaire_id: string | null;
+  valeur_vocabulaire: CatalogVocabularySummary | null;
+}
+
+export interface ArticleCharacteristicInput {
+  type_caracteristique_id: string;
+  valeur_texte?: string | null;
+  valeur_vocabulaire_id?: string | null;
+}
+
 export interface ArticleService {
   id: string;
   tenant_id: string;
   code: string;
   type_article_id: string;
   type_article: CatalogVocabularySummary;
+  marque_id: string | null;
+  marque: CatalogVocabularySummary | null;
+  modele_id: string | null;
+  modele: CatalogVocabularySummary | null;
   designation_fr: string;
   designation_ar: string | null;
   famille_id: string;
@@ -257,6 +278,7 @@ export interface ArticleService {
   soumis_fodec: boolean;
   prix_verrouille_facture: boolean;
   elements_lies_ids: string[];
+  caracteristiques: ArticleCharacteristic[];
   statut: ArticleStatus;
   version_lock: number;
 }
@@ -317,6 +339,8 @@ export interface UpdateArticleSubFamilyInput {
 export interface CreateArticleServiceInput {
   code: string;
   type_article_id: string;
+  marque_id?: string | null;
+  modele_id?: string | null;
   designation_fr: string;
   designation_ar?: string | null;
   famille_id: string;
@@ -326,12 +350,15 @@ export interface CreateArticleServiceInput {
   soumis_fodec: boolean;
   prix_verrouille_facture: boolean;
   elements_lies_ids: string[];
+  caracteristiques?: ArticleCharacteristicInput[];
 }
 
 export interface UpdateArticleServiceInput {
   id: string;
   code?: string;
   type_article_id?: string;
+  marque_id?: string | null;
+  modele_id?: string | null;
   designation_fr?: string;
   designation_ar?: string | null;
   famille_id?: string;
@@ -341,7 +368,118 @@ export interface UpdateArticleServiceInput {
   soumis_fodec?: boolean;
   prix_verrouille_facture?: boolean;
   elements_lies_ids?: string[];
+  caracteristiques?: ArticleCharacteristicInput[];
   version_lock?: number;
+}
+
+// ============================================================================
+// Characteristic Profiles (ref_profil_caracteristique & lignes)
+// ============================================================================
+export type CharacteristicSourceLevel = "TYPE_ARTICLE" | "MARQUE" | "MODELE";
+
+export interface CharacteristicProfileVocabularyTypeSummary {
+  id: string;
+  code: string;
+  libelle_fr: string;
+  libelle_ar: string | null;
+}
+
+export interface CharacteristicProfileLine {
+  id: string;
+  tenant_id: string;
+  profil_id: string;
+  type_caracteristique_id: string;
+  type_caracteristique: CatalogVocabularySummary;
+  saisie_libre: boolean;
+  type_vocabulaire_id: string | null;
+  type_vocabulaire: CharacteristicProfileVocabularyTypeSummary | null;
+  obligatoire: boolean;
+  ordre_affichage: number;
+  unite_affichage: string | null;
+  inclure_designation_pdf: boolean;
+}
+
+export interface CharacteristicProfileLineInput {
+  type_caracteristique_id: string;
+  saisie_libre: boolean;
+  type_vocabulaire_id?: string | null;
+  obligatoire: boolean;
+  ordre_affichage: number;
+  unite_affichage?: string | null;
+  inclure_designation_pdf: boolean;
+}
+
+export interface CharacteristicProfile {
+  id: string;
+  tenant_id: string;
+  type_article_id: string;
+  type_article: CatalogVocabularySummary;
+  marque_id: string | null;
+  marque: CatalogVocabularySummary | null;
+  modele_id: string | null;
+  modele: CatalogVocabularySummary | null;
+  heriter_parent: boolean;
+  statut: ActiveStatus;
+  lignes: CharacteristicProfileLine[];
+  lignes_count: number;
+  version_lock: number;
+  created_at: string;
+  updated_at: string;
+}
+
+export interface PaginatedCharacteristicProfiles {
+  data: CharacteristicProfile[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    total_pages: number;
+  };
+}
+
+export interface CreateCharacteristicProfileInput {
+  type_article_id: string;
+  marque_id?: string | null;
+  modele_id?: string | null;
+  heriter_parent: boolean;
+  lignes: CharacteristicProfileLineInput[];
+}
+
+export interface UpdateCharacteristicProfileInput {
+  id: string;
+  type_article_id?: string;
+  marque_id?: string | null;
+  modele_id?: string | null;
+  heriter_parent?: boolean;
+  lignes?: CharacteristicProfileLineInput[];
+  version_lock?: number;
+}
+
+export interface UpdateCharacteristicProfileStatusInput {
+  id: string;
+  statut: ActiveStatus;
+  version_lock?: number;
+}
+
+export interface ResolvedCharacteristicLine {
+  type_caracteristique_id: string;
+  type_caracteristique: CatalogVocabularySummary;
+  saisie_libre: boolean;
+  type_vocabulaire_id: string | null;
+  type_vocabulaire: CharacteristicProfileVocabularyTypeSummary | null;
+  obligatoire: boolean;
+  ordre_affichage: number;
+  unite_affichage: string | null;
+  inclure_designation_pdf: boolean;
+  source_level: CharacteristicSourceLevel;
+  vocabulary_options: CatalogVocabularySummary[];
+}
+
+export interface ResolvedCharacteristicProfile {
+  type_article_id: string;
+  marque_id: string | null;
+  modele_id: string | null;
+  lignes: ResolvedCharacteristicLine[];
 }
 
 export interface UpdateCatalogActiveStatusInput {

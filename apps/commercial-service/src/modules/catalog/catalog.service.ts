@@ -2,6 +2,8 @@ import crypto from "node:crypto";
 import { AppError } from "../../lib/errors.js";
 import type { CommercialEventPublisher } from "../../lib/kafka.js";
 import type {
+  ArticleCharacteristicRecord,
+  ArticleCharacteristicWriteInput,
   ArticleFamilyRecord,
   ArticleServiceRecord,
   ArticleSubFamilyRecord,
@@ -10,6 +12,7 @@ import type {
   CatalogVocabularySummary
 } from "./catalog.repository.js";
 import type {
+  ArticleCharacteristicInput,
   CatalogTreeQuery,
   CreateFamilyBody,
   CreateItemBody,
@@ -23,6 +26,7 @@ import type {
   UpdateItemStatusBody,
   UpdateSubFamilyBody
 } from "./catalog.schema.js";
+import type { CharacteristicProfilesService } from "../characteristic-profiles/characteristic-profiles.service.js";
 
 export interface CatalogActorContext {
   tenantId: string;
@@ -61,12 +65,27 @@ export interface ArticleSubFamilyDto {
   version_lock: number;
 }
 
+export interface ArticleCharacteristicDto {
+  id: string;
+  tenant_id: string;
+  article_id: string;
+  type_caracteristique_id: string;
+  type_caracteristique: CatalogVocabularySummary;
+  valeur_texte: string | null;
+  valeur_vocabulaire_id: string | null;
+  valeur_vocabulaire: CatalogVocabularySummary | null;
+}
+
 export interface ArticleServiceDto {
   id: string;
   tenant_id: string;
   code: string;
   type_article_id: string;
   type_article: CatalogVocabularySummary;
+  marque_id: string | null;
+  marque: CatalogVocabularySummary | null;
+  modele_id: string | null;
+  modele: CatalogVocabularySummary | null;
   designation_fr: string;
   designation_ar: string | null;
   famille_id: string;
@@ -78,6 +97,7 @@ export interface ArticleServiceDto {
   soumis_fodec: boolean;
   prix_verrouille_facture: boolean;
   elements_lies_ids: string[];
+  caracteristiques: ArticleCharacteristicDto[];
   statut: ArticleServiceRecord["statut"];
   version_lock: number;
 }
@@ -94,6 +114,8 @@ export interface CatalogFamilyTreeNodeDto extends ArticleFamilyDto {
 const MAX_SUBFAMILY_DEPTH = 10;
 const VOCAB_TYPE_NATURE_FAMILLE = "NATURE_FAMILLE";
 const VOCAB_TYPE_ARTICLE = "TYPE_ARTICLE";
+const VOCAB_TYPE_MARQUE = "MARQUE";
+const VOCAB_TYPE_MODELE = "MODELE";
 const VOCAB_TYPE_UNITE_MESURE = "UNITE_MESURE";
 const VOCAB_TYPE_ENTITE = "TYPE_ENTITE";
 
@@ -140,6 +162,19 @@ function toSubFamilyDto(record: ArticleSubFamilyRecord): ArticleSubFamilyDto {
   };
 }
 
+function toCharacteristicDto(record: ArticleCharacteristicRecord): ArticleCharacteristicDto {
+  return {
+    id: record.id,
+    tenant_id: record.tenant_id,
+    article_id: record.article_id,
+    type_caracteristique_id: record.type_caracteristique_id,
+    type_caracteristique: record.type_caracteristique,
+    valeur_texte: record.valeur_texte,
+    valeur_vocabulaire_id: record.valeur_vocabulaire_id,
+    valeur_vocabulaire: record.valeur_vocabulaire
+  };
+}
+
 function toItemDto(record: ArticleServiceRecord): ArticleServiceDto {
   return {
     id: record.id,
@@ -147,6 +182,10 @@ function toItemDto(record: ArticleServiceRecord): ArticleServiceDto {
     code: record.code,
     type_article_id: record.type_article_id,
     type_article: record.type_article,
+    marque_id: record.marque_id ?? null,
+    marque: record.marque ?? null,
+    modele_id: record.modele_id ?? null,
+    modele: record.modele ?? null,
     designation_fr: record.designation_fr,
     designation_ar: record.designation_ar,
     famille_id: record.famille_id,
@@ -158,6 +197,7 @@ function toItemDto(record: ArticleServiceRecord): ArticleServiceDto {
     soumis_fodec: record.soumis_fodec,
     prix_verrouille_facture: record.prix_verrouille_facture,
     elements_lies_ids: record.elements_lies_ids,
+    caracteristiques: (record.caracteristiques ?? []).map(toCharacteristicDto),
     statut: record.statut,
     version_lock: record.version_lock
   };
@@ -284,7 +324,8 @@ function buildCatalogTree(
 export class CatalogService {
   constructor(
     private readonly repository: CatalogRepository,
-    private readonly eventPublisher: CommercialEventPublisher
+    private readonly eventPublisher: CommercialEventPublisher,
+    private readonly characteristicProfilesService?: CharacteristicProfilesService
   ) {}
 
   private async validateVocabularyOfType(
@@ -976,6 +1017,8 @@ export class CatalogService {
     const rows = await this.repository.findAllItemsByTenant(ctx.tenantId, {
       ...(query.famille_id ? { famille_id: query.famille_id } : {}),
       ...(query.sous_famille_id ? { sous_famille_id: query.sous_famille_id } : {}),
+      ...(query.marque_id ? { marque_id: query.marque_id } : {}),
+      ...(query.modele_id ? { modele_id: query.modele_id } : {}),
       ...(query.statut ? { statut: query.statut } : {})
     });
     return rows
@@ -1044,6 +1087,158 @@ export class CatalogService {
     return uniqueIds;
   }
 
+  private async validateBrandAndModelHierarchy(
+    tenantId: string,
+    typeArticleId: string,
+    marqueId: string | null,
+    modeleId: string | null
+  ): Promise<void> {
+    if (modeleId !== null && marqueId === null) {
+      throw new AppError(
+        400,
+        "ERR-ART-MODEL-REQUIRES-BRAND",
+        "modele_id requires marque_id to be specified"
+      );
+    }
+
+    if (marqueId !== null) {
+      await this.validateVocabularyOfType(
+        tenantId,
+        marqueId,
+        VOCAB_TYPE_MARQUE,
+        "ERR-ART-INVALID-BRAND",
+        "marque_id"
+      );
+
+      if (
+        this.repository.countHierarchyChildrenByParentAndTypeCode &&
+        this.repository.hasHierarchyLink
+      ) {
+        const brandChildrenCount = await this.repository.countHierarchyChildrenByParentAndTypeCode(
+          tenantId,
+          typeArticleId,
+          VOCAB_TYPE_MARQUE
+        );
+        if (brandChildrenCount > 0) {
+          const linked = await this.repository.hasHierarchyLink(tenantId, typeArticleId, marqueId);
+          if (!linked) {
+            throw new AppError(
+              400,
+              "ERR-ART-BRAND-HIERARCHY-MISMATCH",
+              "marque_id is not linked as a child of type_article_id in vocabulary hierarchy"
+            );
+          }
+        }
+      }
+    }
+
+    if (modeleId !== null && marqueId !== null) {
+      await this.validateVocabularyOfType(
+        tenantId,
+        modeleId,
+        VOCAB_TYPE_MODELE,
+        "ERR-ART-INVALID-MODEL",
+        "modele_id"
+      );
+
+      if (this.repository.hasHierarchyLink) {
+        const linked = await this.repository.hasHierarchyLink(tenantId, marqueId, modeleId);
+        if (!linked) {
+          throw new AppError(
+            400,
+            "ERR-ART-MODEL-HIERARCHY-MISMATCH",
+            "modele_id is not linked as a child of marque_id in vocabulary hierarchy"
+          );
+        }
+      }
+    }
+  }
+
+  private async validateAndNormalizeCharacteristics(
+    tenantId: string,
+    typeArticleId: string,
+    marqueId: string | null,
+    modeleId: string | null,
+    inputs: readonly ArticleCharacteristicInput[]
+  ): Promise<ArticleCharacteristicWriteInput[]> {
+    if (!this.characteristicProfilesService) {
+      return [];
+    }
+
+    const resolved = await this.characteristicProfilesService.resolveByAxes(
+      tenantId,
+      typeArticleId,
+      marqueId,
+      modeleId
+    );
+
+    if (resolved.lignes.length === 0) {
+      return [];
+    }
+
+    const inputByCharTypeId = new Map<string, ArticleCharacteristicInput>();
+    for (const item of inputs) {
+      inputByCharTypeId.set(item.type_caracteristique_id, item);
+    }
+
+    const normalized: ArticleCharacteristicWriteInput[] = [];
+
+    for (const line of resolved.lignes) {
+      const submitted = inputByCharTypeId.get(line.type_caracteristique_id);
+
+      if (line.saisie_libre) {
+        const textVal = submitted?.valeur_texte?.trim() || null;
+        if (line.obligatoire && !textVal) {
+          throw new AppError(
+            400,
+            "ERR-ART-CHAR-REQUIRED",
+            `Characteristic '${line.type_caracteristique.code}' is required`
+          );
+        }
+        if (textVal !== null) {
+          normalized.push({
+            type_caracteristique_id: line.type_caracteristique_id,
+            valeur_texte: textVal,
+            valeur_vocabulaire_id: null
+          });
+        }
+      } else {
+        const vocabId = submitted?.valeur_vocabulaire_id ?? null;
+        if (line.obligatoire && !vocabId) {
+          throw new AppError(
+            400,
+            "ERR-ART-CHAR-REQUIRED",
+            `Characteristic '${line.type_caracteristique.code}' is required`
+          );
+        }
+        if (vocabId !== null) {
+          const vocab = await this.repository.findVocabularyById(tenantId, vocabId);
+          if (!vocab) {
+            throw new AppError(404, "NOT_FOUND", "Characteristic vocabulary value not found");
+          }
+          if (
+            vocab.statut !== "ACTIF" ||
+            (vocab.type_vocabulaire_id !== undefined &&
+              vocab.type_vocabulaire_id !== line.type_vocabulaire_id)
+          ) {
+            throw new AppError(
+              400,
+              "ERR-ART-CHAR-INVALID-VOCAB",
+              `valeur_vocabulaire_id does not belong to the configured vocabulary type for '${line.type_caracteristique.code}'`
+            );
+          }
+          normalized.push({
+            type_caracteristique_id: line.type_caracteristique_id,
+            valeur_texte: null,
+            valeur_vocabulaire_id: vocabId
+          });
+        }
+      }
+    }
+
+    return normalized;
+  }
+
   async createItem(ctx: CatalogActorContext, body: CreateItemBody): Promise<ArticleServiceDto> {
     const normalizedCode = normalizeCode(body.code);
     const duplicate = await this.repository.findItemByCode(ctx.tenantId, normalizedCode);
@@ -1067,6 +1262,19 @@ export class CatalogService {
       "ERR-ART-INVALID-TYPE",
       "type_article_id"
     );
+
+    const marqueId = body.marque_id ?? null;
+    const modeleId = body.modele_id ?? null;
+    await this.validateBrandAndModelHierarchy(ctx.tenantId, body.type_article_id, marqueId, modeleId);
+
+    const validatedCharacteristics = await this.validateAndNormalizeCharacteristics(
+      ctx.tenantId,
+      body.type_article_id,
+      marqueId,
+      modeleId,
+      body.caracteristiques ?? []
+    );
+
     await this.validateVocabularyOfType(
       ctx.tenantId,
       body.unite_id,
@@ -1090,6 +1298,8 @@ export class CatalogService {
     const created = await this.repository.createItem(ctx.tenantId, {
       code: normalizedCode,
       type_article_id: body.type_article_id,
+      marque_id: marqueId,
+      modele_id: modeleId,
       designation_fr: body.designation_fr.trim(),
       designation_ar: body.designation_ar?.trim() || null,
       famille_id: body.famille_id,
@@ -1099,6 +1309,7 @@ export class CatalogService {
       soumis_fodec: body.soumis_fodec,
       prix_verrouille_facture: body.prix_verrouille_facture,
       elements_lies_ids: linkedIds,
+      caracteristiques: validatedCharacteristics,
       created_by: ctx.userId
     });
 
@@ -1179,6 +1390,12 @@ export class CatalogService {
       if (nextSubFamilyId !== existing.sous_famille_id) changedFields.push("sous_famille_id");
     }
 
+    const nextTypeArticleId = body.type_article_id ?? existing.type_article_id;
+    const nextMarqueId =
+      body.marque_id !== undefined ? body.marque_id : (existing.marque_id ?? null);
+    const nextModeleId =
+      body.modele_id !== undefined ? body.modele_id : (existing.modele_id ?? null);
+
     if (body.type_article_id !== undefined && body.type_article_id !== existing.type_article_id) {
       await this.validateVocabularyOfType(
         ctx.tenantId,
@@ -1188,6 +1405,43 @@ export class CatalogService {
         "type_article_id"
       );
       changedFields.push("type_article_id");
+    }
+
+    const axesChanged =
+      nextTypeArticleId !== existing.type_article_id ||
+      nextMarqueId !== (existing.marque_id ?? null) ||
+      nextModeleId !== (existing.modele_id ?? null);
+
+    if (axesChanged) {
+      await this.validateBrandAndModelHierarchy(
+        ctx.tenantId,
+        nextTypeArticleId,
+        nextMarqueId,
+        nextModeleId
+      );
+      if (nextMarqueId !== (existing.marque_id ?? null)) changedFields.push("marque_id");
+      if (nextModeleId !== (existing.modele_id ?? null)) changedFields.push("modele_id");
+    }
+
+    let validatedCharacteristics: ArticleCharacteristicWriteInput[] | undefined;
+    if (body.caracteristiques !== undefined || axesChanged) {
+      const charInputs: ArticleCharacteristicInput[] =
+        body.caracteristiques ??
+        (existing.caracteristiques ?? []).map((c) => ({
+          type_caracteristique_id: c.type_caracteristique_id,
+          valeur_texte: c.valeur_texte,
+          valeur_vocabulaire_id: c.valeur_vocabulaire_id
+        }));
+      validatedCharacteristics = await this.validateAndNormalizeCharacteristics(
+        ctx.tenantId,
+        nextTypeArticleId,
+        nextMarqueId,
+        nextModeleId,
+        charInputs
+      );
+      if (body.caracteristiques !== undefined) {
+        changedFields.push("caracteristiques");
+      }
     }
 
     if (body.unite_id !== undefined && body.unite_id !== existing.unite_id) {
@@ -1254,6 +1508,8 @@ export class CatalogService {
     const updated = await this.repository.updateItem(ctx.tenantId, id, {
       ...(normalizedCode !== undefined ? { code: normalizedCode } : {}),
       ...(body.type_article_id !== undefined ? { type_article_id: body.type_article_id } : {}),
+      ...(body.marque_id !== undefined ? { marque_id: body.marque_id } : {}),
+      ...(body.modele_id !== undefined ? { modele_id: body.modele_id } : {}),
       ...(body.designation_fr !== undefined
         ? { designation_fr: body.designation_fr.trim() }
         : {}),
@@ -1271,6 +1527,9 @@ export class CatalogService {
         ? { prix_verrouille_facture: body.prix_verrouille_facture }
         : {}),
       ...(validatedLinkedIds !== undefined ? { elements_lies_ids: validatedLinkedIds } : {}),
+      ...(validatedCharacteristics !== undefined
+        ? { caracteristiques: validatedCharacteristics }
+        : {}),
       updated_by: ctx.userId,
       ...(body.version_lock !== undefined ? { expected_version_lock: body.version_lock } : {})
     });

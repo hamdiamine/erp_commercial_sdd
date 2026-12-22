@@ -2071,17 +2071,13 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
       },
       select: {
         id: true,
-        type_article: { select: { code: true } },
         famille: { select: { nature: { select: { code: true } } } }
       }
     });
     const goodsCodes = new Set(["BIEN", "MARCHANDISE", "PRODUIT_FINI", "MATERIEL"]);
     const result = new Set<string>();
     for (const r of rows) {
-      if (
-        goodsCodes.has(r.type_article.code.toUpperCase()) ||
-        goodsCodes.has(r.famille.nature.code.toUpperCase())
-      ) {
+      if (goodsCodes.has(r.famille.nature.code.toUpperCase())) {
         result.add(r.id);
       }
     }

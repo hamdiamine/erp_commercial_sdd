@@ -292,6 +292,21 @@
       "tvaDefautPlaceholder": "اختر نسبة TVA...",
       "naturePlaceholder": "اختر الطبيعة (NATURE_FAMILLE)...",
       "typeArticlePlaceholder": "اختر النوع (TYPE_ARTICLE)...",
+      "marque": "العلامة التجارية",
+      "marquePlaceholder": "بدون علامة تجارية",
+      "modele": "الموديل",
+      "modelePlaceholder": "بدون موديل",
+      "modeleDisabledHint": "اختر العلامة التجارية أولاً.",
+      "characteristicsSectionTitle": "الخصائص التقنية",
+      "characteristicsSectionSubtitle": "حقول ديناميكية ناتجة عن ملف الخصائص المطبق.",
+      "characteristicsLoading": "جاري تحميل ملف الخصائص التقنية...",
+      "characteristicsEmpty": "لا يوجد ملف خصائص نشط مهيأ لهذه التركيبة.",
+      "characteristicsSelectPlaceholder": "اختر قيمة...",
+      "characteristicSource": {
+        "TYPE_ARTICLE": "موروث: النوع",
+        "MARQUE": "موروث: العلامة",
+        "MODELE": "مستوى الموديل"
+      },
       "typeEntiteIndexation": "نوع جهة التثمين التسعيري",
       "globalPricingOption": "بدون (تسعير شامل غير مفهرس حسب الجهة)",
       "typeEntiteIndexationHint": "مستوى الجهة المسموح به في شاشة التسعير لتحديد أسعار هذه المادة.",
@@ -341,6 +356,91 @@
       "articleCreated": "تم إنشاء المادة / الخدمة بنجاح.",
       "articleUpdated": "تم تحديث المادة / الخدمة بنجاح.",
       "articleStatusUpdated": "تم تحديث حالة المادة بنجاح."
+    }
+  },
+  "characteristicProfiles": {
+    "title": "ملفات الخصائص التقنية",
+    "subtitle": "حدّد الخصائص التقنية حسب نوع المادة والعلامة التجارية والموديل مع الوراثة الهرمية.",
+    "newButton": "+ ملف جديد",
+    "searchPlaceholder": "البحث حسب نوع المادة أو العلامة أو الموديل...",
+    "allTypes": "جميع أنواع المواد",
+    "allBrands": "جميع العلامات التجارية",
+    "allModels": "جميع الموديلات",
+    "allStatuses": "جميع الحالات",
+    "anyBrand": "الكل",
+    "anyModel": "الكل",
+    "emptyTitle": "لا توجد ملفات خصائص تقنية",
+    "emptyDescription": "أنشئ أول ملف لتحديد الخصائص التقنية الديناميكية لموادك.",
+    "createTitle": "ملف خصائص تقنية جديد",
+    "editTitle": "تعديل ملف الخصائص التقنية",
+    "readOnlyNotice": "أنت تعرض هذا الملف بوضع القراءة فقط.",
+    "columns": {
+      "typeArticle": "نوع المادة",
+      "marque": "العلامة التجارية",
+      "modele": "الموديل",
+      "inheritance": "الوراثة",
+      "linesCount": "الخصائص",
+      "statut": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "inheritance": {
+      "inherits": "يرث من المستوى الأعلى",
+      "replaces": "يستبدل المستوى الأعلى",
+      "rootLevel": "المستوى الجذر"
+    },
+    "status": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط"
+    },
+    "fields": {
+      "typeArticle": "نوع المادة",
+      "typeArticlePlaceholder": "اختر نوع المادة...",
+      "marque": "العلامة التجارية",
+      "marquePlaceholder": "جميع العلامات (مستوى النوع)",
+      "modele": "الموديل",
+      "modelePlaceholder": "جميع الموديلات (مستوى العلامة)",
+      "heriterParent": "وراثة خصائص المستوى الأعلى",
+      "heriterParentHint": "عند التفعيل يتم الدمج مع المستوى الأعلى مع أولوية الخصائص المشتركة. عند التعطيل يتم استبدال المستوى الأعلى بالكامل."
+    },
+    "lines": {
+      "title": "أسطر الخصائص التقنية",
+      "addLine": "+ إضافة خاصية",
+      "empty": "لا توجد خصائص محددة في هذا المستوى.",
+      "typeCaracteristique": "نوع الخاصية",
+      "typeCaracteristiquePlaceholder": "اختر...",
+      "saisieLibre": "إدخال حر",
+      "typeVocabulaire": "نوع المفردات",
+      "typeVocabulairePlaceholder": "اختر قائمة...",
+      "obligatoire": "إجباري",
+      "unite": "الوحدة",
+      "ordre": "الترتيب",
+      "inclurePdf": "PDF",
+      "removeLine": "حذف السطر"
+    },
+    "preview": {
+      "title": "معاينة الملف المدمج",
+      "show": "عرض المعاينة المدمجة",
+      "hide": "إخفاء المعاينة المدمجة",
+      "empty": "لا توجد خصائص ناتجة لهذه التركيبة (احفظ الملف لإدراجه في دقة الخادم).",
+      "sourceLevel": {
+        "TYPE_ARTICLE": "نوع المادة",
+        "MARQUE": "العلامة التجارية",
+        "MODELE": "الموديل"
+      },
+      "freeText": "إدخال حر",
+      "vocabList": "قائمة مغلقة",
+      "requiredBadge": "إجباري",
+      "optionalBadge": "اختياري"
+    },
+    "actions": {
+      "edit": "تعديل",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "toasts": {
+      "created": "تم إنشاء ملف الخصائص بنجاح.",
+      "updated": "تم تحديث ملف الخصائص بنجاح.",
+      "statusUpdated": "تم تحديث حالة الملف بنجاح."
     }
   },
   "vat": {

@@ -68,14 +68,37 @@ export function useVocabulariesQuery(filters: VocabulariesQueryFilters) {
   });
 }
 
-export function useVocabularyChildrenQuery(parentId: string | null) {
+export interface VocabularyChildrenQueryOptions {
+  typeCode?: string;
+  statut?: ActiveStatus;
+}
+
+export function useVocabularyChildrenQuery(
+  parentId: string | null,
+  options?: VocabularyChildrenQueryOptions
+) {
+  const params = new URLSearchParams();
+  if (options?.typeCode) {
+    params.set("type_code", options.typeCode);
+  }
+  if (options?.statut) {
+    params.set("statut", options.statut);
+  }
+  const qs = params.toString();
+
   return useQuery({
-    queryKey: [...VOCABULARY_CHILDREN_QUERY_KEY, parentId ?? ""],
+    queryKey: [
+      ...VOCABULARY_CHILDREN_QUERY_KEY,
+      parentId ?? "",
+      options?.typeCode ?? "",
+      options?.statut ?? ""
+    ],
     enabled: Boolean(parentId),
     queryFn: async () => {
-      const res = await apiRequest<{ data: VocabularyChildItem[] }>(
-        `/api/referentials/vocabularies/${parentId ?? ""}/children`
-      );
+      const url = qs
+        ? `/api/referentials/vocabularies/${parentId ?? ""}/children?${qs}`
+        : `/api/referentials/vocabularies/${parentId ?? ""}/children`;
+      const res = await apiRequest<{ data: VocabularyChildItem[] }>(url);
       return res.data;
     }
   });

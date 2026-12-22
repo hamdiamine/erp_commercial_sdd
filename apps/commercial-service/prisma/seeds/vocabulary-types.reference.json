@@ -17,7 +17,7 @@
     "code": "TYPE_ARTICLE",
     "libelle_fr": "Types d'articles et prestations",
     "libelle_ar": "أنواع المواد والخدمات",
-    "is_hierarchical": false,
+    "is_hierarchical": true,
     "is_system": true
   },
   {
@@ -40,6 +40,20 @@
     "libelle_ar": "الموديلات",
     "is_hierarchical": true,
     "is_system": true
+  },
+  {
+    "code": "TYPE_CARACTERISTIQUE",
+    "libelle_fr": "Types de caractéristiques",
+    "libelle_ar": "أنواع الخصائص التقنية",
+    "is_hierarchical": false,
+    "is_system": true
+  },
+  {
+    "code": "COULEURS_STD",
+    "libelle_fr": "Couleurs standard",
+    "libelle_ar": "الألوان القياسية",
+    "is_hierarchical": false,
+    "is_system": false
   },
   {
     "code": "CATEGORIE_ARTICLE",

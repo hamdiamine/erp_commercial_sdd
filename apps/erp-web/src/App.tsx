@@ -16,6 +16,7 @@ import { ParametersPage } from "./pages/referentials/parameters-page.js";
 import { SectorsPage } from "./pages/referentials/sectors-page.js";
 import { VatPage } from "./pages/referentials/vat-page.js";
 import { CatalogPage } from "./pages/referentials/catalog-page.js";
+import { CharacteristicProfilesPage } from "./pages/referentials/characteristic-profiles-page.js";
 import { PricingPage } from "./pages/referentials/pricing-page.js";
 import { PaymentTermsPage } from "./pages/referentials/payment-terms-page.js";
 import { ReasonsDunningPage } from "./pages/referentials/reasons-dunning-page.js";
@@ -409,6 +410,21 @@ export function App() {
                   element={
                     <ProtectedRoute anyOf={["referentials:read", "products:manage"]}>
                       <CatalogPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/characteristic-profiles"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "referentials:read",
+                        "products:manage",
+                        "referentials.characteristic_profiles.read",
+                        "referentials.characteristic_profiles.write"
+                      ]}
+                    >
+                      <CharacteristicProfilesPage />
                     </ProtectedRoute>
                   }
                 />

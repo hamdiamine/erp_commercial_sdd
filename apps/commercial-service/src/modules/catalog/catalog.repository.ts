@@ -14,6 +14,7 @@ export interface CatalogVocabularySummary {
 
 export interface CatalogVocabularyLookup extends CatalogVocabularySummary {
   statut: ActiveStatus;
+  type_vocabulaire_id?: string;
   vocabulary_type_code: string;
 }
 
@@ -64,12 +65,33 @@ export interface ArticleSubFamilyRecord {
   updated_at: Date;
 }
 
+export interface ArticleCharacteristicRecord {
+  id: string;
+  tenant_id: string;
+  article_id: string;
+  type_caracteristique_id: string;
+  type_caracteristique: CatalogVocabularySummary;
+  valeur_texte: string | null;
+  valeur_vocabulaire_id: string | null;
+  valeur_vocabulaire: CatalogVocabularySummary | null;
+}
+
+export interface ArticleCharacteristicWriteInput {
+  type_caracteristique_id: string;
+  valeur_texte: string | null;
+  valeur_vocabulaire_id: string | null;
+}
+
 export interface ArticleServiceRecord {
   id: string;
   tenant_id: string;
   code: string;
   type_article_id: string;
   type_article: CatalogVocabularySummary;
+  marque_id?: string | null;
+  marque?: CatalogVocabularySummary | null;
+  modele_id?: string | null;
+  modele?: CatalogVocabularySummary | null;
   designation_fr: string;
   designation_ar: string | null;
   famille_id: string;
@@ -81,6 +103,7 @@ export interface ArticleServiceRecord {
   soumis_fodec: boolean;
   prix_verrouille_facture: boolean;
   elements_lies_ids: string[];
+  caracteristiques?: ArticleCharacteristicRecord[];
   statut: ArticleStatus;
   version_lock: number;
   created_at: Date;
@@ -144,6 +167,8 @@ export interface UpdateSubFamilyRepoInput {
 export interface CreateItemRepoInput {
   code: string;
   type_article_id: string;
+  marque_id?: string | null;
+  modele_id?: string | null;
   designation_fr: string;
   designation_ar: string | null;
   famille_id: string;
@@ -153,12 +178,15 @@ export interface CreateItemRepoInput {
   soumis_fodec: boolean;
   prix_verrouille_facture: boolean;
   elements_lies_ids: string[];
+  caracteristiques?: ArticleCharacteristicWriteInput[];
   created_by: string;
 }
 
 export interface UpdateItemRepoInput {
   code?: string;
   type_article_id?: string;
+  marque_id?: string | null;
+  modele_id?: string | null;
   designation_fr?: string;
   designation_ar?: string | null;
   famille_id?: string;
@@ -168,6 +196,7 @@ export interface UpdateItemRepoInput {
   soumis_fodec?: boolean;
   prix_verrouille_facture?: boolean;
   elements_lies_ids?: string[];
+  caracteristiques?: ArticleCharacteristicWriteInput[];
   updated_by: string;
   expected_version_lock?: number;
 }
@@ -176,6 +205,12 @@ export interface CatalogRepository {
   // Reference lookups
   findVocabularyById(tenantId: string, vocabularyId: string): Promise<CatalogVocabularyLookup | null>;
   findVatRateById(tenantId: string, vatRateId: string): Promise<CatalogVatLookup | null>;
+  countHierarchyChildrenByParentAndTypeCode?(
+    tenantId: string,
+    parentId: string,
+    childTypeCode: string
+  ): Promise<number>;
+  hasHierarchyLink?(tenantId: string, parentId: string, childId: string): Promise<boolean>;
 
   // Families
   findAllFamiliesByTenant(tenantId: string): Promise<ArticleFamilyRecord[]>;
@@ -239,7 +274,13 @@ export interface CatalogRepository {
   // Items (Articles / Services)
   findAllItemsByTenant(
     tenantId: string,
-    filter?: { famille_id?: string; sous_famille_id?: string; statut?: ArticleStatus }
+    filter?: {
+      famille_id?: string;
+      sous_famille_id?: string;
+      marque_id?: string;
+      modele_id?: string;
+      statut?: ArticleStatus;
+    }
   ): Promise<ArticleServiceRecord[]>;
   findItemById(tenantId: string, id: string): Promise<ArticleServiceRecord | null>;
   findItemByCode(
@@ -336,6 +377,10 @@ const ITEM_SELECT = {
   code: true,
   type_article_id: true,
   type_article: { select: VOCAB_SUMMARY_SELECT },
+  marque_id: true,
+  marque: { select: VOCAB_SUMMARY_SELECT },
+  modele_id: true,
+  modele: { select: VOCAB_SUMMARY_SELECT },
   designation_fr: true,
   designation_ar: true,
   famille_id: true,
@@ -347,6 +392,18 @@ const ITEM_SELECT = {
   soumis_fodec: true,
   prix_verrouille_facture: true,
   elements_lies_ids: true,
+  caracteristiques: {
+    select: {
+      id: true,
+      tenant_id: true,
+      article_id: true,
+      type_caracteristique_id: true,
+      type_caracteristique: { select: VOCAB_SUMMARY_SELECT },
+      valeur_texte: true,
+      valeur_vocabulaire_id: true,
+      valeur_vocabulaire: { select: VOCAB_SUMMARY_SELECT }
+    }
+  },
   statut: true,
   version_lock: true,
   created_at: true,
@@ -367,6 +424,10 @@ function mapItem(row: RawItemRow): ArticleServiceRecord {
     code: row.code,
     type_article_id: row.type_article_id,
     type_article: row.type_article,
+    marque_id: row.marque_id,
+    marque: row.marque,
+    modele_id: row.modele_id,
+    modele: row.modele,
     designation_fr: row.designation_fr,
     designation_ar: row.designation_ar,
     famille_id: row.famille_id,
@@ -378,6 +439,7 @@ function mapItem(row: RawItemRow): ArticleServiceRecord {
     soumis_fodec: row.soumis_fodec,
     prix_verrouille_facture: row.prix_verrouille_facture,
     elements_lies_ids: parseUuidArray(row.elements_lies_ids),
+    caracteristiques: row.caracteristiques,
     statut: row.statut,
     version_lock: row.version_lock,
     created_at: row.created_at,
@@ -403,6 +465,7 @@ export class PrismaCatalogRepository implements CatalogRepository {
         libelle_fr: true,
         libelle_ar: true,
         statut: true,
+        type_vocabulaire_id: true,
         vocabulary_type: {
           select: { code: true }
         }
@@ -415,8 +478,43 @@ export class PrismaCatalogRepository implements CatalogRepository {
       libelle_fr: row.libelle_fr,
       libelle_ar: row.libelle_ar,
       statut: row.statut,
+      type_vocabulaire_id: row.type_vocabulaire_id,
       vocabulary_type_code: row.vocabulary_type.code
     };
+  }
+
+  async countHierarchyChildrenByParentAndTypeCode(
+    tenantId: string,
+    parentId: string,
+    childTypeCode: string
+  ): Promise<number> {
+    return this.prisma.vocabularyHierarchy.count({
+      where: {
+        tenant_id: tenantId,
+        parent_vocabulaire_id: parentId,
+        child: {
+          vocabulary_type: {
+            code: childTypeCode
+          }
+        }
+      }
+    });
+  }
+
+  async hasHierarchyLink(
+    tenantId: string,
+    parentId: string,
+    childId: string
+  ): Promise<boolean> {
+    const link = await this.prisma.vocabularyHierarchy.findFirst({
+      where: {
+        tenant_id: tenantId,
+        parent_vocabulaire_id: parentId,
+        child_vocabulaire_id: childId
+      },
+      select: { id: true }
+    });
+    return link !== null;
   }
 
   async findVatRateById(tenantId: string, vatRateId: string): Promise<CatalogVatLookup | null> {
@@ -737,13 +835,21 @@ export class PrismaCatalogRepository implements CatalogRepository {
   // Items
   async findAllItemsByTenant(
     tenantId: string,
-    filter: { famille_id?: string; sous_famille_id?: string; statut?: ArticleStatus } = {}
+    filter: {
+      famille_id?: string;
+      sous_famille_id?: string;
+      marque_id?: string;
+      modele_id?: string;
+      statut?: ArticleStatus;
+    } = {}
   ): Promise<ArticleServiceRecord[]> {
     const rows = await this.prisma.articleService.findMany({
       where: {
         tenant_id: tenantId,
         ...(filter.famille_id ? { famille_id: filter.famille_id } : {}),
         ...(filter.sous_famille_id ? { sous_famille_id: filter.sous_famille_id } : {}),
+        ...(filter.marque_id ? { marque_id: filter.marque_id } : {}),
+        ...(filter.modele_id ? { modele_id: filter.modele_id } : {}),
         ...(filter.statut ? { statut: filter.statut } : {})
       },
       select: ITEM_SELECT,
@@ -791,6 +897,8 @@ export class PrismaCatalogRepository implements CatalogRepository {
         tenant_id: tenantId,
         code: input.code,
         type_article_id: input.type_article_id,
+        marque_id: input.marque_id ?? null,
+        modele_id: input.modele_id ?? null,
         designation_fr: input.designation_fr,
         designation_ar: input.designation_ar,
         famille_id: input.famille_id,
@@ -802,7 +910,19 @@ export class PrismaCatalogRepository implements CatalogRepository {
         elements_lies_ids: input.elements_lies_ids,
         statut: "ACTIF",
         created_by: input.created_by,
-        updated_by: input.created_by
+        updated_by: input.created_by,
+        ...(input.caracteristiques && input.caracteristiques.length > 0
+          ? {
+              caracteristiques: {
+                create: input.caracteristiques.map((char) => ({
+                  tenant_id: tenantId,
+                  type_caracteristique_id: char.type_caracteristique_id,
+                  valeur_texte: char.valeur_texte,
+                  valeur_vocabulaire_id: char.valeur_vocabulaire_id
+                }))
+              }
+            }
+          : {})
       },
       select: ITEM_SELECT
     });
@@ -814,40 +934,68 @@ export class PrismaCatalogRepository implements CatalogRepository {
     id: string,
     input: UpdateItemRepoInput
   ): Promise<ArticleServiceRecord | null> {
-    const res = await this.prisma.articleService.updateMany({
-      where: {
-        id,
-        tenant_id: tenantId,
-        ...(input.expected_version_lock !== undefined
-          ? { version_lock: input.expected_version_lock }
-          : {})
-      },
-      data: {
-        ...(input.code !== undefined ? { code: input.code } : {}),
-        ...(input.type_article_id !== undefined
-          ? { type_article_id: input.type_article_id }
-          : {}),
-        ...(input.designation_fr !== undefined ? { designation_fr: input.designation_fr } : {}),
-        ...(input.designation_ar !== undefined ? { designation_ar: input.designation_ar } : {}),
-        ...(input.famille_id !== undefined ? { famille_id: input.famille_id } : {}),
-        ...(input.sous_famille_id !== undefined ? { sous_famille_id: input.sous_famille_id } : {}),
-        ...(input.unite_id !== undefined ? { unite_id: input.unite_id } : {}),
-        ...(input.type_entite_indexation_id !== undefined
-          ? { type_entite_indexation_id: input.type_entite_indexation_id }
-          : {}),
-        ...(input.soumis_fodec !== undefined ? { soumis_fodec: input.soumis_fodec } : {}),
-        ...(input.prix_verrouille_facture !== undefined
-          ? { prix_verrouille_facture: input.prix_verrouille_facture }
-          : {}),
-        ...(input.elements_lies_ids !== undefined
-          ? { elements_lies_ids: input.elements_lies_ids }
-          : {}),
-        updated_by: input.updated_by,
-        version_lock: { increment: 1 }
+    return this.prisma.$transaction(async (tx) => {
+      const res = await tx.articleService.updateMany({
+        where: {
+          id,
+          tenant_id: tenantId,
+          ...(input.expected_version_lock !== undefined
+            ? { version_lock: input.expected_version_lock }
+            : {})
+        },
+        data: {
+          ...(input.code !== undefined ? { code: input.code } : {}),
+          ...(input.type_article_id !== undefined
+            ? { type_article_id: input.type_article_id }
+            : {}),
+          ...(input.marque_id !== undefined ? { marque_id: input.marque_id } : {}),
+          ...(input.modele_id !== undefined ? { modele_id: input.modele_id } : {}),
+          ...(input.designation_fr !== undefined ? { designation_fr: input.designation_fr } : {}),
+          ...(input.designation_ar !== undefined ? { designation_ar: input.designation_ar } : {}),
+          ...(input.famille_id !== undefined ? { famille_id: input.famille_id } : {}),
+          ...(input.sous_famille_id !== undefined
+            ? { sous_famille_id: input.sous_famille_id }
+            : {}),
+          ...(input.unite_id !== undefined ? { unite_id: input.unite_id } : {}),
+          ...(input.type_entite_indexation_id !== undefined
+            ? { type_entite_indexation_id: input.type_entite_indexation_id }
+            : {}),
+          ...(input.soumis_fodec !== undefined ? { soumis_fodec: input.soumis_fodec } : {}),
+          ...(input.prix_verrouille_facture !== undefined
+            ? { prix_verrouille_facture: input.prix_verrouille_facture }
+            : {}),
+          ...(input.elements_lies_ids !== undefined
+            ? { elements_lies_ids: input.elements_lies_ids }
+            : {}),
+          updated_by: input.updated_by,
+          version_lock: { increment: 1 }
+        }
+      });
+      if (res.count === 0) return null;
+
+      if (input.caracteristiques !== undefined) {
+        await tx.articleCharacteristic.deleteMany({
+          where: { tenant_id: tenantId, article_id: id }
+        });
+        if (input.caracteristiques.length > 0) {
+          await tx.articleCharacteristic.createMany({
+            data: input.caracteristiques.map((char) => ({
+              tenant_id: tenantId,
+              article_id: id,
+              type_caracteristique_id: char.type_caracteristique_id,
+              valeur_texte: char.valeur_texte,
+              valeur_vocabulaire_id: char.valeur_vocabulaire_id
+            }))
+          });
+        }
       }
+
+      const row = await tx.articleService.findFirst({
+        where: { id, tenant_id: tenantId },
+        select: ITEM_SELECT
+      });
+      return row ? mapItem(row) : null;
     });
-    if (res.count === 0) return null;
-    return this.findItemById(tenantId, id);
   }
 
   async updateItemStatus(

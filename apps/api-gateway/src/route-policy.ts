@@ -159,7 +159,14 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/vocabulary-types$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "vocabularies:manage", "sectors:manage", "products:manage"]
+      anyOf: [
+        "referentials:read",
+        "vocabularies:manage",
+        "sectors:manage",
+        "products:manage",
+        "referentials.characteristic_profiles.read",
+        "referentials.characteristic_profiles.write"
+      ]
     },
     target: "commercial"
   },
@@ -168,7 +175,14 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/vocabularies$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "vocabularies:manage", "sectors:manage", "products:manage"]
+      anyOf: [
+        "referentials:read",
+        "vocabularies:manage",
+        "sectors:manage",
+        "products:manage",
+        "referentials.characteristic_profiles.read",
+        "referentials.characteristic_profiles.write"
+      ]
     },
     target: "commercial"
   },
@@ -181,7 +195,16 @@ const ROUTE_RULES: readonly RouteRule[] = [
   {
     method: "GET",
     pattern: new RegExp(`^/api/referentials/vocabularies/${UUID_SEG}/children$`),
-    access: { kind: "permissions", anyOf: ["referentials:read", "vocabularies:manage"] },
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "referentials:read",
+        "vocabularies:manage",
+        "products:manage",
+        "referentials.characteristic_profiles.read",
+        "referentials.characteristic_profiles.write"
+      ]
+    },
     target: "commercial"
   },
   {
@@ -412,6 +435,79 @@ const ROUTE_RULES: readonly RouteRule[] = [
     method: "PATCH",
     pattern: new RegExp(`^/api/referentials/catalog/items/${UUID_SEG}/status$`),
     access: { kind: "permissions", anyOf: ["products:manage"] },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Referentials Lot 3C (Characteristic Profiles)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/characteristic-profiles$/,
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "referentials:read",
+        "products:manage",
+        "referentials.characteristic_profiles.read",
+        "referentials.characteristic_profiles.write"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/characteristic-profiles\/resolve$/,
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "referentials:read",
+        "products:manage",
+        "referentials.characteristic_profiles.read",
+        "referentials.characteristic_profiles.write"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/characteristic-profiles/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "referentials:read",
+        "products:manage",
+        "referentials.characteristic_profiles.read",
+        "referentials.characteristic_profiles.write"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/characteristic-profiles$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["products:manage", "referentials.characteristic_profiles.write"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/characteristic-profiles/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["products:manage", "referentials.characteristic_profiles.write"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/characteristic-profiles/${UUID_SEG}/status$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["products:manage", "referentials.characteristic_profiles.write"]
+    },
     target: "commercial"
   },
 

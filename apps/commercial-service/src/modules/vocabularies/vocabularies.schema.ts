@@ -24,6 +24,13 @@ export const listVocabulariesQuerySchema = z.object({
 
 export type ListVocabulariesQuery = z.infer<typeof listVocabulariesQuerySchema>;
 
+export const listVocabularyChildrenQuerySchema = z.object({
+  type_code: z.string().trim().min(1).max(40).optional(),
+  statut: activeStatusSchema.optional()
+});
+
+export type ListVocabularyChildrenQuery = z.infer<typeof listVocabularyChildrenQuerySchema>;
+
 const vocabularyCodeSchema = z
   .string()
   .trim()

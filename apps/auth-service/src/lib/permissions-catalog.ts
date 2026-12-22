@@ -30,6 +30,8 @@ export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
   { code: "sectors:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.sectorsManage" },
   { code: "customers:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.customersManage" },
   { code: "products:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.productsManage" },
+  { code: "referentials.characteristic_profiles.read", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.characteristicProfilesRead" },
+  { code: "referentials.characteristic_profiles.write", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.characteristicProfilesWrite" },
   { code: "taxes:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.taxesManage" },
   { code: "price_lists:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.priceListsManage" },
   { code: "payment_terms:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.paymentTermsManage" },

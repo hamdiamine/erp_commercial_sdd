@@ -98,6 +98,7 @@ export const referentialEntityTypeSchema = z.enum([
   "ARTICLE_FAMILY",
   "ARTICLE_SUBFAMILY",
   "ARTICLE_SERVICE",
+  "CHARACTERISTIC_PROFILE",
   "PRICING",
   "PRICING_PERIOD",
   "CUSTOMER_CATEGORY",

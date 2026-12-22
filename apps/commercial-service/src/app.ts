@@ -36,6 +36,13 @@ import {
 } from "./modules/catalog/catalog.repository.js";
 import { registerCatalogRoutes } from "./modules/catalog/catalog.route.js";
 import { CatalogService } from "./modules/catalog/catalog.service.js";
+import { CharacteristicProfilesController } from "./modules/characteristic-profiles/characteristic-profiles.controller.js";
+import {
+  PrismaCharacteristicProfilesRepository,
+  type CharacteristicProfilesRepository
+} from "./modules/characteristic-profiles/characteristic-profiles.repository.js";
+import { registerCharacteristicProfilesRoutes } from "./modules/characteristic-profiles/characteristic-profiles.route.js";
+import { CharacteristicProfilesService } from "./modules/characteristic-profiles/characteristic-profiles.service.js";
 import { VatController } from "./modules/vat/vat.controller.js";
 import { PrismaVatRepository, type VatRepository } from "./modules/vat/vat.repository.js";
 import { registerVatRoutes } from "./modules/vat/vat.route.js";
@@ -155,6 +162,7 @@ export interface CommercialAppDeps {
   vocabulariesRepository?: VocabulariesRepository;
   sectorsRepository?: SectorsRepository;
   catalogRepository?: CatalogRepository;
+  characteristicProfilesRepository?: CharacteristicProfilesRepository;
   vatRepository?: VatRepository;
   pricingRepository?: PricingRepository;
   paymentTermsRepository?: PaymentTermsRepository;
@@ -189,6 +197,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.sectorsRepository ?? new PrismaSectorsRepository(prisma);
   const catalogRepository =
     deps.catalogRepository ?? new PrismaCatalogRepository(prisma);
+  const characteristicProfilesRepository =
+    deps.characteristicProfilesRepository ?? new PrismaCharacteristicProfilesRepository(prisma);
   const vatRepository =
     deps.vatRepository ?? new PrismaVatRepository(prisma);
   const pricingRepository =
@@ -234,7 +244,21 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   const sectorsService = new SectorsService(sectorsRepository, eventPublisher);
   const sectorsController = new SectorsController(sectorsService);
 
-  const catalogService = new CatalogService(catalogRepository, eventPublisher);
+  const characteristicProfilesService = new CharacteristicProfilesService(
+    characteristicProfilesRepository,
+    eventPublisher
+  );
+  const characteristicProfilesController = new CharacteristicProfilesController(
+    characteristicProfilesService
+  );
+
+  const catalogService = new CatalogService(
+    catalogRepository,
+    eventPublisher,
+    !deps.catalogRepository || deps.characteristicProfilesRepository
+      ? characteristicProfilesService
+      : undefined
+  );
   const catalogController = new CatalogController(catalogService);
 
   const vatService = new VatService(vatRepository, eventPublisher);
@@ -335,6 +359,7 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerVocabulariesRoutes(app, vocabulariesController);
   registerSectorsRoutes(app, sectorsController);
   registerCatalogRoutes(app, catalogController);
+  registerCharacteristicProfilesRoutes(app, characteristicProfilesController);
   registerVatRoutes(app, vatController);
   registerPricingRoutes(app, pricingController);
   registerPaymentTermsRoutes(app, paymentTermsController);

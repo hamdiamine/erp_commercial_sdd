@@ -6,6 +6,7 @@ import {
   associateVocabularyChildrenBodySchema,
   createVocabularyBodySchema,
   listVocabulariesQuerySchema,
+  listVocabularyChildrenQuerySchema,
   updateVocabularyBodySchema,
   updateVocabularyStatusBodySchema,
   vocabularyChildParamsSchema,
@@ -51,7 +52,10 @@ export function registerVocabulariesRoutes(
     {
       preHandler: [
         requireTenantContext,
-        validateRequest({ params: vocabularyIdParamsSchema })
+        validateRequest({
+          params: vocabularyIdParamsSchema,
+          query: listVocabularyChildrenQuerySchema
+        })
       ]
     },
     controller.listChildren

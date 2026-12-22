@@ -12,6 +12,7 @@ import {
   FolderTree,
   Home,
   Layers,
+  ListChecks,
   MapPin,
   Package,
   Percent,
@@ -237,6 +238,18 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
         labelKey: "nav.catalog",
         icon: Package,
         anyOf: ["referentials:read", "products:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/characteristic-profiles",
+        labelKey: "nav.characteristicProfiles",
+        icon: ListChecks,
+        anyOf: [
+          "referentials:read",
+          "products:manage",
+          "referentials.characteristic_profiles.read",
+          "referentials.characteristic_profiles.write"
+        ]
       },
       {
         kind: "item",

@@ -13,6 +13,7 @@ import type {
   AssociateVocabularyChildrenBody,
   CreateVocabularyBody,
   ListVocabulariesQuery,
+  ListVocabularyChildrenQuery,
   UpdateVocabularyBody,
   UpdateVocabularyStatusBody
 } from "./vocabularies.schema.js";
@@ -149,7 +150,8 @@ export class VocabulariesService {
 
   async listChildren(
     ctx: VocabularyActorContext,
-    parentId: string
+    parentId: string,
+    query?: ListVocabularyChildrenQuery
   ): Promise<VocabularyChildItemDto[]> {
     const parent = await this.repository.findByIdAndTenant(ctx.tenantId, parentId);
     if (!parent) {
@@ -157,7 +159,18 @@ export class VocabulariesService {
     }
 
     const children = await this.repository.findChildrenByParent(ctx.tenantId, parentId);
-    return children.map(toChildDto);
+    const normalizedTypeCode = query?.type_code?.trim().toUpperCase();
+    return children
+      .filter((child) => {
+        if (query?.statut && child.statut !== query.statut) {
+          return false;
+        }
+        if (normalizedTypeCode && child.type_vocabulaire.code.toUpperCase() !== normalizedTypeCode) {
+          return false;
+        }
+        return true;
+      })
+      .map(toChildDto);
   }
 
   async create(

@@ -255,6 +255,8 @@ exports.Prisma.ArticleServiceScalarFieldEnum = {
   tenant_id: 'tenant_id',
   code: 'code',
   type_article_id: 'type_article_id',
+  marque_id: 'marque_id',
+  modele_id: 'modele_id',
   designation_fr: 'designation_fr',
   designation_ar: 'designation_ar',
   famille_id: 'famille_id',
@@ -270,6 +272,43 @@ exports.Prisma.ArticleServiceScalarFieldEnum = {
   updated_at: 'updated_at',
   updated_by: 'updated_by',
   version_lock: 'version_lock'
+};
+
+exports.Prisma.CharacteristicProfileScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  type_article_id: 'type_article_id',
+  marque_id: 'marque_id',
+  modele_id: 'modele_id',
+  heriter_parent: 'heriter_parent',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.CharacteristicProfileLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  profil_id: 'profil_id',
+  type_caracteristique_id: 'type_caracteristique_id',
+  saisie_libre: 'saisie_libre',
+  type_vocabulaire_id: 'type_vocabulaire_id',
+  obligatoire: 'obligatoire',
+  ordre_affichage: 'ordre_affichage',
+  unite_affichage: 'unite_affichage',
+  inclure_designation_pdf: 'inclure_designation_pdf'
+};
+
+exports.Prisma.ArticleCharacteristicScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  article_id: 'article_id',
+  type_caracteristique_id: 'type_caracteristique_id',
+  valeur_texte: 'valeur_texte',
+  valeur_vocabulaire_id: 'valeur_vocabulaire_id'
 };
 
 exports.Prisma.PricingScalarFieldEnum = {
@@ -1252,6 +1291,9 @@ exports.Prisma.ModelName = {
   ArticleFamily: 'ArticleFamily',
   ArticleSubFamily: 'ArticleSubFamily',
   ArticleService: 'ArticleService',
+  CharacteristicProfile: 'CharacteristicProfile',
+  CharacteristicProfileLine: 'CharacteristicProfileLine',
+  ArticleCharacteristic: 'ArticleCharacteristic',
   Pricing: 'Pricing',
   PricingPeriod: 'PricingPeriod',
   PaymentTerm: 'PaymentTerm',

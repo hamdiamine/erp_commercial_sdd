@@ -155,6 +155,13 @@ const DEMO_VOCABULARIES: readonly DemoVocabularySeedRecord[] = [
   { type_code: "MARQUE", code: "MRQ-02", libelle_fr: "Marque Beta", libelle_ar: "علامة بيتا", ordre_affichage: 2 },
   { type_code: "MODELE", code: "MOD-01", libelle_fr: "Modèle Standard", libelle_ar: "موديل قياسي", ordre_affichage: 1 },
   { type_code: "MODELE", code: "MOD-02", libelle_fr: "Modèle Pro", libelle_ar: "موديل احترافي", ordre_affichage: 2 },
+  { type_code: "TYPE_CARACTERISTIQUE", code: "FREQUENCE", libelle_fr: "Fréquence", libelle_ar: "التردد", ordre_affichage: 1 },
+  { type_code: "TYPE_CARACTERISTIQUE", code: "NORME_IP", libelle_fr: "Norme IP", libelle_ar: "معيار الحماية IP", ordre_affichage: 2 },
+  { type_code: "TYPE_CARACTERISTIQUE", code: "COULEUR", libelle_fr: "Couleur", libelle_ar: "اللون", ordre_affichage: 3 },
+  { type_code: "TYPE_CARACTERISTIQUE", code: "CAPACITE", libelle_fr: "Capacité", libelle_ar: "السعة", ordre_affichage: 4 },
+  { type_code: "COULEURS_STD", code: "NOIR", libelle_fr: "Noir", libelle_ar: "أسود", ordre_affichage: 1 },
+  { type_code: "COULEURS_STD", code: "BLANC", libelle_fr: "Blanc", libelle_ar: "أبيض", ordre_affichage: 2 },
+  { type_code: "COULEURS_STD", code: "GRIS", libelle_fr: "Gris", libelle_ar: "رمادي", ordre_affichage: 3 },
   { type_code: "CATEGORIE_ARTICLE", code: "ART-CAT-01", libelle_fr: "Services Conseil", libelle_ar: "خدمات استشارية", ordre_affichage: 1 },
   { type_code: "CATEGORIE_ARTICLE", code: "ART-CAT-02", libelle_fr: "Équipements IT", libelle_ar: "معدات إعلامية", ordre_affichage: 2 }
 ];
@@ -841,6 +848,9 @@ export async function seedTenantReferentials(
     const unitVocabIdByCode = new Map<string, string>();
     const natureVocabIdByCode = new Map<string, string>();
     const articleTypeVocabIdByCode = new Map<string, string>();
+    const brandVocabIdByCode = new Map<string, string>();
+    const modelVocabIdByCode = new Map<string, string>();
+    const charTypeVocabIdByCode = new Map<string, string>();
     for (const demo of DEMO_VOCABULARIES) {
       const typeId = typeIdByCode.get(demo.type_code);
       if (!typeId) continue;
@@ -874,6 +884,145 @@ export async function seedTenantReferentials(
         natureVocabIdByCode.set(normalizedCode, upsertedVocab.id);
       } else if (demo.type_code === "TYPE_ARTICLE") {
         articleTypeVocabIdByCode.set(normalizedCode, upsertedVocab.id);
+      } else if (demo.type_code === "MARQUE") {
+        brandVocabIdByCode.set(normalizedCode, upsertedVocab.id);
+      } else if (demo.type_code === "MODELE") {
+        modelVocabIdByCode.set(normalizedCode, upsertedVocab.id);
+      } else if (demo.type_code === "TYPE_CARACTERISTIQUE") {
+        charTypeVocabIdByCode.set(normalizedCode, upsertedVocab.id);
+      }
+    }
+
+    // Seed demo hierarchy links: TYPE_ARTICLE (BIEN) -> MARQUE (MRQ-01, MRQ-02) -> MODELE (MOD-01, MOD-02)
+    const bienTypeId = articleTypeVocabIdByCode.get("BIEN");
+    const mrq01Id = brandVocabIdByCode.get("MRQ-01");
+    const mrq02Id = brandVocabIdByCode.get("MRQ-02");
+    const mod01Id = modelVocabIdByCode.get("MOD-01");
+    const mod02Id = modelVocabIdByCode.get("MOD-02");
+
+    const hierarchyPairs: Array<[string | undefined, string | undefined]> = [
+      [bienTypeId, mrq01Id],
+      [bienTypeId, mrq02Id],
+      [mrq01Id, mod01Id],
+      [mrq01Id, mod02Id]
+    ];
+    for (const [parentId, childId] of hierarchyPairs) {
+      if (!parentId || !childId) continue;
+      await tx.vocabularyHierarchy.upsert({
+        where: {
+          tenant_id_parent_vocabulaire_id_child_vocabulaire_id: {
+            tenant_id: tenantId,
+            parent_vocabulaire_id: parentId,
+            child_vocabulaire_id: childId
+          }
+        },
+        update: {},
+        create: {
+          tenant_id: tenantId,
+          parent_vocabulaire_id: parentId,
+          child_vocabulaire_id: childId,
+          created_by: actorUserId
+        }
+      });
+    }
+
+    // Seed demo characteristic profiles (idempotent):
+    // Level 1: (BIEN, null, null) -> FREQUENCE (free, unit MHz), COULEUR (COULEURS_STD)
+    // Level 2: (BIEN, MRQ-01, null, heriter_parent = true) -> NORME_IP (free)
+    const freqCharId = charTypeVocabIdByCode.get("FREQUENCE");
+    const couleurCharId = charTypeVocabIdByCode.get("COULEUR");
+    const normeIpCharId = charTypeVocabIdByCode.get("NORME_IP");
+    const couleursTypeId = typeIdByCode.get("COULEURS_STD");
+
+    if (bienTypeId && freqCharId && couleurCharId && couleursTypeId) {
+      const existingBaseProfile = await tx.characteristicProfile.findFirst({
+        where: {
+          tenant_id: tenantId,
+          type_article_id: bienTypeId,
+          marque_id: null,
+          modele_id: null
+        },
+        select: { id: true }
+      });
+
+      if (!existingBaseProfile) {
+        await tx.characteristicProfile.create({
+          data: {
+            tenant_id: tenantId,
+            type_article_id: bienTypeId,
+            marque_id: null,
+            modele_id: null,
+            heriter_parent: true,
+            statut: "ACTIF",
+            created_by: actorUserId,
+            updated_by: actorUserId,
+            lignes: {
+              create: [
+                {
+                  tenant_id: tenantId,
+                  type_caracteristique_id: freqCharId,
+                  saisie_libre: true,
+                  type_vocabulaire_id: null,
+                  obligatoire: false,
+                  ordre_affichage: 10,
+                  unite_affichage: "MHz",
+                  inclure_designation_pdf: false
+                },
+                {
+                  tenant_id: tenantId,
+                  type_caracteristique_id: couleurCharId,
+                  saisie_libre: false,
+                  type_vocabulaire_id: couleursTypeId,
+                  obligatoire: false,
+                  ordre_affichage: 20,
+                  unite_affichage: null,
+                  inclure_designation_pdf: false
+                }
+              ]
+            }
+          }
+        });
+      }
+
+      if (mrq01Id && normeIpCharId) {
+        const existingBrandProfile = await tx.characteristicProfile.findFirst({
+          where: {
+            tenant_id: tenantId,
+            type_article_id: bienTypeId,
+            marque_id: mrq01Id,
+            modele_id: null
+          },
+          select: { id: true }
+        });
+
+        if (!existingBrandProfile) {
+          await tx.characteristicProfile.create({
+            data: {
+              tenant_id: tenantId,
+              type_article_id: bienTypeId,
+              marque_id: mrq01Id,
+              modele_id: null,
+              heriter_parent: true,
+              statut: "ACTIF",
+              created_by: actorUserId,
+              updated_by: actorUserId,
+              lignes: {
+                create: [
+                  {
+                    tenant_id: tenantId,
+                    type_caracteristique_id: normeIpCharId,
+                    saisie_libre: true,
+                    type_vocabulaire_id: null,
+                    obligatoire: false,
+                    ordre_affichage: 30,
+                    unite_affichage: null,
+                    inclure_designation_pdf: false
+                  }
+                ]
+              }
+            }
+          });
+        }
       }
     }
 

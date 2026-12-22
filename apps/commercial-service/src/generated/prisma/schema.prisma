@@ -265,7 +265,8 @@ model VocabularyType {
   updated_by      String   @db.Uuid
   version_lock    Int      @default(1)
 
-  vocabularies Vocabulary[]
+  vocabularies                 Vocabulary[]
+  characteristic_profile_lines CharacteristicProfileLine[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -287,14 +288,22 @@ model Vocabulary {
   updated_by          String       @db.Uuid
   version_lock        Int          @default(1)
 
-  vocabulary_type        VocabularyType        @relation(fields: [type_vocabulaire_id], references: [id], onDelete: Restrict)
-  child_links            VocabularyHierarchy[] @relation("VocabularyParentLinks")
-  parent_links           VocabularyHierarchy[] @relation("VocabularyChildLinks")
-  sectors                SectorZone[]
-  family_natures         ArticleFamily[]       @relation("FamilyNatureVocabulary")
-  article_types          ArticleService[]      @relation("ArticleTypeVocabulary")
-  article_units          ArticleService[]      @relation("ArticleUnitVocabulary")
-  article_index_entities ArticleService[]      @relation("ArticleIndexEntityTypeVocabulary")
+  vocabulary_type                   VocabularyType              @relation(fields: [type_vocabulaire_id], references: [id], onDelete: Restrict)
+  child_links                       VocabularyHierarchy[]       @relation("VocabularyParentLinks")
+  parent_links                      VocabularyHierarchy[]       @relation("VocabularyChildLinks")
+  sectors                           SectorZone[]
+  family_natures                    ArticleFamily[]             @relation("FamilyNatureVocabulary")
+  article_types                     ArticleService[]            @relation("ArticleTypeVocabulary")
+  article_brands                    ArticleService[]            @relation("ArticleBrandVocabulary")
+  article_models                    ArticleService[]            @relation("ArticleModelVocabulary")
+  article_units                     ArticleService[]            @relation("ArticleUnitVocabulary")
+  article_index_entities            ArticleService[]            @relation("ArticleIndexEntityTypeVocabulary")
+  characteristic_profiles_type      CharacteristicProfile[]     @relation("CharacteristicProfileTypeArticle")
+  characteristic_profiles_brand     CharacteristicProfile[]     @relation("CharacteristicProfileBrand")
+  characteristic_profiles_model     CharacteristicProfile[]     @relation("CharacteristicProfileModel")
+  characteristic_profile_lines_type CharacteristicProfileLine[] @relation("CharacteristicProfileLineType")
+  article_characteristics_type      ArticleCharacteristic[]     @relation("ArticleCharacteristicType")
+  article_characteristics_value     ArticleCharacteristic[]     @relation("ArticleCharacteristicValue")
 
   @@unique([tenant_id, type_vocabulaire_id, code])
   @@index([tenant_id, type_vocabulaire_id])
@@ -445,6 +454,8 @@ model ArticleService {
   tenant_id                 String        @db.Uuid
   code                      String        @db.VarChar(30)
   type_article_id           String        @db.Uuid
+  marque_id                 String?       @db.Uuid
+  modele_id                 String?       @db.Uuid
   designation_fr            String        @db.VarChar(200)
   designation_ar            String?       @db.VarChar(200)
   famille_id                String        @db.Uuid
@@ -461,11 +472,14 @@ model ArticleService {
   updated_by                String        @db.Uuid
   version_lock              Int           @default(1)
 
-  famille                ArticleFamily         @relation(fields: [famille_id], references: [id], onDelete: Restrict)
-  sous_famille           ArticleSubFamily      @relation(fields: [sous_famille_id], references: [id], onDelete: Restrict)
-  type_article           Vocabulary            @relation("ArticleTypeVocabulary", fields: [type_article_id], references: [id], onDelete: Restrict)
-  unite                  Vocabulary            @relation("ArticleUnitVocabulary", fields: [unite_id], references: [id], onDelete: Restrict)
-  type_entite_indexation Vocabulary?           @relation("ArticleIndexEntityTypeVocabulary", fields: [type_entite_indexation_id], references: [id], onDelete: Restrict)
+  famille                ArticleFamily           @relation(fields: [famille_id], references: [id], onDelete: Restrict)
+  sous_famille           ArticleSubFamily        @relation(fields: [sous_famille_id], references: [id], onDelete: Restrict)
+  type_article           Vocabulary              @relation("ArticleTypeVocabulary", fields: [type_article_id], references: [id], onDelete: Restrict)
+  marque                 Vocabulary?             @relation("ArticleBrandVocabulary", fields: [marque_id], references: [id], onDelete: Restrict)
+  modele                 Vocabulary?             @relation("ArticleModelVocabulary", fields: [modele_id], references: [id], onDelete: Restrict)
+  unite                  Vocabulary              @relation("ArticleUnitVocabulary", fields: [unite_id], references: [id], onDelete: Restrict)
+  type_entite_indexation Vocabulary?             @relation("ArticleIndexEntityTypeVocabulary", fields: [type_entite_indexation_id], references: [id], onDelete: Restrict)
+  caracteristiques       ArticleCharacteristic[]
   pricings               Pricing[]
   price_list_lines       PriceListLine[]
   quote_lines            SalesQuoteLine[]
@@ -479,9 +493,77 @@ model ArticleService {
   @@index([tenant_id, famille_id])
   @@index([tenant_id, sous_famille_id])
   @@index([tenant_id, type_article_id])
+  @@index([tenant_id, marque_id])
+  @@index([tenant_id, modele_id])
   @@index([tenant_id, unite_id])
   @@index([tenant_id, type_entite_indexation_id])
   @@map("ref_article_service")
+}
+
+model CharacteristicProfile {
+  id              String       @id @default(uuid()) @db.Uuid
+  tenant_id       String       @db.Uuid
+  type_article_id String       @db.Uuid
+  marque_id       String?      @db.Uuid
+  modele_id       String?      @db.Uuid
+  heriter_parent  Boolean      @default(true)
+  statut          ActiveStatus @default(ACTIF)
+  created_at      DateTime     @default(now()) @db.Timestamptz(6)
+  created_by      String       @db.Uuid
+  updated_at      DateTime     @updatedAt @db.Timestamptz(6)
+  updated_by      String       @db.Uuid
+  version_lock    Int          @default(1)
+
+  type_article Vocabulary                  @relation("CharacteristicProfileTypeArticle", fields: [type_article_id], references: [id], onDelete: Restrict)
+  marque       Vocabulary?                 @relation("CharacteristicProfileBrand", fields: [marque_id], references: [id], onDelete: Restrict)
+  modele       Vocabulary?                 @relation("CharacteristicProfileModel", fields: [modele_id], references: [id], onDelete: Restrict)
+  lignes       CharacteristicProfileLine[]
+
+  @@index([tenant_id])
+  @@index([tenant_id, type_article_id])
+  @@index([tenant_id, marque_id])
+  @@index([tenant_id, modele_id])
+  @@map("ref_profil_caracteristique")
+}
+
+model CharacteristicProfileLine {
+  id                      String  @id @default(uuid()) @db.Uuid
+  tenant_id               String  @db.Uuid
+  profil_id               String  @db.Uuid
+  type_caracteristique_id String  @db.Uuid
+  saisie_libre            Boolean @default(true)
+  type_vocabulaire_id     String? @db.Uuid
+  obligatoire             Boolean @default(false)
+  ordre_affichage         Int     @default(0)
+  unite_affichage         String? @db.VarChar(20)
+  inclure_designation_pdf Boolean @default(false)
+
+  profil               CharacteristicProfile @relation(fields: [profil_id], references: [id], onDelete: Cascade)
+  type_caracteristique Vocabulary            @relation("CharacteristicProfileLineType", fields: [type_caracteristique_id], references: [id], onDelete: Restrict)
+  type_vocabulaire     VocabularyType?       @relation(fields: [type_vocabulaire_id], references: [id], onDelete: Restrict)
+
+  @@unique([tenant_id, profil_id, type_caracteristique_id])
+  @@index([tenant_id, profil_id])
+  @@index([tenant_id, type_caracteristique_id])
+  @@map("ref_profil_caracteristique_ligne")
+}
+
+model ArticleCharacteristic {
+  id                      String  @id @default(uuid()) @db.Uuid
+  tenant_id               String  @db.Uuid
+  article_id              String  @db.Uuid
+  type_caracteristique_id String  @db.Uuid
+  valeur_texte            String? @db.VarChar(255)
+  valeur_vocabulaire_id   String? @db.Uuid
+
+  article              ArticleService @relation(fields: [article_id], references: [id], onDelete: Cascade)
+  type_caracteristique Vocabulary     @relation("ArticleCharacteristicType", fields: [type_caracteristique_id], references: [id], onDelete: Restrict)
+  valeur_vocabulaire   Vocabulary?    @relation("ArticleCharacteristicValue", fields: [valeur_vocabulaire_id], references: [id], onDelete: Restrict)
+
+  @@unique([tenant_id, article_id, type_caracteristique_id])
+  @@index([tenant_id, article_id])
+  @@index([tenant_id, type_caracteristique_id])
+  @@map("ref_article_caracteristique")
 }
 
 model Pricing {
