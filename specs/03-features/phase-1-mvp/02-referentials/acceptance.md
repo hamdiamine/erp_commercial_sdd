@@ -167,7 +167,75 @@ Feature: Paramétrage Métier & Référentiels Multi-Tenant (commercial-service 
     Then le TreeView affiche "FAM-SRV > SF-AUDIT > SRV-001"
     And la sélection de "FAM-SRV" affiche exclusivement le panneau "Détails Famille" avec les sélecteurs dynamiques "Nature" (NATURE_FAMILLE) et "TVA par défaut" (ref_tva)
     And la sélection de "SF-AUDIT" affiche exclusivement le panneau "Détails Sous-Famille"
-    And la sélection de "SRV-001" affiche exclusivement le panneau "Détails Article" avec "Type article" (TYPE_ARTICLE), "Unité" (UNITE_MESURE), "Niveau d'indexation tarifaire" (TYPE_ENTITE) et sans champ prix ni TVA
+    And la sélection de "SRV-001" affiche exclusivement le panneau "Détails Article" avec "Type article" (TYPE_ARTICLE), "Marque" (MARQUE), "Modèle" (MODELE), "Unité" (UNITE_MESURE), "Niveau d'indexation tarifaire" (TYPE_ENTITE), la section "Caractéristiques techniques" et sans champ prix ni TVA
+
+  # --------------------------------------------------------------------------
+  # 7B. Cascade Hiérarchique TYPE_ARTICLE -> MARQUE -> MODELE & Profils de Caractéristiques
+  # --------------------------------------------------------------------------
+  Scenario: Seed idempotent (MARQUE, MODELE, TYPE_CARACTERISTIQUE) et cascade hiérarchique TYPE_ARTICLE -> MARQUE -> MODELE sur Article
+    Given le seed idempotent de "Tenant A" a pré-peuplé les TypeVocabulaire "TYPE_ARTICLE", "MARQUE", "MODELE" et "TYPE_CARACTERISTIQUE"
+    And dans "Tenant A", le type d'article "EQUIPEMENT_GPS" est lié comme parent de la marque "TELTONIKA" dans "ref_vocabulaire_hierarchie"
+    And la marque "TELTONIKA" est liée comme parent du modèle "FMB920" dans "ref_vocabulaire_hierarchie"
+    And une autre marque "QUECLINK" (non liée à "EQUIPEMENT_GPS") et un modèle "GV300" (lié à "QUECLINK") existent dans "Tenant A"
+    When "admin-a@alpha.tn" crée un article "GPS-001" avec type_article_id = "EQUIPEMENT_GPS", marque_id = "TELTONIKA" et modele_id = "FMB920"
+    Then la réponse a le statut HTTP 201 avec "marque_id" = "TELTONIKA" et "modele_id" = "FMB920"
+    When "admin-a@alpha.tn" tente de créer un article avec type_article_id = "EQUIPEMENT_GPS" et marque_id = "QUECLINK"
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-ART-BRAND-HIERARCHY-MISMATCH"
+    When "admin-a@alpha.tn" tente de créer un article avec type_article_id = "EQUIPEMENT_GPS", marque_id = null et modele_id = "FMB920"
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-ART-MODEL-REQUIRES-BRAND"
+    When "admin-a@alpha.tn" tente de créer un article avec type_article_id = "EQUIPEMENT_GPS", marque_id = "TELTONIKA" et modele_id = "GV300"
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-ART-MODEL-HIERARCHY-MISMATCH"
+
+  Scenario: Profils de caractéristiques — Unicité NULLS NOT DISTINCT, règles d'intégrité et validation des lignes
+    Given les types de caractéristiques "FREQUENCE", "NORME_IP" et "COULEUR" existent dans "TYPE_CARACTERISTIQUE" pour "Tenant A"
+    And un TypeVocabulaire "COULEURS_STD" existe pour "Tenant A"
+    When "admin-a@alpha.tn" crée un profil via POST "/api/referentials/characteristic-profiles" avec type_article_id = "EQUIPEMENT_GPS", marque_id = null, modele_id = null, heriter_parent = true et une ligne ("FREQUENCE", saisie_libre = true, type_vocabulaire_id = null, obligatoire = true, unite_affichage = "MHz", ordre_affichage = 10)
+    Then la réponse a le statut HTTP 201
+    And "commercial-service" publie l'événement "commercial.referential.created" avec entity_type "CHARACTERISTIC_PROFILE" sur "commercial.events"
+    When "admin-a@alpha.tn" tente de créer un second profil pour la même combinaison ("EQUIPEMENT_GPS", null, null)
+    Then la réponse a le statut HTTP 409 Conflict avec le code erreur "ERR-CHAR-PROF-DUPLICATE" (unicité PostgreSQL NULLS NOT DISTINCT)
+    When "admin-a@alpha.tn" tente de créer un profil avec type_article_id = "EQUIPEMENT_GPS", marque_id = null et modele_id = "FMB920"
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-CHAR-PROF-MODEL-REQUIRES-BRAND"
+    When "admin-a@alpha.tn" tente de créer un profil contenant une ligne avec saisie_libre = false et type_vocabulaire_id = null
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-CHAR-PROF-VOCAB-TYPE-REQUIRED"
+    When "admin-a@alpha.tn" tente de créer un profil contenant une ligne avec saisie_libre = true et type_vocabulaire_id = "COULEURS_STD"
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-CHAR-PROF-VOCAB-TYPE-FORBIDDEN"
+
+  Scenario: Algorithme déterministe de résolution (/resolve) — héritage (true), remplacement (false) et repli sur parent
+    Given pour "Tenant A", le profil Niveau 1 ("EQUIPEMENT_GPS", null, null, ACTIF) définit :
+      | type_caracteristique | saisie_libre | type_vocabulaire | obligatoire | ordre_affichage | unite_affichage |
+      | FREQUENCE            | true         | null             | true        | 10              | MHz             |
+      | COULEUR              | false        | COULEURS_STD     | false       | 20              | null            |
+    And le profil Niveau 2 ("EQUIPEMENT_GPS", "TELTONIKA", null, ACTIF, heriter_parent = true) définit :
+      | type_caracteristique | saisie_libre | type_vocabulaire | obligatoire | ordre_affichage | unite_affichage |
+      | COULEUR              | false        | COULEURS_STD     | true        | 5               | null            |
+      | NORME_IP             | true         | null             | true        | 30              | null            |
+    When "admin-a@alpha.tn" appelle GET "/api/referentials/characteristic-profiles/resolve?typeArticleId={id_gps}&marqueId={id_teltonika}"
+    Then la réponse a le statut HTTP 200
+    And les caractéristiques retournées sont ordonnées par "ordre_affichage ASC" : "COULEUR" (ordre 5, obligatoire true, source_level "MARQUE", avec la liste des valeurs actives de "COULEURS_STD"), "FREQUENCE" (ordre 10, obligatoire true, source_level "TYPE_ARTICLE"), "NORME_IP" (ordre 30, obligatoire true, source_level "MARQUE")
+    When "admin-a@alpha.tn" appelle GET "/api/referentials/characteristic-profiles/resolve?typeArticleId={id_gps}&marqueId={id_teltonika}&modeleId={id_fmb920}" alors qu'aucun profil actif n'existe pour "FMB920"
+    Then la réponse a le statut HTTP 200 et retourne exactement le résultat replié du Niveau 2 ("TELTONIKA")
+    Given un profil Niveau 3 ("EQUIPEMENT_GPS", "TELTONIKA", "FMB920", ACTIF, heriter_parent = false) définit uniquement la ligne ("NORME_IP", saisie_libre = true, obligatoire = false, ordre_affichage = 1)
+    When "admin-a@alpha.tn" appelle GET "/api/referentials/characteristic-profiles/resolve?typeArticleId={id_gps}&marqueId={id_teltonika}&modeleId={id_fmb920}"
+    Then la réponse a le statut HTTP 200
+    And la liste retournée contient exclusivement "NORME_IP" (source_level "MODELE") car "heriter_parent = false" remplace totalement les niveaux parents
+
+  Scenario: Validation des valeurs de caractéristiques sur Article, isolation tenant_id et préservation UX
+    Given le profil résolu pour ("EQUIPEMENT_GPS", "TELTONIKA", null) exige "FREQUENCE" (saisie_libre = true, obligatoire = true) et "COULEUR" (saisie_libre = false, type_vocabulaire = "COULEURS_STD", obligatoire = true)
+    And les vocabulaires "NOIR" (type "COULEURS_STD", Tenant A), "BMW" (type "MARQUE", Tenant A) et "NOIR_B" (type "COULEURS_STD", Tenant B) existent
+    When "admin-a@alpha.tn" tente de créer un article "GPS-BAD-1" ("EQUIPEMENT_GPS", "TELTONIKA") sans renseigner "FREQUENCE"
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-ART-CHAR-REQUIRED"
+    When "admin-a@alpha.tn" tente de créer un article "GPS-BAD-2" avec "COULEUR" pointant vers "BMW" (mauvais TypeVocabulaire)
+    Then la réponse a le statut HTTP 400 Bad Request avec le code erreur "ERR-ART-CHAR-INVALID-VOCAB"
+    When "admin-a@alpha.tn" tente de créer un article "GPS-BAD-3" avec "COULEUR" pointant vers "NOIR_B" (appartenant à "Tenant B")
+    Then la réponse a le statut HTTP 404 Not Found sans fuite d'existence inter-tenants
+    When "admin-a@alpha.tn" crée un article "GPS-OK-1" avec "FREQUENCE" (valeur_texte "900", valeur_vocabulaire_id "NOIR") et "COULEUR" (valeur_vocabulaire_id "NOIR")
+    Then la réponse a le statut HTTP 201
+    And pour "FREQUENCE" (saisie_libre = true), "valeur_texte" vaut "900" et "valeur_vocabulaire_id" est forcé à null
+    And pour "COULEUR" (saisie_libre = false), "valeur_vocabulaire_id" vaut l'id de "NOIR" et "valeur_texte" est forcé à null
+    When "admin-b@beta.tn" appelle GET "/api/referentials/characteristic-profiles" ou GET "/api/referentials/characteristic-profiles/resolve?typeArticleId={id_gps_tenant_a}"
+    Then "Tenant B" ne voit aucun profil de "Tenant A" et toute référence cross-tenant retourne HTTP 404
+    And sur l'écran "/referentials/catalog" de "apps/erp-web", les caractéristiques obligatoires affichent l'astérisque rouge via "<Label required />" (avec aria-required="true" et légende "* Champs obligatoires" / "* حقول إلزامية"), et le changement de "Marque" ou "Modèle" préserve automatiquement les valeurs déjà saisies pour tout "type_caracteristique_id" toujours présent dans le nouveau profil résolu
 
   # --------------------------------------------------------------------------
   # 8. Tarification Historisée par Périodes (ref_tarification & ref_tarification_periode)

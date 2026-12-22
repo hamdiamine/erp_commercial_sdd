@@ -11,7 +11,7 @@
 
 Fournir l'ensemble du socle de **Paramétrage Métier et Référentiels** multi-tenant nécessaire au cycle commercial tunisien (`Devis → BL → Facture → Avoir`, tarification, échéanciers, recouvrement et pénalités de retard).
 
-Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01-stack-conventions.md), `apps/commercial-service` implémente strictement **12 modules métier** dans `src/modules/<module>/`, chacun découpé en **5 fichiers aux responsabilités inviolables** (`<module>.schema.ts`, `<module>.route.ts`, `<module>.controller.ts`, `<module>.service.ts`, `<module>.repository.ts`) :
+Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01-stack-conventions.md), `apps/commercial-service` implémente strictement **13 modules métier** dans `src/modules/<module>/`, chacun découpé en **5 fichiers aux responsabilités inviolables** (`<module>.schema.ts`, `<module>.route.ts`, `<module>.controller.ts`, `<module>.service.ts`, `<module>.repository.ts`) :
 
 | # | Module (`apps/commercial-service/src/modules/`) | Tables `commercial_db` |
 | :-: | :--- | :--- |
@@ -19,7 +19,7 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 | 2 | `vocabularies` | `ref_type_vocabulaire`, `ref_vocabulaire`, `ref_vocabulaire_hierarchie` |
 | 3 | `sectors` | `ref_secteur_zone` |
 | 4 | `vat-rates` | `ref_tva` |
-| 5 | `catalog` | `ref_famille_article`, `ref_sous_famille_article`, `ref_article_service` |
+| 5 | `catalog` | `ref_famille_article`, `ref_sous_famille_article`, `ref_article_service`, `ref_article_caracteristique` |
 | 6 | `pricing` | `ref_tarification`, `ref_tarification_periode` |
 | 7 | `customer-categories` | `ref_categorie_client` |
 | 8 | `customers` | `ref_client` |
@@ -27,6 +27,7 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 | 10 | `payment-terms` | `ref_modalite_paiement` |
 | 11 | `reasons-dunning` | `ref_motif_action` |
 | 12 | `penalty-formulas` | `ref_formule_penalite` |
+| 13 | `characteristic-profiles` | `ref_profil_caracteristique`, `ref_profil_caracteristique_ligne` |
 
 ---
 
@@ -35,7 +36,7 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 ### 2.1 Isolation Multi-Tenant Stricte
 - Chaque table référentielle possède une colonne `tenant_id` (`UUID`, `NOT NULL`) en tête des contraintes d'unicité et des index composites.
 - `tenant_id` et `user_id` sont lus **exclusivement** depuis les headers internes `x-tenant-id` et `x-user-id` injectés par `apps/api-gateway`. Tout `tenant_id` envoyé dans le body ou les query params est ignoré/rejeté.
-- Toute référence étrangère (`parent_id`, `parent_sous_famille_id`, `parent_vocabulaire_id`, `child_vocabulaire_id`, `type_entite_id`, `nature_id`, `tva_defaut_id`, `type_article_id`, `unite_id`, `type_entite_indexation_id`, `famille_id`, `sous_famille_id`, `tarification_id`, `tva_id`, `categorie_client_id`, `secteur_zone_id`, `modalite_paiement_id`, `scenario_relance_id`, `article_id`, `client_id`, `elements_lies_ids[]`) doit impérativement appartenir au **même `tenant_id`** que l'entité en cours de création/modification. Toute référence cross-tenant retourne `404 Not Found` (sans fuite d'existence).
+- Toute référence étrangère (`parent_id`, `parent_sous_famille_id`, `parent_vocabulaire_id`, `child_vocabulaire_id`, `type_entite_id`, `nature_id`, `tva_defaut_id`, `type_article_id`, `marque_id`, `modele_id`, `unite_id`, `type_entite_indexation_id`, `famille_id`, `sous_famille_id`, `tarification_id`, `tva_id`, `categorie_client_id`, `secteur_zone_id`, `modalite_paiement_id`, `scenario_relance_id`, `article_id`, `client_id`, `profil_id`, `type_caracteristique_id`, `type_vocabulaire_id`, `valeur_vocabulaire_id`, `elements_lies_ids[]`) doit impérativement appartenir au **même `tenant_id`** que l'entité en cours de création/modification. Toute référence cross-tenant retourne `404 Not Found` (sans fuite d'existence).
 
 ### 2.2 Unicité Normalisée des Codes par Tenant
 - Tous les identifiants métier (`code`, `code_client`) sont **normalisés** côté serveur (`trim().toUpperCase()`) avant validation et persistance, garantissant une unicité **insensible à la casse** au sein d'un même `tenant_id`.
@@ -201,9 +202,11 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 | Champ | Type SQL / Prisma | Contraintes & Règles |
 | :--- | :--- | :--- |
 | `id` | `UUID` | PK |
-| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, famille_id)`, `(tenant_id, sous_famille_id)`, `(tenant_id, type_article_id)`, `(tenant_id, unite_id)`, `(tenant_id, type_entite_indexation_id)` |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, famille_id)`, `(tenant_id, sous_famille_id)`, `(tenant_id, type_article_id)`, `(tenant_id, marque_id)`, `(tenant_id, modele_id)`, `(tenant_id, unite_id)`, `(tenant_id, type_entite_indexation_id)` |
 | `code` | `VARCHAR(30)` | `NOT NULL`, normalisé `UPPER`, regex `^[A-Z0-9_-]{2,30}$`, unique sur `(tenant_id, code)` |
 | `type_article_id` | `UUID` | `NOT NULL`, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — doit appartenir au `TypeVocabulaire` de code **`TYPE_ARTICLE`** du même `tenant_id` |
+| `marque_id` | `UUID` | Nullable, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — si renseigné, doit appartenir au `TypeVocabulaire` **`MARQUE`** du même `tenant_id` et respecter la hiérarchie `TYPE_ARTICLE → MARQUE` dans `ref_vocabulaire_hierarchie` |
+| `modele_id` | `UUID` | Nullable, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — si renseigné, `marque_id` est obligatoire, doit appartenir au `TypeVocabulaire` **`MODELE`** du même `tenant_id` et être lié comme enfant de `marque_id` dans `ref_vocabulaire_hierarchie` |
 | `designation_fr` / `designation_ar` | `VARCHAR(200)` | `designation_fr` `NOT NULL` (non modifiable en vente) |
 | `famille_id` | `UUID` | `NOT NULL`, FK → `ref_famille_article(id)` (`ON DELETE RESTRICT`) |
 | `sous_famille_id` | `UUID` | `NOT NULL`, FK → `ref_sous_famille_article(id)` (`ON DELETE RESTRICT`) |
@@ -214,6 +217,54 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 | `elements_lies_ids` | `JSONB` | `NOT NULL`, défaut `[]` — tableau d'`UUID` d'autres `ref_article_service` du même tenant |
 | `statut` | `ArticleStatus` | `NOT NULL`, défaut `ACTIF` |
 | Audit | Colonnes standard | Obligatoires |
+
+#### `CharacteristicProfile` (`ref_profil_caracteristique`), `CharacteristicProfileLine` (`ref_profil_caracteristique_ligne`) & `ArticleCharacteristic` (`ref_article_caracteristique`)
+
+##### `CharacteristicProfile` (`ref_profil_caracteristique` — En-tête du gabarit)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, type_article_id)`, `(tenant_id, marque_id)`, `(tenant_id, modele_id)` |
+| `type_article_id` | `UUID` | `NOT NULL`, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — doit appartenir au `TypeVocabulaire` **`TYPE_ARTICLE`** du même `tenant_id` |
+| `marque_id` | `UUID` | Nullable, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — si renseigné, doit appartenir au `TypeVocabulaire` **`MARQUE`** du même `tenant_id` |
+| `modele_id` | `UUID` | Nullable, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — si renseigné, `marque_id` est **obligatoire** (`CHECK (modele_id IS NULL OR marque_id IS NOT NULL)`), doit appartenir au `TypeVocabulaire` **`MODELE`** du même `tenant_id` |
+| `heriter_parent` | `BOOLEAN` | `NOT NULL`, défaut `true` — si `true`, fusionne avec les caractéristiques du niveau parent ; si `false`, remplace intégralement les niveaux parents |
+| `statut` | `ActiveStatus` | `NOT NULL`, défaut `ACTIF` |
+| Audit | Colonnes standard | Obligatoires (`created_at`, `created_by`, `updated_at`, `updated_by`, `version_lock`) |
+
+- **Contrainte d'unicité PostgreSQL (`NULLS NOT DISTINCT`) :**
+  `ALTER TABLE ref_profil_caracteristique ADD CONSTRAINT ref_profil_caracteristique_tenant_axes_unique UNIQUE NULLS NOT DISTINCT (tenant_id, type_article_id, marque_id, modele_id);`
+  *(Garantit qu'un seul profil existe par combinaison `(tenant_id, type_article_id, NULL, NULL)`, `(tenant_id, type_article_id, marque_id, NULL)` ou `(tenant_id, type_article_id, marque_id, modele_id)`.)*
+
+##### `CharacteristicProfileLine` (`ref_profil_caracteristique_ligne` — Détails du gabarit)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, profil_id)` et `(tenant_id, type_caracteristique_id)` |
+| `profil_id` | `UUID` | `NOT NULL`, FK → `ref_profil_caracteristique(id)` (`ON DELETE CASCADE`) |
+| `type_caracteristique_id` | `UUID` | `NOT NULL`, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — doit appartenir au `TypeVocabulaire` **`TYPE_CARACTERISTIQUE`** du même `tenant_id` |
+| `saisie_libre` | `BOOLEAN` | `NOT NULL`, défaut `true` |
+| `type_vocabulaire_id` | `UUID` | Nullable, FK → `ref_type_vocabulaire(id)` (`ON DELETE RESTRICT`) — **obligatoire si `saisie_libre === false`**, doit impérativement être **`NULL` si `saisie_libre === true`** |
+| `obligatoire` | `BOOLEAN` | `NOT NULL`, défaut `false` |
+| `ordre_affichage` | `INT` | `NOT NULL`, défaut `0` |
+| `unite_affichage` | `VARCHAR(20)` | Nullable (ex. `MHz`, `Go`, `W`, `mm`) |
+| `inclure_designation_pdf` | `BOOLEAN` | `NOT NULL`, défaut `false` |
+
+- **Contraintes d'intégrité :**
+  - `UNIQUE (tenant_id, profil_id, type_caracteristique_id)`.
+  - `CHECK ((saisie_libre = true AND type_vocabulaire_id IS NULL) OR (saisie_libre = false AND type_vocabulaire_id IS NOT NULL))`.
+
+##### `ArticleCharacteristic` (`ref_article_caracteristique` — Valeurs saisies sur chaque Article)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, article_id)` et `(tenant_id, type_caracteristique_id)` |
+| `article_id` | `UUID` | `NOT NULL`, FK → `ref_article_service(id)` (`ON DELETE CASCADE`) |
+| `type_caracteristique_id` | `UUID` | `NOT NULL`, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — doit appartenir au `TypeVocabulaire` **`TYPE_CARACTERISTIQUE`** du même `tenant_id` |
+| `valeur_texte` | `VARCHAR(255)` | Nullable — renseigné lorsque `saisie_libre === true` (forcé à `NULL` si `saisie_libre === false`) |
+| `valeur_vocabulaire_id` | `UUID` | Nullable, FK → `ref_vocabulaire(id)` (`ON DELETE RESTRICT`) — renseigné lorsque `saisie_libre === false` (forcé à `NULL` si `saisie_libre === true`) |
+
+- **Contrainte d'unicité :** `UNIQUE (tenant_id, article_id, type_caracteristique_id)`.
 
 ### 3.7 Tarification Historisée : `Pricing` (`ref_tarification`) & `PricingPeriod` (`ref_tarification_periode`)
 
@@ -324,12 +375,13 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
   - `code` et `type_valeur` ne sont jamais modifiables via l'API.
 
 ### 4.2 Vocabulaire, Types de Vocabulaire & Hiérarchie par Association (`ref_type_vocabulaire`, `ref_vocabulaire`, `ref_vocabulaire_hierarchie`)
-- **Seed idempotent des types :** `ref_type_vocabulaire` est initialisé par tenant depuis un fichier de référence versionné (`apps/commercial-service/prisma/seeds/vocabulary-types.reference.json`) contenant les types standards (ex. `TYPE_ENTITE`, `NATURE_FAMILLE`, `TYPE_ARTICLE`, `UNITE_MESURE`, `CATEGORIE_ARTICLE`, `CATEGORIE_CLIENT_TAG`, `MARQUE`, `MODELE`, `GOUVERNORAT`, `TYPE_PIECE_JOINTE`, `CANAL_VENTE`). Le seed pré-peuple également de manière idempotente dans `ref_vocabulaire` :
+- **Seed idempotent des types :** `ref_type_vocabulaire` est initialisé par tenant depuis un fichier de référence versionné (`apps/commercial-service/prisma/seeds/vocabulary-types.reference.json`) contenant les types standards : `TYPE_ENTITE`, `NATURE_FAMILLE`, `TYPE_ARTICLE` (`is_hierarchical: true`), `UNITE_MESURE`, **`MARQUE`** (`is_hierarchical: true`, marques fabricants/éditeurs), **`MODELE`** (`is_hierarchical: true`, modèles d'équipements/gammes), **`TYPE_CARACTERISTIQUE`** (`is_hierarchical: false`, ex. Fréquence, Capacité, Norme IP, Couleur, Connectivité...), `CATEGORIE_ARTICLE`, `CATEGORIE_CLIENT_TAG`, `GOUVERNORAT`, `TYPE_PIECE_JOINTE`, `CANAL_VENTE`. Le seed pré-peuple également de manière idempotente dans `ref_vocabulaire` :
   - pour `TYPE_ENTITE` : `DIRECTION_CENTRALE`, `DIRECTION_REGIONALE`, `GOUVERNORAT`, `ZONE`, `SECTEUR` ;
   - pour `NATURE_FAMILLE` : `BIEN`, `SERVICE`, `LICENCE`, `FORFAIT` ;
   - pour `TYPE_ARTICLE` : `SERVICE`, `LICENCE`, `BIEN`, `ELEMENT_FACTURATION` ;
   - pour `UNITE_MESURE` : `UNITE`, `FORFAIT`, `JOUR`, `HEURE`, `LICENCE`.
   Toutes ces valeurs restent librement modifiables ou extensibles par chaque tenant depuis l'écran **Vocabulaires**. L'exécution répétée du seed est strictement idempotente (`upsert` sur `(tenant_id, code)` et `(tenant_id, type_vocabulaire_id, code)`).
+- **Cascade hiérarchique canonique `TYPE_ARTICLE → MARQUE → MODELE` :** la table `ref_vocabulaire_hierarchie` est exploitée pour structurer la cascade métier où un vocabulaire `TYPE_ARTICLE` est parent de `N` vocabulaires `MARQUE`, et chaque `MARQUE` est parente de `N` vocabulaires `MODELE`. Cette hiérarchie pilote le filtrage en cascade sur la fiche Article et sur les Profils de Caractéristiques.
 - **Création indépendante par `TypeVocabulaire` :**
   - Les vocabulaires sont créés normalement et indépendamment dans leur `TypeVocabulaire` respectif **sans renseigner de parent à la création** (aucune colonne `parent_id`).
   - Exemple illustratif (la hiérarchie étant 100 % générique entre n'importe quels types) : des valeurs `CAT1`, `CAT2`, `CAT3` créées dans un type `CATEG` (ou des marques dans `MARQUE`) et des valeurs `CAT11`, `CAT12`, `CAT21`, `CAT22` créées dans un type `SCATEG` (ou des modèles dans `MODELE`).
@@ -382,6 +434,16 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 - **Règles Article / Service :**
   - Cohérence stricte : `sous_famille.famille_id === article.famille_id` (`400`, `ERR-ART-FAMILY-MISMATCH`).
   - `type_article_id` doit référencer un vocabulaire `ACTIF` du même tenant appartenant au `TypeVocabulaire` **`TYPE_ARTICLE`** (`400`, `ERR-ART-INVALID-TYPE`).
+  - **Contrôles de cohérence hiérarchique `TYPE_ARTICLE → MARQUE → MODELE` :**
+    - Si `marque_id` est renseigné : doit exister dans le même `tenant_id` (`404` sinon), appartenir au `TypeVocabulaire` **`MARQUE`** (`ACTIF`, sinon `400`, `ERR-ART-INVALID-BRAND`), et être lié comme enfant de `article.type_article_id` dans `ref_vocabulaire_hierarchie` **dès lors qu'au moins un lien hiérarchique enfant de type `MARQUE` existe pour ce `type_article_id`** (`400`, `ERR-ART-BRAND-HIERARCHY-MISMATCH` sinon).
+    - Si `modele_id` est renseigné : `marque_id` est **obligatoire** (`400`, `ERR-ART-MODEL-REQUIRES-BRAND` sinon), `modele_id` doit exister dans le même `tenant_id` (`404` sinon), appartenir au `TypeVocabulaire` **`MODELE`** (`ACTIF`, sinon `400`, `ERR-ART-INVALID-MODEL`), et être lié comme enfant de `marque_id` dans `ref_vocabulaire_hierarchie` (`400`, `ERR-ART-MODEL-HIERARCHY-MISMATCH` sinon).
+  - **Validation des caractéristiques techniques (`ref_article_caracteristique`) à l'enregistrement (`POST` / `PATCH`) :**
+    - Le service exécute l'algorithme de résolution de profil (§4.11) pour `(article.type_article_id, article.marque_id, article.modele_id)`.
+    - Si un profil résolu existe :
+      1. Vérifie que chaque ligne marquée `obligatoire === true` dispose d'une valeur renseignée (chaîne non vide après `trim()` si `saisie_libre === true`, ou `valeur_vocabulaire_id` non null si `saisie_libre === false`) → sinon rejet `400 Bad Request` (`ERR-ART-CHAR-REQUIRED`).
+      2. Si `saisie_libre === false` et qu'une valeur est transmise : vérifie que `valeur_vocabulaire_id` existe dans `ref_vocabulaire` pour le même `tenant_id` (`404` si cross-tenant/absent), est `ACTIF` et appartient au `type_vocabulaire_id` configuré sur la ligne du profil (`400 Bad Request`, `ERR-ART-CHAR-INVALID-VOCAB` sinon) ; force `valeur_texte = NULL`.
+      3. Si `saisie_libre === true` et qu'une valeur est transmise : persiste `valeur_texte` et force `valeur_vocabulaire_id = NULL`.
+    - En `PATCH`, la liste `caracteristiques` fournie remplace atomiquement (transaction Prisma) les lignes de `ref_article_caracteristique` de l'article.
   - `unite_id` doit référencer un vocabulaire `ACTIF` du même tenant appartenant au `TypeVocabulaire` **`UNITE_MESURE`** (`400`, `ERR-ART-INVALID-UNIT`).
   - `type_entite_indexation_id` (optionnel) : si renseigné, doit référencer un vocabulaire `ACTIF` du même tenant appartenant au `TypeVocabulaire` **`TYPE_ENTITE`** (`400`, `ERR-ART-INVALID-INDEX-TYPE`). Définit le niveau d'entité géographique/organisationnelle autorisé dans la fenêtre **Tarification** pour indexer les tarifs de cet article (`NULL` = tarification globale / non indexée par entité).
   - **Séparation Prix/TVA :** `prix_unitaire_ht` et `taux_tva` ne figurent plus sur la fiche article ; toute tarification (prix HT en millimes et TVA applicable) est portée exclusivement par `ref_tarification` / `ref_tarification_periode`.
@@ -480,6 +542,32 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 - **Simulateur (`POST /api/referentials/penalty-formulas/simulate`) :** Permet de tester une expression (existante ou en cours d'édition) avec des valeurs d'essai (`montant_ht_tnd`, `montant_ttc_tnd`, `nb_jours_retard`, `taux_fixe_pct`, `plafond_pct`, `jours_franchise`) en `< 10 ms`.
 - **Surcharge en facturation (`RG-PEN-02`) :** `modifiable_facture = true` autorise la surcharge manuelle du montant calculé avant validation de facture, avec trace obligatoire dans le journal d'audit.
 
+### 4.11 Profils de Caractéristiques Articles & Algorithme de Résolution (`ref_profil_caracteristique`, `ref_profil_caracteristique_ligne`)
+- **Règles CRUD & Intégrité :**
+  - Un profil est identifié par ses axes `(type_article_id, marque_id?, modele_id?)` au sein d'un `tenant_id`.
+  - **Unicité `NULLS NOT DISTINCT` :** toute tentative de créer ou modifier un profil sur une combinaison déjà existante (y compris avec `marque_id = NULL` et/ou `modele_id = NULL`) retourne `409 Conflict` (`ERR-CHAR-PROF-DUPLICATE`).
+  - **Interdiction de `MODELE` sans `MARQUE` :** si `modele_id` est renseigné alors que `marque_id` est `NULL` → rejet `400 Bad Request` (`ERR-CHAR-PROF-MODEL-REQUIRES-BRAND`).
+  - **Cohérence hiérarchique :** les mêmes contrôles `TYPE_ARTICLE → MARQUE → MODELE` via `ref_vocabulaire_hierarchie` que sur `ref_article_service` s'appliquent (`ERR-ART-INVALID-TYPE`, `ERR-ART-INVALID-BRAND`, `ERR-ART-BRAND-HIERARCHY-MISMATCH`, `ERR-ART-INVALID-MODEL`, `ERR-ART-MODEL-HIERARCHY-MISMATCH`).
+  - **Validation des lignes (`ref_profil_caracteristique_ligne`) :**
+    - `type_caracteristique_id` doit référencer un vocabulaire `ACTIF` du même `tenant_id` appartenant au `TypeVocabulaire` **`TYPE_CARACTERISTIQUE`** (`400`, `ERR-CHAR-PROF-INVALID-CHAR-TYPE` ; `404` si cross-tenant/absent).
+    - Unicité de `type_caracteristique_id` au sein d'un même profil.
+    - Si `saisie_libre === false` : `type_vocabulaire_id` est **obligatoire** et doit référencer un `ref_type_vocabulaire` existant du même `tenant_id` (`400`, `ERR-CHAR-PROF-VOCAB-TYPE-REQUIRED` ; `404` si cross-tenant/absent).
+    - Si `saisie_libre === true` : `type_vocabulaire_id` doit impérativement être `NULL` (`400`, `ERR-CHAR-PROF-VOCAB-TYPE-FORBIDDEN`).
+- **Algorithme déterministe de résolution (`GET /api/referentials/characteristic-profiles/resolve`) :**
+  - **Paramètres :** `typeArticleId` (requis, UUID), `marqueId` (optionnel, UUID), `modeleId` (optionnel, UUID — rejet `400` `ERR-CHAR-PROF-MODEL-REQUIRES-BRAND` si fourni sans `marqueId`).
+  - **Étape 1 — Recherche jusqu'à 3 profils `ACTIF` du tenant courant par ordre de spécificité croissante :**
+    1. **Niveau 1 (Base — `TYPE_ARTICLE`) :** `(tenant_id, typeArticleId, NULL, NULL)`
+    2. **Niveau 2 (Marque — `MARQUE`) :** `(tenant_id, typeArticleId, marqueId, NULL)` *(uniquement si `marqueId` est fourni)*
+    3. **Niveau 3 (Modèle — `MODELE`) :** `(tenant_id, typeArticleId, marqueId, modeleId)` *(uniquement si `modeleId` est fourni)*
+  - **Étape 2 — Fusion / Héritage séquentiel (du niveau 1 au niveau 3) :**
+    - On maintient une table indexée par `type_caracteristique_id`.
+    - Si un niveau n'a aucun profil `ACTIF`, on conserve intégralement le résultat accumulé au niveau précédent (repli automatique sur le parent).
+    - Si un niveau possède un profil `ACTIF` avec **`heriter_parent === false`**, il **remplace complètement** la liste des caractéristiques accumulées aux niveaux précédents.
+    - Si un niveau possède un profil `ACTIF` avec **`heriter_parent === true`**, il **fusionne** ses lignes avec celles héritées ; en cas de même `type_caracteristique_id`, la définition du niveau le plus spécifique surcharge celle du parent (y compris `saisie_libre`, `type_vocabulaire_id`, `obligatoire`, `ordre_affichage`, `unite_affichage`, `inclure_designation_pdf` et `source_level`).
+  - **Étape 3 — Tri & Enrichissement :**
+    - Retourne la liste finale ordonnée par **`ordre_affichage ASC`** (puis par `type_caracteristique.libelle_fr ASC`).
+    - Chaque ligne inclut son **`source_level`** (`TYPE_ARTICLE` | `MARQUE` | `MODELE`) ainsi que, lorsque `saisie_libre === false`, la liste complète des valeurs **`ref_vocabulaire` actives** (`statut = ACTIF`) du `type_vocabulaire_id` pour le tenant courant (triées par `ordre_affichage ASC`, `libelle_fr ASC`).
+
 ---
 
 ## 5. Algorithme Anti-Cycle & Catalogue des Codes d'Erreur
@@ -532,9 +620,21 @@ Exécuté dans `vocabularies.service.ts` avant toute association `POST /api/refe
 | `ERR-ART-001` | `409` | Code article déjà existant dans le tenant |
 | `ERR-ART-FAMILY-MISMATCH` | `400` | `sous_famille_id` n'appartient pas à `famille_id` |
 | `ERR-ART-INVALID-TYPE` | `400` | `type_article_id` n'appartient pas au `TypeVocabulaire` `TYPE_ARTICLE` actif du tenant |
+| `ERR-ART-INVALID-BRAND` | `400` | `marque_id` n'appartient pas au `TypeVocabulaire` `MARQUE` actif du tenant |
+| `ERR-ART-BRAND-HIERARCHY-MISMATCH` | `400` | `marque_id` n'est pas liée comme enfant de `type_article_id` dans `ref_vocabulaire_hierarchie` (alors que des liens existent) |
+| `ERR-ART-MODEL-REQUIRES-BRAND` | `400` | `modele_id` renseigné sans `marque_id` sur un article |
+| `ERR-ART-INVALID-MODEL` | `400` | `modele_id` n'appartient pas au `TypeVocabulaire` `MODELE` actif du tenant |
+| `ERR-ART-MODEL-HIERARCHY-MISMATCH` | `400` | `modele_id` n'est pas lié comme enfant de `marque_id` dans `ref_vocabulaire_hierarchie` |
+| `ERR-ART-CHAR-REQUIRED` | `400` | Caractéristique marquée `obligatoire = true` dans le profil résolu non renseignée sur l'article |
+| `ERR-ART-CHAR-INVALID-VOCAB` | `400` | `valeur_vocabulaire_id` n'appartient pas au `type_vocabulaire_id` configuré sur la ligne du profil résolu (ou vocabulaire inactif) |
 | `ERR-ART-INVALID-UNIT` | `400` | `unite_id` n'appartient pas au `TypeVocabulaire` `UNITE_MESURE` actif du tenant |
 | `ERR-ART-INVALID-INDEX-TYPE` | `400` | `type_entite_indexation_id` n'appartient pas au `TypeVocabulaire` `TYPE_ENTITE` actif du tenant |
 | `ERR-ART-SELF-LINK` | `400` | Un article ne peut pas se référencer lui-même dans `elements_lies_ids` |
+| `ERR-CHAR-PROF-DUPLICATE` | `409` | Profil de caractéristiques déjà existant pour `(tenant_id, type_article_id, marque_id, modele_id)` (`NULLS NOT DISTINCT`) |
+| `ERR-CHAR-PROF-MODEL-REQUIRES-BRAND` | `400` | `modele_id` renseigné sans `marque_id` sur un profil de caractéristiques ou une requête `/resolve` |
+| `ERR-CHAR-PROF-INVALID-CHAR-TYPE` | `400` | `type_caracteristique_id` n'appartient pas au `TypeVocabulaire` `TYPE_CARACTERISTIQUE` actif du tenant |
+| `ERR-CHAR-PROF-VOCAB-TYPE-REQUIRED` | `400` | `type_vocabulaire_id` manquant alors que `saisie_libre = false` |
+| `ERR-CHAR-PROF-VOCAB-TYPE-FORBIDDEN` | `400` | `type_vocabulaire_id` renseigné alors que `saisie_libre = true` |
 | `ERR-TAR-DUPLICATE` | `409` | Combinaison `(article_id, secteur_zone_id, categorie_client_id)` déjà existante dans `ref_tarification` |
 | `ERR-TAR-INDEX-ENTITY-MISMATCH` | `400` | `secteur_zone.type_entite_id` ne correspond pas à `article.type_entite_indexation_id` (ou article non indexé) |
 | `ERR-TAR-DATE-INVALID` | `400` | `new.date_debut <= currentOpenPeriod.date_debut` lors de l'ouverture d'une nouvelle période tarifaire |
@@ -565,7 +665,7 @@ Module `REFERENTIALS` (en complément des permissions existantes `menu:referenti
 | `vocabularies:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.vocabulariesManage` | CRUD Vocabulaires |
 | `sectors:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.sectorsManage` | CRUD Secteurs / Zones / Directions Régionales |
 | `taxes:manage` *(existant)* | `ACTION` | `REFERENTIALS` | `permissions.referentials.taxesManage` | CRUD Référentiel TVA (`ref_tva`) |
-| `products:manage` *(existant)* | `ACTION` | `REFERENTIALS` | `permissions.referentials.productsManage` | CRUD Familles, Sous-Familles, Articles/Services |
+| `products:manage` *(existant)* | `ACTION` | `REFERENTIALS` | `permissions.referentials.productsManage` | CRUD Familles, Sous-Familles, Articles/Services & Profils de Caractéristiques |
 | `customers:manage` *(existant)* | `ACTION` | `REFERENTIALS` | `permissions.referentials.customersManage` | CRUD Catégories Clients & Clients |
 | `price_lists:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.priceListsManage` | CRUD Tarification historisée (`ref_tarification` / périodes) & Fiches Tarifs |
 | `payment_terms:manage` | `ACTION` | `REFERENTIALS` | `permissions.referentials.paymentTermsManage` | CRUD Modalités de Paiement |
@@ -584,7 +684,7 @@ Chaque mutation persistée dans `commercial-service` publie un événement confo
 - `commercial.referential.vocabulary_child_unlinked`
 - `commercial.referential.pricing_period_opened`
 
-Payload normatif : `entity_type` (ex. `GENERAL_PARAMETER`, `VOCABULARY`, `SECTOR_ZONE`, `VAT_RATE`, `ARTICLE_FAMILY`, `ARTICLE_SUBFAMILY`, `ARTICLE_SERVICE`, `PRICING`, `PRICING_PERIOD`, `CUSTOMER_CATEGORY`, `CUSTOMER`, `PRICE_LIST`, `PAYMENT_TERM`, `REASON_ACTION`, `PENALTY_FORMULA`), `entity_id` (`UUID`), `code` (`string`), `previous_status?`, `new_status?`, `changed_fields[]`.  
+Payload normatif : `entity_type` (ex. `GENERAL_PARAMETER`, `VOCABULARY`, `SECTOR_ZONE`, `VAT_RATE`, `ARTICLE_FAMILY`, `ARTICLE_SUBFAMILY`, `ARTICLE_SERVICE`, `CHARACTERISTIC_PROFILE`, `PRICING`, `PRICING_PERIOD`, `CUSTOMER_CATEGORY`, `CUSTOMER`, `PRICE_LIST`, `PAYMENT_TERM`, `REASON_ACTION`, `PENALTY_FORMULA`), `entity_id` (`UUID`), `code` (`string`), `previous_status?`, `new_status?`, `changed_fields[]`.  
 `audit-service` consomme `commercial.events` de manière asynchrone et idempotente (`UNIQUE(event_id)`). Aucun appel HTTP synchrone vers `audit-service`.
 
 ---
@@ -600,7 +700,7 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
 - **Rattachement Sidebar — Menu parent « Paramétrage »** (FR : *Paramétrage* / AR : *الإعدادات*, conformément à [design-system.md](../../../01-architecture/design-system.md#41-arborescence-de-navigation-de-la-sidebar-appserp-web)) :
   - Tous les écrans référentiels ci-dessous sont regroupés dans le menu parent accordéon dépliable **« Paramétrage »** :
     - **Actifs dès le premier lot :** **Paramètres Généraux** (`/referentials/parameters`) et **Vocabulaires** (`/referentials/vocabularies`).
-    - **Prêts à accueillir les lots suivants :** Secteurs/Zones (`/referentials/sectors`), TVA (`/referentials/vat-rates`), Catalogue Articles (`/referentials/catalog`), Tarification (`/referentials/pricing`), Catégories Clients (`/referentials/customer-categories`), Clients (`/referentials/customers`), Fiches Tarifs (`/referentials/price-lists`), Modalités de paiement (`/referentials/payment-terms`), Motifs/Relances (`/referentials/reasons-dunning`), Formules de pénalité (`/referentials/penalty-formulas`).
+    - **Prêts à accueillir les lots suivants :** Secteurs/Zones (`/referentials/sectors`), TVA (`/referentials/vat-rates`), Catalogue Articles (`/referentials/catalog`), **Profils de Caractéristiques (`/referentials/characteristic-profiles`)**, Tarification (`/referentials/pricing`), Catégories Clients (`/referentials/customer-categories`), Clients (`/referentials/customers`), Fiches Tarifs (`/referentials/price-lists`), Modalités de paiement (`/referentials/payment-terms`), Motifs/Relances (`/referentials/reasons-dunning`), Formules de pénalité (`/referentials/penalty-formulas`).
   - **Visibilité RBAC :** Le menu parent « Paramétrage » n'est affiché dans la sidebar que si l'utilisateur dispose d'au moins une permission donnant accès à l'un de ses sous-éléments actifs (`referentials:read` ou une permission `*:manage` correspondante).
   - **Ouverture automatique (Deep-link) :** Une navigation directe vers une URL enfant (ex. `/referentials/vocabularies`, `/referentials/parameters`, ...) déplie automatiquement le menu parent « Paramétrage » et met en surbrillance l'entrée active (`aria-current="page"`).
   - **RTL & Thème :** Chevrons directionnels conformes RTL, indentation logique (`ps-*`/`ms-*`/`border-s`) et tokens sémantiques Clair/Sombre.
@@ -636,9 +736,29 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
   - **Volet `end` — 3 panneaux de détails strictement séparés selon le nœud sélectionné :**
     1. **Panneau Détails Famille :** `code` (LTR), `libelle_fr/ar`, `nature_id` (dropdown issu du vocabulaire `NATURE_FAMILLE`), `tva_defaut_id` (dropdown issu de `ref_tva`), `compte_produit` (LTR), `axe_analytique_code` (LTR), statut, bouton « + Nouvelle Sous-Famille ».
     2. **Panneau Détails Sous-Famille :** `code` (LTR), `famille_id`, `parent_sous_famille_id` (sous-famille parente de la même famille), `libelle_fr/ar`, `remise_max_pct`, `description`, statut, boutons « + Sous-Famille fille » et « + Nouvel Article ».
-    3. **Panneau Détails Article / Service :** `code` (LTR), `type_article_id` (dropdown issu du vocabulaire `TYPE_ARTICLE`), `designation_fr/ar`, `famille_id`, `sous_famille_id` (filtré en cascade), `unite_id` (dropdown issu de `UNITE_MESURE`), `type_entite_indexation_id` (dropdown optionnel issu de `TYPE_ENTITE` — « Global / non indexé » si vide), switch `soumis_fodec`, switch `prix_verrouille_facture`, sélecteur multi-valeurs `elements_lies_ids`, statut (`ACTIF` / `INACTIF` / `OBSOLETE`). *(Aucun champ prix ni TVA sur la fiche article.)*
+    3. **Panneau Détails Article / Service :** `code` (LTR, `<Label required />`), `type_article_id` (dropdown `<Label required />` issu du vocabulaire `TYPE_ARTICLE`), **`marque_id`** (combobox/select optionnel en cascade filtré sur les enfants `MARQUE` du `TYPE_ARTICLE` via `ref_vocabulaire_hierarchie`), **`modele_id`** (combobox/select optionnel en cascade filtré sur les enfants `MODELE` de la `MARQUE` via `ref_vocabulaire_hierarchie`, désactivé tant qu'aucune `Marque` n'est sélectionnée), `designation_fr/ar`, `famille_id`, `sous_famille_id` (filtré en cascade), `unite_id` (dropdown issu de `UNITE_MESURE`), `type_entite_indexation_id` (dropdown optionnel issu de `TYPE_ENTITE` — « Global / non indexé » si vide), switch `soumis_fodec`, switch `prix_verrouille_facture`, sélecteur multi-valeurs `elements_lies_ids`, statut (`ACTIF` / `INACTIF` / `OBSOLETE`). *(Aucun champ prix ni TVA sur la fiche article.)*
+       - **Section dédiée « Caractéristiques techniques » (en bas du panneau Article) :**
+         - Se charge automatiquement via `GET /api/referentials/characteristic-profiles/resolve` dès la sélection de `type_article_id`, puis se réactualise automatiquement lors du changement de `marque_id` ou `modele_id`.
+         - Affiche pour chaque caractéristique du profil résolu (ordonnée par `ordre_affichage ASC`) :
+           - un champ texte (avec suffixe `unite_affichage` si renseigné) lorsque `saisie_libre === true` ;
+           - un select alimenté par les valeurs `ref_vocabulaire` actives retournées par `/resolve` lorsque `saisie_libre === false`.
+         - Affiche dynamiquement l'astérisque rouge **`<Label required />`** (et `aria-required="true"`) sur toute caractéristique marquée `obligatoire === true`, avec la légende discrète `* Champs obligatoires` / `* حقول إلزامية` (règle `06-ui-i18n-theming.md`, zéro `*` en dur dans les fichiers i18n).
+         - **Préservation UX (zéro ressaisie) :** lorsque l'utilisateur change de `Marque` ou de `Modèle`, les valeurs déjà saisies dans le formulaire sont automatiquement conservées pour tout `type_caracteristique_id` toujours présent dans le nouveau profil résolu.
 
-### 7.6 Écran « Tarification » (`/referentials/pricing`)
+### 7.6 Écran « Profils de Caractéristiques » (`/referentials/characteristic-profiles`)
+- Sous-élément du menu parent **« Paramétrage »**, accessible si `<Can anyOf={["referentials:read", "products:manage"]}>`.
+- **Vue Liste :** DataTable filtrable par `TYPE_ARTICLE`, `MARQUE`, `MODELE`, `Statut` (`ACTIF` / `INACTIF`) + bouton **« + Nouveau profil »** (conditionné par `<Can permission="products:manage">`), avec les 4 états UI obligatoires (*Skeleton*, *Empty*, *Error + Réessayer*, *Success*).
+- **Formulaire Maître-Détail :**
+  - **En-tête :** selects en cascade (`TYPE_ARTICLE` `<Label required />` → `MARQUE` filtrée via `ref_vocabulaire_hierarchie` → `MODELE` filtré via `ref_vocabulaire_hierarchie`), switch **`Hériter des caractéristiques du niveau parent`** (`heriter_parent`, défaut `true`), légende discrète `* Champs obligatoires` / `* حقول إلزامية`.
+  - **Grille dynamique des lignes (`ref_profil_caracteristique_ligne`) :** ajout / suppression / réordonnancement de lignes avec en-têtes de colonnes `<Label required />` sur les colonnes obligatoires :
+    - `TYPE_CARACTERISTIQUE` (select `<Label required />` issu du vocabulaire `TYPE_CARACTERISTIQUE`),
+    - switch `Saisie libre` (`saisie_libre`),
+    - select conditionnel `Type de vocabulaire` (`type_vocabulaire_id`, **`required` dynamique** via `<Label required={!line.saisie_libre} />` et `aria-required={!line.saisie_libre}`, masqué/désactivé si `saisie_libre === true`),
+    - switch `Obligatoire`, `Unité` (`unite_affichage`, `dir="ltr"`), `Ordre` (`ordre_affichage`, `dir="ltr" tabular-nums`), switch `Inclure désignation PDF`.
+  - **Bouton « Aperçu du profil fusionné » :** appelle `GET /api/referentials/characteristic-profiles/resolve` pour la combinaison courante et affiche dans un tiroir/panneau la liste finale fusionnée avec un badge indiquant le niveau source (`TYPE_ARTICLE`, `MARQUE` ou `MODELE`) de chaque caractéristique.
+  - Conformité stricte FR/AR (zéro texte en dur), RTL/LTR (propriétés logiques Tailwind, `rtl:rotate-180`), Dark/Light (tokens sémantiques).
+
+### 7.7 Écran « Tarification » (`/referentials/pricing`)
 - Sous-élément du menu parent **« Paramétrage »**, accessible si `<Can anyOf={["referentials:read", "price_lists:manage"]}>`.
 - **Sélection d'article & Combinaisons d'indexation :**
   - Recherche et sélection d'un article actif du catalogue.
@@ -652,7 +772,7 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
   - Formulaire saisissant `date_debut`, `prix_unitaire_ht` (3 décimales TND, `dir="ltr"`), et `tva_id` (pré-rempli depuis la période courante ou `famille.tva_defaut_id`).
   - Affiche explicitement un bandeau d'information indiquant la **date de clôture automatique (`J-1`)** qui sera appliquée à la période ouverte précédente avant confirmation.
 
-### 7.7 Écrans Complémentaires (CRUD 07 à 12)
+### 7.8 Écrans Complémentaires (CRUD 07 à 12)
 - **Catégories Clients (`/referentials/customer-categories`) :** Table + `Sheet` avec badges de risque sémantiques (`SOLVABLE` Emerald, `MOYENNEMENT_SOLVABLE` Sky, `A_RISQUE` Amber, `PONCTUEL` Secondary).
 - **Clients (`/referentials/customers`) :** DataTable multicritères + fiche détaillée structurée en onglets (*Identité & Fiscalité / Suspension TVA*, *Paramètres Financiers & Encours*, *Contacts*). `encours_consomme_tnd` affiché en lecture seule (`dir="ltr" tabular-nums`) ; badge verrouillé si `BLOQUE_RECOUVREMENT` ou `CONTENTIEUX`.
 - **Fiches Tarifs (`/referentials/price-lists`) :** Vue maître-détail (En-tête + grille éditable de paliers `[qte_min, qte_max]`, prix HT, remise %), validation instantanée anti-chevauchement, actions *Activer*, *Archiver* et *Dupliquer (avec révision %)*.

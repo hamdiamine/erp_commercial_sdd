@@ -35,6 +35,8 @@ tags:
     description: Référentiel dédié des taux de TVA tunisiens (ref_tva) par tenant
   - name: Referentials - Catalog
     description: Catalogue unifié des articles (Familles, Sous-Familles récursives et Articles/Services)
+  - name: Referentials - CharacteristicProfiles
+    description: Profils dynamiques de caractéristiques articles (hiérarchie TYPE_ARTICLE -> MARQUE -> MODELE, héritage et résolution déterministe)
   - name: Referentials - Pricing
     description: Tarification historisée par périodes (période ouverte unique et clôture atomique à J-1)
   - name: Referentials - Customers
@@ -1407,6 +1409,21 @@ paths:
           schema:
             type: string
             format: uuid
+        - name: type_article_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: marque_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: modele_id
+          in: query
+          schema:
+            type: string
+            format: uuid
         - name: statut
           in: query
           schema:
@@ -1534,6 +1551,204 @@ paths:
             application/json:
               schema:
                 $ref: '#/components/schemas/ArticleService'
+
+  # ==========================================================================
+  # REFERENTIALS — 5B. Profils de Caractéristiques Articles (ref_profil_caracteristique)
+  # ==========================================================================
+  /api/referentials/characteristic-profiles:
+    get:
+      tags: [Referentials - CharacteristicProfiles]
+      summary: Lister et filtrer les profils de caractéristiques articles du tenant courant
+      x-required-permission:
+        - referentials:read
+        - products:manage
+      parameters:
+        - name: type_article_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: marque_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: modele_id
+          in: query
+          schema:
+            type: string
+            format: uuid
+        - name: statut
+          in: query
+          schema:
+            type: string
+            enum: [ACTIF, INACTIF]
+        - name: page
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            default: 1
+        - name: limit
+          in: query
+          schema:
+            type: integer
+            minimum: 1
+            maximum: 100
+            default: 20
+      responses:
+        '200':
+          description: Liste paginée des profils de caractéristiques
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/CharacteristicProfile'
+                  meta:
+                    $ref: '#/components/schemas/PaginationMeta'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+    post:
+      tags: [Referentials - CharacteristicProfiles]
+      summary: Créer un profil de caractéristiques articles (avec ses lignes)
+      x-required-permission: products:manage
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateCharacteristicProfileRequest'
+      responses:
+        '201':
+          description: Profil de caractéristiques créé
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CharacteristicProfile'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/characteristic-profiles/resolve:
+    get:
+      tags: [Referentials - CharacteristicProfiles]
+      summary: Résoudre de façon déterministe la liste finale des caractéristiques pour (typeArticleId, marqueId?, modeleId?)
+      x-required-permission:
+        - referentials:read
+        - products:manage
+      parameters:
+        - name: typeArticleId
+          in: query
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: marqueId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+        - name: modeleId
+          in: query
+          required: false
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Liste résolue et ordonnée des caractéristiques (avec héritage/remplacement et valeurs vocabulaire actives)
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ResolvedCharacteristicProfileResponse'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+
+  /api/referentials/characteristic-profiles/{id}:
+    get:
+      tags: [Referentials - CharacteristicProfiles]
+      summary: Récupérer le détail d'un profil de caractéristiques articles
+      x-required-permission:
+        - referentials:read
+        - products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du profil et ses lignes
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CharacteristicProfile'
+        '404':
+          $ref: '#/components/responses/NotFound'
+    patch:
+      tags: [Referentials - CharacteristicProfiles]
+      summary: Mettre à jour un profil de caractéristiques articles et ses lignes
+      x-required-permission: products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/UpdateCharacteristicProfileRequest'
+      responses:
+        '200':
+          description: Profil mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CharacteristicProfile'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '404':
+          $ref: '#/components/responses/NotFound'
+        '409':
+          $ref: '#/components/responses/Conflict'
+
+  /api/referentials/characteristic-profiles/{id}/status:
+    patch:
+      tags: [Referentials - CharacteristicProfiles]
+      summary: Activer ou désactiver un profil de caractéristiques articles
+      x-required-permission: products:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              additionalProperties: false
+              required: [statut]
+              properties:
+                statut:
+                  type: string
+                  enum: [ACTIF, INACTIF]
+      responses:
+        '200':
+          description: Statut du profil mis à jour
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/CharacteristicProfile'
+        '404':
+          $ref: '#/components/responses/NotFound'
 
   # ==========================================================================
   # REFERENTIALS — 6. Tarification Historisée par Périodes (ref_tarification & ref_tarification_periode)
@@ -5399,6 +5614,22 @@ components:
           description: FK vers ref_vocabulaire(id) de type TYPE_ARTICLE du même tenant
         type_article:
           $ref: '#/components/schemas/VocabularySummary'
+        marque_id:
+          type: [string, 'null']
+          format: uuid
+          description: FK optionnelle vers ref_vocabulaire(id) de type MARQUE du même tenant (cascade TYPE_ARTICLE -> MARQUE)
+        marque:
+          oneOf:
+            - $ref: '#/components/schemas/VocabularySummary'
+            - type: 'null'
+        modele_id:
+          type: [string, 'null']
+          format: uuid
+          description: FK optionnelle vers ref_vocabulaire(id) de type MODELE du même tenant (cascade MARQUE -> MODELE ; requiert marque_id)
+        modele:
+          oneOf:
+            - $ref: '#/components/schemas/VocabularySummary'
+            - type: 'null'
         designation_fr:
           type: string
         designation_ar:
@@ -5432,6 +5663,10 @@ components:
           items:
             type: string
             format: uuid
+        caracteristiques:
+          type: array
+          items:
+            $ref: '#/components/schemas/ArticleCharacteristic'
         statut:
           type: string
           enum: [ACTIF, INACTIF, OBSOLETE]
@@ -5481,6 +5716,12 @@ components:
         type_article_id:
           type: string
           format: uuid
+        marque_id:
+          type: [string, 'null']
+          format: uuid
+        modele_id:
+          type: [string, 'null']
+          format: uuid
         designation_fr:
           type: string
         designation_ar:
@@ -5509,6 +5750,11 @@ components:
             type: string
             format: uuid
           default: []
+        caracteristiques:
+          type: array
+          items:
+            $ref: '#/components/schemas/ArticleCharacteristicInput'
+          default: []
 
     UpdateArticleServiceRequest:
       type: object
@@ -5519,6 +5765,12 @@ components:
           pattern: '^[A-Za-z0-9_-]{2,30}$'
         type_article_id:
           type: string
+          format: uuid
+        marque_id:
+          type: [string, 'null']
+          format: uuid
+        modele_id:
+          type: [string, 'null']
           format: uuid
         designation_fr:
           type: string
@@ -5545,8 +5797,251 @@ components:
           items:
             type: string
             format: uuid
+        caracteristiques:
+          type: array
+          items:
+            $ref: '#/components/schemas/ArticleCharacteristicInput'
         version_lock:
           type: integer
+
+    ArticleCharacteristic:
+      type: object
+      required: [id, tenant_id, article_id, type_caracteristique_id]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        article_id:
+          type: string
+          format: uuid
+        type_caracteristique_id:
+          type: string
+          format: uuid
+        type_caracteristique:
+          $ref: '#/components/schemas/VocabularySummary'
+        valeur_texte:
+          type: [string, 'null']
+          maxLength: 255
+        valeur_vocabulaire_id:
+          type: [string, 'null']
+          format: uuid
+        valeur_vocabulaire:
+          oneOf:
+            - $ref: '#/components/schemas/VocabularySummary'
+            - type: 'null'
+
+    ArticleCharacteristicInput:
+      type: object
+      additionalProperties: false
+      required: [type_caracteristique_id]
+      properties:
+        type_caracteristique_id:
+          type: string
+          format: uuid
+        valeur_texte:
+          type: [string, 'null']
+          maxLength: 255
+        valeur_vocabulaire_id:
+          type: [string, 'null']
+          format: uuid
+
+    CharacteristicProfileLine:
+      type: object
+      required: [id, tenant_id, profil_id, type_caracteristique_id, saisie_libre, obligatoire, ordre_affichage, inclure_designation_pdf]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        profil_id:
+          type: string
+          format: uuid
+        type_caracteristique_id:
+          type: string
+          format: uuid
+        type_caracteristique:
+          $ref: '#/components/schemas/VocabularySummary'
+        saisie_libre:
+          type: boolean
+        type_vocabulaire_id:
+          type: [string, 'null']
+          format: uuid
+        obligatoire:
+          type: boolean
+        ordre_affichage:
+          type: integer
+        unite_affichage:
+          type: [string, 'null']
+          maxLength: 20
+        inclure_designation_pdf:
+          type: boolean
+
+    CharacteristicProfileLineInput:
+      type: object
+      additionalProperties: false
+      required: [type_caracteristique_id, saisie_libre]
+      properties:
+        type_caracteristique_id:
+          type: string
+          format: uuid
+        saisie_libre:
+          type: boolean
+          default: true
+        type_vocabulaire_id:
+          type: [string, 'null']
+          format: uuid
+        obligatoire:
+          type: boolean
+          default: false
+        ordre_affichage:
+          type: integer
+          default: 0
+        unite_affichage:
+          type: [string, 'null']
+          maxLength: 20
+        inclure_designation_pdf:
+          type: boolean
+          default: false
+
+    CharacteristicProfile:
+      type: object
+      required: [id, tenant_id, type_article_id, heriter_parent, statut, lignes, version_lock]
+      properties:
+        id:
+          type: string
+          format: uuid
+        tenant_id:
+          type: string
+          format: uuid
+        type_article_id:
+          type: string
+          format: uuid
+        type_article:
+          $ref: '#/components/schemas/VocabularySummary'
+        marque_id:
+          type: [string, 'null']
+          format: uuid
+        marque:
+          oneOf:
+            - $ref: '#/components/schemas/VocabularySummary'
+            - type: 'null'
+        modele_id:
+          type: [string, 'null']
+          format: uuid
+        modele:
+          oneOf:
+            - $ref: '#/components/schemas/VocabularySummary'
+            - type: 'null'
+        heriter_parent:
+          type: boolean
+        statut:
+          type: string
+          enum: [ACTIF, INACTIF]
+        lignes:
+          type: array
+          items:
+            $ref: '#/components/schemas/CharacteristicProfileLine'
+        version_lock:
+          type: integer
+
+    CreateCharacteristicProfileRequest:
+      type: object
+      additionalProperties: false
+      required: [type_article_id, lignes]
+      properties:
+        type_article_id:
+          type: string
+          format: uuid
+        marque_id:
+          type: [string, 'null']
+          format: uuid
+        modele_id:
+          type: [string, 'null']
+          format: uuid
+        heriter_parent:
+          type: boolean
+          default: true
+        lignes:
+          type: array
+          items:
+            $ref: '#/components/schemas/CharacteristicProfileLineInput'
+
+    UpdateCharacteristicProfileRequest:
+      type: object
+      additionalProperties: false
+      properties:
+        type_article_id:
+          type: string
+          format: uuid
+        marque_id:
+          type: [string, 'null']
+          format: uuid
+        modele_id:
+          type: [string, 'null']
+          format: uuid
+        heriter_parent:
+          type: boolean
+        lignes:
+          type: array
+          items:
+            $ref: '#/components/schemas/CharacteristicProfileLineInput'
+        version_lock:
+          type: integer
+
+    ResolvedCharacteristicLine:
+      type: object
+      required: [type_caracteristique_id, type_caracteristique, saisie_libre, obligatoire, ordre_affichage, inclure_designation_pdf, source_level, vocabulary_options]
+      properties:
+        type_caracteristique_id:
+          type: string
+          format: uuid
+        type_caracteristique:
+          $ref: '#/components/schemas/VocabularySummary'
+        saisie_libre:
+          type: boolean
+        type_vocabulaire_id:
+          type: [string, 'null']
+          format: uuid
+        obligatoire:
+          type: boolean
+        ordre_affichage:
+          type: integer
+        unite_affichage:
+          type: [string, 'null']
+          maxLength: 20
+        inclure_designation_pdf:
+          type: boolean
+        source_level:
+          type: string
+          enum: [TYPE_ARTICLE, MARQUE, MODELE]
+        vocabulary_options:
+          type: array
+          description: Valeurs ref_vocabulaire actives du type_vocabulaire_id lorsque saisie_libre === false (tableau vide si saisie_libre === true)
+          items:
+            $ref: '#/components/schemas/VocabularySummary'
+
+    ResolvedCharacteristicProfileResponse:
+      type: object
+      required: [type_article_id, marque_id, modele_id, lignes]
+      properties:
+        type_article_id:
+          type: string
+          format: uuid
+        marque_id:
+          type: [string, 'null']
+          format: uuid
+        modele_id:
+          type: [string, 'null']
+          format: uuid
+        lignes:
+          type: array
+          items:
+            $ref: '#/components/schemas/ResolvedCharacteristicLine'
 
     PricingPeriod:
       type: object
