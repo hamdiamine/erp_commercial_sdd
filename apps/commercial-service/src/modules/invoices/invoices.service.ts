@@ -16,6 +16,11 @@ import type {
   PaymentSettlementStatus,
   TariffSource
 } from "../../generated/prisma/index.js";
+import {
+  createEmptyLinkedDocuments,
+  type InvoiceLinkedPaymentItem,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 import { generateInvoicePdfBuffer } from "../../lib/invoice-pdf.js";
 import type { CommercialEventPublisher } from "../../lib/kafka.js";
@@ -234,6 +239,8 @@ export interface InvoiceDto {
   echeancier: PaymentScheduleDto[];
   avoirs: InvoiceCreditNoteLinkDto[];
   delivery_notes: InvoiceDeliveryNoteLinkDto[];
+  reglementsLies?: InvoiceLinkedPaymentItem[];
+  documentsLies?: LinkedDocumentsGroup;
 }
 
 export interface PaginatedInvoicesDto {
@@ -560,7 +567,9 @@ function toDto(record: InvoiceRecord, todayIso: string): InvoiceDto {
       numero_bl: link.numero_bl,
       type_document: link.type_document,
       date_livraison: formatIsoDate(link.date_livraison)
-    }))
+    })),
+    reglementsLies: record.reglementsLies ?? [],
+    documentsLies: record.documentsLies ?? createEmptyLinkedDocuments()
   };
 }
 

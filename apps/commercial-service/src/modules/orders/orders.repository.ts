@@ -1,6 +1,5 @@
 import crypto from "node:crypto";
 import type {
-  DeliveryNoteStatus,
   LineDiscountType,
   OrderStatus,
   Prisma,
@@ -8,6 +7,12 @@ import type {
   QuoteStatus,
   TariffSource
 } from "../../generated/prisma/index.js";
+import {
+  createEmptyLinkedDocuments,
+  deduplicateDocumentLinks,
+  formatIsoDateOnly,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 import type {
   QuoteCustomerSummaryRecord,
@@ -136,6 +141,7 @@ export interface OrderRecord {
     has_uninvoiced_delivered_lines: boolean;
     has_direct_remaining_lines: boolean;
   };
+  documentsLies?: LinkedDocumentsGroup;
 }
 
 export interface OrderLineWriteData {
@@ -322,8 +328,12 @@ const ORDER_INCLUDE = {
   devis: {
     select: {
       id: true,
+      tenant_id: true,
       numero_devis: true,
-      version_num: true
+      version_num: true,
+      date_devis: true,
+      statut: true,
+      total_ttc: true
     }
   },
   client: {
@@ -365,23 +375,85 @@ const ORDER_INCLUDE = {
       libelle_ar: true
     }
   },
+  delivery_notes: {
+    select: {
+      id: true,
+      tenant_id: true,
+      numero_bl: true,
+      date_livraison: true,
+      statut: true,
+      montant_ttc: true,
+      invoice_links: {
+        select: {
+          facture: {
+            select: {
+              id: true,
+              tenant_id: true,
+              reference_facture: true,
+              date_facture: true,
+              statut_facture: true,
+              net_a_payer_ttc: true
+            }
+          }
+        }
+      }
+    },
+    orderBy: { created_at: "asc" as const }
+  },
+  invoices: {
+    select: {
+      id: true,
+      tenant_id: true,
+      reference_facture: true,
+      date_facture: true,
+      statut_facture: true,
+      net_a_payer_ttc: true
+    },
+    orderBy: { created_at: "asc" as const }
+  },
   lignes: {
     orderBy: { ordre: "asc" as const },
     include: {
       delivery_note_lines: {
-        where: {
-          bon_livraison: {
-            statut: { in: ["VALIDE", "FACTURE_PARTIELLEMENT"] as DeliveryNoteStatus[] }
-          }
-        },
         select: {
           qte_livree: true,
           qte_facturee: true,
           bon_livraison: {
             select: {
               id: true,
+              tenant_id: true,
               numero_bl: true,
-              date_livraison: true
+              date_livraison: true,
+              statut: true,
+              montant_ttc: true,
+              invoice_links: {
+                select: {
+                  facture: {
+                    select: {
+                      id: true,
+                      tenant_id: true,
+                      reference_facture: true,
+                      date_facture: true,
+                      statut_facture: true,
+                      net_a_payer_ttc: true
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      },
+      invoice_lines: {
+        select: {
+          facture: {
+            select: {
+              id: true,
+              tenant_id: true,
+              reference_facture: true,
+              date_facture: true,
+              statut_facture: true,
+              net_a_payer_ttc: true
             }
           }
         }
@@ -438,6 +510,12 @@ function mapOrderRecord(row: PrismaOrderWithRelations): OrderRecord {
 
     let uninvoicedBlQtyForLine = 0n;
     for (const blLine of l.delivery_note_lines) {
+      if (
+        blLine.bon_livraison.statut !== "VALIDE" &&
+        blLine.bon_livraison.statut !== "FACTURE_PARTIELLEMENT"
+      ) {
+        continue;
+      }
       const blLiv = tndStringToMillimesBigInt(blLine.qte_livree.toFixed(3));
       const blFac = tndStringToMillimesBigInt(blLine.qte_facturee.toFixed(3));
       const rem = blLiv > blFac ? blLiv - blFac : 0n;
@@ -588,8 +666,111 @@ function mapOrderRecord(row: PrismaOrderWithRelations): OrderRecord {
       uninvoiced_delivery_notes: uninvoicedBls,
       has_uninvoiced_delivered_lines: uninvoicedBls.length > 0,
       has_direct_remaining_lines: hasDirectRemaining
-    }
+    },
+    documentsLies: buildOrderLinkedDocuments(row)
   };
+}
+
+function buildOrderLinkedDocuments(row: PrismaOrderWithRelations): LinkedDocumentsGroup {
+  const group = createEmptyLinkedDocuments();
+  const tenantId = row.tenant_id;
+
+  if (row.client && row.client.tenant_id === tenantId) {
+    group.tiers.push({
+      docType: "CLIENT",
+      id: row.client.id,
+      numero: row.client.raison_sociale,
+      statut: row.client.statut,
+      extra: { codeTiers: row.client.code_client }
+    });
+  }
+
+  if (row.devis && row.devis.tenant_id === tenantId) {
+    group.amont.push({
+      docType: "QUOTE",
+      id: row.devis.id,
+      numero: row.devis.numero_devis,
+      date: formatIsoDateOnly(row.devis.date_devis),
+      statut: row.devis.statut,
+      montantTnd: row.devis.total_ttc.toFixed(3)
+    });
+  }
+
+  for (const bl of row.delivery_notes) {
+    if (bl.tenant_id !== tenantId) continue;
+    group.aval.push({
+      docType: "DELIVERY_NOTE",
+      id: bl.id,
+      numero: bl.numero_bl,
+      date: formatIsoDateOnly(bl.date_livraison),
+      statut: bl.statut,
+      montantTnd: bl.montant_ttc.toFixed(3)
+    });
+    for (const invLink of bl.invoice_links) {
+      if (invLink.facture.tenant_id !== tenantId) continue;
+      group.aval.push({
+        docType: "INVOICE",
+        id: invLink.facture.id,
+        numero: invLink.facture.reference_facture,
+        date: formatIsoDateOnly(invLink.facture.date_facture),
+        statut: invLink.facture.statut_facture,
+        montantTnd: invLink.facture.net_a_payer_ttc.toFixed(3)
+      });
+    }
+  }
+
+  for (const inv of row.invoices) {
+    if (inv.tenant_id !== tenantId) continue;
+    group.aval.push({
+      docType: "INVOICE",
+      id: inv.id,
+      numero: inv.reference_facture,
+      date: formatIsoDateOnly(inv.date_facture),
+      statut: inv.statut_facture,
+      montantTnd: inv.net_a_payer_ttc.toFixed(3)
+    });
+  }
+
+  for (const line of row.lignes) {
+    for (const blLine of line.delivery_note_lines) {
+      if (blLine.bon_livraison.tenant_id !== tenantId) continue;
+      group.aval.push({
+        docType: "DELIVERY_NOTE",
+        id: blLine.bon_livraison.id,
+        numero: blLine.bon_livraison.numero_bl,
+        date: formatIsoDateOnly(blLine.bon_livraison.date_livraison),
+        statut: blLine.bon_livraison.statut,
+        montantTnd: blLine.bon_livraison.montant_ttc.toFixed(3)
+      });
+      for (const invLink of blLine.bon_livraison.invoice_links) {
+        if (invLink.facture.tenant_id !== tenantId) continue;
+        group.aval.push({
+          docType: "INVOICE",
+          id: invLink.facture.id,
+          numero: invLink.facture.reference_facture,
+          date: formatIsoDateOnly(invLink.facture.date_facture),
+          statut: invLink.facture.statut_facture,
+          montantTnd: invLink.facture.net_a_payer_ttc.toFixed(3)
+        });
+      }
+    }
+    for (const invLine of line.invoice_lines) {
+      if (invLine.facture.tenant_id !== tenantId) continue;
+      group.aval.push({
+        docType: "INVOICE",
+        id: invLine.facture.id,
+        numero: invLine.facture.reference_facture,
+        date: formatIsoDateOnly(invLine.facture.date_facture),
+        statut: invLine.facture.statut_facture,
+        montantTnd: invLine.facture.net_a_payer_ttc.toFixed(3)
+      });
+    }
+  }
+
+  group.amont = deduplicateDocumentLinks(group.amont);
+  group.aval = deduplicateDocumentLinks(group.aval);
+  group.tiers = deduplicateDocumentLinks(group.tiers);
+  return group;
 }
 
 export class PrismaOrdersRepository implements OrdersRepository {

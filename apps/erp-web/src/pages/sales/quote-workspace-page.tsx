@@ -47,6 +47,7 @@ import {
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
 import { Can } from "../../features/auth/can.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
@@ -961,6 +962,10 @@ export function QuoteWorkspacePage() {
             </div>
           </div>
         )}
+
+        {quote && quote.documentsLies ? (
+          <LinkedDocumentsBar documentsLies={quote.documentsLies} />
+        ) : null}
 
         {quote && quote.commandes && quote.commandes.length > 0 && (
           <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-primary/30 bg-primary/5 px-4 py-2.5 text-xs">

@@ -68,81 +68,114 @@ describe("payment-rs-calculator", () => {
     });
   });
 
-  describe("Scénario 2 : Paiement partiel en 2 tranches (500,000 puis 691,000 TND) — RS 1%", () => {
-    it("TTC hors timbre : tranche 1 RS 4,996 (Encaissé 495,004) + tranche 2 RS 6,904 (Encaissé 684,096) -> cumul exact 11,900", () => {
-      const t1 = computePaymentCascade({
-        allocationsMap: { [SAMPLE_INVOICE.id]: "500.000" },
+  describe("Scénario 2 : Règlement du solde (691,000 TND) après 1er paiement 500,000 sans RS — Assiette RS restante", () => {
+    const INVOICE_AFTER_NO_RS_TRANCHE: InvoiceFiscalBasis = {
+      ...SAMPLE_INVOICE,
+      base_rs_deja_retenue_tnd: "0.000"
+    };
+
+    it("RS_ASSIETTE_DEFAUT = TTC hors timbre -> Base RS 1 190,000, RS 11,900, Encaissé 679,100, Total imputé 691,000 (reliquat 0,000)", () => {
+      const res = computePaymentCascade({
+        allocationsMap: { [INVOICE_AFTER_NO_RS_TRANCHE.id]: "691.000" },
         regularizationsMap: {},
-        invoices: [SAMPLE_INVOICE],
+        invoices: [INVOICE_AFTER_NO_RS_TRANCHE],
         assietteType: "TTC",
         applyRs: true,
         tauxRsPct: "1.00",
         currentMontantEncaisse: ""
       });
 
-      expect(t1.montantAssietteTnd).toBe("499.580");
-      expect(t1.montantRsTnd).toBe("4.996");
-      expect(t1.montantEncaisseTnd).toBe("495.004");
-      expect(millimesToTnd(parseTndToMillimes(t1.montantEncaisseTnd) + t1.rsMillimes)).toBe(
-        "500.000"
-      );
+      expect(res.montantAssietteTnd).toBe("1190.000");
+      expect(res.montantRsTnd).toBe("11.900");
+      expect(res.montantEncaisseTnd).toBe("679.100");
 
-      const t2 = computePaymentCascade({
-        allocationsMap: { [SAMPLE_INVOICE.id]: "691.000" },
-        regularizationsMap: {},
-        invoices: [SAMPLE_INVOICE],
-        assietteType: "TTC",
-        applyRs: true,
-        tauxRsPct: "1.00",
-        currentMontantEncaisse: ""
-      });
-
-      expect(t2.montantAssietteTnd).toBe("690.420");
-      expect(t2.montantRsTnd).toBe("6.904");
-      expect(t2.montantEncaisseTnd).toBe("684.096");
-      expect(millimesToTnd(parseTndToMillimes(t2.montantEncaisseTnd) + t2.rsMillimes)).toBe(
-        "691.000"
-      );
-
-      expect(millimesToTnd(t1.rsMillimes + t2.rsMillimes)).toBe("11.900");
+      const totalImpute = parseTndToMillimes(res.montantEncaisseTnd) + res.rsMillimes;
+      expect(millimesToTnd(totalImpute)).toBe("691.000");
+      const reliquat = parseTndToMillimes("691.000") - totalImpute;
+      expect(millimesToTnd(reliquat)).toBe("0.000");
     });
 
-    it("HT : tranche 1 RS 4,198 (Encaissé 495,802) + tranche 2 RS 5,802 (Encaissé 685,198) -> cumul exact 10,000", () => {
-      const t1 = computePaymentCascade({
-        allocationsMap: { [SAMPLE_INVOICE.id]: "500.000" },
+    it("RS_ASSIETTE_DEFAUT = HT -> Base RS 1 000,000, RS 10,000, Encaissé 681,000, Total imputé 691,000 (reliquat 0,000)", () => {
+      const res = computePaymentCascade({
+        allocationsMap: { [INVOICE_AFTER_NO_RS_TRANCHE.id]: "691.000" },
         regularizationsMap: {},
-        invoices: [SAMPLE_INVOICE],
+        invoices: [INVOICE_AFTER_NO_RS_TRANCHE],
         assietteType: "HT",
         applyRs: true,
         tauxRsPct: "1.00",
         currentMontantEncaisse: ""
       });
 
-      expect(t1.montantAssietteTnd).toBe("419.815");
-      expect(t1.montantRsTnd).toBe("4.198");
-      expect(t1.montantEncaisseTnd).toBe("495.802");
-      expect(millimesToTnd(parseTndToMillimes(t1.montantEncaisseTnd) + t1.rsMillimes)).toBe(
-        "500.000"
-      );
+      expect(res.montantAssietteTnd).toBe("1000.000");
+      expect(res.montantRsTnd).toBe("10.000");
+      expect(res.montantEncaisseTnd).toBe("681.000");
 
-      const t2 = computePaymentCascade({
-        allocationsMap: { [SAMPLE_INVOICE.id]: "691.000" },
+      const totalImpute = parseTndToMillimes(res.montantEncaisseTnd) + res.rsMillimes;
+      expect(millimesToTnd(totalImpute)).toBe("691.000");
+      const reliquat = parseTndToMillimes("691.000") - totalImpute;
+      expect(millimesToTnd(reliquat)).toBe("0.000");
+    });
+
+    it("Assiette RS partiellement déjà retenue (500,000) -> Base RS restante = 1 190,000 - 500,000 = 690,000 (TTC) et 1 000,000 - 500,000 = 500,000 (HT)", () => {
+      const invoicePartialBase: InvoiceFiscalBasis = {
+        ...SAMPLE_INVOICE,
+        base_rs_deja_retenue_tnd: "500.000"
+      };
+
+      const resTtc = computePaymentCascade({
+        allocationsMap: { [invoicePartialBase.id]: "691.000" },
         regularizationsMap: {},
-        invoices: [SAMPLE_INVOICE],
-        assietteType: "HT",
+        invoices: [invoicePartialBase],
+        assietteType: "TTC",
         applyRs: true,
         tauxRsPct: "1.00",
         currentMontantEncaisse: ""
       });
 
-      expect(t2.montantAssietteTnd).toBe("580.185");
-      expect(t2.montantRsTnd).toBe("5.802");
-      expect(t2.montantEncaisseTnd).toBe("685.198");
-      expect(millimesToTnd(parseTndToMillimes(t2.montantEncaisseTnd) + t2.rsMillimes)).toBe(
+      expect(resTtc.montantAssietteTnd).toBe("690.000");
+      expect(resTtc.montantRsTnd).toBe("6.900");
+      expect(resTtc.montantEncaisseTnd).toBe("684.100");
+      expect(millimesToTnd(parseTndToMillimes(resTtc.montantEncaisseTnd) + resTtc.rsMillimes)).toBe(
         "691.000"
       );
 
-      expect(millimesToTnd(t1.rsMillimes + t2.rsMillimes)).toBe("10.000");
+      const resHt = computePaymentCascade({
+        allocationsMap: { [invoicePartialBase.id]: "691.000" },
+        regularizationsMap: {},
+        invoices: [invoicePartialBase],
+        assietteType: "HT",
+        applyRs: true,
+        tauxRsPct: "1.00",
+        currentMontantEncaisse: ""
+      });
+
+      expect(resHt.montantAssietteTnd).toBe("500.000");
+      expect(resHt.montantRsTnd).toBe("5.000");
+      expect(resHt.montantEncaisseTnd).toBe("686.000");
+      expect(millimesToTnd(parseTndToMillimes(resHt.montantEncaisseTnd) + resHt.rsMillimes)).toBe(
+        "691.000"
+      );
+    });
+
+    it("Assiette RS intégralement déjà retenue (1 190,000) -> anti-double RS : Base RS = 0,000, RS = 0,000, Encaissé = 691,000", () => {
+      const invoiceFullyWithheld: InvoiceFiscalBasis = {
+        ...SAMPLE_INVOICE,
+        base_rs_deja_retenue_tnd: "1190.000"
+      };
+
+      const res = computePaymentCascade({
+        allocationsMap: { [invoiceFullyWithheld.id]: "691.000" },
+        regularizationsMap: {},
+        invoices: [invoiceFullyWithheld],
+        assietteType: "TTC",
+        applyRs: true,
+        tauxRsPct: "1.00",
+        currentMontantEncaisse: ""
+      });
+
+      expect(res.montantAssietteTnd).toBe("0.000");
+      expect(res.montantRsTnd).toBe("0.000");
+      expect(res.montantEncaisseTnd).toBe("691.000");
     });
   });
 

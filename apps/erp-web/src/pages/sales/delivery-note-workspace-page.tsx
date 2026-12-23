@@ -42,6 +42,7 @@ import {
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
@@ -765,6 +766,10 @@ export function DeliveryNoteWorkspacePage() {
       </div>
 
       {!isReadOnly && <RequiredFieldsLegend />}
+
+      {doc && doc.documentsLies ? (
+        <LinkedDocumentsBar documentsLies={doc.documentsLies} />
+      ) : null}
 
       {/* Mode Switch + Header Card */}
       <Card>

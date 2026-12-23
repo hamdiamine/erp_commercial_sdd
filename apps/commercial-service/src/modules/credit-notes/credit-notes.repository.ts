@@ -13,6 +13,12 @@ import type {
   PrismaClient,
   QuoteStatus
 } from "../../generated/prisma/index.js";
+import {
+  createEmptyLinkedDocuments,
+  deduplicateDocumentLinks,
+  formatIsoDateOnly,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 import {
   millimesBigIntToTndString,
@@ -231,6 +237,7 @@ export interface CreditNoteRecord {
   };
   lignes: CreditNoteLineRecord[];
   factures: CreditNoteInvoiceLinkRecord[];
+  documentsLies?: LinkedDocumentsGroup;
 }
 
 export interface CreditNoteKpisRecord {
@@ -460,9 +467,11 @@ const CREDIT_NOTE_INCLUDE = {
   client: {
     select: {
       id: true,
+      tenant_id: true,
       code_client: true,
       raison_sociale: true,
       matricule_fiscal: true,
+      statut: true,
       encours_autorise_tnd: true,
       encours_consomme_tnd: true
     }
@@ -483,6 +492,7 @@ const CREDIT_NOTE_INCLUDE = {
       facture: {
         select: {
           id: true,
+          tenant_id: true,
           reference_facture: true,
           date_facture: true,
           montant_ttc: true,
@@ -493,17 +503,33 @@ const CREDIT_NOTE_INCLUDE = {
           devis: {
             select: {
               id: true,
+              tenant_id: true,
               numero_devis: true,
               version_num: true,
-              statut: true
+              date_devis: true,
+              statut: true,
+              total_ttc: true
             }
           },
           commande: {
             select: {
               id: true,
+              tenant_id: true,
               numero_commande: true,
               reference_bc_client: true,
-              statut: true
+              date_commande: true,
+              total_ttc: true,
+              statut: true,
+              devis: {
+                select: {
+                  id: true,
+                  tenant_id: true,
+                  numero_devis: true,
+                  date_devis: true,
+                  statut: true,
+                  total_ttc: true
+                }
+              }
             }
           },
           delivery_note_links: {
@@ -511,9 +537,11 @@ const CREDIT_NOTE_INCLUDE = {
               bon_livraison: {
                 select: {
                   id: true,
+                  tenant_id: true,
                   numero_bl: true,
                   date_livraison: true,
                   statut: true,
+                  montant_ttc: true,
                   type_document: true
                 }
               }
@@ -529,9 +557,22 @@ const CREDIT_NOTE_INCLUDE = {
                   commande: {
                     select: {
                       id: true,
+                      tenant_id: true,
                       numero_commande: true,
                       reference_bc_client: true,
-                      statut: true
+                      date_commande: true,
+                      total_ttc: true,
+                      statut: true,
+                      devis: {
+                        select: {
+                          id: true,
+                          tenant_id: true,
+                          numero_devis: true,
+                          date_devis: true,
+                          statut: true,
+                          total_ttc: true
+                        }
+                      }
                     }
                   }
                 }
@@ -541,9 +582,12 @@ const CREDIT_NOTE_INCLUDE = {
                   devis: {
                     select: {
                       id: true,
+                      tenant_id: true,
                       numero_devis: true,
                       version_num: true,
-                      statut: true
+                      date_devis: true,
+                      statut: true,
+                      total_ttc: true
                     }
                   }
                 }
@@ -711,8 +755,131 @@ function mapCreditNote(row: PrismaCreditNoteFull): CreditNoteRecord {
             })()
           }
         : undefined
-    }))
+    })),
+    documentsLies: buildCreditNoteLinkedDocuments(row)
   };
+}
+
+function buildCreditNoteLinkedDocuments(row: PrismaCreditNoteFull): LinkedDocumentsGroup {
+  const group = createEmptyLinkedDocuments();
+  const tenantId = row.tenant_id;
+  const sourceRelationStatut = row.sources_reouvertes ? "REOUVERTE" : null;
+
+  if (row.client && row.client.tenant_id === tenantId) {
+    group.tiers.push({
+      docType: "CLIENT",
+      id: row.client.id,
+      numero: row.client.raison_sociale,
+      statut: row.client.statut,
+      extra: { codeTiers: row.client.code_client }
+    });
+  }
+
+  for (const link of row.factures) {
+    const inv = link.facture;
+    if (!inv || inv.tenant_id !== tenantId) continue;
+
+    group.amont.push({
+      docType: "INVOICE",
+      id: inv.id,
+      numero: inv.reference_facture,
+      date: formatIsoDateOnly(inv.date_facture),
+      statut: inv.statut_facture,
+      montantTnd: link.montant_impute_tnd.toFixed(3)
+    });
+
+    if (inv.devis && inv.devis.tenant_id === tenantId) {
+      group.amont.push({
+        docType: "QUOTE",
+        id: inv.devis.id,
+        numero: inv.devis.numero_devis,
+        date: formatIsoDateOnly(inv.devis.date_devis),
+        statut: inv.devis.statut,
+        montantTnd: inv.devis.total_ttc.toFixed(3),
+        ...(sourceRelationStatut ? { relationStatut: sourceRelationStatut } : {})
+      });
+    }
+
+    const addOrderAndQuote = (
+      cmd:
+        | {
+            id: string;
+            tenant_id: string;
+            numero_commande: string;
+            date_commande: Date;
+            total_ttc: Prisma.Decimal;
+            statut: OrderStatus;
+            devis?: {
+              id: string;
+              tenant_id: string;
+              numero_devis: string;
+              date_devis: Date;
+              statut: string;
+              total_ttc: Prisma.Decimal;
+            } | null;
+          }
+        | null
+        | undefined
+    ) => {
+      if (!cmd || cmd.tenant_id !== tenantId) return;
+      if (cmd.devis && cmd.devis.tenant_id === tenantId) {
+        group.amont.push({
+          docType: "QUOTE",
+          id: cmd.devis.id,
+          numero: cmd.devis.numero_devis,
+          date: formatIsoDateOnly(cmd.devis.date_devis),
+          statut: cmd.devis.statut,
+          montantTnd: cmd.devis.total_ttc.toFixed(3),
+          ...(sourceRelationStatut ? { relationStatut: sourceRelationStatut } : {})
+        });
+      }
+      group.amont.push({
+        docType: "ORDER",
+        id: cmd.id,
+        numero: cmd.numero_commande,
+        date: formatIsoDateOnly(cmd.date_commande),
+        statut: cmd.statut,
+        montantTnd: cmd.total_ttc.toFixed(3),
+        ...(sourceRelationStatut ? { relationStatut: sourceRelationStatut } : {})
+      });
+    };
+
+    addOrderAndQuote(inv.commande);
+
+    for (const blLink of inv.delivery_note_links) {
+      const bl = blLink.bon_livraison;
+      if (bl.tenant_id !== tenantId) continue;
+      group.amont.push({
+        docType: "DELIVERY_NOTE",
+        id: bl.id,
+        numero: bl.numero_bl,
+        date: formatIsoDateOnly(bl.date_livraison),
+        statut: bl.statut,
+        montantTnd: bl.montant_ttc.toFixed(3),
+        ...(sourceRelationStatut ? { relationStatut: sourceRelationStatut } : {})
+      });
+    }
+
+    for (const il of inv.lignes) {
+      addOrderAndQuote(il.commande_ligne?.commande);
+      const q = il.devis_ligne?.devis;
+      if (q && q.tenant_id === tenantId) {
+        group.amont.push({
+          docType: "QUOTE",
+          id: q.id,
+          numero: q.numero_devis,
+          date: formatIsoDateOnly(q.date_devis),
+          statut: q.statut,
+          montantTnd: q.total_ttc.toFixed(3),
+          ...(sourceRelationStatut ? { relationStatut: sourceRelationStatut } : {})
+        });
+      }
+    }
+  }
+
+  group.amont = deduplicateDocumentLinks(group.amont);
+  group.tiers = deduplicateDocumentLinks(group.tiers);
+  return group;
 }
 
 export class PrismaCreditNotesRepository implements CreditNotesRepository {

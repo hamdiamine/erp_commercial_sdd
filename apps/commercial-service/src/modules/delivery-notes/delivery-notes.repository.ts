@@ -9,6 +9,12 @@ import type {
   TariffSource
 } from "../../generated/prisma/index.js";
 import {
+  createEmptyLinkedDocuments,
+  deduplicateDocumentLinks,
+  formatIsoDateOnly,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
+import {
   millimesBigIntToTndString,
   tndStringToMillimesBigInt,
   type InvoiceCustomerSummaryRecord,
@@ -166,6 +172,7 @@ export interface DeliveryNoteRecord {
   };
   lignes: DeliveryNoteLineRecord[];
   factures_liees: DeliveryNoteLinkedInvoiceRecord[];
+  documentsLies?: LinkedDocumentsGroup;
 }
 
 export interface OrderForDeliveryRecord {
@@ -434,14 +441,28 @@ const DELIVERY_NOTE_INCLUDE = {
   commande: {
     select: {
       id: true,
+      tenant_id: true,
       numero_commande: true,
       reference_bc_client: true,
-      statut: true
+      date_commande: true,
+      total_ttc: true,
+      statut: true,
+      devis: {
+        select: {
+          id: true,
+          tenant_id: true,
+          numero_devis: true,
+          date_devis: true,
+          statut: true,
+          total_ttc: true
+        }
+      }
     }
   },
   client: {
     select: {
       id: true,
+      tenant_id: true,
       code_client: true,
       raison_sociale: true,
       matricule_fiscal: true,
@@ -463,9 +484,36 @@ const DELIVERY_NOTE_INCLUDE = {
           commande: {
             select: {
               id: true,
+              tenant_id: true,
               numero_commande: true,
               reference_bc_client: true,
-              statut: true
+              date_commande: true,
+              total_ttc: true,
+              statut: true,
+              devis: {
+                select: {
+                  id: true,
+                  tenant_id: true,
+                  numero_devis: true,
+                  date_devis: true,
+                  statut: true,
+                  total_ttc: true
+                }
+              }
+            }
+          },
+          devis_ligne: {
+            select: {
+              devis: {
+                select: {
+                  id: true,
+                  tenant_id: true,
+                  numero_devis: true,
+                  date_devis: true,
+                  statut: true,
+                  total_ttc: true
+                }
+              }
             }
           }
         }
@@ -477,6 +525,7 @@ const DELIVERY_NOTE_INCLUDE = {
       facture: {
         select: {
           id: true,
+          tenant_id: true,
           reference_facture: true,
           date_facture: true,
           statut_facture: true,
@@ -611,14 +660,109 @@ function mapDeliveryNoteRecord(row: PrismaDeliveryNoteWithRelations): DeliveryNo
       montant_ttc: decToString(line.montant_ttc, 3),
       numero_serie_lot: line.numero_serie_lot
     })),
-    factures_liees: row.invoice_links.map((link) => ({
-      facture_id: link.facture.id,
-      reference_facture: link.facture.reference_facture,
-      date_facture: link.facture.date_facture,
-      statut_facture: link.facture.statut_facture,
-      net_a_payer_ttc: decToString(link.facture.net_a_payer_ttc, 3)
-    }))
+    factures_liees: row.invoice_links
+      .filter((link) => link.facture.tenant_id === row.tenant_id)
+      .map((link) => ({
+        facture_id: link.facture.id,
+        reference_facture: link.facture.reference_facture,
+        date_facture: link.facture.date_facture,
+        statut_facture: link.facture.statut_facture,
+        net_a_payer_ttc: decToString(link.facture.net_a_payer_ttc, 3)
+      })),
+    documentsLies: buildDeliveryNoteLinkedDocuments(row)
   };
+}
+
+function buildDeliveryNoteLinkedDocuments(
+  row: PrismaDeliveryNoteWithRelations
+): LinkedDocumentsGroup {
+  const group = createEmptyLinkedDocuments();
+  const tenantId = row.tenant_id;
+
+  if (row.client && row.client.tenant_id === tenantId) {
+    group.tiers.push({
+      docType: "CLIENT",
+      id: row.client.id,
+      numero: row.client.raison_sociale,
+      statut: row.client.statut,
+      extra: { codeTiers: row.client.code_client }
+    });
+  }
+
+  const addOrderAndQuote = (
+    cmd:
+      | {
+          id: string;
+          tenant_id: string;
+          numero_commande: string;
+          date_commande: Date;
+          total_ttc: Prisma.Decimal;
+          statut: OrderStatus;
+          devis?: {
+            id: string;
+            tenant_id: string;
+            numero_devis: string;
+            date_devis: Date;
+            statut: string;
+            total_ttc: Prisma.Decimal;
+          } | null;
+        }
+      | null
+      | undefined
+  ) => {
+    if (!cmd || cmd.tenant_id !== tenantId) return;
+    if (cmd.devis && cmd.devis.tenant_id === tenantId) {
+      group.amont.push({
+        docType: "QUOTE",
+        id: cmd.devis.id,
+        numero: cmd.devis.numero_devis,
+        date: formatIsoDateOnly(cmd.devis.date_devis),
+        statut: cmd.devis.statut,
+        montantTnd: decToString(cmd.devis.total_ttc, 3)
+      });
+    }
+    group.amont.push({
+      docType: "ORDER",
+      id: cmd.id,
+      numero: cmd.numero_commande,
+      date: formatIsoDateOnly(cmd.date_commande),
+      statut: cmd.statut,
+      montantTnd: decToString(cmd.total_ttc, 3)
+    });
+  };
+
+  addOrderAndQuote(row.commande);
+  for (const line of row.lignes) {
+    addOrderAndQuote(line.commande_ligne?.commande);
+    const quote = line.commande_ligne?.devis_ligne?.devis;
+    if (quote && quote.tenant_id === tenantId) {
+      group.amont.push({
+        docType: "QUOTE",
+        id: quote.id,
+        numero: quote.numero_devis,
+        date: formatIsoDateOnly(quote.date_devis),
+        statut: quote.statut,
+        montantTnd: decToString(quote.total_ttc, 3)
+      });
+    }
+  }
+
+  for (const link of row.invoice_links) {
+    if (link.facture.tenant_id !== tenantId) continue;
+    group.aval.push({
+      docType: "INVOICE",
+      id: link.facture.id,
+      numero: link.facture.reference_facture,
+      date: formatIsoDateOnly(link.facture.date_facture),
+      statut: link.facture.statut_facture,
+      montantTnd: decToString(link.facture.net_a_payer_ttc, 3)
+    });
+  }
+
+  group.amont = deduplicateDocumentLinks(group.amont);
+  group.aval = deduplicateDocumentLinks(group.aval);
+  group.tiers = deduplicateDocumentLinks(group.tiers);
+  return group;
 }
 
 export async function recomputeCustomerEncoursInTx(

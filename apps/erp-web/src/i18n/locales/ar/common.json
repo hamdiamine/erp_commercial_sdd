@@ -98,5 +98,84 @@
     "fiscalYearCardTitle": "السنة المالية الجارية",
     "permissionsCardTitle": "الصلاحيات النشطة",
     "permissionsCount": "{{count}} صلاحية مسندة"
+  },
+  "linkedDocuments": {
+    "title": "المستندات المرتبطة",
+    "moreCount": "+{{count}} أخرى",
+    "openAria": "فتح {{type}} {{numero}}",
+    "readOnlyAria": "{{type}} {{numero}} (القراءة غير مصرح بها)",
+    "groups": {
+      "amont": "المصدر (الأعلى)",
+      "aval": "المستندات اللاحقة",
+      "tresorerie": "المدفوعات والخزينة",
+      "tiers": "الحريف / الحساب"
+    },
+    "types": {
+      "QUOTE": "عرض سعر",
+      "ORDER": "طلب",
+      "DELIVERY_NOTE": "وصل تسليم",
+      "INVOICE": "فاتورة",
+      "CREDIT_NOTE": "إشعار دائن",
+      "PAYMENT": "دفع",
+      "REMITTANCE": "كشف إيداع",
+      "CLIENT": "حريف",
+      "BANK_ACCOUNT": "حساب بنكي"
+    },
+    "statuses": {
+      "EN_COURS": "قيد الإنجاز",
+      "EN_VALIDATION": "قيد المصادقة",
+      "VALIDE": "مصادق عليه",
+      "VALIDEE": "مصادق عليها",
+      "REJETE": "مرفوض",
+      "EXPIRE": "منتهي الصلاحية",
+      "CONVERTI_PARTIELLEMENT": "محوّل جزئياً",
+      "CONVERTI": "محوّل",
+      "BLOQUEE_ENCOURS": "موقوفة للسقف",
+      "LIVREE_PARTIELLEMENT": "مسلّمة جزئياً",
+      "LIVREE": "مسلّمة",
+      "SOLDEE": "مسوّاة",
+      "EN_ANNULATION": "قيد الإلغاء",
+      "ANNULEE": "ملغاة",
+      "ANNULEE_PAR_AVOIR": "ملغاة بإشعار دائن",
+      "BROUILLON": "مسودة",
+      "FACTURE_PARTIELLEMENT": "مفوتر جزئياً",
+      "FACTURE": "مفوتر",
+      "ANNULE": "ملغى",
+      "EN_PORTEFEUILLE": "في الحافظة",
+      "REMIS_EN_BANQUE": "مودع بالبنك",
+      "ENCAISSE": "محصّل",
+      "IMPAYE": "غير مدفوع",
+      "REGULARISE": "مسوّى",
+      "REMIS": "مودع",
+      "CLOTURE": "مغلق",
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط",
+      "BLOQUE_RECOUVREMENT": "موقوف للاستخلاص",
+      "CONTENTIEUX": "نزاع قضائي"
+    },
+    "relations": {
+      "ACTIF": "تخصيص نشط",
+      "ANNULE": "تخصيص ملغى",
+      "REOUVERTE": "مصدر أعيد فتحه",
+      "EN_ATTENTE": "في الانتظار",
+      "ENCAISSE": "محصّل",
+      "IMPAYE": "غير مدفوع",
+      "REGULARISE_PAR": "تمت تسويته بواسطة",
+      "REGULARISATION_DE": "تسوية لـ"
+    },
+    "invoicePayments": {
+      "title": "المدفوعات المرتبطة",
+      "empty": "لا يوجد أي دفع مخصص لهذه الفاتورة.",
+      "recordAction": "تسجيل دفع",
+      "columns": {
+        "number": "رقم الدفع",
+        "date": "التاريخ",
+        "mode": "طريقة الدفع / السند",
+        "amount": "المبلغ المخصص",
+        "paymentStatus": "حالة الدفع",
+        "allocationStatus": "التخصيص"
+      },
+      "rsMention": "منها خصم من المورد {{amount}} د.ت"
+    }
   }
 }

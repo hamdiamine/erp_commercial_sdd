@@ -35,6 +35,7 @@ import {
   cn
 } from "@repo/ui";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
 import { Can } from "../../features/auth/can.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
 import { useGeneralParametersQuery } from "../../features/referentials/parameters-hooks.js";
@@ -987,6 +988,10 @@ export function CreditNoteWorkspacePage() {
       </div>
 
       {!isReadOnly && <RequiredFieldsLegend />}
+
+      {!isNew && creditNote && creditNote.documentsLies ? (
+        <LinkedDocumentsBar documentsLies={creditNote.documentsLies} />
+      ) : null}
 
       {/* Compact 2-Column Header */}
       <Card>

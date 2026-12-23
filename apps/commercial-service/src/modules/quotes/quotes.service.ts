@@ -13,6 +13,10 @@ import type {
   QuoteStatus,
   TariffSource
 } from "../../generated/prisma/index.js";
+import {
+  createEmptyLinkedDocuments,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 import type { CommercialEventPublisher } from "../../lib/kafka.js";
 import { generateQuotePdfBuffer } from "../../lib/quote-pdf.js";
@@ -198,6 +202,7 @@ export interface QuoteDto {
   lignes: QuoteLineDto[];
   commandes: QuoteConvertedOrderDto[];
   versions?: QuoteVersionDto[];
+  documentsLies: LinkedDocumentsGroup;
   created_at: string;
   updated_at: string;
   version_lock: number;
@@ -468,6 +473,7 @@ function toDto(record: QuoteRecord, versions?: QuoteVersionDto[]): QuoteDto {
       total_ttc: o.total_ttc
     })),
     ...(versions ? { versions } : {}),
+    documentsLies: record.documentsLies ?? createEmptyLinkedDocuments(),
     created_at: record.created_at.toISOString(),
     updated_at: record.updated_at.toISOString(),
     version_lock: record.version_lock

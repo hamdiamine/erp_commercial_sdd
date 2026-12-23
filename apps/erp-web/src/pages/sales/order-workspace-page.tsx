@@ -45,6 +45,7 @@ import {
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
 import { Can } from "../../features/auth/can.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
@@ -809,6 +810,10 @@ export function OrderWorkspacePage() {
           </div>
         </div>
       </div>
+
+      {order && order.documentsLies ? (
+        <LinkedDocumentsBar documentsLies={order.documentsLies} />
+      ) : null}
 
       {/* Contextual Alert Banners */}
       <div className="space-y-2">

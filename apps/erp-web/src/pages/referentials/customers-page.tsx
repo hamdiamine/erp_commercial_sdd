@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -44,6 +45,7 @@ import { usePermissions } from "../../features/auth/use-permissions.js";
 import { useCustomerCategoriesQuery } from "../../features/referentials/customer-categories-hooks.js";
 import {
   useCreateCustomerMutation,
+  useCustomerQuery,
   useCustomersQuery,
   useUpdateCustomerMutation,
   useUpdateCustomerStatusMutation
@@ -139,6 +141,9 @@ export function CustomersPage() {
   const { t, i18n } = useTranslation(["referentials", "common", "errors"]);
   const isAr = i18n.language === "ar";
   const { user } = usePermissions();
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedId = searchParams.get("selectedId");
+  const lastDeepLinkedIdRef = React.useRef<string | null>(null);
 
   const [search, setSearch] = React.useState("");
   const [categoryFilter, setCategoryFilter] = React.useState("");
@@ -172,6 +177,7 @@ export function CustomersPage() {
   const createMut = useCreateCustomerMutation();
   const updateMut = useUpdateCustomerMutation();
   const statusMut = useUpdateCustomerStatusMutation();
+  const selectedCustomerQuery = useCustomerQuery(selectedId);
 
   const form = useForm<CustomerFormValues>({
     resolver: zodResolver(customerFormSchema),
@@ -257,35 +263,65 @@ export function CustomersPage() {
     setSheetOpen(true);
   };
 
-  const openEditSheet = (item: Customer) => {
-    setEditingCustomer(item);
-    setActiveTab("identityFiscal");
-    setApiError(null);
-    form.reset({
-      code_client: item.code_client,
-      type_client: item.type_client,
-      raison_sociale: item.raison_sociale,
-      matricule_fiscal: item.matricule_fiscal,
-      registre_rne: item.registre_rne ?? "",
-      email_facturation: item.email_facturation,
-      telephone: item.telephone,
-      adresse: item.adresse,
-      categorie_client_id: item.categorie_client_id,
-      niveau_risque: item.niveau_risque,
-      secteur_zone_id: item.secteur_zone_id,
-      commercial_user_id: item.commercial_user_id,
-      modalite_paiement_id: item.modalite_paiement_id ?? "",
-      encours_autorise_tnd: item.encours_autorise_tnd,
-      exonere_tva: item.exonere_tva,
-      fodec_exempt: item.fodec_exempt,
-      stamp_duty_exempt: item.stamp_duty_exempt,
-      vat_suspension_cert_number: item.vat_suspension_cert_number ?? "",
-      vat_suspension_po_ref: item.vat_suspension_po_ref ?? "",
-      vat_suspension_valid_from: item.vat_suspension_valid_from ?? "",
-      vat_suspension_valid_until: item.vat_suspension_valid_until ?? ""
-    });
-    setSheetOpen(true);
-  };
+  const openEditSheet = React.useCallback(
+    (item: Customer) => {
+      setEditingCustomer(item);
+      setActiveTab("identityFiscal");
+      setApiError(null);
+      form.reset({
+        code_client: item.code_client,
+        type_client: item.type_client,
+        raison_sociale: item.raison_sociale,
+        matricule_fiscal: item.matricule_fiscal,
+        registre_rne: item.registre_rne ?? "",
+        email_facturation: item.email_facturation,
+        telephone: item.telephone,
+        adresse: item.adresse,
+        categorie_client_id: item.categorie_client_id,
+        niveau_risque: item.niveau_risque,
+        secteur_zone_id: item.secteur_zone_id,
+        commercial_user_id: item.commercial_user_id,
+        modalite_paiement_id: item.modalite_paiement_id ?? "",
+        encours_autorise_tnd: item.encours_autorise_tnd,
+        exonere_tva: item.exonere_tva,
+        fodec_exempt: item.fodec_exempt,
+        stamp_duty_exempt: item.stamp_duty_exempt,
+        vat_suspension_cert_number: item.vat_suspension_cert_number ?? "",
+        vat_suspension_po_ref: item.vat_suspension_po_ref ?? "",
+        vat_suspension_valid_from: item.vat_suspension_valid_from ?? "",
+        vat_suspension_valid_until: item.vat_suspension_valid_until ?? ""
+      });
+      setSheetOpen(true);
+    },
+    [form]
+  );
+
+  React.useEffect(() => {
+    if (!selectedId) {
+      lastDeepLinkedIdRef.current = null;
+      return;
+    }
+    if (lastDeepLinkedIdRef.current === selectedId) {
+      return;
+    }
+    const target = selectedCustomerQuery.data;
+    if (target && target.id === selectedId) {
+      lastDeepLinkedIdRef.current = selectedId;
+      openEditSheet(target);
+    }
+  }, [selectedId, selectedCustomerQuery.data, openEditSheet]);
+
+  const handleSheetOpenChange = React.useCallback(
+    (open: boolean) => {
+      setSheetOpen(open);
+      if (!open && searchParams.has("selectedId")) {
+        const next = new URLSearchParams(searchParams);
+        next.delete("selectedId");
+        setSearchParams(next, { replace: true });
+      }
+    },
+    [searchParams, setSearchParams]
+  );
 
   const onSubmit = form.handleSubmit(
     async (values) => {
@@ -695,7 +731,7 @@ export function CustomersPage() {
       </Card>
 
       {/* Create / Edit Tabbed Sheet */}
-      <Sheet open={sheetOpen} onOpenChange={setSheetOpen}>
+      <Sheet open={sheetOpen} onOpenChange={handleSheetOpenChange}>
         <SheetContent
           side="end"
           closeLabel={t("common:actions.close")}

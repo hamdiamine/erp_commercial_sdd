@@ -1,3 +1,5 @@
+import type { LinkedDocumentsGroup } from "../../lib/document-links.js";
+
 export type TreasuryAccountType = "CAISSE" | "BANQUE";
 export type ActiveStatus = "ACTIF" | "INACTIF";
 export type PaymentMethod = "ESPECES" | "VIREMENT" | "CHEQUE" | "EFFET_TRAITE";
@@ -203,6 +205,7 @@ export interface CustomerPaymentDto {
     date_sort: string | null;
     frais_bancaires_tnd: string;
   }>;
+  documentsLies?: LinkedDocumentsGroup;
   created_at: string;
   updated_at: string;
   version_lock: number;
@@ -242,6 +245,7 @@ export interface CustomerUnpaidInvoiceItem {
   montant_avoirs_tnd: string;
   montant_regle_tnd: string;
   reliquat_tnd: string;
+  base_rs_deja_retenue_tnd: string;
   montant_rs_deja_retenu_tnd: string;
   statut_reglement: string;
   has_retained_withholding_tax?: boolean;
@@ -416,6 +420,7 @@ export interface BankRemittanceDto {
   submitted_by: string | null;
   closed_at: string | null;
   lignes: BankRemittanceLineDto[];
+  documentsLies?: LinkedDocumentsGroup;
   created_at: string;
   updated_at: string;
   version_lock: number;

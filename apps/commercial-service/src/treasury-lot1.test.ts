@@ -4,6 +4,7 @@ import { buildApp } from "./app.js";
 import { AppError } from "./lib/errors.js";
 import { InMemoryCommercialEventPublisher } from "./lib/kafka.js";
 import {
+  computeInvoiceWithholdingContribution,
   millimesBigIntToTnd,
   tndToMillimesBigInt,
   type AllocatePaymentAtomicParams,
@@ -313,6 +314,7 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
         const netM = tndToMillimesBigInt(inv.net_a_payer_ttc);
         const timbreM = tndToMillimesBigInt(timbreStr);
         const ttcHorsTimbreM = netM > timbreM ? netM - timbreM : 0n;
+        let baseRsDejaRetenueM = 0n;
         let rsDejaRetenuM = 0n;
         for (const p of this.store.payments) {
           if (
@@ -322,13 +324,28 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
             p.withholding_tax.statut_certificat !== "ANNULE" &&
             p.allocations.some((a) => a.facture_id === inv.id && a.statut === "ACTIF")
           ) {
-            rsDejaRetenuM += tndToMillimesBigInt(p.withholding_tax.montant_rs_tnd);
+            const contrib = computeInvoiceWithholdingContribution({
+              invoiceId: inv.id,
+              withholdingAssietteMillimes: tndToMillimesBigInt(
+                p.withholding_tax.montant_assiette_tnd
+              ),
+              withholdingRsMillimes: tndToMillimesBigInt(p.withholding_tax.montant_rs_tnd),
+              paymentAllocations: p.allocations.map((a) => ({
+                facture_id: a.facture_id,
+                statut: a.statut,
+                montant_impute_millimes: tndToMillimesBigInt(a.montant_impute_tnd)
+              })),
+              isRetainedAfterBounce: false
+            });
+            baseRsDejaRetenueM += contrib.baseRsMillimes;
+            rsDejaRetenuM += contrib.rsMillimes;
           }
         }
         invoices.push({
           ...inv,
           timbre_fiscal: timbreStr,
           total_ttc_hors_timbre_tnd: millimesBigIntToTnd(ttcHorsTimbreM),
+          base_rs_deja_retenue_tnd: millimesBigIntToTnd(baseRsDejaRetenueM),
           montant_rs_deja_retenu_tnd: millimesBigIntToTnd(rsDejaRetenuM),
           has_retained_withholding_tax: false
         });
@@ -1408,9 +1425,10 @@ describe("04-payments-collections — Lot 1 (Accounts, Payments, RS, Allocations
     expect(invBefore.total_ttc_hors_timbre_tnd).toBe("1190.000");
     expect(invBefore.net_a_payer_ttc).toBe("1191.000");
     expect(invBefore.reliquat_tnd).toBe("1191.000");
+    expect(invBefore.base_rs_deja_retenue_tnd).toBe("0.000");
     expect(invBefore.montant_rs_deja_retenu_tnd).toBe("0.000");
 
-    // 2. Tranche 1: 500.000 imputed with manual RS = 0.000 (withholding_tax: null)
+    // 2. Tranche 1: 500.000 imputed with RS = 0.000 (withholding_tax: null)
     const resT1 = await app.inject({
       method: "POST",
       url: "/api/payments",
@@ -1430,7 +1448,21 @@ describe("04-payments-collections — Lot 1 (Accounts, Payments, RS, Allocations
     expect(resT1.json().montant_rs_tnd).toBe("0.000");
     expect(store.invoices.get(invTypeId)?.reliquat_tnd).toBe("691.000");
 
-    // 3. Tranche 2: 691.000 balance with manual full-invoice RS = 11.900 (Encaissé = 679.100)
+    // Verify base_rs_deja_retenue_tnd remains 0.000 after first payment without RS
+    const resUnpaidAfterT1 = await app.inject({
+      method: "GET",
+      url: `/api/payments/customers/${customerId}/unpaid-invoices`,
+      headers: headersFor(TENANT_A, USER_A)
+    });
+    expect(resUnpaidAfterT1.statusCode).toBe(200);
+    const invAfterT1 = resUnpaidAfterT1
+      .json()
+      .invoices.find((i: { id: string }) => i.id === invTypeId);
+    expect(invAfterT1.reliquat_tnd).toBe("691.000");
+    expect(invAfterT1.base_rs_deja_retenue_tnd).toBe("0.000");
+    expect(invAfterT1.montant_rs_deja_retenu_tnd).toBe("0.000");
+
+    // 3. Tranche 2: 691.000 balance with full remaining RS base = 1190.000 -> RS = 11.900 (Encaissé = 679.100)
     const resT2 = await app.inject({
       method: "POST",
       url: "/api/payments",
@@ -1445,7 +1477,7 @@ describe("04-payments-collections — Lot 1 (Accounts, Payments, RS, Allocations
         withholding_tax: {
           taux_rs_pct: "1.00",
           assiette_type: "TTC",
-          montant_assiette_tnd: "690.420",
+          montant_assiette_tnd: "1190.000",
           montant_rs_tnd: "11.900"
         },
         allocations: [{ facture_id: invTypeId, montant_impute_tnd: "691.000" }]
@@ -1458,5 +1490,47 @@ describe("04-payments-collections — Lot 1 (Accounts, Payments, RS, Allocations
     expect(t2.montant_total_tnd).toBe("691.000");
     expect(store.invoices.get(invTypeId)?.reliquat_tnd).toBe("0.000");
     expect(store.invoices.get(invTypeId)?.statut_reglement).toBe("REGLEE_TOTALEMENT");
+  });
+
+  it("Computes base_rs_deja_retenue_tnd and montant_rs_deja_retenu_tnd accurately across mono-invoice and multi-invoice RS payments", () => {
+    const invA = crypto.randomUUID();
+    const invB = crypto.randomUUID();
+
+    // Mono-invoice payment: 100% attributed to invA
+    const mono = computeInvoiceWithholdingContribution({
+      invoiceId: invA,
+      withholdingAssietteMillimes: 1_190_000n,
+      withholdingRsMillimes: 11_900n,
+      paymentAllocations: [
+        { facture_id: invA, statut: "ACTIF", montant_impute_millimes: 500_000n }
+      ],
+      isRetainedAfterBounce: false
+    });
+    expect(millimesBigIntToTnd(mono.baseRsMillimes)).toBe("1190.000");
+    expect(millimesBigIntToTnd(mono.rsMillimes)).toBe("11.900");
+
+    // Multi-invoice payment (1000.000 on invA + 500.000 on invB, total assiette 1500.000, RS 15.000)
+    const allocs = [
+      { facture_id: invA, statut: "ACTIF" as const, montant_impute_millimes: 1_000_000n },
+      { facture_id: invB, statut: "ACTIF" as const, montant_impute_millimes: 500_000n }
+    ];
+    const multiA = computeInvoiceWithholdingContribution({
+      invoiceId: invA,
+      withholdingAssietteMillimes: 1_500_000n,
+      withholdingRsMillimes: 15_000n,
+      paymentAllocations: allocs,
+      isRetainedAfterBounce: false
+    });
+    const multiB = computeInvoiceWithholdingContribution({
+      invoiceId: invB,
+      withholdingAssietteMillimes: 1_500_000n,
+      withholdingRsMillimes: 15_000n,
+      paymentAllocations: allocs,
+      isRetainedAfterBounce: false
+    });
+    expect(millimesBigIntToTnd(multiA.baseRsMillimes)).toBe("1000.000");
+    expect(millimesBigIntToTnd(multiA.rsMillimes)).toBe("10.000");
+    expect(millimesBigIntToTnd(multiB.baseRsMillimes)).toBe("500.000");
+    expect(millimesBigIntToTnd(multiB.rsMillimes)).toBe("5.000");
   });
 });

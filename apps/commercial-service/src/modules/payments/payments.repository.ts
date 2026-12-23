@@ -1,4 +1,5 @@
 import crypto from "node:crypto";
+import { halfUpDiv } from "@repo/domain";
 import type {
   AllocationStatus,
   InvoiceStatus,
@@ -16,6 +17,12 @@ import type {
   WithholdingCertStatus,
   WithholdingTaxBase
 } from "../../generated/prisma/index.js";
+import {
+  createEmptyLinkedDocuments,
+  deduplicateDocumentLinks,
+  formatIsoDateOnly,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 
 export function tndToMillimesBigInt(value: string | Prisma.Decimal): bigint {
@@ -43,6 +50,58 @@ export function percentStringToBpsBigInt(value: string | Prisma.Decimal): bigint
   const [intPart = "0", fracPart = "00"] = trimmed.split(".");
   const padded = fracPart.padEnd(2, "0").slice(0, 2);
   return BigInt(intPart) * 100n + BigInt(padded);
+}
+
+/**
+ * Computes the exact BigInt share of a payment's withholding tax (base RS & RS amount)
+ * attributable to a given invoice:
+ * - Mono-invoice payment: 100% of the payment's `montant_assiette_tnd` and `montant_rs_tnd`.
+ * - Multi-invoice payment: proportional share by each invoice's `montant_impute_tnd`
+ *   using exact BigInt Half-Up rounding.
+ */
+export function computeInvoiceWithholdingContribution(params: {
+  invoiceId: string;
+  withholdingAssietteMillimes: bigint;
+  withholdingRsMillimes: bigint;
+  paymentAllocations: ReadonlyArray<{
+    facture_id: string;
+    statut: AllocationStatus;
+    montant_impute_millimes: bigint;
+  }>;
+  isRetainedAfterBounce: boolean;
+}): { baseRsMillimes: bigint; rsMillimes: bigint } {
+  if (params.withholdingAssietteMillimes <= 0n && params.withholdingRsMillimes <= 0n) {
+    return { baseRsMillimes: 0n, rsMillimes: 0n };
+  }
+
+  const relevant = params.isRetainedAfterBounce
+    ? params.paymentAllocations
+    : params.paymentAllocations.filter((a) => a.statut === "ACTIF");
+
+  const byInvoice = new Map<string, bigint>();
+  let totalImpute = 0n;
+  for (const a of relevant) {
+    if (a.montant_impute_millimes <= 0n) continue;
+    byInvoice.set(a.facture_id, (byInvoice.get(a.facture_id) ?? 0n) + a.montant_impute_millimes);
+    totalImpute += a.montant_impute_millimes;
+  }
+
+  const invoiceImpute = byInvoice.get(params.invoiceId) ?? 0n;
+  if (invoiceImpute <= 0n || totalImpute <= 0n) {
+    return { baseRsMillimes: 0n, rsMillimes: 0n };
+  }
+
+  if (byInvoice.size === 1) {
+    return {
+      baseRsMillimes: params.withholdingAssietteMillimes,
+      rsMillimes: params.withholdingRsMillimes
+    };
+  }
+
+  return {
+    baseRsMillimes: halfUpDiv(invoiceImpute * params.withholdingAssietteMillimes, totalImpute),
+    rsMillimes: halfUpDiv(invoiceImpute * params.withholdingRsMillimes, totalImpute)
+  };
 }
 
 export interface PaymentCustomerSummary {
@@ -180,6 +239,7 @@ export interface CustomerPaymentRecord {
   regularizations_out: PaymentRegularizationRecord[];
   regularizations_in: PaymentRegularizationRecord[];
   remittances_history: PaymentRemittanceHistoryRecord[];
+  documentsLies?: LinkedDocumentsGroup;
 }
 
 export interface UnpaidInvoiceRecord {
@@ -195,6 +255,7 @@ export interface UnpaidInvoiceRecord {
   montant_avoirs_tnd: string;
   montant_regle_tnd: string;
   reliquat_tnd: string;
+  base_rs_deja_retenue_tnd: string;
   montant_rs_deja_retenu_tnd: string;
   statut_facture: InvoiceStatus;
   statut_reglement: PaymentSettlementStatus;
@@ -552,9 +613,11 @@ const PAYMENT_INCLUDE = {
   client: {
     select: {
       id: true,
+      tenant_id: true,
       code_client: true,
       raison_sociale: true,
       matricule_fiscal: true,
+      statut: true,
       encours_autorise_tnd: true,
       encours_consomme_tnd: true
     }
@@ -562,6 +625,7 @@ const PAYMENT_INCLUDE = {
   compte: {
     select: {
       id: true,
+      tenant_id: true,
       code: true,
       libelle_fr: true,
       libelle_ar: true,
@@ -577,9 +641,12 @@ const PAYMENT_INCLUDE = {
     include: {
       facture: {
         select: {
+          id: true,
+          tenant_id: true,
           reference_facture: true,
           date_facture: true,
           date_echeance: true,
+          statut_facture: true,
           net_a_payer_ttc: true,
           reliquat_tnd: true
         }
@@ -591,7 +658,13 @@ const PAYMENT_INCLUDE = {
     include: {
       reglement_impaye: {
         select: {
-          numero_reglement: true
+          id: true,
+          tenant_id: true,
+          numero_reglement: true,
+          date_reglement: true,
+          statut: true,
+          mode_reglement: true,
+          reference_piece: true
         }
       }
     }
@@ -601,7 +674,13 @@ const PAYMENT_INCLUDE = {
     include: {
       reglement_regularisation: {
         select: {
-          numero_reglement: true
+          id: true,
+          tenant_id: true,
+          numero_reglement: true,
+          date_reglement: true,
+          statut: true,
+          mode_reglement: true,
+          reference_piece: true
         }
       }
     }
@@ -611,6 +690,8 @@ const PAYMENT_INCLUDE = {
     include: {
       bordereau: {
         select: {
+          id: true,
+          tenant_id: true,
           numero_bordereau: true,
           type_bordereau: true,
           statut: true,
@@ -764,8 +845,105 @@ function mapPayment(row: RawPaymentWithInclude): CustomerPaymentRecord {
       statut_ligne: line.statut_ligne,
       date_sort: line.date_sort,
       frais_bancaires_tnd: line.frais_bancaires_tnd.toFixed(3)
-    }))
+    })),
+    documentsLies: buildPaymentLinkedDocuments(row)
   };
+}
+
+function buildPaymentLinkedDocuments(row: RawPaymentWithInclude): LinkedDocumentsGroup {
+  const group = createEmptyLinkedDocuments();
+  const tenantId = row.tenant_id;
+
+  if (row.client && row.client.tenant_id === tenantId) {
+    group.tiers.push({
+      docType: "CLIENT",
+      id: row.client.id,
+      numero: row.client.raison_sociale,
+      statut: row.client.statut,
+      extra: { codeTiers: row.client.code_client }
+    });
+  }
+
+  if (row.compte && row.compte.tenant_id === tenantId) {
+    group.tiers.push({
+      docType: "BANK_ACCOUNT",
+      id: row.compte.id,
+      numero: `${row.compte.code} — ${row.compte.libelle_fr}`,
+      statut: row.compte.statut,
+      extra: { codeTiers: row.compte.code }
+    });
+  }
+
+  for (const al of row.allocations) {
+    if (al.tenant_id !== tenantId || al.facture.tenant_id !== tenantId) continue;
+    group.amont.push({
+      docType: "INVOICE",
+      id: al.facture_id,
+      numero: al.facture.reference_facture,
+      date: formatIsoDateOnly(al.facture.date_facture),
+      statut: al.facture.statut_facture,
+      montantTnd: al.montant_impute_tnd.toFixed(3),
+      relationStatut: al.statut
+    });
+  }
+
+  for (const line of row.remittance_lines) {
+    if (line.tenant_id !== tenantId || line.bordereau.tenant_id !== tenantId) continue;
+    group.tresorerie.push({
+      docType: "REMITTANCE",
+      id: line.bordereau_id,
+      numero: line.bordereau.numero_bordereau,
+      date: formatIsoDateOnly(line.bordereau.date_remise),
+      statut: line.bordereau.statut,
+      montantTnd: line.montant_tnd.toFixed(3),
+      relationStatut: line.statut_ligne,
+      extra: {
+        typeRemise: line.bordereau.type_bordereau,
+        estRepresentation: line.est_representation
+      }
+    });
+  }
+
+  // Regularizations out: unpaid pieces regularized BY this payment
+  for (const reg of row.regularizations_out) {
+    if (reg.tenant_id !== tenantId || reg.reglement_impaye.tenant_id !== tenantId) continue;
+    group.tresorerie.push({
+      docType: "PAYMENT",
+      id: reg.reglement_impaye_id,
+      numero: reg.reglement_impaye.numero_reglement,
+      date: formatIsoDateOnly(reg.reglement_impaye.date_reglement),
+      statut: reg.reglement_impaye.statut,
+      montantTnd: reg.montant_impute_tnd.toFixed(3),
+      relationStatut: reg.statut === "ANNULE" ? "ANNULE" : "REGULARISATION_DE",
+      extra: {
+        modePaiement: reg.reglement_impaye.mode_reglement,
+        numeroPiece: reg.reglement_impaye.reference_piece
+      }
+    });
+  }
+
+  // Regularizations in: payments that regularized THIS unpaid piece
+  for (const reg of row.regularizations_in) {
+    if (reg.tenant_id !== tenantId || reg.reglement_regularisation.tenant_id !== tenantId) continue;
+    group.tresorerie.push({
+      docType: "PAYMENT",
+      id: reg.reglement_regularisation_id,
+      numero: reg.reglement_regularisation.numero_reglement,
+      date: formatIsoDateOnly(reg.reglement_regularisation.date_reglement),
+      statut: reg.reglement_regularisation.statut,
+      montantTnd: reg.montant_impute_tnd.toFixed(3),
+      relationStatut: reg.statut === "ANNULE" ? "ANNULE" : "REGULARISE_PAR",
+      extra: {
+        modePaiement: reg.reglement_regularisation.mode_reglement,
+        numeroPiece: reg.reglement_regularisation.reference_piece
+      }
+    });
+  }
+
+  group.amont = deduplicateDocumentLinks(group.amont);
+  group.tresorerie = deduplicateDocumentLinks(group.tresorerie);
+  group.tiers = deduplicateDocumentLinks(group.tiers);
+  return group;
 }
 
 export class PrismaPaymentsRepository implements PaymentsRepository {
@@ -1027,7 +1205,15 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
                   withholding_tax: {
                     select: {
                       statut_certificat: true,
+                      montant_assiette_tnd: true,
                       montant_rs_tnd: true
+                    }
+                  },
+                  allocations: {
+                    select: {
+                      facture_id: true,
+                      statut: true,
+                      montant_impute_tnd: true
                     }
                   }
                 }
@@ -1070,6 +1256,7 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
           netAPayerMillimes > timbreMillimes ? netAPayerMillimes - timbreMillimes : 0n;
 
         const seenRsPaymentIds = new Set<string>();
+        let baseRsDejaRetenueMillimes = 0n;
         let rsDejaRetenuMillimes = 0n;
         let hasRetainedWithholdingTax = false;
 
@@ -1090,7 +1277,19 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
             !seenRsPaymentIds.has(alloc.reglement.id)
           ) {
             seenRsPaymentIds.add(alloc.reglement.id);
-            rsDejaRetenuMillimes += tndToMillimesBigInt(wt.montant_rs_tnd);
+            const contribution = computeInvoiceWithholdingContribution({
+              invoiceId: inv.id,
+              withholdingAssietteMillimes: tndToMillimesBigInt(wt.montant_assiette_tnd),
+              withholdingRsMillimes: tndToMillimesBigInt(wt.montant_rs_tnd),
+              paymentAllocations: alloc.reglement.allocations.map((a) => ({
+                facture_id: a.facture_id,
+                statut: a.statut,
+                montant_impute_millimes: tndToMillimesBigInt(a.montant_impute_tnd)
+              })),
+              isRetainedAfterBounce
+            });
+            baseRsDejaRetenueMillimes += contribution.baseRsMillimes;
+            rsDejaRetenuMillimes += contribution.rsMillimes;
           }
         }
 
@@ -1107,6 +1306,7 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
           montant_avoirs_tnd: inv.montant_avoirs_tnd.toFixed(3),
           montant_regle_tnd: inv.montant_regle_tnd.toFixed(3),
           reliquat_tnd: inv.reliquat_tnd.toFixed(3),
+          base_rs_deja_retenue_tnd: millimesBigIntToTnd(baseRsDejaRetenueMillimes),
           montant_rs_deja_retenu_tnd: millimesBigIntToTnd(rsDejaRetenuMillimes),
           statut_facture: inv.statut_facture,
           statut_reglement: inv.statut_reglement,

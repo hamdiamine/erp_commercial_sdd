@@ -1,3 +1,8 @@
+import type {
+  InvoiceLinkedPaymentItem,
+  LinkedDocumentsGroup
+} from "../../lib/document-links.js";
+
 export type QuoteStatus =
   | "EN_COURS"
   | "EN_VALIDATION"
@@ -192,6 +197,7 @@ export interface SalesQuoteDto {
   lignes: SalesQuoteLineDto[];
   commandes: SalesQuoteConvertedOrderDto[];
   versions?: SalesQuoteVersionDto[];
+  documentsLies?: LinkedDocumentsGroup;
   created_at: string;
   updated_at: string;
   version_lock: number;
@@ -396,6 +402,7 @@ export interface SalesOrderDto {
     has_uninvoiced_delivered_lines: boolean;
     has_direct_remaining_lines: boolean;
   };
+  documentsLies?: LinkedDocumentsGroup;
   created_at: string;
   updated_at: string;
   version_lock: number;
@@ -672,6 +679,8 @@ export interface SalesInvoiceDto {
     type_document: DeliveryNoteType;
     date_livraison: string;
   }>;
+  reglementsLies?: InvoiceLinkedPaymentItem[];
+  documentsLies?: LinkedDocumentsGroup;
 }
 
 export interface SalesInvoiceKpisDto {
@@ -896,6 +905,7 @@ export interface SalesCreditNoteDto {
   version_lock: number;
   lignes: SalesCreditNoteLineDto[];
   factures: CreditNoteInvoiceLinkDto[];
+  documentsLies?: LinkedDocumentsGroup;
 }
 
 export interface SalesCreditNoteKpisDto {
@@ -1131,6 +1141,7 @@ export interface DeliveryNoteDto {
     statut_facture: string;
     net_a_payer_ttc: string;
   }>;
+  documentsLies?: LinkedDocumentsGroup;
   created_at: string;
   updated_at: string;
   version_lock: number;

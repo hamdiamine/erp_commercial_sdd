@@ -14,6 +14,13 @@ import type {
   QuoteStatus,
   TariffSource
 } from "../../generated/prisma/index.js";
+import {
+  createEmptyLinkedDocuments,
+  deduplicateDocumentLinks,
+  formatIsoDateOnly,
+  type InvoiceLinkedPaymentItem,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 import type { PaymentTranche } from "../payment-terms/payment-terms.schema.js";
 import type { QuoteVatRateRecord } from "../quotes/quotes.repository.js";
@@ -282,6 +289,8 @@ export interface InvoiceRecord {
   echeancier: PaymentScheduleRecord[];
   avoirs?: InvoiceCreditNoteLinkRecord[];
   delivery_notes?: InvoiceDeliveryNoteLinkRecord[];
+  reglementsLies?: InvoiceLinkedPaymentItem[];
+  documentsLies?: LinkedDocumentsGroup;
 }
 
 export interface InvoiceLineWriteData {
@@ -650,21 +659,39 @@ const invoiceInclude = {
   devis: {
     select: {
       id: true,
+      tenant_id: true,
       numero_devis: true,
-      version_num: true
+      version_num: true,
+      date_devis: true,
+      statut: true,
+      total_ttc: true
     }
   },
   commande: {
     select: {
       id: true,
+      tenant_id: true,
       numero_commande: true,
       reference_bc_client: true,
-      statut: true
+      date_commande: true,
+      total_ttc: true,
+      statut: true,
+      devis: {
+        select: {
+          id: true,
+          tenant_id: true,
+          numero_devis: true,
+          date_devis: true,
+          statut: true,
+          total_ttc: true
+        }
+      }
     }
   },
   client: {
     select: {
       id: true,
+      tenant_id: true,
       code_client: true,
       raison_sociale: true,
       type_client: true,
@@ -715,14 +742,41 @@ const invoiceInclude = {
   lignes: {
     orderBy: { ordre: "asc" as const },
     include: {
+      devis_ligne: {
+        select: {
+          devis: {
+            select: {
+              id: true,
+              tenant_id: true,
+              numero_devis: true,
+              date_devis: true,
+              statut: true,
+              total_ttc: true
+            }
+          }
+        }
+      },
       commande_ligne: {
         select: {
           commande: {
             select: {
               id: true,
+              tenant_id: true,
               numero_commande: true,
               reference_bc_client: true,
-              statut: true
+              date_commande: true,
+              total_ttc: true,
+              statut: true,
+              devis: {
+                select: {
+                  id: true,
+                  tenant_id: true,
+                  numero_devis: true,
+                  date_devis: true,
+                  statut: true,
+                  total_ttc: true
+                }
+              }
             }
           }
         }
@@ -737,9 +791,12 @@ const invoiceInclude = {
       bon_livraison: {
         select: {
           id: true,
+          tenant_id: true,
           numero_bl: true,
           type_document: true,
           date_livraison: true,
+          statut: true,
+          montant_ttc: true,
           commande_id: true
         }
       }
@@ -755,10 +812,38 @@ const invoiceInclude = {
       avoir: {
         select: {
           id: true,
+          tenant_id: true,
           reference_avoir: true,
           date_avoir: true,
           type_avoir: true,
-          statut: true
+          statut: true,
+          montant_ttc: true
+        }
+      }
+    }
+  },
+  payment_allocations: {
+    orderBy: [
+      { reglement: { date_reglement: "desc" as const } },
+      { created_at: "desc" as const }
+    ],
+    include: {
+      reglement: {
+        select: {
+          id: true,
+          tenant_id: true,
+          numero_reglement: true,
+          date_reglement: true,
+          mode_reglement: true,
+          reference_piece: true,
+          statut: true,
+          montant_rs_tnd: true,
+          withholding_tax: {
+            select: {
+              montant_rs_tnd: true,
+              statut_certificat: true
+            }
+          }
         }
       }
     }
@@ -951,14 +1036,174 @@ function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
       statut: link.avoir.statut,
       montant_impute_tnd: link.montant_impute_tnd.toFixed(3)
     })),
-    delivery_notes: row.delivery_note_links.map((link) => ({
-      bon_livraison_id: link.bon_livraison.id,
-      numero_bl: link.bon_livraison.numero_bl,
-      type_document: link.bon_livraison.type_document,
-      date_livraison: link.bon_livraison.date_livraison,
-      commande_id: link.bon_livraison.commande_id
-    }))
+    delivery_notes: row.delivery_note_links
+      .filter((link) => link.bon_livraison.tenant_id === row.tenant_id)
+      .map((link) => ({
+        bon_livraison_id: link.bon_livraison.id,
+        numero_bl: link.bon_livraison.numero_bl,
+        type_document: link.bon_livraison.type_document,
+        date_livraison: link.bon_livraison.date_livraison,
+        commande_id: link.bon_livraison.commande_id
+      })),
+    reglementsLies: buildInvoiceLinkedPayments(row),
+    documentsLies: buildInvoiceLinkedDocuments(row)
   };
+}
+
+function buildInvoiceLinkedPayments(row: PrismaInvoiceWithRelations): InvoiceLinkedPaymentItem[] {
+  const tenantId = row.tenant_id;
+  return row.payment_allocations
+    .filter((al) => al.tenant_id === tenantId && al.reglement.tenant_id === tenantId)
+    .map((al) => {
+      const rsAmount =
+        al.reglement.withholding_tax && al.reglement.withholding_tax.statut_certificat !== "ANNULE"
+          ? al.reglement.withholding_tax.montant_rs_tnd.toFixed(3)
+          : al.reglement.montant_rs_tnd.toFixed(3);
+      return {
+        allocationId: al.id,
+        reglementId: al.reglement_id,
+        numeroReglement: al.reglement.numero_reglement,
+        dateReglement: formatIsoDateOnly(al.reglement.date_reglement) ?? "",
+        modePaiement: al.reglement.mode_reglement,
+        numeroPiece: al.reglement.reference_piece,
+        statutReglement: al.reglement.statut,
+        statutLettrage: al.statut,
+        montantImputeTnd: al.montant_impute_tnd.toFixed(3),
+        montantRsTnd: rsAmount,
+        motifAnnulation: al.motif_annulation
+      };
+    });
+}
+
+function buildInvoiceLinkedDocuments(row: PrismaInvoiceWithRelations): LinkedDocumentsGroup {
+  const group = createEmptyLinkedDocuments();
+  const tenantId = row.tenant_id;
+
+  if (row.client && row.client.tenant_id === tenantId) {
+    group.tiers.push({
+      docType: "CLIENT",
+      id: row.client.id,
+      numero: row.client.raison_sociale,
+      statut: row.client.statut,
+      extra: { codeTiers: row.client.code_client }
+    });
+  }
+
+  if (row.devis && row.devis.tenant_id === tenantId) {
+    group.amont.push({
+      docType: "QUOTE",
+      id: row.devis.id,
+      numero: row.devis.numero_devis,
+      date: formatIsoDateOnly(row.devis.date_devis),
+      statut: row.devis.statut,
+      montantTnd: row.devis.total_ttc.toFixed(3)
+    });
+  }
+
+  const addOrderAndQuote = (
+    cmd:
+      | {
+          id: string;
+          tenant_id: string;
+          numero_commande: string;
+          date_commande: Date;
+          total_ttc: Prisma.Decimal;
+          statut: OrderStatus;
+          devis?: {
+            id: string;
+            tenant_id: string;
+            numero_devis: string;
+            date_devis: Date;
+            statut: string;
+            total_ttc: Prisma.Decimal;
+          } | null;
+        }
+      | null
+      | undefined
+  ) => {
+    if (!cmd || cmd.tenant_id !== tenantId) return;
+    if (cmd.devis && cmd.devis.tenant_id === tenantId) {
+      group.amont.push({
+        docType: "QUOTE",
+        id: cmd.devis.id,
+        numero: cmd.devis.numero_devis,
+        date: formatIsoDateOnly(cmd.devis.date_devis),
+        statut: cmd.devis.statut,
+        montantTnd: cmd.devis.total_ttc.toFixed(3)
+      });
+    }
+    group.amont.push({
+      docType: "ORDER",
+      id: cmd.id,
+      numero: cmd.numero_commande,
+      date: formatIsoDateOnly(cmd.date_commande),
+      statut: cmd.statut,
+      montantTnd: cmd.total_ttc.toFixed(3)
+    });
+  };
+
+  addOrderAndQuote(row.commande);
+  for (const line of row.lignes) {
+    const q = line.devis_ligne?.devis;
+    if (q && q.tenant_id === tenantId) {
+      group.amont.push({
+        docType: "QUOTE",
+        id: q.id,
+        numero: q.numero_devis,
+        date: formatIsoDateOnly(q.date_devis),
+        statut: q.statut,
+        montantTnd: q.total_ttc.toFixed(3)
+      });
+    }
+    addOrderAndQuote(line.commande_ligne?.commande);
+  }
+
+  for (const link of row.delivery_note_links) {
+    if (link.bon_livraison.tenant_id !== tenantId) continue;
+    group.amont.push({
+      docType: "DELIVERY_NOTE",
+      id: link.bon_livraison.id,
+      numero: link.bon_livraison.numero_bl,
+      date: formatIsoDateOnly(link.bon_livraison.date_livraison),
+      statut: link.bon_livraison.statut,
+      montantTnd: link.bon_livraison.montant_ttc.toFixed(3)
+    });
+  }
+
+  for (const link of row.credit_note_links) {
+    if (link.avoir.tenant_id !== tenantId) continue;
+    group.aval.push({
+      docType: "CREDIT_NOTE",
+      id: link.avoir.id,
+      numero: link.avoir.reference_avoir,
+      date: formatIsoDateOnly(link.avoir.date_avoir),
+      statut: link.avoir.statut,
+      montantTnd: link.montant_impute_tnd.toFixed(3)
+    });
+  }
+
+  for (const pay of buildInvoiceLinkedPayments(row)) {
+    group.tresorerie.push({
+      docType: "PAYMENT",
+      id: pay.reglementId,
+      numero: pay.numeroReglement,
+      date: pay.dateReglement,
+      statut: pay.statutReglement,
+      montantTnd: pay.montantImputeTnd,
+      relationStatut: pay.statutLettrage,
+      extra: {
+        modePaiement: pay.modePaiement,
+        numeroPiece: pay.numeroPiece,
+        montantRsTnd: pay.montantRsTnd
+      }
+    });
+  }
+
+  group.amont = deduplicateDocumentLinks(group.amont);
+  group.aval = deduplicateDocumentLinks(group.aval);
+  group.tresorerie = deduplicateDocumentLinks(group.tresorerie);
+  group.tiers = deduplicateDocumentLinks(group.tiers);
+  return group;
 }
 
 export class PrismaInvoicesRepository implements InvoicesRepository {

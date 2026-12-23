@@ -1,5 +1,9 @@
 import crypto from "node:crypto";
 import { amountToWordsTnd, halfUpDiv } from "@repo/domain";
+import {
+  createEmptyLinkedDocuments,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 import type { CommercialEventPublisher } from "../../lib/kafka.js";
 import { generatePaymentReceiptPdfBuffer } from "../../lib/payment-receipt-pdf.js";
@@ -131,6 +135,7 @@ export interface CustomerPaymentDto {
     date_sort: string | null;
     frais_bancaires_tnd: string;
   }>;
+  documentsLies: LinkedDocumentsGroup;
   created_at: string;
   created_by: string;
   updated_at: string;
@@ -167,6 +172,7 @@ export interface CustomerUnpaidSummaryDto {
     montant_avoirs_tnd: string;
     montant_regle_tnd: string;
     reliquat_tnd: string;
+    base_rs_deja_retenue_tnd: string;
     montant_rs_deja_retenu_tnd: string;
     statut_reglement: UnpaidInvoiceRecord["statut_reglement"];
     has_retained_withholding_tax: boolean;
@@ -306,6 +312,7 @@ function toPaymentDto(record: CustomerPaymentRecord): CustomerPaymentDto {
       date_sort: line.date_sort ? formatIsoDate(line.date_sort) : null,
       frais_bancaires_tnd: line.frais_bancaires_tnd
     })),
+    documentsLies: record.documentsLies ?? createEmptyLinkedDocuments(),
     created_at: record.created_at.toISOString(),
     created_by: record.created_by,
     updated_at: record.updated_at.toISOString(),
@@ -405,6 +412,7 @@ export class PaymentsService {
         montant_avoirs_tnd: inv.montant_avoirs_tnd,
         montant_regle_tnd: inv.montant_regle_tnd,
         reliquat_tnd: inv.reliquat_tnd,
+        base_rs_deja_retenue_tnd: inv.base_rs_deja_retenue_tnd,
         montant_rs_deja_retenu_tnd: inv.montant_rs_deja_retenu_tnd,
         statut_reglement: inv.statut_reglement,
         has_retained_withholding_tax: inv.has_retained_withholding_tax,

@@ -40,6 +40,8 @@ import {
   cn
 } from "@repo/ui";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
+import { InvoiceLinkedPaymentsSection } from "../../components/document-links/invoice-linked-payments-section.js";
 import { Can } from "../../features/auth/can.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
@@ -993,6 +995,9 @@ export function InvoiceWorkspacePage() {
       </div>
 
       {/* Cancelled by Credit Note Banner */}
+      {!isNew && invoice && invoice.documentsLies ? (
+        <LinkedDocumentsBar documentsLies={invoice.documentsLies} />
+      ) : null}
       {invoice?.statut_facture === "ANNULEE_PAR_AVOIR" && (
         <div className="flex flex-col gap-2 rounded-md border border-violet-500/40 bg-violet-500/10 px-4 py-3 text-xs text-violet-900 dark:text-violet-200 sm:flex-row sm:items-center sm:justify-between">
           <div className="flex items-start gap-2.5">
@@ -1671,6 +1676,15 @@ export function InvoiceWorkspacePage() {
               </div>
             </CardContent>
           </Card>
+
+          {!isNew && invoice ? (
+            <InvoiceLinkedPaymentsSection
+              invoiceId={invoice.id}
+              invoiceStatus={invoice.statut_facture}
+              reliquatTnd={invoice.reliquat_tnd}
+              reglementsLies={invoice.reglementsLies}
+            />
+          ) : null}
 
           <Card>
             <CardContent className="pt-4 space-y-1.5">

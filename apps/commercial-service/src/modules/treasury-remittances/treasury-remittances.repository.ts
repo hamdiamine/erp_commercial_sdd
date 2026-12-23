@@ -11,6 +11,12 @@ import type {
   UnpaidHandlingPolicy,
   WithholdingCertStatus
 } from "../../generated/prisma/index.js";
+import {
+  createEmptyLinkedDocuments,
+  deduplicateDocumentLinks,
+  formatIsoDateOnly,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 import { millimesBigIntToTnd, tndToMillimesBigInt } from "../payments/payments.repository.js";
 
@@ -144,6 +150,7 @@ export interface BankRemittanceRecord {
   updated_by: string;
   version_lock: number;
   lignes: BankRemittanceLineRecord[];
+  documentsLies?: LinkedDocumentsGroup;
 }
 
 export interface ListPortfolioFilter {
@@ -251,12 +258,14 @@ const REMITTANCE_INCLUDE = {
   compte_banque: {
     select: {
       id: true,
+      tenant_id: true,
       code: true,
       libelle_fr: true,
       libelle_ar: true,
       banque_nom: true,
       agence: true,
-      rib_iban: true
+      rib_iban: true,
+      statut: true
     }
   },
   lignes: {
@@ -265,7 +274,9 @@ const REMITTANCE_INCLUDE = {
       reglement: {
         select: {
           id: true,
+          tenant_id: true,
           numero_reglement: true,
+          date_reglement: true,
           mode_reglement: true,
           reference_piece: true,
           banque_emettrice: true,
@@ -354,8 +365,46 @@ function mapRemittance(row: RawRemittanceWithInclude): BankRemittanceRecord {
             }
           : null
       }
-    }))
+    })),
+    documentsLies: buildRemittanceLinkedDocuments(row)
   };
+}
+
+function buildRemittanceLinkedDocuments(row: RawRemittanceWithInclude): LinkedDocumentsGroup {
+  const group = createEmptyLinkedDocuments();
+  const tenantId = row.tenant_id;
+
+  if (row.compte_banque && row.compte_banque.tenant_id === tenantId) {
+    group.tiers.push({
+      docType: "BANK_ACCOUNT",
+      id: row.compte_banque.id,
+      numero: `${row.compte_banque.code} — ${row.compte_banque.libelle_fr}`,
+      statut: row.compte_banque.statut,
+      extra: { codeTiers: row.compte_banque.code }
+    });
+  }
+
+  for (const line of row.lignes) {
+    if (line.tenant_id !== tenantId || line.reglement.tenant_id !== tenantId) continue;
+    group.tresorerie.push({
+      docType: "PAYMENT",
+      id: line.reglement.id,
+      numero: line.reglement.numero_reglement,
+      date: formatIsoDateOnly(line.reglement.date_reglement),
+      statut: line.reglement.statut,
+      montantTnd: line.montant_tnd.toFixed(3),
+      relationStatut: line.statut_ligne,
+      extra: {
+        modePaiement: line.reglement.mode_reglement,
+        numeroPiece: line.reglement.reference_piece,
+        estRepresentation: line.est_representation
+      }
+    });
+  }
+
+  group.tiers = deduplicateDocumentLinks(group.tiers);
+  group.tresorerie = deduplicateDocumentLinks(group.tresorerie);
+  return group;
 }
 
 function formatRemittanceNumber(year: number, seq: number): string {

@@ -60,6 +60,14 @@ export function useCustomersQuery(filters: CustomersFilterParams = {}) {
   });
 }
 
+export function useCustomerQuery(id: string | null) {
+  return useQuery({
+    queryKey: [...CUSTOMERS_QUERY_KEY, "detail", id],
+    queryFn: () => apiRequest<Customer>(`/api/referentials/customers/${id}`),
+    enabled: Boolean(id)
+  });
+}
+
 export function useCreateCustomerMutation() {
   const queryClient = useQueryClient();
   return useMutation({

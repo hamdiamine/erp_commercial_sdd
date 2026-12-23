@@ -7,6 +7,7 @@ export interface InvoiceFiscalBasis {
   timbre_fiscal?: string;
   total_ttc_hors_timbre_tnd?: string;
   net_a_payer_ttc: string;
+  base_rs_deja_retenue_tnd?: string;
 }
 
 export function parseTndToMillimes(raw: string): bigint {
@@ -55,27 +56,36 @@ export function computeInvoiceRsAssietteMillimes(
 }
 
 /**
- * Computes the prorated RS base (`baseRsLigne`) for a single invoice allocation:
- * - Full invoice payment (`montantImpute === netAPayer`): exact `assietteTotaleFacture`
- * - Partial payment / balance settlement: `roundHalfUp3(montantImpute * assietteTotaleFacture / netAPayer)`
+ * Computes the remaining RS fiscal base (`baseRsRestanteFacture`) for a single invoice
+ * strictly according to the "Assiette RS restante de la facture" rule:
+ *   `max(0, assietteTotaleFacture - base_rs_deja_retenue_tnd)`
+ * Never prorates by `montantImpute`, `reliquat_tnd`, or `montantEncaisse`.
+ */
+export function computeInvoiceRemainingRsBaseMillimes(
+  invoice: InvoiceFiscalBasis,
+  assietteType: WithholdingTaxBase
+): bigint {
+  const assietteTotaleMillimes = computeInvoiceRsAssietteMillimes(invoice, assietteType);
+  if (assietteTotaleMillimes <= 0n) return 0n;
+  const dejaRetenueMillimes = parseTndToMillimes(invoice.base_rs_deja_retenue_tnd ?? "0.000");
+  return assietteTotaleMillimes > dejaRetenueMillimes
+    ? assietteTotaleMillimes - dejaRetenueMillimes
+    : 0n;
+}
+
+/**
+ * Computes the RS base contribution for a selected invoice line:
+ * - If `montantImputeMillimes <= 0` or invoice is missing: `0n`
+ * - Otherwise: full remaining RS base of the invoice (`max(0, assietteTotale - baseRsDejaRetenue)`),
+ *   independent of partial payment amount or remaining balance (`reliquat_tnd`).
  */
 export function computeInvoiceLineBaseRsMillimes(
   montantImputeMillimes: bigint,
   invoice: InvoiceFiscalBasis | undefined,
   assietteType: WithholdingTaxBase
 ): bigint {
-  if (montantImputeMillimes <= 0n) return 0n;
-  if (!invoice) return montantImputeMillimes;
-
-  const netAPayerMillimes = parseTndToMillimes(invoice.net_a_payer_ttc);
-  const assietteTotaleMillimes = computeInvoiceRsAssietteMillimes(invoice, assietteType);
-  if (netAPayerMillimes <= 0n || assietteTotaleMillimes <= 0n) return 0n;
-
-  if (montantImputeMillimes === netAPayerMillimes) {
-    return assietteTotaleMillimes;
-  }
-
-  return halfUpDiv(montantImputeMillimes * assietteTotaleMillimes, netAPayerMillimes);
+  if (montantImputeMillimes <= 0n || !invoice) return 0n;
+  return computeInvoiceRemainingRsBaseMillimes(invoice, assietteType);
 }
 
 /**
@@ -160,7 +170,7 @@ export function computePaymentCascade(input: PaymentCascadeInput): PaymentCascad
   const totalRegularizedMillimes = sumAmountsMapMillimes(input.regularizationsMap);
   const baseRsMillimes = input.invoices
     ? computeTotalBaseRsMillimes(input.allocationsMap, input.invoices, assietteType)
-    : totalAllocatedInvoicesMillimes;
+    : 0n;
 
   const isRsLockedByPureRegularization =
     totalRegularizedMillimes > 0n && totalAllocatedInvoicesMillimes === 0n;

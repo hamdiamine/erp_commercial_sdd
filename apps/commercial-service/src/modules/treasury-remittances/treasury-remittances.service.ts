@@ -1,4 +1,8 @@
 import crypto from "node:crypto";
+import {
+  createEmptyLinkedDocuments,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 import type { CommercialEventPublisher } from "../../lib/kafka.js";
 import { generateBankRemittancePdfBuffer } from "../../lib/bank-remittance-pdf.js";
@@ -108,6 +112,7 @@ export interface BankRemittanceDto {
       } | null;
     };
   }>;
+  documentsLies: LinkedDocumentsGroup;
   created_at: string;
   updated_at: string;
   version_lock: number;
@@ -182,6 +187,7 @@ function toRemittanceDto(r: BankRemittanceRecord): BankRemittanceDto {
           : null
       }
     })),
+    documentsLies: r.documentsLies ?? createEmptyLinkedDocuments(),
     created_at: r.created_at.toISOString(),
     updated_at: r.updated_at.toISOString(),
     version_lock: r.version_lock

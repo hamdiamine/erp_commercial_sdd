@@ -30,6 +30,7 @@ import {
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
 import {
   BouncePaymentDialog,
   type BounceTargetInfo
@@ -388,6 +389,10 @@ export function RemittanceWorkspacePage() {
           </div>
         )}
       </div>
+
+      {!isNew && remittance && remittance.documentsLies ? (
+        <LinkedDocumentsBar documentsLies={remittance.documentsLies} />
+      ) : null}
 
       {/* Draft Creation / Edit Form */}
       {isDraftMode ? (

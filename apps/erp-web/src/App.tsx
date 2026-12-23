@@ -264,42 +264,6 @@ export function App() {
                   }
                 />
                 <Route
-                  path="treasury/accounts"
-                  element={
-                    <ProtectedRoute anyOf={["treasury:read", "treasury:accounts_manage"]}>
-                      <TreasuryAccountsPage />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="treasury/payments"
-                  element={
-                    <ProtectedRoute
-                      anyOf={["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]}
-                    >
-                      <PaymentsListPage />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="treasury/payments/new"
-                  element={
-                    <ProtectedRoute permission="payment:create">
-                      <PaymentWorkspacePage />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
-                  path="treasury/payments/:id"
-                  element={
-                    <ProtectedRoute
-                      anyOf={["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]}
-                    >
-                      <PaymentWorkspacePage />
-                    </ProtectedRoute>
-                  }
-                />
-                <Route
                   path="sales/credit-notes/:id"
                   element={
                     <ProtectedRoute

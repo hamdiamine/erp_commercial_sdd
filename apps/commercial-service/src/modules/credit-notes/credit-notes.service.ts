@@ -20,6 +20,10 @@ import type {
   QuoteStatus
 } from "../../generated/prisma/index.js";
 import { generateCreditNotePdfBuffer } from "../../lib/credit-note-pdf.js";
+import {
+  createEmptyLinkedDocuments,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 import type { CommercialEventPublisher } from "../../lib/kafka.js";
 import type {
@@ -192,6 +196,7 @@ export interface CreditNoteDto {
   version_lock: number;
   lignes: CreditNoteLineDto[];
   factures: CreditNoteInvoiceLinkDto[];
+  documentsLies: LinkedDocumentsGroup;
 }
 
 export interface ListCreditNotesResult {
@@ -449,7 +454,8 @@ function toDto(rec: CreditNoteRecord): CreditNoteDto {
         version_num: q.version_num,
         statut: q.statut
       }))
-    }))
+    })),
+    documentsLies: rec.documentsLies ?? createEmptyLinkedDocuments()
   };
 }
 

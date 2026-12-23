@@ -98,5 +98,84 @@
     "fiscalYearCardTitle": "Exercice fiscal courant",
     "permissionsCardTitle": "Permissions actives",
     "permissionsCount": "{{count}} permissions attribuées"
+  },
+  "linkedDocuments": {
+    "title": "Documents liés",
+    "moreCount": "+{{count}} autres",
+    "openAria": "Ouvrir {{type}} {{numero}}",
+    "readOnlyAria": "{{type}} {{numero}} (lecture non autorisée)",
+    "groups": {
+      "amont": "Amont",
+      "aval": "Aval",
+      "tresorerie": "Règlements & Trésorerie",
+      "tiers": "Client / Compte"
+    },
+    "types": {
+      "QUOTE": "Devis",
+      "ORDER": "Commande",
+      "DELIVERY_NOTE": "Bon de livraison",
+      "INVOICE": "Facture",
+      "CREDIT_NOTE": "Avoir",
+      "PAYMENT": "Règlement",
+      "REMITTANCE": "Bordereau",
+      "CLIENT": "Client",
+      "BANK_ACCOUNT": "Compte bancaire"
+    },
+    "statuses": {
+      "EN_COURS": "En cours",
+      "EN_VALIDATION": "En validation",
+      "VALIDE": "Validé",
+      "VALIDEE": "Validée",
+      "REJETE": "Rejeté",
+      "EXPIRE": "Expiré",
+      "CONVERTI_PARTIELLEMENT": "Converti part.",
+      "CONVERTI": "Converti",
+      "BLOQUEE_ENCOURS": "Bloquée encours",
+      "LIVREE_PARTIELLEMENT": "Livrée part.",
+      "LIVREE": "Livrée",
+      "SOLDEE": "Soldée",
+      "EN_ANNULATION": "En annulation",
+      "ANNULEE": "Annulée",
+      "ANNULEE_PAR_AVOIR": "Annulée par avoir",
+      "BROUILLON": "Brouillon",
+      "FACTURE_PARTIELLEMENT": "Facturé part.",
+      "FACTURE": "Facturé",
+      "ANNULE": "Annulé",
+      "EN_PORTEFEUILLE": "En portefeuille",
+      "REMIS_EN_BANQUE": "Remis en banque",
+      "ENCAISSE": "Encaissé",
+      "IMPAYE": "Impayé",
+      "REGULARISE": "Régularisé",
+      "REMIS": "Remis",
+      "CLOTURE": "Clôturé",
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif",
+      "BLOQUE_RECOUVREMENT": "Bloqué recouvrement",
+      "CONTENTIEUX": "Contentieux"
+    },
+    "relations": {
+      "ACTIF": "Lettrage actif",
+      "ANNULE": "Lettrage annulé",
+      "REOUVERTE": "Source réouverte",
+      "EN_ATTENTE": "En attente",
+      "ENCAISSE": "Encaissé",
+      "IMPAYE": "Impayé",
+      "REGULARISE_PAR": "Régularisé par",
+      "REGULARISATION_DE": "Régularisation de"
+    },
+    "invoicePayments": {
+      "title": "Règlements liés",
+      "empty": "Aucun règlement imputé sur cette facture.",
+      "recordAction": "Enregistrer un règlement",
+      "columns": {
+        "number": "N° Règlement",
+        "date": "Date",
+        "mode": "Mode / Pièce",
+        "amount": "Montant imputé",
+        "paymentStatus": "Statut règlement",
+        "allocationStatus": "Lettrage"
+      },
+      "rsMention": "dont RS {{amount}} TND"
+    }
   }
 }

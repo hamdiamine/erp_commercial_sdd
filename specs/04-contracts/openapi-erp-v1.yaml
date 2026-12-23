@@ -7487,6 +7487,7 @@ components:
         lignes:
           type: array
           items: { $ref: '#/components/schemas/SalesDocumentLineDto' }
+        documentsLies: { $ref: '#/components/schemas/LinkedDocumentsGroup' }
         version_lock: { type: integer }
 
     PaginatedSalesQuotesResponse:
@@ -7692,6 +7693,7 @@ components:
         lignes:
           type: array
           items: { $ref: '#/components/schemas/SalesDocumentLineDto' }
+        documentsLies: { $ref: '#/components/schemas/LinkedDocumentsGroup' }
         version_lock: { type: integer }
 
     PaginatedSalesOrdersResponse:
@@ -7901,6 +7903,7 @@ components:
         lignes:
           type: array
           items: { $ref: '#/components/schemas/DeliveryNoteLineDto' }
+        documentsLies: { $ref: '#/components/schemas/LinkedDocumentsGroup' }
         version_lock: { type: integer }
 
     PaginatedDeliveryNotesResponse:
@@ -8104,6 +8107,11 @@ components:
               numero_bl: { type: string }
               type_document: { $ref: '#/components/schemas/DeliveryNoteType' }
               date_livraison: { type: string, format: date }
+        reglementsLies:
+          type: array
+          description: Règlements lettrés sur cette facture (ACTIF et ANNULE), triés par date_reglement DESC
+          items: { $ref: '#/components/schemas/InvoiceLinkedPaymentItem' }
+        documentsLies: { $ref: '#/components/schemas/LinkedDocumentsGroup' }
         version_lock: { type: integer }
 
     PaginatedSalesInvoicesResponse:
@@ -8281,6 +8289,7 @@ components:
               id: { type: string, format: uuid }
               numero_devis: { type: string }
               statut: { $ref: '#/components/schemas/QuoteStatus' }
+        documentsLies: { $ref: '#/components/schemas/LinkedDocumentsGroup' }
         version_lock: { type: integer }
 
     PaginatedSalesCreditNotesResponse:
@@ -8629,6 +8638,7 @@ components:
           type: array
           description: Historique complet des bordereaux dans lesquels cette pièce a été remise (y compris représentations)
           items: { $ref: '#/components/schemas/BankRemittanceLineDto' }
+        documentsLies: { $ref: '#/components/schemas/LinkedDocumentsGroup' }
         version_lock: { type: integer }
 
     PortfolioKpis:
@@ -8793,6 +8803,7 @@ components:
         lignes:
           type: array
           items: { $ref: '#/components/schemas/BankRemittanceLineDto' }
+        documentsLies: { $ref: '#/components/schemas/LinkedDocumentsGroup' }
         version_lock: { type: integer }
 
     PaginatedBankRemittancesResponse:
@@ -8866,3 +8877,61 @@ components:
           type: array
           items: { $ref: '#/components/schemas/CashSession' }
         meta: { $ref: '#/components/schemas/PaginationMeta' }
+
+    DocumentLinkType:
+      type: string
+      enum: [QUOTE, ORDER, DELIVERY_NOTE, INVOICE, CREDIT_NOTE, PAYMENT, REMITTANCE, CLIENT, BANK_ACCOUNT]
+
+    DocumentLinkItem:
+      type: object
+      required: [docType, id, numero]
+      properties:
+        docType: { $ref: '#/components/schemas/DocumentLinkType' }
+        id: { type: string, format: uuid }
+        numero: { type: string }
+        date: { type: string, format: date, nullable: true }
+        statut: { type: string, nullable: true }
+        montantTnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+        relationStatut: { type: string, nullable: true }
+        extra:
+          type: object
+          properties:
+            modePaiement: { type: string }
+            numeroPiece: { type: string, nullable: true }
+            montantRsTnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+            typeRemise: { type: string }
+            estRepresentation: { type: boolean }
+            codeTiers: { type: string }
+
+    LinkedDocumentsGroup:
+      type: object
+      required: [amont, aval, tresorerie, tiers]
+      properties:
+        amont:
+          type: array
+          items: { $ref: '#/components/schemas/DocumentLinkItem' }
+        aval:
+          type: array
+          items: { $ref: '#/components/schemas/DocumentLinkItem' }
+        tresorerie:
+          type: array
+          items: { $ref: '#/components/schemas/DocumentLinkItem' }
+        tiers:
+          type: array
+          items: { $ref: '#/components/schemas/DocumentLinkItem' }
+
+    InvoiceLinkedPaymentItem:
+      type: object
+      required: [allocationId, reglementId, numeroReglement, dateReglement, modePaiement, statutReglement, statutLettrage, montantImputeTnd, montantRsTnd]
+      properties:
+        allocationId: { type: string, format: uuid }
+        reglementId: { type: string, format: uuid }
+        numeroReglement: { type: string }
+        dateReglement: { type: string, format: date }
+        modePaiement: { type: string }
+        numeroPiece: { type: string, nullable: true }
+        statutReglement: { type: string }
+        statutLettrage: { $ref: '#/components/schemas/AllocationStatus' }
+        montantImputeTnd: { $ref: '#/components/schemas/TndAmountString' }
+        montantRsTnd: { $ref: '#/components/schemas/TndAmountString' }
+        motifAnnulation: { type: string, nullable: true }

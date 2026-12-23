@@ -1,4 +1,5 @@
 import * as React from "react";
+import { useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
 import {
@@ -54,6 +55,9 @@ function normalizeTndInput(raw: string): string {
 export function TreasuryAccountsPage() {
   const { t, i18n } = useTranslation(["treasury", "common", "errors"]);
   const isAr = i18n.language === "ar";
+  const [searchParams, setSearchParams] = useSearchParams();
+  const selectedId = searchParams.get("selectedId");
+  const lastDeepLinkedIdRef = React.useRef<string | null>(null);
 
   const [search, setSearch] = React.useState("");
   const [typeFilter, setTypeFilter] = React.useState<TreasuryAccountType | "ALL">("ALL");
@@ -169,7 +173,37 @@ export function TreasuryAccountsPage() {
   };
 
   const kpis = accountsQuery.data?.kpis;
-  const rows = accountsQuery.data?.data ?? [];
+  const rows = React.useMemo(() => accountsQuery.data?.data ?? [], [accountsQuery.data?.data]);
+
+  React.useEffect(() => {
+    if (!selectedId) {
+      lastDeepLinkedIdRef.current = null;
+      return;
+    }
+    if (lastDeepLinkedIdRef.current === selectedId) {
+      return;
+    }
+    const found = rows.find((acc) => acc.id === selectedId);
+    if (found) {
+      lastDeepLinkedIdRef.current = selectedId;
+      setMovementsPage(1);
+      setMovementsAccount(found);
+    }
+  }, [selectedId, rows]);
+
+  const handleMovementsOpenChange = React.useCallback(
+    (open: boolean) => {
+      if (!open) {
+        setMovementsAccount(null);
+        if (searchParams.has("selectedId")) {
+          const next = new URLSearchParams(searchParams);
+          next.delete("selectedId");
+          setSearchParams(next, { replace: true });
+        }
+      }
+    },
+    [searchParams, setSearchParams]
+  );
   const isBankForm = typeCompte === "BANQUE";
   const isSubmitting = createMutation.isPending || updateMutation.isPending;
 
@@ -551,7 +585,7 @@ export function TreasuryAccountsPage() {
       </Sheet>
 
       {/* Movements Sheet */}
-      <Sheet open={Boolean(movementsAccount)} onOpenChange={(o) => !o && setMovementsAccount(null)}>
+      <Sheet open={Boolean(movementsAccount)} onOpenChange={handleMovementsOpenChange}>
         <SheetContent closeLabel={t("common:actions.close")} className="overflow-y-auto sm:max-w-2xl">
           <SheetHeader>
             <SheetTitle>

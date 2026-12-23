@@ -34,6 +34,7 @@ import {
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
 import { Can } from "../../features/auth/can.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
 import { useGeneralParametersQuery } from "../../features/referentials/parameters-hooks.js";
@@ -56,7 +57,7 @@ import type {
 } from "../../features/treasury/types.js";
 import {
   computeAutoRsMillimes,
-  computeInvoiceLineBaseRsMillimes,
+  computeInvoiceRemainingRsBaseMillimes,
   computePaymentCascade,
   computeTotalBaseRsMillimes,
   millimesToTnd,
@@ -207,10 +208,10 @@ export function PaymentWorkspacePage() {
     setAssietteType(effectiveAssiette);
     const rsRateStr = target.modalite_paiement?.taux_rs_defaut ?? "0.00";
     const rsBps = parsePctToBps(rsRateStr);
-    if (rsBps > 0n) {
-      const baseRsM = computeInvoiceLineBaseRsMillimes(relMillimes, target, effectiveAssiette);
+    const baseRsM = computeInvoiceRemainingRsBaseMillimes(target, effectiveAssiette);
+    if (rsBps > 0n && baseRsM > 0n) {
       const rsM = computeAutoRsMillimes(baseRsM, rsRateStr, true);
-      const netEnc = relMillimes > rsM ? relMillimes - rsM : relMillimes;
+      const netEnc = relMillimes > rsM ? relMillimes - rsM : 0n;
       setApplyRs(true);
       setIsRsManual(false);
       setTauxRsPct(Number(rsRateStr).toFixed(2));
@@ -597,6 +598,9 @@ export function PaymentWorkspacePage() {
       </div>
 
       {/* CREATION MODE */}
+      {!isNew && payment && payment.documentsLies ? (
+        <LinkedDocumentsBar documentsLies={payment.documentsLies} />
+      ) : null}
       {isNew && (
         <form onSubmit={(e) => void handleCreateSubmit(e)} className="space-y-6">
           <RequiredFieldsLegend />

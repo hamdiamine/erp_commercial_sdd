@@ -6,6 +6,10 @@ import {
   type VatBreakdownItem
 } from "@repo/domain";
 import type { DeliveryNoteStatus, DeliveryNoteType } from "../../generated/prisma/index.js";
+import {
+  createEmptyLinkedDocuments,
+  type LinkedDocumentsGroup
+} from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 import type { CommercialEventPublisher } from "../../lib/kafka.js";
 import type { TenantContext } from "../../middlewares/tenantContext.js";
@@ -238,6 +242,7 @@ export interface DeliveryNoteDto {
     statut_facture: string;
     net_a_payer_ttc: string;
   }>;
+  documentsLies: LinkedDocumentsGroup;
   created_at: string;
   updated_at: string;
   version_lock: number;
@@ -349,6 +354,7 @@ function toDeliveryNoteDto(record: DeliveryNoteRecord): DeliveryNoteDto {
       statut_facture: f.statut_facture,
       net_a_payer_ttc: f.net_a_payer_ttc
     })),
+    documentsLies: record.documentsLies ?? createEmptyLinkedDocuments(),
     created_at: record.created_at.toISOString(),
     updated_at: record.updated_at.toISOString(),
     version_lock: record.version_lock
