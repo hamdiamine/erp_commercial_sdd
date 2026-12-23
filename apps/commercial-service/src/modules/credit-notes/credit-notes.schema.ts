@@ -48,6 +48,7 @@ export const listCreditNotesQuerySchema = z.object({
   statut: z.enum(["EN_COURS", "EN_VALIDATION", "VALIDEE", "ANNULEE"]).optional(),
   typeAvoir: z.enum(["FULL", "PARTIAL"]).optional(),
   clientId: z.string().uuid().optional(),
+  client_id: z.string().uuid().optional(),
   dateFrom: isoDateString.optional(),
   dateTo: isoDateString.optional()
 });

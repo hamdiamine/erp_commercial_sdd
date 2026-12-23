@@ -599,6 +599,7 @@ export class InvoicesService {
     const dateFromRaw = query.dateFrom ?? query.date_from;
     const dateToRaw = query.dateTo ?? query.date_to;
     const echuesUniquement = query.echuesUniquement ?? query.echues_uniquement;
+    const openOnly = query.openOnly ?? query.ouvertesUniquement ?? query.ouvertes_uniquement;
 
     const { items, total, kpis } = await this.repository.list({
       tenantId: ctx.tenantId,
@@ -612,6 +613,7 @@ export class InvoicesService {
       dateFrom: dateFromRaw ? parseIsoDate(dateFromRaw) : undefined,
       dateTo: dateToRaw ? parseIsoDate(dateToRaw) : undefined,
       echuesUniquement,
+      openOnly,
       todayIso,
       monthStartDate,
       monthEndDate

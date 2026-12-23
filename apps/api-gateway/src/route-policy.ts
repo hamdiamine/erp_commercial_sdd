@@ -723,6 +723,39 @@ const ROUTE_RULES: readonly RouteRule[] = [
     access: { kind: "permissions", anyOf: ["customers:manage"] },
     target: "commercial"
   },
+  // Commercial Service — Client 360° Dashboard & Statement
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/clients/${UUID_SEG}/dashboard$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "referentials:read",
+        "customers:manage",
+        "sales:read",
+        "sales.invoices.read",
+        "treasury:read"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/clients/${UUID_SEG}/statement$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "referentials:read",
+        "customers:manage",
+        "sales:read",
+        "sales.invoices.read",
+        "treasury:read",
+        "payment:create",
+        "payment:allocate"
+      ]
+    },
+    target: "commercial"
+  },
 
   // ==========================================================================
   // Commercial Service — Referentials Lot 6 (Price Lists & Penalty Formulas)

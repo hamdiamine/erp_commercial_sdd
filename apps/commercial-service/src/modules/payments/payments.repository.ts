@@ -295,6 +295,7 @@ export interface ListPaymentsFilter {
   mode_reglement?: PaymentMethod;
   statut?: PaymentStatus;
   has_unallocated_balance?: boolean;
+  has_withholding_tax?: boolean;
   withholding_cert_status?: WithholdingCertStatus;
   date_debut?: string;
   date_fin?: string;
@@ -966,6 +967,8 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
     }
     if (filter.withholding_cert_status) {
       where.withholding_tax = { statut_certificat: filter.withholding_cert_status };
+    } else if (filter.has_withholding_tax) {
+      where.withholding_tax = { isNot: null };
     }
     if (filter.date_debut || filter.date_fin) {
       where.date_reglement = {

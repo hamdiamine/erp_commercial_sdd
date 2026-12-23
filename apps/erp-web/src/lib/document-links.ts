@@ -166,7 +166,7 @@ export const DOCUMENT_LINK_REGISTRY: Record<DocumentLinkType, DocumentLinkConfig
     labelKey: "common:linkedDocuments.types.CLIENT",
     icon: Users,
     readPermissionsAnyOf: ["referentials:read", "customers:manage"],
-    buildUrl: (id) => `/referentials/customers?selectedId=${encodeURIComponent(id)}`
+    buildUrl: (id) => `/referentials/customers/${encodeURIComponent(id)}`
   },
   BANK_ACCOUNT: {
     docType: "BANK_ACCOUNT",

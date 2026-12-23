@@ -22,6 +22,7 @@ import { PaymentTermsPage } from "./pages/referentials/payment-terms-page.js";
 import { ReasonsDunningPage } from "./pages/referentials/reasons-dunning-page.js";
 import { CustomerCategoriesPage } from "./pages/referentials/customer-categories-page.js";
 import { CustomersPage } from "./pages/referentials/customers-page.js";
+import { Customer360Page } from "./pages/referentials/customer-360-page.js";
 import { PriceListsPage } from "./pages/referentials/price-lists-page.js";
 import { PenaltyFormulasPage } from "./pages/referentials/penalty-formulas-page.js";
 import { VocabulariesPage } from "./pages/referentials/vocabularies-page.js";
@@ -483,6 +484,22 @@ export function App() {
                   element={
                     <ProtectedRoute anyOf={["referentials:read", "customers:manage"]}>
                       <CustomersPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/customers/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "referentials:read",
+                        "customers:manage",
+                        "sales:read",
+                        "sales.invoices.read",
+                        "treasury:read"
+                      ]}
+                    >
+                      <Customer360Page />
                     </ProtectedRoute>
                   }
                 />

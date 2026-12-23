@@ -130,22 +130,26 @@ export interface ListPaymentsFilters {
   page?: number;
   limit?: number;
   search?: string;
+  client_id?: string;
   mode_reglement?: PaymentMethod;
   statut?: PaymentStatus;
   has_unallocated_balance?: boolean;
+  has_withholding_tax?: boolean;
   withholding_cert_status?: WithholdingCertStatus;
   date_debut?: string;
   date_fin?: string;
 }
 
-export function usePayments(filters: ListPaymentsFilters = {}) {
+export function usePayments(filters: ListPaymentsFilters = {}, enabled = true) {
   const params = new URLSearchParams();
   if (filters.page) params.set("page", String(filters.page));
   if (filters.limit) params.set("limit", String(filters.limit));
   if (filters.search) params.set("search", filters.search);
+  if (filters.client_id) params.set("client_id", filters.client_id);
   if (filters.mode_reglement) params.set("mode_reglement", filters.mode_reglement);
   if (filters.statut) params.set("statut", filters.statut);
   if (filters.has_unallocated_balance) params.set("has_unallocated_balance", "true");
+  if (filters.has_withholding_tax) params.set("has_withholding_tax", "true");
   if (filters.withholding_cert_status) {
     params.set("withholding_cert_status", filters.withholding_cert_status);
   }
@@ -155,6 +159,7 @@ export function usePayments(filters: ListPaymentsFilters = {}) {
 
   return useQuery({
     queryKey: [...TREASURY_KEYS.payments, filters],
+    enabled,
     queryFn: () =>
       apiRequest<PaginatedPaymentsResponse>(`/api/payments${qs ? `?${qs}` : ""}`)
   });
@@ -338,7 +343,7 @@ export interface ListPortfolioFilters {
   search?: string;
 }
 
-export function usePortfolio(filters: ListPortfolioFilters = {}) {
+export function usePortfolio(filters: ListPortfolioFilters = {}, enabled = true) {
   const params = new URLSearchParams();
   if (filters.page) params.set("page", String(filters.page));
   if (filters.limit) params.set("limit", String(filters.limit));
@@ -356,6 +361,7 @@ export function usePortfolio(filters: ListPortfolioFilters = {}) {
 
   return useQuery({
     queryKey: [...TREASURY_KEYS.portfolio, filters],
+    enabled,
     queryFn: () =>
       apiRequest<PaginatedPortfolioResponse>(
         `/api/treasury/remittances/portfolio${qs ? `?${qs}` : ""}`

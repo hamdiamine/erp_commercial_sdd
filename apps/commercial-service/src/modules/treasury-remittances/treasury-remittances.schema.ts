@@ -35,6 +35,7 @@ export const listPortfolioQuerySchema = z.object({
   date_echeance_debut: isoDateSchema.optional(),
   date_echeance_fin: isoDateSchema.optional(),
   client_id: z.string().uuid().optional(),
+  clientId: z.string().uuid().optional(),
   banque_emettrice: z.string().trim().max(120).optional(),
   search: z.string().trim().max(120).optional(),
   q: z.string().trim().max(120).optional()

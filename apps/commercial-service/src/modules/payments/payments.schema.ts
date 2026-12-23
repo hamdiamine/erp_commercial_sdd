@@ -60,10 +60,15 @@ export const listPaymentsQuerySchema = z.object({
   search: z.string().trim().max(120).optional(),
   q: z.string().trim().max(120).optional(),
   client_id: z.string().uuid().optional(),
+  clientId: z.string().uuid().optional(),
   compte_tresorerie_id: z.string().uuid().optional(),
   mode_reglement: paymentMethodSchema.optional(),
   statut: paymentStatusSchema.optional(),
   has_unallocated_balance: z
+    .enum(["true", "false"])
+    .transform((v) => v === "true")
+    .optional(),
+  has_withholding_tax: z
     .enum(["true", "false"])
     .transform((v) => v === "true")
     .optional(),

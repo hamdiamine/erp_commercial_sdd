@@ -1090,5 +1090,173 @@
       "updated": "Formule de pénalité mise à jour avec succès.",
       "statusUpdated": "Statut de la formule mis à jour."
     }
+  },
+  "client360": {
+    "backToList": "Retour à la liste des clients",
+    "errorTitle": "Impossible de charger la fiche client 360°",
+    "tabsAria": "Sections de la fiche client",
+    "riskBadge": {
+      "SAIN": "Sain",
+      "SURVEILLANCE": "Surveillance",
+      "PLAFOND_ATTEINT": "Plafond atteint",
+      "IMPAYES_ACTIFS": "Impayés actifs"
+    },
+    "quickActions": {
+      "newQuote": "Nouveau devis",
+      "newOrder": "Commande",
+      "newInvoice": "Facture",
+      "newPayment": "Règlement"
+    },
+    "kpis": {
+      "sectionAria": "Indicateurs clés du client",
+      "caNet": "CA Net (période)",
+      "vsPreviousPeriod": "vs N-1",
+      "currentPeriod": "Exercice en cours",
+      "openReceivable": "Créance ouverte exigible",
+      "openReceivableSub": "Factures ouvertes + Impayés",
+      "openReceivableTooltip": "Somme des reliquats de factures validées et des reliquats d'impayés actifs (sans double comptage).",
+      "overdue": "Échu / En retard",
+      "includingBounced": "dont impayés :",
+      "noBounced": "Aucun impayé actif",
+      "portfolioInProgress": "Portefeuille en cours",
+      "portfolioCount": "{{count}} pièce(s) en portefeuille / banque",
+      "portfolioTooltip": "Chèques et traites en portefeuille ou remis en banque, strictement séparés de la créance ouverte exigible.",
+      "creditAvailable": "Encours disponible",
+      "encoursLiberationTooltip": {
+        "A_LA_RECEPTION": "Mode actif : libération de l'encours à la réception du chèque/traite.",
+        "A_L_ENCAISSEMENT": "Mode actif : libération de l'encours à l'encaissement bancaire effectif."
+      },
+      "rsPending": "Certificats RS en attente",
+      "rsPendingCount": "{{count}} certificat(s) à recevoir"
+    },
+    "alerts": {
+      "sectionAria": "Alertes client actionnables",
+      "title": "Alertes actionnables",
+      "none": "Aucune alerte active pour ce client.",
+      "bouncedOpen": "{{count}} impayé(s) ouvert(s)",
+      "creditExceeded": "Plafond de crédit dépassé ({{ratio}}%)",
+      "creditNearLimit": "Plafond de crédit proche de la limite ({{ratio}}%)",
+      "unbilledBl": "{{count}} BL non facturé(s)",
+      "expiringQuotes": "{{count}} devis expirant bientôt",
+      "pendingRs": "{{count}} certificat(s) RS en attente"
+    },
+    "aging": {
+      "title": "Balance âgée",
+      "total": "Total",
+      "nonEchu": "Non échu",
+      "j0_30": "0–30 j",
+      "j31_60": "31–60 j",
+      "j61_90": "61–90 j",
+      "plus90": "> 90 j"
+    },
+    "tabs": {
+      "overview": "Synthèse",
+      "statement": "Relevé de compte",
+      "sales": "Cycle Ventes",
+      "billing": "Facturation",
+      "treasury": "Trésorerie & Portefeuille",
+      "profile": "Fiche & Paramètres"
+    },
+    "recentActivity": {
+      "title": "Activité récente (10 derniers documents)",
+      "emptyTitle": "Aucune activité récente",
+      "emptyDescription": "Aucun document commercial ou règlement n'a encore été enregistré pour ce client.",
+      "columns": {
+        "date": "Date",
+        "document": "Document",
+        "amount": "Montant"
+      }
+    },
+    "columns": {
+      "reference": "Référence",
+      "date": "Date",
+      "totalTtc": "Total TTC"
+    },
+    "statement": {
+      "errorTitle": "Impossible de charger le relevé de compte",
+      "dateFrom": "Du",
+      "dateTo": "Au",
+      "reconciledBadge": "Réconcilié avec la créance ouverte",
+      "periodCutoffBadge": "Arrêté à la période filtrée",
+      "unallocatedAdvances": "Avances non lettrées",
+      "openingBalance": "Solde initial",
+      "closingTotals": "Totaux période & Solde final",
+      "emptyTitle": "Aucun mouvement sur la période",
+      "emptyDescription": "Aucune facture, avoir ou règlement imputé sur cette période.",
+      "columns": {
+        "date": "Date",
+        "type": "Type",
+        "reference": "Référence",
+        "label": "Libellé",
+        "debit": "Débit",
+        "credit": "Crédit",
+        "balance": "Solde progressif"
+      },
+      "movementTypes": {
+        "FACTURE": "Facture",
+        "AVOIR": "Avoir",
+        "REGLEMENT": "Règlement",
+        "REGULARISATION_IMPAYE": "Régularisation",
+        "REJET_IMPAYE": "Rejet impayé",
+        "ENCAISSEMENT_REPRESENTATION": "Encaissement repr."
+      }
+    },
+    "sales": {
+      "quotes": "Devis",
+      "orders": "Commandes (BC)",
+      "deliveryNotes": "Bons de Livraison",
+      "unbilledOnly": "Non facturés uniquement",
+      "expirationDate": "Validité",
+      "bcClientRef": "Réf. BC Client",
+      "emptyQuotes": "Aucun devis",
+      "emptyOrders": "Aucune commande",
+      "emptyDeliveryNotes": "Aucun bon de livraison",
+      "emptyDescription": "Aucun document trouvé pour ce client avec les filtres actifs."
+    },
+    "billing": {
+      "invoices": "Factures",
+      "creditNotes": "Avoirs",
+      "openOnly": "Ouvertes uniquement",
+      "overdueOnly": "En retard uniquement",
+      "dueDate": "Échéance",
+      "netPayable": "Net à payer",
+      "remaining": "Reliquat",
+      "creditNoteType": "Type",
+      "emptyInvoices": "Aucune facture",
+      "emptyCreditNotes": "Aucun avoir"
+    },
+    "treasury": {
+      "payments": "Règlements",
+      "portfolio": "Portefeuille Chèques & Traites",
+      "withholding": "Certificats RS",
+      "method": "Mode",
+      "netAmount": "Net encaissé",
+      "rsAmount": "Montant RS",
+      "unallocated": "Non lettré",
+      "pieceRef": "Pièce / Banque",
+      "remittance": "Bordereau de remise",
+      "bouncedRemaining": "Reliquat impayé",
+      "payment": "Règlement",
+      "certificateNumber": "N° Certificat RS",
+      "certificateStatus": "Statut RS",
+      "rsRate": "Taux RS",
+      "emptyPayments": "Aucun règlement",
+      "emptyPortfolio": "Aucune pièce en portefeuille",
+      "emptyRs": "Aucun certificat RS",
+      "portfolioStatuses": {
+        "TOUS": "Tous",
+        "EN_PORTEFEUILLE": "En portefeuille",
+        "REMIS_EN_BANQUE": "Remis en banque",
+        "IMPAYE": "Impayés",
+        "REGULARISE": "Régularisés",
+        "ENCAISSE": "Encaissés"
+      },
+      "rsStatuses": {
+        "ALL": "Tous",
+        "EN_ATTENTE": "En attente",
+        "RECU": "Reçu",
+        "ANNULE": "Annulé"
+      }
+    }
   }
 }

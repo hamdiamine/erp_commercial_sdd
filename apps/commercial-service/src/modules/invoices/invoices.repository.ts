@@ -434,6 +434,7 @@ export interface ListInvoicesParams {
   dateFrom?: Date | undefined;
   dateTo?: Date | undefined;
   echuesUniquement?: boolean | undefined;
+  openOnly?: boolean | undefined;
   todayIso: string;
   monthStartDate: Date;
   monthEndDate: Date;
@@ -1239,6 +1240,11 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         ...(params.dateFrom ? { gte: params.dateFrom } : {}),
         ...(params.dateTo ? { lte: params.dateTo } : {})
       };
+    }
+    if (params.openOnly) {
+      where.statut_facture = "VALIDEE";
+      where.statut_reglement = { in: ["NON_REGLEE", "REGLEE_PARTIELLEMENT"] };
+      where.reliquat_tnd = { gt: 0 };
     }
     if (params.echuesUniquement) {
       where.statut_facture = "VALIDEE";

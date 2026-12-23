@@ -477,7 +477,7 @@ export class CreditNotesService {
         q: search,
         statut: query.statut,
         typeAvoir: query.typeAvoir,
-        clientId: query.clientId,
+        clientId: query.clientId ?? query.client_id,
         dateFrom: query.dateFrom ? parseIsoDate(query.dateFrom) : undefined,
         dateTo: query.dateTo ? parseIsoDate(query.dateTo) : undefined
       }),

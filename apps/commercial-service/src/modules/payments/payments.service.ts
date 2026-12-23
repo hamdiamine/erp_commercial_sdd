@@ -329,11 +329,12 @@ export class PaymentsService {
 
   async list(ctx: TenantContext, query: ListPaymentsQuery): Promise<PaginatedPaymentsResult> {
     const search = query.search ?? query.q;
+    const clientId = query.client_id ?? query.clientId;
     const { items, total, kpis } = await this.repository.list(ctx.tenantId, {
       page: query.page,
       limit: query.limit,
       ...(search !== undefined ? { search } : {}),
-      ...(query.client_id !== undefined ? { client_id: query.client_id } : {}),
+      ...(clientId !== undefined ? { client_id: clientId } : {}),
       ...(query.compte_tresorerie_id !== undefined
         ? { compte_tresorerie_id: query.compte_tresorerie_id }
         : {}),
@@ -341,6 +342,9 @@ export class PaymentsService {
       ...(query.statut !== undefined ? { statut: query.statut } : {}),
       ...(query.has_unallocated_balance !== undefined
         ? { has_unallocated_balance: query.has_unallocated_balance }
+        : {}),
+      ...(query.has_withholding_tax !== undefined
+        ? { has_withholding_tax: query.has_withholding_tax }
         : {}),
       ...(query.withholding_cert_status !== undefined
         ? { withholding_cert_status: query.withholding_cert_status }

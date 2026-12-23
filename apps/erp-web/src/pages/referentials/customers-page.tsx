@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useSearchParams } from "react-router-dom";
+import { Link, useNavigate, useSearchParams } from "react-router-dom";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
@@ -141,6 +141,7 @@ export function CustomersPage() {
   const { t, i18n } = useTranslation(["referentials", "common", "errors"]);
   const isAr = i18n.language === "ar";
   const { user } = usePermissions();
+  const navigate = useNavigate();
   const [searchParams, setSearchParams] = useSearchParams();
   const selectedId = searchParams.get("selectedId");
   const lastDeepLinkedIdRef = React.useRef<string | null>(null);
@@ -299,6 +300,13 @@ export function CustomersPage() {
   React.useEffect(() => {
     if (!selectedId) {
       lastDeepLinkedIdRef.current = null;
+      return;
+    }
+    navigate(`/referentials/customers/${encodeURIComponent(selectedId)}`, { replace: true });
+  }, [selectedId, navigate]);
+
+  React.useEffect(() => {
+    if (!selectedId) {
       return;
     }
     if (lastDeepLinkedIdRef.current === selectedId) {
@@ -568,13 +576,21 @@ export function CustomersPage() {
                       return (
                         <TableRow key={item.id}>
                           <TableCell dir="ltr" className="font-mono text-sm font-semibold tabular-nums">
-                            {item.code_client}
+                            <Link
+                              to={`/referentials/customers/${encodeURIComponent(item.id)}`}
+                              className="text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                            >
+                              {item.code_client}
+                            </Link>
                           </TableCell>
                           <TableCell>
                             <div className="flex flex-col">
-                              <span className="font-medium text-foreground">
+                              <Link
+                                to={`/referentials/customers/${encodeURIComponent(item.id)}`}
+                                className="font-medium text-foreground hover:text-primary hover:underline focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                              >
                                 {item.raison_sociale}
-                              </span>
+                              </Link>
                               <span dir="ltr" className="text-xs text-muted-foreground">
                                 {item.email_facturation}
                               </span>

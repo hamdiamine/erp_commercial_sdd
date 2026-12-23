@@ -209,6 +209,7 @@ export class TreasuryRemittancesService {
     kpis: PortfolioKpis;
   }> {
     const search = query.search ?? query.q;
+    const clientId = query.client_id ?? query.clientId;
     const { items, total, kpis } = await this.repository.listPortfolio(ctx.tenantId, {
       page: query.page,
       limit: query.limit,
@@ -221,7 +222,7 @@ export class TreasuryRemittancesService {
       ...(query.date_echeance_fin !== undefined
         ? { date_echeance_fin: query.date_echeance_fin }
         : {}),
-      ...(query.client_id !== undefined ? { client_id: query.client_id } : {}),
+      ...(clientId !== undefined ? { client_id: clientId } : {}),
       ...(query.banque_emettrice !== undefined ? { banque_emettrice: query.banque_emettrice } : {}),
       ...(search !== undefined ? { search } : {})
     });

@@ -105,6 +105,7 @@ export function buildApp(deps: GatewayAppDeps = {}): FastifyInstance {
 
       let tenantId: string | undefined;
       let userId: string | undefined;
+      let userPermissions: readonly string[] | undefined;
 
       if (access.kind !== "public") {
         const authHeader = getSingleHeader(request, "authorization");
@@ -139,6 +140,8 @@ export function buildApp(deps: GatewayAppDeps = {}): FastifyInstance {
           return reply.status(err.statusCode).send(err.payload);
         }
 
+        userPermissions = cached.permissions;
+
         if (access.kind === "permissions") {
           const allowed = access.anyOf.some((required) => cached.permissions.includes(required));
           if (!allowed) {
@@ -164,6 +167,9 @@ export function buildApp(deps: GatewayAppDeps = {}): FastifyInstance {
       if (tenantId && userId) {
         forwardHeaders["x-tenant-id"] = tenantId;
         forwardHeaders["x-user-id"] = userId;
+        if (userPermissions) {
+          forwardHeaders["x-user-permissions"] = userPermissions.join(",");
+        }
       }
 
       const forwardReq = {

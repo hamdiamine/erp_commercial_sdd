@@ -1,5 +1,5 @@
 import * as React from "react";
-import { Link, useNavigate, useParams } from "react-router-dom";
+import { Link, useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   AlertTriangle,
@@ -233,7 +233,10 @@ export function InvoiceWorkspacePage() {
   const cancelValidationMutation = useCancelInvoiceValidationMutation();
   const duplicateMutation = useDuplicateInvoiceMutation();
 
-  const [clientId, setClientId] = React.useState("");
+  const [searchParams] = useSearchParams();
+  const prefillClientId = searchParams.get("clientId") ?? "";
+
+  const [clientId, setClientId] = React.useState(isNew ? prefillClientId : "");
   const [dateFacture, setDateFacture] = React.useState(() => new Date().toISOString().slice(0, 10));
   const [modalitePaiementId, setModalitePaiementId] = React.useState("");
   const [formulePenaliteId, setFormulePenaliteId] = React.useState<string>("");
@@ -257,6 +260,14 @@ export function InvoiceWorkspacePage() {
   const hasLinkedDeliveryNotes = Boolean(invoice?.delivery_notes && invoice.delivery_notes.length > 0);
 
   const customers = React.useMemo(() => customersQuery.data?.data ?? [], [customersQuery.data]);
+
+  React.useEffect(() => {
+    if (!isNew || !prefillClientId || modalitePaiementId) return;
+    const found = customers.find((c) => c.id === prefillClientId);
+    if (found?.modalite_paiement_id) {
+      setModalitePaiementId(found.modalite_paiement_id);
+    }
+  }, [isNew, prefillClientId, customers, modalitePaiementId]);
   const articles = React.useMemo(() => articlesQuery.data ?? [], [articlesQuery.data]);
   const paymentTerms = React.useMemo(
     () => paymentTermsQuery.data ?? [],

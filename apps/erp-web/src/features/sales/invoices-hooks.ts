@@ -28,6 +28,7 @@ export interface ListInvoicesFilters {
   dateFrom?: string;
   dateTo?: string;
   echuesUniquement?: boolean;
+  openOnly?: boolean;
 }
 
 export function useInvoicesListQuery(filters: ListInvoicesFilters = {}, enabled = true) {
@@ -46,6 +47,7 @@ export function useInvoicesListQuery(filters: ListInvoicesFilters = {}, enabled 
       if (filters.dateFrom) params.set("dateFrom", filters.dateFrom);
       if (filters.dateTo) params.set("dateTo", filters.dateTo);
       if (filters.echuesUniquement) params.set("echuesUniquement", "true");
+      if (filters.openOnly) params.set("openOnly", "true");
       const qs = params.toString();
       return apiRequest<PaginatedSalesInvoicesResponse>(
         `/api/sales/invoices${qs ? `?${qs}` : ""}`

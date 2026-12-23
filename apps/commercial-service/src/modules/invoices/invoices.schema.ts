@@ -54,7 +54,10 @@ export const listInvoicesQuerySchema = z.object({
   dateTo: z.string().regex(ISO_DATE_REGEX).optional(),
   date_to: z.string().regex(ISO_DATE_REGEX).optional(),
   echuesUniquement: booleanQuerySchema,
-  echues_uniquement: booleanQuerySchema
+  echues_uniquement: booleanQuerySchema,
+  openOnly: booleanQuerySchema,
+  ouvertesUniquement: booleanQuerySchema,
+  ouvertes_uniquement: booleanQuerySchema
 });
 
 export const invoiceLineInputSchema = quoteLineInputSchema.extend({

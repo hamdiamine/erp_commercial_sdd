@@ -1,5 +1,5 @@
 import * as React from "react";
-import { useNavigate, useParams } from "react-router-dom";
+import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
   calculateDocumentTotals,
@@ -258,8 +258,11 @@ export function QuoteWorkspacePage() {
   const validateMutation = useValidateQuoteMutation();
   const reviseMutation = useReviseQuoteMutation();
 
+  const [searchParams] = useSearchParams();
+  const prefillClientId = searchParams.get("clientId") ?? "";
+
   // Form state
-  const [clientId, setClientId] = React.useState("");
+  const [clientId, setClientId] = React.useState(isNew ? prefillClientId : "");
   const [dateDevis, setDateDevis] = React.useState(todayIso());
   const [dureeValidite, setDureeValidite] = React.useState(30);
   const [dateLivraison, setDateLivraison] = React.useState(todayIso());
@@ -277,6 +280,14 @@ export function QuoteWorkspacePage() {
   const articleTriggerRefs = React.useRef<Record<string, HTMLButtonElement | null>>({});
 
   const customers = React.useMemo(() => customersQuery.data?.data ?? [], [customersQuery.data]);
+
+  React.useEffect(() => {
+    if (!isNew || !prefillClientId || modalitePaiementId) return;
+    const found = customers.find((c) => c.id === prefillClientId);
+    if (found?.modalite_paiement_id) {
+      setModalitePaiementId(found.modalite_paiement_id);
+    }
+  }, [isNew, prefillClientId, customers, modalitePaiementId]);
   const articles = React.useMemo(() => articlesQuery.data ?? [], [articlesQuery.data]);
   const paymentTerms = paymentTermsQuery.data ?? [];
   const vatRates = vatRatesQuery.data ?? [];

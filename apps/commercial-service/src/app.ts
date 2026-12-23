@@ -159,6 +159,13 @@ import {
 } from "./modules/treasury-remittances/treasury-remittances.repository.js";
 import { registerTreasuryRemittancesRoutes } from "./modules/treasury-remittances/treasury-remittances.route.js";
 import { TreasuryRemittancesService } from "./modules/treasury-remittances/treasury-remittances.service.js";
+import { Client360Controller } from "./modules/client-360/client-360.controller.js";
+import {
+  PrismaClient360Repository,
+  type Client360Repository
+} from "./modules/client-360/client-360.repository.js";
+import { registerClient360Routes } from "./modules/client-360/client-360.route.js";
+import { Client360Service } from "./modules/client-360/client-360.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -187,6 +194,7 @@ export interface CommercialAppDeps {
   treasuryAccountsRepository?: TreasuryAccountsRepository;
   paymentsRepository?: PaymentsRepository;
   treasuryRemittancesRepository?: TreasuryRemittancesRepository;
+  client360Repository?: Client360Repository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -241,6 +249,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.paymentsRepository ?? new PrismaPaymentsRepository(prisma);
   const treasuryRemittancesRepository =
     deps.treasuryRemittancesRepository ?? new PrismaTreasuryRemittancesRepository(prisma);
+  const client360Repository =
+    deps.client360Repository ?? new PrismaClient360Repository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -359,6 +369,9 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     treasuryRemittancesService
   );
 
+  const client360Service = new Client360Service(client360Repository);
+  const client360Controller = new Client360Controller(client360Service);
+
   const app = Fastify({
     logger: false
   });
@@ -395,6 +408,7 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerTreasuryAccountsRoutes(app, treasuryAccountsController);
   registerPaymentsRoutes(app, paymentsController);
   registerTreasuryRemittancesRoutes(app, treasuryRemittancesController);
+  registerClient360Routes(app, client360Controller);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();

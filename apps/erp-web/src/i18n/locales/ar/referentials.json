@@ -1090,5 +1090,173 @@
       "updated": "تم تحديث صيغة الغرامة بنجاح.",
       "statusUpdated": "تم تحديث حالة الصيغة بنجاح."
     }
+  },
+  "client360": {
+    "backToList": "العودة إلى قائمة الحرفاء",
+    "errorTitle": "تعذر تحميل بطاقة الحريف 360°",
+    "tabsAria": "أقسام بطاقة الحريف",
+    "riskBadge": {
+      "SAIN": "سليم",
+      "SURVEILLANCE": "تحت المراقبة",
+      "PLAFOND_ATTEINT": "تجاوز السقف",
+      "IMPAYES_ACTIFS": "أوراق غير مدفوعة"
+    },
+    "quickActions": {
+      "newQuote": "عرض سعر جديد",
+      "newOrder": "طلب شراء",
+      "newInvoice": "فاتورة",
+      "newPayment": "خلاص"
+    },
+    "kpis": {
+      "sectionAria": "المؤشرات الرئيسية للحريف",
+      "caNet": "رقم المعاملات الصافي",
+      "vsPreviousPeriod": "مقارنة بالسنة الماضية",
+      "currentPeriod": "السنة المالية الحالية",
+      "openReceivable": "المستحقات المفتوحة",
+      "openReceivableSub": "فواتير مفتوحة + أوراق مرفوضة",
+      "openReceivableTooltip": "مجموع بواقي الفواتير المصادق عليها وبواقي الأوراق غير المدفوعة دون احتساب مزدوج.",
+      "overdue": "المتأخرات المستحقة",
+      "includingBounced": "منها غير مدفوعة:",
+      "noBounced": "لا توجد أوراق مرفوضة",
+      "portfolioInProgress": "المحفظة الجارية",
+      "portfolioCount": "{{count}} ورقة في المحفظة أو البنك",
+      "portfolioTooltip": "الشيكات والكمبيالات في المحفظة أو المودعة بالبنك، مفصولة تماما عن المستحقات المفتوحة.",
+      "creditAvailable": "الرصيد المتاح من السقف",
+      "encoursLiberationTooltip": {
+        "A_LA_RECEPTION": "الوضع المفعل: تحرير سقف الائتمان عند استلام الشيك أو الكمبيالة.",
+        "A_L_ENCAISSEMENT": "الوضع المفعل: تحرير سقف الائتمان عند التحصيل البنكي الفعلي."
+      },
+      "rsPending": "شهادات الخصم من المورد المنتظرة",
+      "rsPendingCount": "{{count}} شهادة منتظرة"
+    },
+    "alerts": {
+      "sectionAria": "تنبيهات الحريف القابلة للتنفيذ",
+      "title": "تنبيهات قابلة للتنفيذ",
+      "none": "لا توجد تنبيهات نشطة لهذا الحريف.",
+      "bouncedOpen": "{{count}} ورقة غير مدفوعة مفتوحة",
+      "creditExceeded": "تجاوز سقف الائتمان ({{ratio}}%)",
+      "creditNearLimit": "اقتراب من سقف الائتمان ({{ratio}}%)",
+      "unbilledBl": "{{count}} وصل تسليم غير مفوتر",
+      "expiringQuotes": "{{count}} عرض سعر ينتهي قريبا",
+      "pendingRs": "{{count}} شهادة خصم من المورد منتظرة"
+    },
+    "aging": {
+      "title": "أعمار الديون",
+      "total": "المجموع",
+      "nonEchu": "غير مستحق",
+      "j0_30": "0–30 يوم",
+      "j31_60": "31–60 يوم",
+      "j61_90": "61–90 يوم",
+      "plus90": "> 90 يوم"
+    },
+    "tabs": {
+      "overview": "الملخص",
+      "statement": "كشف الحساب",
+      "sales": "دورة المبيعات",
+      "billing": "الفوترة",
+      "treasury": "الخزينة والمحفظة",
+      "profile": "البطاقة والإعدادات"
+    },
+    "recentActivity": {
+      "title": "النشاط الأخير (آخر 10 وثائق)",
+      "emptyTitle": "لا يوجد نشاط أخير",
+      "emptyDescription": "لم يتم تسجيل أي وثيقة تجارية أو خلاص لهذا الحريف بعد.",
+      "columns": {
+        "date": "التاريخ",
+        "document": "الوثيقة",
+        "amount": "المبلغ"
+      }
+    },
+    "columns": {
+      "reference": "المرجع",
+      "date": "التاريخ",
+      "totalTtc": "المجموع شامل الأداء"
+    },
+    "statement": {
+      "errorTitle": "تعذر تحميل كشف الحساب",
+      "dateFrom": "من",
+      "dateTo": "إلى",
+      "reconciledBadge": "مطابق للمستحقات المفتوحة",
+      "periodCutoffBadge": "موقوف عند الفترة المحددة",
+      "unallocatedAdvances": "تسبقات غير مخصصة",
+      "openingBalance": "الرصيد الافتتاحي",
+      "closingTotals": "مجاميع الفترة والرصيد النهائي",
+      "emptyTitle": "لا توجد عمليات في هذه الفترة",
+      "emptyDescription": "لا توجد فواتير أو إشعارات دائن أو خلاصات مخصصة خلال هذه الفترة.",
+      "columns": {
+        "date": "التاريخ",
+        "type": "النوع",
+        "reference": "المرجع",
+        "label": "البيان",
+        "debit": "مدين",
+        "credit": "دائن",
+        "balance": "الرصيد التراكمي"
+      },
+      "movementTypes": {
+        "FACTURE": "فاتورة",
+        "AVOIR": "إشعار دائن",
+        "REGLEMENT": "خلاص",
+        "REGULARISATION_IMPAYE": "تسوية مرفوض",
+        "REJET_IMPAYE": "رفض ورقة",
+        "ENCAISSEMENT_REPRESENTATION": "تحصيل إعادة تقديم"
+      }
+    },
+    "sales": {
+      "quotes": "عروض الأسعار",
+      "orders": "طلبات الشراء",
+      "deliveryNotes": "وصولات التسليم",
+      "unbilledOnly": "غير المفوترة فقط",
+      "expirationDate": "تاريخ الصلاحية",
+      "bcClientRef": "مرجع طلب الحريف",
+      "emptyQuotes": "لا توجد عروض أسعار",
+      "emptyOrders": "لا توجد طلبات شراء",
+      "emptyDeliveryNotes": "لا توجد وصولات تسليم",
+      "emptyDescription": "لم يتم العثور على وثائق لهذا الحريف وفق الفلاتر النشطة."
+    },
+    "billing": {
+      "invoices": "الفواتير",
+      "creditNotes": "إشعارات الدائن",
+      "openOnly": "المفتوحة فقط",
+      "overdueOnly": "المتأخرة فقط",
+      "dueDate": "تاريخ الاستحقاق",
+      "netPayable": "الصافي للدفع",
+      "remaining": "المتبقي",
+      "creditNoteType": "النوع",
+      "emptyInvoices": "لا توجد فواتير",
+      "emptyCreditNotes": "لا توجد إشعارات دائن"
+    },
+    "treasury": {
+      "payments": "الخلاصات",
+      "portfolio": "محفظة الشيكات والكمبيالات",
+      "withholding": "شهادات الخصم من المورد",
+      "method": "طريقة الدفع",
+      "netAmount": "الصافي المحصل",
+      "rsAmount": "مبلغ الخصم",
+      "unallocated": "غير مخصص",
+      "pieceRef": "الورقة / البنك",
+      "remittance": "حافظة الإيداع",
+      "bouncedRemaining": "باقي غير مدفوع",
+      "payment": "الخلاص",
+      "certificateNumber": "رقم شهادة الخصم",
+      "certificateStatus": "حالة الشهادة",
+      "rsRate": "نسبة الخصم",
+      "emptyPayments": "لا توجد خلاصات",
+      "emptyPortfolio": "لا توجد أوراق في المحفظة",
+      "emptyRs": "لا توجد شهادات خصم",
+      "portfolioStatuses": {
+        "TOUS": "الكل",
+        "EN_PORTEFEUILLE": "في المحفظة",
+        "REMIS_EN_BANQUE": "مودع بالبنك",
+        "IMPAYE": "غير مدفوع",
+        "REGULARISE": "مسوى",
+        "ENCAISSE": "محصل"
+      },
+      "rsStatuses": {
+        "ALL": "الكل",
+        "EN_ATTENTE": "في الانتظار",
+        "RECU": "مستلم",
+        "ANNULE": "ملغى"
+      }
+    }
   }
 }
