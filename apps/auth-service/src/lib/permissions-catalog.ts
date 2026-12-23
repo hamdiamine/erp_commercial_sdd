@@ -83,6 +83,7 @@ export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
   { code: "payment:cancel", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.paymentCancel" },
   { code: "payment:clear_bounce", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.paymentClearBounce" },
   { code: "remittance:manage", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.remittanceManage" },
+  { code: "withholding_tax:cancel", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.withholdingTaxCancel" },
   { code: "cash_session:operate", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.cashSessionOperate" },
   { code: "cash_session:close", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.cashSessionClose" }
 ] as const;

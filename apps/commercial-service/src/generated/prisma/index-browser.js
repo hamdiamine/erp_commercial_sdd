@@ -988,10 +988,13 @@ exports.Prisma.CustomerPaymentScalarFieldEnum = {
   alerte_plafond_especes: 'alerte_plafond_especes',
   encours_libere_tnd: 'encours_libere_tnd',
   date_encaissement: 'date_encaissement',
+  politique_impaye_appliquee: 'politique_impaye_appliquee',
+  reliquat_impaye_tnd: 'reliquat_impaye_tnd',
   motif_rejet_id: 'motif_rejet_id',
   motif_rejet: 'motif_rejet',
   date_rejet: 'date_rejet',
   frais_rejet_tnd: 'frais_rejet_tnd',
+  nb_rejets: 'nb_rejets',
   notes: 'notes',
   montant_lettres_fr: 'montant_lettres_fr',
   montant_lettres_ar: 'montant_lettres_ar',
@@ -1013,6 +1016,9 @@ exports.Prisma.WithholdingTaxScalarFieldEnum = {
   numero_certificat_rs: 'numero_certificat_rs',
   date_certificat_rs: 'date_certificat_rs',
   statut_certificat: 'statut_certificat',
+  cancelled_at: 'cancelled_at',
+  cancelled_by: 'cancelled_by',
+  motif_annulation: 'motif_annulation',
   created_at: 'created_at',
   created_by: 'created_by',
   updated_at: 'updated_at',
@@ -1028,6 +1034,58 @@ exports.Prisma.PaymentAllocationScalarFieldEnum = {
   echeance_id: 'echeance_id',
   montant_impute_tnd: 'montant_impute_tnd',
   date_lettrage: 'date_lettrage',
+  statut: 'statut',
+  cancelled_at: 'cancelled_at',
+  cancelled_by: 'cancelled_by',
+  motif_annulation: 'motif_annulation',
+  created_at: 'created_at',
+  created_by: 'created_by'
+};
+
+exports.Prisma.BankRemittanceScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  numero_bordereau: 'numero_bordereau',
+  exercice_comptable: 'exercice_comptable',
+  compte_banque_id: 'compte_banque_id',
+  type_bordereau: 'type_bordereau',
+  date_remise: 'date_remise',
+  statut: 'statut',
+  nb_pieces: 'nb_pieces',
+  montant_total_tnd: 'montant_total_tnd',
+  montant_lettres_fr: 'montant_lettres_fr',
+  montant_lettres_ar: 'montant_lettres_ar',
+  notes: 'notes',
+  submitted_at: 'submitted_at',
+  submitted_by: 'submitted_by',
+  closed_at: 'closed_at',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.BankRemittanceLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  bordereau_id: 'bordereau_id',
+  reglement_id: 'reglement_id',
+  montant_tnd: 'montant_tnd',
+  est_representation: 'est_representation',
+  statut_ligne: 'statut_ligne',
+  date_sort: 'date_sort',
+  frais_bancaires_tnd: 'frais_bancaires_tnd',
+  created_at: 'created_at'
+};
+
+exports.Prisma.PaymentRegularizationScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  reglement_regularisation_id: 'reglement_regularisation_id',
+  reglement_impaye_id: 'reglement_impaye_id',
+  montant_impute_tnd: 'montant_impute_tnd',
+  date_imputation: 'date_imputation',
   statut: 'statut',
   cancelled_at: 'cancelled_at',
   cancelled_by: 'cancelled_by',
@@ -1251,6 +1309,7 @@ exports.TreasuryAccountType = exports.$Enums.TreasuryAccountType = {
 exports.TreasuryMovementType = exports.$Enums.TreasuryMovementType = {
   ENCAISSEMENT: 'ENCAISSEMENT',
   REMISE_BANQUE: 'REMISE_BANQUE',
+  FRAIS_BANCAIRES: 'FRAIS_BANCAIRES',
   REJET_IMPAYE: 'REJET_IMPAYE',
   APPOINT_ENTREE: 'APPOINT_ENTREE',
   RETRAIT_TRANSFERT: 'RETRAIT_TRANSFERT',
@@ -1268,7 +1327,13 @@ exports.PaymentStatus = exports.$Enums.PaymentStatus = {
   REMIS_EN_BANQUE: 'REMIS_EN_BANQUE',
   ENCAISSE: 'ENCAISSE',
   IMPAYE: 'IMPAYE',
+  REGULARISE: 'REGULARISE',
   ANNULE: 'ANNULE'
+};
+
+exports.UnpaidHandlingPolicy = exports.$Enums.UnpaidHandlingPolicy = {
+  SUIVI_PIECE: 'SUIVI_PIECE',
+  REOUVERTURE_FACTURE: 'REOUVERTURE_FACTURE'
 };
 
 exports.WithholdingTaxBase = exports.$Enums.WithholdingTaxBase = {
@@ -1278,12 +1343,31 @@ exports.WithholdingTaxBase = exports.$Enums.WithholdingTaxBase = {
 
 exports.WithholdingCertStatus = exports.$Enums.WithholdingCertStatus = {
   EN_ATTENTE: 'EN_ATTENTE',
-  RECU: 'RECU'
+  RECU: 'RECU',
+  ANNULE: 'ANNULE'
 };
 
 exports.AllocationStatus = exports.$Enums.AllocationStatus = {
   ACTIF: 'ACTIF',
   ANNULE: 'ANNULE'
+};
+
+exports.RemittanceType = exports.$Enums.RemittanceType = {
+  CHEQUE: 'CHEQUE',
+  EFFET_ENCAISSEMENT: 'EFFET_ENCAISSEMENT',
+  EFFET_ESCOMPTE: 'EFFET_ESCOMPTE'
+};
+
+exports.RemittanceStatus = exports.$Enums.RemittanceStatus = {
+  BROUILLON: 'BROUILLON',
+  REMIS: 'REMIS',
+  CLOTURE: 'CLOTURE'
+};
+
+exports.RemittanceLineStatus = exports.$Enums.RemittanceLineStatus = {
+  EN_ATTENTE: 'EN_ATTENTE',
+  ENCAISSE: 'ENCAISSE',
+  IMPAYE: 'IMPAYE'
 };
 
 exports.Prisma.ModelName = {
@@ -1326,7 +1410,10 @@ exports.Prisma.ModelName = {
   TreasuryMovement: 'TreasuryMovement',
   CustomerPayment: 'CustomerPayment',
   WithholdingTax: 'WithholdingTax',
-  PaymentAllocation: 'PaymentAllocation'
+  PaymentAllocation: 'PaymentAllocation',
+  BankRemittance: 'BankRemittance',
+  BankRemittanceLine: 'BankRemittanceLine',
+  PaymentRegularization: 'PaymentRegularization'
 };
 
 /**

@@ -4,7 +4,10 @@ import { validateRequest } from "../../middlewares/validateRequest.js";
 import type { PaymentsController } from "./payments.controller.js";
 import {
   allocatePaymentBodySchema,
+  bouncePaymentBodySchema,
   cancelPaymentBodySchema,
+  cancelWithholdingTaxBodySchema,
+  clearPaymentBodySchema,
   createPaymentBodySchema,
   customerIdParamsSchema,
   deallocatePaymentBodySchema,
@@ -12,6 +15,7 @@ import {
   paymentAllocationIdParamsSchema,
   paymentIdParamsSchema,
   receiptPdfQuerySchema,
+  regularizePaymentBodySchema,
   updateWithholdingCertificateBodySchema
 } from "./payments.schema.js";
 
@@ -88,6 +92,62 @@ export function registerPaymentsRoutes(
       ]
     },
     controller.updateWithholdingCertificate
+  );
+
+  app.post(
+    "/api/payments/:id/withholding-tax/cancel",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({
+          params: paymentIdParamsSchema,
+          body: cancelWithholdingTaxBodySchema
+        })
+      ]
+    },
+    controller.cancelWithholdingTax
+  );
+
+  app.post(
+    "/api/payments/:id/regularizations",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({
+          params: paymentIdParamsSchema,
+          body: regularizePaymentBodySchema
+        })
+      ]
+    },
+    controller.regularize
+  );
+
+  app.post(
+    "/api/payments/:id/clear",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({
+          params: paymentIdParamsSchema,
+          body: clearPaymentBodySchema
+        })
+      ]
+    },
+    controller.clear
+  );
+
+  app.post(
+    "/api/payments/:id/bounce",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({
+          params: paymentIdParamsSchema,
+          body: bouncePaymentBodySchema
+        })
+      ]
+    },
+    controller.bounce
   );
 
   app.post(

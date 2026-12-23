@@ -290,7 +290,8 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
         plafond_especes_mode: "ALERTE",
         rs_taux_defaut_pct: "1.00",
         rs_assiette_defaut: "TTC",
-        encours_liberation_cheque_traite: "A_LA_RECEPTION"
+        encours_liberation_cheque_traite: "A_LA_RECEPTION",
+        politique_traitement_impaye: "SUIVI_PIECE"
       }
     );
   }
@@ -298,6 +299,7 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
   async getCustomerUnpaidSummary(tenantId: string, customerId: string) {
     const customer = await this.findCustomer(tenantId, customerId);
     if (!customer) return null;
+    const params = await this.getRuntimeParameters(tenantId);
     const invoices: UnpaidInvoiceRecord[] = [];
     for (const inv of this.store.invoices.values()) {
       if (
@@ -306,7 +308,7 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
         inv.statut_facture === "VALIDEE" &&
         tndToMillimesBigInt(inv.reliquat_tnd) > 0n
       ) {
-        invoices.push({ ...inv });
+        invoices.push({ ...inv, has_retained_withholding_tax: false });
       }
     }
     invoices.sort((a, b) => a.date_echeance.getTime() - b.date_echeance.getTime());
@@ -318,7 +320,13 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
         p.statut !== "IMPAYE" &&
         tndToMillimesBigInt(p.solde_non_lettre_tnd) > 0n
     );
-    return { customer, invoices, advances };
+    return {
+      customer,
+      politique_traitement_impaye: params.politique_traitement_impaye,
+      invoices,
+      bounced_payments: [],
+      advances
+    };
   }
 
   private applyAllocations(
@@ -444,7 +452,7 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
     return amt;
   }
 
-  async createPaymentAtomic(params: CreatePaymentAtomicParams): Promise<CustomerPaymentRecord> {
+  async createPaymentAtomic(params: CreatePaymentAtomicParams) {
     const seqKey = `${params.tenantId}:${params.exerciceComptable}`;
     const seq = (this.store.seqByKey.get(seqKey) ?? 0) + 1;
     this.store.seqByKey.set(seqKey, seq);
@@ -479,10 +487,13 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
       alerte_plafond_especes: params.alertePlafondEspeces,
       encours_libere_tnd: millimesBigIntToTnd(params.encoursLibereMillimes),
       date_encaissement: params.dateEncaissement,
+      politique_impaye_appliquee: null,
+      reliquat_impaye_tnd: "0.000",
+      nb_rejets: 0,
       motif_rejet_id: null,
       motif_rejet: null,
       date_rejet: null,
-      frais_rejet_tnd: null,
+      frais_rejet_tnd: "0.000",
       notes: params.notes,
       montant_lettres_fr: params.montantLettresFr,
       montant_lettres_ar: params.montantLettresAr,
@@ -510,11 +521,17 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
             tenant_id: params.tenantId,
             reglement_id: "",
             ...params.withholdingTax,
+            cancelled_at: null,
+            cancelled_by: null,
+            motif_annulation: null,
             created_at: now,
             updated_at: now
           }
         : null,
-      allocations: []
+      allocations: [],
+      regularizations_out: [],
+      regularizations_in: [],
+      remittances_history: []
     };
     if (record.withholding_tax) {
       record.withholding_tax.reglement_id = record.id;
@@ -568,7 +585,7 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
     }
 
     this.store.payments.push(record);
-    return record;
+    return { payment: record, createdRegularizations: [] };
   }
 
   async allocatePaymentAtomic(params: AllocatePaymentAtomicParams) {
@@ -632,6 +649,22 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
     payment.withholding_tax.date_certificat_rs = dateCertificat;
     payment.withholding_tax.statut_certificat = "RECU";
     return payment;
+  }
+
+  async regularizePaymentAtomic(): Promise<never> {
+    throw new AppError(501, "NOT_IMPLEMENTED", "Not implemented in Lot 1 mock");
+  }
+
+  async cancelWithholdingTaxAtomic(): Promise<never> {
+    throw new AppError(501, "NOT_IMPLEMENTED", "Not implemented in Lot 1 mock");
+  }
+
+  async clearPaymentAtomic(): Promise<never> {
+    throw new AppError(501, "NOT_IMPLEMENTED", "Not implemented in Lot 1 mock");
+  }
+
+  async bouncePaymentAtomic(): Promise<never> {
+    throw new AppError(501, "NOT_IMPLEMENTED", "Not implemented in Lot 1 mock");
   }
 
   async cancelPaymentAtomic(params: CancelPaymentAtomicParams): Promise<CustomerPaymentRecord> {
@@ -1235,7 +1268,8 @@ describe("04-payments-collections — Lot 1 (Accounts, Payments, RS, Allocations
       plafond_especes_mode: "BLOCAGE",
       rs_taux_defaut_pct: "1.00",
       rs_assiette_defaut: "TTC",
-      encours_liberation_cheque_traite: "A_LA_RECEPTION"
+      encours_liberation_cheque_traite: "A_LA_RECEPTION",
+      politique_traitement_impaye: "SUIVI_PIECE"
     });
     const resBlocked = await app.inject({
       method: "POST",

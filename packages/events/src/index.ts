@@ -547,6 +547,137 @@ export const commercialPaymentWithholdingCertReceivedEventSchema = baseEventEnve
   })
 });
 
+export const commercialPaymentClearedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.payment.cleared"),
+  payload: z.object({
+    payment_id: z.string().uuid(),
+    numero_reglement: z.string().min(1),
+    customer_id: z.string().uuid(),
+    compte_banque_id: z.string().uuid(),
+    bordereau_id: z.string().uuid().nullable().optional(),
+    montant_encaisse_tnd: tndAmountStringSchema,
+    frais_bancaires_tnd: tndAmountStringSchema,
+    encours_libere_tnd: tndAmountStringSchema.optional(),
+    was_represented: z.boolean(),
+    reliquat_impaye_solde_tnd: tndAmountStringSchema.optional(),
+    date_encaissement: z.string().regex(/^\d{4}-\d{2}-\d{2}$/)
+  })
+});
+
+export const commercialPaymentBouncedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.payment.bounced"),
+  payload: z.object({
+    payment_id: z.string().uuid(),
+    numero_reglement: z.string().min(1),
+    customer_id: z.string().uuid(),
+    bordereau_id: z.string().uuid().nullable().optional(),
+    montant_encaisse_tnd: tndAmountStringSchema,
+    politique_impaye_appliquee: z.enum(["SUIVI_PIECE", "REOUVERTURE_FACTURE"]),
+    reliquat_impaye_tnd: tndAmountStringSchema,
+    frais_rejet_tnd: tndAmountStringSchema,
+    nb_rejets: z.number().int().min(1),
+    rs_action: z.enum(["NONE", "KEPT_ACTIVE", "CANCELLED_AUTO"]),
+    motif_rejet_id: z.string().uuid().nullable().optional(),
+    motif_rejet: z.string().min(1),
+    date_rejet: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    encours_restaure_tnd: tndAmountStringSchema.optional(),
+    reopened_invoices: z.array(
+      z.object({
+        invoice_id: z.string().uuid(),
+        new_reliquat_tnd: tndAmountStringSchema,
+        new_statut_reglement: z.enum(["NON_REGLEE", "REGLEE_PARTIELLEMENT"])
+      })
+    )
+  })
+});
+
+export const commercialPaymentRepresentedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.payment.represented"),
+  payload: z.object({
+    payment_id: z.string().uuid(),
+    numero_reglement: z.string().min(1),
+    customer_id: z.string().uuid(),
+    bordereau_id: z.string().uuid(),
+    numero_bordereau: z.string().min(1),
+    compte_banque_id: z.string().uuid(),
+    montant_encaisse_tnd: tndAmountStringSchema,
+    nb_rejets_precedents: z.number().int().min(1)
+  })
+});
+
+export const commercialPaymentRegularizedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.payment.regularized"),
+  payload: z.object({
+    regularization_id: z.string().uuid(),
+    regularization_payment_id: z.string().uuid(),
+    bounced_payment_id: z.string().uuid(),
+    customer_id: z.string().uuid(),
+    montant_impute_tnd: tndAmountStringSchema,
+    nouveau_reliquat_impaye_tnd: tndAmountStringSchema,
+    bounced_payment_new_status: z.enum(["IMPAYE", "REGULARISE"])
+  })
+});
+
+export const commercialPaymentWithholdingCancelledEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.payment.withholding_cancelled"),
+  payload: z.object({
+    payment_id: z.string().uuid(),
+    withholding_tax_id: z.string().uuid(),
+    numero_reglement: z.string().min(1),
+    customer_id: z.string().uuid(),
+    montant_rs_tnd: tndAmountStringSchema,
+    motif: z.string().min(1),
+    cancelled_at: z.string().datetime()
+  })
+});
+
+export const commercialRemittanceCreatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.remittance.created"),
+  payload: z.object({
+    remittance_id: z.string().uuid(),
+    compte_banque_id: z.string().uuid(),
+    type_bordereau: z.enum(["CHEQUE", "EFFET_ENCAISSEMENT", "EFFET_ESCOMPTE"]),
+    nb_pieces: z.number().int().min(1),
+    montant_total_tnd: tndAmountStringSchema
+  })
+});
+
+export const commercialRemittanceSubmittedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.remittance.submitted"),
+  payload: z.object({
+    remittance_id: z.string().uuid(),
+    numero_bordereau: z.string().min(1),
+    compte_banque_id: z.string().uuid(),
+    type_bordereau: z.enum(["CHEQUE", "EFFET_ENCAISSEMENT", "EFFET_ESCOMPTE"]),
+    date_remise: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    nb_pieces: z.number().int().min(1),
+    montant_total_tnd: tndAmountStringSchema,
+    payment_ids: z.array(z.string().uuid()),
+    represented_payment_ids: z.array(z.string().uuid()).optional()
+  })
+});
+
+export const commercialRemittanceRevertedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.remittance.reverted"),
+  payload: z.object({
+    remittance_id: z.string().uuid(),
+    numero_bordereau: z.string().min(1),
+    reverted_payment_ids: z.array(z.string().uuid()),
+    reverted_at: z.string().datetime()
+  })
+});
+
+export const commercialRemittanceClosedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.remittance.closed"),
+  payload: z.object({
+    remittance_id: z.string().uuid(),
+    numero_bordereau: z.string().min(1),
+    nb_cleared: z.number().int().min(0),
+    nb_bounced: z.number().int().min(0),
+    closed_at: z.string().datetime()
+  })
+});
+
 export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialReferentialCreatedEventSchema,
   commercialReferentialUpdatedEventSchema,
@@ -580,7 +711,16 @@ export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialPaymentAllocatedEventSchema,
   commercialPaymentDeallocatedEventSchema,
   commercialPaymentCancelledEventSchema,
-  commercialPaymentWithholdingCertReceivedEventSchema
+  commercialPaymentWithholdingCertReceivedEventSchema,
+  commercialPaymentClearedEventSchema,
+  commercialPaymentBouncedEventSchema,
+  commercialPaymentRepresentedEventSchema,
+  commercialPaymentRegularizedEventSchema,
+  commercialPaymentWithholdingCancelledEventSchema,
+  commercialRemittanceCreatedEventSchema,
+  commercialRemittanceSubmittedEventSchema,
+  commercialRemittanceRevertedEventSchema,
+  commercialRemittanceClosedEventSchema
 ]);
 
 export type CommercialReferentialCreatedEvent = z.infer<
@@ -654,6 +794,27 @@ export type CommercialPaymentCancelledEvent = z.infer<
 export type CommercialPaymentWithholdingCertReceivedEvent = z.infer<
   typeof commercialPaymentWithholdingCertReceivedEventSchema
 >;
+export type CommercialPaymentClearedEvent = z.infer<typeof commercialPaymentClearedEventSchema>;
+export type CommercialPaymentBouncedEvent = z.infer<typeof commercialPaymentBouncedEventSchema>;
+export type CommercialPaymentRepresentedEvent = z.infer<
+  typeof commercialPaymentRepresentedEventSchema
+>;
+export type CommercialPaymentRegularizedEvent = z.infer<
+  typeof commercialPaymentRegularizedEventSchema
+>;
+export type CommercialPaymentWithholdingCancelledEvent = z.infer<
+  typeof commercialPaymentWithholdingCancelledEventSchema
+>;
+export type CommercialRemittanceCreatedEvent = z.infer<
+  typeof commercialRemittanceCreatedEventSchema
+>;
+export type CommercialRemittanceSubmittedEvent = z.infer<
+  typeof commercialRemittanceSubmittedEventSchema
+>;
+export type CommercialRemittanceRevertedEvent = z.infer<
+  typeof commercialRemittanceRevertedEventSchema
+>;
+export type CommercialRemittanceClosedEvent = z.infer<typeof commercialRemittanceClosedEventSchema>;
 export type CommercialEvent = z.infer<typeof commercialEventSchema>;
 
 export const kafkaEventSchema = z.discriminatedUnion("event_type", [
@@ -693,7 +854,16 @@ export const kafkaEventSchema = z.discriminatedUnion("event_type", [
   commercialPaymentAllocatedEventSchema,
   commercialPaymentDeallocatedEventSchema,
   commercialPaymentCancelledEventSchema,
-  commercialPaymentWithholdingCertReceivedEventSchema
+  commercialPaymentWithholdingCertReceivedEventSchema,
+  commercialPaymentClearedEventSchema,
+  commercialPaymentBouncedEventSchema,
+  commercialPaymentRepresentedEventSchema,
+  commercialPaymentRegularizedEventSchema,
+  commercialPaymentWithholdingCancelledEventSchema,
+  commercialRemittanceCreatedEventSchema,
+  commercialRemittanceSubmittedEventSchema,
+  commercialRemittanceRevertedEventSchema,
+  commercialRemittanceClosedEventSchema
 ]);
 
 export type KafkaEvent = z.infer<typeof kafkaEventSchema>;

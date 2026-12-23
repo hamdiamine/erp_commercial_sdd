@@ -74,6 +74,28 @@
       "true": "Activé (true)",
       "false": "Désactivé (false)"
     },
+    "enumOptions": {
+      "POLITIQUE_TRAITEMENT_IMPAYE": {
+        "SUIVI_PIECE": "SUIVI_PIECE — Suivi sur la pièce impayée (factures intactes, recommandé PME TN)",
+        "REOUVERTURE_FACTURE": "REOUVERTURE_FACTURE — Contre-passation et réouverture des factures",
+        "help": "Ce réglage s'applique uniquement aux nouveaux impayés déclarés après modification (non rétroactif sur les pièces déjà rejetées)."
+      },
+      "ENCOURS_LIBERATION_CHEQUE_TRAITE": {
+        "A_LA_RECEPTION": "A_LA_RECEPTION — Libérer l'encours dès la réception",
+        "A_L_ENCAISSEMENT": "A_L_ENCAISSEMENT — Libérer l'encours uniquement à l'encaissement bancaire",
+        "help": "Détermine à quel moment l'encours consommé du client est diminué pour les chèques et traites."
+      },
+      "PLAFOND_PAIEMENT_ESPECES_MODE": {
+        "ALERTE": "ALERTE — Autoriser avec avertissement",
+        "BLOCAGE": "BLOCAGE — Bloquer le règlement",
+        "help": "Comportement appliqué lorsqu'un règlement espèces dépasse le plafond configuré."
+      },
+      "RS_ASSIETTE_DEFAUT": {
+        "TTC": "TTC — Calcul sur le montant TTC (standard TN)",
+        "HT": "HT — Calcul sur le montant HT",
+        "help": "Assiette par défaut utilisée par le calculateur de Retenue à la Source."
+      }
+    },
     "lockedBadge": "Verrouillé",
     "editButton": "Modifier",
     "editDialogTitle": "Modifier la valeur du paramètre",

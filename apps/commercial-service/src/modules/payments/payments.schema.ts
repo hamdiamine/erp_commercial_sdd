@@ -8,6 +8,14 @@ const tndPositiveAmountSchema = z
     return BigInt(i) * 1000n + BigInt(f) > 0n;
   }, "Le montant doit être strictement supérieur à 0.000");
 
+const tndNonNegativeAmountSchema = z
+  .string()
+  .regex(/^\d+\.\d{3}$/, "Le montant doit être au format exact TND à 3 décimales (ex. 0.000)")
+  .refine((val) => {
+    const [i = "0", f = "000"] = val.split(".");
+    return BigInt(i) * 1000n + BigInt(f) >= 0n;
+  }, "Le montant doit être supérieur ou égal à 0.000");
+
 const percentPositiveSchema = z
   .string()
   .regex(/^\d{1,3}\.\d{2}$/, "Le taux doit être au format pourcentage à 2 décimales (ex. 1.00)")
@@ -26,10 +34,12 @@ export const paymentStatusSchema = z.enum([
   "REMIS_EN_BANQUE",
   "ENCAISSE",
   "IMPAYE",
+  "REGULARISE",
   "ANNULE"
 ]);
 export const withholdingTaxBaseSchema = z.enum(["TTC", "HT"]);
-export const withholdingCertStatusSchema = z.enum(["EN_ATTENTE", "RECU"]);
+export const withholdingCertStatusSchema = z.enum(["EN_ATTENTE", "RECU", "ANNULE"]);
+export const unpaidHandlingPolicySchema = z.enum(["SUIVI_PIECE", "REOUVERTURE_FACTURE"]);
 
 export const paymentIdParamsSchema = z.object({
   id: z.string().uuid()
@@ -68,6 +78,11 @@ export const paymentAllocationInputSchema = z.object({
   montant_impute_tnd: tndPositiveAmountSchema
 });
 
+export const paymentRegularizationInputSchema = z.object({
+  reglement_impaye_id: z.string().uuid(),
+  montant_impute_tnd: tndPositiveAmountSchema
+});
+
 export const withholdingTaxInputSchema = z.object({
   taux_rs_pct: percentPositiveSchema,
   assiette_type: withholdingTaxBaseSchema.default("TTC"),
@@ -89,11 +104,42 @@ export const createPaymentBodySchema = z.object({
   date_echeance_piece: isoDateSchema.nullable().optional(),
   notes: z.string().trim().max(2000).nullable().optional(),
   withholding_tax: withholdingTaxInputSchema.nullable().optional(),
-  allocations: z.array(paymentAllocationInputSchema).default([])
+  allocations: z.array(paymentAllocationInputSchema).default([]),
+  regularizations: z.array(paymentRegularizationInputSchema).default([])
 });
 
 export const allocatePaymentBodySchema = z.object({
   allocations: z.array(paymentAllocationInputSchema).min(1)
+});
+
+export const regularizePaymentBodySchema = z.object({
+  regularizations: z.array(paymentRegularizationInputSchema).min(1)
+});
+
+export const clearPaymentBodySchema = z.object({
+  date_encaissement: isoDateSchema,
+  frais_bancaires_tnd: tndNonNegativeAmountSchema.default("0.000")
+});
+
+export const bouncePaymentBodySchema = z
+  .object({
+    motif_rejet_id: z.string().uuid().nullable().optional(),
+    motif_rejet: z.string().trim().min(5).max(500).optional(),
+    date_rejet: isoDateSchema,
+    frais_rejet_tnd: tndNonNegativeAmountSchema.default("0.000"),
+    debiter_frais_bancaires: z.boolean().default(true)
+  })
+  .refine((v) => Boolean(v.motif_rejet_id || (v.motif_rejet && v.motif_rejet.length >= 5)), {
+    message: "Le motif de rejet (ou un motif référentiel) est obligatoire",
+    path: ["motif_rejet"]
+  });
+
+export const cancelWithholdingTaxBodySchema = z.object({
+  motif: z
+    .string()
+    .trim()
+    .min(10, "Le motif d'annulation de la RS doit contenir au moins 10 caractères")
+    .max(500)
 });
 
 export const deallocatePaymentBodySchema = z.object({
@@ -118,9 +164,14 @@ export type CustomerIdParams = z.infer<typeof customerIdParamsSchema>;
 export type PaymentAllocationIdParams = z.infer<typeof paymentAllocationIdParamsSchema>;
 export type ListPaymentsQuery = z.infer<typeof listPaymentsQuerySchema>;
 export type PaymentAllocationInput = z.infer<typeof paymentAllocationInputSchema>;
+export type PaymentRegularizationInput = z.infer<typeof paymentRegularizationInputSchema>;
 export type WithholdingTaxInput = z.infer<typeof withholdingTaxInputSchema>;
 export type CreatePaymentBody = z.infer<typeof createPaymentBodySchema>;
 export type AllocatePaymentBody = z.infer<typeof allocatePaymentBodySchema>;
+export type RegularizePaymentBody = z.infer<typeof regularizePaymentBodySchema>;
+export type ClearPaymentBody = z.infer<typeof clearPaymentBodySchema>;
+export type BouncePaymentBody = z.infer<typeof bouncePaymentBodySchema>;
+export type CancelWithholdingTaxBody = z.infer<typeof cancelWithholdingTaxBodySchema>;
 export type DeallocatePaymentBody = z.infer<typeof deallocatePaymentBodySchema>;
 export type UpdateWithholdingCertificateBody = z.infer<typeof updateWithholdingCertificateBodySchema>;
 export type CancelPaymentBody = z.infer<typeof cancelPaymentBodySchema>;

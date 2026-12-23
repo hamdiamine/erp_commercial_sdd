@@ -53,11 +53,13 @@
     "REMIS_EN_BANQUE": "Remis en banque",
     "ENCAISSE": "Encaissé",
     "IMPAYE": "Impayé",
+    "REGULARISE": "Régularisé",
     "ANNULE": "Annulé"
   },
   "certStatuses": {
     "EN_ATTENTE": "Certificat en attente",
-    "RECU": "Certificat reçu"
+    "RECU": "Certificat reçu",
+    "ANNULE": "RS Annulée"
   },
   "actions": {
     "collect": "Encaisser",
@@ -99,20 +101,30 @@
     "applyRs": "Appliquer une Retenue à la Source (RS)",
     "tauxRsPct": "Taux RS (%)",
     "assietteType": "Assiette",
-    "montantAssiette": "Montant assiette (TND)",
+    "montantAssiette": "Base RS (Factures)",
     "montantRs": "Montant RS (TND)",
+    "rsManualHint": "Montant ajusté manuellement (ex. hors timbre fiscal).",
+    "rsZeroBaseHint": "Aucune facture sélectionnée : la RS reste à 0.000 TND (saisie manuelle possible).",
     "certAlreadyReceived": "Certificat RS déjà reçu",
     "numeroCertificatRs": "N° certificat RS",
     "dateCertificatRs": "Date du certificat",
     "summary": {
-      "collected": "Net encaissé",
+      "baseRs": "Base RS (Factures)",
+      "collected": "Montant encaissé",
       "rs": "Retenue à la Source",
       "available": "Total disponible à lettrer",
-      "allocated": "Total lettré",
-      "unallocated": "Solde non lettré (Avance)"
+      "allocated": "Total imputé",
+      "unallocated": "Solde non lettré (Avance)",
+      "balanceEquation": "Équilibre de lettrage"
     },
     "advanceNotice": "Ce règlement sera enregistré avec un solde non lettré (Avance / Acompte client) imputable ultérieurement.",
     "invoicesSection": "Factures impayées du client (Lettrage)",
+    "bouncedSection": "Pièces impayées à régulariser",
+    "bouncedRsLockedNotice": "Retenue à la Source verrouillée à 0.000 TND sur la part imputée aux pièces impayées (anti-double RS).",
+    "retainedRsInvoiceBadge": "RS déjà constatée",
+    "retainedRsInvoiceHint": "Cette facture a été ré-ouverte après rejet en conservant le certificat RS déjà reçu : ne pas reprélever la RS.",
+    "regularizationsHistory": "Historique des régularisations",
+    "remittancesHistory": "Historique des bordereaux de remise",
     "noOpenInvoices": "Aucune facture validée avec reliquat pour ce client.",
     "selectCustomerFirst": "Sélectionnez un client pour afficher ses factures impayées.",
     "invoiceCols": {

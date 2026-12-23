@@ -105,6 +105,7 @@ enum TreasuryAccountType {
 enum TreasuryMovementType {
   ENCAISSEMENT
   REMISE_BANQUE
+  FRAIS_BANCAIRES
   REJET_IMPAYE
   APPOINT_ENTREE
   RETRAIT_TRANSFERT
@@ -122,6 +123,7 @@ enum PaymentStatus {
   REMIS_EN_BANQUE
   ENCAISSE
   IMPAYE
+  REGULARISE
   ANNULE
 }
 
@@ -138,6 +140,30 @@ enum WithholdingTaxBase {
 enum WithholdingCertStatus {
   EN_ATTENTE
   RECU
+  ANNULE
+}
+
+enum UnpaidHandlingPolicy {
+  SUIVI_PIECE
+  REOUVERTURE_FACTURE
+}
+
+enum RemittanceType {
+  CHEQUE
+  EFFET_ENCAISSEMENT
+  EFFET_ESCOMPTE
+}
+
+enum RemittanceStatus {
+  BROUILLON
+  REMIS
+  CLOTURE
+}
+
+enum RemittanceLineStatus {
+  EN_ATTENTE
+  ENCAISSE
+  IMPAYE
 }
 
 enum TariffSource {
@@ -1475,8 +1501,9 @@ model TreasuryAccount {
   updated_by              String              @db.Uuid
   version_lock            Int                 @default(1)
 
-  movements TreasuryMovement[]
-  payments  CustomerPayment[]
+  movements   TreasuryMovement[]
+  payments    CustomerPayment[]
+  remittances BankRemittance[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -1504,10 +1531,12 @@ model TreasuryMovement {
 
   compte    TreasuryAccount  @relation(fields: [compte_tresorerie_id], references: [id], onDelete: Restrict)
   reglement CustomerPayment? @relation(fields: [reglement_id], references: [id], onDelete: Restrict)
+  bordereau BankRemittance?  @relation(fields: [bordereau_id], references: [id], onDelete: Restrict)
 
   @@index([tenant_id, compte_tresorerie_id, date_mouvement])
   @@index([tenant_id, session_caisse_id])
   @@index([tenant_id, reglement_id])
+  @@index([tenant_id, bordereau_id])
   @@map("tres_mouvement_compte")
 }
 
@@ -1532,31 +1561,38 @@ model CustomerPayment {
   date_echeance_piece    DateTime?     @db.Date
   statut                 PaymentStatus
   alerte_plafond_especes Boolean       @default(false)
-  encours_libere_tnd     Decimal       @default(0.000) @db.Decimal(15, 3)
-  date_encaissement      DateTime?     @db.Date
-  motif_rejet_id         String?       @db.Uuid
-  motif_rejet            String?       @db.Text
-  date_rejet             DateTime?     @db.Date
-  frais_rejet_tnd        Decimal?      @db.Decimal(15, 3)
-  notes                  String?       @db.Text
-  montant_lettres_fr     String?       @db.Text
-  montant_lettres_ar     String?       @db.Text
-  created_at             DateTime      @default(now()) @db.Timestamptz(6)
-  created_by             String        @db.Uuid
-  updated_at             DateTime      @updatedAt @db.Timestamptz(6)
-  updated_by             String        @db.Uuid
-  version_lock           Int           @default(1)
+  encours_libere_tnd         Decimal               @default(0.000) @db.Decimal(15, 3)
+  date_encaissement          DateTime?             @db.Date
+  politique_impaye_appliquee UnpaidHandlingPolicy?
+  reliquat_impaye_tnd        Decimal               @default(0.000) @db.Decimal(15, 3)
+  motif_rejet_id             String?               @db.Uuid
+  motif_rejet                String?               @db.Text
+  date_rejet                 DateTime?             @db.Date
+  frais_rejet_tnd            Decimal               @default(0.000) @db.Decimal(15, 3)
+  nb_rejets                  Int                   @default(0)
+  notes                      String?               @db.Text
+  montant_lettres_fr         String?               @db.Text
+  montant_lettres_ar         String?               @db.Text
+  created_at                 DateTime              @default(now()) @db.Timestamptz(6)
+  created_by                 String                @db.Uuid
+  updated_at                 DateTime              @updatedAt @db.Timestamptz(6)
+  updated_by                 String                @db.Uuid
+  version_lock               Int                   @default(1)
 
-  client         Customer            @relation(fields: [client_id], references: [id], onDelete: Restrict)
-  compte         TreasuryAccount?    @relation(fields: [compte_tresorerie_id], references: [id], onDelete: Restrict)
-  motif_rejet_ref ReasonAction?      @relation("PaymentRejectionReason", fields: [motif_rejet_id], references: [id], onDelete: Restrict)
-  withholding_tax WithholdingTax?
-  allocations    PaymentAllocation[]
-  movements      TreasuryMovement[]
+  client              Customer                @relation(fields: [client_id], references: [id], onDelete: Restrict)
+  compte              TreasuryAccount?        @relation(fields: [compte_tresorerie_id], references: [id], onDelete: Restrict)
+  motif_rejet_ref     ReasonAction?           @relation("PaymentRejectionReason", fields: [motif_rejet_id], references: [id], onDelete: Restrict)
+  withholding_tax     WithholdingTax?
+  allocations         PaymentAllocation[]
+  movements           TreasuryMovement[]
+  remittance_lines    BankRemittanceLine[]
+  regularizations_out PaymentRegularization[] @relation("PaymentRegularizationSource")
+  regularizations_in  PaymentRegularization[] @relation("PaymentRegularizationTarget")
 
   @@unique([tenant_id, numero_reglement])
   @@index([tenant_id])
   @@index([tenant_id, client_id])
+  @@index([tenant_id, client_id, reliquat_impaye_tnd])
   @@index([tenant_id, statut])
   @@index([tenant_id, mode_reglement, date_echeance_piece])
   @@index([tenant_id, date_reglement])
@@ -1574,6 +1610,9 @@ model WithholdingTax {
   numero_certificat_rs String?               @db.VarChar(80)
   date_certificat_rs   DateTime?             @db.Date
   statut_certificat    WithholdingCertStatus @default(EN_ATTENTE)
+  cancelled_at         DateTime?             @db.Timestamptz(6)
+  cancelled_by         String?               @db.Uuid
+  motif_annulation     String?               @db.Text
   created_at           DateTime              @default(now()) @db.Timestamptz(6)
   created_by           String                @db.Uuid
   updated_at           DateTime              @updatedAt @db.Timestamptz(6)
@@ -1609,4 +1648,84 @@ model PaymentAllocation {
   @@index([tenant_id, facture_id])
   @@index([tenant_id, statut])
   @@map("com_reglement_lettrage")
+}
+
+model BankRemittance {
+  id                 String           @id @default(uuid()) @db.Uuid
+  tenant_id          String           @db.Uuid
+  numero_bordereau   String           @db.VarChar(30)
+  exercice_comptable Int
+  compte_banque_id   String           @db.Uuid
+  type_bordereau     RemittanceType
+  date_remise        DateTime         @db.Date
+  statut             RemittanceStatus @default(BROUILLON)
+  nb_pieces          Int              @default(0)
+  montant_total_tnd  Decimal          @default(0.000) @db.Decimal(15, 3)
+  montant_lettres_fr String?          @db.Text
+  montant_lettres_ar String?          @db.Text
+  notes              String?          @db.Text
+  submitted_at       DateTime?        @db.Timestamptz(6)
+  submitted_by       String?          @db.Uuid
+  closed_at          DateTime?        @db.Timestamptz(6)
+  created_at         DateTime         @default(now()) @db.Timestamptz(6)
+  created_by         String           @db.Uuid
+  updated_at         DateTime         @updatedAt @db.Timestamptz(6)
+  updated_by         String           @db.Uuid
+  version_lock       Int              @default(1)
+
+  compte_banque TreasuryAccount      @relation(fields: [compte_banque_id], references: [id], onDelete: Restrict)
+  lignes        BankRemittanceLine[]
+  movements     TreasuryMovement[]
+
+  @@unique([tenant_id, numero_bordereau])
+  @@index([tenant_id])
+  @@index([tenant_id, statut])
+  @@index([tenant_id, compte_banque_id])
+  @@index([tenant_id, date_remise])
+  @@map("tres_bordereau_remise")
+}
+
+model BankRemittanceLine {
+  id                  String               @id @default(uuid()) @db.Uuid
+  tenant_id           String               @db.Uuid
+  bordereau_id        String               @db.Uuid
+  reglement_id        String               @db.Uuid
+  montant_tnd         Decimal              @db.Decimal(15, 3)
+  est_representation  Boolean              @default(false)
+  statut_ligne        RemittanceLineStatus @default(EN_ATTENTE)
+  date_sort           DateTime?            @db.Date
+  frais_bancaires_tnd Decimal              @default(0.000) @db.Decimal(15, 3)
+  created_at          DateTime             @default(now()) @db.Timestamptz(6)
+
+  bordereau BankRemittance  @relation(fields: [bordereau_id], references: [id], onDelete: Cascade)
+  reglement CustomerPayment @relation(fields: [reglement_id], references: [id], onDelete: Restrict)
+
+  @@unique([tenant_id, bordereau_id, reglement_id])
+  @@index([tenant_id, bordereau_id])
+  @@index([tenant_id, reglement_id])
+  @@index([tenant_id, reglement_id, statut_ligne])
+  @@map("tres_bordereau_remise_ligne")
+}
+
+model PaymentRegularization {
+  id                          String           @id @default(uuid()) @db.Uuid
+  tenant_id                   String           @db.Uuid
+  reglement_regularisation_id String           @db.Uuid
+  reglement_impaye_id         String           @db.Uuid
+  montant_impute_tnd          Decimal          @db.Decimal(15, 3)
+  date_imputation             DateTime         @default(now()) @db.Timestamptz(6)
+  statut                      AllocationStatus @default(ACTIF)
+  cancelled_at                DateTime?        @db.Timestamptz(6)
+  cancelled_by                String?          @db.Uuid
+  motif_annulation            String?          @db.Text
+  created_at                  DateTime         @default(now()) @db.Timestamptz(6)
+  created_by                  String           @db.Uuid
+
+  reglement_regularisation CustomerPayment @relation("PaymentRegularizationSource", fields: [reglement_regularisation_id], references: [id], onDelete: Restrict)
+  reglement_impaye         CustomerPayment @relation("PaymentRegularizationTarget", fields: [reglement_impaye_id], references: [id], onDelete: Restrict)
+
+  @@index([tenant_id, reglement_regularisation_id])
+  @@index([tenant_id, reglement_impaye_id])
+  @@index([tenant_id, statut])
+  @@map("com_reglement_regularisation")
 }

@@ -69,6 +69,7 @@
       "types": {
         "ENCAISSEMENT": "تحصيل",
         "REMISE_BANQUE": "إيداع بنكي",
+        "FRAIS_BANCAIRES": "مصاريف بنكية",
         "REJET_IMPAYE": "رفض / إلغاء",
         "APPOINT_ENTREE": "تغذية صندوق",
         "RETRAIT_TRANSFERT": "سحب / تحويل",
@@ -83,5 +84,142 @@
       "title": "لا توجد حسابات خزينة",
       "description": "أنشئ أول صندوق أو حساب بنكي لبدء تسجيل التحصيلات."
     }
+  },
+  "portfolio": {
+    "title": "حافظة الشيكات والكمبيالات",
+    "subtitle": "متابعة آجال الاستحقاق، الإيداعات البنكية، التحصيلات، الأوراق المرفوضة وإعادة التقديم",
+    "newRemittance": "كشف إيداع جديد",
+    "createRemittanceFromSelection": "إنشاء كشف إيداع ({{count}} وثيقة — {{amount}} د.ت)",
+    "viewRemittances": "كشوف الإيداع البنكي",
+    "kpis": {
+      "inPortfolio": "في الحافظة",
+      "dueToRemit": "{{count}} مستحقة للإيداع ({{amount}} د.ت)",
+      "remitted": "مودعة بالبنك",
+      "bouncedOpen": "مرفوضة مفتوحة",
+      "clearedPeriod": "محصلة هذا الشهر",
+      "piecesCount": "{{count}} وثيقة"
+    },
+    "tabs": {
+      "EN_PORTEFEUILLE": "في الحافظة",
+      "REMIS_EN_BANQUE": "مودعة بالبنك",
+      "IMPAYE": "مرفوضة",
+      "REGULARISE": "مسوّاة",
+      "ENCAISSE": "محصلة",
+      "TOUS": "الكل"
+    },
+    "filters": {
+      "searchPlaceholder": "بحث برقم الوثيقة، الخلاص، البنك أو الحريف...",
+      "allNatures": "الشيكات والكمبيالات",
+      "dueAll": "جميع الاستحقاقات",
+      "dueToday": "مستحقة للإيداع",
+      "dueOverdue": "متأخرة",
+      "dueThisWeek": "هذا الأسبوع",
+      "bankPlaceholder": "البنك المسحوب عليه..."
+    },
+    "table": {
+      "piece": "رقم الوثيقة والنوع",
+      "customer": "الحريف / الساحب",
+      "bank": "البنك المسحوب عليه",
+      "dueDate": "الاستحقاق",
+      "amount": "المبلغ د.ت",
+      "unpaidBalance": "المتبقي المرفوض",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "badges": {
+      "dueNow": "مستحقة للإيداع",
+      "represented": "إعادة تقديم",
+      "rejections": "{{count}} رفض",
+      "policyPiece": "متابعة الوثيقة",
+      "policyReopen": "إعادة فتح الفاتورة"
+    },
+    "actions": {
+      "clear": "تحصيل",
+      "bounce": "تصريح بالرفض",
+      "represent": "إعادة تقديم",
+      "regularize": "تسوية",
+      "cancelRs": "إلغاء RS",
+      "openPayment": "تفاصيل"
+    },
+    "empty": {
+      "title": "لا توجد وثائق في هذا التبويب",
+      "description": "عدّل معايير البحث أو سجّل خلاصاً بشيك أو كمبيالة."
+    }
+  },
+  "remittances": {
+    "title": "كشوف الإيداع البنكي",
+    "subtitle": "إعداد الكشوف، طباعة PDF للشباك البنكي، التحصيل الجماعي ومتابعة مآل الأوراق",
+    "newRemittance": "كشف إيداع جديد",
+    "newTitle": "كشف إيداع بنكي جديد",
+    "detailTitle": "كشف إيداع {{number}}",
+    "types": {
+      "CHEQUE": "إيداع شيكات للتحصيل",
+      "EFFET_ENCAISSEMENT": "كمبيالات للتحصيل",
+      "EFFET_ESCOMPTE": "كمبيالات للخصم"
+    },
+    "statuses": {
+      "BROUILLON": "مسودة",
+      "REMIS": "مودع بالبنك",
+      "CLOTURE": "مغلق"
+    },
+    "lineStatuses": {
+      "EN_ATTENTE": "في الانتظار",
+      "ENCAISSE": "محصل",
+      "IMPAYE": "مرفوض"
+    },
+    "form": {
+      "bankAccount": "الحساب البنكي المستلم",
+      "selectBank": "اختر حساباً بنكياً...",
+      "type": "نوع وطبيعة الإيداع",
+      "dateRemise": "تاريخ الإيداع",
+      "notes": "ملاحظات بنكية",
+      "eligiblePieces": "الوثائق المؤهلة (في الحافظة أو مرفوضة قابلة لإعادة التقديم)",
+      "noEligiblePieces": "لا توجد وثائق مؤهلة لهذا النوع من الكشوف.",
+      "selectedSummary": "{{count}} وثيقة محددة — الإجمالي: {{amount}} د.ت",
+      "saveDraft": "حفظ كمسودة",
+      "submitRemittance": "المصادقة والإيداع بالبنك",
+      "revertToDraft": "إرجاع إلى مسودة",
+      "printPdf": "طباعة كشف PDF",
+      "clearAll": "تحصيل الكل",
+      "clearSelected": "تحصيل المحدد ({{count}})",
+      "deleteDraft": "حذف المسودة"
+    },
+    "toasts": {
+      "created": "تم إنشاء مسودة كشف الإيداع بنجاح",
+      "updated": "تم تحديث مسودة كشف الإيداع",
+      "deleted": "تم حذف مسودة كشف الإيداع",
+      "submitted": "تمت المصادقة على الكشف وإيداعه بالبنك",
+      "reverted": "تم إرجاع الكشف إلى حالة مسودة",
+      "cleared": "تم تسجيل التحصيل البنكي بنجاح",
+      "bounced": "تم تسجيل الرفض البنكي بنجاح",
+      "rsCancelled": "تم إلغاء الخصم من المورد بنجاح"
+    },
+    "empty": {
+      "title": "لا توجد كشوف إيداع بنكي",
+      "description": "أنشئ أول كشف إيداع انطلاقاً من حافظة الشيكات والكمبيالات."
+    }
+  },
+  "dialogs": {
+    "clearTitle": "تأكيد التحصيل البنكي",
+    "clearBatchTitle": "تحصيل جماعي ({{count}} وثيقة)",
+    "clearDescription": "أدخل تاريخ القيمة البنكية والمصاريف البنكية إن وجدت.",
+    "dateEncaissement": "تاريخ التحصيل (تاريخ القيمة)",
+    "fraisBancaires": "مصاريف بنكية / عمولات (د.ت)",
+    "confirmClear": "تأكيد التحصيل",
+    "bounceTitle": "تصريح بورقة مرفوضة",
+    "bounceDescription": "سجّل الرفض البنكي للوثيقة {{ref}} بمبلغ {{amount}} د.ت.",
+    "dateRejet": "تاريخ الرفض",
+    "motifRejetSelect": "سبب الرفض المرجعي",
+    "motifRejetText": "سبب وتفاصيل الرفض",
+    "motifRejetPlaceholder": "مثال: رصيد غير كافٍ، إمضاء غير مطابق...",
+    "fraisRejet": "مصاريف الرفض البنكي (د.ت)",
+    "debitBankFees": "خصم مصاريف الرفض من الحساب البنكي",
+    "confirmBounce": "تأكيد الرفض",
+    "impactSuiviPiece": "السياسة المطبقة: متابعة الوثيقة — تبقى الفواتير الأصلية خالصة ويُفتح متبقٍ مرفوض بقيمة {{amount}} د.ت (دون RS) لإعادة التقديم أو التسوية.",
+    "impactReopenRsPending": "السياسة المطبقة: إعادة فتح الفاتورة — ستُعاد الفواتير للفتح بالمبلغ الإجمالي ويُلغى الخصم من المورد المنتظر تلقائياً.",
+    "impactReopenRsReceived": "السياسة المطبقة: إعادة فتح الفاتورة — نظراً لاستلام شهادة RS مسبقاً، يبقى الخصم سارياً وتُعاد الفواتير للفتح بقيمة الصافي المرفوض فقط ({{amount}} د.ت).",
+    "impactReopenNoRs": "السياسة المطبقة: إعادة فتح الفاتورة — سيتم عكس المطابقات وإعادة فتح الفواتير الأصلية.",
+    "cancelRsTitle": "إلغاء الخصم من المورد المنتظر",
+    "cancelRsDescription": "إجراء مخصص للأوراق المرفوضة نهائياً أو في النزاع القضائي ضمن سياسة متابعة الوثيقة."
   }
 }

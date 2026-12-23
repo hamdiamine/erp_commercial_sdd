@@ -2,7 +2,6 @@ import * as React from "react";
 import { useNavigate, useParams, useSearchParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { halfUpDiv } from "@repo/fiscal-tn";
 import {
   AlertTriangle,
   ArrowLeft,
@@ -55,27 +54,15 @@ import type {
   PaymentMethod,
   WithholdingTaxBase
 } from "../../features/treasury/types.js";
+import {
+  computeAutoRsMillimes,
+  computePaymentCascade,
+  millimesToTnd,
+  parsePctToBps,
+  parseTndToMillimes,
+  sumAmountsMapMillimes
+} from "../../features/treasury/payment-rs-calculator.js";
 import { getApiErrorTranslationKey } from "../../lib/api-client.js";
-
-function parseTndToMillimes(raw: string): bigint {
-  const cleaned = raw.replace(",", ".").trim();
-  if (!cleaned || !/^\d+(\.\d{0,3})?$/.test(cleaned)) return 0n;
-  const [i = "0", f = ""] = cleaned.split(".");
-  return BigInt(i) * 1000n + BigInt(f.padEnd(3, "0").slice(0, 3));
-}
-
-function millimesToTnd(m: bigint): string {
-  const neg = m < 0n;
-  const abs = neg ? -m : m;
-  return `${neg ? "-" : ""}${(abs / 1000n).toString()}.${(abs % 1000n).toString().padStart(3, "0")}`;
-}
-
-function parsePctToBps(raw: string): bigint {
-  const cleaned = raw.replace(",", ".").trim();
-  if (!cleaned || !/^\d{1,3}(\.\d{0,2})?$/.test(cleaned)) return 0n;
-  const [i = "0", f = ""] = cleaned.split(".");
-  return BigInt(i) * 100n + BigInt(f.padEnd(2, "0").slice(0, 2));
-}
 
 const MODES: PaymentMethod[] = ["ESPECES", "VIREMENT", "CHEQUE", "EFFET_TRAITE"];
 
@@ -83,6 +70,8 @@ export function PaymentWorkspacePage() {
   const { id } = useParams<{ id: string }>();
   const [searchParams] = useSearchParams();
   const prefillInvoiceId = searchParams.get("invoiceId") ?? undefined;
+  const prefillClientId = searchParams.get("clientId") ?? undefined;
+  const prefillBouncedId = searchParams.get("bouncedPaymentId") ?? undefined;
   const isNew = !id;
 
   const { t, i18n } = useTranslation(["payments", "common", "errors"]);
@@ -111,14 +100,18 @@ export function PaymentWorkspacePage() {
   const [applyRs, setApplyRs] = React.useState(false);
   const [tauxRsPct, setTauxRsPct] = React.useState("1.00");
   const [assietteType, setAssietteType] = React.useState<WithholdingTaxBase>("TTC");
-  const [montantAssiette, setMontantAssiette] = React.useState("");
+  const [montantRs, setMontantRs] = React.useState("0.000");
+  const [isRsManual, setIsRsManual] = React.useState(false);
   const [certReceived, setCertReceived] = React.useState(false);
   const [certNum, setCertNum] = React.useState("");
   const [certDate, setCertDate] = React.useState(() => new Date().toISOString().slice(0, 10));
 
   // Allocations map: invoiceId -> amount string
   const [allocationsMap, setAllocationsMap] = React.useState<Record<string, string>>({});
+  // Regularizations map: bouncedPaymentId -> amount string (mode SUIVI_PIECE)
+  const [regularizationsMap, setRegularizationsMap] = React.useState<Record<string, string>>({});
   const prefilledRef = React.useRef(false);
+  const prefilledBouncedRef = React.useRef(false);
 
   // Detail dialogs
   const [certDialogOpen, setCertDialogOpen] = React.useState(false);
@@ -152,6 +145,25 @@ export function PaymentWorkspacePage() {
     return { limitVal, modeVal, defaultRs };
   }, [parametersQuery.data]);
 
+  // Prefill client from ?clientId=...
+  React.useEffect(() => {
+    if (!isNew || !prefillClientId || clientId) return;
+    setClientId(prefillClientId);
+  }, [isNew, prefillClientId, clientId]);
+
+  // Prefill bounced piece regularization from ?bouncedPaymentId=...
+  React.useEffect(() => {
+    if (!isNew || prefilledBouncedRef.current || !prefillBouncedId || !unpaidQuery.data) return;
+    const bp = unpaidQuery.data.bounced_payments?.find((x) => x.id === prefillBouncedId);
+    if (!bp) return;
+    prefilledBouncedRef.current = true;
+    setApplyRs(false);
+    setIsRsManual(false);
+    setMontantRs("0.000");
+    setMontantEncaisse(bp.reliquat_impaye_tnd);
+    setRegularizationsMap({ [bp.id]: bp.reliquat_impaye_tnd });
+  }, [isNew, prefillBouncedId, unpaidQuery.data]);
+
   // Prefill client from ?invoiceId=...
   React.useEffect(() => {
     if (!isNew || !prefillInvoiceQuery.data || clientId) return;
@@ -173,14 +185,17 @@ export function PaymentWorkspacePage() {
     const rsRateStr = target.modalite_paiement?.taux_rs_defaut ?? "0.00";
     const rsBps = parsePctToBps(rsRateStr);
     if (rsBps > 0n) {
-      const rsMillimes = halfUpDiv(relMillimes * rsBps, 10_000n);
-      const netEnc = relMillimes > rsMillimes ? relMillimes - rsMillimes : relMillimes;
+      const rsM = computeAutoRsMillimes(relMillimes, rsRateStr, true);
+      const netEnc = relMillimes > rsM ? relMillimes - rsM : relMillimes;
       setApplyRs(true);
+      setIsRsManual(false);
       setTauxRsPct(Number(rsRateStr).toFixed(2));
-      setMontantAssiette(target.reliquat_tnd);
+      setMontantRs(millimesToTnd(rsM));
       setMontantEncaisse(millimesToTnd(netEnc));
     } else {
       setApplyRs(false);
+      setIsRsManual(false);
+      setMontantRs("0.000");
       setMontantEncaisse(target.reliquat_tnd);
     }
     setAllocationsMap({ [target.id]: target.reliquat_tnd });
@@ -206,22 +221,71 @@ export function PaymentWorkspacePage() {
   }, [isNew, modeReglement, filteredAccounts, compteId]);
 
   // Exact BigInt live calculations
+  const totalAllocatedInvoicesMillimes = React.useMemo(
+    () => sumAmountsMapMillimes(allocationsMap),
+    [allocationsMap]
+  );
+
+  const totalRegularizedMillimes = React.useMemo(
+    () => sumAmountsMapMillimes(regularizationsMap),
+    [regularizationsMap]
+  );
+
+  const totalAllocatedMillimes = totalAllocatedInvoicesMillimes + totalRegularizedMillimes;
+
+  const isRsLockedByPureRegularization =
+    totalRegularizedMillimes > 0n && totalAllocatedInvoicesMillimes === 0n;
+
+  React.useEffect(() => {
+    if (isRsLockedByPureRegularization && applyRs) {
+      setApplyRs(false);
+      setIsRsManual(false);
+      setMontantRs("0.000");
+    }
+  }, [isRsLockedByPureRegularization, applyRs]);
+
   const encaisseMillimes = parseTndToMillimes(montantEncaisse);
-  const rsMillimes = React.useMemo(() => {
-    if (!applyRs) return 0n;
-    const assiette = parseTndToMillimes(montantAssiette || montantEncaisse);
-    const bps = parsePctToBps(tauxRsPct);
-    if (assiette <= 0n || bps <= 0n) return 0n;
-    return halfUpDiv(assiette * bps, 10_000n);
-  }, [applyRs, montantAssiette, montantEncaisse, tauxRsPct]);
+  const rsMillimes =
+    applyRs && !isRsLockedByPureRegularization ? parseTndToMillimes(montantRs) : 0n;
 
   const totalAvailableMillimes = isNew
     ? encaisseMillimes + rsMillimes
     : parseTndToMillimes(paymentQuery.data?.solde_non_lettre_tnd ?? "0.000");
 
-  const totalAllocatedMillimes = React.useMemo(() => {
-    return Object.values(allocationsMap).reduce((sum, v) => sum + parseTndToMillimes(v), 0n);
-  }, [allocationsMap]);
+  const applyCascade = (overrides?: {
+    allocationsMap?: Record<string, string>;
+    regularizationsMap?: Record<string, string>;
+    applyRs?: boolean;
+    tauxRsPct?: string;
+    manualRsOverride?: string | null;
+  }) => {
+    const nextAlloc = overrides?.allocationsMap ?? allocationsMap;
+    const nextReg = overrides?.regularizationsMap ?? regularizationsMap;
+    const nextApplyRs = overrides?.applyRs ?? applyRs;
+    const nextTaux = overrides?.tauxRsPct ?? tauxRsPct;
+    const nextManual =
+      overrides && "manualRsOverride" in overrides
+        ? overrides.manualRsOverride
+        : isRsManual
+          ? montantRs
+          : null;
+
+    const result = computePaymentCascade({
+      allocationsMap: nextAlloc,
+      regularizationsMap: nextReg,
+      applyRs: nextApplyRs,
+      tauxRsPct: nextTaux,
+      manualRsOverride: nextManual,
+      currentMontantEncaisse: montantEncaisse
+    });
+
+    if (result.isRsLockedByPureRegularization && nextApplyRs) {
+      setApplyRs(false);
+      setIsRsManual(false);
+    }
+    setMontantRs(result.montantRsTnd);
+    setMontantEncaisse(result.montantEncaisseTnd);
+  };
 
   const remainingUnallocatedMillimes =
     totalAvailableMillimes > totalAllocatedMillimes
@@ -252,6 +316,19 @@ export function PaymentWorkspacePage() {
   };
 
   const handleToggleInvoice = (invoiceId: string, reliquatTnd: string, checked: boolean) => {
+    if (isNew) {
+      const next = { ...allocationsMap };
+      if (!checked) {
+        delete next[invoiceId];
+      } else {
+        next[invoiceId] = reliquatTnd;
+      }
+      setAllocationsMap(next);
+      setIsRsManual(false);
+      applyCascade({ allocationsMap: next, manualRsOverride: null });
+      return;
+    }
+
     setAllocationsMap((prev) => {
       const next = { ...prev };
       if (!checked) {
@@ -282,6 +359,17 @@ export function PaymentWorkspacePage() {
         montant_impute_tnd: millimesToTnd(a.millimes)
       }));
 
+    const regEntries = Object.entries(regularizationsMap)
+      .map(([reglement_impaye_id, val]) => ({
+        reglement_impaye_id,
+        millimes: parseTndToMillimes(val)
+      }))
+      .filter((r) => r.millimes > 0n)
+      .map((r) => ({
+        reglement_impaye_id: r.reglement_impaye_id,
+        montant_impute_tnd: millimesToTnd(r.millimes)
+      }));
+
     try {
       const created = await createMutation.mutateAsync({
         client_id: clientId,
@@ -296,19 +384,22 @@ export function PaymentWorkspacePage() {
         date_echeance_piece: dateEcheancePiece || null,
         notes: notes.trim() || null,
         withholding_tax:
-          applyRs && rsMillimes > 0n
+          applyRs && rsMillimes > 0n && !isRsLockedByPureRegularization
             ? {
                 taux_rs_pct: Number(tauxRsPct.replace(",", ".")).toFixed(2),
                 assiette_type: assietteType,
                 montant_assiette_tnd: millimesToTnd(
-                  parseTndToMillimes(montantAssiette || montantEncaisse)
+                  totalAllocatedInvoicesMillimes > 0n
+                    ? totalAllocatedInvoicesMillimes
+                    : encaisseMillimes + rsMillimes
                 ),
                 montant_rs_tnd: millimesToTnd(rsMillimes),
                 numero_certificat_rs: certReceived ? certNum.trim() || null : null,
                 date_certificat_rs: certReceived ? certDate || null : null
               }
             : null,
-        allocations: allocEntries
+        allocations: allocEntries,
+        regularizations: regEntries
       });
       toast.success(t("payments:workspace.toasts.created"));
       navigate(`/treasury/payments/${created.id}`, { replace: true });
@@ -402,6 +493,7 @@ export function PaymentWorkspacePage() {
 
   const payment = paymentQuery.data;
   const openInvoices = unpaidQuery.data?.invoices ?? [];
+  const openBouncedPayments = unpaidQuery.data?.bounced_payments ?? [];
   const needAccount = modeReglement === "ESPECES" || modeReglement === "VIREMENT";
   const needRefPiece = modeReglement !== "ESPECES";
   const needBankEmitter = modeReglement === "CHEQUE" || modeReglement === "EFFET_TRAITE";
@@ -488,6 +580,10 @@ export function PaymentWorkspacePage() {
                       const v = e.target.value;
                       setClientId(v);
                       setAllocationsMap({});
+                      setRegularizationsMap({});
+                      setIsRsManual(false);
+                      setMontantRs("0.000");
+                      setMontantEncaisse("");
                       const c = customersQuery.data?.data.find((x) => x.id === v);
                       if (c) setTireur(c.raison_sociale);
                     }}
@@ -701,20 +797,20 @@ export function PaymentWorkspacePage() {
                   <Label htmlFor="pay-apply-rs">{t("payments:workspace.applyRs")}</Label>
                   <Switch
                     id="pay-apply-rs"
+                    disabled={isRsLockedByPureRegularization}
                     checked={applyRs}
                     onCheckedChange={(checked) => {
                       setApplyRs(checked);
-                      if (checked && !montantAssiette) {
-                        setMontantAssiette(montantEncaisse);
-                      }
+                      setIsRsManual(false);
+                      applyCascade({ applyRs: checked, manualRsOverride: null });
                     }}
                   />
                 </div>
               </div>
 
-              {applyRs && (
+              {applyRs && !isRsLockedByPureRegularization && (
                 <div className="space-y-4 rounded-md border border-border bg-muted/30 p-4">
-                  <div className="grid gap-4 sm:grid-cols-3">
+                  <div className="grid gap-4 sm:grid-cols-4">
                     <div className="space-y-1.5">
                       <Label htmlFor="rs-rate" required={applyRs}>
                         {t("payments:workspace.tauxRsPct")}
@@ -724,7 +820,12 @@ export function PaymentWorkspacePage() {
                         dir="ltr"
                         className="tabular-nums"
                         value={tauxRsPct}
-                        onChange={(e) => setTauxRsPct(e.target.value)}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setTauxRsPct(val);
+                          setIsRsManual(false);
+                          applyCascade({ tauxRsPct: val, manualRsOverride: null });
+                        }}
                         required={applyRs}
                         aria-required={applyRs}
                       />
@@ -742,20 +843,48 @@ export function PaymentWorkspacePage() {
                       </select>
                     </div>
                     <div className="space-y-1.5">
-                      <Label htmlFor="rs-assiette" required={applyRs}>
+                      <Label htmlFor="rs-assiette">
                         {t("payments:workspace.montantAssiette")}
                       </Label>
                       <Input
                         id="rs-assiette"
                         dir="ltr"
-                        className="tabular-nums"
-                        value={montantAssiette}
-                        onChange={(e) => setMontantAssiette(e.target.value)}
+                        className="bg-muted/50 tabular-nums"
+                        value={millimesToTnd(totalAllocatedInvoicesMillimes)}
+                        readOnly
+                      />
+                    </div>
+                    <div className="space-y-1.5">
+                      <Label htmlFor="rs-amount" required={applyRs}>
+                        {t("payments:workspace.montantRs")}
+                      </Label>
+                      <Input
+                        id="rs-amount"
+                        dir="ltr"
+                        className="font-semibold tabular-nums"
+                        placeholder="0.000"
+                        value={montantRs}
+                        onChange={(e) => {
+                          const val = e.target.value;
+                          setIsRsManual(true);
+                          applyCascade({ manualRsOverride: val });
+                        }}
                         required={applyRs}
                         aria-required={applyRs}
                       />
                     </div>
                   </div>
+
+                  {totalAllocatedInvoicesMillimes === 0n && (
+                    <p className="text-xs text-muted-foreground">
+                      {t("payments:workspace.rsZeroBaseHint")}
+                    </p>
+                  )}
+                  {isRsManual && (
+                    <p className="text-xs text-muted-foreground">
+                      {t("payments:workspace.rsManualHint")}
+                    </p>
+                  )}
 
                   <div className="flex items-center gap-2">
                     <Checkbox
@@ -803,45 +932,90 @@ export function PaymentWorkspacePage() {
               )}
 
               {/* Live Summary Banner */}
-              <div className="grid gap-3 rounded-lg border border-border bg-card p-4 sm:grid-cols-5">
-                <div>
-                  <div className="text-xs text-muted-foreground">
-                    {t("payments:workspace.summary.collected")}
-                  </div>
-                  <div dir="ltr" className="text-base font-semibold tabular-nums">
-                    {millimesToTnd(encaisseMillimes)} TND
+              <div className="space-y-3 rounded-lg border border-border bg-card p-4">
+                <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-2 text-xs">
+                  <span className="font-medium text-muted-foreground">
+                    {t("payments:workspace.summary.balanceEquation")}
+                  </span>
+                  <div className="flex flex-wrap items-center gap-1.5 text-foreground">
+                    <span className="text-muted-foreground">
+                      {t("payments:workspace.summary.collected")}
+                    </span>
+                    <span dir="ltr" className="font-semibold tabular-nums">
+                      {millimesToTnd(encaisseMillimes)} TND
+                    </span>
+                    <span className="text-muted-foreground">+</span>
+                    <span className="text-muted-foreground">
+                      {t("payments:workspace.summary.rs")}
+                    </span>
+                    <span dir="ltr" className="font-semibold tabular-nums">
+                      {millimesToTnd(rsMillimes)} TND
+                    </span>
+                    <span className="text-muted-foreground">=</span>
+                    <span className="text-muted-foreground">
+                      {t("payments:workspace.summary.allocated")}
+                    </span>
+                    <span
+                      dir="ltr"
+                      className={`font-bold tabular-nums ${
+                        totalAllocatedMillimes > totalAvailableMillimes
+                          ? "text-destructive"
+                          : "text-primary"
+                      }`}
+                    >
+                      {millimesToTnd(totalAllocatedMillimes)} TND
+                    </span>
                   </div>
                 </div>
-                <div>
-                  <div className="text-xs text-muted-foreground">
-                    {t("payments:workspace.summary.rs")}
+
+                <div className="grid gap-3 sm:grid-cols-3 lg:grid-cols-6">
+                  <div>
+                    <div className="text-xs text-muted-foreground">
+                      {t("payments:workspace.summary.baseRs")}
+                    </div>
+                    <div dir="ltr" className="text-base font-semibold tabular-nums">
+                      {millimesToTnd(totalAllocatedInvoicesMillimes)} TND
+                    </div>
                   </div>
-                  <div dir="ltr" className="text-base font-semibold tabular-nums">
-                    {millimesToTnd(rsMillimes)} TND
+                  <div>
+                    <div className="text-xs text-muted-foreground">
+                      {t("payments:workspace.summary.collected")}
+                    </div>
+                    <div dir="ltr" className="text-base font-semibold tabular-nums">
+                      {millimesToTnd(encaisseMillimes)} TND
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <div className="text-xs text-muted-foreground">
-                    {t("payments:workspace.summary.available")}
+                  <div>
+                    <div className="text-xs text-muted-foreground">
+                      {t("payments:workspace.summary.rs")}
+                    </div>
+                    <div dir="ltr" className="text-base font-semibold tabular-nums">
+                      {millimesToTnd(rsMillimes)} TND
+                    </div>
                   </div>
-                  <div dir="ltr" className="text-lg font-bold tabular-nums text-primary">
-                    {millimesToTnd(totalAvailableMillimes)} TND
+                  <div>
+                    <div className="text-xs text-muted-foreground">
+                      {t("payments:workspace.summary.available")}
+                    </div>
+                    <div dir="ltr" className="text-lg font-bold tabular-nums text-primary">
+                      {millimesToTnd(totalAvailableMillimes)} TND
+                    </div>
                   </div>
-                </div>
-                <div>
-                  <div className="text-xs text-muted-foreground">
-                    {t("payments:workspace.summary.allocated")}
+                  <div>
+                    <div className="text-xs text-muted-foreground">
+                      {t("payments:workspace.summary.allocated")}
+                    </div>
+                    <div dir="ltr" className="text-base font-semibold tabular-nums text-emerald-600 dark:text-emerald-400">
+                      {millimesToTnd(totalAllocatedMillimes)} TND
+                    </div>
                   </div>
-                  <div dir="ltr" className="text-base font-semibold tabular-nums text-emerald-600">
-                    {millimesToTnd(totalAllocatedMillimes)} TND
-                  </div>
-                </div>
-                <div>
-                  <div className="text-xs text-muted-foreground">
-                    {t("payments:workspace.summary.unallocated")}
-                  </div>
-                  <div dir="ltr" className="text-base font-semibold tabular-nums">
-                    {millimesToTnd(remainingUnallocatedMillimes)} TND
+                  <div>
+                    <div className="text-xs text-muted-foreground">
+                      {t("payments:workspace.summary.unallocated")}
+                    </div>
+                    <div dir="ltr" className="text-base font-semibold tabular-nums">
+                      {millimesToTnd(remainingUnallocatedMillimes)} TND
+                    </div>
                   </div>
                 </div>
               </div>
@@ -853,6 +1027,100 @@ export function PaymentWorkspacePage() {
               )}
             </CardContent>
           </Card>
+
+          {/* Bounced Pieces Regularization Section (data-driven: shown iff customer has reliquat_impaye_tnd > 0) */}
+          {clientId && openBouncedPayments.length > 0 && (
+            <Card className="border-rose-500/40">
+              <CardHeader className="pb-3">
+                <CardTitle className="text-base text-rose-600 dark:text-rose-400">
+                  {t("payments:workspace.bouncedSection")}
+                </CardTitle>
+                <p className="text-xs text-muted-foreground">
+                  {t("payments:workspace.bouncedRsLockedNotice")}
+                </p>
+              </CardHeader>
+              <CardContent>
+                <div className="overflow-x-auto rounded-md border border-border">
+                  <table className="w-full text-sm">
+                    <thead className="border-b border-border bg-muted/40 text-xs text-muted-foreground">
+                      <tr>
+                        <th className="w-10 px-3 py-2" />
+                        <th className="px-3 py-2 text-start">
+                          {t("payments:workspace.referencePiece")}
+                        </th>
+                        <th className="px-3 py-2 text-start">
+                          {t("payments:workspace.banqueEmettrice")}
+                        </th>
+                        <th className="px-3 py-2 text-end">
+                          {t("payments:workspace.invoiceCols.reliquat")}
+                        </th>
+                        <th className="px-3 py-2 text-end">
+                          {t("payments:workspace.invoiceCols.allocate")}
+                        </th>
+                      </tr>
+                    </thead>
+                    <tbody className="divide-y divide-border">
+                      {openBouncedPayments.map((bp) => {
+                        const val = regularizationsMap[bp.id] ?? "";
+                        const checked = parseTndToMillimes(val) > 0n;
+                        return (
+                          <tr key={bp.id} className={checked ? "bg-rose-500/5" : ""}>
+                            <td className="px-3 py-2">
+                              <Checkbox
+                                checked={checked}
+                                onCheckedChange={(c) => {
+                                  const next = { ...regularizationsMap };
+                                  if (!c) {
+                                    delete next[bp.id];
+                                  } else {
+                                    next[bp.id] = bp.reliquat_impaye_tnd;
+                                  }
+                                  setRegularizationsMap(next);
+                                  applyCascade({ regularizationsMap: next });
+                                }}
+                              />
+                            </td>
+                            <td className="px-3 py-2 font-mono text-xs font-medium">
+                              <span dir="ltr" className="tabular-nums">
+                                {bp.reference_piece || bp.numero_reglement}
+                              </span>
+                              {bp.motif_rejet && (
+                                <div className="text-[11px] font-sans text-muted-foreground">
+                                  {bp.motif_rejet}
+                                </div>
+                              )}
+                            </td>
+                            <td className="px-3 py-2 text-xs">{bp.banque_emettrice ?? "—"}</td>
+                            <td className="px-3 py-2 text-end font-mono font-semibold text-rose-600 dark:text-rose-400">
+                              <span dir="ltr" className="tabular-nums">
+                                {bp.reliquat_impaye_tnd}
+                              </span>
+                            </td>
+                            <td className="px-3 py-2 text-end">
+                              <Input
+                                dir="ltr"
+                                className="ms-auto h-8 w-36 text-end tabular-nums"
+                                placeholder="0.000"
+                                value={val}
+                                onChange={(e) => {
+                                  const next = {
+                                    ...regularizationsMap,
+                                    [bp.id]: e.target.value
+                                  };
+                                  setRegularizationsMap(next);
+                                  applyCascade({ regularizationsMap: next });
+                                }}
+                              />
+                            </td>
+                          </tr>
+                        );
+                      })}
+                    </tbody>
+                  </table>
+                </div>
+              </CardContent>
+            </Card>
+          )}
 
           {/* Open Invoices Allocation Grid */}
           <Card>
@@ -873,7 +1141,11 @@ export function PaymentWorkspacePage() {
                   type="button"
                   size="sm"
                   variant="ghost"
-                  onClick={() => setAllocationsMap({})}
+                  onClick={() => {
+                    setAllocationsMap({});
+                    setIsRsManual(false);
+                    applyCascade({ allocationsMap: {}, manualRsOverride: null });
+                  }}
                 >
                   {t("payments:actions.clearAllocations")}
                 </Button>
@@ -931,6 +1203,15 @@ export function PaymentWorkspacePage() {
                               <span dir="ltr" className="tabular-nums">
                                 {inv.reference_facture}
                               </span>
+                              {inv.has_retained_withholding_tax && (
+                                <Badge
+                                  variant="outline"
+                                  title={t("payments:workspace.retainedRsInvoiceHint")}
+                                  className="ms-2 border-amber-500/50 text-[10px] text-amber-700 dark:text-amber-300"
+                                >
+                                  {t("payments:workspace.retainedRsInvoiceBadge")}
+                                </Badge>
+                              )}
                             </td>
                             <td className="px-3 py-2">
                               <span dir="ltr" className="tabular-nums">
@@ -958,12 +1239,15 @@ export function PaymentWorkspacePage() {
                                 className="ms-auto h-8 w-36 text-end tabular-nums"
                                 placeholder="0.000"
                                 value={val}
-                                onChange={(e) =>
-                                  setAllocationsMap((prev) => ({
-                                    ...prev,
+                                onChange={(e) => {
+                                  const next = {
+                                    ...allocationsMap,
                                     [inv.id]: e.target.value
-                                  }))
-                                }
+                                  };
+                                  setAllocationsMap(next);
+                                  setIsRsManual(false);
+                                  applyCascade({ allocationsMap: next, manualRsOverride: null });
+                                }}
                               />
                             </td>
                           </tr>

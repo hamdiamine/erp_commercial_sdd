@@ -46,6 +46,13 @@ const VALUE_TYPES: readonly GeneralParameterValueType[] = [
   "BOOLEAN"
 ];
 
+const ENUM_PARAMETER_OPTIONS: Record<string, readonly string[]> = {
+  POLITIQUE_TRAITEMENT_IMPAYE: ["SUIVI_PIECE", "REOUVERTURE_FACTURE"],
+  ENCOURS_LIBERATION_CHEQUE_TRAITE: ["A_LA_RECEPTION", "A_L_ENCAISSEMENT"],
+  PLAFOND_PAIEMENT_ESPECES_MODE: ["ALERTE", "BLOCAGE"],
+  RS_ASSIETTE_DEFAUT: ["TTC", "HT"]
+};
+
 function isNumericType(type: GeneralParameterValueType): boolean {
   return type === "INTEGER" || type === "DECIMAL_MILLIMES" || type === "PERCENT";
 }
@@ -328,6 +335,29 @@ export function ParametersPage() {
                     checked={stringValue === "true"}
                     onCheckedChange={(checked) => setStringValue(checked ? "true" : "false")}
                   />
+                </div>
+              ) : ENUM_PARAMETER_OPTIONS[editingParam.code] ? (
+                <div className="space-y-2">
+                  <Label htmlFor="param-enum-value" required>
+                    {t("referentials:parameters.fields.stringValue")}
+                  </Label>
+                  <select
+                    id="param-enum-value"
+                    value={stringValue}
+                    onChange={(e) => setStringValue(e.target.value)}
+                    aria-required="true"
+                    required
+                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                  >
+                    {ENUM_PARAMETER_OPTIONS[editingParam.code]!.map((opt) => (
+                      <option key={opt} value={opt}>
+                        {t(`referentials:parameters.enumOptions.${editingParam.code}.${opt}`)}
+                      </option>
+                    ))}
+                  </select>
+                  <p className="rounded-md border border-border bg-muted/50 px-3 py-2 text-xs text-muted-foreground">
+                    {t(`referentials:parameters.enumOptions.${editingParam.code}.help`)}
+                  </p>
                 </div>
               ) : (
                 <div className="space-y-1.5">

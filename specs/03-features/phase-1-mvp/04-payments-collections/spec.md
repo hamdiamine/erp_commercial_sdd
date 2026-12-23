@@ -22,8 +22,8 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 | # | Module (`apps/commercial-service/src/modules/`) | Tables `commercial_db` | Responsabilité principale |
 | :-: | :--- | :--- | :--- |
 | 1 | `treasury-accounts` | `ref_compte_tresorerie`, `tres_mouvement_compte` | Gestion des comptes `CAISSE` et `BANQUE`, journal immuable des mouvements, consultation des soldes |
-| 2 | `payments` | `com_reglement`, `com_reglement_lettrage`, `com_retenue_source`, `com_sequence_document` | Enregistrement des règlements, RS & certificats, lettrage/délettrage `N:M`, avances, encaissement/impayé, reçu PDF |
-| 3 | `treasury-remittances` | `tres_bordereau_remise`, `tres_bordereau_ligne`, `com_sequence_document` | Vue portefeuille chèques/traites, création et soumission des bordereaux de remise en banque, PDF bordereau |
+| 2 | `payments` | `com_reglement`, `com_reglement_lettrage`, `com_reglement_regularisation`, `com_retenue_source`, `com_sequence_document` | Enregistrement des règlements, RS & certificats, lettrage/délettrage `N:M`, avances, encaissement/impayé, régularisation d'impayés, reçu PDF |
+| 3 | `treasury-remittances` | `tres_bordereau_remise`, `tres_bordereau_remise_ligne`, `com_sequence_document` | Vue portefeuille chèques/traites & KPIs, création/validation/retour brouillon/clôture des bordereaux de remise en banque, encaissement groupé, PDF guichet |
 | 4 | `treasury-sessions` | `tres_session_caisse`, `tres_mouvement_compte` | Ouverture/clôture Z des sessions de caisse optionnelles, appoint/retrait, calcul des écarts, Rapport Z PDF |
 
 ---
@@ -50,15 +50,22 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 - **Garde-fou `cancel-validation` (`03-sales-flow`) :**
   - Une facture ayant `montant_regle_tnd > 0.000` (ou au moins une ligne de lettrage `ACTIF`) ne peut plus subir `POST /api/sales/invoices/:id/cancel-validation` (`409 Conflict`, `ERR-FAC-IMMUTABLE-USE-CREDIT-NOTE`).
 
-### 2.2 Encours Client (`ref_client.encours_consomme_tnd`)
-L'encours consommé du client est mis à jour atomiquement sous verrou `SELECT ... FOR UPDATE` sur la ligne `ref_client` :
-- **Espèces (`ESPECES`) & Virement (`VIREMENT`) :** le règlement passe directement à `ENCAISSE` à la validation ; `ref_client.encours_consomme_tnd` est décrémenté immédiatement de `montant_total_tnd` (plancher `0.000`), et le montant effectivement libéré est mémorisé dans `com_reglement.encours_libere_tnd`.
-- **Chèque (`CHEQUE`) & Traite (`EFFET_TRAITE`) :** régi par le paramètre général `ENCOURS_LIBERATION_CHEQUE_TRAITE` du tenant :
-  - **`A_LA_RECEPTION` :** `ref_client.encours_consomme_tnd` est décrémenté dès la création en `EN_PORTEFEUILLE` (`encours_libere_tnd = montant_total_tnd`). En cas de rejet **`IMPAYE`** ou d'annulation **`ANNULE`**, `ref_client.encours_consomme_tnd` est **ré-incrémenté atomiquement** de `encours_libere_tnd` et `encours_libere_tnd` est remis à `0.000`.
-  - **`A_L_ENCAISSEMENT` (défaut conservateur) :** `ref_client.encours_consomme_tnd` reste inchangé tant que la pièce est `EN_PORTEFEUILLE` ou `REMIS_EN_BANQUE` (`encours_libere_tnd = 0.000`). Il est décrémenté uniquement lors du passage à **`ENCAISSE`** (`POST /api/payments/:id/clear`). En cas d'**`IMPAYE`**, la facture est ré-ouverte et l'encours n'a jamais été libéré prématurément (aucun risque de sous-estimation du risque client).
+### 2.2 Encours Client (`ref_client.encours_consomme_tnd`) & Invariant de Créance Ouverte
+- **Invariant unique de créance ouverte client (anti-double comptage)** — applicable de manière identique au calcul d'encours, au relevé client, à la Balance Âgée (`06`) et au Recouvrement (`05`) :
+  $$\text{Créance ouverte client} = \sum \text{com\_facture.reliquat\_tnd} + \sum \text{com\_reglement.reliquat\_impaye\_tnd}$$
+  - En mode `SUIVI_PIECE`, les factures d'origine restent soldées (`reliquat_tnd = 0.000`) tandis que la pièce rejetée porte sa propre créance ouverte (`reliquat_impaye_tnd = montant_encaisse_tnd`).
+  - En mode `REOUVERTURE_FACTURE`, les factures sont ré-ouvertes (`reliquat_tnd > 0`) et la pièce rejetée porte strictement `reliquat_impaye_tnd = 0.000`.
+- L'encours consommé du client (`ref_client.encours_consomme_tnd`) est mis à jour atomiquement sous verrou `SELECT ... FOR UPDATE` sur la ligne `ref_client` :
+  - **Espèces (`ESPECES`) & Virement (`VIREMENT`) :** le règlement passe directement à `ENCAISSE` à la validation ; `ref_client.encours_consomme_tnd` est décrémenté immédiatement de `montant_total_tnd` (plancher `0.000`), et le montant effectivement libéré est mémorisé dans `com_reglement.encours_libere_tnd`.
+  - **Chèque (`CHEQUE`) & Traite (`EFFET_TRAITE`) :** régi par le paramètre général `ENCOURS_LIBERATION_CHEQUE_TRAITE` du tenant :
+    - **`A_LA_RECEPTION` :** `ref_client.encours_consomme_tnd` est décrémenté dès la création en `EN_PORTEFEUILLE` (`encours_libere_tnd = montant_total_tnd`). En cas de rejet **`IMPAYE`** ou d'annulation **`ANNULE`**, `ref_client.encours_consomme_tnd` est **ré-incrémenté atomiquement** de `encours_libere_tnd` (ou de la part nette si RS `RECU` conservée en `REOUVERTURE_FACTURE`, ou de `montant_encaisse_tnd` en `SUIVI_PIECE`) et `encours_libere_tnd` est ajusté en conséquence.
+    - **`A_L_ENCAISSEMENT` (défaut conservateur) :** `ref_client.encours_consomme_tnd` reste inchangé tant que la pièce est `EN_PORTEFEUILLE` ou `REMIS_EN_BANQUE` (`encours_libere_tnd = 0.000`). Il est décrémenté uniquement lors du passage à **`ENCAISSE`** (`POST /api/payments/:id/clear` ou `clear-batch`). En cas d'**`IMPAYE`**, l'encours n'ayant jamais été libéré prématurément, il n'est pas ré-incrémenté (aucun risque de sous-estimation du risque client).
+  - **Représentation après impayé (`SUIVI_PIECE`) & Régularisation :**
+    - Si une pièce `IMPAYE` (`SUIVI_PIECE`) est représentée en banque puis passe à **`ENCAISSE`**, `reliquat_impaye_tnd` est remis à `0.000` et `ref_client.encours_consomme_tnd` est décrémenté de `montant_encaisse_tnd` (plancher `0.000`).
+    - Lorsqu'un règlement de régularisation est imputé sur une pièce `IMPAYE` (`com_reglement_regularisation`), la libération de `ref_client.encours_consomme_tnd` suit le mode du règlement de régularisation (immédiate si `ESPECES`/`VIREMENT`, ou selon `ENCOURS_LIBERATION_CHEQUE_TRAITE` si nouveau `CHEQUE`/`EFFET_TRAITE`) afin d'éviter toute double libération.
 
 ### 2.3 Paramètres Généraux Seedables (`ref_parametre_general`)
-Aucun seuil légal ni taux fiscal n'est codé en dur. Les 5 clés suivantes sont seedées de manière **idempotente** (`upsert` sur `(tenant_id, code)`) pour chaque tenant :
+Aucun seuil légal ni taux fiscal n'est codé en dur. Les 6 clés suivantes sont seedées de manière **idempotente** (`upsert` sur `(tenant_id, code)`) pour chaque tenant :
 
 | Code (`ref_parametre_general`) | Type (`GeneralParameterValueType`) | Valeur défaut | Rôle métier |
 | :--- | :---: | :---: | :--- |
@@ -67,6 +74,7 @@ Aucun seuil légal ni taux fiscal n'est codé en dur. Les 5 clés suivantes sont
 | `RS_TAUX_DEFAUT_PCT` | `PERCENT` | `1.00` | Taux de Retenue à la Source de repli lorsque `ref_modalite_paiement.taux_rs_defaut` vaut `0.00` ou n'est pas défini. |
 | `RS_ASSIETTE_DEFAUT` | `STRING` | `TTC` | Assiette par défaut de calcul de la RS : `TTC` (pratique légale tunisienne standard) ou `HT`. |
 | `ENCOURS_LIBERATION_CHEQUE_TRAITE` | `STRING` | `A_L_ENCAISSEMENT` | Politique de libération de `ref_client.encours_consomme_tnd` pour chèques/traites : `A_LA_RECEPTION` ou `A_L_ENCAISSEMENT`. |
+| `POLITIQUE_TRAITEMENT_IMPAYE` | `STRING` | `SUIVI_PIECE` | Politique de traitement d'un rejet bancaire (`POST /bounce`) : `SUIVI_PIECE` (défaut recommandé PME TN — factures d'origine intactes, suivi de la créance sur la pièce rejetée via `reliquat_impaye_tnd`) ou `REOUVERTURE_FACTURE` (contre-passation du lettrage et réouverture des factures/échéanciers). Non rétroactif sur les pièces déjà rejetées. |
 
 ### 2.4 Isolation Multi-Tenant, Exercice Fiscal & Précision Millimes
 - **Multi-Tenant :** chaque nouvelle table porte `tenant_id` (`UUID NOT NULL`) en tête de tous les index et contraintes d'unicité. `tenant_id`, `user_id` et `correlation_id` proviennent exclusivement des headers internes `x-tenant-id`, `x-user-id`, `x-correlation-id` injectés par `apps/api-gateway`. Toute référence cross-tenant retourne `404 Not Found`.
@@ -87,14 +95,16 @@ Aucun seuil légal ni taux fiscal n'est codé en dur. Les 5 clés suivantes sont
 | Enum Prisma | Valeurs |
 | :--- | :--- |
 | `TreasuryAccountType` | `CAISSE`, `BANQUE` |
-| `TreasuryMovementType` | `ENCAISSEMENT`, `REMISE_BANQUE`, `REJET_IMPAYE`, `APPOINT_ENTREE`, `RETRAIT_TRANSFERT`, `ECART_CAISSE` |
+| `TreasuryMovementType` | `ENCAISSEMENT`, `REMISE_BANQUE`, `FRAIS_BANCAIRES`, `REJET_IMPAYE`, `APPOINT_ENTREE`, `RETRAIT_TRANSFERT`, `ECART_CAISSE` |
 | `TreasuryMovementDirection` | `ENTREE`, `SORTIE` |
-| `PaymentStatus` | `BROUILLON`, `EN_PORTEFEUILLE`, `REMIS_EN_BANQUE`, `ENCAISSE`, `IMPAYE`, `ANNULE` |
+| `PaymentStatus` | `BROUILLON`, `EN_PORTEFEUILLE`, `REMIS_EN_BANQUE`, `ENCAISSE`, `IMPAYE`, `REGULARISE`, `ANNULE` |
 | `AllocationStatus` | `ACTIF`, `ANNULE` |
 | `WithholdingTaxBase` | `TTC`, `HT` |
-| `WithholdingCertStatus` | `EN_ATTENTE`, `RECU` |
+| `WithholdingCertStatus` | `EN_ATTENTE`, `RECU`, `ANNULE` |
+| `UnpaidHandlingPolicy` | `SUIVI_PIECE`, `REOUVERTURE_FACTURE` |
 | `RemittanceType` | `CHEQUE`, `EFFET_ENCAISSEMENT`, `EFFET_ESCOMPTE` |
 | `RemittanceStatus` | `BROUILLON`, `REMIS`, `CLOTURE` |
+| `RemittanceLineStatus` | `EN_ATTENTE`, `ENCAISSE`, `IMPAYE` |
 | `CashSessionStatus` | `OUVERTE`, `CLOTUREE` |
 
 *(Réutilisation directe de `PaymentMethod` existant : `ESPECES`, `CHEQUE`, `EFFET_TRAITE`, `VIREMENT` et `ActiveStatus` : `ACTIF`, `INACTIF`.)*
@@ -129,7 +139,7 @@ Aucun seuil légal ni taux fiscal n'est codé en dur. Les 5 clés suivantes sont
 | `session_caisse_id` | `UUID?` | FK optionnelle → `tres_session_caisse(id)` (`ON DELETE RESTRICT`) |
 | `reglement_id` | `UUID?` | FK optionnelle → `com_reglement(id)` (`ON DELETE RESTRICT`) |
 | `bordereau_id` | `UUID?` | FK optionnelle → `tres_bordereau_remise(id)` (`ON DELETE RESTRICT`) |
-| `type_mouvement` | `TreasuryMovementType` | `NOT NULL` (`ENCAISSEMENT`, `REMISE_BANQUE`, `REJET_IMPAYE`, `APPOINT_ENTREE`, `RETRAIT_TRANSFERT`, `ECART_CAISSE`) |
+| `type_mouvement` | `TreasuryMovementType` | `NOT NULL` (`ENCAISSEMENT`, `REMISE_BANQUE`, `FRAIS_BANCAIRES`, `REJET_IMPAYE`, `APPOINT_ENTREE`, `RETRAIT_TRANSFERT`, `ECART_CAISSE`) |
 | `sens` | `TreasuryMovementDirection` | `NOT NULL` (`ENTREE` \| `SORTIE`) |
 | `montant_tnd` | `DECIMAL(15,3)` | `NOT NULL`, `> 0.000` (valeur absolue en millimes) |
 | `solde_avant_tnd` | `DECIMAL(15,3)` | `NOT NULL` |
@@ -156,20 +166,23 @@ Aucun seuil légal ni taux fiscal n'est codé en dur. Les 5 clés suivantes sont
 | `montant_encaisse_tnd` | `DECIMAL(15,3)` | `NOT NULL`, `> 0.000` (montant réel perçu) |
 | `montant_rs_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000`, `>= 0.000` |
 | `montant_total_tnd` | `DECIMAL(15,3)` | `NOT NULL`, invariant `montant_total_tnd = montant_encaisse_tnd + montant_rs_tnd` |
-| `montant_lettre_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000`, `<= montant_total_tnd` |
+| `montant_lettre_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000`, `<= montant_total_tnd` (somme des imputations `ACTIF` dans `com_reglement_lettrage` + `com_reglement_regularisation`) |
 | `solde_non_lettre_tnd` | `DECIMAL(15,3)` | `NOT NULL`, invariant `solde_non_lettre_tnd = montant_total_tnd - montant_lettre_tnd` (`>= 0.000`) |
 | `reference_piece` | `VARCHAR(80)?` | **Obligatoire** si `mode_reglement !== 'ESPECES'` (N° chèque, N° traite, réf. virement) |
 | `banque_emettrice` | `VARCHAR(120)?` | **Obligatoire** si `mode_reglement IN ('CHEQUE', 'EFFET_TRAITE')` |
 | `tireur` | `VARCHAR(150)?` | Optionnel (pré-rempli par `client.raison_sociale` pour chèque/traite) |
 | `date_echeance_piece` | `DATE?` | **Obligatoire** si `mode_reglement === 'EFFET_TRAITE'`, optionnelle si `CHEQUE` |
-| `statut` | `PaymentStatus` | `NOT NULL` (`ENCAISSE` à la création si Espèces/Virement, `EN_PORTEFEUILLE` si Chèque/Traite) |
+| `statut` | `PaymentStatus` | `NOT NULL` (`ENCAISSE` à la création si Espèces/Virement, `EN_PORTEFEUILLE` si Chèque/Traite ; `REMIS_EN_BANQUE`, `IMPAYE`, `REGULARISE`, `ANNULE`) |
 | `alerte_plafond_especes` | `BOOLEAN` | `NOT NULL`, défaut `false` |
 | `encours_libere_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` — trace exacte du montant déjà déduit de `ref_client.encours_consomme_tnd` |
-| `date_encaissement` | `DATE?` | Date d'encaissement effectif (`date_reglement` pour Espèces/Virement, date de sort bancaire pour Chèque/Traite) |
+| `date_encaissement` | `DATE?` | Date d'encaissement effectif (`date_reglement` pour Espèces/Virement, date de valeur bancaire pour Chèque/Traite) |
+| `politique_impaye_appliquee` | `UnpaidHandlingPolicy?` | **Figée (*snapshot*) au moment du 1ᵉʳ rejet (`POST /bounce`)** : `SUIVI_PIECE` ou `REOUVERTURE_FACTURE`. Jamais modifiée rétroactivement lors d'un changement du paramètre tenant. |
+| `reliquat_impaye_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000`, `>= 0.000` — créance ouverte portée par la pièce en mode `SUIVI_PIECE` (`0.000` hors impayé ou en mode `REOUVERTURE_FACTURE`) |
 | `motif_rejet_id` | `UUID?` | FK → `ref_motif_action(id)` (`categorie_usage = MOTIF_REJET`) renseigné si `IMPAYE` |
 | `motif_rejet` | `TEXT?` | Motif textuel du rejet bancaire ou d'annulation |
-| `date_rejet` | `DATE?` | Date de déclaration d'impayé |
-| `frais_rejet_tnd` | `DECIMAL(15,3)?` | Frais bancaires d'impayé optionnels (`>= 0.000`) |
+| `date_rejet` | `DATE?` | Date du dernier rejet bancaire |
+| `frais_rejet_tnd` | `DECIMAL(15,3)` | `NOT NULL` (ou nullable migré avec défaut `0.000`), `>= 0.000` — frais bancaires cumulés/du dernier rejet |
+| `nb_rejets` | `INT` | `NOT NULL`, défaut `0` — compteur incrémenté à chaque rejet bancaire (trace les représentations suivies d'un 2ᵉ rejet) |
 | `notes` | `TEXT?` | Observations internes |
 | `montant_lettres_fr` / `montant_lettres_ar` | `TEXT?` | Montant encaissé en toutes lettres FR/AR (`@repo/fiscal-tn`) figé pour le reçu PDF |
 | Audit | Colonnes standard | `created_at`, `created_by`, `updated_at`, `updated_by`, `version_lock` |
@@ -200,38 +213,59 @@ Aucun seuil légal ni taux fiscal n'est codé en dur. Les 5 clés suivantes sont
 | `montant_rs_tnd` | `DECIMAL(15,3)` | `NOT NULL`, `> 0.000` — égal à `com_reglement.montant_rs_tnd` |
 | `numero_certificat_rs` | `VARCHAR(80)?` | Obligatoire lorsque `statut_certificat === 'RECU'` |
 | `date_certificat_rs` | `DATE?` | Obligatoire lorsque `statut_certificat === 'RECU'` |
-| `statut_certificat` | `WithholdingCertStatus` | `NOT NULL`, défaut `EN_ATTENTE` (`EN_ATTENTE` \| `RECU`) |
+| `statut_certificat` | `WithholdingCertStatus` | `NOT NULL`, défaut `EN_ATTENTE` (`EN_ATTENTE` \| `RECU` \| `ANNULE`) |
+| `cancelled_at` / `cancelled_by` / `motif_annulation` | `TIMESTAMPTZ?` / `UUID?` / `TEXT?` | Renseignés en cas d'annulation automatique (rejet `REOUVERTURE_FACTURE` si `EN_ATTENTE`) ou manuelle (`withholding_tax:cancel` en `SUIVI_PIECE`) |
 | Audit | Colonnes standard | `created_at`, `created_by`, `updated_at`, `updated_by`, `version_lock` |
 
-### 3.4 Bloc C — `BankRemittance` (`tres_bordereau_remise`) & `BankRemittanceLine` (`tres_bordereau_ligne`)
+### 3.4 Bloc C — `BankRemittance` (`tres_bordereau_remise`), `BankRemittanceLine` (`tres_bordereau_remise_ligne`) & `PaymentRegularization` (`com_reglement_regularisation`)
 
 #### `BankRemittance` (`tres_bordereau_remise`)
 | Champ | Type SQL / Prisma | Contraintes & Règles |
 | :--- | :--- | :--- |
 | `id` | `UUID` | PK |
 | `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, statut)`, `(tenant_id, compte_banque_id)`, `(tenant_id, date_remise)` |
-| `numero_bordereau` | `VARCHAR(30)` | `NOT NULL`, `UNIQUE (tenant_id, numero_bordereau)` — format séquentiel annuel `BOR-AAAA-NNNNN` |
+| `numero_bordereau` | `VARCHAR(30)` | `NOT NULL`, `UNIQUE (tenant_id, numero_bordereau)` — format séquentiel annuel `BOR-AAAA-NNNNN` (séquence `SalesDocumentType.REMITTANCE`) |
 | `exercice_comptable` | `INT` | `NOT NULL` |
 | `compte_banque_id` | `UUID` | `NOT NULL`, FK → `ref_compte_tresorerie(id)` (`ON DELETE RESTRICT`, doit être `type_compte = BANQUE` et `ACTIF`) |
-| `type_bordereau` | `RemittanceType` | `NOT NULL` (`CHEQUE`, `EFFET_ENCAISSEMENT`, `EFFET_ESCOMPTE`) |
+| `type_bordereau` | `RemittanceType` | `NOT NULL` (`CHEQUE`, `EFFET_ENCAISSEMENT`, `EFFET_ESCOMPTE` — `EFFET_ESCOMPTE` autorisé uniquement pour `EFFET_TRAITE`) |
 | `date_remise` | `DATE` | `NOT NULL` |
 | `statut` | `RemittanceStatus` | `NOT NULL`, défaut `BROUILLON` (`BROUILLON`, `REMIS`, `CLOTURE`) |
 | `nb_pieces` | `INT` | `NOT NULL`, défaut `0` |
 | `montant_total_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` (somme des `montant_encaisse_tnd` des pièces du bordereau) |
+| `montant_lettres_fr` / `montant_lettres_ar` | `TEXT?` | Montant total du bordereau en toutes lettres FR/AR (`@repo/fiscal-tn`) figé à la validation pour le PDF guichet |
 | `notes` | `TEXT?` | Observations bancaires |
 | `submitted_at` / `submitted_by` | `TIMESTAMPTZ?` / `UUID?` | Horodatage de remise effective en banque |
-| `closed_at` | `TIMESTAMPTZ?` | Horodatage de clôture automatique |
+| `closed_at` | `TIMESTAMPTZ?` | Horodatage de clôture automatique (100 % des lignes au sort final `ENCAISSE` ou `IMPAYE`) |
 | Audit | Colonnes standard | `created_at`, `created_by`, `updated_at`, `updated_by`, `version_lock` |
 
-#### `BankRemittanceLine` (`tres_bordereau_ligne`)
+#### `BankRemittanceLine` (`tres_bordereau_remise_ligne`) — Historique Multi-Bordereaux (Représentation)
 | Champ | Type SQL / Prisma | Contraintes & Règles |
 | :--- | :--- | :--- |
 | `id` | `UUID` | PK |
-| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, bordereau_id)`, `(tenant_id, reglement_id)` |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, bordereau_id)`, `(tenant_id, reglement_id)`, `(tenant_id, reglement_id, statut_ligne)` |
 | `bordereau_id` | `UUID` | `NOT NULL`, FK → `tres_bordereau_remise(id)` (`ON DELETE CASCADE`) |
 | `reglement_id` | `UUID` | `NOT NULL`, FK → `com_reglement(id)` (`ON DELETE RESTRICT`) |
 | `montant_tnd` | `DECIMAL(15,3)` | `NOT NULL` (copie de `reglement.montant_encaisse_tnd`) |
-| Contraintes | `UNIQUE (tenant_id, bordereau_id, reglement_id)` | Un règlement ne peut appartenir qu'à un seul bordereau non annulé à la fois |
+| `est_representation` | `BOOLEAN` | `NOT NULL`, défaut `false` — `true` si la pièce était au statut `IMPAYE` (`SUIVI_PIECE`) lors de son ajout au bordereau |
+| `statut_ligne` | `RemittanceLineStatus` | `NOT NULL`, défaut `EN_ATTENTE` (`EN_ATTENTE`, `ENCAISSE`, `IMPAYE`) — fige le sort bancaire **propre à ce bordereau** afin qu'une représentation ultérieure sur un 2ᵉ bordereau n'écrase jamais l'historique du 1ᵉʳ bordereau |
+| `date_sort` | `DATE?` | Date de valeur (`date_encaissement`) ou de rejet (`date_rejet`) sur ce bordereau |
+| `frais_bancaires_tnd` | `DECIMAL(15,3)` | `NOT NULL`, défaut `0.000` (commissions/agios ou frais de rejet rattachés à cette remise) |
+| `created_at` | `TIMESTAMPTZ` | `NOT NULL`, défaut `now()` |
+| Contraintes | `UNIQUE (tenant_id, bordereau_id, reglement_id)` | Une pièce ne peut figurer qu'une fois dans un même bordereau, et ne peut avoir qu'**une seule ligne active `statut_ligne = EN_ATTENTE`** à travers tous les bordereaux du tenant (vérifié sous verrou + index partiel PostgreSQL `WHERE statut_ligne = 'EN_ATTENTE'`) |
+
+#### `PaymentRegularization` (`com_reglement_regularisation`) — Régularisation des Impayés (Mode `SUIVI_PIECE`)
+| Champ | Type SQL / Prisma | Contraintes & Règles |
+| :--- | :--- | :--- |
+| `id` | `UUID` | PK |
+| `tenant_id` | `UUID` | `NOT NULL`, indexé `(tenant_id, reglement_regularisation_id)`, `(tenant_id, reglement_impaye_id)`, `(tenant_id, statut)` |
+| `reglement_regularisation_id` | `UUID` | `NOT NULL`, FK → `com_reglement(id)` (`ON DELETE RESTRICT`) — nouveau règlement (espèces, virement ou nouveau chèque/traite) |
+| `reglement_impaye_id` | `UUID` | `NOT NULL`, FK → `com_reglement(id)` (`ON DELETE RESTRICT`) — pièce impayée (`politique_impaye_appliquee = SUIVI_PIECE`) |
+| `montant_impute_tnd` | `DECIMAL(15,3)` | `NOT NULL`, `> 0.000` |
+| `date_imputation` | `TIMESTAMPTZ` | `NOT NULL`, défaut `now()` |
+| `statut` | `AllocationStatus` | `NOT NULL`, défaut `ACTIF` (`ACTIF` \| `ANNULE`) |
+| `cancelled_at` / `cancelled_by` / `motif_annulation` | `TIMESTAMPTZ?` / `UUID?` / `TEXT?` | Traçabilité en cas d'annulation du règlement de régularisation |
+| `created_at` / `created_by` | `TIMESTAMPTZ` / `UUID` | Traçabilité |
+| Contraintes | `CHECK (reglement_regularisation_id <> reglement_impaye_id)` | Même `tenant_id` et même `client_id` obligatoires entre les deux règlements |
 
 ### 3.5 Bloc D — `CashSession` (`tres_session_caisse`)
 | Champ | Type SQL / Prisma | Contraintes & Règles |
@@ -312,36 +346,107 @@ Aucun seuil légal ni taux fiscal n'est codé en dur. Les 5 clés suivantes sont
 6. **Reçu de règlement PDF (`GET /api/payments/:id/receipt-pdf`) :**
    - Document bilingue FR/AR (`?lang=fr|ar`) incluant : en-tête société (MF, RNE, adresse), coordonnées client, `numero_reglement` (`dir="ltr"`), date, mode de règlement + références pièce (N°, banque, échéance), tableau des montants (`Montant encaissé`, `Retenue à la Source` si > 0, `Total imputé`), détail des factures lettrées (N° facture, montant imputé, reliquat restant) + solde d'avance éventuel, et **montant encaissé en toutes lettres** (`@repo/fiscal-tn`).
 
-### 4.3 Bloc C — Portefeuille, Bordereaux de Remise & Gestion des Impayés
-1. **Création & Édition d'un Bordereau (`POST /api/treasury/remittances`, `PATCH /api/treasury/remittances/:id`) :**
-   - `compte_banque_id` doit être `type_compte === 'BANQUE'` et `statut === 'ACTIF'`.
-   - Chaque `reglement_id` inclus doit : appartenir au tenant, être au statut **`EN_PORTEFEUILLE`**, ne pas déjà appartenir à un autre bordereau (`BROUILLON` ou `REMIS`), et correspondre au `type_bordereau` (`CHEQUE` → `mode_reglement = CHEQUE` ; `EFFET_ENCAISSEMENT`/`EFFET_ESCOMPTE` → `mode_reglement = EFFET_TRAITE`, sinon `400 Bad Request`, `ERR-REM-TYPE-MISMATCH`).
-   - En `BROUILLON`, les pièces restent `EN_PORTEFEUILLE` ; `nb_pieces` et `montant_total_tnd` sont recalculés automatiquement.
-2. **Validation / Soumission du Bordereau (`POST /api/treasury/remittances/:id/submit`) :**
+### 4.3 Bloc C — Portefeuille Chèques & Traites, Bordereaux de Remise, Encaissement & Impayés Paramétrables
+
+#### 1. Périmètre & Machine à États Complète d'une Pièce (`CHEQUE` / `EFFET_TRAITE`)
+Tous les règlements clients (`com_reglement`) dont `mode_reglement IN ('CHEQUE', 'EFFET_TRAITE')` (strictement isolés par `tenant_id`) suivent la machine à états normative ci-dessous :
+- `EN_PORTEFEUILLE` → `REMIS_EN_BANQUE` : à la validation (`POST /submit`) d'un bordereau de remise.
+- `REMIS_EN_BANQUE` → `ENCAISSE` : sort bancaire positif (`POST /payments/:id/clear` ou `POST /treasury/remittances/:id/clear-batch`).
+- `REMIS_EN_BANQUE` → `IMPAYE` : rejet bancaire (`POST /payments/:id/bounce`). *(Rejet direct depuis `EN_PORTEFEUILLE` également supporté si la pièce revient impayée hors bordereau.)*
+- `IMPAYE` → `REMIS_EN_BANQUE` : **représentation en banque** dans un nouveau bordereau, autorisée **uniquement** si `politique_impaye_appliquee === 'SUIVI_PIECE'` **ET** `reliquat_impaye_tnd === montant_encaisse_tnd` (aucune régularisation partielle effectuée ; sinon `409 Conflict`, `ERR-PAY-REPRESENTATION-NOT-ELIGIBLE`).
+- `IMPAYE` → `REGULARISE` : bascule automatique **uniquement en mode `SUIVI_PIECE`**, dès que `reliquat_impaye_tnd === 0.000` via un ou plusieurs règlements de régularisation (`com_reglement_regularisation`).
+- `EN_PORTEFEUILLE` → `ANNULE` : annulation/restitution avant remise en banque (`POST /payments/:id/cancel`, règles du Lot 1).
+- `REMIS_EN_BANQUE` → `EN_PORTEFEUILLE` (ou `IMPAYE` si `est_representation === true`) : uniquement via retour en brouillon du bordereau (`POST /treasury/remittances/:id/revert-to-draft`) tant qu'aucune pièce du bordereau n'a reçu de sort bancaire.
+
+#### 2. Vue Portefeuille & KPIs Temps Réel (`GET /api/treasury/remittances/portfolio`)
+- **KPIs calculés en millimes `TND` :**
+  - **En portefeuille** (`EN_PORTEFEUILLE` : compteur + total TND) avec sous-indicateur **Échus / à remettre aujourd'hui** (`date_echeance_piece <= today` ou chèques sans échéance future) ;
+  - **Remis en banque (en attente de sort)** (`REMIS_EN_BANQUE` : compteur + total TND) ;
+  - **Impayés (reliquat ouvert)** (`IMPAYE` avec `reliquat_impaye_tnd > 0` : compteur + `SUM(reliquat_impaye_tnd)`) ;
+  - **Encaissés sur la période** (`ENCAISSE` sur la période filtrée / mois courant : compteur + total TND).
+- **Filtres combinables :** onglet de statut (`EN_PORTEFEUILLE`, `REMIS_EN_BANQUE`, `IMPAYE`, `REGULARISE`, `ENCAISSE`, `TOUS`), nature (`CHEQUE` | `EFFET_TRAITE`), `client_id`, `banque_emettrice`, plage de dates d'échéance (`date_echeance_debut`, `date_echeance_fin`, `due_filter`), `search`.
+
+#### 3. Bordereaux de Remise en Banque (`tres_bordereau_remise`) & PDF Guichet
+1. **Création, Édition & Suppression (`POST`, `PATCH`, `DELETE /api/treasury/remittances`) :**
+   - `compte_banque_id` obligatoire : compte actif (`ACTIF`) de type `BANQUE` du même tenant (`ERR-PAY-ACCOUNT-TYPE-MISMATCH` sinon).
+   - **Homogénéité stricte :** un bordereau ne peut contenir que des **Chèques** (`type_bordereau = CHEQUE` → `mode_reglement = CHEQUE`) **OU** que des **Traites** (`type_bordereau IN ('EFFET_ENCAISSEMENT', 'EFFET_ESCOMPTE')` → `mode_reglement = EFFET_TRAITE`), jamais un mélange des deux (`400 Bad Request`, `ERR-REM-TYPE-MISMATCH`).
+   - **Escompte réservé aux traites :** `type_bordereau === 'EFFET_ESCOMPTE'` est strictement interdit pour des chèques (`400 Bad Request`, `ERR-REM-ESCOMPTE-TRAITE-ONLY`).
+   - **Éligibilité des pièces :** chaque `reglement_id` doit appartenir au tenant, respecter l'homogénéité de nature, ne pas avoir de ligne `EN_ATTENTE` dans un autre bordereau (`ERR-REM-PAYMENT-NOT-IN-PORTFOLIO`), et être :
+     - soit au statut **`EN_PORTEFEUILLE`** (`est_representation = false`),
+     - soit au statut **`IMPAYE`** éligible à la représentation (`politique_impaye_appliquee === 'SUIVI_PIECE'` et `reliquat_impaye_tnd === montant_encaisse_tnd` → `est_representation = true`, sinon `409 Conflict`, `ERR-PAY-REPRESENTATION-NOT-ELIGIBLE`).
+   - En `BROUILLON` : ajout/retrait libre des pièces, recalcul automatique de `nb_pieces` et `montant_total_tnd`, suppression autorisée (`DELETE /api/treasury/remittances/:id`).
+2. **Validation / Soumission (`POST /api/treasury/remittances/:id/submit`) :**
    - Transaction ACID sous verrou sur le bordereau et toutes ses pièces :
-     - Vérifie `statut === 'BROUILLON'`, `nb_pieces >= 1`, `date_remise` dans un exercice `OPEN`, et que toutes les pièces sont toujours `EN_PORTEFEUILLE`.
-     - Attribue le numéro séquentiel `BOR-AAAA-NNNNN` si non encore attribué.
+     - Vérifie `statut === 'BROUILLON'`, `nb_pieces >= 1` (`ERR-REM-EMPTY`), `date_remise` dans un exercice `OPEN` (`ERR-SALES-FISCAL-YEAR-CLOSED`), et re-vérifie l'éligibilité de chaque pièce.
+     - Attribue le numéro séquentiel continu par tenant **`BOR-AAAA-NNNNN`** (`SalesDocumentType.REMITTANCE`) si non encore attribué.
+     - Fige `date_remise`, `nb_pieces`, `montant_total_tnd`, `montant_lettres_fr`, `montant_lettres_ar` (`@repo/fiscal-tn`), `submitted_at`, `submitted_by`.
      - Bascule atomiquement **toutes les pièces** à **`REMIS_EN_BANQUE`** et renseigne `com_reglement.compte_tresorerie_id = bordereau.compte_banque_id`.
-     - Passe le bordereau à **`REMIS`** (`submitted_at`, `submitted_by`) et publie `commercial.remittance.submitted`.
-3. **Sort Bancaire — Marquer Encaissé (`POST /api/payments/:id/clear`) :**
-   - Autorisé sur une pièce `CHEQUE` / `EFFET_TRAITE` au statut `REMIS_EN_BANQUE` (requiert `payment:clear_bounce`).
-   - Transaction ACID :
-     1. Passe `com_reglement.statut = ENCAISSE`, `date_encaissement = payload.date_encaissement ?? today`.
-     2. Crédite `compte_banque.solde_courant_tnd += montant_encaisse_tnd` et insère `tres_mouvement_compte` (`REMISE_BANQUE`, `ENTREE`, `montant_encaisse_tnd`, `reglement_id`, `bordereau_id`).
-     3. Si `ENCOURS_LIBERATION_CHEQUE_TRAITE === 'A_L_ENCAISSEMENT'` (i.e. `encours_libere_tnd === 0.000`) : décrémente `ref_client.encours_consomme_tnd` de `montant_total_tnd` (plancher `0.000`) et fixe `encours_libere_tnd`.
-     4. Si toutes les pièces du bordereau parent sont désormais `ENCAISSE` ou `IMPAYE`, bascule automatiquement le bordereau à **`CLOTURE`** et publie `commercial.remittance.closed`.
-     5. Publie `commercial.payment.cleared`.
-4. **Sort Bancaire — Déclarer Impayé / Rejeté (`POST /api/payments/:id/bounce`) :**
-   - Autorisé sur une pièce `CHEQUE` / `EFFET_TRAITE` au statut `REMIS_EN_BANQUE` (ou `EN_PORTEFEUILLE` en rejet direct, requiert `payment:clear_bounce`).
-   - Exige `motif_rejet_id` (`ref_motif_action` de catégorie `MOTIF_REJET` du tenant) et/ou `motif_rejet` (`>= 5` car.). Accepte `date_rejet` et `frais_rejet_tnd` (`>= 0.000`).
-   - **En une seule transaction ACID :**
-     1. Passe `com_reglement.statut = IMPAYE`, enregistre `motif_rejet_id`, `motif_rejet`, `date_rejet`, `frais_rejet_tnd`.
-     2. Annule toutes les lignes `com_reglement_lettrage` (`statut = ACTIF` → `ANNULE`), remet `montant_lettre_tnd = 0.000`, `solde_non_lettre_tnd = 0.000`.
-     3. **Ré-ouvre automatiquement chaque facture impactée** (`com_facture`) : décrémente `montant_regle_tnd`, ré-incrémente `reliquat_tnd`, recalcule `statut_reglement` (`NON_REGLEE` ou `REGLEE_PARTIELLEMENT`), et ré-ouvre les tranches correspondantes de `com_echeancier_paiement` (`EN_ATTENTE` ou `REGLEE_PARTIELLEMENT`).
-     4. Si `encours_libere_tnd > 0.000` (politique `A_LA_RECEPTION`) : **ré-incrémente** `ref_client.encours_consomme_tnd += encours_libere_tnd` et remet `encours_libere_tnd = 0.000`.
-     5. Si `frais_rejet_tnd > 0.000` et `compte_tresorerie_id !== null` : débite `compte_banque.solde_courant_tnd -= frais_rejet_tnd` via `tres_mouvement_compte` (`REJET_IMPAYE`, `SORTIE`).
-     6. Vérifie si le bordereau parent doit passer à **`CLOTURE`**.
-     7. Publie **`commercial.payment.bounced`** (avec la liste des factures ré-ouvertes et leurs nouveaux reliquats, prêt pour le futur module Recouvrement).
+     - Passe le bordereau à **`REMIS`**, publie `commercial.remittance.submitted` et, pour chaque pièce avec `est_representation === true`, publie **`commercial.payment.represented`**.
+3. **Retour en Brouillon (`POST /api/treasury/remittances/:id/revert-to-draft`) :**
+   - Autorisé uniquement sur un bordereau au statut **`REMIS`** dont **0 ligne** n'a encore reçu de sort bancaire (`statut_ligne IN ('ENCAISSE', 'IMPAYE')` ; sinon `409 Conflict`, `ERR-REM-CANNOT-REVERT-HAS-OUTCOME`).
+   - Restitue chaque pièce à son statut d'origine (`IMPAYE` si `est_representation === true`, sinon `EN_PORTEFEUILLE`), remet le bordereau à `BROUILLON` (en conservant son `numero_bordereau` déjà attribué sans trou), et publie `commercial.remittance.reverted`.
+4. **Clôture automatique (`CLOTURE`) :**
+   - Après chaque sort bancaire (`clear`, `clear-batch`, `bounce`), lorsque **100 % des lignes** du bordereau ont `statut_ligne IN ('ENCAISSE', 'IMPAYE')`, le bordereau bascule automatiquement à **`CLOTURE`** (`closed_at = now()`) et publie `commercial.remittance.closed`.
+5. **Impression PDF Guichet Bancaire (`GET /api/treasury/remittances/:id/pdf?lang=fr|ar`) :**
+   - Disponible pour tout bordereau `REMIS` ou `CLOTURE` (et aperçu `BROUILLON` marqué *« BROUILLON / مسودة »*).
+   - Mentions obligatoires :
+     - **En-tête société :** raison sociale, Matricule Fiscal (MF), adresse ;
+     - **Compte bancaire destinataire :** nom de la banque, agence, **RIB** (`dir="ltr" tabular-nums`) ;
+     - **Identification remise :** N° de bordereau (`BOR-AAAA-NNNNN`), Date de remise, Nature (`Remise de Chèques` / `Remise d'Effets à l'Encaissement` / `Remise d'Effets à l'Escompte`) ;
+     - **Tableau des pièces :** N° pièce (`dir="ltr"`), Banque tirée, Tireur / Client, Date d'échéance, Montant TND (`dir="ltr" tabular-nums`), indicateur `(Représentation)` le cas échéant ;
+     - **Récapitulatif :** Nombre total de pièces, **Montant total en chiffres et en toutes lettres** (`amountToWordsTnd` de `@repo/fiscal-tn`, FR ou AR) ;
+     - **Cadre signature :** **Cachet & Visa de la Banque** / **Signature du Remettant**.
+
+#### 4. Encaissement Bancaire — Sort Positif Unitaire & Groupé
+- **Endpoints :** `POST /api/payments/:id/clear` (unitaire) et `POST /api/treasury/remittances/:id/clear-batch` (groupé sur tout ou partie des pièces `EN_ATTENTE` d'un bordereau `REMIS`, permission `payment:clear_bounce`).
+- **Entrées :** `date_encaissement` (date de valeur bancaire, **obligatoire**), `frais_bancaires_tnd` (optionnel, `>= 0.000`, défaut `0.000`). *(En mode `clear-batch`, `payment_ids[]` optionnel : si omis, encaisse toutes les lignes `EN_ATTENTE` du bordereau ; `frais_bancaires_tnd` optionnel global sur le bordereau ou par pièce.)*
+- **Effets atomiques (transaction ACID sous verrou `SELECT ... FOR UPDATE`) :**
+  1. Vérifie que chaque pièce est `CHEQUE` / `EFFET_TRAITE` au statut `REMIS_EN_BANQUE` (`409 Conflict`, `ERR-PAY-INVALID-TRANSITION` sinon).
+  2. Passe la pièce à **`ENCAISSE`**, enregistre `date_encaissement`, et met à jour la ligne active de `tres_bordereau_remise_ligne` (`statut_ligne = ENCAISSE`, `date_sort = date_encaissement`, `frais_bancaires_tnd`).
+  3. Crée un mouvement **CREDIT** (`ENTREE`, `REMISE_BANQUE`) dans `tres_mouvement_compte` sur le compte bancaire du bordereau pour `montant_encaisse_tnd` (mettant à jour `solde_courant_tnd`), et — si `frais_bancaires_tnd > 0.000` — crée un mouvement **DEBIT** distinct (`SORTIE`, `FRAIS_BANCAIRES`) débitant `solde_courant_tnd`.
+  4. **Cas d'une pièce représentée après impayé (`SUIVI_PIECE`, `reliquat_impaye_tnd > 0`) :** remet `reliquat_impaye_tnd = 0.000` et décrémente `ref_client.encours_consomme_tnd` de `montant_encaisse_tnd` (plancher `0.000`).
+  5. **Cas standard :** si `ENCOURS_LIBERATION_CHEQUE_TRAITE === 'A_L_ENCAISSEMENT'` (`encours_libere_tnd === 0.000`), décrémente `ref_client.encours_consomme_tnd` de `montant_total_tnd` (plancher `0.000`) et fixe `encours_libere_tnd`.
+  6. Recalcule le statut du bordereau parent (`CLOTURE` si 100 % des lignes sont traitées) et publie **`commercial.payment.cleared`** (et `commercial.remittance.closed` si clôturé) sur Kafka.
+
+#### 5. Gestion Complète & Paramétrable des Impayés (`POST /api/payments/:id/bounce`)
+- **Les 3 garde-fous d'architecture (anti-double comptage) :**
+  1. **Invariant unique de créance ouverte :** `SUM(com_facture.reliquat_tnd) + SUM(com_reglement.reliquat_impaye_tnd)`.
+  2. **Figeage (*snapshot*) de la politique sur la pièce :** lors du 1ᵉʳ rejet, `com_reglement.politique_impaye_appliquee` fige la valeur courante de `ref_parametre_general.POLITIQUE_TRAITEMENT_IMPAYE` du tenant. Lors d'un éventuel 2ᵉ rejet (après représentation), la pièce conserve sa `politique_impaye_appliquee` déjà figée. Tout changement ultérieur du paramètre ne s'applique qu'aux **nouveaux** rejets.
+  3. **Actions pilotées par les données :** la représentation en banque, la régularisation et l'affichage du bloc UI « Pièces impayées à régulariser » dépendent exclusivement des colonnes de la pièce (`politique_impaye_appliquee`, `reliquat_impaye_tnd > 0.000`), jamais d'un test direct sur le paramètre global.
+- **Entrées obligatoires :** `date_rejet` (obligatoire), `motif_rejet` (`>= 5` car.) et/ou `motif_rejet_id` (`ref_motif_action` de catégorie `MOTIF_REJET` du tenant), plus `frais_rejet_tnd` optionnel (`>= 0.000`, défaut `0.000`) et `debiter_frais_bancaires` (`boolean`, défaut `true` si `frais_rejet_tnd > 0`).
+- **Effets atomiques communs (`POST /api/payments/:id/bounce`, permission `payment:clear_bounce`) :**
+  1. Vérifie que la pièce est `CHEQUE` / `EFFET_TRAITE` au statut `REMIS_EN_BANQUE` (ou `EN_PORTEFEUILLE` en rejet direct).
+  2. Aucun crédit sur le compte bancaire. Si `frais_rejet_tnd > 0.000`, `debiter_frais_bancaires === true` et `compte_tresorerie_id !== null` : enregistre un **DEBIT** (`SORTIE`, `REJET_IMPAYE`) dans `tres_mouvement_compte` sur le compte bancaire.
+  3. Passe `com_reglement.statut = IMPAYE`, incrémente `nb_rejets += 1`, enregistre `date_rejet`, `motif_rejet_id`, `motif_rejet`, `frais_rejet_tnd`, et fige `politique_impaye_appliquee` si encore `null`.
+  4. Met à jour la ligne active de `tres_bordereau_remise_ligne` (`statut_ligne = IMPAYE`, `date_sort = date_rejet`, `frais_bancaires_tnd = frais_rejet_tnd`) sans altérer les éventuels bordereaux antérieurs, et vérifie la clôture automatique du bordereau (`CLOTURE`).
+  5. **Branche A — `politique_impaye_appliquee === 'SUIVI_PIECE'` (défaut recommandé PME TN) :**
+     - Les lettrages `com_reglement_lettrage`, les factures `com_facture` (restant `REGLEE_TOTALEMENT` / `REGLEE_PARTIELLEMENT`) et les échéanciers `com_echeancier_paiement` restent **strictement intacts**.
+     - `com_reglement.reliquat_impaye_tnd` est fixé à **`montant_encaisse_tnd`** (strictement le net de la pièce rejetée, **jamais** brut + RS).
+     - La ligne `com_retenue_source` reste rattachée au règlement d'origine (`EN_ATTENTE` ou `RECU`), `rs_action = 'KEPT_ACTIVE'` (ou `'NONE'` si pas de RS).
+     - Si `encours_libere_tnd > 0.000` (politique `A_LA_RECEPTION`, 1ᵉʳ rejet) : ré-incrémente `ref_client.encours_consomme_tnd += montant_encaisse_tnd` et ajuste `encours_libere_tnd = montant_rs_tnd` (la RS restant imputée).
+  6. **Branche B — `politique_impaye_appliquee === 'REOUVERTURE_FACTURE'` :**
+     - `com_reglement.reliquat_impaye_tnd = 0.000` (la pièce est close comme incident historique ; ni représentation ni régularisation ne sont autorisées).
+     - **Traitement de la Retenue à la Source (`com_retenue_source`) :**
+       - **Si RS absente ou `statut_certificat === 'EN_ATTENTE'` :** passe automatiquement la RS à **`ANNULE`** (`cancelled_at`, `cancelled_by`, `motif_annulation = motif_rejet`), `rs_action = 'CANCELLED_AUTO'` ; contre-passe **100 %** des lignes `com_reglement_lettrage` (`ACTIF` → `ANNULE`), ré-ouvre les factures (`com_facture`) et échéanciers (`com_echeancier_paiement`) pour le **montant total** (`montant_encaisse_tnd + montant_rs_tnd`), et ré-incrémente `ref_client.encours_consomme_tnd += encours_libere_tnd` (`encours_libere_tnd = 0.000`).
+       - **Si RS déjà `statut_certificat === 'RECU'` :** la RS reste **active** sur le règlement et couvre sa part sur les factures (`rs_action = 'KEPT_ACTIVE'`) ; seule la **part nette rejetée** (`montant_encaisse_tnd`) est contre-passée proportionnellement (ou en LIFO inverse) sur `com_facture.montant_regle_tnd` / `reliquat_tnd` et `com_echeancier_paiement`, avec un indicateur explicite sur la facture signalant qu'une RS a déjà été constatée ; si `encours_libere_tnd > 0.000`, `ref_client.encours_consomme_tnd` est ré-incrémenté uniquement de `montant_encaisse_tnd`.
+     - Recalcule `com_reglement.montant_lettre_tnd` et `solde_non_lettre_tnd = 0.000`.
+  7. Publie **`commercial.payment.bounced`** enrichi de `politique_impaye_appliquee`, `reliquat_impaye_tnd`, `frais_rejet_tnd`, `nb_rejets`, `rs_action` et `reopened_invoices[]`.
+
+#### 6. Régularisation d'Impayés (Mode `SUIVI_PIECE`) & Règles Exactes sur la RS
+- **Création directe (`POST /api/payments` avec `regularizations[]`) ou imputation ultérieure d'une avance (`POST /api/payments/:id/regularizations`) :**
+  - Chaque cible `reglement_impaye_id` doit appartenir au même `(tenant_id, client_id)`, être au statut `IMPAYE`, avoir `politique_impaye_appliquee === 'SUIVI_PIECE'` et `reliquat_impaye_tnd > 0.000` (`400 Bad Request`, `ERR-PAY-REGULARIZATION-NOT-ELIGIBLE` sinon).
+  - `montant_impute_tnd > 0.000` et `<= cible.reliquat_impaye_tnd` (`400 Bad Request`, `ERR-PAY-REGULARIZATION-EXCEEDS-RELIQUAT` sinon).
+  - Supporte la **régularisation partielle**, la **régularisation multi-règlements** (ex. espèces + virement ou nouveau chèque) et le **règlement mixte** (imputant simultanément des factures via `allocations[]` et des pièces impayées via `regularizations[]`).
+  - **Garde-fou anti-double RS (`ERR-REG-RS-FORBIDDEN-ON-BOUNCED`) :**
+    - Tout règlement de régularisation imputé sur une pièce impayée a sa RS **strictement verrouillée à `0.000 TND`** sur la part imputée à l'impayé :
+      - Si `regularizations[]` est non vide et `allocations[]` est vide, `withholding_tax` / `montant_rs_tnd > 0.000` est rejeté (`400 Bad Request`, `ERR-REG-RS-FORBIDDEN-ON-BOUNCED`).
+      - En cas de règlement mixte (`allocations[]` + `regularizations[]`), la RS ne peut porter **que sur les factures** et `montant_encaisse_tnd` doit couvrir intégralement `SUM(regularizations[].montant_impute_tnd)` (la RS ne finance jamais une pièce impayée → `400 Bad Request`, `ERR-REG-RS-FORBIDDEN-ON-BOUNCED`).
+  - **Effets atomiques :** insère `com_reglement_regularisation` (`statut = ACTIF`), incrémente `reglement_regularisation.montant_lettre_tnd` (mettant à jour `solde_non_lettre_tnd`), décrémente `cible.reliquat_impaye_tnd -= montant_impute_tnd`, bascule automatiquement `cible.statut = REGULARISE` dès que `cible.reliquat_impaye_tnd === 0.000`, et publie **`commercial.payment.regularized`**.
+- **Annulation manuelle tracée d'une RS `EN_ATTENTE` (impayé définitif / contentieux en `SUIVI_PIECE`) :**
+  - Endpoint `POST /api/payments/:id/withholding-tax/cancel` (permission dédiée **`withholding_tax:cancel`**), exigeant `motif` (`>= 10` car.).
+  - Autorisé uniquement si le règlement est `IMPAYE`, `politique_impaye_appliquee === 'SUIVI_PIECE'`, et `com_retenue_source.statut_certificat === 'EN_ATTENTE'` (`409 Conflict`, `ERR-RS-CANCEL-NOT-ELIGIBLE` sinon).
+  - Passe `com_retenue_source.statut_certificat = ANNULE` (`cancelled_at`, `cancelled_by`, `motif_annulation`) et publie **`commercial.payment.withholding_cancelled`**.
+- **Règle d'état fiscal RS :** toute ligne `com_retenue_source` dont `statut_certificat === 'ANNULE'`, **ou** rattachée à une pièce `com_reglement.statut === 'IMPAYE'` sans certificat au statut `RECU`, est **strictement exclue** des états fiscaux de RS déductible.
 
 ### 4.4 Bloc D — Sessions de Caisse Optionnelles (`tres_session_caisse`)
 1. **Ouverture (`POST /api/treasury/sessions/open`) :**
@@ -382,9 +487,17 @@ Aucun seuil légal ni taux fiscal n'est codé en dur. Les 5 clés suivantes sont
 | `ERR-PAY-ALLOCATION-EXCEEDS-BALANCE` | `400` | Somme des imputations supérieure à `reglement.solde_non_lettre_tnd` |
 | `ERR-PAY-INVALID-TRANSITION` | `409` | Transition de statut règlement interdite (ex. `clear`/`bounce` sur `ESPECES`, annulation sur `REMIS_EN_BANQUE`) |
 | `ERR-PAY-WITHHOLDING-NOT-FOUND` | `404` | Tentative de mise à jour de certificat RS sur un règlement sans retenue à la source |
-| `ERR-REM-TYPE-MISMATCH` | `400` | Pièce incompatible avec `type_bordereau` (ex. traite dans un bordereau `CHEQUE`) |
-| `ERR-REM-PAYMENT-NOT-IN-PORTFOLIO` | `409` | Pièce non `EN_PORTEFEUILLE` ou déjà incluse dans un autre bordereau actif |
+| `ERR-REG-RS-FORBIDDEN-ON-BOUNCED` | `400` | Retenue à la Source (RS) strictement interdite sur la part d'un règlement imputée à la régularisation d'une pièce impayée (`SUIVI_PIECE`) |
+| `ERR-PAY-REGULARIZATION-NOT-ELIGIBLE` | `400` | Pièce cible non `IMPAYE`, ou `politique_impaye_appliquee !== 'SUIVI_PIECE'`, ou `reliquat_impaye_tnd === 0.000`, ou client/tenant différent |
+| `ERR-PAY-REGULARIZATION-EXCEEDS-RELIQUAT` | `400` | Montant de régularisation supérieur au `reliquat_impaye_tnd` de la pièce impayée cible |
+| `ERR-PAY-REPRESENTATION-NOT-ELIGIBLE` | `409` | Représentation en banque refusée : pièce non `IMPAYE`, ou `politique_impaye_appliquee !== 'SUIVI_PIECE'`, ou `reliquat_impaye_tnd !== montant_encaisse_tnd` |
+| `ERR-RS-CANCEL-NOT-ELIGIBLE` | `409` | Annulation manuelle RS impossible : RS non `EN_ATTENTE`, ou pièce non `IMPAYE`, ou `politique_impaye_appliquee !== 'SUIVI_PIECE'` |
+| `ERR-REM-TYPE-MISMATCH` | `400` | Pièce incompatible avec `type_bordereau` (ex. mélange Chèque + Traite) |
+| `ERR-REM-ESCOMPTE-TRAITE-ONLY` | `400` | `type_bordereau = EFFET_ESCOMPTE` strictement réservé aux traites (`EFFET_TRAITE`) |
+| `ERR-REM-PAYMENT-NOT-IN-PORTFOLIO` | `409` | Pièce non éligible (`EN_PORTEFEUILLE` ou `IMPAYE` représentable) ou déjà incluse dans un autre bordereau actif |
 | `ERR-REM-EMPTY` | `400` | Tentative de validation d'un bordereau sans aucune pièce |
+| `ERR-REM-CANNOT-REVERT-HAS-OUTCOME` | `409` | Retour en brouillon impossible : au moins une pièce du bordereau a déjà reçu un sort bancaire (`ENCAISSE` ou `IMPAYE`) |
+| `ERR-PARAM-INVALID-ENUM-VALUE` | `400` | Valeur non autorisée pour un paramètre énuméré (ex. `POLITIQUE_TRAITEMENT_IMPAYE` hors `SUIVI_PIECE` / `REOUVERTURE_FACTURE`) |
 | `ERR-CASH-SESSION-NOT-REQUIRED` | `400` | Ouverture de session demandée sur un compte où `gestion_session_requise = false` |
 | `ERR-CASH-SESSION-ALREADY-OPEN` | `409` | Une session `OUVERTE` existe déjà pour ce compte caisse |
 | `ERR-CASH-NO-OPEN-SESSION` | `409` | Encaissement espèces rejeté : `gestion_session_requise = true` mais aucune session `OUVERTE` |
@@ -407,16 +520,17 @@ Aucun seuil légal ni taux fiscal n'est codé en dur. Les 5 clés suivantes sont
 | `payment:create` | `ACTION` | `TREASURY` | `permissions.treasury.paymentCreate` | Enregistrement d'un règlement client (avec RS et lettrage initial) et saisie certificat RS |
 | `payment:allocate` | `ACTION` | `TREASURY` | `permissions.treasury.paymentAllocate` | Lettrage ultérieur d'une avance et délettrage motivé |
 | `payment:cancel` | `ACTION` | `TREASURY` | `permissions.treasury.paymentCancel` | Annulation motivée d'un règlement éligible |
-| `payment:clear_bounce` | `ACTION` | `TREASURY` | `permissions.treasury.paymentClearBounce` | Sort bancaire des pièces : Marquer Encaissé (`clear`) ou Déclarer Impayé (`bounce`) |
-| `remittance:manage` | `ACTION` | `TREASURY` | `permissions.treasury.remittanceManage` | Création, modification et soumission des bordereaux de remise en banque |
+| `payment:clear_bounce` | `ACTION` | `TREASURY` | `permissions.treasury.paymentClearBounce` | Sort bancaire des pièces : Marquer Encaissé unitaire/groupé (`clear` / `clear-batch`) ou Déclarer Impayé (`bounce`) |
+| `remittance:manage` | `ACTION` | `TREASURY` | `permissions.treasury.remittanceManage` | Création, modification, suppression brouillon, soumission et retour en brouillon des bordereaux de remise en banque |
+| `withholding_tax:cancel` | `ACTION` | `TREASURY` | `permissions.treasury.withholdingTaxCancel` | Annulation manuelle tracée d'une RS `EN_ATTENTE` sur une pièce `IMPAYE` en mode `SUIVI_PIECE` (contentieux) |
 | `cash_session:operate` | `ACTION` | `TREASURY` | `permissions.treasury.cashSessionOperate` | Ouverture de session de caisse et saisie de mouvements d'appoint/retrait |
 | `cash_session:close` | `ACTION` | `TREASURY` | `permissions.treasury.cashSessionClose` | Exécution de la Clôture Z et validation des écarts de caisse |
 
 ### 6.2 Événements Kafka (`commercial.events` → `audit-service`)
 Tous les événements respectent l'enveloppe standard `@repo/events` (`event_id`, `event_type`, `event_version`, `timestamp`, `tenant_id`, `user_id`, `correlation_id`, `payload`) définie dans [kafka-events.yaml](../../../04-contracts/kafka-events.yaml) :
 - **Comptes :** `commercial.referential.created` / `updated` / `status_changed` avec `entity_type = TREASURY_ACCOUNT`.
-- **Règlements & RS :** `commercial.payment.recorded`, `commercial.payment.allocated`, `commercial.payment.deallocated`, `commercial.payment.cleared`, `commercial.payment.bounced`, `commercial.payment.cancelled`, `commercial.payment.withholding_cert_received`.
-- **Bordereaux :** `commercial.remittance.created`, `commercial.remittance.submitted`, `commercial.remittance.closed`.
+- **Règlements, Impayés & RS :** `commercial.payment.recorded`, `commercial.payment.allocated`, `commercial.payment.deallocated`, `commercial.payment.cleared`, `commercial.payment.bounced`, `commercial.payment.represented`, `commercial.payment.regularized`, `commercial.payment.cancelled`, `commercial.payment.withholding_cert_received`, `commercial.payment.withholding_cancelled`.
+- **Bordereaux :** `commercial.remittance.created`, `commercial.remittance.submitted`, `commercial.remittance.reverted`, `commercial.remittance.closed`.
 - **Sessions de Caisse :** `commercial.cash_session.opened`, `commercial.cash_session.movement_recorded`, `commercial.cash_session.closed`.
 
 ---
@@ -461,23 +575,34 @@ Nouveau menu accordéon dépliable positionné juste après **Ventes** (visible 
    - Champs `Taux RS (%)` (`<Label required />`), `Assiette` (`TTC` / `HT`), `Montant RS` (`dir="ltr" tabular-nums`), recalculant en temps réel la carte récapitulative :
      - **`Net encaissé`** + **`Retenue à la Source (RS)`** = **`Total disponible au lettrage`** (`text-lg font-bold tabular-nums` `dir="ltr"`).
    - Champs optionnels *« Certificat RS déjà reçu »* (`N° certificat` et `Date certificat`, dynamiquement `<Label required />` dès que coché).
-3. **Grille de Lettrage Multi-Factures Haute Vitesse :**
-   - Charge instantanément toutes les factures `VALIDEE` (`reliquat_tnd > 0`) du client, **triées par `date_echeance ASC`** avec badge Rose *« Échue (+N j) »* sur les factures dépassées.
+3. **Grille de Lettrage Multi-Factures & Section « Pièces impayées à régulariser » :**
+   - **Section « Pièces impayées à régulariser » (pilotée exclusivement par les données) :** affichée automatiquement dès que le client possède au moins une pièce avec `reliquat_impaye_tnd > 0.000` (`politique_impaye_appliquee === 'SUIVI_PIECE'`), jamais sur test direct du paramètre global. Affiche N° pièce (`dir="ltr"`), banque tirée, date/motif de rejet, montant initial et `reliquat_impaye_tnd`. Permet la régularisation partielle, totale ou mixte (avec factures). Dès qu'une part est imputée sur une pièce impayée, **verrouille la RS à `0.000 TND`** sur la part impayée avec infobulle explicative FR/AR.
+   - **Grille des Factures :** charge instantanément toutes les factures `VALIDEE` (`reliquat_tnd > 0`) du client, **triées par `date_echeance ASC`** avec badge Rose *« Échue (+N j) »* sur les factures dépassées et badge informatif si une RS a déjà été constatée suite à un rejet `REOUVERTURE_FACTURE`.
    - **Bouton « Répartition automatique FIFO » :** ventile en 1 clic `montant_total_tnd` sur les factures les plus anciennes ; chaque ligne reste librement ajustable (plafonnée en temps réel à `min(reliquat_tnd, solde_restant)`).
-   - Indicateur de pied de grille : `Total imputé` vs `Solde non lettré (Avance client)` en `dir="ltr" tabular-nums`.
+   - Indicateur de pied de grille : `Total imputé (factures + impayés)` vs `Solde non lettré (Avance client)` en `dir="ltr" tabular-nums`.
 4. **Détail d'un règlement enregistré (`/treasury/payments/:id`) :**
-   - Boutons contextuels : *Télécharger Reçu PDF*, *Saisir certificat RS* (si `EN_ATTENTE`), *Imputer l'avance* (si `solde_non_lettre_tnd > 0`), *Délettrer une ligne*, *Marquer Encaissé* / *Déclarer Impayé* (si `REMIS_EN_BANQUE`), *Annuler*.
+   - Boutons contextuels : *Télécharger Reçu PDF*, *Saisir certificat RS* (si `EN_ATTENTE`), *Annuler RS en attente* (`<Can permission="withholding_tax:cancel">`, si `IMPAYE` + `SUIVI_PIECE` + RS `EN_ATTENTE`), *Imputer l'avance* (sur factures ou impayés si `solde_non_lettre_tnd > 0`), *Délettrer une ligne*, *Marquer Encaissé* / *Déclarer Impayé* (si `REMIS_EN_BANQUE`), *Représenter en banque* / *Régulariser* (si `IMPAYE` + `SUIVI_PIECE`), *Annuler* (si `EN_PORTEFEUILLE`).
+   - Affiche l'historique complet des bordereaux de remise (`tres_bordereau_remise_ligne`) et des régularisations (`com_reglement_regularisation`).
 
-### 7.4 Écran Portefeuille & Bordereaux (`/treasury/portfolio`)
-- **Bandeau 4 KPIs :** En portefeuille (nb + TND), Échus à remettre (nb + TND, Amber), Remis en attente de sort (nb + TND), Impayés du mois (nb + TND, Rose).
-- **Onglet 1 — Portefeuille (`EN_PORTEFEUILLE`) :**
-  - Filtres rapides : *Tous* | *Chèques* | *Traites* + filtre d'échéance (*Échus aujourd'hui*, *Cette semaine*, *Ce mois*).
-  - Sélection multiple par cases à cocher (homogénéité automatique par type) + **barre flottante contextuelle « Créer un bordereau de remise (N pièces — X,XXX TND) »** ouvrant un tiroir léger demandant `Banque de dépôt` (`<Label required />`), `Type de bordereau` (`<Label required />`) et `Date de remise` (`<Label required />`).
-- **Onglet 2 — Bordereaux de Remise (`tres_bordereau_remise`) :**
-  - Liste des bordereaux (`BROUILLON`, `REMIS`, `CLOTURE`) avec action *Valider la remise*, *Télécharger Bordereau PDF*, et vue détaillée des pièces remises comportant les boutons 1 clic :
-    - **« Marquer Encaissé »** (Emerald, confirmation légère avec `date_encaissement`) ;
-    - **« Déclarer Impayé »** (Rose, modale exigeant `Motif de rejet` `<Label required />`, `Date de rejet`, `Frais de rejet` optionnels, et affichant un **aperçu explicite des factures qui seront ré-ouvertes** et de l'impact sur l'encours client).
-- **Onglet 3 — Impayés (`IMPAYE`) :** historique filtrable des pièces rejetées avec motifs, frais et liens directs vers les factures ré-ouvertes.
+### 7.4 Écran Portefeuille Chèques & Traites (`/treasury/portfolio`) & Workspace Bordereaux (`/treasury/remittances`)
+- **Paramètres Généraux (`/referentials/parameters`) :** exposition de `POLITIQUE_TRAITEMENT_IMPAYE` avec sélecteur contrôlé (`SUIVI_PIECE` / `REOUVERTURE_FACTURE`) et aide contextuelle FR/AR précisant son caractère non rétroactif.
+- **Bandeau 4 KPIs temps réel (en millimes `TND`, `dir="ltr" tabular-nums`) :**
+  1. **En portefeuille** (nb + TND) avec sous-indicateur Amber *Échus / à remettre aujourd'hui* ;
+  2. **Remis en banque (en attente de sort)** (nb + TND) ;
+  3. **Impayés (reliquat ouvert)** (nb + `SUM(reliquat_impaye_tnd)`, Rose) ;
+  4. **Encaissés sur la période** (nb + TND, Emerald).
+- **Vue Portefeuille Chèques & Traites :**
+  - **Onglets par statut :** `EN_PORTEFEUILLE` | `REMIS_EN_BANQUE` | `IMPAYE` | `REGULARISE` | `ENCAISSE` | `TOUS`.
+  - **Filtres rapides :** nature (`CHEQUE` / `EFFET_TRAITE`), client, banque tirée, plage de dates d'échéance (mise en évidence visuelle Amber/Rose des pièces échues non encore remises).
+  - **Sélection multiple & création de bordereau en 1 clic :** cases à cocher homogènes par nature (verrouillage automatique sur la nature de la 1ʳᵉ pièce cochée) + barre flottante **« Créer un bordereau de remise (N pièces — X,XXX TND) »**.
+  - **Actions contextuelles par statut :** *Encaisser* (`payment:clear_bounce`), *Déclarer Impayé* (`payment:clear_bounce`), *Représenter en banque* (`remittance:manage`, uniquement si `IMPAYE` + `SUIVI_PIECE` + `reliquat_impaye_tnd === montant_encaisse_tnd`), *Régulariser* (`payment:create`, ouvre `/treasury/payments/new?clientId=...&bouncedPaymentId=...`), *Annuler RS en attente* (`withholding_tax:cancel`).
+- **Écran & Workspace Bordereaux de Remise :**
+  - **Création rapide filtrée automatiquement :** sélection `Compte bancaire` (`<Label required />`, filtré `BANQUE` actif) + `Nature` (`CHEQUE` / `EFFET_TRAITE`, `<Label required />`) + `Type de remise` (`ENCAISSEMENT` / `ESCOMPTE` [désactivé si `CHEQUE`], `<Label required />`) + `Date de remise` (`<Label required />`) filtrant instantanément les pièces éligibles (`EN_PORTEFEUILLE` et `IMPAYE` représentables).
+  - **Actions sur bordereau :** *Valider la remise* (`BROUILLON → REMIS`), *Supprimer* (`BROUILLON`), *Retourner en brouillon* (`REMIS` sans aucun sort), **Imprimer PDF Guichet (FR/AR)**.
+  - **Suivi du sort ligne par ligne & Encaissement groupé :** tableau des lignes avec statut propre (`EN_ATTENTE`, `ENCAISSE`, `IMPAYE`), action **« Encaisser tout / sélection »** (`clear-batch`, modale légère exigeant `Date de valeur` `<Label required />` + `Frais bancaires` optionnels) et **« Déclarer Impayé »** ligne par ligne.
+- **Modale « Déclarer Impayé » (`POST /api/payments/:id/bounce`) :**
+  - `<Label required />` sur **`Date de rejet`** et **`Motif de rejet`** (sélecteur `ref_motif_action` + détail texte) ; champ optionnel **`Frais de rejet bancaire`** (`dir="ltr" tabular-nums`) + switch *« Débiter les frais sur le compte bancaire »*.
+  - **Bandeau dynamique prédictif** (FR/AR) expliquant exactement l'impact avant confirmation selon `POLITIQUE_TRAITEMENT_IMPAYE` (ou `politique_impaye_appliquee` déjà figée en cas de 2ᵉ rejet) et le statut RS (`EN_ATTENTE` vs `RECU`) : factures conservées soldées + création `reliquat_impaye_tnd` en `SUIVI_PIECE`, ou liste des factures ré-ouvertes + sort de la RS en `REOUVERTURE_FACTURE`.
 
 ### 7.5 Écran Sessions de Caisse (`/treasury/cash-sessions`) & Comptes (`/treasury/accounts`)
 - **Sessions de Caisse :**
@@ -495,5 +620,5 @@ Nouveau menu accordéon dépliable positionné juste après **Ventes** (visible 
 | Micro-Lot | Périmètre Backend (`commercial-service`, `api-gateway`, `auth-service`, `@repo/events`) | Périmètre Frontend (`apps/erp-web`) | Critères de clôture |
 | :--- | :--- | :--- | :--- |
 | **Lot 1 — Comptes de Trésorerie, Règlements, RS, Lettrage & Reçu PDF** | Migration Prisma Bloc A + Bloc B + extension `SalesDocumentType` (`PAYMENT`, `REMITTANCE`) + seed des 5 paramètres généraux + catalogue RBAC `TREASURY` (`auth-service`) ; modules `treasury-accounts` et `payments` (5 fichiers chacun) ; contrôle plafond espèces, RS + certificat, lettrage `1:N`/`N:1`/avances/délettrage sous `SELECT FOR UPDATE`, MAJ `com_facture`, `com_echeancier_paiement` et `ref_client.encours_consomme_tnd`, Reçu PDF FR/AR (`@repo/fiscal-tn`), événements `commercial.payment.*`. | Menu parent **Trésorerie & Règlements** (Sidebar RBAC + badges), écran **Comptes de Trésorerie** (+ mouvements), **bouton rapide « Encaisser »** sur liste & workspace Factures, **Workspace Règlement & Lettrage Zéro Friction** (FIFO, calculateur RS live, `<Label required />` conditionnel, Reçu PDF). | Tests unitaires & intégration RS + lettrage `1:N`/`N:1`/avance/délettrage, plafond espèces `ALERTE`/`BLOCAGE`, verrou `cancel-validation`, tests cross-tenant, UI FR/AR RTL + Dark/Light. |
-| **Lot 2 — Portefeuille Chèques/Traites, Bordereaux & Gestion des Impayés** | Migration Prisma Bloc C (`tres_bordereau_remise`, `tres_bordereau_ligne`) ; module `treasury-remittances` (5 fichiers) + actions `POST /api/payments/:id/clear` et `POST /api/payments/:id/bounce` ; politique `ENCOURS_LIBERATION_CHEQUE_TRAITE`, réouverture atomique factures/échéancier/encours sur impayé, Bordereau de Remise PDF, événements `commercial.remittance.*` et `commercial.payment.cleared`/`bounced`. | Écran **Portefeuille & Bordereaux** (onglets Portefeuille / Bordereaux / Impayés, filtres échéances, sélection multiple + barre flottante création bordereau, aperçu PDF, actions rapides Encaissé / Impayé avec aperçu des factures ré-ouvertes). | Tests cycle complet `EN_PORTEFEUILLE → REMIS_EN_BANQUE → ENCAISSE` vs `IMPAYE`, vérification exacte réouverture `com_facture` + `com_echeancier_paiement` + `ref_client.encours_consomme_tnd` (les 2 politiques), cross-tenant. |
+| **Lot 2 — Portefeuille Chèques/Traites, Bordereaux & Impayés Paramétrables (`POLITIQUE_TRAITEMENT_IMPAYE`)** | Migration Prisma Bloc C (`tres_bordereau_remise`, `tres_bordereau_remise_ligne`, `com_reglement_regularisation`, extensions `com_reglement` & `com_retenue_source`, enums `PaymentStatus.REGULARISE`, `WithholdingCertStatus.ANNULE`, `TreasuryMovementType.FRAIS_BANCAIRES`, `UnpaidHandlingPolicy`, `RemittanceLineStatus`) + seed `POLITIQUE_TRAITEMENT_IMPAYE` + permission `withholding_tax:cancel` ; module `treasury-remittances` (5 fichiers) + extensions `payments` (`clear`, `clear-batch`, `bounce`, `regularizations`, `withholding-tax/cancel`, `revert-to-draft`) ; PDF guichet FR/AR (`@repo/fiscal-tn`) ; événements Kafka `commercial.remittance.*` et `commercial.payment.cleared`/`bounced`/`represented`/`regularized`/`withholding_cancelled`. | Exposition `POLITIQUE_TRAITEMENT_IMPAYE` dans Paramètres Généraux, écran **Portefeuille Chèques & Traites** (4 KPIs temps réel, 6 onglets statut, filtres, sélection multi-lignes, actions contextuelles), **Workspace Bordereaux de Remise** (création filtrée, validation, retour brouillon, encaissement groupé, PDF guichet), **Modale Déclarer Impayé** (bandeau dynamique politique & RS), et section **« Pièces impayées à régulariser »** dans Workspace Règlements (RS verrouillée à `0.000`). | Tests complets des 9 scénarios Bloc C (`AC-REM-01..03`, `AC-IMP-01..06`) : bordereaux chèques/traites + PDF, homogénéité, encaissement unitaire/groupé + frais, rejet `SUIVI_PIECE` + régularisation partielle/totale + `ERR-REG-RS-FORBIDDEN-ON-BOUNCED`, représentation + 2ᵉ rejet sans écraser 1ᵉʳ bordereau, rejet `REOUVERTURE_FACTURE` (RS `EN_ATTENTE` vs `RECU`), snapshot politique, invariant créance ouverte, cross-tenant, UI FR/AR RTL + Dark/Light. |
 | **Lot 3 — Sessions de Caisse Optionnelles & Clôture Z** | Migration Prisma Bloc D (`tres_session_caisse` + index unique partiel `WHERE statut = 'OUVERTE'`) ; module `treasury-sessions` (5 fichiers) ; couplage conditionnel dans `payments` (`gestion_session_requise = true` → session ouverte obligatoire), appoint/retrait, Clôture Z + écriture `ECART_CAISSE`, Rapport Z PDF, événements `commercial.cash_session.*`. | Écran **Sessions de Caisse** (bandeau session active, ouverture, mouvements appoint/retrait, assistant Clôture Z avec calcul d'écart live + justification dynamiquement requise, Rapport Z PDF) + bandeau contrôle session dans Workspace Règlement. | Tests caisse sans session vs `gestion_session_requise = true`, unicité session ouverte, mouvements & contrôle solde, Clôture Z avec et sans écart, verrouillage post-clôture, cross-tenant. |

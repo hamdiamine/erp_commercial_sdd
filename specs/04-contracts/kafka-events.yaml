@@ -126,14 +126,22 @@ channels:
         $ref: '#/components/messages/CommercialPaymentCleared'
       paymentBounced:
         $ref: '#/components/messages/CommercialPaymentBounced'
+      paymentRepresented:
+        $ref: '#/components/messages/CommercialPaymentRepresented'
+      paymentRegularized:
+        $ref: '#/components/messages/CommercialPaymentRegularized'
       paymentCancelled:
         $ref: '#/components/messages/CommercialPaymentCancelled'
       paymentWithholdingCertReceived:
         $ref: '#/components/messages/CommercialPaymentWithholdingCertReceived'
+      paymentWithholdingCancelled:
+        $ref: '#/components/messages/CommercialPaymentWithholdingCancelled'
       remittanceCreated:
         $ref: '#/components/messages/CommercialRemittanceCreated'
       remittanceSubmitted:
         $ref: '#/components/messages/CommercialRemittanceSubmitted'
+      remittanceReverted:
+        $ref: '#/components/messages/CommercialRemittanceReverted'
       remittanceClosed:
         $ref: '#/components/messages/CommercialRemittanceClosed'
       cashSessionOpened:
@@ -1274,7 +1282,7 @@ components:
 
     CommercialPaymentCleared:
       name: commercial.payment.cleared
-      title: Encaissement bancaire effectif d'un chèque ou d'une traite
+      title: Encaissement bancaire effectif d'un chèque ou d'une traite (unitaire ou groupé)
       payload:
         allOf:
           - $ref: '#/components/schemas/EventEnvelope'
@@ -1284,7 +1292,7 @@ components:
                 const: commercial.payment.cleared
               payload:
                 type: object
-                required: [payment_id, numero_reglement, customer_id, compte_banque_id, montant_encaisse_tnd, date_encaissement]
+                required: [payment_id, numero_reglement, customer_id, compte_banque_id, montant_encaisse_tnd, frais_bancaires_tnd, was_represented, date_encaissement]
                 properties:
                   payment_id: { type: string, format: uuid }
                   numero_reglement: { type: string }
@@ -1292,12 +1300,15 @@ components:
                   compte_banque_id: { type: string, format: uuid }
                   bordereau_id: { type: string, format: uuid, nullable: true }
                   montant_encaisse_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  frais_bancaires_tnd: { $ref: '#/components/schemas/TndAmountString' }
                   encours_libere_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  was_represented: { type: boolean }
+                  reliquat_impaye_solde_tnd: { $ref: '#/components/schemas/TndAmountString' }
                   date_encaissement: { type: string, format: date }
 
     CommercialPaymentBounced:
       name: commercial.payment.bounced
-      title: Déclaration d'impayé / rejet bancaire d'un chèque ou d'une traite (réouverture factures & encours)
+      title: Déclaration d'impayé / rejet bancaire d'un chèque ou d'une traite (SUIVI_PIECE ou REOUVERTURE_FACTURE)
       payload:
         allOf:
           - $ref: '#/components/schemas/EventEnvelope'
@@ -1307,14 +1318,30 @@ components:
                 const: commercial.payment.bounced
               payload:
                 type: object
-                required: [payment_id, numero_reglement, customer_id, montant_encaisse_tnd, motif_rejet, date_rejet, reopened_invoices]
+                required:
+                  - payment_id
+                  - numero_reglement
+                  - customer_id
+                  - montant_encaisse_tnd
+                  - politique_impaye_appliquee
+                  - reliquat_impaye_tnd
+                  - frais_rejet_tnd
+                  - nb_rejets
+                  - rs_action
+                  - motif_rejet
+                  - date_rejet
+                  - reopened_invoices
                 properties:
                   payment_id: { type: string, format: uuid }
                   numero_reglement: { type: string }
                   customer_id: { type: string, format: uuid }
                   bordereau_id: { type: string, format: uuid, nullable: true }
                   montant_encaisse_tnd: { $ref: '#/components/schemas/TndAmountString' }
-                  frais_rejet_tnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+                  politique_impaye_appliquee: { type: string, enum: [SUIVI_PIECE, REOUVERTURE_FACTURE] }
+                  reliquat_impaye_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  frais_rejet_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  nb_rejets: { type: integer, minimum: 1 }
+                  rs_action: { type: string, enum: [NONE, KEPT_ACTIVE, CANCELLED_AUTO] }
                   motif_rejet_id: { type: string, format: uuid, nullable: true }
                   motif_rejet: { type: string }
                   date_rejet: { type: string, format: date }
@@ -1328,6 +1355,58 @@ components:
                         invoice_id: { type: string, format: uuid }
                         new_reliquat_tnd: { $ref: '#/components/schemas/TndAmountString' }
                         new_statut_reglement: { type: string, enum: [NON_REGLEE, REGLEE_PARTIELLEMENT] }
+
+    CommercialPaymentRepresented:
+      name: commercial.payment.represented
+      title: Représentation en banque d'une pièce impayée (mode SUIVI_PIECE) via un nouveau bordereau
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.payment.represented
+              payload:
+                type: object
+                required: [payment_id, numero_reglement, customer_id, bordereau_id, numero_bordereau, compte_banque_id, montant_encaisse_tnd, nb_rejets_precedents]
+                properties:
+                  payment_id: { type: string, format: uuid }
+                  numero_reglement: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  bordereau_id: { type: string, format: uuid }
+                  numero_bordereau: { type: string }
+                  compte_banque_id: { type: string, format: uuid }
+                  montant_encaisse_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  nb_rejets_precedents: { type: integer, minimum: 1 }
+
+    CommercialPaymentRegularized:
+      name: commercial.payment.regularized
+      title: Imputation d'un règlement de régularisation (partielle ou totale) sur une pièce impayée (SUIVI_PIECE)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.payment.regularized
+              payload:
+                type: object
+                required:
+                  - regularization_id
+                  - regularization_payment_id
+                  - bounced_payment_id
+                  - customer_id
+                  - montant_impute_tnd
+                  - nouveau_reliquat_impaye_tnd
+                  - bounced_payment_new_status
+                properties:
+                  regularization_id: { type: string, format: uuid }
+                  regularization_payment_id: { type: string, format: uuid }
+                  bounced_payment_id: { type: string, format: uuid }
+                  customer_id: { type: string, format: uuid }
+                  montant_impute_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  nouveau_reliquat_impaye_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  bounced_payment_new_status: { type: string, enum: [IMPAYE, REGULARISE] }
 
     CommercialPaymentCancelled:
       name: commercial.payment.cancelled
@@ -1369,6 +1448,28 @@ components:
                   montant_rs_tnd: { $ref: '#/components/schemas/TndAmountString' }
                   numero_certificat_rs: { type: string }
                   date_certificat_rs: { type: string, format: date }
+
+    CommercialPaymentWithholdingCancelled:
+      name: commercial.payment.withholding_cancelled
+      title: Annulation manuelle tracée d'une RS EN_ATTENTE rattachée à une pièce IMPAYE (contentieux SUIVI_PIECE)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.payment.withholding_cancelled
+              payload:
+                type: object
+                required: [payment_id, withholding_tax_id, numero_reglement, customer_id, montant_rs_tnd, motif, cancelled_at]
+                properties:
+                  payment_id: { type: string, format: uuid }
+                  withholding_tax_id: { type: string, format: uuid }
+                  numero_reglement: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  montant_rs_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  motif: { type: string }
+                  cancelled_at: { type: string, format: date-time }
 
     CommercialRemittanceCreated:
       name: commercial.remittance.created
@@ -1414,6 +1515,30 @@ components:
                   payment_ids:
                     type: array
                     items: { type: string, format: uuid }
+                  represented_payment_ids:
+                    type: array
+                    items: { type: string, format: uuid }
+
+    CommercialRemittanceReverted:
+      name: commercial.remittance.reverted
+      title: Retour en brouillon d'un bordereau REMIS avant tout sort bancaire
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.remittance.reverted
+              payload:
+                type: object
+                required: [remittance_id, numero_bordereau, reverted_payment_ids, reverted_at]
+                properties:
+                  remittance_id: { type: string, format: uuid }
+                  numero_bordereau: { type: string }
+                  reverted_payment_ids:
+                    type: array
+                    items: { type: string, format: uuid }
+                  reverted_at: { type: string, format: date-time }
 
     CommercialRemittanceClosed:
       name: commercial.remittance.closed

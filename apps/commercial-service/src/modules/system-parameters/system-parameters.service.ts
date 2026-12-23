@@ -198,6 +198,21 @@ export class SystemParametersService {
             { field: "valeur_string", reason: "Must not be empty" }
           ]);
         }
+        const ALLOWED_ENUM_VALUES: Record<string, readonly string[]> = {
+          POLITIQUE_TRAITEMENT_IMPAYE: ["SUIVI_PIECE", "REOUVERTURE_FACTURE"],
+          ENCOURS_LIBERATION_CHEQUE_TRAITE: ["A_LA_RECEPTION", "A_L_ENCAISSEMENT"],
+          PLAFOND_PAIEMENT_ESPECES_MODE: ["ALERTE", "BLOCAGE"],
+          RS_ASSIETTE_DEFAUT: ["TTC", "HT"]
+        };
+        const allowed = ALLOWED_ENUM_VALUES[existing.code];
+        if (allowed && !allowed.includes(raw)) {
+          throw new AppError(
+            400,
+            "ERR-PARAM-INVALID-ENUM-VALUE",
+            `Valeur non autorisée pour ${existing.code}. Valeurs attendues : ${allowed.join(", ")}`,
+            [{ field: "valeur_string", reason: `Expected one of: ${allowed.join(", ")}` }]
+          );
+        }
         nextNumeric = null;
         nextString = raw;
         changedFields.push("valeur_string");

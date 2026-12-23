@@ -1344,7 +1344,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/treasury\/accounts$/,
     access: {
       kind: "permissions",
-      anyOf: ["treasury:read", "treasury:accounts_manage", "payment:create"]
+      anyOf: ["treasury:read", "treasury:accounts_manage", "payment:create", "remittance:manage", "payment:clear_bounce"]
     },
     target: "commercial"
   },
@@ -1389,7 +1389,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/payments$/,
     access: {
       kind: "permissions",
-      anyOf: ["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]
+      anyOf: ["treasury:read", "payment:create", "payment:allocate", "payment:cancel", "payment:clear_bounce", "remittance:manage"]
     },
     target: "commercial"
   },
@@ -1413,7 +1413,7 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: new RegExp(`^/api/payments/${UUID_SEG}$`),
     access: {
       kind: "permissions",
-      anyOf: ["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]
+      anyOf: ["treasury:read", "payment:create", "payment:allocate", "payment:cancel", "payment:clear_bounce", "remittance:manage", "withholding_tax:cancel"]
     },
     target: "commercial"
   },
@@ -1447,6 +1447,103 @@ const ROUTE_RULES: readonly RouteRule[] = [
     access: {
       kind: "permissions",
       anyOf: ["treasury:read", "payment:create", "payment:allocate"]
+    },
+    target: "commercial"
+  },
+  // Commercial Service — Treasury & Payments Lot 2 (Portfolio, Remittances, Clear/Bounce, Regularizations, RS Cancel)
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/payments/${UUID_SEG}/withholding-tax/cancel$`),
+    access: { kind: "permissions", anyOf: ["withholding_tax:cancel"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/payments/${UUID_SEG}/regularizations$`),
+    access: { kind: "permissions", anyOf: ["payment:allocate"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/payments/${UUID_SEG}/clear$`),
+    access: { kind: "permissions", anyOf: ["payment:clear_bounce"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/payments/${UUID_SEG}/bounce$`),
+    access: { kind: "permissions", anyOf: ["payment:clear_bounce"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/treasury\/remittances\/portfolio$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["treasury:read", "remittance:manage", "payment:clear_bounce", "payment:create"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/treasury\/remittances$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["treasury:read", "remittance:manage", "payment:clear_bounce"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/treasury\/remittances$/,
+    access: { kind: "permissions", anyOf: ["remittance:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/treasury/remittances/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["treasury:read", "remittance:manage", "payment:clear_bounce"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/treasury/remittances/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["remittance:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "DELETE",
+    pattern: new RegExp(`^/api/treasury/remittances/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["remittance:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/treasury/remittances/${UUID_SEG}/submit$`),
+    access: { kind: "permissions", anyOf: ["remittance:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/treasury/remittances/${UUID_SEG}/revert-to-draft$`),
+    access: { kind: "permissions", anyOf: ["remittance:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/treasury/remittances/${UUID_SEG}/clear-batch$`),
+    access: { kind: "permissions", anyOf: ["payment:clear_bounce"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/treasury/remittances/${UUID_SEG}/pdf$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["treasury:read", "remittance:manage", "payment:clear_bounce"]
     },
     target: "commercial"
   }

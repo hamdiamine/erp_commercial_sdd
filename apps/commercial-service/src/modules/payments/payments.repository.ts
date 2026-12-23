@@ -8,7 +8,11 @@ import type {
   PaymentStatus,
   Prisma,
   PrismaClient,
+  RemittanceLineStatus,
+  RemittanceStatus,
+  RemittanceType,
   TreasuryAccountType,
+  UnpaidHandlingPolicy,
   WithholdingCertStatus,
   WithholdingTaxBase
 } from "../../generated/prisma/index.js";
@@ -93,8 +97,42 @@ export interface WithholdingTaxRecord {
   numero_certificat_rs: string | null;
   date_certificat_rs: Date | null;
   statut_certificat: WithholdingCertStatus;
+  cancelled_at: Date | null;
+  cancelled_by: string | null;
+  motif_annulation: string | null;
   created_at: Date;
   updated_at: Date;
+}
+
+export interface PaymentRegularizationRecord {
+  id: string;
+  tenant_id: string;
+  reglement_regularisation_id: string;
+  reglement_impaye_id: string;
+  numero_reglement_lie: string;
+  montant_impute_tnd: string;
+  date_imputation: Date;
+  statut: AllocationStatus;
+  cancelled_at: Date | null;
+  cancelled_by: string | null;
+  motif_annulation: string | null;
+  created_at: Date;
+  created_by: string;
+}
+
+export interface PaymentRemittanceHistoryRecord {
+  id: string;
+  bordereau_id: string;
+  numero_bordereau: string;
+  type_bordereau: RemittanceType;
+  statut_bordereau: RemittanceStatus;
+  date_remise: Date;
+  reglement_id: string;
+  montant_tnd: string;
+  est_representation: boolean;
+  statut_ligne: RemittanceLineStatus;
+  date_sort: Date | null;
+  frais_bancaires_tnd: string;
 }
 
 export interface CustomerPaymentRecord {
@@ -120,10 +158,13 @@ export interface CustomerPaymentRecord {
   alerte_plafond_especes: boolean;
   encours_libere_tnd: string;
   date_encaissement: Date | null;
+  politique_impaye_appliquee: UnpaidHandlingPolicy | null;
+  reliquat_impaye_tnd: string;
+  nb_rejets: number;
   motif_rejet_id: string | null;
   motif_rejet: string | null;
   date_rejet: Date | null;
-  frais_rejet_tnd: string | null;
+  frais_rejet_tnd: string;
   notes: string | null;
   montant_lettres_fr: string | null;
   montant_lettres_ar: string | null;
@@ -136,6 +177,9 @@ export interface CustomerPaymentRecord {
   compte: PaymentAccountSummary | null;
   withholding_tax: WithholdingTaxRecord | null;
   allocations: PaymentAllocationRecord[];
+  regularizations_out: PaymentRegularizationRecord[];
+  regularizations_in: PaymentRegularizationRecord[];
+  remittances_history: PaymentRemittanceHistoryRecord[];
 }
 
 export interface UnpaidInvoiceRecord {
@@ -151,6 +195,7 @@ export interface UnpaidInvoiceRecord {
   reliquat_tnd: string;
   statut_facture: InvoiceStatus;
   statut_reglement: PaymentSettlementStatus;
+  has_retained_withholding_tax: boolean;
   modalite_paiement: {
     id: string;
     code: string;
@@ -174,6 +219,7 @@ export interface TreasuryRuntimeParameters {
   rs_taux_defaut_pct: string;
   rs_assiette_defaut: WithholdingTaxBase;
   encours_liberation_cheque_traite: "A_LA_RECEPTION" | "A_L_ENCAISSEMENT";
+  politique_traitement_impaye: UnpaidHandlingPolicy;
 }
 
 export interface ListPaymentsFilter {
@@ -237,6 +283,95 @@ export interface CreatePaymentAtomicParams {
     echeance_id: string | null;
     montant_impute_millimes: bigint;
   }>;
+  regularizations: Array<{
+    reglement_impaye_id: string;
+    montant_impute_millimes: bigint;
+  }>;
+}
+
+export interface RegularizationCreatedItem {
+  regularization_id: string;
+  bounced_payment_id: string;
+  montant_impute_tnd: string;
+  nouveau_reliquat_impaye_tnd: string;
+  bounced_payment_new_status: "IMPAYE" | "REGULARISE";
+}
+
+export interface RegularizePaymentAtomicParams {
+  tenantId: string;
+  userId: string;
+  paymentId: string;
+  regularizations: Array<{
+    reglement_impaye_id: string;
+    montant_impute_millimes: bigint;
+  }>;
+}
+
+export interface ClearPaymentAtomicParams {
+  tenantId: string;
+  userId: string;
+  paymentId: string;
+  dateEncaissement: Date;
+  fraisBancairesMillimes: bigint;
+}
+
+export interface ClearPaymentAtomicResult {
+  payment: CustomerPaymentRecord;
+  compteBanqueId: string;
+  bordereauId: string | null;
+  fraisBancairesTnd: string;
+  encoursLibereDeltaTnd: string;
+  wasRepresented: boolean;
+  reliquatImpayeSoldeTnd: string;
+  closedRemittance: {
+    remittance_id: string;
+    numero_bordereau: string;
+    nb_cleared: number;
+    nb_bounced: number;
+    closed_at: string;
+  } | null;
+}
+
+export interface BouncePaymentAtomicParams {
+  tenantId: string;
+  userId: string;
+  paymentId: string;
+  motifRejetId: string | null;
+  motifRejet: string | null;
+  dateRejet: Date;
+  fraisRejetMillimes: bigint;
+  debiterFraisBancaires: boolean;
+}
+
+export interface BouncePaymentAtomicResult {
+  payment: CustomerPaymentRecord;
+  bordereauId: string | null;
+  politiqueAppliquee: UnpaidHandlingPolicy;
+  reliquatImpayeTnd: string;
+  fraisRejetTnd: string;
+  nbRejets: number;
+  rsAction: "NONE" | "KEPT_ACTIVE" | "CANCELLED_AUTO";
+  motifRejetResolved: string;
+  encoursRestaureTnd: string;
+  reopenedInvoices: Array<{
+    invoice_id: string;
+    new_reliquat_tnd: string;
+    new_statut_reglement: "NON_REGLEE" | "REGLEE_PARTIELLEMENT";
+  }>;
+  closedRemittance: {
+    remittance_id: string;
+    numero_bordereau: string;
+    nb_cleared: number;
+    nb_bounced: number;
+    closed_at: string;
+  } | null;
+}
+
+export interface CancelWithholdingTaxAtomicParams {
+  tenantId: string;
+  userId: string;
+  paymentId: string;
+  motif: string;
 }
 
 export interface AllocatePaymentAtomicParams {
@@ -248,6 +383,91 @@ export interface AllocatePaymentAtomicParams {
     echeance_id: string | null;
     montant_impute_millimes: bigint;
   }>;
+}
+
+export interface RegularizationCreatedItem {
+  regularization_id: string;
+  bounced_payment_id: string;
+  montant_impute_tnd: string;
+  nouveau_reliquat_impaye_tnd: string;
+  bounced_payment_new_status: "IMPAYE" | "REGULARISE";
+}
+
+export interface RegularizePaymentAtomicParams {
+  tenantId: string;
+  userId: string;
+  paymentId: string;
+  regularizations: Array<{
+    reglement_impaye_id: string;
+    montant_impute_millimes: bigint;
+  }>;
+}
+
+export interface ClearPaymentAtomicParams {
+  tenantId: string;
+  userId: string;
+  paymentId: string;
+  dateEncaissement: Date;
+  fraisBancairesMillimes: bigint;
+}
+
+export interface ClearPaymentAtomicResult {
+  payment: CustomerPaymentRecord;
+  compteBanqueId: string;
+  bordereauId: string | null;
+  fraisBancairesTnd: string;
+  encoursLibereDeltaTnd: string;
+  wasRepresented: boolean;
+  reliquatImpayeSoldeTnd: string;
+  closedRemittance: {
+    remittance_id: string;
+    numero_bordereau: string;
+    nb_cleared: number;
+    nb_bounced: number;
+    closed_at: string;
+  } | null;
+}
+
+export interface BouncePaymentAtomicParams {
+  tenantId: string;
+  userId: string;
+  paymentId: string;
+  motifRejetId: string | null;
+  motifRejet: string | null;
+  dateRejet: Date;
+  fraisRejetMillimes: bigint;
+  debiterFraisBancaires: boolean;
+}
+
+export interface BouncePaymentAtomicResult {
+  payment: CustomerPaymentRecord;
+  bordereauId: string | null;
+  politiqueAppliquee: UnpaidHandlingPolicy;
+  reliquatImpayeTnd: string;
+  fraisRejetTnd: string;
+  nbRejets: number;
+  rsAction: "NONE" | "KEPT_ACTIVE" | "CANCELLED_AUTO";
+  motifRejetResolved: string;
+  encoursRestaureTnd: string;
+  reopenedInvoices: Array<{
+    invoice_id: string;
+    new_reliquat_tnd: string;
+    new_statut_reglement: "NON_REGLEE" | "REGLEE_PARTIELLEMENT";
+  }>;
+  closedRemittance: {
+    remittance_id: string;
+    numero_bordereau: string;
+    nb_cleared: number;
+    nb_bounced: number;
+    closed_at: string;
+  } | null;
+}
+
+export interface CancelWithholdingTaxAtomicParams {
+  tenantId: string;
+  userId: string;
+  paymentId: string;
+  motif: string;
 }
 
 export interface DeallocatePaymentAtomicParams {
@@ -279,15 +499,24 @@ export interface PaymentsRepository {
     customerId: string
   ): Promise<{
     customer: PaymentCustomerSummary;
+    politique_traitement_impaye: UnpaidHandlingPolicy;
     invoices: UnpaidInvoiceRecord[];
+    bounced_payments: CustomerPaymentRecord[];
     advances: CustomerPaymentRecord[];
   } | null>;
-  createPaymentAtomic(params: CreatePaymentAtomicParams): Promise<CustomerPaymentRecord>;
+  createPaymentAtomic(params: CreatePaymentAtomicParams): Promise<{
+    payment: CustomerPaymentRecord;
+    createdRegularizations: RegularizationCreatedItem[];
+  }>;
   allocatePaymentAtomic(
     params: AllocatePaymentAtomicParams
   ): Promise<{
     payment: CustomerPaymentRecord;
     createdAllocations: Array<{ allocation_id: string; invoice_id: string; montant_impute_tnd: string }>;
+  }>;
+  regularizePaymentAtomic(params: RegularizePaymentAtomicParams): Promise<{
+    payment: CustomerPaymentRecord;
+    createdRegularizations: RegularizationCreatedItem[];
   }>;
   deallocatePaymentAtomic(
     params: DeallocatePaymentAtomicParams
@@ -302,6 +531,13 @@ export interface PaymentsRepository {
     numeroCertificat: string,
     dateCertificat: Date
   ): Promise<CustomerPaymentRecord>;
+  cancelWithholdingTaxAtomic(params: CancelWithholdingTaxAtomicParams): Promise<{
+    payment: CustomerPaymentRecord;
+    withholdingTaxId: string;
+    cancelledAt: string;
+  }>;
+  clearPaymentAtomic(params: ClearPaymentAtomicParams): Promise<ClearPaymentAtomicResult>;
+  bouncePaymentAtomic(params: BouncePaymentAtomicParams): Promise<BouncePaymentAtomicResult>;
   cancelPaymentAtomic(params: CancelPaymentAtomicParams): Promise<CustomerPaymentRecord>;
 }
 
@@ -346,6 +582,39 @@ const PAYMENT_INCLUDE = {
         }
       }
     }
+  },
+  regularizations_out: {
+    orderBy: { created_at: "asc" as const },
+    include: {
+      reglement_impaye: {
+        select: {
+          numero_reglement: true
+        }
+      }
+    }
+  },
+  regularizations_in: {
+    orderBy: { created_at: "asc" as const },
+    include: {
+      reglement_regularisation: {
+        select: {
+          numero_reglement: true
+        }
+      }
+    }
+  },
+  remittance_lines: {
+    orderBy: { created_at: "asc" as const },
+    include: {
+      bordereau: {
+        select: {
+          numero_bordereau: true,
+          type_bordereau: true,
+          statut: true,
+          date_remise: true
+        }
+      }
+    }
   }
 } as const;
 
@@ -375,10 +644,13 @@ function mapPayment(row: RawPaymentWithInclude): CustomerPaymentRecord {
     alerte_plafond_especes: row.alerte_plafond_especes,
     encours_libere_tnd: row.encours_libere_tnd.toFixed(3),
     date_encaissement: row.date_encaissement,
+    politique_impaye_appliquee: row.politique_impaye_appliquee,
+    reliquat_impaye_tnd: row.reliquat_impaye_tnd.toFixed(3),
+    nb_rejets: row.nb_rejets,
     motif_rejet_id: row.motif_rejet_id,
     motif_rejet: row.motif_rejet,
     date_rejet: row.date_rejet,
-    frais_rejet_tnd: row.frais_rejet_tnd ? row.frais_rejet_tnd.toFixed(3) : null,
+    frais_rejet_tnd: row.frais_rejet_tnd.toFixed(3),
     notes: row.notes,
     montant_lettres_fr: row.montant_lettres_fr,
     montant_lettres_ar: row.montant_lettres_ar,
@@ -419,6 +691,9 @@ function mapPayment(row: RawPaymentWithInclude): CustomerPaymentRecord {
           numero_certificat_rs: row.withholding_tax.numero_certificat_rs,
           date_certificat_rs: row.withholding_tax.date_certificat_rs,
           statut_certificat: row.withholding_tax.statut_certificat,
+          cancelled_at: row.withholding_tax.cancelled_at,
+          cancelled_by: row.withholding_tax.cancelled_by,
+          motif_annulation: row.withholding_tax.motif_annulation,
           created_at: row.withholding_tax.created_at,
           updated_at: row.withholding_tax.updated_at
         }
@@ -442,6 +717,50 @@ function mapPayment(row: RawPaymentWithInclude): CustomerPaymentRecord {
       motif_annulation: al.motif_annulation,
       created_at: al.created_at,
       created_by: al.created_by
+    })),
+    regularizations_out: row.regularizations_out.map((reg) => ({
+      id: reg.id,
+      tenant_id: reg.tenant_id,
+      reglement_regularisation_id: reg.reglement_regularisation_id,
+      reglement_impaye_id: reg.reglement_impaye_id,
+      numero_reglement_lie: reg.reglement_impaye.numero_reglement,
+      montant_impute_tnd: reg.montant_impute_tnd.toFixed(3),
+      date_imputation: reg.date_imputation,
+      statut: reg.statut,
+      cancelled_at: reg.cancelled_at,
+      cancelled_by: reg.cancelled_by,
+      motif_annulation: reg.motif_annulation,
+      created_at: reg.created_at,
+      created_by: reg.created_by
+    })),
+    regularizations_in: row.regularizations_in.map((reg) => ({
+      id: reg.id,
+      tenant_id: reg.tenant_id,
+      reglement_regularisation_id: reg.reglement_regularisation_id,
+      reglement_impaye_id: reg.reglement_impaye_id,
+      numero_reglement_lie: reg.reglement_regularisation.numero_reglement,
+      montant_impute_tnd: reg.montant_impute_tnd.toFixed(3),
+      date_imputation: reg.date_imputation,
+      statut: reg.statut,
+      cancelled_at: reg.cancelled_at,
+      cancelled_by: reg.cancelled_by,
+      motif_annulation: reg.motif_annulation,
+      created_at: reg.created_at,
+      created_by: reg.created_by
+    })),
+    remittances_history: row.remittance_lines.map((line) => ({
+      id: line.id,
+      bordereau_id: line.bordereau_id,
+      numero_bordereau: line.bordereau.numero_bordereau,
+      type_bordereau: line.bordereau.type_bordereau,
+      statut_bordereau: line.bordereau.statut,
+      date_remise: line.bordereau.date_remise,
+      reglement_id: line.reglement_id,
+      montant_tnd: line.montant_tnd.toFixed(3),
+      est_representation: line.est_representation,
+      statut_ligne: line.statut_ligne,
+      date_sort: line.date_sort,
+      frais_bancaires_tnd: line.frais_bancaires_tnd.toFixed(3)
     }))
   };
 }
@@ -534,7 +853,7 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
         avances += unalloc;
         avancesCount += 1;
       }
-      if (rs > 0n) {
+      if (rs > 0n && p.withholding_tax?.statut_certificat !== "ANNULE") {
         totalRs += rs;
         if (p.withholding_tax?.statut_certificat === "EN_ATTENTE") {
           rsEnAttenteCount += 1;
@@ -616,7 +935,8 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
             "PLAFOND_PAIEMENT_ESPECES_MODE",
             "RS_TAUX_DEFAUT_PCT",
             "RS_ASSIETTE_DEFAUT",
-            "ENCOURS_LIBERATION_CHEQUE_TRAITE"
+            "ENCOURS_LIBERATION_CHEQUE_TRAITE",
+            "POLITIQUE_TRAITEMENT_IMPAYE"
           ]
         }
       }
@@ -628,6 +948,7 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
     const rsTauxParam = map.get("RS_TAUX_DEFAUT_PCT");
     const rsAssietteParam = map.get("RS_ASSIETTE_DEFAUT");
     const encoursParam = map.get("ENCOURS_LIBERATION_CHEQUE_TRAITE");
+    const impayePolicyParam = map.get("POLITIQUE_TRAITEMENT_IMPAYE");
 
     return {
       plafond_especes_tnd: plafondParam?.valeur_numerique
@@ -641,7 +962,11 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
       encours_liberation_cheque_traite:
         encoursParam?.valeur_string === "A_L_ENCAISSEMENT"
           ? "A_L_ENCAISSEMENT"
-          : "A_LA_RECEPTION"
+          : "A_LA_RECEPTION",
+      politique_traitement_impaye:
+        impayePolicyParam?.valeur_string === "REOUVERTURE_FACTURE"
+          ? "REOUVERTURE_FACTURE"
+          : "SUIVI_PIECE"
     };
   }
 
@@ -650,13 +975,16 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
     customerId: string
   ): Promise<{
     customer: PaymentCustomerSummary;
+    politique_traitement_impaye: UnpaidHandlingPolicy;
     invoices: UnpaidInvoiceRecord[];
+    bounced_payments: CustomerPaymentRecord[];
     advances: CustomerPaymentRecord[];
   } | null> {
     const customer = await this.findCustomer(tenantId, customerId);
     if (!customer) return null;
 
-    const [invoiceRows, advanceRows] = await Promise.all([
+    const [runtimeParams, invoiceRows, bouncedRows, advanceRows] = await Promise.all([
+      this.getRuntimeParameters(tenantId),
       this.prisma.salesInvoice.findMany({
         where: {
           tenant_id: tenantId,
@@ -677,9 +1005,30 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
           echeancier: {
             where: { statut: { not: "ANNULEE" } },
             orderBy: [{ date_echeance: "asc" }, { numero_tranche: "asc" }]
+          },
+          payment_allocations: {
+            where: {
+              reglement: {
+                statut: "IMPAYE",
+                politique_impaye_appliquee: "REOUVERTURE_FACTURE",
+                withholding_tax: { statut_certificat: "RECU" }
+              }
+            },
+            select: { id: true }
           }
         },
         orderBy: [{ date_echeance: "asc" }, { date_facture: "asc" }]
+      }),
+      this.prisma.customerPayment.findMany({
+        where: {
+          tenant_id: tenantId,
+          client_id: customerId,
+          statut: "IMPAYE",
+          politique_impaye_appliquee: "SUIVI_PIECE",
+          reliquat_impaye_tnd: { gt: 0 }
+        },
+        include: PAYMENT_INCLUDE,
+        orderBy: [{ date_rejet: "asc" }, { created_at: "asc" }]
       }),
       this.prisma.customerPayment.findMany({
         where: {
@@ -695,6 +1044,7 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
 
     return {
       customer,
+      politique_traitement_impaye: runtimeParams.politique_traitement_impaye,
       invoices: invoiceRows.map((inv) => ({
         id: inv.id,
         reference_facture: inv.reference_facture,
@@ -708,6 +1058,7 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
         reliquat_tnd: inv.reliquat_tnd.toFixed(3),
         statut_facture: inv.statut_facture,
         statut_reglement: inv.statut_reglement,
+        has_retained_withholding_tax: inv.payment_allocations.length > 0,
         modalite_paiement: {
           id: inv.modalite_paiement.id,
           code: inv.modalite_paiement.code,
@@ -724,6 +1075,7 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
           statut: tr.statut
         }))
       })),
+      bounced_payments: bouncedRows.map(mapPayment),
       advances: advanceRows.map(mapPayment)
     };
   }
@@ -1045,7 +1397,328 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
     return amountMillimes;
   }
 
-  async createPaymentAtomic(params: CreatePaymentAtomicParams): Promise<CustomerPaymentRecord> {
+  private async reverseAllocationPartialInTx(
+    tx: Prisma.TransactionClient,
+    params: {
+      tenantId: string;
+      userId: string;
+      allocation: {
+        id: string;
+        facture_id: string;
+        echeance_id: string | null;
+        montant_impute_tnd: Prisma.Decimal;
+      };
+      amountToReverseMillimes: bigint;
+      motif: string;
+    }
+  ): Promise<{
+    invoice_id: string;
+    new_reliquat_tnd: string;
+    new_statut_reglement: "NON_REGLEE" | "REGLEE_PARTIELLEMENT";
+  } | null> {
+    const allocAmount = tndToMillimesBigInt(params.allocation.montant_impute_tnd);
+    const reverseAmount =
+      params.amountToReverseMillimes >= allocAmount
+        ? allocAmount
+        : params.amountToReverseMillimes;
+    if (reverseAmount <= 0n) return null;
+
+    await tx.$queryRaw<Array<{ id: string }>>`
+      SELECT "id" FROM "com_facture"
+      WHERE "id" = ${params.allocation.facture_id}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+      FOR UPDATE
+    `;
+
+    const invoice = await tx.salesInvoice.findFirst({
+      where: { tenant_id: params.tenantId, id: params.allocation.facture_id },
+      include: {
+        echeancier: {
+          where: { statut: { not: "ANNULEE" } },
+          orderBy: [{ date_echeance: "desc" }, { numero_tranche: "desc" }]
+        }
+      }
+    });
+
+    let reopened: {
+      invoice_id: string;
+      new_reliquat_tnd: string;
+      new_statut_reglement: "NON_REGLEE" | "REGLEE_PARTIELLEMENT";
+    } | null = null;
+
+    if (invoice) {
+      const currentRegle = tndToMillimesBigInt(invoice.montant_regle_tnd);
+      const nextRegle = currentRegle > reverseAmount ? currentRegle - reverseAmount : 0n;
+      const netAPayer = tndToMillimesBigInt(invoice.net_a_payer_ttc);
+      const avoirs = tndToMillimesBigInt(invoice.montant_avoirs_tnd);
+      const nextReliquatRaw = netAPayer - avoirs - nextRegle;
+      const nextReliquat = nextReliquatRaw < 0n ? 0n : nextReliquatRaw;
+      const nextStatus: PaymentSettlementStatus =
+        nextRegle === 0n
+          ? "NON_REGLEE"
+          : nextReliquat === 0n
+            ? "REGLEE_TOTALEMENT"
+            : "REGLEE_PARTIELLEMENT";
+
+      await tx.salesInvoice.update({
+        where: { id: invoice.id },
+        data: {
+          montant_regle_tnd: millimesBigIntToTnd(nextRegle),
+          reliquat_tnd: millimesBigIntToTnd(nextReliquat),
+          statut_reglement: nextStatus,
+          updated_by: params.userId,
+          version_lock: { increment: 1 }
+        }
+      });
+
+      if (params.allocation.echeance_id) {
+        const target = invoice.echeancier.find((s) => s.id === params.allocation.echeance_id);
+        if (target) {
+          const cur = tndToMillimesBigInt(target.montant_regle_tnd);
+          const next = cur > reverseAmount ? cur - reverseAmount : 0n;
+          const sStatus: PaymentScheduleStatus =
+            next === 0n ? "EN_ATTENTE" : "REGLEE_PARTIELLEMENT";
+          await tx.paymentSchedule.update({
+            where: { id: target.id },
+            data: { montant_regle_tnd: millimesBigIntToTnd(next), statut: sStatus }
+          });
+        }
+      } else {
+        let remaining = reverseAmount;
+        for (const s of invoice.echeancier) {
+          if (remaining <= 0n) break;
+          const cur = tndToMillimesBigInt(s.montant_regle_tnd);
+          if (cur <= 0n) continue;
+          const deduct = remaining < cur ? remaining : cur;
+          const next = cur - deduct;
+          remaining -= deduct;
+          const sStatus: PaymentScheduleStatus =
+            next === 0n ? "EN_ATTENTE" : "REGLEE_PARTIELLEMENT";
+          await tx.paymentSchedule.update({
+            where: { id: s.id },
+            data: { montant_regle_tnd: millimesBigIntToTnd(next), statut: sStatus }
+          });
+        }
+      }
+
+      if (nextStatus === "NON_REGLEE" || nextStatus === "REGLEE_PARTIELLEMENT") {
+        reopened = {
+          invoice_id: invoice.id,
+          new_reliquat_tnd: millimesBigIntToTnd(nextReliquat),
+          new_statut_reglement: nextStatus
+        };
+      }
+    }
+
+    if (reverseAmount >= allocAmount) {
+      await tx.paymentAllocation.update({
+        where: { id: params.allocation.id },
+        data: {
+          statut: "ANNULE",
+          cancelled_at: new Date(),
+          cancelled_by: params.userId,
+          motif_annulation: params.motif
+        }
+      });
+    } else {
+      await tx.paymentAllocation.update({
+        where: { id: params.allocation.id },
+        data: {
+          montant_impute_tnd: millimesBigIntToTnd(allocAmount - reverseAmount),
+          motif_annulation: `Contre-passation partielle (RS RECU conservée) : ${params.motif}`
+        }
+      });
+    }
+
+    return reopened;
+  }
+
+  private async applyRegularizationsInTx(
+    tx: Prisma.TransactionClient,
+    params: {
+      tenantId: string;
+      userId: string;
+      regularizationPaymentId: string;
+      clientId: string;
+      availableBalanceMillimes: bigint;
+      regularizations: Array<{
+        reglement_impaye_id: string;
+        montant_impute_millimes: bigint;
+      }>;
+    }
+  ): Promise<{
+    totalRegularizedMillimes: bigint;
+    created: RegularizationCreatedItem[];
+  }> {
+    if (params.regularizations.length === 0) {
+      return { totalRegularizedMillimes: 0n, created: [] };
+    }
+
+    const totalRequested = params.regularizations.reduce(
+      (sum, item) => sum + item.montant_impute_millimes,
+      0n
+    );
+    if (totalRequested > params.availableBalanceMillimes) {
+      throw new AppError(
+        400,
+        "ERR-PAY-ALLOCATION-EXCEEDS-BALANCE",
+        "La somme des régularisations dépasse le solde disponible du règlement"
+      );
+    }
+
+    const uniqueTargetIds = Array.from(
+      new Set(params.regularizations.map((r) => r.reglement_impaye_id))
+    ).sort();
+    for (const targetId of uniqueTargetIds) {
+      if (targetId === params.regularizationPaymentId) {
+        throw new AppError(
+          400,
+          "ERR-PAY-REGULARIZATION-NOT-ELIGIBLE",
+          "Un règlement ne peut pas se régulariser lui-même"
+        );
+      }
+      await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT "id" FROM "com_reglement"
+        WHERE "id" = ${targetId}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+        FOR UPDATE
+      `;
+    }
+
+    const targets = await tx.customerPayment.findMany({
+      where: {
+        tenant_id: params.tenantId,
+        id: { in: uniqueTargetIds }
+      }
+    });
+
+    const targetMap = new Map(targets.map((t) => [t.id, t]));
+    const targetRemaining = new Map<string, bigint>();
+
+    for (const targetId of uniqueTargetIds) {
+      const t = targetMap.get(targetId);
+      if (
+        !t ||
+        t.client_id !== params.clientId ||
+        t.statut !== "IMPAYE" ||
+        t.politique_impaye_appliquee !== "SUIVI_PIECE"
+      ) {
+        throw new AppError(
+          400,
+          "ERR-PAY-REGULARIZATION-NOT-ELIGIBLE",
+          "La pièce cible n'est pas une pièce impayée éligible à la régularisation (mode SUIVI_PIECE)"
+        );
+      }
+      const rel = tndToMillimesBigInt(t.reliquat_impaye_tnd);
+      if (rel <= 0n) {
+        throw new AppError(
+          400,
+          "ERR-PAY-REGULARIZATION-NOT-ELIGIBLE",
+          "La pièce impayée cible ne présente plus aucun reliquat à régulariser"
+        );
+      }
+      targetRemaining.set(targetId, rel);
+    }
+
+    const created: RegularizationCreatedItem[] = [];
+
+    for (const item of params.regularizations) {
+      const rem = targetRemaining.get(item.reglement_impaye_id)!;
+      if (item.montant_impute_millimes <= 0n || item.montant_impute_millimes > rem) {
+        throw new AppError(
+          400,
+          "ERR-PAY-REGULARIZATION-EXCEEDS-RELIQUAT",
+          "Le montant de régularisation dépasse le reliquat impayé de la pièce cible"
+        );
+      }
+      const nextRem = rem - item.montant_impute_millimes;
+      targetRemaining.set(item.reglement_impaye_id, nextRem);
+
+      const regRow = await tx.paymentRegularization.create({
+        data: {
+          tenant_id: params.tenantId,
+          reglement_regularisation_id: params.regularizationPaymentId,
+          reglement_impaye_id: item.reglement_impaye_id,
+          montant_impute_tnd: millimesBigIntToTnd(item.montant_impute_millimes),
+          statut: "ACTIF",
+          created_by: params.userId
+        }
+      });
+
+      const nextStatus: "IMPAYE" | "REGULARISE" = nextRem === 0n ? "REGULARISE" : "IMPAYE";
+      created.push({
+        regularization_id: regRow.id,
+        bounced_payment_id: item.reglement_impaye_id,
+        montant_impute_tnd: millimesBigIntToTnd(item.montant_impute_millimes),
+        nouveau_reliquat_impaye_tnd: millimesBigIntToTnd(nextRem),
+        bounced_payment_new_status: nextStatus
+      });
+    }
+
+    for (const [targetId, nextRem] of targetRemaining.entries()) {
+      await tx.customerPayment.update({
+        where: { id: targetId },
+        data: {
+          reliquat_impaye_tnd: millimesBigIntToTnd(nextRem),
+          statut: nextRem === 0n ? "REGULARISE" : "IMPAYE",
+          updated_by: params.userId,
+          version_lock: { increment: 1 }
+        }
+      });
+    }
+
+    return {
+      totalRegularizedMillimes: totalRequested,
+      created
+    };
+  }
+
+  private async checkAndCloseRemittanceInTx(
+    tx: Prisma.TransactionClient,
+    tenantId: string,
+    bordereauId: string,
+    userId: string
+  ): Promise<{
+    remittance_id: string;
+    numero_bordereau: string;
+    nb_cleared: number;
+    nb_bounced: number;
+    closed_at: string;
+  } | null> {
+    const remittance = await tx.bankRemittance.findFirst({
+      where: { tenant_id: tenantId, id: bordereauId },
+      include: { lignes: true }
+    });
+    if (!remittance || remittance.statut !== "REMIS") return null;
+
+    const pendingCount = remittance.lignes.filter((l) => l.statut_ligne === "EN_ATTENTE").length;
+    if (pendingCount > 0) return null;
+
+    const nbCleared = remittance.lignes.filter((l) => l.statut_ligne === "ENCAISSE").length;
+    const nbBounced = remittance.lignes.filter((l) => l.statut_ligne === "IMPAYE").length;
+    const closedAt = new Date();
+
+    await tx.bankRemittance.update({
+      where: { id: remittance.id },
+      data: {
+        statut: "CLOTURE",
+        closed_at: closedAt,
+        updated_by: userId,
+        version_lock: { increment: 1 }
+      }
+    });
+
+    return {
+      remittance_id: remittance.id,
+      numero_bordereau: remittance.numero_bordereau,
+      nb_cleared: nbCleared,
+      nb_bounced: nbBounced,
+      closed_at: closedAt.toISOString()
+    };
+  }
+
+  async createPaymentAtomic(params: CreatePaymentAtomicParams): Promise<{
+    payment: CustomerPaymentRecord;
+    createdRegularizations: RegularizationCreatedItem[];
+  }> {
     return this.prisma.$transaction(async (tx) => {
       // 1. Sequential gapless numbering REG-YYYY-NNNNN
       const seqRows = await tx.$queryRaw<Array<{ dernier_numero: number }>>`
@@ -1150,7 +1823,10 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
         });
       }
 
-      // 5. Apply initial allocations if provided
+      // 5. Apply initial allocations & regularizations if provided
+      let totalImputedMillimes = 0n;
+      let createdRegularizations: RegularizationCreatedItem[] = [];
+
       if (params.allocations.length > 0) {
         const { totalAllocatedMillimes } = await this.applyAllocationsInTx(tx, {
           tenantId: params.tenantId,
@@ -1160,13 +1836,29 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
           availableBalanceMillimes: params.montantTotalMillimes,
           allocations: params.allocations
         });
+        totalImputedMillimes += totalAllocatedMillimes;
+      }
 
+      if (params.regularizations.length > 0) {
+        const { totalRegularizedMillimes, created } = await this.applyRegularizationsInTx(tx, {
+          tenantId: params.tenantId,
+          userId: params.userId,
+          regularizationPaymentId: createdPayment.id,
+          clientId: params.clientId,
+          availableBalanceMillimes: params.montantTotalMillimes - totalImputedMillimes,
+          regularizations: params.regularizations
+        });
+        totalImputedMillimes += totalRegularizedMillimes;
+        createdRegularizations = created;
+      }
+
+      if (totalImputedMillimes > 0n) {
         await tx.customerPayment.update({
           where: { id: createdPayment.id },
           data: {
-            montant_lettre_tnd: millimesBigIntToTnd(totalAllocatedMillimes),
+            montant_lettre_tnd: millimesBigIntToTnd(totalImputedMillimes),
             solde_non_lettre_tnd: millimesBigIntToTnd(
-              params.montantTotalMillimes - totalAllocatedMillimes
+              params.montantTotalMillimes - totalImputedMillimes
             )
           }
         });
@@ -1202,7 +1894,10 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
         where: { id: createdPayment.id },
         include: PAYMENT_INCLUDE
       });
-      return mapPayment(full);
+      return {
+        payment: mapPayment(full),
+        createdRegularizations
+      };
     });
   }
 
@@ -1396,6 +2091,637 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
     });
   }
 
+  async regularizePaymentAtomic(params: RegularizePaymentAtomicParams): Promise<{
+    payment: CustomerPaymentRecord;
+    createdRegularizations: RegularizationCreatedItem[];
+  }> {
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT "id" FROM "com_reglement"
+        WHERE "id" = ${params.paymentId}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+        FOR UPDATE
+      `;
+
+      const payment = await tx.customerPayment.findFirst({
+        where: { tenant_id: params.tenantId, id: params.paymentId },
+        include: {
+          regularizations_out: { where: { statut: "ACTIF" } }
+        }
+      });
+      if (!payment) {
+        throw new AppError(404, "NOT_FOUND", "Règlement introuvable");
+      }
+      if (payment.statut === "ANNULE" || payment.statut === "IMPAYE") {
+        throw new AppError(
+          409,
+          "ERR-PAY-INVALID-TRANSITION",
+          "Impossible d'imputer un règlement annulé ou impayé sur une pièce impayée"
+        );
+      }
+
+      const available = tndToMillimesBigInt(payment.solde_non_lettre_tnd);
+      if (available <= 0n) {
+        throw new AppError(
+          400,
+          "ERR-PAY-ALLOCATION-EXCEEDS-BALANCE",
+          "Ce règlement ne dispose d'aucun solde non lettré"
+        );
+      }
+
+      // Anti-double RS guard: RS cannot finance a bounced piece regularization
+      const montantRs = tndToMillimesBigInt(payment.montant_rs_tnd);
+      const montantEncaisse = tndToMillimesBigInt(payment.montant_encaisse_tnd);
+      const alreadyReg = payment.regularizations_out.reduce(
+        (sum, r) => sum + tndToMillimesBigInt(r.montant_impute_tnd),
+        0n
+      );
+      const totalRequested = params.regularizations.reduce(
+        (sum, r) => sum + r.montant_impute_millimes,
+        0n
+      );
+      if (montantRs > 0n && alreadyReg + totalRequested > montantEncaisse) {
+        throw new AppError(
+          400,
+          "ERR-REG-RS-FORBIDDEN-ON-BOUNCED",
+          "La Retenue à la Source (RS) est strictement interdite sur la part imputée à une pièce impayée"
+        );
+      }
+
+      const { totalRegularizedMillimes, created } = await this.applyRegularizationsInTx(tx, {
+        tenantId: params.tenantId,
+        userId: params.userId,
+        regularizationPaymentId: payment.id,
+        clientId: payment.client_id,
+        availableBalanceMillimes: available,
+        regularizations: params.regularizations
+      });
+
+      const currentLettre = tndToMillimesBigInt(payment.montant_lettre_tnd);
+      const nextLettre = currentLettre + totalRegularizedMillimes;
+      const nextNonLettre = available - totalRegularizedMillimes;
+
+      await tx.customerPayment.update({
+        where: { id: payment.id },
+        data: {
+          montant_lettre_tnd: millimesBigIntToTnd(nextLettre),
+          solde_non_lettre_tnd: millimesBigIntToTnd(nextNonLettre),
+          updated_by: params.userId,
+          version_lock: { increment: 1 }
+        }
+      });
+
+      const full = await tx.customerPayment.findUniqueOrThrow({
+        where: { id: payment.id },
+        include: PAYMENT_INCLUDE
+      });
+
+      return {
+        payment: mapPayment(full),
+        createdRegularizations: created
+      };
+    });
+  }
+
+  async cancelWithholdingTaxAtomic(params: CancelWithholdingTaxAtomicParams): Promise<{
+    payment: CustomerPaymentRecord;
+    withholdingTaxId: string;
+    cancelledAt: string;
+  }> {
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT "id" FROM "com_reglement"
+        WHERE "id" = ${params.paymentId}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+        FOR UPDATE
+      `;
+
+      const payment = await tx.customerPayment.findFirst({
+        where: { tenant_id: params.tenantId, id: params.paymentId },
+        include: { withholding_tax: true }
+      });
+      if (!payment) {
+        throw new AppError(404, "NOT_FOUND", "Règlement introuvable");
+      }
+      if (!payment.withholding_tax) {
+        throw new AppError(
+          404,
+          "ERR-PAY-WITHHOLDING-NOT-FOUND",
+          "Ce règlement ne comporte pas de retenue à la source"
+        );
+      }
+      if (
+        payment.statut !== "IMPAYE" ||
+        payment.politique_impaye_appliquee !== "SUIVI_PIECE" ||
+        payment.withholding_tax.statut_certificat !== "EN_ATTENTE"
+      ) {
+        throw new AppError(
+          409,
+          "ERR-RS-CANCEL-NOT-ELIGIBLE",
+          "L'annulation manuelle de la RS n'est autorisée que sur une pièce IMPAYE en mode SUIVI_PIECE dont le certificat RS est EN_ATTENTE"
+        );
+      }
+
+      const cancelledAt = new Date();
+      await tx.withholdingTax.update({
+        where: { id: payment.withholding_tax.id },
+        data: {
+          statut_certificat: "ANNULE",
+          cancelled_at: cancelledAt,
+          cancelled_by: params.userId,
+          motif_annulation: params.motif,
+          updated_by: params.userId,
+          version_lock: { increment: 1 }
+        }
+      });
+
+      const full = await tx.customerPayment.findUniqueOrThrow({
+        where: { id: payment.id },
+        include: PAYMENT_INCLUDE
+      });
+
+      return {
+        payment: mapPayment(full),
+        withholdingTaxId: payment.withholding_tax.id,
+        cancelledAt: cancelledAt.toISOString()
+      };
+    });
+  }
+
+  async clearPaymentAtomic(params: ClearPaymentAtomicParams): Promise<ClearPaymentAtomicResult> {
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT "id" FROM "com_reglement"
+        WHERE "id" = ${params.paymentId}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+        FOR UPDATE
+      `;
+
+      const payment = await tx.customerPayment.findFirst({
+        where: { tenant_id: params.tenantId, id: params.paymentId },
+        include: {
+          remittance_lines: {
+            where: { statut_ligne: "EN_ATTENTE" },
+            include: { bordereau: true }
+          }
+        }
+      });
+      if (!payment) {
+        throw new AppError(404, "NOT_FOUND", "Règlement introuvable");
+      }
+      if (
+        (payment.mode_reglement !== "CHEQUE" && payment.mode_reglement !== "EFFET_TRAITE") ||
+        payment.statut !== "REMIS_EN_BANQUE"
+      ) {
+        throw new AppError(
+          409,
+          "ERR-PAY-INVALID-TRANSITION",
+          "Seuls les chèques ou traites au statut REMIS_EN_BANQUE peuvent être encaissés"
+        );
+      }
+
+      const activeLine = payment.remittance_lines[0] ?? null;
+      const compteBanqueId = activeLine?.bordereau.compte_banque_id ?? payment.compte_tresorerie_id;
+      if (!compteBanqueId) {
+        throw new AppError(
+          409,
+          "ERR-PAY-INVALID-TRANSITION",
+          "Aucun compte bancaire n'est associé à cette pièce remise en banque"
+        );
+      }
+
+      const montantEncaisse = tndToMillimesBigInt(payment.montant_encaisse_tnd);
+      const montantTotal = tndToMillimesBigInt(payment.montant_total_tnd);
+      const reliquatImpayeBefore = tndToMillimesBigInt(payment.reliquat_impaye_tnd);
+      const encoursLibereBefore = tndToMillimesBigInt(payment.encours_libere_tnd);
+      const wasRepresented = activeLine?.est_representation === true || reliquatImpayeBefore > 0n;
+
+      // 1. Lock bank account & record CREDIT (REMISE_BANQUE) + optional DEBIT (FRAIS_BANCAIRES)
+      const lockedAcc = await tx.$queryRaw<Array<{ solde_courant_tnd: string }>>`
+        SELECT "solde_courant_tnd"::text
+        FROM "ref_compte_tresorerie"
+        WHERE "id" = ${compteBanqueId}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+        FOR UPDATE
+      `;
+      const soldeAvantCredit = tndToMillimesBigInt(lockedAcc[0]?.solde_courant_tnd ?? "0.000");
+      const soldeApresCredit = soldeAvantCredit + montantEncaisse;
+
+      await tx.treasuryMovement.create({
+        data: {
+          tenant_id: params.tenantId,
+          compte_tresorerie_id: compteBanqueId,
+          reglement_id: payment.id,
+          bordereau_id: activeLine?.bordereau_id ?? null,
+          type_mouvement: "REMISE_BANQUE",
+          sens: "ENTREE",
+          montant_tnd: millimesBigIntToTnd(montantEncaisse),
+          solde_avant_tnd: millimesBigIntToTnd(soldeAvantCredit),
+          solde_apres_tnd: millimesBigIntToTnd(soldeApresCredit),
+          date_mouvement: params.dateEncaissement,
+          reference_externe: activeLine?.bordereau.numero_bordereau ?? payment.numero_reglement,
+          motif: `Encaissement bancaire ${payment.numero_reglement}`,
+          created_by: params.userId
+        }
+      });
+
+      let finalBankBalance = soldeApresCredit;
+      if (params.fraisBancairesMillimes > 0n) {
+        finalBankBalance = soldeApresCredit - params.fraisBancairesMillimes;
+        await tx.treasuryMovement.create({
+          data: {
+            tenant_id: params.tenantId,
+            compte_tresorerie_id: compteBanqueId,
+            reglement_id: payment.id,
+            bordereau_id: activeLine?.bordereau_id ?? null,
+            type_mouvement: "FRAIS_BANCAIRES",
+            sens: "SORTIE",
+            montant_tnd: millimesBigIntToTnd(params.fraisBancairesMillimes),
+            solde_avant_tnd: millimesBigIntToTnd(soldeApresCredit),
+            solde_apres_tnd: millimesBigIntToTnd(finalBankBalance),
+            date_mouvement: params.dateEncaissement,
+            reference_externe: activeLine?.bordereau.numero_bordereau ?? payment.numero_reglement,
+            motif: `Frais bancaires encaissement ${payment.numero_reglement}`,
+            created_by: params.userId
+          }
+        });
+      }
+
+      await tx.treasuryAccount.update({
+        where: { id: compteBanqueId },
+        data: {
+          solde_courant_tnd: millimesBigIntToTnd(finalBankBalance),
+          updated_by: params.userId,
+          version_lock: { increment: 1 }
+        }
+      });
+
+      // 2. Customer encours liberation
+      let encoursDelta = 0n;
+      let nextEncoursLibere = encoursLibereBefore;
+      if (wasRepresented && reliquatImpayeBefore > 0n) {
+        encoursDelta = montantEncaisse;
+        nextEncoursLibere = encoursLibereBefore + montantEncaisse;
+      } else if (encoursLibereBefore === 0n) {
+        encoursDelta = montantTotal;
+        nextEncoursLibere = montantTotal;
+      }
+
+      if (encoursDelta > 0n) {
+        const lockedClients = await tx.$queryRaw<Array<{ encours_consomme_tnd: string }>>`
+          SELECT "encours_consomme_tnd"::text
+          FROM "ref_client"
+          WHERE "id" = ${payment.client_id}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+          FOR UPDATE
+        `;
+        const currentEncours = tndToMillimesBigInt(
+          lockedClients[0]?.encours_consomme_tnd ?? "0.000"
+        );
+        const nextEncours = currentEncours > encoursDelta ? currentEncours - encoursDelta : 0n;
+        await tx.customer.update({
+          where: { id: payment.client_id },
+          data: {
+            encours_consomme_tnd: millimesBigIntToTnd(nextEncours),
+            updated_by: params.userId,
+            version_lock: { increment: 1 }
+          }
+        });
+      }
+
+      // 3. Update payment & active remittance line
+      await tx.customerPayment.update({
+        where: { id: payment.id },
+        data: {
+          statut: "ENCAISSE",
+          date_encaissement: params.dateEncaissement,
+          reliquat_impaye_tnd: "0.000",
+          encours_libere_tnd: millimesBigIntToTnd(nextEncoursLibere),
+          updated_by: params.userId,
+          version_lock: { increment: 1 }
+        }
+      });
+
+      let closedRemittance: ClearPaymentAtomicResult["closedRemittance"] = null;
+      if (activeLine) {
+        await tx.bankRemittanceLine.update({
+          where: { id: activeLine.id },
+          data: {
+            statut_ligne: "ENCAISSE",
+            date_sort: params.dateEncaissement,
+            frais_bancaires_tnd: millimesBigIntToTnd(params.fraisBancairesMillimes)
+          }
+        });
+        closedRemittance = await this.checkAndCloseRemittanceInTx(
+          tx,
+          params.tenantId,
+          activeLine.bordereau_id,
+          params.userId
+        );
+      }
+
+      const full = await tx.customerPayment.findUniqueOrThrow({
+        where: { id: payment.id },
+        include: PAYMENT_INCLUDE
+      });
+
+      return {
+        payment: mapPayment(full),
+        compteBanqueId,
+        bordereauId: activeLine?.bordereau_id ?? null,
+        fraisBancairesTnd: millimesBigIntToTnd(params.fraisBancairesMillimes),
+        encoursLibereDeltaTnd: millimesBigIntToTnd(encoursDelta),
+        wasRepresented,
+        reliquatImpayeSoldeTnd: millimesBigIntToTnd(reliquatImpayeBefore),
+        closedRemittance
+      };
+    });
+  }
+
+  async bouncePaymentAtomic(params: BouncePaymentAtomicParams): Promise<BouncePaymentAtomicResult> {
+    return this.prisma.$transaction(async (tx) => {
+      await tx.$queryRaw<Array<{ id: string }>>`
+        SELECT "id" FROM "com_reglement"
+        WHERE "id" = ${params.paymentId}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+        FOR UPDATE
+      `;
+
+      const payment = await tx.customerPayment.findFirst({
+        where: { tenant_id: params.tenantId, id: params.paymentId },
+        include: {
+          withholding_tax: true,
+          allocations: {
+            where: { statut: "ACTIF" },
+            orderBy: { created_at: "desc" }
+          },
+          remittance_lines: {
+            where: { statut_ligne: "EN_ATTENTE" },
+            include: { bordereau: true }
+          }
+        }
+      });
+      if (!payment) {
+        throw new AppError(404, "NOT_FOUND", "Règlement introuvable");
+      }
+      if (
+        (payment.mode_reglement !== "CHEQUE" && payment.mode_reglement !== "EFFET_TRAITE") ||
+        (payment.statut !== "REMIS_EN_BANQUE" && payment.statut !== "EN_PORTEFEUILLE")
+      ) {
+        throw new AppError(
+          409,
+          "ERR-PAY-INVALID-TRANSITION",
+          "Seuls les chèques ou traites REMIS_EN_BANQUE ou EN_PORTEFEUILLE peuvent être déclarés impayés"
+        );
+      }
+
+      // Resolve motif_rejet from reference if motif_rejet_id provided
+      let resolvedMotif = params.motifRejet?.trim() ?? "";
+      if (params.motifRejetId) {
+        const reason = await tx.reasonAction.findFirst({
+          where: {
+            tenant_id: params.tenantId,
+            id: params.motifRejetId,
+            categorie_usage: "MOTIF_REJET"
+          }
+        });
+        if (!reason) {
+          throw new AppError(404, "NOT_FOUND", "Motif de rejet introuvable");
+        }
+        if (!resolvedMotif) {
+          resolvedMotif = reason.libelle_fr;
+        }
+      }
+      if (!resolvedMotif) {
+        throw new AppError(400, "VALIDATION_ERROR", "Le motif de rejet est obligatoire");
+      }
+
+      // Snapshot policy: freeze on 1st bounce, keep existing snapshot on subsequent bounces
+      let policy: UnpaidHandlingPolicy;
+      if (payment.politique_impaye_appliquee) {
+        policy = payment.politique_impaye_appliquee;
+      } else {
+        const paramRow = await tx.generalParameter.findFirst({
+          where: { tenant_id: params.tenantId, code: "POLITIQUE_TRAITEMENT_IMPAYE" }
+        });
+        policy =
+          paramRow?.valeur_string === "REOUVERTURE_FACTURE"
+            ? "REOUVERTURE_FACTURE"
+            : "SUIVI_PIECE";
+      }
+
+      const activeLine = payment.remittance_lines[0] ?? null;
+      const compteBanqueId = activeLine?.bordereau.compte_banque_id ?? payment.compte_tresorerie_id;
+
+      // Debit rejection fees on bank account if requested
+      if (params.fraisRejetMillimes > 0n && params.debiterFraisBancaires && compteBanqueId) {
+        const lockedAcc = await tx.$queryRaw<Array<{ solde_courant_tnd: string }>>`
+          SELECT "solde_courant_tnd"::text
+          FROM "ref_compte_tresorerie"
+          WHERE "id" = ${compteBanqueId}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+          FOR UPDATE
+        `;
+        const soldeAvant = tndToMillimesBigInt(lockedAcc[0]?.solde_courant_tnd ?? "0.000");
+        const soldeApres = soldeAvant - params.fraisRejetMillimes;
+
+        await tx.treasuryAccount.update({
+          where: { id: compteBanqueId },
+          data: {
+            solde_courant_tnd: millimesBigIntToTnd(soldeApres),
+            updated_by: params.userId,
+            version_lock: { increment: 1 }
+          }
+        });
+
+        await tx.treasuryMovement.create({
+          data: {
+            tenant_id: params.tenantId,
+            compte_tresorerie_id: compteBanqueId,
+            reglement_id: payment.id,
+            bordereau_id: activeLine?.bordereau_id ?? null,
+            type_mouvement: "REJET_IMPAYE",
+            sens: "SORTIE",
+            montant_tnd: millimesBigIntToTnd(params.fraisRejetMillimes),
+            solde_avant_tnd: millimesBigIntToTnd(soldeAvant),
+            solde_apres_tnd: millimesBigIntToTnd(soldeApres),
+            date_mouvement: params.dateRejet,
+            reference_externe: activeLine?.bordereau.numero_bordereau ?? payment.numero_reglement,
+            motif: `Frais de rejet impayé : ${resolvedMotif}`,
+            created_by: params.userId
+          }
+        });
+      }
+
+      const montantEncaisse = tndToMillimesBigInt(payment.montant_encaisse_tnd);
+      const montantRs = tndToMillimesBigInt(payment.montant_rs_tnd);
+      const encoursLibereBefore = tndToMillimesBigInt(payment.encours_libere_tnd);
+      const nextNbRejets = payment.nb_rejets + 1;
+
+      let nextReliquatImpaye = 0n;
+      let nextEncoursLibere = encoursLibereBefore;
+      let encoursToRestore = 0n;
+      let rsAction: "NONE" | "KEPT_ACTIVE" | "CANCELLED_AUTO" = "NONE";
+      let nextMontantLettre = tndToMillimesBigInt(payment.montant_lettre_tnd);
+      let nextSoldeNonLettre = tndToMillimesBigInt(payment.solde_non_lettre_tnd);
+      const reopenedInvoices: BouncePaymentAtomicResult["reopenedInvoices"] = [];
+
+      if (policy === "SUIVI_PIECE") {
+        // Branch A: invoices remain settled, piece carries reliquat_impaye_tnd = montant_encaisse_tnd (net only)
+        nextReliquatImpaye = montantEncaisse;
+        rsAction = payment.withholding_tax ? "KEPT_ACTIVE" : "NONE";
+
+        // Restore encours if it was liberated at reception (only on 1st bounce when encoursLibereBefore > montantRs)
+        if (encoursLibereBefore > montantRs) {
+          encoursToRestore = encoursLibereBefore - montantRs;
+          nextEncoursLibere = montantRs;
+        }
+      } else {
+        // Branch B: REOUVERTURE_FACTURE
+        nextReliquatImpaye = 0n;
+        const hasReceivedRs =
+          payment.withholding_tax !== null &&
+          payment.withholding_tax.statut_certificat === "RECU";
+
+        if (!hasReceivedRs) {
+          // RS absent or EN_ATTENTE -> cancel RS automatically and reopen 100% (net + RS)
+          if (payment.withholding_tax && payment.withholding_tax.statut_certificat === "EN_ATTENTE") {
+            await tx.withholdingTax.update({
+              where: { id: payment.withholding_tax.id },
+              data: {
+                statut_certificat: "ANNULE",
+                cancelled_at: new Date(),
+                cancelled_by: params.userId,
+                motif_annulation: `Rejet impayé (REOUVERTURE_FACTURE) : ${resolvedMotif}`,
+                updated_by: params.userId,
+                version_lock: { increment: 1 }
+              }
+            });
+            rsAction = "CANCELLED_AUTO";
+          } else {
+            rsAction = "NONE";
+          }
+
+          for (const alloc of payment.allocations) {
+            const allocAmt = tndToMillimesBigInt(alloc.montant_impute_tnd);
+            const reopened = await this.reverseAllocationPartialInTx(tx, {
+              tenantId: params.tenantId,
+              userId: params.userId,
+              allocation: alloc,
+              amountToReverseMillimes: allocAmt,
+              motif: `Rejet impayé : ${resolvedMotif}`
+            });
+            if (reopened) reopenedInvoices.push(reopened);
+          }
+
+          encoursToRestore = encoursLibereBefore;
+          nextEncoursLibere = 0n;
+          nextMontantLettre = 0n;
+          nextSoldeNonLettre = 0n;
+        } else {
+          // RS is already RECU -> keep RS active, reverse ONLY net bounced amount (montant_encaisse_tnd)
+          rsAction = "KEPT_ACTIVE";
+          let remainingToReverse = montantEncaisse;
+          for (const alloc of payment.allocations) {
+            if (remainingToReverse <= 0n) break;
+            const allocAmt = tndToMillimesBigInt(alloc.montant_impute_tnd);
+            const take = remainingToReverse < allocAmt ? remainingToReverse : allocAmt;
+            const reopened = await this.reverseAllocationPartialInTx(tx, {
+              tenantId: params.tenantId,
+              userId: params.userId,
+              allocation: alloc,
+              amountToReverseMillimes: take,
+              motif: `Rejet impayé (RS RECU conservée) : ${resolvedMotif}`
+            });
+            if (reopened) reopenedInvoices.push(reopened);
+            remainingToReverse -= take;
+          }
+
+          if (encoursLibereBefore > montantRs) {
+            encoursToRestore = encoursLibereBefore - montantRs;
+            nextEncoursLibere = montantRs;
+          }
+          const reversedTotal = montantEncaisse - remainingToReverse;
+          nextMontantLettre =
+            nextMontantLettre > reversedTotal ? nextMontantLettre - reversedTotal : 0n;
+          nextSoldeNonLettre = 0n;
+        }
+      }
+
+      if (encoursToRestore > 0n) {
+        const lockedClients = await tx.$queryRaw<Array<{ encours_consomme_tnd: string }>>`
+          SELECT "encours_consomme_tnd"::text
+          FROM "ref_client"
+          WHERE "id" = ${payment.client_id}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+          FOR UPDATE
+        `;
+        const currentEncours = tndToMillimesBigInt(
+          lockedClients[0]?.encours_consomme_tnd ?? "0.000"
+        );
+        await tx.customer.update({
+          where: { id: payment.client_id },
+          data: {
+            encours_consomme_tnd: millimesBigIntToTnd(currentEncours + encoursToRestore),
+            updated_by: params.userId,
+            version_lock: { increment: 1 }
+          }
+        });
+      }
+
+      const prevFraisRejet = tndToMillimesBigInt(payment.frais_rejet_tnd);
+      const totalFraisRejet = prevFraisRejet + params.fraisRejetMillimes;
+
+      await tx.customerPayment.update({
+        where: { id: payment.id },
+        data: {
+          statut: "IMPAYE",
+          politique_impaye_appliquee: policy,
+          reliquat_impaye_tnd: millimesBigIntToTnd(nextReliquatImpaye),
+          nb_rejets: nextNbRejets,
+          date_rejet: params.dateRejet,
+          motif_rejet_id: params.motifRejetId,
+          motif_rejet: resolvedMotif,
+          frais_rejet_tnd: millimesBigIntToTnd(totalFraisRejet),
+          encours_libere_tnd: millimesBigIntToTnd(nextEncoursLibere),
+          montant_lettre_tnd: millimesBigIntToTnd(nextMontantLettre),
+          solde_non_lettre_tnd: millimesBigIntToTnd(nextSoldeNonLettre),
+          updated_by: params.userId,
+          version_lock: { increment: 1 }
+        }
+      });
+
+      let closedRemittance: BouncePaymentAtomicResult["closedRemittance"] = null;
+      if (activeLine) {
+        await tx.bankRemittanceLine.update({
+          where: { id: activeLine.id },
+          data: {
+            statut_ligne: "IMPAYE",
+            date_sort: params.dateRejet,
+            frais_bancaires_tnd: millimesBigIntToTnd(params.fraisRejetMillimes)
+          }
+        });
+        closedRemittance = await this.checkAndCloseRemittanceInTx(
+          tx,
+          params.tenantId,
+          activeLine.bordereau_id,
+          params.userId
+        );
+      }
+
+      const full = await tx.customerPayment.findUniqueOrThrow({
+        where: { id: payment.id },
+        include: PAYMENT_INCLUDE
+      });
+
+      return {
+        payment: mapPayment(full),
+        bordereauId: activeLine?.bordereau_id ?? null,
+        politiqueAppliquee: policy,
+        reliquatImpayeTnd: millimesBigIntToTnd(nextReliquatImpaye),
+        fraisRejetTnd: millimesBigIntToTnd(params.fraisRejetMillimes),
+        nbRejets: nextNbRejets,
+        rsAction,
+        motifRejetResolved: resolvedMotif,
+        encoursRestaureTnd: millimesBigIntToTnd(encoursToRestore),
+        reopenedInvoices,
+        closedRemittance
+      };
+    });
+  }
+
   async cancelPaymentAtomic(params: CancelPaymentAtomicParams): Promise<CustomerPaymentRecord> {
     return this.prisma.$transaction(async (tx) => {
       await tx.$queryRaw<Array<{ id: string }>>`
@@ -1407,7 +2733,8 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
       const payment = await tx.customerPayment.findFirst({
         where: { tenant_id: params.tenantId, id: params.paymentId },
         include: {
-          allocations: { where: { statut: "ACTIF" } }
+          allocations: { where: { statut: "ACTIF" } },
+          regularizations_out: { where: { statut: "ACTIF" } }
         }
       });
       if (!payment) {
@@ -1427,13 +2754,46 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
         );
       }
 
-      // 1. Reverse all active allocations
+      // 1. Reverse all active allocations & regularizations
       for (const alloc of payment.allocations) {
         await this.reverseAllocationInTx(tx, {
           tenantId: params.tenantId,
           userId: params.userId,
           allocation: alloc,
           motif: params.motif
+        });
+      }
+
+      for (const reg of payment.regularizations_out) {
+        await tx.$queryRaw<Array<{ id: string }>>`
+          SELECT "id" FROM "com_reglement"
+          WHERE "id" = ${reg.reglement_impaye_id}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+          FOR UPDATE
+        `;
+        const target = await tx.customerPayment.findFirst({
+          where: { tenant_id: params.tenantId, id: reg.reglement_impaye_id }
+        });
+        if (target) {
+          const curRel = tndToMillimesBigInt(target.reliquat_impaye_tnd);
+          const restored = curRel + tndToMillimesBigInt(reg.montant_impute_tnd);
+          await tx.customerPayment.update({
+            where: { id: target.id },
+            data: {
+              reliquat_impaye_tnd: millimesBigIntToTnd(restored),
+              statut: target.statut === "REGULARISE" ? "IMPAYE" : target.statut,
+              updated_by: params.userId,
+              version_lock: { increment: 1 }
+            }
+          });
+        }
+        await tx.paymentRegularization.update({
+          where: { id: reg.id },
+          data: {
+            statut: "ANNULE",
+            cancelled_at: new Date(),
+            cancelled_by: params.userId,
+            motif_annulation: params.motif
+          }
         });
       }
 

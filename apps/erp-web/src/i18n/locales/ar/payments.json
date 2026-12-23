@@ -53,11 +53,13 @@
     "REMIS_EN_BANQUE": "مودع بالبنك",
     "ENCAISSE": "محصل",
     "IMPAYE": "مرفوض",
+    "REGULARISE": "مسوّى",
     "ANNULE": "ملغى"
   },
   "certStatuses": {
     "EN_ATTENTE": "شهادة في الانتظار",
-    "RECU": "تم استلام الشهادة"
+    "RECU": "تم استلام الشهادة",
+    "ANNULE": "RS ملغى"
   },
   "actions": {
     "collect": "تحصيل",
@@ -99,20 +101,30 @@
     "applyRs": "تطبيق الخصم من المورد (RS)",
     "tauxRsPct": "نسبة الخصم (%)",
     "assietteType": "الأساس",
-    "montantAssiette": "مبلغ الأساس (د.ت)",
+    "montantAssiette": "أساس الخصم (الفواتير)",
     "montantRs": "مبلغ الخصم من المورد (د.ت)",
+    "rsManualHint": "تم تعديل المبلغ يدوياً (مثلاً دون معلوم الطابع الجبائي).",
+    "rsZeroBaseHint": "لم يتم تحديد أي فاتورة: يبقى الخصم عند 0.000 د.ت (يمكن الإدخال اليدوي عند الحاجة).",
     "certAlreadyReceived": "تم استلام شهادة RS مسبقاً",
     "numeroCertificatRs": "رقم شهادة RS",
     "dateCertificatRs": "تاريخ الشهادة",
     "summary": {
-      "collected": "الصافي المحصل",
+      "baseRs": "أساس الخصم (الفواتير)",
+      "collected": "المبلغ المحصل",
       "rs": "الخصم من المورد",
       "available": "الإجمالي المتاح للمطابقة",
       "allocated": "الإجمالي المطابق",
-      "unallocated": "الرصيد غير المطابق (تسبيق)"
+      "unallocated": "الرصيد غير المطابق (تسبيق)",
+      "balanceEquation": "توازن المطابقة"
     },
     "advanceNotice": "سيتم تسجيل هذا الخلاص مع رصيد غير مطابق (تسبيق حريف) يمكن مطابقته لاحقاً.",
     "invoicesSection": "الفواتير غير الخالصة للحريف (المطابقة)",
+    "bouncedSection": "الأوراق المرفوضة المطلوب تسويتها",
+    "bouncedRsLockedNotice": "الخصم من المورد مقفل عند 0.000 د.ت على الجزء المخصص لتسوية الأوراق المرفوضة (منع الازدواج الضريبي).",
+    "retainedRsInvoiceBadge": "خصم RS مُثبت مسبقاً",
+    "retainedRsInvoiceHint": "أُعيد فتح هذه الفاتورة بعد الرفض مع الإبقاء على شهادة RS المستلمة: يُرجى عدم إعادة اقتطاع RS.",
+    "regularizationsHistory": "سجل التسويات",
+    "remittancesHistory": "سجل كشوف الإيداع البنكي",
     "noOpenInvoices": "لا توجد فواتير مصادق عليها بمتبقٍ لهذا الحريف.",
     "selectCustomerFirst": "اختر حريفاً لعرض فواتيره غير الخالصة.",
     "invoiceCols": {

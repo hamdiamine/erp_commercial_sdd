@@ -15,10 +15,14 @@ import {
 } from "./payments.repository.js";
 import type {
   AllocatePaymentBody,
+  BouncePaymentBody,
   CancelPaymentBody,
+  CancelWithholdingTaxBody,
+  ClearPaymentBody,
   CreatePaymentBody,
   DeallocatePaymentBody,
   ListPaymentsQuery,
+  RegularizePaymentBody,
   UpdateWithholdingCertificateBody
 } from "./payments.schema.js";
 
@@ -55,10 +59,13 @@ export interface CustomerPaymentDto {
   alerte_plafond_especes: boolean;
   encours_libere_tnd: string;
   date_encaissement: string | null;
+  politique_impaye_appliquee: "SUIVI_PIECE" | "REOUVERTURE_FACTURE" | null;
+  reliquat_impaye_tnd: string;
+  nb_rejets: number;
   motif_rejet_id: string | null;
   motif_rejet: string | null;
   date_rejet: string | null;
-  frais_rejet_tnd: string | null;
+  frais_rejet_tnd: string;
   notes: string | null;
   montant_lettres_fr: string | null;
   montant_lettres_ar: string | null;
@@ -70,7 +77,9 @@ export interface CustomerPaymentDto {
     montant_rs_tnd: string;
     numero_certificat_rs: string | null;
     date_certificat_rs: string | null;
-    statut_certificat: "EN_ATTENTE" | "RECU";
+    statut_certificat: "EN_ATTENTE" | "RECU" | "ANNULE";
+    cancelled_at: string | null;
+    motif_annulation: string | null;
   } | null;
   allocations: Array<{
     id: string;
@@ -87,6 +96,40 @@ export interface CustomerPaymentDto {
     cancelled_at: string | null;
     cancelled_by: string | null;
     motif_annulation: string | null;
+  }>;
+  regularizations_out: Array<{
+    id: string;
+    reglement_regularisation_id: string;
+    reglement_impaye_id: string;
+    numero_reglement_lie: string;
+    montant_impute_tnd: string;
+    date_imputation: string;
+    statut: "ACTIF" | "ANNULE";
+    motif_annulation: string | null;
+  }>;
+  regularizations_in: Array<{
+    id: string;
+    reglement_regularisation_id: string;
+    reglement_impaye_id: string;
+    numero_reglement_lie: string;
+    montant_impute_tnd: string;
+    date_imputation: string;
+    statut: "ACTIF" | "ANNULE";
+    motif_annulation: string | null;
+  }>;
+  remittances_history: Array<{
+    id: string;
+    bordereau_id: string;
+    numero_bordereau: string;
+    type_bordereau: "CHEQUE" | "EFFET_ENCAISSEMENT" | "EFFET_ESCOMPTE";
+    statut_bordereau: "BROUILLON" | "REMIS" | "CLOTURE";
+    date_remise: string;
+    reglement_id: string;
+    montant_tnd: string;
+    est_representation: boolean;
+    statut_ligne: "EN_ATTENTE" | "ENCAISSE" | "IMPAYE";
+    date_sort: string | null;
+    frais_bancaires_tnd: string;
   }>;
   created_at: string;
   created_by: string;
@@ -108,6 +151,7 @@ export interface PaginatedPaymentsResult {
 
 export interface CustomerUnpaidSummaryDto {
   customer: CustomerPaymentRecord["client"];
+  politique_traitement_impaye: "SUIVI_PIECE" | "REOUVERTURE_FACTURE";
   invoices: Array<{
     id: string;
     reference_facture: string;
@@ -122,6 +166,7 @@ export interface CustomerUnpaidSummaryDto {
     montant_regle_tnd: string;
     reliquat_tnd: string;
     statut_reglement: UnpaidInvoiceRecord["statut_reglement"];
+    has_retained_withholding_tax: boolean;
     modalite_paiement: UnpaidInvoiceRecord["modalite_paiement"];
     echeancier: Array<{
       id: string;
@@ -132,9 +177,23 @@ export interface CustomerUnpaidSummaryDto {
       statut: string;
     }>;
   }>;
+  bounced_payments: Array<{
+    id: string;
+    numero_reglement: string;
+    mode_reglement: "CHEQUE" | "EFFET_TRAITE";
+    reference_piece: string;
+    banque_emettrice: string | null;
+    date_rejet: string | null;
+    motif_rejet: string | null;
+    montant_encaisse_tnd: string;
+    reliquat_impaye_tnd: string;
+    nb_rejets: number;
+  }>;
   advances: CustomerPaymentDto[];
   total_unpaid_tnd: string;
   total_overdue_tnd: string;
+  total_bounced_reliquat_tnd: string;
+  total_open_receivable_tnd: string;
   total_advances_tnd: string;
 }
 
@@ -166,6 +225,9 @@ function toPaymentDto(record: CustomerPaymentRecord): CustomerPaymentDto {
     alerte_plafond_especes: record.alerte_plafond_especes,
     encours_libere_tnd: record.encours_libere_tnd,
     date_encaissement: record.date_encaissement ? formatIsoDate(record.date_encaissement) : null,
+    politique_impaye_appliquee: record.politique_impaye_appliquee,
+    reliquat_impaye_tnd: record.reliquat_impaye_tnd,
+    nb_rejets: record.nb_rejets,
     motif_rejet_id: record.motif_rejet_id,
     motif_rejet: record.motif_rejet,
     date_rejet: record.date_rejet ? formatIsoDate(record.date_rejet) : null,
@@ -184,7 +246,11 @@ function toPaymentDto(record: CustomerPaymentRecord): CustomerPaymentDto {
           date_certificat_rs: record.withholding_tax.date_certificat_rs
             ? formatIsoDate(record.withholding_tax.date_certificat_rs)
             : null,
-          statut_certificat: record.withholding_tax.statut_certificat
+          statut_certificat: record.withholding_tax.statut_certificat,
+          cancelled_at: record.withholding_tax.cancelled_at
+            ? record.withholding_tax.cancelled_at.toISOString()
+            : null,
+          motif_annulation: record.withholding_tax.motif_annulation
         }
       : null,
     allocations: record.allocations.map((al) => ({
@@ -202,6 +268,40 @@ function toPaymentDto(record: CustomerPaymentRecord): CustomerPaymentDto {
       cancelled_at: al.cancelled_at ? al.cancelled_at.toISOString() : null,
       cancelled_by: al.cancelled_by,
       motif_annulation: al.motif_annulation
+    })),
+    regularizations_out: record.regularizations_out.map((reg) => ({
+      id: reg.id,
+      reglement_regularisation_id: reg.reglement_regularisation_id,
+      reglement_impaye_id: reg.reglement_impaye_id,
+      numero_reglement_lie: reg.numero_reglement_lie,
+      montant_impute_tnd: reg.montant_impute_tnd,
+      date_imputation: reg.date_imputation.toISOString(),
+      statut: reg.statut,
+      motif_annulation: reg.motif_annulation
+    })),
+    regularizations_in: record.regularizations_in.map((reg) => ({
+      id: reg.id,
+      reglement_regularisation_id: reg.reglement_regularisation_id,
+      reglement_impaye_id: reg.reglement_impaye_id,
+      numero_reglement_lie: reg.numero_reglement_lie,
+      montant_impute_tnd: reg.montant_impute_tnd,
+      date_imputation: reg.date_imputation.toISOString(),
+      statut: reg.statut,
+      motif_annulation: reg.motif_annulation
+    })),
+    remittances_history: record.remittances_history.map((line) => ({
+      id: line.id,
+      bordereau_id: line.bordereau_id,
+      numero_bordereau: line.numero_bordereau,
+      type_bordereau: line.type_bordereau,
+      statut_bordereau: line.statut_bordereau,
+      date_remise: formatIsoDate(line.date_remise),
+      reglement_id: line.reglement_id,
+      montant_tnd: line.montant_tnd,
+      est_representation: line.est_representation,
+      statut_ligne: line.statut_ligne,
+      date_sort: line.date_sort ? formatIsoDate(line.date_sort) : null,
+      frais_bancaires_tnd: line.frais_bancaires_tnd
     })),
     created_at: record.created_at.toISOString(),
     created_by: record.created_by,
@@ -301,6 +401,7 @@ export class PaymentsService {
         montant_regle_tnd: inv.montant_regle_tnd,
         reliquat_tnd: inv.reliquat_tnd,
         statut_reglement: inv.statut_reglement,
+        has_retained_withholding_tax: inv.has_retained_withholding_tax,
         modalite_paiement: inv.modalite_paiement,
         echeancier: inv.echeancier.map((tr) => ({
           id: tr.id,
@@ -313,6 +414,23 @@ export class PaymentsService {
       };
     });
 
+    let totalBouncedReliquat = 0n;
+    const bounced_payments = summary.bounced_payments.map((bp) => {
+      totalBouncedReliquat += tndToMillimesBigInt(bp.reliquat_impaye_tnd);
+      return {
+        id: bp.id,
+        numero_reglement: bp.numero_reglement,
+        mode_reglement: bp.mode_reglement as "CHEQUE" | "EFFET_TRAITE",
+        reference_piece: bp.reference_piece ?? "",
+        banque_emettrice: bp.banque_emettrice,
+        date_rejet: bp.date_rejet ? formatIsoDate(bp.date_rejet) : null,
+        motif_rejet: bp.motif_rejet,
+        montant_encaisse_tnd: bp.montant_encaisse_tnd,
+        reliquat_impaye_tnd: bp.reliquat_impaye_tnd,
+        nb_rejets: bp.nb_rejets
+      };
+    });
+
     const advances = summary.advances.map((adv) => {
       totalAdvances += tndToMillimesBigInt(adv.solde_non_lettre_tnd);
       return toPaymentDto(adv);
@@ -320,10 +438,14 @@ export class PaymentsService {
 
     return {
       customer: summary.customer,
+      politique_traitement_impaye: summary.politique_traitement_impaye,
       invoices,
+      bounced_payments,
       advances,
       total_unpaid_tnd: millimesBigIntToTnd(totalUnpaid),
       total_overdue_tnd: millimesBigIntToTnd(totalOverdue),
+      total_bounced_reliquat_tnd: millimesBigIntToTnd(totalBouncedReliquat),
+      total_open_receivable_tnd: millimesBigIntToTnd(totalUnpaid + totalBouncedReliquat),
       total_advances_tnd: millimesBigIntToTnd(totalAdvances)
     };
   }
@@ -492,6 +614,29 @@ export class PaymentsService {
 
     const montantTotalMillimes = montantEncaisseMillimes + montantRsMillimes;
 
+    // 2b. Strict anti-double RS guard on bounced piece regularizations
+    if (body.regularizations.length > 0 && montantRsMillimes > 0n) {
+      const totalRegMillimes = body.regularizations.reduce(
+        (sum, item) => sum + tndToMillimesBigInt(item.montant_impute_tnd),
+        0n
+      );
+      const totalAllocMillimes = body.allocations.reduce(
+        (sum, item) => sum + tndToMillimesBigInt(item.montant_impute_tnd),
+        0n
+      );
+      if (
+        body.allocations.length === 0 ||
+        montantEncaisseMillimes < totalRegMillimes ||
+        totalAllocMillimes < montantRsMillimes
+      ) {
+        throw new AppError(
+          400,
+          "ERR-REG-RS-FORBIDDEN-ON-BOUNCED",
+          "La Retenue à la Source (RS) est strictement interdite sur la part d'un règlement imputée à une pièce impayée"
+        );
+      }
+    }
+
     // 3. Encours liberation policy
     const releaseNow =
       initialStatus === "ENCAISSE" ||
@@ -502,7 +647,7 @@ export class PaymentsService {
     const montantLettresFr = amountToWordsTnd(Number(montantEncaisseMillimes), "fr");
     const montantLettresAr = amountToWordsTnd(Number(montantEncaisseMillimes), "ar");
 
-    const created = await this.repository.createPaymentAtomic({
+    const { payment: created, createdRegularizations } = await this.repository.createPaymentAtomic({
       tenantId: ctx.tenantId,
       userId: ctx.userId,
       exerciceComptable,
@@ -534,6 +679,10 @@ export class PaymentsService {
         facture_id: al.facture_id,
         echeance_id: al.echeance_id ?? null,
         montant_impute_millimes: tndToMillimesBigInt(al.montant_impute_tnd)
+      })),
+      regularizations: body.regularizations.map((reg) => ({
+        reglement_impaye_id: reg.reglement_impaye_id,
+        montant_impute_millimes: tndToMillimesBigInt(reg.montant_impute_tnd)
       }))
     });
 
@@ -582,6 +731,27 @@ export class PaymentsService {
             invoice_id: al.facture_id,
             montant_impute_tnd: al.montant_impute_tnd
           }))
+        }
+      });
+    }
+
+    for (const reg of createdRegularizations) {
+      await this.eventPublisher.publish({
+        event_id: crypto.randomUUID(),
+        event_type: "commercial.payment.regularized",
+        event_version: 1,
+        timestamp: new Date().toISOString(),
+        tenant_id: ctx.tenantId,
+        user_id: ctx.userId,
+        correlation_id: ctx.correlationId,
+        payload: {
+          regularization_id: reg.regularization_id,
+          regularization_payment_id: created.id,
+          bounced_payment_id: reg.bounced_payment_id,
+          customer_id: created.client_id,
+          montant_impute_tnd: reg.montant_impute_tnd,
+          nouveau_reliquat_impaye_tnd: reg.nouveau_reliquat_impaye_tnd,
+          bounced_payment_new_status: reg.bounced_payment_new_status
         }
       });
     }
@@ -692,6 +862,191 @@ export class PaymentsService {
     });
 
     return toPaymentDto(updated);
+  }
+
+  async cancelWithholdingTax(
+    ctx: TenantContext,
+    paymentId: string,
+    body: CancelWithholdingTaxBody
+  ): Promise<CustomerPaymentDto> {
+    const { payment, withholdingTaxId, cancelledAt } =
+      await this.repository.cancelWithholdingTaxAtomic({
+        tenantId: ctx.tenantId,
+        userId: ctx.userId,
+        paymentId,
+        motif: body.motif.trim()
+      });
+
+    await this.eventPublisher.publish({
+      event_id: crypto.randomUUID(),
+      event_type: "commercial.payment.withholding_cancelled",
+      event_version: 1,
+      timestamp: new Date().toISOString(),
+      tenant_id: ctx.tenantId,
+      user_id: ctx.userId,
+      correlation_id: ctx.correlationId,
+      payload: {
+        payment_id: payment.id,
+        withholding_tax_id: withholdingTaxId,
+        numero_reglement: payment.numero_reglement,
+        customer_id: payment.client_id,
+        montant_rs_tnd: payment.montant_rs_tnd,
+        motif: body.motif.trim(),
+        cancelled_at: cancelledAt
+      }
+    });
+
+    return toPaymentDto(payment);
+  }
+
+  async regularize(
+    ctx: TenantContext,
+    paymentId: string,
+    body: RegularizePaymentBody
+  ): Promise<CustomerPaymentDto> {
+    const { payment, createdRegularizations } = await this.repository.regularizePaymentAtomic({
+      tenantId: ctx.tenantId,
+      userId: ctx.userId,
+      paymentId,
+      regularizations: body.regularizations.map((r) => ({
+        reglement_impaye_id: r.reglement_impaye_id,
+        montant_impute_millimes: tndToMillimesBigInt(r.montant_impute_tnd)
+      }))
+    });
+
+    for (const reg of createdRegularizations) {
+      await this.eventPublisher.publish({
+        event_id: crypto.randomUUID(),
+        event_type: "commercial.payment.regularized",
+        event_version: 1,
+        timestamp: new Date().toISOString(),
+        tenant_id: ctx.tenantId,
+        user_id: ctx.userId,
+        correlation_id: ctx.correlationId,
+        payload: {
+          regularization_id: reg.regularization_id,
+          regularization_payment_id: payment.id,
+          bounced_payment_id: reg.bounced_payment_id,
+          customer_id: payment.client_id,
+          montant_impute_tnd: reg.montant_impute_tnd,
+          nouveau_reliquat_impaye_tnd: reg.nouveau_reliquat_impaye_tnd,
+          bounced_payment_new_status: reg.bounced_payment_new_status
+        }
+      });
+    }
+
+    return toPaymentDto(payment);
+  }
+
+  async clear(
+    ctx: TenantContext,
+    paymentId: string,
+    body: ClearPaymentBody
+  ): Promise<CustomerPaymentDto> {
+    const result = await this.repository.clearPaymentAtomic({
+      tenantId: ctx.tenantId,
+      userId: ctx.userId,
+      paymentId,
+      dateEncaissement: parseIsoDate(body.date_encaissement),
+      fraisBancairesMillimes: tndToMillimesBigInt(body.frais_bancaires_tnd)
+    });
+
+    await this.eventPublisher.publish({
+      event_id: crypto.randomUUID(),
+      event_type: "commercial.payment.cleared",
+      event_version: 1,
+      timestamp: new Date().toISOString(),
+      tenant_id: ctx.tenantId,
+      user_id: ctx.userId,
+      correlation_id: ctx.correlationId,
+      payload: {
+        payment_id: result.payment.id,
+        numero_reglement: result.payment.numero_reglement,
+        customer_id: result.payment.client_id,
+        compte_banque_id: result.compteBanqueId,
+        bordereau_id: result.bordereauId,
+        montant_encaisse_tnd: result.payment.montant_encaisse_tnd,
+        frais_bancaires_tnd: result.fraisBancairesTnd,
+        encours_libere_tnd: result.encoursLibereDeltaTnd,
+        was_represented: result.wasRepresented,
+        reliquat_impaye_solde_tnd: result.reliquatImpayeSoldeTnd,
+        date_encaissement: body.date_encaissement
+      }
+    });
+
+    if (result.closedRemittance) {
+      await this.eventPublisher.publish({
+        event_id: crypto.randomUUID(),
+        event_type: "commercial.remittance.closed",
+        event_version: 1,
+        timestamp: new Date().toISOString(),
+        tenant_id: ctx.tenantId,
+        user_id: ctx.userId,
+        correlation_id: ctx.correlationId,
+        payload: result.closedRemittance
+      });
+    }
+
+    return toPaymentDto(result.payment);
+  }
+
+  async bounce(
+    ctx: TenantContext,
+    paymentId: string,
+    body: BouncePaymentBody
+  ): Promise<CustomerPaymentDto> {
+    const result = await this.repository.bouncePaymentAtomic({
+      tenantId: ctx.tenantId,
+      userId: ctx.userId,
+      paymentId,
+      motifRejetId: body.motif_rejet_id ?? null,
+      motifRejet: body.motif_rejet ?? null,
+      dateRejet: parseIsoDate(body.date_rejet),
+      fraisRejetMillimes: tndToMillimesBigInt(body.frais_rejet_tnd),
+      debiterFraisBancaires: body.debiter_frais_bancaires
+    });
+
+    await this.eventPublisher.publish({
+      event_id: crypto.randomUUID(),
+      event_type: "commercial.payment.bounced",
+      event_version: 1,
+      timestamp: new Date().toISOString(),
+      tenant_id: ctx.tenantId,
+      user_id: ctx.userId,
+      correlation_id: ctx.correlationId,
+      payload: {
+        payment_id: result.payment.id,
+        numero_reglement: result.payment.numero_reglement,
+        customer_id: result.payment.client_id,
+        bordereau_id: result.bordereauId,
+        montant_encaisse_tnd: result.payment.montant_encaisse_tnd,
+        politique_impaye_appliquee: result.politiqueAppliquee,
+        reliquat_impaye_tnd: result.reliquatImpayeTnd,
+        frais_rejet_tnd: result.fraisRejetTnd,
+        nb_rejets: result.nbRejets,
+        rs_action: result.rsAction,
+        motif_rejet_id: result.payment.motif_rejet_id,
+        motif_rejet: result.motifRejetResolved,
+        date_rejet: body.date_rejet,
+        encours_restaure_tnd: result.encoursRestaureTnd,
+        reopened_invoices: result.reopenedInvoices
+      }
+    });
+
+    if (result.closedRemittance) {
+      await this.eventPublisher.publish({
+        event_id: crypto.randomUUID(),
+        event_type: "commercial.remittance.closed",
+        event_version: 1,
+        timestamp: new Date().toISOString(),
+        tenant_id: ctx.tenantId,
+        user_id: ctx.userId,
+        correlation_id: ctx.correlationId,
+        payload: result.closedRemittance
+      });
+    }
+
+    return toPaymentDto(result.payment);
   }
 
   async cancel(

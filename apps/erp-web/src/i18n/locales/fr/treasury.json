@@ -69,6 +69,7 @@
       "types": {
         "ENCAISSEMENT": "Encaissement",
         "REMISE_BANQUE": "Remise banque",
+        "FRAIS_BANCAIRES": "Frais bancaires",
         "REJET_IMPAYE": "Rejet / Annulation",
         "APPOINT_ENTREE": "Appoint",
         "RETRAIT_TRANSFERT": "Retrait / Transfert",
@@ -83,5 +84,142 @@
       "title": "Aucun compte de trésorerie",
       "description": "Créez votre première caisse ou compte bancaire pour commencer les encaissements."
     }
+  },
+  "portfolio": {
+    "title": "Portefeuille Chèques & Traites",
+    "subtitle": "Suivi des échéances, remises en banque, encaissements, impayés et représentations",
+    "newRemittance": "Nouveau bordereau",
+    "createRemittanceFromSelection": "Créer un bordereau ({{count}} pièce(s) — {{amount}} TND)",
+    "viewRemittances": "Bordereaux de remise",
+    "kpis": {
+      "inPortfolio": "En portefeuille",
+      "dueToRemit": "{{count}} échue(s) à remettre ({{amount}} TND)",
+      "remitted": "Remis en banque",
+      "bouncedOpen": "Impayés ouverts",
+      "clearedPeriod": "Encaissés du mois",
+      "piecesCount": "{{count}} pièce(s)"
+    },
+    "tabs": {
+      "EN_PORTEFEUILLE": "En portefeuille",
+      "REMIS_EN_BANQUE": "Remis en banque",
+      "IMPAYE": "Impayés",
+      "REGULARISE": "Régularisés",
+      "ENCAISSE": "Encaissés",
+      "TOUS": "Tous"
+    },
+    "filters": {
+      "searchPlaceholder": "Rechercher par N° pièce, règlement, banque ou client...",
+      "allNatures": "Chèques & Traites",
+      "dueAll": "Toutes échéances",
+      "dueToday": "Échues à remettre",
+      "dueOverdue": "En retard",
+      "dueThisWeek": "Cette semaine",
+      "bankPlaceholder": "Banque tirée..."
+    },
+    "table": {
+      "piece": "N° Pièce & Nature",
+      "customer": "Client / Tireur",
+      "bank": "Banque tirée",
+      "dueDate": "Échéance",
+      "amount": "Montant TND",
+      "unpaidBalance": "Reliquat impayé",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "badges": {
+      "dueNow": "À remettre",
+      "represented": "Représentation",
+      "rejections": "{{count}} rejet(s)",
+      "policyPiece": "Suivi pièce",
+      "policyReopen": "Réouverture facture"
+    },
+    "actions": {
+      "clear": "Encaisser",
+      "bounce": "Déclarer Impayé",
+      "represent": "Représenter",
+      "regularize": "Régulariser",
+      "cancelRs": "Annuler RS",
+      "openPayment": "Détail"
+    },
+    "empty": {
+      "title": "Aucune pièce dans cet onglet",
+      "description": "Ajustez vos filtres ou enregistrez un règlement par chèque ou traite."
+    }
+  },
+  "remittances": {
+    "title": "Bordereaux de Remise en Banque",
+    "subtitle": "Préparation, dépôt guichet PDF, encaissement groupé et suivi du sort des pièces",
+    "newRemittance": "Nouveau bordereau",
+    "newTitle": "Nouveau Bordereau de Remise",
+    "detailTitle": "Bordereau {{number}}",
+    "types": {
+      "CHEQUE": "Remise de Chèques",
+      "EFFET_ENCAISSEMENT": "Traites à l'Encaissement",
+      "EFFET_ESCOMPTE": "Traites à l'Escompte"
+    },
+    "statuses": {
+      "BROUILLON": "Brouillon",
+      "REMIS": "Remis en banque",
+      "CLOTURE": "Clôturé"
+    },
+    "lineStatuses": {
+      "EN_ATTENTE": "En attente",
+      "ENCAISSE": "Encaissé",
+      "IMPAYE": "Impayé"
+    },
+    "form": {
+      "bankAccount": "Compte bancaire destinataire",
+      "selectBank": "Sélectionner un compte banque...",
+      "type": "Nature & Type de remise",
+      "dateRemise": "Date de remise",
+      "notes": "Observations bancaires",
+      "eligiblePieces": "Pièces éligibles (En portefeuille ou Impayés représentables)",
+      "noEligiblePieces": "Aucune pièce éligible disponible pour cette nature de bordereau.",
+      "selectedSummary": "{{count}} pièce(s) sélectionnée(s) — Total : {{amount}} TND",
+      "saveDraft": "Enregistrer brouillon",
+      "submitRemittance": "Valider la remise en banque",
+      "revertToDraft": "Retourner en brouillon",
+      "printPdf": "Imprimer Bordereau PDF",
+      "clearAll": "Tout encaisser",
+      "clearSelected": "Encaisser la sélection ({{count}})",
+      "deleteDraft": "Supprimer brouillon"
+    },
+    "toasts": {
+      "created": "Bordereau brouillon créé avec succès",
+      "updated": "Bordereau brouillon mis à jour",
+      "deleted": "Bordereau brouillon supprimé",
+      "submitted": "Bordereau validé et remis en banque",
+      "reverted": "Bordereau retourné en brouillon",
+      "cleared": "Encaissement bancaire enregistré avec succès",
+      "bounced": "Impayé déclaré avec succès",
+      "rsCancelled": "Retenue à la source annulée avec succès"
+    },
+    "empty": {
+      "title": "Aucun bordereau de remise",
+      "description": "Créez votre premier bordereau depuis le portefeuille Chèques & Traites."
+    }
+  },
+  "dialogs": {
+    "clearTitle": "Confirmer l'encaissement bancaire",
+    "clearBatchTitle": "Encaissement groupé ({{count}} pièce(s))",
+    "clearDescription": "Renseignez la date de valeur bancaire et les éventuels frais/commissions.",
+    "dateEncaissement": "Date d'encaissement (date de valeur)",
+    "fraisBancaires": "Frais bancaires / Agios (TND)",
+    "confirmClear": "Confirmer l'encaissement",
+    "bounceTitle": "Déclarer une pièce impayée",
+    "bounceDescription": "Enregistrez le rejet bancaire de la pièce {{ref}} ({{amount}} TND).",
+    "dateRejet": "Date de rejet",
+    "motifRejetSelect": "Motif de rejet référentiel",
+    "motifRejetText": "Motif / Détail du rejet",
+    "motifRejetPlaceholder": "Ex. Provision insuffisante, signature non conforme...",
+    "fraisRejet": "Frais de rejet bancaire (TND)",
+    "debitBankFees": "Débiter les frais de rejet sur le compte bancaire",
+    "confirmBounce": "Confirmer l'impayé",
+    "impactSuiviPiece": "Politique active : SUIVI_PIECE — Les factures d'origine restent soldées. Un reliquat impayé de {{amount}} TND (hors RS) sera ouvert sur cette pièce pour représentation ou régularisation.",
+    "impactReopenRsPending": "Politique active : REOUVERTURE_FACTURE — Les factures seront ré-ouvertes pour le montant total et la RS en attente sera automatiquement annulée.",
+    "impactReopenRsReceived": "Politique active : REOUVERTURE_FACTURE — Le certificat RS étant déjà reçu, la RS reste active et seules les factures seront ré-ouvertes à hauteur du net rejeté ({{amount}} TND).",
+    "impactReopenNoRs": "Politique active : REOUVERTURE_FACTURE — Les lettrages seront contre-passés et les factures d'origine seront ré-ouvertes.",
+    "cancelRsTitle": "Annuler la Retenue à la Source en attente",
+    "cancelRsDescription": "Action réservée aux impayés définitifs / contentieux en mode SUIVI_PIECE. La RS sera exclue des états fiscaux."
   }
 }

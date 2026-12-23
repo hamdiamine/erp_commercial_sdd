@@ -213,6 +213,21 @@ export type WithholdingTax = $Result.DefaultSelection<Prisma.$WithholdingTaxPayl
  * 
  */
 export type PaymentAllocation = $Result.DefaultSelection<Prisma.$PaymentAllocationPayload>
+/**
+ * Model BankRemittance
+ * 
+ */
+export type BankRemittance = $Result.DefaultSelection<Prisma.$BankRemittancePayload>
+/**
+ * Model BankRemittanceLine
+ * 
+ */
+export type BankRemittanceLine = $Result.DefaultSelection<Prisma.$BankRemittanceLinePayload>
+/**
+ * Model PaymentRegularization
+ * 
+ */
+export type PaymentRegularization = $Result.DefaultSelection<Prisma.$PaymentRegularizationPayload>
 
 /**
  * Enums
@@ -357,6 +372,7 @@ export type TreasuryAccountType = (typeof TreasuryAccountType)[keyof typeof Trea
 export const TreasuryMovementType: {
   ENCAISSEMENT: 'ENCAISSEMENT',
   REMISE_BANQUE: 'REMISE_BANQUE',
+  FRAIS_BANCAIRES: 'FRAIS_BANCAIRES',
   REJET_IMPAYE: 'REJET_IMPAYE',
   APPOINT_ENTREE: 'APPOINT_ENTREE',
   RETRAIT_TRANSFERT: 'RETRAIT_TRANSFERT',
@@ -380,6 +396,7 @@ export const PaymentStatus: {
   REMIS_EN_BANQUE: 'REMIS_EN_BANQUE',
   ENCAISSE: 'ENCAISSE',
   IMPAYE: 'IMPAYE',
+  REGULARISE: 'REGULARISE',
   ANNULE: 'ANNULE'
 };
 
@@ -404,10 +421,46 @@ export type WithholdingTaxBase = (typeof WithholdingTaxBase)[keyof typeof Withho
 
 export const WithholdingCertStatus: {
   EN_ATTENTE: 'EN_ATTENTE',
-  RECU: 'RECU'
+  RECU: 'RECU',
+  ANNULE: 'ANNULE'
 };
 
 export type WithholdingCertStatus = (typeof WithholdingCertStatus)[keyof typeof WithholdingCertStatus]
+
+
+export const UnpaidHandlingPolicy: {
+  SUIVI_PIECE: 'SUIVI_PIECE',
+  REOUVERTURE_FACTURE: 'REOUVERTURE_FACTURE'
+};
+
+export type UnpaidHandlingPolicy = (typeof UnpaidHandlingPolicy)[keyof typeof UnpaidHandlingPolicy]
+
+
+export const RemittanceType: {
+  CHEQUE: 'CHEQUE',
+  EFFET_ENCAISSEMENT: 'EFFET_ENCAISSEMENT',
+  EFFET_ESCOMPTE: 'EFFET_ESCOMPTE'
+};
+
+export type RemittanceType = (typeof RemittanceType)[keyof typeof RemittanceType]
+
+
+export const RemittanceStatus: {
+  BROUILLON: 'BROUILLON',
+  REMIS: 'REMIS',
+  CLOTURE: 'CLOTURE'
+};
+
+export type RemittanceStatus = (typeof RemittanceStatus)[keyof typeof RemittanceStatus]
+
+
+export const RemittanceLineStatus: {
+  EN_ATTENTE: 'EN_ATTENTE',
+  ENCAISSE: 'ENCAISSE',
+  IMPAYE: 'IMPAYE'
+};
+
+export type RemittanceLineStatus = (typeof RemittanceLineStatus)[keyof typeof RemittanceLineStatus]
 
 
 export const TariffSource: {
@@ -615,6 +668,22 @@ export const WithholdingTaxBase: typeof $Enums.WithholdingTaxBase
 export type WithholdingCertStatus = $Enums.WithholdingCertStatus
 
 export const WithholdingCertStatus: typeof $Enums.WithholdingCertStatus
+
+export type UnpaidHandlingPolicy = $Enums.UnpaidHandlingPolicy
+
+export const UnpaidHandlingPolicy: typeof $Enums.UnpaidHandlingPolicy
+
+export type RemittanceType = $Enums.RemittanceType
+
+export const RemittanceType: typeof $Enums.RemittanceType
+
+export type RemittanceStatus = $Enums.RemittanceStatus
+
+export const RemittanceStatus: typeof $Enums.RemittanceStatus
+
+export type RemittanceLineStatus = $Enums.RemittanceLineStatus
+
+export const RemittanceLineStatus: typeof $Enums.RemittanceLineStatus
 
 export type TariffSource = $Enums.TariffSource
 
@@ -1181,6 +1250,36 @@ export class PrismaClient<
     * ```
     */
   get paymentAllocation(): Prisma.PaymentAllocationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bankRemittance`: Exposes CRUD operations for the **BankRemittance** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BankRemittances
+    * const bankRemittances = await prisma.bankRemittance.findMany()
+    * ```
+    */
+  get bankRemittance(): Prisma.BankRemittanceDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.bankRemittanceLine`: Exposes CRUD operations for the **BankRemittanceLine** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more BankRemittanceLines
+    * const bankRemittanceLines = await prisma.bankRemittanceLine.findMany()
+    * ```
+    */
+  get bankRemittanceLine(): Prisma.BankRemittanceLineDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.paymentRegularization`: Exposes CRUD operations for the **PaymentRegularization** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more PaymentRegularizations
+    * const paymentRegularizations = await prisma.paymentRegularization.findMany()
+    * ```
+    */
+  get paymentRegularization(): Prisma.PaymentRegularizationDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1661,7 +1760,10 @@ export namespace Prisma {
     TreasuryMovement: 'TreasuryMovement',
     CustomerPayment: 'CustomerPayment',
     WithholdingTax: 'WithholdingTax',
-    PaymentAllocation: 'PaymentAllocation'
+    PaymentAllocation: 'PaymentAllocation',
+    BankRemittance: 'BankRemittance',
+    BankRemittanceLine: 'BankRemittanceLine',
+    PaymentRegularization: 'PaymentRegularization'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1680,7 +1782,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "characteristicProfile" | "characteristicProfileLine" | "articleCharacteristic" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction" | "customerCategory" | "customer" | "priceList" | "priceListLine" | "penaltyFormula" | "documentSequence" | "salesQuote" | "salesQuoteLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "paymentSchedule" | "salesCreditNote" | "salesCreditNoteLine" | "creditNoteInvoiceLink" | "deliveryNote" | "deliveryNoteLine" | "invoiceDeliveryNoteLink" | "treasuryAccount" | "treasuryMovement" | "customerPayment" | "withholdingTax" | "paymentAllocation"
+      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "characteristicProfile" | "characteristicProfileLine" | "articleCharacteristic" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction" | "customerCategory" | "customer" | "priceList" | "priceListLine" | "penaltyFormula" | "documentSequence" | "salesQuote" | "salesQuoteLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "paymentSchedule" | "salesCreditNote" | "salesCreditNoteLine" | "creditNoteInvoiceLink" | "deliveryNote" | "deliveryNoteLine" | "invoiceDeliveryNoteLink" | "treasuryAccount" | "treasuryMovement" | "customerPayment" | "withholdingTax" | "paymentAllocation" | "bankRemittance" | "bankRemittanceLine" | "paymentRegularization"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4644,6 +4746,228 @@ export namespace Prisma {
           }
         }
       }
+      BankRemittance: {
+        payload: Prisma.$BankRemittancePayload<ExtArgs>
+        fields: Prisma.BankRemittanceFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BankRemittanceFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittancePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BankRemittanceFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittancePayload>
+          }
+          findFirst: {
+            args: Prisma.BankRemittanceFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittancePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BankRemittanceFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittancePayload>
+          }
+          findMany: {
+            args: Prisma.BankRemittanceFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittancePayload>[]
+          }
+          create: {
+            args: Prisma.BankRemittanceCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittancePayload>
+          }
+          createMany: {
+            args: Prisma.BankRemittanceCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BankRemittanceCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittancePayload>[]
+          }
+          delete: {
+            args: Prisma.BankRemittanceDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittancePayload>
+          }
+          update: {
+            args: Prisma.BankRemittanceUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittancePayload>
+          }
+          deleteMany: {
+            args: Prisma.BankRemittanceDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BankRemittanceUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BankRemittanceUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittancePayload>[]
+          }
+          upsert: {
+            args: Prisma.BankRemittanceUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittancePayload>
+          }
+          aggregate: {
+            args: Prisma.BankRemittanceAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBankRemittance>
+          }
+          groupBy: {
+            args: Prisma.BankRemittanceGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BankRemittanceGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BankRemittanceCountArgs<ExtArgs>
+            result: $Utils.Optional<BankRemittanceCountAggregateOutputType> | number
+          }
+        }
+      }
+      BankRemittanceLine: {
+        payload: Prisma.$BankRemittanceLinePayload<ExtArgs>
+        fields: Prisma.BankRemittanceLineFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.BankRemittanceLineFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittanceLinePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.BankRemittanceLineFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittanceLinePayload>
+          }
+          findFirst: {
+            args: Prisma.BankRemittanceLineFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittanceLinePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.BankRemittanceLineFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittanceLinePayload>
+          }
+          findMany: {
+            args: Prisma.BankRemittanceLineFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittanceLinePayload>[]
+          }
+          create: {
+            args: Prisma.BankRemittanceLineCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittanceLinePayload>
+          }
+          createMany: {
+            args: Prisma.BankRemittanceLineCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.BankRemittanceLineCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittanceLinePayload>[]
+          }
+          delete: {
+            args: Prisma.BankRemittanceLineDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittanceLinePayload>
+          }
+          update: {
+            args: Prisma.BankRemittanceLineUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittanceLinePayload>
+          }
+          deleteMany: {
+            args: Prisma.BankRemittanceLineDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.BankRemittanceLineUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.BankRemittanceLineUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittanceLinePayload>[]
+          }
+          upsert: {
+            args: Prisma.BankRemittanceLineUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$BankRemittanceLinePayload>
+          }
+          aggregate: {
+            args: Prisma.BankRemittanceLineAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateBankRemittanceLine>
+          }
+          groupBy: {
+            args: Prisma.BankRemittanceLineGroupByArgs<ExtArgs>
+            result: $Utils.Optional<BankRemittanceLineGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.BankRemittanceLineCountArgs<ExtArgs>
+            result: $Utils.Optional<BankRemittanceLineCountAggregateOutputType> | number
+          }
+        }
+      }
+      PaymentRegularization: {
+        payload: Prisma.$PaymentRegularizationPayload<ExtArgs>
+        fields: Prisma.PaymentRegularizationFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.PaymentRegularizationFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentRegularizationPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.PaymentRegularizationFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentRegularizationPayload>
+          }
+          findFirst: {
+            args: Prisma.PaymentRegularizationFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentRegularizationPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.PaymentRegularizationFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentRegularizationPayload>
+          }
+          findMany: {
+            args: Prisma.PaymentRegularizationFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentRegularizationPayload>[]
+          }
+          create: {
+            args: Prisma.PaymentRegularizationCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentRegularizationPayload>
+          }
+          createMany: {
+            args: Prisma.PaymentRegularizationCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.PaymentRegularizationCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentRegularizationPayload>[]
+          }
+          delete: {
+            args: Prisma.PaymentRegularizationDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentRegularizationPayload>
+          }
+          update: {
+            args: Prisma.PaymentRegularizationUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentRegularizationPayload>
+          }
+          deleteMany: {
+            args: Prisma.PaymentRegularizationDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.PaymentRegularizationUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.PaymentRegularizationUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentRegularizationPayload>[]
+          }
+          upsert: {
+            args: Prisma.PaymentRegularizationUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$PaymentRegularizationPayload>
+          }
+          aggregate: {
+            args: Prisma.PaymentRegularizationAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregatePaymentRegularization>
+          }
+          groupBy: {
+            args: Prisma.PaymentRegularizationGroupByArgs<ExtArgs>
+            result: $Utils.Optional<PaymentRegularizationGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.PaymentRegularizationCountArgs<ExtArgs>
+            result: $Utils.Optional<PaymentRegularizationCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -4780,6 +5104,9 @@ export namespace Prisma {
     customerPayment?: CustomerPaymentOmit
     withholdingTax?: WithholdingTaxOmit
     paymentAllocation?: PaymentAllocationOmit
+    bankRemittance?: BankRemittanceOmit
+    bankRemittanceLine?: BankRemittanceLineOmit
+    paymentRegularization?: PaymentRegularizationOmit
   }
 
   /* Types for Logging */
@@ -6231,11 +6558,13 @@ export namespace Prisma {
   export type TreasuryAccountCountOutputType = {
     movements: number
     payments: number
+    remittances: number
   }
 
   export type TreasuryAccountCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     movements?: boolean | TreasuryAccountCountOutputTypeCountMovementsArgs
     payments?: boolean | TreasuryAccountCountOutputTypeCountPaymentsArgs
+    remittances?: boolean | TreasuryAccountCountOutputTypeCountRemittancesArgs
   }
 
   // Custom InputTypes
@@ -6263,6 +6592,13 @@ export namespace Prisma {
     where?: CustomerPaymentWhereInput
   }
 
+  /**
+   * TreasuryAccountCountOutputType without action
+   */
+  export type TreasuryAccountCountOutputTypeCountRemittancesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BankRemittanceWhereInput
+  }
+
 
   /**
    * Count Type CustomerPaymentCountOutputType
@@ -6271,11 +6607,17 @@ export namespace Prisma {
   export type CustomerPaymentCountOutputType = {
     allocations: number
     movements: number
+    remittance_lines: number
+    regularizations_out: number
+    regularizations_in: number
   }
 
   export type CustomerPaymentCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     allocations?: boolean | CustomerPaymentCountOutputTypeCountAllocationsArgs
     movements?: boolean | CustomerPaymentCountOutputTypeCountMovementsArgs
+    remittance_lines?: boolean | CustomerPaymentCountOutputTypeCountRemittance_linesArgs
+    regularizations_out?: boolean | CustomerPaymentCountOutputTypeCountRegularizations_outArgs
+    regularizations_in?: boolean | CustomerPaymentCountOutputTypeCountRegularizations_inArgs
   }
 
   // Custom InputTypes
@@ -6300,6 +6642,67 @@ export namespace Prisma {
    * CustomerPaymentCountOutputType without action
    */
   export type CustomerPaymentCountOutputTypeCountMovementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: TreasuryMovementWhereInput
+  }
+
+  /**
+   * CustomerPaymentCountOutputType without action
+   */
+  export type CustomerPaymentCountOutputTypeCountRemittance_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BankRemittanceLineWhereInput
+  }
+
+  /**
+   * CustomerPaymentCountOutputType without action
+   */
+  export type CustomerPaymentCountOutputTypeCountRegularizations_outArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentRegularizationWhereInput
+  }
+
+  /**
+   * CustomerPaymentCountOutputType without action
+   */
+  export type CustomerPaymentCountOutputTypeCountRegularizations_inArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentRegularizationWhereInput
+  }
+
+
+  /**
+   * Count Type BankRemittanceCountOutputType
+   */
+
+  export type BankRemittanceCountOutputType = {
+    lignes: number
+    movements: number
+  }
+
+  export type BankRemittanceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lignes?: boolean | BankRemittanceCountOutputTypeCountLignesArgs
+    movements?: boolean | BankRemittanceCountOutputTypeCountMovementsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * BankRemittanceCountOutputType without action
+   */
+  export type BankRemittanceCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceCountOutputType
+     */
+    select?: BankRemittanceCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * BankRemittanceCountOutputType without action
+   */
+  export type BankRemittanceCountOutputTypeCountLignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BankRemittanceLineWhereInput
+  }
+
+  /**
+   * BankRemittanceCountOutputType without action
+   */
+  export type BankRemittanceCountOutputTypeCountMovementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TreasuryMovementWhereInput
   }
 
@@ -55574,6 +55977,7 @@ export namespace Prisma {
     version_lock?: boolean
     movements?: boolean | TreasuryAccount$movementsArgs<ExtArgs>
     payments?: boolean | TreasuryAccount$paymentsArgs<ExtArgs>
+    remittances?: boolean | TreasuryAccount$remittancesArgs<ExtArgs>
     _count?: boolean | TreasuryAccountCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["treasuryAccount"]>
 
@@ -55647,6 +56051,7 @@ export namespace Prisma {
   export type TreasuryAccountInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     movements?: boolean | TreasuryAccount$movementsArgs<ExtArgs>
     payments?: boolean | TreasuryAccount$paymentsArgs<ExtArgs>
+    remittances?: boolean | TreasuryAccount$remittancesArgs<ExtArgs>
     _count?: boolean | TreasuryAccountCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type TreasuryAccountIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -55657,6 +56062,7 @@ export namespace Prisma {
     objects: {
       movements: Prisma.$TreasuryMovementPayload<ExtArgs>[]
       payments: Prisma.$CustomerPaymentPayload<ExtArgs>[]
+      remittances: Prisma.$BankRemittancePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -56074,6 +56480,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     movements<T extends TreasuryAccount$movementsArgs<ExtArgs> = {}>(args?: Subset<T, TreasuryAccount$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreasuryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     payments<T extends TreasuryAccount$paymentsArgs<ExtArgs> = {}>(args?: Subset<T, TreasuryAccount$paymentsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPaymentPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    remittances<T extends TreasuryAccount$remittancesArgs<ExtArgs> = {}>(args?: Subset<T, TreasuryAccount$remittancesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -56558,6 +56965,30 @@ export namespace Prisma {
   }
 
   /**
+   * TreasuryAccount.remittances
+   */
+  export type TreasuryAccount$remittancesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+    where?: BankRemittanceWhereInput
+    orderBy?: BankRemittanceOrderByWithRelationInput | BankRemittanceOrderByWithRelationInput[]
+    cursor?: BankRemittanceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BankRemittanceScalarFieldEnum | BankRemittanceScalarFieldEnum[]
+  }
+
+  /**
    * TreasuryAccount without action
    */
   export type TreasuryAccountDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -56872,6 +57303,7 @@ export namespace Prisma {
     created_by?: boolean
     compte?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
     reglement?: boolean | TreasuryMovement$reglementArgs<ExtArgs>
+    bordereau?: boolean | TreasuryMovement$bordereauArgs<ExtArgs>
   }, ExtArgs["result"]["treasuryMovement"]>
 
   export type TreasuryMovementSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -56893,6 +57325,7 @@ export namespace Prisma {
     created_by?: boolean
     compte?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
     reglement?: boolean | TreasuryMovement$reglementArgs<ExtArgs>
+    bordereau?: boolean | TreasuryMovement$bordereauArgs<ExtArgs>
   }, ExtArgs["result"]["treasuryMovement"]>
 
   export type TreasuryMovementSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -56914,6 +57347,7 @@ export namespace Prisma {
     created_by?: boolean
     compte?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
     reglement?: boolean | TreasuryMovement$reglementArgs<ExtArgs>
+    bordereau?: boolean | TreasuryMovement$bordereauArgs<ExtArgs>
   }, ExtArgs["result"]["treasuryMovement"]>
 
   export type TreasuryMovementSelectScalar = {
@@ -56939,14 +57373,17 @@ export namespace Prisma {
   export type TreasuryMovementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     compte?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
     reglement?: boolean | TreasuryMovement$reglementArgs<ExtArgs>
+    bordereau?: boolean | TreasuryMovement$bordereauArgs<ExtArgs>
   }
   export type TreasuryMovementIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     compte?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
     reglement?: boolean | TreasuryMovement$reglementArgs<ExtArgs>
+    bordereau?: boolean | TreasuryMovement$bordereauArgs<ExtArgs>
   }
   export type TreasuryMovementIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     compte?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
     reglement?: boolean | TreasuryMovement$reglementArgs<ExtArgs>
+    bordereau?: boolean | TreasuryMovement$bordereauArgs<ExtArgs>
   }
 
   export type $TreasuryMovementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -56954,6 +57391,7 @@ export namespace Prisma {
     objects: {
       compte: Prisma.$TreasuryAccountPayload<ExtArgs>
       reglement: Prisma.$CustomerPaymentPayload<ExtArgs> | null
+      bordereau: Prisma.$BankRemittancePayload<ExtArgs> | null
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -57368,6 +57806,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     compte<T extends TreasuryAccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TreasuryAccountDefaultArgs<ExtArgs>>): Prisma__TreasuryAccountClient<$Result.GetResult<Prisma.$TreasuryAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     reglement<T extends TreasuryMovement$reglementArgs<ExtArgs> = {}>(args?: Subset<T, TreasuryMovement$reglementArgs<ExtArgs>>): Prisma__CustomerPaymentClient<$Result.GetResult<Prisma.$CustomerPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    bordereau<T extends TreasuryMovement$bordereauArgs<ExtArgs> = {}>(args?: Subset<T, TreasuryMovement$bordereauArgs<ExtArgs>>): Prisma__BankRemittanceClient<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -57828,6 +58267,25 @@ export namespace Prisma {
   }
 
   /**
+   * TreasuryMovement.bordereau
+   */
+  export type TreasuryMovement$bordereauArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+    where?: BankRemittanceWhereInput
+  }
+
+  /**
    * TreasuryMovement without action
    */
   export type TreasuryMovementDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -57866,7 +58324,9 @@ export namespace Prisma {
     montant_lettre_tnd: Decimal | null
     solde_non_lettre_tnd: Decimal | null
     encours_libere_tnd: Decimal | null
+    reliquat_impaye_tnd: Decimal | null
     frais_rejet_tnd: Decimal | null
+    nb_rejets: number | null
     version_lock: number | null
   }
 
@@ -57878,7 +58338,9 @@ export namespace Prisma {
     montant_lettre_tnd: Decimal | null
     solde_non_lettre_tnd: Decimal | null
     encours_libere_tnd: Decimal | null
+    reliquat_impaye_tnd: Decimal | null
     frais_rejet_tnd: Decimal | null
+    nb_rejets: number | null
     version_lock: number | null
   }
 
@@ -57905,10 +58367,13 @@ export namespace Prisma {
     alerte_plafond_especes: boolean | null
     encours_libere_tnd: Decimal | null
     date_encaissement: Date | null
+    politique_impaye_appliquee: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd: Decimal | null
     motif_rejet_id: string | null
     motif_rejet: string | null
     date_rejet: Date | null
     frais_rejet_tnd: Decimal | null
+    nb_rejets: number | null
     notes: string | null
     montant_lettres_fr: string | null
     montant_lettres_ar: string | null
@@ -57942,10 +58407,13 @@ export namespace Prisma {
     alerte_plafond_especes: boolean | null
     encours_libere_tnd: Decimal | null
     date_encaissement: Date | null
+    politique_impaye_appliquee: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd: Decimal | null
     motif_rejet_id: string | null
     motif_rejet: string | null
     date_rejet: Date | null
     frais_rejet_tnd: Decimal | null
+    nb_rejets: number | null
     notes: string | null
     montant_lettres_fr: string | null
     montant_lettres_ar: string | null
@@ -57979,10 +58447,13 @@ export namespace Prisma {
     alerte_plafond_especes: number
     encours_libere_tnd: number
     date_encaissement: number
+    politique_impaye_appliquee: number
+    reliquat_impaye_tnd: number
     motif_rejet_id: number
     motif_rejet: number
     date_rejet: number
     frais_rejet_tnd: number
+    nb_rejets: number
     notes: number
     montant_lettres_fr: number
     montant_lettres_ar: number
@@ -58003,7 +58474,9 @@ export namespace Prisma {
     montant_lettre_tnd?: true
     solde_non_lettre_tnd?: true
     encours_libere_tnd?: true
+    reliquat_impaye_tnd?: true
     frais_rejet_tnd?: true
+    nb_rejets?: true
     version_lock?: true
   }
 
@@ -58015,7 +58488,9 @@ export namespace Prisma {
     montant_lettre_tnd?: true
     solde_non_lettre_tnd?: true
     encours_libere_tnd?: true
+    reliquat_impaye_tnd?: true
     frais_rejet_tnd?: true
+    nb_rejets?: true
     version_lock?: true
   }
 
@@ -58042,10 +58517,13 @@ export namespace Prisma {
     alerte_plafond_especes?: true
     encours_libere_tnd?: true
     date_encaissement?: true
+    politique_impaye_appliquee?: true
+    reliquat_impaye_tnd?: true
     motif_rejet_id?: true
     motif_rejet?: true
     date_rejet?: true
     frais_rejet_tnd?: true
+    nb_rejets?: true
     notes?: true
     montant_lettres_fr?: true
     montant_lettres_ar?: true
@@ -58079,10 +58557,13 @@ export namespace Prisma {
     alerte_plafond_especes?: true
     encours_libere_tnd?: true
     date_encaissement?: true
+    politique_impaye_appliquee?: true
+    reliquat_impaye_tnd?: true
     motif_rejet_id?: true
     motif_rejet?: true
     date_rejet?: true
     frais_rejet_tnd?: true
+    nb_rejets?: true
     notes?: true
     montant_lettres_fr?: true
     montant_lettres_ar?: true
@@ -58116,10 +58597,13 @@ export namespace Prisma {
     alerte_plafond_especes?: true
     encours_libere_tnd?: true
     date_encaissement?: true
+    politique_impaye_appliquee?: true
+    reliquat_impaye_tnd?: true
     motif_rejet_id?: true
     motif_rejet?: true
     date_rejet?: true
     frais_rejet_tnd?: true
+    nb_rejets?: true
     notes?: true
     montant_lettres_fr?: true
     montant_lettres_ar?: true
@@ -58240,10 +58724,13 @@ export namespace Prisma {
     alerte_plafond_especes: boolean
     encours_libere_tnd: Decimal
     date_encaissement: Date | null
+    politique_impaye_appliquee: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd: Decimal
     motif_rejet_id: string | null
     motif_rejet: string | null
     date_rejet: Date | null
-    frais_rejet_tnd: Decimal | null
+    frais_rejet_tnd: Decimal
+    nb_rejets: number
     notes: string | null
     montant_lettres_fr: string | null
     montant_lettres_ar: string | null
@@ -58296,10 +58783,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: boolean
     date_encaissement?: boolean
+    politique_impaye_appliquee?: boolean
+    reliquat_impaye_tnd?: boolean
     motif_rejet_id?: boolean
     motif_rejet?: boolean
     date_rejet?: boolean
     frais_rejet_tnd?: boolean
+    nb_rejets?: boolean
     notes?: boolean
     montant_lettres_fr?: boolean
     montant_lettres_ar?: boolean
@@ -58314,6 +58804,9 @@ export namespace Prisma {
     withholding_tax?: boolean | CustomerPayment$withholding_taxArgs<ExtArgs>
     allocations?: boolean | CustomerPayment$allocationsArgs<ExtArgs>
     movements?: boolean | CustomerPayment$movementsArgs<ExtArgs>
+    remittance_lines?: boolean | CustomerPayment$remittance_linesArgs<ExtArgs>
+    regularizations_out?: boolean | CustomerPayment$regularizations_outArgs<ExtArgs>
+    regularizations_in?: boolean | CustomerPayment$regularizations_inArgs<ExtArgs>
     _count?: boolean | CustomerPaymentCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["customerPayment"]>
 
@@ -58340,10 +58833,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: boolean
     date_encaissement?: boolean
+    politique_impaye_appliquee?: boolean
+    reliquat_impaye_tnd?: boolean
     motif_rejet_id?: boolean
     motif_rejet?: boolean
     date_rejet?: boolean
     frais_rejet_tnd?: boolean
+    nb_rejets?: boolean
     notes?: boolean
     montant_lettres_fr?: boolean
     montant_lettres_ar?: boolean
@@ -58380,10 +58876,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: boolean
     date_encaissement?: boolean
+    politique_impaye_appliquee?: boolean
+    reliquat_impaye_tnd?: boolean
     motif_rejet_id?: boolean
     motif_rejet?: boolean
     date_rejet?: boolean
     frais_rejet_tnd?: boolean
+    nb_rejets?: boolean
     notes?: boolean
     montant_lettres_fr?: boolean
     montant_lettres_ar?: boolean
@@ -58420,10 +58919,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: boolean
     date_encaissement?: boolean
+    politique_impaye_appliquee?: boolean
+    reliquat_impaye_tnd?: boolean
     motif_rejet_id?: boolean
     motif_rejet?: boolean
     date_rejet?: boolean
     frais_rejet_tnd?: boolean
+    nb_rejets?: boolean
     notes?: boolean
     montant_lettres_fr?: boolean
     montant_lettres_ar?: boolean
@@ -58434,7 +58936,7 @@ export namespace Prisma {
     version_lock?: boolean
   }
 
-  export type CustomerPaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "numero_reglement" | "exercice_comptable" | "client_id" | "date_reglement" | "mode_reglement" | "compte_tresorerie_id" | "session_caisse_id" | "montant_encaisse_tnd" | "montant_rs_tnd" | "montant_total_tnd" | "montant_lettre_tnd" | "solde_non_lettre_tnd" | "reference_piece" | "banque_emettrice" | "tireur" | "date_echeance_piece" | "statut" | "alerte_plafond_especes" | "encours_libere_tnd" | "date_encaissement" | "motif_rejet_id" | "motif_rejet" | "date_rejet" | "frais_rejet_tnd" | "notes" | "montant_lettres_fr" | "montant_lettres_ar" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["customerPayment"]>
+  export type CustomerPaymentOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "numero_reglement" | "exercice_comptable" | "client_id" | "date_reglement" | "mode_reglement" | "compte_tresorerie_id" | "session_caisse_id" | "montant_encaisse_tnd" | "montant_rs_tnd" | "montant_total_tnd" | "montant_lettre_tnd" | "solde_non_lettre_tnd" | "reference_piece" | "banque_emettrice" | "tireur" | "date_echeance_piece" | "statut" | "alerte_plafond_especes" | "encours_libere_tnd" | "date_encaissement" | "politique_impaye_appliquee" | "reliquat_impaye_tnd" | "motif_rejet_id" | "motif_rejet" | "date_rejet" | "frais_rejet_tnd" | "nb_rejets" | "notes" | "montant_lettres_fr" | "montant_lettres_ar" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["customerPayment"]>
   export type CustomerPaymentInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | CustomerDefaultArgs<ExtArgs>
     compte?: boolean | CustomerPayment$compteArgs<ExtArgs>
@@ -58442,6 +58944,9 @@ export namespace Prisma {
     withholding_tax?: boolean | CustomerPayment$withholding_taxArgs<ExtArgs>
     allocations?: boolean | CustomerPayment$allocationsArgs<ExtArgs>
     movements?: boolean | CustomerPayment$movementsArgs<ExtArgs>
+    remittance_lines?: boolean | CustomerPayment$remittance_linesArgs<ExtArgs>
+    regularizations_out?: boolean | CustomerPayment$regularizations_outArgs<ExtArgs>
+    regularizations_in?: boolean | CustomerPayment$regularizations_inArgs<ExtArgs>
     _count?: boolean | CustomerPaymentCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type CustomerPaymentIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -58464,6 +58969,9 @@ export namespace Prisma {
       withholding_tax: Prisma.$WithholdingTaxPayload<ExtArgs> | null
       allocations: Prisma.$PaymentAllocationPayload<ExtArgs>[]
       movements: Prisma.$TreasuryMovementPayload<ExtArgs>[]
+      remittance_lines: Prisma.$BankRemittanceLinePayload<ExtArgs>[]
+      regularizations_out: Prisma.$PaymentRegularizationPayload<ExtArgs>[]
+      regularizations_in: Prisma.$PaymentRegularizationPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -58488,10 +58996,13 @@ export namespace Prisma {
       alerte_plafond_especes: boolean
       encours_libere_tnd: Prisma.Decimal
       date_encaissement: Date | null
+      politique_impaye_appliquee: $Enums.UnpaidHandlingPolicy | null
+      reliquat_impaye_tnd: Prisma.Decimal
       motif_rejet_id: string | null
       motif_rejet: string | null
       date_rejet: Date | null
-      frais_rejet_tnd: Prisma.Decimal | null
+      frais_rejet_tnd: Prisma.Decimal
+      nb_rejets: number
       notes: string | null
       montant_lettres_fr: string | null
       montant_lettres_ar: string | null
@@ -58900,6 +59411,9 @@ export namespace Prisma {
     withholding_tax<T extends CustomerPayment$withholding_taxArgs<ExtArgs> = {}>(args?: Subset<T, CustomerPayment$withholding_taxArgs<ExtArgs>>): Prisma__WithholdingTaxClient<$Result.GetResult<Prisma.$WithholdingTaxPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     allocations<T extends CustomerPayment$allocationsArgs<ExtArgs> = {}>(args?: Subset<T, CustomerPayment$allocationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentAllocationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     movements<T extends CustomerPayment$movementsArgs<ExtArgs> = {}>(args?: Subset<T, CustomerPayment$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreasuryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    remittance_lines<T extends CustomerPayment$remittance_linesArgs<ExtArgs> = {}>(args?: Subset<T, CustomerPayment$remittance_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    regularizations_out<T extends CustomerPayment$regularizations_outArgs<ExtArgs> = {}>(args?: Subset<T, CustomerPayment$regularizations_outArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    regularizations_in<T extends CustomerPayment$regularizations_inArgs<ExtArgs> = {}>(args?: Subset<T, CustomerPayment$regularizations_inArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -58951,10 +59465,13 @@ export namespace Prisma {
     readonly alerte_plafond_especes: FieldRef<"CustomerPayment", 'Boolean'>
     readonly encours_libere_tnd: FieldRef<"CustomerPayment", 'Decimal'>
     readonly date_encaissement: FieldRef<"CustomerPayment", 'DateTime'>
+    readonly politique_impaye_appliquee: FieldRef<"CustomerPayment", 'UnpaidHandlingPolicy'>
+    readonly reliquat_impaye_tnd: FieldRef<"CustomerPayment", 'Decimal'>
     readonly motif_rejet_id: FieldRef<"CustomerPayment", 'String'>
     readonly motif_rejet: FieldRef<"CustomerPayment", 'String'>
     readonly date_rejet: FieldRef<"CustomerPayment", 'DateTime'>
     readonly frais_rejet_tnd: FieldRef<"CustomerPayment", 'Decimal'>
+    readonly nb_rejets: FieldRef<"CustomerPayment", 'Int'>
     readonly notes: FieldRef<"CustomerPayment", 'String'>
     readonly montant_lettres_fr: FieldRef<"CustomerPayment", 'String'>
     readonly montant_lettres_ar: FieldRef<"CustomerPayment", 'String'>
@@ -59464,6 +59981,78 @@ export namespace Prisma {
   }
 
   /**
+   * CustomerPayment.remittance_lines
+   */
+  export type CustomerPayment$remittance_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+    where?: BankRemittanceLineWhereInput
+    orderBy?: BankRemittanceLineOrderByWithRelationInput | BankRemittanceLineOrderByWithRelationInput[]
+    cursor?: BankRemittanceLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BankRemittanceLineScalarFieldEnum | BankRemittanceLineScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerPayment.regularizations_out
+   */
+  export type CustomerPayment$regularizations_outArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+    where?: PaymentRegularizationWhereInput
+    orderBy?: PaymentRegularizationOrderByWithRelationInput | PaymentRegularizationOrderByWithRelationInput[]
+    cursor?: PaymentRegularizationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PaymentRegularizationScalarFieldEnum | PaymentRegularizationScalarFieldEnum[]
+  }
+
+  /**
+   * CustomerPayment.regularizations_in
+   */
+  export type CustomerPayment$regularizations_inArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+    where?: PaymentRegularizationWhereInput
+    orderBy?: PaymentRegularizationOrderByWithRelationInput | PaymentRegularizationOrderByWithRelationInput[]
+    cursor?: PaymentRegularizationWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: PaymentRegularizationScalarFieldEnum | PaymentRegularizationScalarFieldEnum[]
+  }
+
+  /**
    * CustomerPayment without action
    */
   export type CustomerPaymentDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -59519,6 +60108,9 @@ export namespace Prisma {
     numero_certificat_rs: string | null
     date_certificat_rs: Date | null
     statut_certificat: $Enums.WithholdingCertStatus | null
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
     created_at: Date | null
     created_by: string | null
     updated_at: Date | null
@@ -59537,6 +60129,9 @@ export namespace Prisma {
     numero_certificat_rs: string | null
     date_certificat_rs: Date | null
     statut_certificat: $Enums.WithholdingCertStatus | null
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
     created_at: Date | null
     created_by: string | null
     updated_at: Date | null
@@ -59555,6 +60150,9 @@ export namespace Prisma {
     numero_certificat_rs: number
     date_certificat_rs: number
     statut_certificat: number
+    cancelled_at: number
+    cancelled_by: number
+    motif_annulation: number
     created_at: number
     created_by: number
     updated_at: number
@@ -59589,6 +60187,9 @@ export namespace Prisma {
     numero_certificat_rs?: true
     date_certificat_rs?: true
     statut_certificat?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
     created_at?: true
     created_by?: true
     updated_at?: true
@@ -59607,6 +60208,9 @@ export namespace Prisma {
     numero_certificat_rs?: true
     date_certificat_rs?: true
     statut_certificat?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
     created_at?: true
     created_by?: true
     updated_at?: true
@@ -59625,6 +60229,9 @@ export namespace Prisma {
     numero_certificat_rs?: true
     date_certificat_rs?: true
     statut_certificat?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
     created_at?: true
     created_by?: true
     updated_at?: true
@@ -59730,6 +60337,9 @@ export namespace Prisma {
     numero_certificat_rs: string | null
     date_certificat_rs: Date | null
     statut_certificat: $Enums.WithholdingCertStatus
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
     created_at: Date
     created_by: string
     updated_at: Date
@@ -59767,6 +60377,9 @@ export namespace Prisma {
     numero_certificat_rs?: boolean
     date_certificat_rs?: boolean
     statut_certificat?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
     created_at?: boolean
     created_by?: boolean
     updated_at?: boolean
@@ -59786,6 +60399,9 @@ export namespace Prisma {
     numero_certificat_rs?: boolean
     date_certificat_rs?: boolean
     statut_certificat?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
     created_at?: boolean
     created_by?: boolean
     updated_at?: boolean
@@ -59805,6 +60421,9 @@ export namespace Prisma {
     numero_certificat_rs?: boolean
     date_certificat_rs?: boolean
     statut_certificat?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
     created_at?: boolean
     created_by?: boolean
     updated_at?: boolean
@@ -59824,6 +60443,9 @@ export namespace Prisma {
     numero_certificat_rs?: boolean
     date_certificat_rs?: boolean
     statut_certificat?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
     created_at?: boolean
     created_by?: boolean
     updated_at?: boolean
@@ -59831,7 +60453,7 @@ export namespace Prisma {
     version_lock?: boolean
   }
 
-  export type WithholdingTaxOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "reglement_id" | "taux_rs_pct" | "assiette_type" | "montant_assiette_tnd" | "montant_rs_tnd" | "numero_certificat_rs" | "date_certificat_rs" | "statut_certificat" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["withholdingTax"]>
+  export type WithholdingTaxOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "reglement_id" | "taux_rs_pct" | "assiette_type" | "montant_assiette_tnd" | "montant_rs_tnd" | "numero_certificat_rs" | "date_certificat_rs" | "statut_certificat" | "cancelled_at" | "cancelled_by" | "motif_annulation" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["withholdingTax"]>
   export type WithholdingTaxInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     reglement?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
   }
@@ -59858,6 +60480,9 @@ export namespace Prisma {
       numero_certificat_rs: string | null
       date_certificat_rs: Date | null
       statut_certificat: $Enums.WithholdingCertStatus
+      cancelled_at: Date | null
+      cancelled_by: string | null
+      motif_annulation: string | null
       created_at: Date
       created_by: string
       updated_at: Date
@@ -60297,6 +60922,9 @@ export namespace Prisma {
     readonly numero_certificat_rs: FieldRef<"WithholdingTax", 'String'>
     readonly date_certificat_rs: FieldRef<"WithholdingTax", 'DateTime'>
     readonly statut_certificat: FieldRef<"WithholdingTax", 'WithholdingCertStatus'>
+    readonly cancelled_at: FieldRef<"WithholdingTax", 'DateTime'>
+    readonly cancelled_by: FieldRef<"WithholdingTax", 'String'>
+    readonly motif_annulation: FieldRef<"WithholdingTax", 'String'>
     readonly created_at: FieldRef<"WithholdingTax", 'DateTime'>
     readonly created_by: FieldRef<"WithholdingTax", 'String'>
     readonly updated_at: FieldRef<"WithholdingTax", 'DateTime'>
@@ -61948,6 +62576,3736 @@ export namespace Prisma {
 
 
   /**
+   * Model BankRemittance
+   */
+
+  export type AggregateBankRemittance = {
+    _count: BankRemittanceCountAggregateOutputType | null
+    _avg: BankRemittanceAvgAggregateOutputType | null
+    _sum: BankRemittanceSumAggregateOutputType | null
+    _min: BankRemittanceMinAggregateOutputType | null
+    _max: BankRemittanceMaxAggregateOutputType | null
+  }
+
+  export type BankRemittanceAvgAggregateOutputType = {
+    exercice_comptable: number | null
+    nb_pieces: number | null
+    montant_total_tnd: Decimal | null
+    version_lock: number | null
+  }
+
+  export type BankRemittanceSumAggregateOutputType = {
+    exercice_comptable: number | null
+    nb_pieces: number | null
+    montant_total_tnd: Decimal | null
+    version_lock: number | null
+  }
+
+  export type BankRemittanceMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    numero_bordereau: string | null
+    exercice_comptable: number | null
+    compte_banque_id: string | null
+    type_bordereau: $Enums.RemittanceType | null
+    date_remise: Date | null
+    statut: $Enums.RemittanceStatus | null
+    nb_pieces: number | null
+    montant_total_tnd: Decimal | null
+    montant_lettres_fr: string | null
+    montant_lettres_ar: string | null
+    notes: string | null
+    submitted_at: Date | null
+    submitted_by: string | null
+    closed_at: Date | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type BankRemittanceMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    numero_bordereau: string | null
+    exercice_comptable: number | null
+    compte_banque_id: string | null
+    type_bordereau: $Enums.RemittanceType | null
+    date_remise: Date | null
+    statut: $Enums.RemittanceStatus | null
+    nb_pieces: number | null
+    montant_total_tnd: Decimal | null
+    montant_lettres_fr: string | null
+    montant_lettres_ar: string | null
+    notes: string | null
+    submitted_at: Date | null
+    submitted_by: string | null
+    closed_at: Date | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type BankRemittanceCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    numero_bordereau: number
+    exercice_comptable: number
+    compte_banque_id: number
+    type_bordereau: number
+    date_remise: number
+    statut: number
+    nb_pieces: number
+    montant_total_tnd: number
+    montant_lettres_fr: number
+    montant_lettres_ar: number
+    notes: number
+    submitted_at: number
+    submitted_by: number
+    closed_at: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type BankRemittanceAvgAggregateInputType = {
+    exercice_comptable?: true
+    nb_pieces?: true
+    montant_total_tnd?: true
+    version_lock?: true
+  }
+
+  export type BankRemittanceSumAggregateInputType = {
+    exercice_comptable?: true
+    nb_pieces?: true
+    montant_total_tnd?: true
+    version_lock?: true
+  }
+
+  export type BankRemittanceMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_bordereau?: true
+    exercice_comptable?: true
+    compte_banque_id?: true
+    type_bordereau?: true
+    date_remise?: true
+    statut?: true
+    nb_pieces?: true
+    montant_total_tnd?: true
+    montant_lettres_fr?: true
+    montant_lettres_ar?: true
+    notes?: true
+    submitted_at?: true
+    submitted_by?: true
+    closed_at?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type BankRemittanceMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_bordereau?: true
+    exercice_comptable?: true
+    compte_banque_id?: true
+    type_bordereau?: true
+    date_remise?: true
+    statut?: true
+    nb_pieces?: true
+    montant_total_tnd?: true
+    montant_lettres_fr?: true
+    montant_lettres_ar?: true
+    notes?: true
+    submitted_at?: true
+    submitted_by?: true
+    closed_at?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type BankRemittanceCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_bordereau?: true
+    exercice_comptable?: true
+    compte_banque_id?: true
+    type_bordereau?: true
+    date_remise?: true
+    statut?: true
+    nb_pieces?: true
+    montant_total_tnd?: true
+    montant_lettres_fr?: true
+    montant_lettres_ar?: true
+    notes?: true
+    submitted_at?: true
+    submitted_by?: true
+    closed_at?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type BankRemittanceAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BankRemittance to aggregate.
+     */
+    where?: BankRemittanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankRemittances to fetch.
+     */
+    orderBy?: BankRemittanceOrderByWithRelationInput | BankRemittanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BankRemittanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankRemittances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankRemittances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BankRemittances
+    **/
+    _count?: true | BankRemittanceCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BankRemittanceAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BankRemittanceSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BankRemittanceMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BankRemittanceMaxAggregateInputType
+  }
+
+  export type GetBankRemittanceAggregateType<T extends BankRemittanceAggregateArgs> = {
+        [P in keyof T & keyof AggregateBankRemittance]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBankRemittance[P]>
+      : GetScalarType<T[P], AggregateBankRemittance[P]>
+  }
+
+
+
+
+  export type BankRemittanceGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BankRemittanceWhereInput
+    orderBy?: BankRemittanceOrderByWithAggregationInput | BankRemittanceOrderByWithAggregationInput[]
+    by: BankRemittanceScalarFieldEnum[] | BankRemittanceScalarFieldEnum
+    having?: BankRemittanceScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BankRemittanceCountAggregateInputType | true
+    _avg?: BankRemittanceAvgAggregateInputType
+    _sum?: BankRemittanceSumAggregateInputType
+    _min?: BankRemittanceMinAggregateInputType
+    _max?: BankRemittanceMaxAggregateInputType
+  }
+
+  export type BankRemittanceGroupByOutputType = {
+    id: string
+    tenant_id: string
+    numero_bordereau: string
+    exercice_comptable: number
+    compte_banque_id: string
+    type_bordereau: $Enums.RemittanceType
+    date_remise: Date
+    statut: $Enums.RemittanceStatus
+    nb_pieces: number
+    montant_total_tnd: Decimal
+    montant_lettres_fr: string | null
+    montant_lettres_ar: string | null
+    notes: string | null
+    submitted_at: Date | null
+    submitted_by: string | null
+    closed_at: Date | null
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: BankRemittanceCountAggregateOutputType | null
+    _avg: BankRemittanceAvgAggregateOutputType | null
+    _sum: BankRemittanceSumAggregateOutputType | null
+    _min: BankRemittanceMinAggregateOutputType | null
+    _max: BankRemittanceMaxAggregateOutputType | null
+  }
+
+  type GetBankRemittanceGroupByPayload<T extends BankRemittanceGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BankRemittanceGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BankRemittanceGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BankRemittanceGroupByOutputType[P]>
+            : GetScalarType<T[P], BankRemittanceGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BankRemittanceSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_bordereau?: boolean
+    exercice_comptable?: boolean
+    compte_banque_id?: boolean
+    type_bordereau?: boolean
+    date_remise?: boolean
+    statut?: boolean
+    nb_pieces?: boolean
+    montant_total_tnd?: boolean
+    montant_lettres_fr?: boolean
+    montant_lettres_ar?: boolean
+    notes?: boolean
+    submitted_at?: boolean
+    submitted_by?: boolean
+    closed_at?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    compte_banque?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
+    lignes?: boolean | BankRemittance$lignesArgs<ExtArgs>
+    movements?: boolean | BankRemittance$movementsArgs<ExtArgs>
+    _count?: boolean | BankRemittanceCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bankRemittance"]>
+
+  export type BankRemittanceSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_bordereau?: boolean
+    exercice_comptable?: boolean
+    compte_banque_id?: boolean
+    type_bordereau?: boolean
+    date_remise?: boolean
+    statut?: boolean
+    nb_pieces?: boolean
+    montant_total_tnd?: boolean
+    montant_lettres_fr?: boolean
+    montant_lettres_ar?: boolean
+    notes?: boolean
+    submitted_at?: boolean
+    submitted_by?: boolean
+    closed_at?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    compte_banque?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bankRemittance"]>
+
+  export type BankRemittanceSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_bordereau?: boolean
+    exercice_comptable?: boolean
+    compte_banque_id?: boolean
+    type_bordereau?: boolean
+    date_remise?: boolean
+    statut?: boolean
+    nb_pieces?: boolean
+    montant_total_tnd?: boolean
+    montant_lettres_fr?: boolean
+    montant_lettres_ar?: boolean
+    notes?: boolean
+    submitted_at?: boolean
+    submitted_by?: boolean
+    closed_at?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    compte_banque?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bankRemittance"]>
+
+  export type BankRemittanceSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    numero_bordereau?: boolean
+    exercice_comptable?: boolean
+    compte_banque_id?: boolean
+    type_bordereau?: boolean
+    date_remise?: boolean
+    statut?: boolean
+    nb_pieces?: boolean
+    montant_total_tnd?: boolean
+    montant_lettres_fr?: boolean
+    montant_lettres_ar?: boolean
+    notes?: boolean
+    submitted_at?: boolean
+    submitted_by?: boolean
+    closed_at?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type BankRemittanceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "numero_bordereau" | "exercice_comptable" | "compte_banque_id" | "type_bordereau" | "date_remise" | "statut" | "nb_pieces" | "montant_total_tnd" | "montant_lettres_fr" | "montant_lettres_ar" | "notes" | "submitted_at" | "submitted_by" | "closed_at" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["bankRemittance"]>
+  export type BankRemittanceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    compte_banque?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
+    lignes?: boolean | BankRemittance$lignesArgs<ExtArgs>
+    movements?: boolean | BankRemittance$movementsArgs<ExtArgs>
+    _count?: boolean | BankRemittanceCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type BankRemittanceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    compte_banque?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
+  }
+  export type BankRemittanceIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    compte_banque?: boolean | TreasuryAccountDefaultArgs<ExtArgs>
+  }
+
+  export type $BankRemittancePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BankRemittance"
+    objects: {
+      compte_banque: Prisma.$TreasuryAccountPayload<ExtArgs>
+      lignes: Prisma.$BankRemittanceLinePayload<ExtArgs>[]
+      movements: Prisma.$TreasuryMovementPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      numero_bordereau: string
+      exercice_comptable: number
+      compte_banque_id: string
+      type_bordereau: $Enums.RemittanceType
+      date_remise: Date
+      statut: $Enums.RemittanceStatus
+      nb_pieces: number
+      montant_total_tnd: Prisma.Decimal
+      montant_lettres_fr: string | null
+      montant_lettres_ar: string | null
+      notes: string | null
+      submitted_at: Date | null
+      submitted_by: string | null
+      closed_at: Date | null
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["bankRemittance"]>
+    composites: {}
+  }
+
+  type BankRemittanceGetPayload<S extends boolean | null | undefined | BankRemittanceDefaultArgs> = $Result.GetResult<Prisma.$BankRemittancePayload, S>
+
+  type BankRemittanceCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BankRemittanceFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BankRemittanceCountAggregateInputType | true
+    }
+
+  export interface BankRemittanceDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BankRemittance'], meta: { name: 'BankRemittance' } }
+    /**
+     * Find zero or one BankRemittance that matches the filter.
+     * @param {BankRemittanceFindUniqueArgs} args - Arguments to find a BankRemittance
+     * @example
+     * // Get one BankRemittance
+     * const bankRemittance = await prisma.bankRemittance.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BankRemittanceFindUniqueArgs>(args: SelectSubset<T, BankRemittanceFindUniqueArgs<ExtArgs>>): Prisma__BankRemittanceClient<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BankRemittance that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BankRemittanceFindUniqueOrThrowArgs} args - Arguments to find a BankRemittance
+     * @example
+     * // Get one BankRemittance
+     * const bankRemittance = await prisma.bankRemittance.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BankRemittanceFindUniqueOrThrowArgs>(args: SelectSubset<T, BankRemittanceFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BankRemittanceClient<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BankRemittance that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceFindFirstArgs} args - Arguments to find a BankRemittance
+     * @example
+     * // Get one BankRemittance
+     * const bankRemittance = await prisma.bankRemittance.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BankRemittanceFindFirstArgs>(args?: SelectSubset<T, BankRemittanceFindFirstArgs<ExtArgs>>): Prisma__BankRemittanceClient<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BankRemittance that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceFindFirstOrThrowArgs} args - Arguments to find a BankRemittance
+     * @example
+     * // Get one BankRemittance
+     * const bankRemittance = await prisma.bankRemittance.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BankRemittanceFindFirstOrThrowArgs>(args?: SelectSubset<T, BankRemittanceFindFirstOrThrowArgs<ExtArgs>>): Prisma__BankRemittanceClient<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BankRemittances that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BankRemittances
+     * const bankRemittances = await prisma.bankRemittance.findMany()
+     * 
+     * // Get first 10 BankRemittances
+     * const bankRemittances = await prisma.bankRemittance.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const bankRemittanceWithIdOnly = await prisma.bankRemittance.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BankRemittanceFindManyArgs>(args?: SelectSubset<T, BankRemittanceFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BankRemittance.
+     * @param {BankRemittanceCreateArgs} args - Arguments to create a BankRemittance.
+     * @example
+     * // Create one BankRemittance
+     * const BankRemittance = await prisma.bankRemittance.create({
+     *   data: {
+     *     // ... data to create a BankRemittance
+     *   }
+     * })
+     * 
+     */
+    create<T extends BankRemittanceCreateArgs>(args: SelectSubset<T, BankRemittanceCreateArgs<ExtArgs>>): Prisma__BankRemittanceClient<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BankRemittances.
+     * @param {BankRemittanceCreateManyArgs} args - Arguments to create many BankRemittances.
+     * @example
+     * // Create many BankRemittances
+     * const bankRemittance = await prisma.bankRemittance.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BankRemittanceCreateManyArgs>(args?: SelectSubset<T, BankRemittanceCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BankRemittances and returns the data saved in the database.
+     * @param {BankRemittanceCreateManyAndReturnArgs} args - Arguments to create many BankRemittances.
+     * @example
+     * // Create many BankRemittances
+     * const bankRemittance = await prisma.bankRemittance.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BankRemittances and only return the `id`
+     * const bankRemittanceWithIdOnly = await prisma.bankRemittance.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BankRemittanceCreateManyAndReturnArgs>(args?: SelectSubset<T, BankRemittanceCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BankRemittance.
+     * @param {BankRemittanceDeleteArgs} args - Arguments to delete one BankRemittance.
+     * @example
+     * // Delete one BankRemittance
+     * const BankRemittance = await prisma.bankRemittance.delete({
+     *   where: {
+     *     // ... filter to delete one BankRemittance
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BankRemittanceDeleteArgs>(args: SelectSubset<T, BankRemittanceDeleteArgs<ExtArgs>>): Prisma__BankRemittanceClient<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BankRemittance.
+     * @param {BankRemittanceUpdateArgs} args - Arguments to update one BankRemittance.
+     * @example
+     * // Update one BankRemittance
+     * const bankRemittance = await prisma.bankRemittance.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BankRemittanceUpdateArgs>(args: SelectSubset<T, BankRemittanceUpdateArgs<ExtArgs>>): Prisma__BankRemittanceClient<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BankRemittances.
+     * @param {BankRemittanceDeleteManyArgs} args - Arguments to filter BankRemittances to delete.
+     * @example
+     * // Delete a few BankRemittances
+     * const { count } = await prisma.bankRemittance.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BankRemittanceDeleteManyArgs>(args?: SelectSubset<T, BankRemittanceDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BankRemittances.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BankRemittances
+     * const bankRemittance = await prisma.bankRemittance.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BankRemittanceUpdateManyArgs>(args: SelectSubset<T, BankRemittanceUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BankRemittances and returns the data updated in the database.
+     * @param {BankRemittanceUpdateManyAndReturnArgs} args - Arguments to update many BankRemittances.
+     * @example
+     * // Update many BankRemittances
+     * const bankRemittance = await prisma.bankRemittance.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BankRemittances and only return the `id`
+     * const bankRemittanceWithIdOnly = await prisma.bankRemittance.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BankRemittanceUpdateManyAndReturnArgs>(args: SelectSubset<T, BankRemittanceUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BankRemittance.
+     * @param {BankRemittanceUpsertArgs} args - Arguments to update or create a BankRemittance.
+     * @example
+     * // Update or create a BankRemittance
+     * const bankRemittance = await prisma.bankRemittance.upsert({
+     *   create: {
+     *     // ... data to create a BankRemittance
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BankRemittance we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BankRemittanceUpsertArgs>(args: SelectSubset<T, BankRemittanceUpsertArgs<ExtArgs>>): Prisma__BankRemittanceClient<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BankRemittances.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceCountArgs} args - Arguments to filter BankRemittances to count.
+     * @example
+     * // Count the number of BankRemittances
+     * const count = await prisma.bankRemittance.count({
+     *   where: {
+     *     // ... the filter for the BankRemittances we want to count
+     *   }
+     * })
+    **/
+    count<T extends BankRemittanceCountArgs>(
+      args?: Subset<T, BankRemittanceCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BankRemittanceCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BankRemittance.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BankRemittanceAggregateArgs>(args: Subset<T, BankRemittanceAggregateArgs>): Prisma.PrismaPromise<GetBankRemittanceAggregateType<T>>
+
+    /**
+     * Group by BankRemittance.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BankRemittanceGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BankRemittanceGroupByArgs['orderBy'] }
+        : { orderBy?: BankRemittanceGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BankRemittanceGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBankRemittanceGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BankRemittance model
+   */
+  readonly fields: BankRemittanceFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BankRemittance.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BankRemittanceClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    compte_banque<T extends TreasuryAccountDefaultArgs<ExtArgs> = {}>(args?: Subset<T, TreasuryAccountDefaultArgs<ExtArgs>>): Prisma__TreasuryAccountClient<$Result.GetResult<Prisma.$TreasuryAccountPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    lignes<T extends BankRemittance$lignesArgs<ExtArgs> = {}>(args?: Subset<T, BankRemittance$lignesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    movements<T extends BankRemittance$movementsArgs<ExtArgs> = {}>(args?: Subset<T, BankRemittance$movementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$TreasuryMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BankRemittance model
+   */
+  interface BankRemittanceFieldRefs {
+    readonly id: FieldRef<"BankRemittance", 'String'>
+    readonly tenant_id: FieldRef<"BankRemittance", 'String'>
+    readonly numero_bordereau: FieldRef<"BankRemittance", 'String'>
+    readonly exercice_comptable: FieldRef<"BankRemittance", 'Int'>
+    readonly compte_banque_id: FieldRef<"BankRemittance", 'String'>
+    readonly type_bordereau: FieldRef<"BankRemittance", 'RemittanceType'>
+    readonly date_remise: FieldRef<"BankRemittance", 'DateTime'>
+    readonly statut: FieldRef<"BankRemittance", 'RemittanceStatus'>
+    readonly nb_pieces: FieldRef<"BankRemittance", 'Int'>
+    readonly montant_total_tnd: FieldRef<"BankRemittance", 'Decimal'>
+    readonly montant_lettres_fr: FieldRef<"BankRemittance", 'String'>
+    readonly montant_lettres_ar: FieldRef<"BankRemittance", 'String'>
+    readonly notes: FieldRef<"BankRemittance", 'String'>
+    readonly submitted_at: FieldRef<"BankRemittance", 'DateTime'>
+    readonly submitted_by: FieldRef<"BankRemittance", 'String'>
+    readonly closed_at: FieldRef<"BankRemittance", 'DateTime'>
+    readonly created_at: FieldRef<"BankRemittance", 'DateTime'>
+    readonly created_by: FieldRef<"BankRemittance", 'String'>
+    readonly updated_at: FieldRef<"BankRemittance", 'DateTime'>
+    readonly updated_by: FieldRef<"BankRemittance", 'String'>
+    readonly version_lock: FieldRef<"BankRemittance", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BankRemittance findUnique
+   */
+  export type BankRemittanceFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+    /**
+     * Filter, which BankRemittance to fetch.
+     */
+    where: BankRemittanceWhereUniqueInput
+  }
+
+  /**
+   * BankRemittance findUniqueOrThrow
+   */
+  export type BankRemittanceFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+    /**
+     * Filter, which BankRemittance to fetch.
+     */
+    where: BankRemittanceWhereUniqueInput
+  }
+
+  /**
+   * BankRemittance findFirst
+   */
+  export type BankRemittanceFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+    /**
+     * Filter, which BankRemittance to fetch.
+     */
+    where?: BankRemittanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankRemittances to fetch.
+     */
+    orderBy?: BankRemittanceOrderByWithRelationInput | BankRemittanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BankRemittances.
+     */
+    cursor?: BankRemittanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankRemittances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankRemittances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BankRemittances.
+     */
+    distinct?: BankRemittanceScalarFieldEnum | BankRemittanceScalarFieldEnum[]
+  }
+
+  /**
+   * BankRemittance findFirstOrThrow
+   */
+  export type BankRemittanceFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+    /**
+     * Filter, which BankRemittance to fetch.
+     */
+    where?: BankRemittanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankRemittances to fetch.
+     */
+    orderBy?: BankRemittanceOrderByWithRelationInput | BankRemittanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BankRemittances.
+     */
+    cursor?: BankRemittanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankRemittances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankRemittances.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BankRemittances.
+     */
+    distinct?: BankRemittanceScalarFieldEnum | BankRemittanceScalarFieldEnum[]
+  }
+
+  /**
+   * BankRemittance findMany
+   */
+  export type BankRemittanceFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+    /**
+     * Filter, which BankRemittances to fetch.
+     */
+    where?: BankRemittanceWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankRemittances to fetch.
+     */
+    orderBy?: BankRemittanceOrderByWithRelationInput | BankRemittanceOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BankRemittances.
+     */
+    cursor?: BankRemittanceWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankRemittances from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankRemittances.
+     */
+    skip?: number
+    distinct?: BankRemittanceScalarFieldEnum | BankRemittanceScalarFieldEnum[]
+  }
+
+  /**
+   * BankRemittance create
+   */
+  export type BankRemittanceCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BankRemittance.
+     */
+    data: XOR<BankRemittanceCreateInput, BankRemittanceUncheckedCreateInput>
+  }
+
+  /**
+   * BankRemittance createMany
+   */
+  export type BankRemittanceCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BankRemittances.
+     */
+    data: BankRemittanceCreateManyInput | BankRemittanceCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BankRemittance createManyAndReturn
+   */
+  export type BankRemittanceCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * The data used to create many BankRemittances.
+     */
+    data: BankRemittanceCreateManyInput | BankRemittanceCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BankRemittance update
+   */
+  export type BankRemittanceUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BankRemittance.
+     */
+    data: XOR<BankRemittanceUpdateInput, BankRemittanceUncheckedUpdateInput>
+    /**
+     * Choose, which BankRemittance to update.
+     */
+    where: BankRemittanceWhereUniqueInput
+  }
+
+  /**
+   * BankRemittance updateMany
+   */
+  export type BankRemittanceUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BankRemittances.
+     */
+    data: XOR<BankRemittanceUpdateManyMutationInput, BankRemittanceUncheckedUpdateManyInput>
+    /**
+     * Filter which BankRemittances to update
+     */
+    where?: BankRemittanceWhereInput
+    /**
+     * Limit how many BankRemittances to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BankRemittance updateManyAndReturn
+   */
+  export type BankRemittanceUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * The data used to update BankRemittances.
+     */
+    data: XOR<BankRemittanceUpdateManyMutationInput, BankRemittanceUncheckedUpdateManyInput>
+    /**
+     * Filter which BankRemittances to update
+     */
+    where?: BankRemittanceWhereInput
+    /**
+     * Limit how many BankRemittances to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BankRemittance upsert
+   */
+  export type BankRemittanceUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BankRemittance to update in case it exists.
+     */
+    where: BankRemittanceWhereUniqueInput
+    /**
+     * In case the BankRemittance found by the `where` argument doesn't exist, create a new BankRemittance with this data.
+     */
+    create: XOR<BankRemittanceCreateInput, BankRemittanceUncheckedCreateInput>
+    /**
+     * In case the BankRemittance was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BankRemittanceUpdateInput, BankRemittanceUncheckedUpdateInput>
+  }
+
+  /**
+   * BankRemittance delete
+   */
+  export type BankRemittanceDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+    /**
+     * Filter which BankRemittance to delete.
+     */
+    where: BankRemittanceWhereUniqueInput
+  }
+
+  /**
+   * BankRemittance deleteMany
+   */
+  export type BankRemittanceDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BankRemittances to delete
+     */
+    where?: BankRemittanceWhereInput
+    /**
+     * Limit how many BankRemittances to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BankRemittance.lignes
+   */
+  export type BankRemittance$lignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+    where?: BankRemittanceLineWhereInput
+    orderBy?: BankRemittanceLineOrderByWithRelationInput | BankRemittanceLineOrderByWithRelationInput[]
+    cursor?: BankRemittanceLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: BankRemittanceLineScalarFieldEnum | BankRemittanceLineScalarFieldEnum[]
+  }
+
+  /**
+   * BankRemittance.movements
+   */
+  export type BankRemittance$movementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the TreasuryMovement
+     */
+    select?: TreasuryMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the TreasuryMovement
+     */
+    omit?: TreasuryMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: TreasuryMovementInclude<ExtArgs> | null
+    where?: TreasuryMovementWhereInput
+    orderBy?: TreasuryMovementOrderByWithRelationInput | TreasuryMovementOrderByWithRelationInput[]
+    cursor?: TreasuryMovementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: TreasuryMovementScalarFieldEnum | TreasuryMovementScalarFieldEnum[]
+  }
+
+  /**
+   * BankRemittance without action
+   */
+  export type BankRemittanceDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittance
+     */
+    select?: BankRemittanceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittance
+     */
+    omit?: BankRemittanceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model BankRemittanceLine
+   */
+
+  export type AggregateBankRemittanceLine = {
+    _count: BankRemittanceLineCountAggregateOutputType | null
+    _avg: BankRemittanceLineAvgAggregateOutputType | null
+    _sum: BankRemittanceLineSumAggregateOutputType | null
+    _min: BankRemittanceLineMinAggregateOutputType | null
+    _max: BankRemittanceLineMaxAggregateOutputType | null
+  }
+
+  export type BankRemittanceLineAvgAggregateOutputType = {
+    montant_tnd: Decimal | null
+    frais_bancaires_tnd: Decimal | null
+  }
+
+  export type BankRemittanceLineSumAggregateOutputType = {
+    montant_tnd: Decimal | null
+    frais_bancaires_tnd: Decimal | null
+  }
+
+  export type BankRemittanceLineMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    bordereau_id: string | null
+    reglement_id: string | null
+    montant_tnd: Decimal | null
+    est_representation: boolean | null
+    statut_ligne: $Enums.RemittanceLineStatus | null
+    date_sort: Date | null
+    frais_bancaires_tnd: Decimal | null
+    created_at: Date | null
+  }
+
+  export type BankRemittanceLineMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    bordereau_id: string | null
+    reglement_id: string | null
+    montant_tnd: Decimal | null
+    est_representation: boolean | null
+    statut_ligne: $Enums.RemittanceLineStatus | null
+    date_sort: Date | null
+    frais_bancaires_tnd: Decimal | null
+    created_at: Date | null
+  }
+
+  export type BankRemittanceLineCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    bordereau_id: number
+    reglement_id: number
+    montant_tnd: number
+    est_representation: number
+    statut_ligne: number
+    date_sort: number
+    frais_bancaires_tnd: number
+    created_at: number
+    _all: number
+  }
+
+
+  export type BankRemittanceLineAvgAggregateInputType = {
+    montant_tnd?: true
+    frais_bancaires_tnd?: true
+  }
+
+  export type BankRemittanceLineSumAggregateInputType = {
+    montant_tnd?: true
+    frais_bancaires_tnd?: true
+  }
+
+  export type BankRemittanceLineMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    bordereau_id?: true
+    reglement_id?: true
+    montant_tnd?: true
+    est_representation?: true
+    statut_ligne?: true
+    date_sort?: true
+    frais_bancaires_tnd?: true
+    created_at?: true
+  }
+
+  export type BankRemittanceLineMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    bordereau_id?: true
+    reglement_id?: true
+    montant_tnd?: true
+    est_representation?: true
+    statut_ligne?: true
+    date_sort?: true
+    frais_bancaires_tnd?: true
+    created_at?: true
+  }
+
+  export type BankRemittanceLineCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    bordereau_id?: true
+    reglement_id?: true
+    montant_tnd?: true
+    est_representation?: true
+    statut_ligne?: true
+    date_sort?: true
+    frais_bancaires_tnd?: true
+    created_at?: true
+    _all?: true
+  }
+
+  export type BankRemittanceLineAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BankRemittanceLine to aggregate.
+     */
+    where?: BankRemittanceLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankRemittanceLines to fetch.
+     */
+    orderBy?: BankRemittanceLineOrderByWithRelationInput | BankRemittanceLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: BankRemittanceLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankRemittanceLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankRemittanceLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned BankRemittanceLines
+    **/
+    _count?: true | BankRemittanceLineCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: BankRemittanceLineAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: BankRemittanceLineSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: BankRemittanceLineMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: BankRemittanceLineMaxAggregateInputType
+  }
+
+  export type GetBankRemittanceLineAggregateType<T extends BankRemittanceLineAggregateArgs> = {
+        [P in keyof T & keyof AggregateBankRemittanceLine]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateBankRemittanceLine[P]>
+      : GetScalarType<T[P], AggregateBankRemittanceLine[P]>
+  }
+
+
+
+
+  export type BankRemittanceLineGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: BankRemittanceLineWhereInput
+    orderBy?: BankRemittanceLineOrderByWithAggregationInput | BankRemittanceLineOrderByWithAggregationInput[]
+    by: BankRemittanceLineScalarFieldEnum[] | BankRemittanceLineScalarFieldEnum
+    having?: BankRemittanceLineScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: BankRemittanceLineCountAggregateInputType | true
+    _avg?: BankRemittanceLineAvgAggregateInputType
+    _sum?: BankRemittanceLineSumAggregateInputType
+    _min?: BankRemittanceLineMinAggregateInputType
+    _max?: BankRemittanceLineMaxAggregateInputType
+  }
+
+  export type BankRemittanceLineGroupByOutputType = {
+    id: string
+    tenant_id: string
+    bordereau_id: string
+    reglement_id: string
+    montant_tnd: Decimal
+    est_representation: boolean
+    statut_ligne: $Enums.RemittanceLineStatus
+    date_sort: Date | null
+    frais_bancaires_tnd: Decimal
+    created_at: Date
+    _count: BankRemittanceLineCountAggregateOutputType | null
+    _avg: BankRemittanceLineAvgAggregateOutputType | null
+    _sum: BankRemittanceLineSumAggregateOutputType | null
+    _min: BankRemittanceLineMinAggregateOutputType | null
+    _max: BankRemittanceLineMaxAggregateOutputType | null
+  }
+
+  type GetBankRemittanceLineGroupByPayload<T extends BankRemittanceLineGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<BankRemittanceLineGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof BankRemittanceLineGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], BankRemittanceLineGroupByOutputType[P]>
+            : GetScalarType<T[P], BankRemittanceLineGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type BankRemittanceLineSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    bordereau_id?: boolean
+    reglement_id?: boolean
+    montant_tnd?: boolean
+    est_representation?: boolean
+    statut_ligne?: boolean
+    date_sort?: boolean
+    frais_bancaires_tnd?: boolean
+    created_at?: boolean
+    bordereau?: boolean | BankRemittanceDefaultArgs<ExtArgs>
+    reglement?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bankRemittanceLine"]>
+
+  export type BankRemittanceLineSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    bordereau_id?: boolean
+    reglement_id?: boolean
+    montant_tnd?: boolean
+    est_representation?: boolean
+    statut_ligne?: boolean
+    date_sort?: boolean
+    frais_bancaires_tnd?: boolean
+    created_at?: boolean
+    bordereau?: boolean | BankRemittanceDefaultArgs<ExtArgs>
+    reglement?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bankRemittanceLine"]>
+
+  export type BankRemittanceLineSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    bordereau_id?: boolean
+    reglement_id?: boolean
+    montant_tnd?: boolean
+    est_representation?: boolean
+    statut_ligne?: boolean
+    date_sort?: boolean
+    frais_bancaires_tnd?: boolean
+    created_at?: boolean
+    bordereau?: boolean | BankRemittanceDefaultArgs<ExtArgs>
+    reglement?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["bankRemittanceLine"]>
+
+  export type BankRemittanceLineSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    bordereau_id?: boolean
+    reglement_id?: boolean
+    montant_tnd?: boolean
+    est_representation?: boolean
+    statut_ligne?: boolean
+    date_sort?: boolean
+    frais_bancaires_tnd?: boolean
+    created_at?: boolean
+  }
+
+  export type BankRemittanceLineOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "bordereau_id" | "reglement_id" | "montant_tnd" | "est_representation" | "statut_ligne" | "date_sort" | "frais_bancaires_tnd" | "created_at", ExtArgs["result"]["bankRemittanceLine"]>
+  export type BankRemittanceLineInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bordereau?: boolean | BankRemittanceDefaultArgs<ExtArgs>
+    reglement?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }
+  export type BankRemittanceLineIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bordereau?: boolean | BankRemittanceDefaultArgs<ExtArgs>
+    reglement?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }
+  export type BankRemittanceLineIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    bordereau?: boolean | BankRemittanceDefaultArgs<ExtArgs>
+    reglement?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }
+
+  export type $BankRemittanceLinePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "BankRemittanceLine"
+    objects: {
+      bordereau: Prisma.$BankRemittancePayload<ExtArgs>
+      reglement: Prisma.$CustomerPaymentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      bordereau_id: string
+      reglement_id: string
+      montant_tnd: Prisma.Decimal
+      est_representation: boolean
+      statut_ligne: $Enums.RemittanceLineStatus
+      date_sort: Date | null
+      frais_bancaires_tnd: Prisma.Decimal
+      created_at: Date
+    }, ExtArgs["result"]["bankRemittanceLine"]>
+    composites: {}
+  }
+
+  type BankRemittanceLineGetPayload<S extends boolean | null | undefined | BankRemittanceLineDefaultArgs> = $Result.GetResult<Prisma.$BankRemittanceLinePayload, S>
+
+  type BankRemittanceLineCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<BankRemittanceLineFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: BankRemittanceLineCountAggregateInputType | true
+    }
+
+  export interface BankRemittanceLineDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['BankRemittanceLine'], meta: { name: 'BankRemittanceLine' } }
+    /**
+     * Find zero or one BankRemittanceLine that matches the filter.
+     * @param {BankRemittanceLineFindUniqueArgs} args - Arguments to find a BankRemittanceLine
+     * @example
+     * // Get one BankRemittanceLine
+     * const bankRemittanceLine = await prisma.bankRemittanceLine.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends BankRemittanceLineFindUniqueArgs>(args: SelectSubset<T, BankRemittanceLineFindUniqueArgs<ExtArgs>>): Prisma__BankRemittanceLineClient<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one BankRemittanceLine that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {BankRemittanceLineFindUniqueOrThrowArgs} args - Arguments to find a BankRemittanceLine
+     * @example
+     * // Get one BankRemittanceLine
+     * const bankRemittanceLine = await prisma.bankRemittanceLine.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends BankRemittanceLineFindUniqueOrThrowArgs>(args: SelectSubset<T, BankRemittanceLineFindUniqueOrThrowArgs<ExtArgs>>): Prisma__BankRemittanceLineClient<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BankRemittanceLine that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceLineFindFirstArgs} args - Arguments to find a BankRemittanceLine
+     * @example
+     * // Get one BankRemittanceLine
+     * const bankRemittanceLine = await prisma.bankRemittanceLine.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends BankRemittanceLineFindFirstArgs>(args?: SelectSubset<T, BankRemittanceLineFindFirstArgs<ExtArgs>>): Prisma__BankRemittanceLineClient<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first BankRemittanceLine that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceLineFindFirstOrThrowArgs} args - Arguments to find a BankRemittanceLine
+     * @example
+     * // Get one BankRemittanceLine
+     * const bankRemittanceLine = await prisma.bankRemittanceLine.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends BankRemittanceLineFindFirstOrThrowArgs>(args?: SelectSubset<T, BankRemittanceLineFindFirstOrThrowArgs<ExtArgs>>): Prisma__BankRemittanceLineClient<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more BankRemittanceLines that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceLineFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all BankRemittanceLines
+     * const bankRemittanceLines = await prisma.bankRemittanceLine.findMany()
+     * 
+     * // Get first 10 BankRemittanceLines
+     * const bankRemittanceLines = await prisma.bankRemittanceLine.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const bankRemittanceLineWithIdOnly = await prisma.bankRemittanceLine.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends BankRemittanceLineFindManyArgs>(args?: SelectSubset<T, BankRemittanceLineFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a BankRemittanceLine.
+     * @param {BankRemittanceLineCreateArgs} args - Arguments to create a BankRemittanceLine.
+     * @example
+     * // Create one BankRemittanceLine
+     * const BankRemittanceLine = await prisma.bankRemittanceLine.create({
+     *   data: {
+     *     // ... data to create a BankRemittanceLine
+     *   }
+     * })
+     * 
+     */
+    create<T extends BankRemittanceLineCreateArgs>(args: SelectSubset<T, BankRemittanceLineCreateArgs<ExtArgs>>): Prisma__BankRemittanceLineClient<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many BankRemittanceLines.
+     * @param {BankRemittanceLineCreateManyArgs} args - Arguments to create many BankRemittanceLines.
+     * @example
+     * // Create many BankRemittanceLines
+     * const bankRemittanceLine = await prisma.bankRemittanceLine.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends BankRemittanceLineCreateManyArgs>(args?: SelectSubset<T, BankRemittanceLineCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many BankRemittanceLines and returns the data saved in the database.
+     * @param {BankRemittanceLineCreateManyAndReturnArgs} args - Arguments to create many BankRemittanceLines.
+     * @example
+     * // Create many BankRemittanceLines
+     * const bankRemittanceLine = await prisma.bankRemittanceLine.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many BankRemittanceLines and only return the `id`
+     * const bankRemittanceLineWithIdOnly = await prisma.bankRemittanceLine.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends BankRemittanceLineCreateManyAndReturnArgs>(args?: SelectSubset<T, BankRemittanceLineCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a BankRemittanceLine.
+     * @param {BankRemittanceLineDeleteArgs} args - Arguments to delete one BankRemittanceLine.
+     * @example
+     * // Delete one BankRemittanceLine
+     * const BankRemittanceLine = await prisma.bankRemittanceLine.delete({
+     *   where: {
+     *     // ... filter to delete one BankRemittanceLine
+     *   }
+     * })
+     * 
+     */
+    delete<T extends BankRemittanceLineDeleteArgs>(args: SelectSubset<T, BankRemittanceLineDeleteArgs<ExtArgs>>): Prisma__BankRemittanceLineClient<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one BankRemittanceLine.
+     * @param {BankRemittanceLineUpdateArgs} args - Arguments to update one BankRemittanceLine.
+     * @example
+     * // Update one BankRemittanceLine
+     * const bankRemittanceLine = await prisma.bankRemittanceLine.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends BankRemittanceLineUpdateArgs>(args: SelectSubset<T, BankRemittanceLineUpdateArgs<ExtArgs>>): Prisma__BankRemittanceLineClient<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more BankRemittanceLines.
+     * @param {BankRemittanceLineDeleteManyArgs} args - Arguments to filter BankRemittanceLines to delete.
+     * @example
+     * // Delete a few BankRemittanceLines
+     * const { count } = await prisma.bankRemittanceLine.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends BankRemittanceLineDeleteManyArgs>(args?: SelectSubset<T, BankRemittanceLineDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BankRemittanceLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceLineUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many BankRemittanceLines
+     * const bankRemittanceLine = await prisma.bankRemittanceLine.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends BankRemittanceLineUpdateManyArgs>(args: SelectSubset<T, BankRemittanceLineUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more BankRemittanceLines and returns the data updated in the database.
+     * @param {BankRemittanceLineUpdateManyAndReturnArgs} args - Arguments to update many BankRemittanceLines.
+     * @example
+     * // Update many BankRemittanceLines
+     * const bankRemittanceLine = await prisma.bankRemittanceLine.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more BankRemittanceLines and only return the `id`
+     * const bankRemittanceLineWithIdOnly = await prisma.bankRemittanceLine.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends BankRemittanceLineUpdateManyAndReturnArgs>(args: SelectSubset<T, BankRemittanceLineUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one BankRemittanceLine.
+     * @param {BankRemittanceLineUpsertArgs} args - Arguments to update or create a BankRemittanceLine.
+     * @example
+     * // Update or create a BankRemittanceLine
+     * const bankRemittanceLine = await prisma.bankRemittanceLine.upsert({
+     *   create: {
+     *     // ... data to create a BankRemittanceLine
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the BankRemittanceLine we want to update
+     *   }
+     * })
+     */
+    upsert<T extends BankRemittanceLineUpsertArgs>(args: SelectSubset<T, BankRemittanceLineUpsertArgs<ExtArgs>>): Prisma__BankRemittanceLineClient<$Result.GetResult<Prisma.$BankRemittanceLinePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of BankRemittanceLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceLineCountArgs} args - Arguments to filter BankRemittanceLines to count.
+     * @example
+     * // Count the number of BankRemittanceLines
+     * const count = await prisma.bankRemittanceLine.count({
+     *   where: {
+     *     // ... the filter for the BankRemittanceLines we want to count
+     *   }
+     * })
+    **/
+    count<T extends BankRemittanceLineCountArgs>(
+      args?: Subset<T, BankRemittanceLineCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], BankRemittanceLineCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a BankRemittanceLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceLineAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends BankRemittanceLineAggregateArgs>(args: Subset<T, BankRemittanceLineAggregateArgs>): Prisma.PrismaPromise<GetBankRemittanceLineAggregateType<T>>
+
+    /**
+     * Group by BankRemittanceLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {BankRemittanceLineGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends BankRemittanceLineGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: BankRemittanceLineGroupByArgs['orderBy'] }
+        : { orderBy?: BankRemittanceLineGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, BankRemittanceLineGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetBankRemittanceLineGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the BankRemittanceLine model
+   */
+  readonly fields: BankRemittanceLineFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for BankRemittanceLine.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__BankRemittanceLineClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    bordereau<T extends BankRemittanceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, BankRemittanceDefaultArgs<ExtArgs>>): Prisma__BankRemittanceClient<$Result.GetResult<Prisma.$BankRemittancePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reglement<T extends CustomerPaymentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerPaymentDefaultArgs<ExtArgs>>): Prisma__CustomerPaymentClient<$Result.GetResult<Prisma.$CustomerPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the BankRemittanceLine model
+   */
+  interface BankRemittanceLineFieldRefs {
+    readonly id: FieldRef<"BankRemittanceLine", 'String'>
+    readonly tenant_id: FieldRef<"BankRemittanceLine", 'String'>
+    readonly bordereau_id: FieldRef<"BankRemittanceLine", 'String'>
+    readonly reglement_id: FieldRef<"BankRemittanceLine", 'String'>
+    readonly montant_tnd: FieldRef<"BankRemittanceLine", 'Decimal'>
+    readonly est_representation: FieldRef<"BankRemittanceLine", 'Boolean'>
+    readonly statut_ligne: FieldRef<"BankRemittanceLine", 'RemittanceLineStatus'>
+    readonly date_sort: FieldRef<"BankRemittanceLine", 'DateTime'>
+    readonly frais_bancaires_tnd: FieldRef<"BankRemittanceLine", 'Decimal'>
+    readonly created_at: FieldRef<"BankRemittanceLine", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * BankRemittanceLine findUnique
+   */
+  export type BankRemittanceLineFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+    /**
+     * Filter, which BankRemittanceLine to fetch.
+     */
+    where: BankRemittanceLineWhereUniqueInput
+  }
+
+  /**
+   * BankRemittanceLine findUniqueOrThrow
+   */
+  export type BankRemittanceLineFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+    /**
+     * Filter, which BankRemittanceLine to fetch.
+     */
+    where: BankRemittanceLineWhereUniqueInput
+  }
+
+  /**
+   * BankRemittanceLine findFirst
+   */
+  export type BankRemittanceLineFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+    /**
+     * Filter, which BankRemittanceLine to fetch.
+     */
+    where?: BankRemittanceLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankRemittanceLines to fetch.
+     */
+    orderBy?: BankRemittanceLineOrderByWithRelationInput | BankRemittanceLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BankRemittanceLines.
+     */
+    cursor?: BankRemittanceLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankRemittanceLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankRemittanceLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BankRemittanceLines.
+     */
+    distinct?: BankRemittanceLineScalarFieldEnum | BankRemittanceLineScalarFieldEnum[]
+  }
+
+  /**
+   * BankRemittanceLine findFirstOrThrow
+   */
+  export type BankRemittanceLineFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+    /**
+     * Filter, which BankRemittanceLine to fetch.
+     */
+    where?: BankRemittanceLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankRemittanceLines to fetch.
+     */
+    orderBy?: BankRemittanceLineOrderByWithRelationInput | BankRemittanceLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for BankRemittanceLines.
+     */
+    cursor?: BankRemittanceLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankRemittanceLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankRemittanceLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of BankRemittanceLines.
+     */
+    distinct?: BankRemittanceLineScalarFieldEnum | BankRemittanceLineScalarFieldEnum[]
+  }
+
+  /**
+   * BankRemittanceLine findMany
+   */
+  export type BankRemittanceLineFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+    /**
+     * Filter, which BankRemittanceLines to fetch.
+     */
+    where?: BankRemittanceLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of BankRemittanceLines to fetch.
+     */
+    orderBy?: BankRemittanceLineOrderByWithRelationInput | BankRemittanceLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing BankRemittanceLines.
+     */
+    cursor?: BankRemittanceLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` BankRemittanceLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` BankRemittanceLines.
+     */
+    skip?: number
+    distinct?: BankRemittanceLineScalarFieldEnum | BankRemittanceLineScalarFieldEnum[]
+  }
+
+  /**
+   * BankRemittanceLine create
+   */
+  export type BankRemittanceLineCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+    /**
+     * The data needed to create a BankRemittanceLine.
+     */
+    data: XOR<BankRemittanceLineCreateInput, BankRemittanceLineUncheckedCreateInput>
+  }
+
+  /**
+   * BankRemittanceLine createMany
+   */
+  export type BankRemittanceLineCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many BankRemittanceLines.
+     */
+    data: BankRemittanceLineCreateManyInput | BankRemittanceLineCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * BankRemittanceLine createManyAndReturn
+   */
+  export type BankRemittanceLineCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * The data used to create many BankRemittanceLines.
+     */
+    data: BankRemittanceLineCreateManyInput | BankRemittanceLineCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BankRemittanceLine update
+   */
+  export type BankRemittanceLineUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+    /**
+     * The data needed to update a BankRemittanceLine.
+     */
+    data: XOR<BankRemittanceLineUpdateInput, BankRemittanceLineUncheckedUpdateInput>
+    /**
+     * Choose, which BankRemittanceLine to update.
+     */
+    where: BankRemittanceLineWhereUniqueInput
+  }
+
+  /**
+   * BankRemittanceLine updateMany
+   */
+  export type BankRemittanceLineUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update BankRemittanceLines.
+     */
+    data: XOR<BankRemittanceLineUpdateManyMutationInput, BankRemittanceLineUncheckedUpdateManyInput>
+    /**
+     * Filter which BankRemittanceLines to update
+     */
+    where?: BankRemittanceLineWhereInput
+    /**
+     * Limit how many BankRemittanceLines to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * BankRemittanceLine updateManyAndReturn
+   */
+  export type BankRemittanceLineUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * The data used to update BankRemittanceLines.
+     */
+    data: XOR<BankRemittanceLineUpdateManyMutationInput, BankRemittanceLineUncheckedUpdateManyInput>
+    /**
+     * Filter which BankRemittanceLines to update
+     */
+    where?: BankRemittanceLineWhereInput
+    /**
+     * Limit how many BankRemittanceLines to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * BankRemittanceLine upsert
+   */
+  export type BankRemittanceLineUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+    /**
+     * The filter to search for the BankRemittanceLine to update in case it exists.
+     */
+    where: BankRemittanceLineWhereUniqueInput
+    /**
+     * In case the BankRemittanceLine found by the `where` argument doesn't exist, create a new BankRemittanceLine with this data.
+     */
+    create: XOR<BankRemittanceLineCreateInput, BankRemittanceLineUncheckedCreateInput>
+    /**
+     * In case the BankRemittanceLine was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<BankRemittanceLineUpdateInput, BankRemittanceLineUncheckedUpdateInput>
+  }
+
+  /**
+   * BankRemittanceLine delete
+   */
+  export type BankRemittanceLineDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+    /**
+     * Filter which BankRemittanceLine to delete.
+     */
+    where: BankRemittanceLineWhereUniqueInput
+  }
+
+  /**
+   * BankRemittanceLine deleteMany
+   */
+  export type BankRemittanceLineDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which BankRemittanceLines to delete
+     */
+    where?: BankRemittanceLineWhereInput
+    /**
+     * Limit how many BankRemittanceLines to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * BankRemittanceLine without action
+   */
+  export type BankRemittanceLineDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the BankRemittanceLine
+     */
+    select?: BankRemittanceLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the BankRemittanceLine
+     */
+    omit?: BankRemittanceLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: BankRemittanceLineInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model PaymentRegularization
+   */
+
+  export type AggregatePaymentRegularization = {
+    _count: PaymentRegularizationCountAggregateOutputType | null
+    _avg: PaymentRegularizationAvgAggregateOutputType | null
+    _sum: PaymentRegularizationSumAggregateOutputType | null
+    _min: PaymentRegularizationMinAggregateOutputType | null
+    _max: PaymentRegularizationMaxAggregateOutputType | null
+  }
+
+  export type PaymentRegularizationAvgAggregateOutputType = {
+    montant_impute_tnd: Decimal | null
+  }
+
+  export type PaymentRegularizationSumAggregateOutputType = {
+    montant_impute_tnd: Decimal | null
+  }
+
+  export type PaymentRegularizationMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    reglement_regularisation_id: string | null
+    reglement_impaye_id: string | null
+    montant_impute_tnd: Decimal | null
+    date_imputation: Date | null
+    statut: $Enums.AllocationStatus | null
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
+    created_at: Date | null
+    created_by: string | null
+  }
+
+  export type PaymentRegularizationMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    reglement_regularisation_id: string | null
+    reglement_impaye_id: string | null
+    montant_impute_tnd: Decimal | null
+    date_imputation: Date | null
+    statut: $Enums.AllocationStatus | null
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
+    created_at: Date | null
+    created_by: string | null
+  }
+
+  export type PaymentRegularizationCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    reglement_regularisation_id: number
+    reglement_impaye_id: number
+    montant_impute_tnd: number
+    date_imputation: number
+    statut: number
+    cancelled_at: number
+    cancelled_by: number
+    motif_annulation: number
+    created_at: number
+    created_by: number
+    _all: number
+  }
+
+
+  export type PaymentRegularizationAvgAggregateInputType = {
+    montant_impute_tnd?: true
+  }
+
+  export type PaymentRegularizationSumAggregateInputType = {
+    montant_impute_tnd?: true
+  }
+
+  export type PaymentRegularizationMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    reglement_regularisation_id?: true
+    reglement_impaye_id?: true
+    montant_impute_tnd?: true
+    date_imputation?: true
+    statut?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
+    created_at?: true
+    created_by?: true
+  }
+
+  export type PaymentRegularizationMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    reglement_regularisation_id?: true
+    reglement_impaye_id?: true
+    montant_impute_tnd?: true
+    date_imputation?: true
+    statut?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
+    created_at?: true
+    created_by?: true
+  }
+
+  export type PaymentRegularizationCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    reglement_regularisation_id?: true
+    reglement_impaye_id?: true
+    montant_impute_tnd?: true
+    date_imputation?: true
+    statut?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
+    created_at?: true
+    created_by?: true
+    _all?: true
+  }
+
+  export type PaymentRegularizationAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PaymentRegularization to aggregate.
+     */
+    where?: PaymentRegularizationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentRegularizations to fetch.
+     */
+    orderBy?: PaymentRegularizationOrderByWithRelationInput | PaymentRegularizationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: PaymentRegularizationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentRegularizations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentRegularizations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned PaymentRegularizations
+    **/
+    _count?: true | PaymentRegularizationCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: PaymentRegularizationAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: PaymentRegularizationSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: PaymentRegularizationMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: PaymentRegularizationMaxAggregateInputType
+  }
+
+  export type GetPaymentRegularizationAggregateType<T extends PaymentRegularizationAggregateArgs> = {
+        [P in keyof T & keyof AggregatePaymentRegularization]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregatePaymentRegularization[P]>
+      : GetScalarType<T[P], AggregatePaymentRegularization[P]>
+  }
+
+
+
+
+  export type PaymentRegularizationGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: PaymentRegularizationWhereInput
+    orderBy?: PaymentRegularizationOrderByWithAggregationInput | PaymentRegularizationOrderByWithAggregationInput[]
+    by: PaymentRegularizationScalarFieldEnum[] | PaymentRegularizationScalarFieldEnum
+    having?: PaymentRegularizationScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: PaymentRegularizationCountAggregateInputType | true
+    _avg?: PaymentRegularizationAvgAggregateInputType
+    _sum?: PaymentRegularizationSumAggregateInputType
+    _min?: PaymentRegularizationMinAggregateInputType
+    _max?: PaymentRegularizationMaxAggregateInputType
+  }
+
+  export type PaymentRegularizationGroupByOutputType = {
+    id: string
+    tenant_id: string
+    reglement_regularisation_id: string
+    reglement_impaye_id: string
+    montant_impute_tnd: Decimal
+    date_imputation: Date
+    statut: $Enums.AllocationStatus
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
+    created_at: Date
+    created_by: string
+    _count: PaymentRegularizationCountAggregateOutputType | null
+    _avg: PaymentRegularizationAvgAggregateOutputType | null
+    _sum: PaymentRegularizationSumAggregateOutputType | null
+    _min: PaymentRegularizationMinAggregateOutputType | null
+    _max: PaymentRegularizationMaxAggregateOutputType | null
+  }
+
+  type GetPaymentRegularizationGroupByPayload<T extends PaymentRegularizationGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<PaymentRegularizationGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof PaymentRegularizationGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], PaymentRegularizationGroupByOutputType[P]>
+            : GetScalarType<T[P], PaymentRegularizationGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type PaymentRegularizationSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    reglement_regularisation_id?: boolean
+    reglement_impaye_id?: boolean
+    montant_impute_tnd?: boolean
+    date_imputation?: boolean
+    statut?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    reglement_regularisation?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+    reglement_impaye?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["paymentRegularization"]>
+
+  export type PaymentRegularizationSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    reglement_regularisation_id?: boolean
+    reglement_impaye_id?: boolean
+    montant_impute_tnd?: boolean
+    date_imputation?: boolean
+    statut?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    reglement_regularisation?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+    reglement_impaye?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["paymentRegularization"]>
+
+  export type PaymentRegularizationSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    reglement_regularisation_id?: boolean
+    reglement_impaye_id?: boolean
+    montant_impute_tnd?: boolean
+    date_imputation?: boolean
+    statut?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    reglement_regularisation?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+    reglement_impaye?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["paymentRegularization"]>
+
+  export type PaymentRegularizationSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    reglement_regularisation_id?: boolean
+    reglement_impaye_id?: boolean
+    montant_impute_tnd?: boolean
+    date_imputation?: boolean
+    statut?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+  }
+
+  export type PaymentRegularizationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "reglement_regularisation_id" | "reglement_impaye_id" | "montant_impute_tnd" | "date_imputation" | "statut" | "cancelled_at" | "cancelled_by" | "motif_annulation" | "created_at" | "created_by", ExtArgs["result"]["paymentRegularization"]>
+  export type PaymentRegularizationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reglement_regularisation?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+    reglement_impaye?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }
+  export type PaymentRegularizationIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reglement_regularisation?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+    reglement_impaye?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }
+  export type PaymentRegularizationIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    reglement_regularisation?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+    reglement_impaye?: boolean | CustomerPaymentDefaultArgs<ExtArgs>
+  }
+
+  export type $PaymentRegularizationPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "PaymentRegularization"
+    objects: {
+      reglement_regularisation: Prisma.$CustomerPaymentPayload<ExtArgs>
+      reglement_impaye: Prisma.$CustomerPaymentPayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      reglement_regularisation_id: string
+      reglement_impaye_id: string
+      montant_impute_tnd: Prisma.Decimal
+      date_imputation: Date
+      statut: $Enums.AllocationStatus
+      cancelled_at: Date | null
+      cancelled_by: string | null
+      motif_annulation: string | null
+      created_at: Date
+      created_by: string
+    }, ExtArgs["result"]["paymentRegularization"]>
+    composites: {}
+  }
+
+  type PaymentRegularizationGetPayload<S extends boolean | null | undefined | PaymentRegularizationDefaultArgs> = $Result.GetResult<Prisma.$PaymentRegularizationPayload, S>
+
+  type PaymentRegularizationCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<PaymentRegularizationFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: PaymentRegularizationCountAggregateInputType | true
+    }
+
+  export interface PaymentRegularizationDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['PaymentRegularization'], meta: { name: 'PaymentRegularization' } }
+    /**
+     * Find zero or one PaymentRegularization that matches the filter.
+     * @param {PaymentRegularizationFindUniqueArgs} args - Arguments to find a PaymentRegularization
+     * @example
+     * // Get one PaymentRegularization
+     * const paymentRegularization = await prisma.paymentRegularization.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends PaymentRegularizationFindUniqueArgs>(args: SelectSubset<T, PaymentRegularizationFindUniqueArgs<ExtArgs>>): Prisma__PaymentRegularizationClient<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one PaymentRegularization that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {PaymentRegularizationFindUniqueOrThrowArgs} args - Arguments to find a PaymentRegularization
+     * @example
+     * // Get one PaymentRegularization
+     * const paymentRegularization = await prisma.paymentRegularization.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends PaymentRegularizationFindUniqueOrThrowArgs>(args: SelectSubset<T, PaymentRegularizationFindUniqueOrThrowArgs<ExtArgs>>): Prisma__PaymentRegularizationClient<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PaymentRegularization that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentRegularizationFindFirstArgs} args - Arguments to find a PaymentRegularization
+     * @example
+     * // Get one PaymentRegularization
+     * const paymentRegularization = await prisma.paymentRegularization.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends PaymentRegularizationFindFirstArgs>(args?: SelectSubset<T, PaymentRegularizationFindFirstArgs<ExtArgs>>): Prisma__PaymentRegularizationClient<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first PaymentRegularization that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentRegularizationFindFirstOrThrowArgs} args - Arguments to find a PaymentRegularization
+     * @example
+     * // Get one PaymentRegularization
+     * const paymentRegularization = await prisma.paymentRegularization.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends PaymentRegularizationFindFirstOrThrowArgs>(args?: SelectSubset<T, PaymentRegularizationFindFirstOrThrowArgs<ExtArgs>>): Prisma__PaymentRegularizationClient<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more PaymentRegularizations that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentRegularizationFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all PaymentRegularizations
+     * const paymentRegularizations = await prisma.paymentRegularization.findMany()
+     * 
+     * // Get first 10 PaymentRegularizations
+     * const paymentRegularizations = await prisma.paymentRegularization.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const paymentRegularizationWithIdOnly = await prisma.paymentRegularization.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends PaymentRegularizationFindManyArgs>(args?: SelectSubset<T, PaymentRegularizationFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a PaymentRegularization.
+     * @param {PaymentRegularizationCreateArgs} args - Arguments to create a PaymentRegularization.
+     * @example
+     * // Create one PaymentRegularization
+     * const PaymentRegularization = await prisma.paymentRegularization.create({
+     *   data: {
+     *     // ... data to create a PaymentRegularization
+     *   }
+     * })
+     * 
+     */
+    create<T extends PaymentRegularizationCreateArgs>(args: SelectSubset<T, PaymentRegularizationCreateArgs<ExtArgs>>): Prisma__PaymentRegularizationClient<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many PaymentRegularizations.
+     * @param {PaymentRegularizationCreateManyArgs} args - Arguments to create many PaymentRegularizations.
+     * @example
+     * // Create many PaymentRegularizations
+     * const paymentRegularization = await prisma.paymentRegularization.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends PaymentRegularizationCreateManyArgs>(args?: SelectSubset<T, PaymentRegularizationCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many PaymentRegularizations and returns the data saved in the database.
+     * @param {PaymentRegularizationCreateManyAndReturnArgs} args - Arguments to create many PaymentRegularizations.
+     * @example
+     * // Create many PaymentRegularizations
+     * const paymentRegularization = await prisma.paymentRegularization.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many PaymentRegularizations and only return the `id`
+     * const paymentRegularizationWithIdOnly = await prisma.paymentRegularization.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends PaymentRegularizationCreateManyAndReturnArgs>(args?: SelectSubset<T, PaymentRegularizationCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a PaymentRegularization.
+     * @param {PaymentRegularizationDeleteArgs} args - Arguments to delete one PaymentRegularization.
+     * @example
+     * // Delete one PaymentRegularization
+     * const PaymentRegularization = await prisma.paymentRegularization.delete({
+     *   where: {
+     *     // ... filter to delete one PaymentRegularization
+     *   }
+     * })
+     * 
+     */
+    delete<T extends PaymentRegularizationDeleteArgs>(args: SelectSubset<T, PaymentRegularizationDeleteArgs<ExtArgs>>): Prisma__PaymentRegularizationClient<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one PaymentRegularization.
+     * @param {PaymentRegularizationUpdateArgs} args - Arguments to update one PaymentRegularization.
+     * @example
+     * // Update one PaymentRegularization
+     * const paymentRegularization = await prisma.paymentRegularization.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends PaymentRegularizationUpdateArgs>(args: SelectSubset<T, PaymentRegularizationUpdateArgs<ExtArgs>>): Prisma__PaymentRegularizationClient<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more PaymentRegularizations.
+     * @param {PaymentRegularizationDeleteManyArgs} args - Arguments to filter PaymentRegularizations to delete.
+     * @example
+     * // Delete a few PaymentRegularizations
+     * const { count } = await prisma.paymentRegularization.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends PaymentRegularizationDeleteManyArgs>(args?: SelectSubset<T, PaymentRegularizationDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PaymentRegularizations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentRegularizationUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many PaymentRegularizations
+     * const paymentRegularization = await prisma.paymentRegularization.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends PaymentRegularizationUpdateManyArgs>(args: SelectSubset<T, PaymentRegularizationUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more PaymentRegularizations and returns the data updated in the database.
+     * @param {PaymentRegularizationUpdateManyAndReturnArgs} args - Arguments to update many PaymentRegularizations.
+     * @example
+     * // Update many PaymentRegularizations
+     * const paymentRegularization = await prisma.paymentRegularization.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more PaymentRegularizations and only return the `id`
+     * const paymentRegularizationWithIdOnly = await prisma.paymentRegularization.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends PaymentRegularizationUpdateManyAndReturnArgs>(args: SelectSubset<T, PaymentRegularizationUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one PaymentRegularization.
+     * @param {PaymentRegularizationUpsertArgs} args - Arguments to update or create a PaymentRegularization.
+     * @example
+     * // Update or create a PaymentRegularization
+     * const paymentRegularization = await prisma.paymentRegularization.upsert({
+     *   create: {
+     *     // ... data to create a PaymentRegularization
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the PaymentRegularization we want to update
+     *   }
+     * })
+     */
+    upsert<T extends PaymentRegularizationUpsertArgs>(args: SelectSubset<T, PaymentRegularizationUpsertArgs<ExtArgs>>): Prisma__PaymentRegularizationClient<$Result.GetResult<Prisma.$PaymentRegularizationPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of PaymentRegularizations.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentRegularizationCountArgs} args - Arguments to filter PaymentRegularizations to count.
+     * @example
+     * // Count the number of PaymentRegularizations
+     * const count = await prisma.paymentRegularization.count({
+     *   where: {
+     *     // ... the filter for the PaymentRegularizations we want to count
+     *   }
+     * })
+    **/
+    count<T extends PaymentRegularizationCountArgs>(
+      args?: Subset<T, PaymentRegularizationCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], PaymentRegularizationCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a PaymentRegularization.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentRegularizationAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends PaymentRegularizationAggregateArgs>(args: Subset<T, PaymentRegularizationAggregateArgs>): Prisma.PrismaPromise<GetPaymentRegularizationAggregateType<T>>
+
+    /**
+     * Group by PaymentRegularization.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {PaymentRegularizationGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends PaymentRegularizationGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: PaymentRegularizationGroupByArgs['orderBy'] }
+        : { orderBy?: PaymentRegularizationGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, PaymentRegularizationGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetPaymentRegularizationGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the PaymentRegularization model
+   */
+  readonly fields: PaymentRegularizationFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for PaymentRegularization.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__PaymentRegularizationClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    reglement_regularisation<T extends CustomerPaymentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerPaymentDefaultArgs<ExtArgs>>): Prisma__CustomerPaymentClient<$Result.GetResult<Prisma.$CustomerPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    reglement_impaye<T extends CustomerPaymentDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerPaymentDefaultArgs<ExtArgs>>): Prisma__CustomerPaymentClient<$Result.GetResult<Prisma.$CustomerPaymentPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the PaymentRegularization model
+   */
+  interface PaymentRegularizationFieldRefs {
+    readonly id: FieldRef<"PaymentRegularization", 'String'>
+    readonly tenant_id: FieldRef<"PaymentRegularization", 'String'>
+    readonly reglement_regularisation_id: FieldRef<"PaymentRegularization", 'String'>
+    readonly reglement_impaye_id: FieldRef<"PaymentRegularization", 'String'>
+    readonly montant_impute_tnd: FieldRef<"PaymentRegularization", 'Decimal'>
+    readonly date_imputation: FieldRef<"PaymentRegularization", 'DateTime'>
+    readonly statut: FieldRef<"PaymentRegularization", 'AllocationStatus'>
+    readonly cancelled_at: FieldRef<"PaymentRegularization", 'DateTime'>
+    readonly cancelled_by: FieldRef<"PaymentRegularization", 'String'>
+    readonly motif_annulation: FieldRef<"PaymentRegularization", 'String'>
+    readonly created_at: FieldRef<"PaymentRegularization", 'DateTime'>
+    readonly created_by: FieldRef<"PaymentRegularization", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * PaymentRegularization findUnique
+   */
+  export type PaymentRegularizationFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+    /**
+     * Filter, which PaymentRegularization to fetch.
+     */
+    where: PaymentRegularizationWhereUniqueInput
+  }
+
+  /**
+   * PaymentRegularization findUniqueOrThrow
+   */
+  export type PaymentRegularizationFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+    /**
+     * Filter, which PaymentRegularization to fetch.
+     */
+    where: PaymentRegularizationWhereUniqueInput
+  }
+
+  /**
+   * PaymentRegularization findFirst
+   */
+  export type PaymentRegularizationFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+    /**
+     * Filter, which PaymentRegularization to fetch.
+     */
+    where?: PaymentRegularizationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentRegularizations to fetch.
+     */
+    orderBy?: PaymentRegularizationOrderByWithRelationInput | PaymentRegularizationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PaymentRegularizations.
+     */
+    cursor?: PaymentRegularizationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentRegularizations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentRegularizations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PaymentRegularizations.
+     */
+    distinct?: PaymentRegularizationScalarFieldEnum | PaymentRegularizationScalarFieldEnum[]
+  }
+
+  /**
+   * PaymentRegularization findFirstOrThrow
+   */
+  export type PaymentRegularizationFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+    /**
+     * Filter, which PaymentRegularization to fetch.
+     */
+    where?: PaymentRegularizationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentRegularizations to fetch.
+     */
+    orderBy?: PaymentRegularizationOrderByWithRelationInput | PaymentRegularizationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for PaymentRegularizations.
+     */
+    cursor?: PaymentRegularizationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentRegularizations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentRegularizations.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of PaymentRegularizations.
+     */
+    distinct?: PaymentRegularizationScalarFieldEnum | PaymentRegularizationScalarFieldEnum[]
+  }
+
+  /**
+   * PaymentRegularization findMany
+   */
+  export type PaymentRegularizationFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+    /**
+     * Filter, which PaymentRegularizations to fetch.
+     */
+    where?: PaymentRegularizationWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of PaymentRegularizations to fetch.
+     */
+    orderBy?: PaymentRegularizationOrderByWithRelationInput | PaymentRegularizationOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing PaymentRegularizations.
+     */
+    cursor?: PaymentRegularizationWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` PaymentRegularizations from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` PaymentRegularizations.
+     */
+    skip?: number
+    distinct?: PaymentRegularizationScalarFieldEnum | PaymentRegularizationScalarFieldEnum[]
+  }
+
+  /**
+   * PaymentRegularization create
+   */
+  export type PaymentRegularizationCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+    /**
+     * The data needed to create a PaymentRegularization.
+     */
+    data: XOR<PaymentRegularizationCreateInput, PaymentRegularizationUncheckedCreateInput>
+  }
+
+  /**
+   * PaymentRegularization createMany
+   */
+  export type PaymentRegularizationCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many PaymentRegularizations.
+     */
+    data: PaymentRegularizationCreateManyInput | PaymentRegularizationCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * PaymentRegularization createManyAndReturn
+   */
+  export type PaymentRegularizationCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * The data used to create many PaymentRegularizations.
+     */
+    data: PaymentRegularizationCreateManyInput | PaymentRegularizationCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PaymentRegularization update
+   */
+  export type PaymentRegularizationUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+    /**
+     * The data needed to update a PaymentRegularization.
+     */
+    data: XOR<PaymentRegularizationUpdateInput, PaymentRegularizationUncheckedUpdateInput>
+    /**
+     * Choose, which PaymentRegularization to update.
+     */
+    where: PaymentRegularizationWhereUniqueInput
+  }
+
+  /**
+   * PaymentRegularization updateMany
+   */
+  export type PaymentRegularizationUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update PaymentRegularizations.
+     */
+    data: XOR<PaymentRegularizationUpdateManyMutationInput, PaymentRegularizationUncheckedUpdateManyInput>
+    /**
+     * Filter which PaymentRegularizations to update
+     */
+    where?: PaymentRegularizationWhereInput
+    /**
+     * Limit how many PaymentRegularizations to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * PaymentRegularization updateManyAndReturn
+   */
+  export type PaymentRegularizationUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * The data used to update PaymentRegularizations.
+     */
+    data: XOR<PaymentRegularizationUpdateManyMutationInput, PaymentRegularizationUncheckedUpdateManyInput>
+    /**
+     * Filter which PaymentRegularizations to update
+     */
+    where?: PaymentRegularizationWhereInput
+    /**
+     * Limit how many PaymentRegularizations to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * PaymentRegularization upsert
+   */
+  export type PaymentRegularizationUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+    /**
+     * The filter to search for the PaymentRegularization to update in case it exists.
+     */
+    where: PaymentRegularizationWhereUniqueInput
+    /**
+     * In case the PaymentRegularization found by the `where` argument doesn't exist, create a new PaymentRegularization with this data.
+     */
+    create: XOR<PaymentRegularizationCreateInput, PaymentRegularizationUncheckedCreateInput>
+    /**
+     * In case the PaymentRegularization was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<PaymentRegularizationUpdateInput, PaymentRegularizationUncheckedUpdateInput>
+  }
+
+  /**
+   * PaymentRegularization delete
+   */
+  export type PaymentRegularizationDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+    /**
+     * Filter which PaymentRegularization to delete.
+     */
+    where: PaymentRegularizationWhereUniqueInput
+  }
+
+  /**
+   * PaymentRegularization deleteMany
+   */
+  export type PaymentRegularizationDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which PaymentRegularizations to delete
+     */
+    where?: PaymentRegularizationWhereInput
+    /**
+     * Limit how many PaymentRegularizations to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * PaymentRegularization without action
+   */
+  export type PaymentRegularizationDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentRegularization
+     */
+    select?: PaymentRegularizationSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentRegularization
+     */
+    omit?: PaymentRegularizationOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentRegularizationInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -62939,10 +67297,13 @@ export namespace Prisma {
     alerte_plafond_especes: 'alerte_plafond_especes',
     encours_libere_tnd: 'encours_libere_tnd',
     date_encaissement: 'date_encaissement',
+    politique_impaye_appliquee: 'politique_impaye_appliquee',
+    reliquat_impaye_tnd: 'reliquat_impaye_tnd',
     motif_rejet_id: 'motif_rejet_id',
     motif_rejet: 'motif_rejet',
     date_rejet: 'date_rejet',
     frais_rejet_tnd: 'frais_rejet_tnd',
+    nb_rejets: 'nb_rejets',
     notes: 'notes',
     montant_lettres_fr: 'montant_lettres_fr',
     montant_lettres_ar: 'montant_lettres_ar',
@@ -62967,6 +67328,9 @@ export namespace Prisma {
     numero_certificat_rs: 'numero_certificat_rs',
     date_certificat_rs: 'date_certificat_rs',
     statut_certificat: 'statut_certificat',
+    cancelled_at: 'cancelled_at',
+    cancelled_by: 'cancelled_by',
+    motif_annulation: 'motif_annulation',
     created_at: 'created_at',
     created_by: 'created_by',
     updated_at: 'updated_at',
@@ -62994,6 +67358,67 @@ export namespace Prisma {
   };
 
   export type PaymentAllocationScalarFieldEnum = (typeof PaymentAllocationScalarFieldEnum)[keyof typeof PaymentAllocationScalarFieldEnum]
+
+
+  export const BankRemittanceScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    numero_bordereau: 'numero_bordereau',
+    exercice_comptable: 'exercice_comptable',
+    compte_banque_id: 'compte_banque_id',
+    type_bordereau: 'type_bordereau',
+    date_remise: 'date_remise',
+    statut: 'statut',
+    nb_pieces: 'nb_pieces',
+    montant_total_tnd: 'montant_total_tnd',
+    montant_lettres_fr: 'montant_lettres_fr',
+    montant_lettres_ar: 'montant_lettres_ar',
+    notes: 'notes',
+    submitted_at: 'submitted_at',
+    submitted_by: 'submitted_by',
+    closed_at: 'closed_at',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type BankRemittanceScalarFieldEnum = (typeof BankRemittanceScalarFieldEnum)[keyof typeof BankRemittanceScalarFieldEnum]
+
+
+  export const BankRemittanceLineScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    bordereau_id: 'bordereau_id',
+    reglement_id: 'reglement_id',
+    montant_tnd: 'montant_tnd',
+    est_representation: 'est_representation',
+    statut_ligne: 'statut_ligne',
+    date_sort: 'date_sort',
+    frais_bancaires_tnd: 'frais_bancaires_tnd',
+    created_at: 'created_at'
+  };
+
+  export type BankRemittanceLineScalarFieldEnum = (typeof BankRemittanceLineScalarFieldEnum)[keyof typeof BankRemittanceLineScalarFieldEnum]
+
+
+  export const PaymentRegularizationScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    reglement_regularisation_id: 'reglement_regularisation_id',
+    reglement_impaye_id: 'reglement_impaye_id',
+    montant_impute_tnd: 'montant_impute_tnd',
+    date_imputation: 'date_imputation',
+    statut: 'statut',
+    cancelled_at: 'cancelled_at',
+    cancelled_by: 'cancelled_by',
+    motif_annulation: 'motif_annulation',
+    created_at: 'created_at',
+    created_by: 'created_by'
+  };
+
+  export type PaymentRegularizationScalarFieldEnum = (typeof PaymentRegularizationScalarFieldEnum)[keyof typeof PaymentRegularizationScalarFieldEnum]
 
 
   export const SortOrder: {
@@ -63533,6 +67958,20 @@ export namespace Prisma {
 
 
   /**
+   * Reference to a field of type 'UnpaidHandlingPolicy'
+   */
+  export type EnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UnpaidHandlingPolicy'>
+    
+
+
+  /**
+   * Reference to a field of type 'UnpaidHandlingPolicy[]'
+   */
+  export type ListEnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'UnpaidHandlingPolicy[]'>
+    
+
+
+  /**
    * Reference to a field of type 'WithholdingTaxBase'
    */
   export type EnumWithholdingTaxBaseFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WithholdingTaxBase'>
@@ -63571,6 +68010,48 @@ export namespace Prisma {
    * Reference to a field of type 'AllocationStatus[]'
    */
   export type ListEnumAllocationStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'AllocationStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'RemittanceType'
+   */
+  export type EnumRemittanceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RemittanceType'>
+    
+
+
+  /**
+   * Reference to a field of type 'RemittanceType[]'
+   */
+  export type ListEnumRemittanceTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RemittanceType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'RemittanceStatus'
+   */
+  export type EnumRemittanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RemittanceStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'RemittanceStatus[]'
+   */
+  export type ListEnumRemittanceStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RemittanceStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'RemittanceLineStatus'
+   */
+  export type EnumRemittanceLineStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RemittanceLineStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'RemittanceLineStatus[]'
+   */
+  export type ListEnumRemittanceLineStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RemittanceLineStatus[]'>
     
 
 
@@ -68675,6 +73156,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"TreasuryAccount"> | number
     movements?: TreasuryMovementListRelationFilter
     payments?: CustomerPaymentListRelationFilter
+    remittances?: BankRemittanceListRelationFilter
   }
 
   export type TreasuryAccountOrderByWithRelationInput = {
@@ -68699,6 +73181,7 @@ export namespace Prisma {
     version_lock?: SortOrder
     movements?: TreasuryMovementOrderByRelationAggregateInput
     payments?: CustomerPaymentOrderByRelationAggregateInput
+    remittances?: BankRemittanceOrderByRelationAggregateInput
   }
 
   export type TreasuryAccountWhereUniqueInput = Prisma.AtLeast<{
@@ -68727,6 +73210,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"TreasuryAccount"> | number
     movements?: TreasuryMovementListRelationFilter
     payments?: CustomerPaymentListRelationFilter
+    remittances?: BankRemittanceListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type TreasuryAccountOrderByWithAggregationInput = {
@@ -68803,6 +73287,7 @@ export namespace Prisma {
     created_by?: UuidFilter<"TreasuryMovement"> | string
     compte?: XOR<TreasuryAccountScalarRelationFilter, TreasuryAccountWhereInput>
     reglement?: XOR<CustomerPaymentNullableScalarRelationFilter, CustomerPaymentWhereInput> | null
+    bordereau?: XOR<BankRemittanceNullableScalarRelationFilter, BankRemittanceWhereInput> | null
   }
 
   export type TreasuryMovementOrderByWithRelationInput = {
@@ -68824,6 +73309,7 @@ export namespace Prisma {
     created_by?: SortOrder
     compte?: TreasuryAccountOrderByWithRelationInput
     reglement?: CustomerPaymentOrderByWithRelationInput
+    bordereau?: BankRemittanceOrderByWithRelationInput
   }
 
   export type TreasuryMovementWhereUniqueInput = Prisma.AtLeast<{
@@ -68848,6 +73334,7 @@ export namespace Prisma {
     created_by?: UuidFilter<"TreasuryMovement"> | string
     compte?: XOR<TreasuryAccountScalarRelationFilter, TreasuryAccountWhereInput>
     reglement?: XOR<CustomerPaymentNullableScalarRelationFilter, CustomerPaymentWhereInput> | null
+    bordereau?: XOR<BankRemittanceNullableScalarRelationFilter, BankRemittanceWhereInput> | null
   }, "id">
 
   export type TreasuryMovementOrderByWithAggregationInput = {
@@ -68922,10 +73409,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFilter<"CustomerPayment"> | boolean
     encours_libere_tnd?: DecimalFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
     date_encaissement?: DateTimeNullableFilter<"CustomerPayment"> | Date | string | null
+    politique_impaye_appliquee?: EnumUnpaidHandlingPolicyNullableFilter<"CustomerPayment"> | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: UuidNullableFilter<"CustomerPayment"> | string | null
     motif_rejet?: StringNullableFilter<"CustomerPayment"> | string | null
     date_rejet?: DateTimeNullableFilter<"CustomerPayment"> | Date | string | null
-    frais_rejet_tnd?: DecimalNullableFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFilter<"CustomerPayment"> | number
     notes?: StringNullableFilter<"CustomerPayment"> | string | null
     montant_lettres_fr?: StringNullableFilter<"CustomerPayment"> | string | null
     montant_lettres_ar?: StringNullableFilter<"CustomerPayment"> | string | null
@@ -68940,6 +73430,9 @@ export namespace Prisma {
     withholding_tax?: XOR<WithholdingTaxNullableScalarRelationFilter, WithholdingTaxWhereInput> | null
     allocations?: PaymentAllocationListRelationFilter
     movements?: TreasuryMovementListRelationFilter
+    remittance_lines?: BankRemittanceLineListRelationFilter
+    regularizations_out?: PaymentRegularizationListRelationFilter
+    regularizations_in?: PaymentRegularizationListRelationFilter
   }
 
   export type CustomerPaymentOrderByWithRelationInput = {
@@ -68965,10 +73458,13 @@ export namespace Prisma {
     alerte_plafond_especes?: SortOrder
     encours_libere_tnd?: SortOrder
     date_encaissement?: SortOrderInput | SortOrder
+    politique_impaye_appliquee?: SortOrderInput | SortOrder
+    reliquat_impaye_tnd?: SortOrder
     motif_rejet_id?: SortOrderInput | SortOrder
     motif_rejet?: SortOrderInput | SortOrder
     date_rejet?: SortOrderInput | SortOrder
-    frais_rejet_tnd?: SortOrderInput | SortOrder
+    frais_rejet_tnd?: SortOrder
+    nb_rejets?: SortOrder
     notes?: SortOrderInput | SortOrder
     montant_lettres_fr?: SortOrderInput | SortOrder
     montant_lettres_ar?: SortOrderInput | SortOrder
@@ -68983,6 +73479,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxOrderByWithRelationInput
     allocations?: PaymentAllocationOrderByRelationAggregateInput
     movements?: TreasuryMovementOrderByRelationAggregateInput
+    remittance_lines?: BankRemittanceLineOrderByRelationAggregateInput
+    regularizations_out?: PaymentRegularizationOrderByRelationAggregateInput
+    regularizations_in?: PaymentRegularizationOrderByRelationAggregateInput
   }
 
   export type CustomerPaymentWhereUniqueInput = Prisma.AtLeast<{
@@ -69012,10 +73511,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFilter<"CustomerPayment"> | boolean
     encours_libere_tnd?: DecimalFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
     date_encaissement?: DateTimeNullableFilter<"CustomerPayment"> | Date | string | null
+    politique_impaye_appliquee?: EnumUnpaidHandlingPolicyNullableFilter<"CustomerPayment"> | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: UuidNullableFilter<"CustomerPayment"> | string | null
     motif_rejet?: StringNullableFilter<"CustomerPayment"> | string | null
     date_rejet?: DateTimeNullableFilter<"CustomerPayment"> | Date | string | null
-    frais_rejet_tnd?: DecimalNullableFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFilter<"CustomerPayment"> | number
     notes?: StringNullableFilter<"CustomerPayment"> | string | null
     montant_lettres_fr?: StringNullableFilter<"CustomerPayment"> | string | null
     montant_lettres_ar?: StringNullableFilter<"CustomerPayment"> | string | null
@@ -69030,6 +73532,9 @@ export namespace Prisma {
     withholding_tax?: XOR<WithholdingTaxNullableScalarRelationFilter, WithholdingTaxWhereInput> | null
     allocations?: PaymentAllocationListRelationFilter
     movements?: TreasuryMovementListRelationFilter
+    remittance_lines?: BankRemittanceLineListRelationFilter
+    regularizations_out?: PaymentRegularizationListRelationFilter
+    regularizations_in?: PaymentRegularizationListRelationFilter
   }, "id" | "tenant_id_numero_reglement">
 
   export type CustomerPaymentOrderByWithAggregationInput = {
@@ -69055,10 +73560,13 @@ export namespace Prisma {
     alerte_plafond_especes?: SortOrder
     encours_libere_tnd?: SortOrder
     date_encaissement?: SortOrderInput | SortOrder
+    politique_impaye_appliquee?: SortOrderInput | SortOrder
+    reliquat_impaye_tnd?: SortOrder
     motif_rejet_id?: SortOrderInput | SortOrder
     motif_rejet?: SortOrderInput | SortOrder
     date_rejet?: SortOrderInput | SortOrder
-    frais_rejet_tnd?: SortOrderInput | SortOrder
+    frais_rejet_tnd?: SortOrder
+    nb_rejets?: SortOrder
     notes?: SortOrderInput | SortOrder
     montant_lettres_fr?: SortOrderInput | SortOrder
     montant_lettres_ar?: SortOrderInput | SortOrder
@@ -69100,10 +73608,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolWithAggregatesFilter<"CustomerPayment"> | boolean
     encours_libere_tnd?: DecimalWithAggregatesFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
     date_encaissement?: DateTimeNullableWithAggregatesFilter<"CustomerPayment"> | Date | string | null
+    politique_impaye_appliquee?: EnumUnpaidHandlingPolicyNullableWithAggregatesFilter<"CustomerPayment"> | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalWithAggregatesFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: UuidNullableWithAggregatesFilter<"CustomerPayment"> | string | null
     motif_rejet?: StringNullableWithAggregatesFilter<"CustomerPayment"> | string | null
     date_rejet?: DateTimeNullableWithAggregatesFilter<"CustomerPayment"> | Date | string | null
-    frais_rejet_tnd?: DecimalNullableWithAggregatesFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalWithAggregatesFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntWithAggregatesFilter<"CustomerPayment"> | number
     notes?: StringNullableWithAggregatesFilter<"CustomerPayment"> | string | null
     montant_lettres_fr?: StringNullableWithAggregatesFilter<"CustomerPayment"> | string | null
     montant_lettres_ar?: StringNullableWithAggregatesFilter<"CustomerPayment"> | string | null
@@ -69128,6 +73639,9 @@ export namespace Prisma {
     numero_certificat_rs?: StringNullableFilter<"WithholdingTax"> | string | null
     date_certificat_rs?: DateTimeNullableFilter<"WithholdingTax"> | Date | string | null
     statut_certificat?: EnumWithholdingCertStatusFilter<"WithholdingTax"> | $Enums.WithholdingCertStatus
+    cancelled_at?: DateTimeNullableFilter<"WithholdingTax"> | Date | string | null
+    cancelled_by?: UuidNullableFilter<"WithholdingTax"> | string | null
+    motif_annulation?: StringNullableFilter<"WithholdingTax"> | string | null
     created_at?: DateTimeFilter<"WithholdingTax"> | Date | string
     created_by?: UuidFilter<"WithholdingTax"> | string
     updated_at?: DateTimeFilter<"WithholdingTax"> | Date | string
@@ -69147,6 +73661,9 @@ export namespace Prisma {
     numero_certificat_rs?: SortOrderInput | SortOrder
     date_certificat_rs?: SortOrderInput | SortOrder
     statut_certificat?: SortOrder
+    cancelled_at?: SortOrderInput | SortOrder
+    cancelled_by?: SortOrderInput | SortOrder
+    motif_annulation?: SortOrderInput | SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     updated_at?: SortOrder
@@ -69169,6 +73686,9 @@ export namespace Prisma {
     numero_certificat_rs?: StringNullableFilter<"WithholdingTax"> | string | null
     date_certificat_rs?: DateTimeNullableFilter<"WithholdingTax"> | Date | string | null
     statut_certificat?: EnumWithholdingCertStatusFilter<"WithholdingTax"> | $Enums.WithholdingCertStatus
+    cancelled_at?: DateTimeNullableFilter<"WithholdingTax"> | Date | string | null
+    cancelled_by?: UuidNullableFilter<"WithholdingTax"> | string | null
+    motif_annulation?: StringNullableFilter<"WithholdingTax"> | string | null
     created_at?: DateTimeFilter<"WithholdingTax"> | Date | string
     created_by?: UuidFilter<"WithholdingTax"> | string
     updated_at?: DateTimeFilter<"WithholdingTax"> | Date | string
@@ -69188,6 +73708,9 @@ export namespace Prisma {
     numero_certificat_rs?: SortOrderInput | SortOrder
     date_certificat_rs?: SortOrderInput | SortOrder
     statut_certificat?: SortOrder
+    cancelled_at?: SortOrderInput | SortOrder
+    cancelled_by?: SortOrderInput | SortOrder
+    motif_annulation?: SortOrderInput | SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     updated_at?: SortOrder
@@ -69214,6 +73737,9 @@ export namespace Prisma {
     numero_certificat_rs?: StringNullableWithAggregatesFilter<"WithholdingTax"> | string | null
     date_certificat_rs?: DateTimeNullableWithAggregatesFilter<"WithholdingTax"> | Date | string | null
     statut_certificat?: EnumWithholdingCertStatusWithAggregatesFilter<"WithholdingTax"> | $Enums.WithholdingCertStatus
+    cancelled_at?: DateTimeNullableWithAggregatesFilter<"WithholdingTax"> | Date | string | null
+    cancelled_by?: UuidNullableWithAggregatesFilter<"WithholdingTax"> | string | null
+    motif_annulation?: StringNullableWithAggregatesFilter<"WithholdingTax"> | string | null
     created_at?: DateTimeWithAggregatesFilter<"WithholdingTax"> | Date | string
     created_by?: UuidWithAggregatesFilter<"WithholdingTax"> | string
     updated_at?: DateTimeWithAggregatesFilter<"WithholdingTax"> | Date | string
@@ -69322,6 +73848,331 @@ export namespace Prisma {
     motif_annulation?: StringNullableWithAggregatesFilter<"PaymentAllocation"> | string | null
     created_at?: DateTimeWithAggregatesFilter<"PaymentAllocation"> | Date | string
     created_by?: UuidWithAggregatesFilter<"PaymentAllocation"> | string
+  }
+
+  export type BankRemittanceWhereInput = {
+    AND?: BankRemittanceWhereInput | BankRemittanceWhereInput[]
+    OR?: BankRemittanceWhereInput[]
+    NOT?: BankRemittanceWhereInput | BankRemittanceWhereInput[]
+    id?: UuidFilter<"BankRemittance"> | string
+    tenant_id?: UuidFilter<"BankRemittance"> | string
+    numero_bordereau?: StringFilter<"BankRemittance"> | string
+    exercice_comptable?: IntFilter<"BankRemittance"> | number
+    compte_banque_id?: UuidFilter<"BankRemittance"> | string
+    type_bordereau?: EnumRemittanceTypeFilter<"BankRemittance"> | $Enums.RemittanceType
+    date_remise?: DateTimeFilter<"BankRemittance"> | Date | string
+    statut?: EnumRemittanceStatusFilter<"BankRemittance"> | $Enums.RemittanceStatus
+    nb_pieces?: IntFilter<"BankRemittance"> | number
+    montant_total_tnd?: DecimalFilter<"BankRemittance"> | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: StringNullableFilter<"BankRemittance"> | string | null
+    montant_lettres_ar?: StringNullableFilter<"BankRemittance"> | string | null
+    notes?: StringNullableFilter<"BankRemittance"> | string | null
+    submitted_at?: DateTimeNullableFilter<"BankRemittance"> | Date | string | null
+    submitted_by?: UuidNullableFilter<"BankRemittance"> | string | null
+    closed_at?: DateTimeNullableFilter<"BankRemittance"> | Date | string | null
+    created_at?: DateTimeFilter<"BankRemittance"> | Date | string
+    created_by?: UuidFilter<"BankRemittance"> | string
+    updated_at?: DateTimeFilter<"BankRemittance"> | Date | string
+    updated_by?: UuidFilter<"BankRemittance"> | string
+    version_lock?: IntFilter<"BankRemittance"> | number
+    compte_banque?: XOR<TreasuryAccountScalarRelationFilter, TreasuryAccountWhereInput>
+    lignes?: BankRemittanceLineListRelationFilter
+    movements?: TreasuryMovementListRelationFilter
+  }
+
+  export type BankRemittanceOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_bordereau?: SortOrder
+    exercice_comptable?: SortOrder
+    compte_banque_id?: SortOrder
+    type_bordereau?: SortOrder
+    date_remise?: SortOrder
+    statut?: SortOrder
+    nb_pieces?: SortOrder
+    montant_total_tnd?: SortOrder
+    montant_lettres_fr?: SortOrderInput | SortOrder
+    montant_lettres_ar?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    submitted_at?: SortOrderInput | SortOrder
+    submitted_by?: SortOrderInput | SortOrder
+    closed_at?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    compte_banque?: TreasuryAccountOrderByWithRelationInput
+    lignes?: BankRemittanceLineOrderByRelationAggregateInput
+    movements?: TreasuryMovementOrderByRelationAggregateInput
+  }
+
+  export type BankRemittanceWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_numero_bordereau?: BankRemittanceTenant_idNumero_bordereauCompoundUniqueInput
+    AND?: BankRemittanceWhereInput | BankRemittanceWhereInput[]
+    OR?: BankRemittanceWhereInput[]
+    NOT?: BankRemittanceWhereInput | BankRemittanceWhereInput[]
+    tenant_id?: UuidFilter<"BankRemittance"> | string
+    numero_bordereau?: StringFilter<"BankRemittance"> | string
+    exercice_comptable?: IntFilter<"BankRemittance"> | number
+    compte_banque_id?: UuidFilter<"BankRemittance"> | string
+    type_bordereau?: EnumRemittanceTypeFilter<"BankRemittance"> | $Enums.RemittanceType
+    date_remise?: DateTimeFilter<"BankRemittance"> | Date | string
+    statut?: EnumRemittanceStatusFilter<"BankRemittance"> | $Enums.RemittanceStatus
+    nb_pieces?: IntFilter<"BankRemittance"> | number
+    montant_total_tnd?: DecimalFilter<"BankRemittance"> | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: StringNullableFilter<"BankRemittance"> | string | null
+    montant_lettres_ar?: StringNullableFilter<"BankRemittance"> | string | null
+    notes?: StringNullableFilter<"BankRemittance"> | string | null
+    submitted_at?: DateTimeNullableFilter<"BankRemittance"> | Date | string | null
+    submitted_by?: UuidNullableFilter<"BankRemittance"> | string | null
+    closed_at?: DateTimeNullableFilter<"BankRemittance"> | Date | string | null
+    created_at?: DateTimeFilter<"BankRemittance"> | Date | string
+    created_by?: UuidFilter<"BankRemittance"> | string
+    updated_at?: DateTimeFilter<"BankRemittance"> | Date | string
+    updated_by?: UuidFilter<"BankRemittance"> | string
+    version_lock?: IntFilter<"BankRemittance"> | number
+    compte_banque?: XOR<TreasuryAccountScalarRelationFilter, TreasuryAccountWhereInput>
+    lignes?: BankRemittanceLineListRelationFilter
+    movements?: TreasuryMovementListRelationFilter
+  }, "id" | "tenant_id_numero_bordereau">
+
+  export type BankRemittanceOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_bordereau?: SortOrder
+    exercice_comptable?: SortOrder
+    compte_banque_id?: SortOrder
+    type_bordereau?: SortOrder
+    date_remise?: SortOrder
+    statut?: SortOrder
+    nb_pieces?: SortOrder
+    montant_total_tnd?: SortOrder
+    montant_lettres_fr?: SortOrderInput | SortOrder
+    montant_lettres_ar?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    submitted_at?: SortOrderInput | SortOrder
+    submitted_by?: SortOrderInput | SortOrder
+    closed_at?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: BankRemittanceCountOrderByAggregateInput
+    _avg?: BankRemittanceAvgOrderByAggregateInput
+    _max?: BankRemittanceMaxOrderByAggregateInput
+    _min?: BankRemittanceMinOrderByAggregateInput
+    _sum?: BankRemittanceSumOrderByAggregateInput
+  }
+
+  export type BankRemittanceScalarWhereWithAggregatesInput = {
+    AND?: BankRemittanceScalarWhereWithAggregatesInput | BankRemittanceScalarWhereWithAggregatesInput[]
+    OR?: BankRemittanceScalarWhereWithAggregatesInput[]
+    NOT?: BankRemittanceScalarWhereWithAggregatesInput | BankRemittanceScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"BankRemittance"> | string
+    tenant_id?: UuidWithAggregatesFilter<"BankRemittance"> | string
+    numero_bordereau?: StringWithAggregatesFilter<"BankRemittance"> | string
+    exercice_comptable?: IntWithAggregatesFilter<"BankRemittance"> | number
+    compte_banque_id?: UuidWithAggregatesFilter<"BankRemittance"> | string
+    type_bordereau?: EnumRemittanceTypeWithAggregatesFilter<"BankRemittance"> | $Enums.RemittanceType
+    date_remise?: DateTimeWithAggregatesFilter<"BankRemittance"> | Date | string
+    statut?: EnumRemittanceStatusWithAggregatesFilter<"BankRemittance"> | $Enums.RemittanceStatus
+    nb_pieces?: IntWithAggregatesFilter<"BankRemittance"> | number
+    montant_total_tnd?: DecimalWithAggregatesFilter<"BankRemittance"> | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: StringNullableWithAggregatesFilter<"BankRemittance"> | string | null
+    montant_lettres_ar?: StringNullableWithAggregatesFilter<"BankRemittance"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"BankRemittance"> | string | null
+    submitted_at?: DateTimeNullableWithAggregatesFilter<"BankRemittance"> | Date | string | null
+    submitted_by?: UuidNullableWithAggregatesFilter<"BankRemittance"> | string | null
+    closed_at?: DateTimeNullableWithAggregatesFilter<"BankRemittance"> | Date | string | null
+    created_at?: DateTimeWithAggregatesFilter<"BankRemittance"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"BankRemittance"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"BankRemittance"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"BankRemittance"> | string
+    version_lock?: IntWithAggregatesFilter<"BankRemittance"> | number
+  }
+
+  export type BankRemittanceLineWhereInput = {
+    AND?: BankRemittanceLineWhereInput | BankRemittanceLineWhereInput[]
+    OR?: BankRemittanceLineWhereInput[]
+    NOT?: BankRemittanceLineWhereInput | BankRemittanceLineWhereInput[]
+    id?: UuidFilter<"BankRemittanceLine"> | string
+    tenant_id?: UuidFilter<"BankRemittanceLine"> | string
+    bordereau_id?: UuidFilter<"BankRemittanceLine"> | string
+    reglement_id?: UuidFilter<"BankRemittanceLine"> | string
+    montant_tnd?: DecimalFilter<"BankRemittanceLine"> | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFilter<"BankRemittanceLine"> | boolean
+    statut_ligne?: EnumRemittanceLineStatusFilter<"BankRemittanceLine"> | $Enums.RemittanceLineStatus
+    date_sort?: DateTimeNullableFilter<"BankRemittanceLine"> | Date | string | null
+    frais_bancaires_tnd?: DecimalFilter<"BankRemittanceLine"> | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFilter<"BankRemittanceLine"> | Date | string
+    bordereau?: XOR<BankRemittanceScalarRelationFilter, BankRemittanceWhereInput>
+    reglement?: XOR<CustomerPaymentScalarRelationFilter, CustomerPaymentWhereInput>
+  }
+
+  export type BankRemittanceLineOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    bordereau_id?: SortOrder
+    reglement_id?: SortOrder
+    montant_tnd?: SortOrder
+    est_representation?: SortOrder
+    statut_ligne?: SortOrder
+    date_sort?: SortOrderInput | SortOrder
+    frais_bancaires_tnd?: SortOrder
+    created_at?: SortOrder
+    bordereau?: BankRemittanceOrderByWithRelationInput
+    reglement?: CustomerPaymentOrderByWithRelationInput
+  }
+
+  export type BankRemittanceLineWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_bordereau_id_reglement_id?: BankRemittanceLineTenant_idBordereau_idReglement_idCompoundUniqueInput
+    AND?: BankRemittanceLineWhereInput | BankRemittanceLineWhereInput[]
+    OR?: BankRemittanceLineWhereInput[]
+    NOT?: BankRemittanceLineWhereInput | BankRemittanceLineWhereInput[]
+    tenant_id?: UuidFilter<"BankRemittanceLine"> | string
+    bordereau_id?: UuidFilter<"BankRemittanceLine"> | string
+    reglement_id?: UuidFilter<"BankRemittanceLine"> | string
+    montant_tnd?: DecimalFilter<"BankRemittanceLine"> | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFilter<"BankRemittanceLine"> | boolean
+    statut_ligne?: EnumRemittanceLineStatusFilter<"BankRemittanceLine"> | $Enums.RemittanceLineStatus
+    date_sort?: DateTimeNullableFilter<"BankRemittanceLine"> | Date | string | null
+    frais_bancaires_tnd?: DecimalFilter<"BankRemittanceLine"> | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFilter<"BankRemittanceLine"> | Date | string
+    bordereau?: XOR<BankRemittanceScalarRelationFilter, BankRemittanceWhereInput>
+    reglement?: XOR<CustomerPaymentScalarRelationFilter, CustomerPaymentWhereInput>
+  }, "id" | "tenant_id_bordereau_id_reglement_id">
+
+  export type BankRemittanceLineOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    bordereau_id?: SortOrder
+    reglement_id?: SortOrder
+    montant_tnd?: SortOrder
+    est_representation?: SortOrder
+    statut_ligne?: SortOrder
+    date_sort?: SortOrderInput | SortOrder
+    frais_bancaires_tnd?: SortOrder
+    created_at?: SortOrder
+    _count?: BankRemittanceLineCountOrderByAggregateInput
+    _avg?: BankRemittanceLineAvgOrderByAggregateInput
+    _max?: BankRemittanceLineMaxOrderByAggregateInput
+    _min?: BankRemittanceLineMinOrderByAggregateInput
+    _sum?: BankRemittanceLineSumOrderByAggregateInput
+  }
+
+  export type BankRemittanceLineScalarWhereWithAggregatesInput = {
+    AND?: BankRemittanceLineScalarWhereWithAggregatesInput | BankRemittanceLineScalarWhereWithAggregatesInput[]
+    OR?: BankRemittanceLineScalarWhereWithAggregatesInput[]
+    NOT?: BankRemittanceLineScalarWhereWithAggregatesInput | BankRemittanceLineScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"BankRemittanceLine"> | string
+    tenant_id?: UuidWithAggregatesFilter<"BankRemittanceLine"> | string
+    bordereau_id?: UuidWithAggregatesFilter<"BankRemittanceLine"> | string
+    reglement_id?: UuidWithAggregatesFilter<"BankRemittanceLine"> | string
+    montant_tnd?: DecimalWithAggregatesFilter<"BankRemittanceLine"> | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolWithAggregatesFilter<"BankRemittanceLine"> | boolean
+    statut_ligne?: EnumRemittanceLineStatusWithAggregatesFilter<"BankRemittanceLine"> | $Enums.RemittanceLineStatus
+    date_sort?: DateTimeNullableWithAggregatesFilter<"BankRemittanceLine"> | Date | string | null
+    frais_bancaires_tnd?: DecimalWithAggregatesFilter<"BankRemittanceLine"> | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeWithAggregatesFilter<"BankRemittanceLine"> | Date | string
+  }
+
+  export type PaymentRegularizationWhereInput = {
+    AND?: PaymentRegularizationWhereInput | PaymentRegularizationWhereInput[]
+    OR?: PaymentRegularizationWhereInput[]
+    NOT?: PaymentRegularizationWhereInput | PaymentRegularizationWhereInput[]
+    id?: UuidFilter<"PaymentRegularization"> | string
+    tenant_id?: UuidFilter<"PaymentRegularization"> | string
+    reglement_regularisation_id?: UuidFilter<"PaymentRegularization"> | string
+    reglement_impaye_id?: UuidFilter<"PaymentRegularization"> | string
+    montant_impute_tnd?: DecimalFilter<"PaymentRegularization"> | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFilter<"PaymentRegularization"> | Date | string
+    statut?: EnumAllocationStatusFilter<"PaymentRegularization"> | $Enums.AllocationStatus
+    cancelled_at?: DateTimeNullableFilter<"PaymentRegularization"> | Date | string | null
+    cancelled_by?: UuidNullableFilter<"PaymentRegularization"> | string | null
+    motif_annulation?: StringNullableFilter<"PaymentRegularization"> | string | null
+    created_at?: DateTimeFilter<"PaymentRegularization"> | Date | string
+    created_by?: UuidFilter<"PaymentRegularization"> | string
+    reglement_regularisation?: XOR<CustomerPaymentScalarRelationFilter, CustomerPaymentWhereInput>
+    reglement_impaye?: XOR<CustomerPaymentScalarRelationFilter, CustomerPaymentWhereInput>
+  }
+
+  export type PaymentRegularizationOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    reglement_regularisation_id?: SortOrder
+    reglement_impaye_id?: SortOrder
+    montant_impute_tnd?: SortOrder
+    date_imputation?: SortOrder
+    statut?: SortOrder
+    cancelled_at?: SortOrderInput | SortOrder
+    cancelled_by?: SortOrderInput | SortOrder
+    motif_annulation?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    reglement_regularisation?: CustomerPaymentOrderByWithRelationInput
+    reglement_impaye?: CustomerPaymentOrderByWithRelationInput
+  }
+
+  export type PaymentRegularizationWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: PaymentRegularizationWhereInput | PaymentRegularizationWhereInput[]
+    OR?: PaymentRegularizationWhereInput[]
+    NOT?: PaymentRegularizationWhereInput | PaymentRegularizationWhereInput[]
+    tenant_id?: UuidFilter<"PaymentRegularization"> | string
+    reglement_regularisation_id?: UuidFilter<"PaymentRegularization"> | string
+    reglement_impaye_id?: UuidFilter<"PaymentRegularization"> | string
+    montant_impute_tnd?: DecimalFilter<"PaymentRegularization"> | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFilter<"PaymentRegularization"> | Date | string
+    statut?: EnumAllocationStatusFilter<"PaymentRegularization"> | $Enums.AllocationStatus
+    cancelled_at?: DateTimeNullableFilter<"PaymentRegularization"> | Date | string | null
+    cancelled_by?: UuidNullableFilter<"PaymentRegularization"> | string | null
+    motif_annulation?: StringNullableFilter<"PaymentRegularization"> | string | null
+    created_at?: DateTimeFilter<"PaymentRegularization"> | Date | string
+    created_by?: UuidFilter<"PaymentRegularization"> | string
+    reglement_regularisation?: XOR<CustomerPaymentScalarRelationFilter, CustomerPaymentWhereInput>
+    reglement_impaye?: XOR<CustomerPaymentScalarRelationFilter, CustomerPaymentWhereInput>
+  }, "id">
+
+  export type PaymentRegularizationOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    reglement_regularisation_id?: SortOrder
+    reglement_impaye_id?: SortOrder
+    montant_impute_tnd?: SortOrder
+    date_imputation?: SortOrder
+    statut?: SortOrder
+    cancelled_at?: SortOrderInput | SortOrder
+    cancelled_by?: SortOrderInput | SortOrder
+    motif_annulation?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    _count?: PaymentRegularizationCountOrderByAggregateInput
+    _avg?: PaymentRegularizationAvgOrderByAggregateInput
+    _max?: PaymentRegularizationMaxOrderByAggregateInput
+    _min?: PaymentRegularizationMinOrderByAggregateInput
+    _sum?: PaymentRegularizationSumOrderByAggregateInput
+  }
+
+  export type PaymentRegularizationScalarWhereWithAggregatesInput = {
+    AND?: PaymentRegularizationScalarWhereWithAggregatesInput | PaymentRegularizationScalarWhereWithAggregatesInput[]
+    OR?: PaymentRegularizationScalarWhereWithAggregatesInput[]
+    NOT?: PaymentRegularizationScalarWhereWithAggregatesInput | PaymentRegularizationScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"PaymentRegularization"> | string
+    tenant_id?: UuidWithAggregatesFilter<"PaymentRegularization"> | string
+    reglement_regularisation_id?: UuidWithAggregatesFilter<"PaymentRegularization"> | string
+    reglement_impaye_id?: UuidWithAggregatesFilter<"PaymentRegularization"> | string
+    montant_impute_tnd?: DecimalWithAggregatesFilter<"PaymentRegularization"> | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeWithAggregatesFilter<"PaymentRegularization"> | Date | string
+    statut?: EnumAllocationStatusWithAggregatesFilter<"PaymentRegularization"> | $Enums.AllocationStatus
+    cancelled_at?: DateTimeNullableWithAggregatesFilter<"PaymentRegularization"> | Date | string | null
+    cancelled_by?: UuidNullableWithAggregatesFilter<"PaymentRegularization"> | string | null
+    motif_annulation?: StringNullableWithAggregatesFilter<"PaymentRegularization"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"PaymentRegularization"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"PaymentRegularization"> | string
   }
 
   export type GeneralParameterCreateInput = {
@@ -75244,6 +80095,7 @@ export namespace Prisma {
     version_lock?: number
     movements?: TreasuryMovementCreateNestedManyWithoutCompteInput
     payments?: CustomerPaymentCreateNestedManyWithoutCompteInput
+    remittances?: BankRemittanceCreateNestedManyWithoutCompte_banqueInput
   }
 
   export type TreasuryAccountUncheckedCreateInput = {
@@ -75268,6 +80120,7 @@ export namespace Prisma {
     version_lock?: number
     movements?: TreasuryMovementUncheckedCreateNestedManyWithoutCompteInput
     payments?: CustomerPaymentUncheckedCreateNestedManyWithoutCompteInput
+    remittances?: BankRemittanceUncheckedCreateNestedManyWithoutCompte_banqueInput
   }
 
   export type TreasuryAccountUpdateInput = {
@@ -75292,6 +80145,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     movements?: TreasuryMovementUpdateManyWithoutCompteNestedInput
     payments?: CustomerPaymentUpdateManyWithoutCompteNestedInput
+    remittances?: BankRemittanceUpdateManyWithoutCompte_banqueNestedInput
   }
 
   export type TreasuryAccountUncheckedUpdateInput = {
@@ -75316,6 +80170,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     movements?: TreasuryMovementUncheckedUpdateManyWithoutCompteNestedInput
     payments?: CustomerPaymentUncheckedUpdateManyWithoutCompteNestedInput
+    remittances?: BankRemittanceUncheckedUpdateManyWithoutCompte_banqueNestedInput
   }
 
   export type TreasuryAccountCreateManyInput = {
@@ -75388,7 +80243,6 @@ export namespace Prisma {
     id?: string
     tenant_id: string
     session_caisse_id?: string | null
-    bordereau_id?: string | null
     type_mouvement: $Enums.TreasuryMovementType
     sens: $Enums.TreasuryMovementDirection
     montant_tnd: Decimal | DecimalJsLike | number | string
@@ -75401,6 +80255,7 @@ export namespace Prisma {
     created_by: string
     compte: TreasuryAccountCreateNestedOneWithoutMovementsInput
     reglement?: CustomerPaymentCreateNestedOneWithoutMovementsInput
+    bordereau?: BankRemittanceCreateNestedOneWithoutMovementsInput
   }
 
   export type TreasuryMovementUncheckedCreateInput = {
@@ -75426,7 +80281,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
     session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
-    bordereau_id?: NullableStringFieldUpdateOperationsInput | string | null
     type_mouvement?: EnumTreasuryMovementTypeFieldUpdateOperationsInput | $Enums.TreasuryMovementType
     sens?: EnumTreasuryMovementDirectionFieldUpdateOperationsInput | $Enums.TreasuryMovementDirection
     montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -75439,6 +80293,7 @@ export namespace Prisma {
     created_by?: StringFieldUpdateOperationsInput | string
     compte?: TreasuryAccountUpdateOneRequiredWithoutMovementsNestedInput
     reglement?: CustomerPaymentUpdateOneWithoutMovementsNestedInput
+    bordereau?: BankRemittanceUpdateOneWithoutMovementsNestedInput
   }
 
   export type TreasuryMovementUncheckedUpdateInput = {
@@ -75483,7 +80338,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
     session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
-    bordereau_id?: NullableStringFieldUpdateOperationsInput | string | null
     type_mouvement?: EnumTreasuryMovementTypeFieldUpdateOperationsInput | $Enums.TreasuryMovementType
     sens?: EnumTreasuryMovementDirectionFieldUpdateOperationsInput | $Enums.TreasuryMovementDirection
     montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -75536,9 +80390,12 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -75553,6 +80410,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxCreateNestedOneWithoutReglementInput
     allocations?: PaymentAllocationCreateNestedManyWithoutReglementInput
     movements?: TreasuryMovementCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentUncheckedCreateInput = {
@@ -75578,10 +80438,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet_id?: string | null
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -75593,6 +80456,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUncheckedCreateNestedOneWithoutReglementInput
     allocations?: PaymentAllocationUncheckedCreateNestedManyWithoutReglementInput
     movements?: TreasuryMovementUncheckedCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineUncheckedCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentUpdateInput = {
@@ -75616,9 +80482,12 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -75633,6 +80502,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUpdateOneWithoutReglementNestedInput
     allocations?: PaymentAllocationUpdateManyWithoutReglementNestedInput
     movements?: TreasuryMovementUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentUncheckedUpdateInput = {
@@ -75658,10 +80530,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -75673,6 +80548,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUncheckedUpdateOneWithoutReglementNestedInput
     allocations?: PaymentAllocationUncheckedUpdateManyWithoutReglementNestedInput
     movements?: TreasuryMovementUncheckedUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUncheckedUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentCreateManyInput = {
@@ -75698,10 +80576,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet_id?: string | null
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -75733,9 +80614,12 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -75769,10 +80653,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -75793,6 +80680,9 @@ export namespace Prisma {
     numero_certificat_rs?: string | null
     date_certificat_rs?: Date | string | null
     statut_certificat?: $Enums.WithholdingCertStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
     created_at?: Date | string
     created_by: string
     updated_at?: Date | string
@@ -75812,6 +80702,9 @@ export namespace Prisma {
     numero_certificat_rs?: string | null
     date_certificat_rs?: Date | string | null
     statut_certificat?: $Enums.WithholdingCertStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
     created_at?: Date | string
     created_by: string
     updated_at?: Date | string
@@ -75829,6 +80722,9 @@ export namespace Prisma {
     numero_certificat_rs?: NullableStringFieldUpdateOperationsInput | string | null
     date_certificat_rs?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     statut_certificat?: EnumWithholdingCertStatusFieldUpdateOperationsInput | $Enums.WithholdingCertStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -75848,6 +80744,9 @@ export namespace Prisma {
     numero_certificat_rs?: NullableStringFieldUpdateOperationsInput | string | null
     date_certificat_rs?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     statut_certificat?: EnumWithholdingCertStatusFieldUpdateOperationsInput | $Enums.WithholdingCertStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -75866,6 +80765,9 @@ export namespace Prisma {
     numero_certificat_rs?: string | null
     date_certificat_rs?: Date | string | null
     statut_certificat?: $Enums.WithholdingCertStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
     created_at?: Date | string
     created_by: string
     updated_at?: Date | string
@@ -75883,6 +80785,9 @@ export namespace Prisma {
     numero_certificat_rs?: NullableStringFieldUpdateOperationsInput | string | null
     date_certificat_rs?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     statut_certificat?: EnumWithholdingCertStatusFieldUpdateOperationsInput | $Enums.WithholdingCertStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -75901,6 +80806,9 @@ export namespace Prisma {
     numero_certificat_rs?: NullableStringFieldUpdateOperationsInput | string | null
     date_certificat_rs?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     statut_certificat?: EnumWithholdingCertStatusFieldUpdateOperationsInput | $Enums.WithholdingCertStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -76009,6 +80917,373 @@ export namespace Prisma {
     echeance_id?: NullableStringFieldUpdateOperationsInput | string | null
     montant_impute_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_lettrage?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BankRemittanceCreateInput = {
+    id?: string
+    tenant_id: string
+    numero_bordereau: string
+    exercice_comptable: number
+    type_bordereau: $Enums.RemittanceType
+    date_remise: Date | string
+    statut?: $Enums.RemittanceStatus
+    nb_pieces?: number
+    montant_total_tnd?: Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    notes?: string | null
+    submitted_at?: Date | string | null
+    submitted_by?: string | null
+    closed_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    compte_banque: TreasuryAccountCreateNestedOneWithoutRemittancesInput
+    lignes?: BankRemittanceLineCreateNestedManyWithoutBordereauInput
+    movements?: TreasuryMovementCreateNestedManyWithoutBordereauInput
+  }
+
+  export type BankRemittanceUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    numero_bordereau: string
+    exercice_comptable: number
+    compte_banque_id: string
+    type_bordereau: $Enums.RemittanceType
+    date_remise: Date | string
+    statut?: $Enums.RemittanceStatus
+    nb_pieces?: number
+    montant_total_tnd?: Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    notes?: string | null
+    submitted_at?: Date | string | null
+    submitted_by?: string | null
+    closed_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: BankRemittanceLineUncheckedCreateNestedManyWithoutBordereauInput
+    movements?: TreasuryMovementUncheckedCreateNestedManyWithoutBordereauInput
+  }
+
+  export type BankRemittanceUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bordereau?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    type_bordereau?: EnumRemittanceTypeFieldUpdateOperationsInput | $Enums.RemittanceType
+    date_remise?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumRemittanceStatusFieldUpdateOperationsInput | $Enums.RemittanceStatus
+    nb_pieces?: IntFieldUpdateOperationsInput | number
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    submitted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submitted_by?: NullableStringFieldUpdateOperationsInput | string | null
+    closed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    compte_banque?: TreasuryAccountUpdateOneRequiredWithoutRemittancesNestedInput
+    lignes?: BankRemittanceLineUpdateManyWithoutBordereauNestedInput
+    movements?: TreasuryMovementUpdateManyWithoutBordereauNestedInput
+  }
+
+  export type BankRemittanceUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bordereau?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    compte_banque_id?: StringFieldUpdateOperationsInput | string
+    type_bordereau?: EnumRemittanceTypeFieldUpdateOperationsInput | $Enums.RemittanceType
+    date_remise?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumRemittanceStatusFieldUpdateOperationsInput | $Enums.RemittanceStatus
+    nb_pieces?: IntFieldUpdateOperationsInput | number
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    submitted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submitted_by?: NullableStringFieldUpdateOperationsInput | string | null
+    closed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: BankRemittanceLineUncheckedUpdateManyWithoutBordereauNestedInput
+    movements?: TreasuryMovementUncheckedUpdateManyWithoutBordereauNestedInput
+  }
+
+  export type BankRemittanceCreateManyInput = {
+    id?: string
+    tenant_id: string
+    numero_bordereau: string
+    exercice_comptable: number
+    compte_banque_id: string
+    type_bordereau: $Enums.RemittanceType
+    date_remise: Date | string
+    statut?: $Enums.RemittanceStatus
+    nb_pieces?: number
+    montant_total_tnd?: Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    notes?: string | null
+    submitted_at?: Date | string | null
+    submitted_by?: string | null
+    closed_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type BankRemittanceUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bordereau?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    type_bordereau?: EnumRemittanceTypeFieldUpdateOperationsInput | $Enums.RemittanceType
+    date_remise?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumRemittanceStatusFieldUpdateOperationsInput | $Enums.RemittanceStatus
+    nb_pieces?: IntFieldUpdateOperationsInput | number
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    submitted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submitted_by?: NullableStringFieldUpdateOperationsInput | string | null
+    closed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type BankRemittanceUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bordereau?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    compte_banque_id?: StringFieldUpdateOperationsInput | string
+    type_bordereau?: EnumRemittanceTypeFieldUpdateOperationsInput | $Enums.RemittanceType
+    date_remise?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumRemittanceStatusFieldUpdateOperationsInput | $Enums.RemittanceStatus
+    nb_pieces?: IntFieldUpdateOperationsInput | number
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    submitted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submitted_by?: NullableStringFieldUpdateOperationsInput | string | null
+    closed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type BankRemittanceLineCreateInput = {
+    id?: string
+    tenant_id: string
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    est_representation?: boolean
+    statut_ligne?: $Enums.RemittanceLineStatus
+    date_sort?: Date | string | null
+    frais_bancaires_tnd?: Decimal | DecimalJsLike | number | string
+    created_at?: Date | string
+    bordereau: BankRemittanceCreateNestedOneWithoutLignesInput
+    reglement: CustomerPaymentCreateNestedOneWithoutRemittance_linesInput
+  }
+
+  export type BankRemittanceLineUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    bordereau_id: string
+    reglement_id: string
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    est_representation?: boolean
+    statut_ligne?: $Enums.RemittanceLineStatus
+    date_sort?: Date | string | null
+    frais_bancaires_tnd?: Decimal | DecimalJsLike | number | string
+    created_at?: Date | string
+  }
+
+  export type BankRemittanceLineUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFieldUpdateOperationsInput | boolean
+    statut_ligne?: EnumRemittanceLineStatusFieldUpdateOperationsInput | $Enums.RemittanceLineStatus
+    date_sort?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_bancaires_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    bordereau?: BankRemittanceUpdateOneRequiredWithoutLignesNestedInput
+    reglement?: CustomerPaymentUpdateOneRequiredWithoutRemittance_linesNestedInput
+  }
+
+  export type BankRemittanceLineUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    bordereau_id?: StringFieldUpdateOperationsInput | string
+    reglement_id?: StringFieldUpdateOperationsInput | string
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFieldUpdateOperationsInput | boolean
+    statut_ligne?: EnumRemittanceLineStatusFieldUpdateOperationsInput | $Enums.RemittanceLineStatus
+    date_sort?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_bancaires_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BankRemittanceLineCreateManyInput = {
+    id?: string
+    tenant_id: string
+    bordereau_id: string
+    reglement_id: string
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    est_representation?: boolean
+    statut_ligne?: $Enums.RemittanceLineStatus
+    date_sort?: Date | string | null
+    frais_bancaires_tnd?: Decimal | DecimalJsLike | number | string
+    created_at?: Date | string
+  }
+
+  export type BankRemittanceLineUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFieldUpdateOperationsInput | boolean
+    statut_ligne?: EnumRemittanceLineStatusFieldUpdateOperationsInput | $Enums.RemittanceLineStatus
+    date_sort?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_bancaires_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BankRemittanceLineUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    bordereau_id?: StringFieldUpdateOperationsInput | string
+    reglement_id?: StringFieldUpdateOperationsInput | string
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFieldUpdateOperationsInput | boolean
+    statut_ligne?: EnumRemittanceLineStatusFieldUpdateOperationsInput | $Enums.RemittanceLineStatus
+    date_sort?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_bancaires_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentRegularizationCreateInput = {
+    id?: string
+    tenant_id: string
+    montant_impute_tnd: Decimal | DecimalJsLike | number | string
+    date_imputation?: Date | string
+    statut?: $Enums.AllocationStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    reglement_regularisation: CustomerPaymentCreateNestedOneWithoutRegularizations_outInput
+    reglement_impaye: CustomerPaymentCreateNestedOneWithoutRegularizations_inInput
+  }
+
+  export type PaymentRegularizationUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    reglement_regularisation_id: string
+    reglement_impaye_id: string
+    montant_impute_tnd: Decimal | DecimalJsLike | number | string
+    date_imputation?: Date | string
+    statut?: $Enums.AllocationStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type PaymentRegularizationUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    montant_impute_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    reglement_regularisation?: CustomerPaymentUpdateOneRequiredWithoutRegularizations_outNestedInput
+    reglement_impaye?: CustomerPaymentUpdateOneRequiredWithoutRegularizations_inNestedInput
+  }
+
+  export type PaymentRegularizationUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reglement_regularisation_id?: StringFieldUpdateOperationsInput | string
+    reglement_impaye_id?: StringFieldUpdateOperationsInput | string
+    montant_impute_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PaymentRegularizationCreateManyInput = {
+    id?: string
+    tenant_id: string
+    reglement_regularisation_id: string
+    reglement_impaye_id: string
+    montant_impute_tnd: Decimal | DecimalJsLike | number | string
+    date_imputation?: Date | string
+    statut?: $Enums.AllocationStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type PaymentRegularizationUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    montant_impute_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PaymentRegularizationUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reglement_regularisation_id?: StringFieldUpdateOperationsInput | string
+    reglement_impaye_id?: StringFieldUpdateOperationsInput | string
+    montant_impute_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFieldUpdateOperationsInput | Date | string
     statut?: EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
     cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
@@ -80429,7 +85704,17 @@ export namespace Prisma {
     none?: TreasuryMovementWhereInput
   }
 
+  export type BankRemittanceListRelationFilter = {
+    every?: BankRemittanceWhereInput
+    some?: BankRemittanceWhereInput
+    none?: BankRemittanceWhereInput
+  }
+
   export type TreasuryMovementOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type BankRemittanceOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -80550,6 +85835,11 @@ export namespace Prisma {
     isNot?: CustomerPaymentWhereInput | null
   }
 
+  export type BankRemittanceNullableScalarRelationFilter = {
+    is?: BankRemittanceWhereInput | null
+    isNot?: BankRemittanceWhereInput | null
+  }
+
   export type TreasuryMovementCountOrderByAggregateInput = {
     id?: SortOrder
     tenant_id?: SortOrder
@@ -80646,6 +85936,13 @@ export namespace Prisma {
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
   }
 
+  export type EnumUnpaidHandlingPolicyNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.UnpaidHandlingPolicy | EnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.UnpaidHandlingPolicy[] | ListEnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.UnpaidHandlingPolicy[] | ListEnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumUnpaidHandlingPolicyNullableFilter<$PrismaModel> | $Enums.UnpaidHandlingPolicy | null
+  }
+
   export type TreasuryAccountNullableScalarRelationFilter = {
     is?: TreasuryAccountWhereInput | null
     isNot?: TreasuryAccountWhereInput | null
@@ -80654,6 +85951,26 @@ export namespace Prisma {
   export type WithholdingTaxNullableScalarRelationFilter = {
     is?: WithholdingTaxWhereInput | null
     isNot?: WithholdingTaxWhereInput | null
+  }
+
+  export type BankRemittanceLineListRelationFilter = {
+    every?: BankRemittanceLineWhereInput
+    some?: BankRemittanceLineWhereInput
+    none?: BankRemittanceLineWhereInput
+  }
+
+  export type PaymentRegularizationListRelationFilter = {
+    every?: PaymentRegularizationWhereInput
+    some?: PaymentRegularizationWhereInput
+    none?: PaymentRegularizationWhereInput
+  }
+
+  export type BankRemittanceLineOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type PaymentRegularizationOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type CustomerPaymentTenant_idNumero_reglementCompoundUniqueInput = {
@@ -80684,10 +86001,13 @@ export namespace Prisma {
     alerte_plafond_especes?: SortOrder
     encours_libere_tnd?: SortOrder
     date_encaissement?: SortOrder
+    politique_impaye_appliquee?: SortOrder
+    reliquat_impaye_tnd?: SortOrder
     motif_rejet_id?: SortOrder
     motif_rejet?: SortOrder
     date_rejet?: SortOrder
     frais_rejet_tnd?: SortOrder
+    nb_rejets?: SortOrder
     notes?: SortOrder
     montant_lettres_fr?: SortOrder
     montant_lettres_ar?: SortOrder
@@ -80706,7 +86026,9 @@ export namespace Prisma {
     montant_lettre_tnd?: SortOrder
     solde_non_lettre_tnd?: SortOrder
     encours_libere_tnd?: SortOrder
+    reliquat_impaye_tnd?: SortOrder
     frais_rejet_tnd?: SortOrder
+    nb_rejets?: SortOrder
     version_lock?: SortOrder
   }
 
@@ -80733,10 +86055,13 @@ export namespace Prisma {
     alerte_plafond_especes?: SortOrder
     encours_libere_tnd?: SortOrder
     date_encaissement?: SortOrder
+    politique_impaye_appliquee?: SortOrder
+    reliquat_impaye_tnd?: SortOrder
     motif_rejet_id?: SortOrder
     motif_rejet?: SortOrder
     date_rejet?: SortOrder
     frais_rejet_tnd?: SortOrder
+    nb_rejets?: SortOrder
     notes?: SortOrder
     montant_lettres_fr?: SortOrder
     montant_lettres_ar?: SortOrder
@@ -80770,10 +86095,13 @@ export namespace Prisma {
     alerte_plafond_especes?: SortOrder
     encours_libere_tnd?: SortOrder
     date_encaissement?: SortOrder
+    politique_impaye_appliquee?: SortOrder
+    reliquat_impaye_tnd?: SortOrder
     motif_rejet_id?: SortOrder
     motif_rejet?: SortOrder
     date_rejet?: SortOrder
     frais_rejet_tnd?: SortOrder
+    nb_rejets?: SortOrder
     notes?: SortOrder
     montant_lettres_fr?: SortOrder
     montant_lettres_ar?: SortOrder
@@ -80792,7 +86120,9 @@ export namespace Prisma {
     montant_lettre_tnd?: SortOrder
     solde_non_lettre_tnd?: SortOrder
     encours_libere_tnd?: SortOrder
+    reliquat_impaye_tnd?: SortOrder
     frais_rejet_tnd?: SortOrder
+    nb_rejets?: SortOrder
     version_lock?: SortOrder
   }
 
@@ -80804,6 +86134,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentStatusFilter<$PrismaModel>
     _max?: NestedEnumPaymentStatusFilter<$PrismaModel>
+  }
+
+  export type EnumUnpaidHandlingPolicyNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UnpaidHandlingPolicy | EnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.UnpaidHandlingPolicy[] | ListEnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.UnpaidHandlingPolicy[] | ListEnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumUnpaidHandlingPolicyNullableWithAggregatesFilter<$PrismaModel> | $Enums.UnpaidHandlingPolicy | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumUnpaidHandlingPolicyNullableFilter<$PrismaModel>
+    _max?: NestedEnumUnpaidHandlingPolicyNullableFilter<$PrismaModel>
   }
 
   export type EnumWithholdingTaxBaseFilter<$PrismaModel = never> = {
@@ -80836,6 +86176,9 @@ export namespace Prisma {
     numero_certificat_rs?: SortOrder
     date_certificat_rs?: SortOrder
     statut_certificat?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     updated_at?: SortOrder
@@ -80861,6 +86204,9 @@ export namespace Prisma {
     numero_certificat_rs?: SortOrder
     date_certificat_rs?: SortOrder
     statut_certificat?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     updated_at?: SortOrder
@@ -80879,6 +86225,9 @@ export namespace Prisma {
     numero_certificat_rs?: SortOrder
     date_certificat_rs?: SortOrder
     statut_certificat?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     updated_at?: SortOrder
@@ -80989,6 +86338,261 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAllocationStatusFilter<$PrismaModel>
     _max?: NestedEnumAllocationStatusFilter<$PrismaModel>
+  }
+
+  export type EnumRemittanceTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceType | EnumRemittanceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceType[] | ListEnumRemittanceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceType[] | ListEnumRemittanceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceTypeFilter<$PrismaModel> | $Enums.RemittanceType
+  }
+
+  export type EnumRemittanceStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceStatus | EnumRemittanceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceStatus[] | ListEnumRemittanceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceStatus[] | ListEnumRemittanceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceStatusFilter<$PrismaModel> | $Enums.RemittanceStatus
+  }
+
+  export type BankRemittanceTenant_idNumero_bordereauCompoundUniqueInput = {
+    tenant_id: string
+    numero_bordereau: string
+  }
+
+  export type BankRemittanceCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_bordereau?: SortOrder
+    exercice_comptable?: SortOrder
+    compte_banque_id?: SortOrder
+    type_bordereau?: SortOrder
+    date_remise?: SortOrder
+    statut?: SortOrder
+    nb_pieces?: SortOrder
+    montant_total_tnd?: SortOrder
+    montant_lettres_fr?: SortOrder
+    montant_lettres_ar?: SortOrder
+    notes?: SortOrder
+    submitted_at?: SortOrder
+    submitted_by?: SortOrder
+    closed_at?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type BankRemittanceAvgOrderByAggregateInput = {
+    exercice_comptable?: SortOrder
+    nb_pieces?: SortOrder
+    montant_total_tnd?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type BankRemittanceMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_bordereau?: SortOrder
+    exercice_comptable?: SortOrder
+    compte_banque_id?: SortOrder
+    type_bordereau?: SortOrder
+    date_remise?: SortOrder
+    statut?: SortOrder
+    nb_pieces?: SortOrder
+    montant_total_tnd?: SortOrder
+    montant_lettres_fr?: SortOrder
+    montant_lettres_ar?: SortOrder
+    notes?: SortOrder
+    submitted_at?: SortOrder
+    submitted_by?: SortOrder
+    closed_at?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type BankRemittanceMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_bordereau?: SortOrder
+    exercice_comptable?: SortOrder
+    compte_banque_id?: SortOrder
+    type_bordereau?: SortOrder
+    date_remise?: SortOrder
+    statut?: SortOrder
+    nb_pieces?: SortOrder
+    montant_total_tnd?: SortOrder
+    montant_lettres_fr?: SortOrder
+    montant_lettres_ar?: SortOrder
+    notes?: SortOrder
+    submitted_at?: SortOrder
+    submitted_by?: SortOrder
+    closed_at?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type BankRemittanceSumOrderByAggregateInput = {
+    exercice_comptable?: SortOrder
+    nb_pieces?: SortOrder
+    montant_total_tnd?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type EnumRemittanceTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceType | EnumRemittanceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceType[] | ListEnumRemittanceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceType[] | ListEnumRemittanceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceTypeWithAggregatesFilter<$PrismaModel> | $Enums.RemittanceType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRemittanceTypeFilter<$PrismaModel>
+    _max?: NestedEnumRemittanceTypeFilter<$PrismaModel>
+  }
+
+  export type EnumRemittanceStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceStatus | EnumRemittanceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceStatus[] | ListEnumRemittanceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceStatus[] | ListEnumRemittanceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceStatusWithAggregatesFilter<$PrismaModel> | $Enums.RemittanceStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRemittanceStatusFilter<$PrismaModel>
+    _max?: NestedEnumRemittanceStatusFilter<$PrismaModel>
+  }
+
+  export type EnumRemittanceLineStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceLineStatus | EnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceLineStatus[] | ListEnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceLineStatus[] | ListEnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceLineStatusFilter<$PrismaModel> | $Enums.RemittanceLineStatus
+  }
+
+  export type BankRemittanceScalarRelationFilter = {
+    is?: BankRemittanceWhereInput
+    isNot?: BankRemittanceWhereInput
+  }
+
+  export type BankRemittanceLineTenant_idBordereau_idReglement_idCompoundUniqueInput = {
+    tenant_id: string
+    bordereau_id: string
+    reglement_id: string
+  }
+
+  export type BankRemittanceLineCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    bordereau_id?: SortOrder
+    reglement_id?: SortOrder
+    montant_tnd?: SortOrder
+    est_representation?: SortOrder
+    statut_ligne?: SortOrder
+    date_sort?: SortOrder
+    frais_bancaires_tnd?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type BankRemittanceLineAvgOrderByAggregateInput = {
+    montant_tnd?: SortOrder
+    frais_bancaires_tnd?: SortOrder
+  }
+
+  export type BankRemittanceLineMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    bordereau_id?: SortOrder
+    reglement_id?: SortOrder
+    montant_tnd?: SortOrder
+    est_representation?: SortOrder
+    statut_ligne?: SortOrder
+    date_sort?: SortOrder
+    frais_bancaires_tnd?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type BankRemittanceLineMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    bordereau_id?: SortOrder
+    reglement_id?: SortOrder
+    montant_tnd?: SortOrder
+    est_representation?: SortOrder
+    statut_ligne?: SortOrder
+    date_sort?: SortOrder
+    frais_bancaires_tnd?: SortOrder
+    created_at?: SortOrder
+  }
+
+  export type BankRemittanceLineSumOrderByAggregateInput = {
+    montant_tnd?: SortOrder
+    frais_bancaires_tnd?: SortOrder
+  }
+
+  export type EnumRemittanceLineStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceLineStatus | EnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceLineStatus[] | ListEnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceLineStatus[] | ListEnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceLineStatusWithAggregatesFilter<$PrismaModel> | $Enums.RemittanceLineStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRemittanceLineStatusFilter<$PrismaModel>
+    _max?: NestedEnumRemittanceLineStatusFilter<$PrismaModel>
+  }
+
+  export type PaymentRegularizationCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    reglement_regularisation_id?: SortOrder
+    reglement_impaye_id?: SortOrder
+    montant_impute_tnd?: SortOrder
+    date_imputation?: SortOrder
+    statut?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+  }
+
+  export type PaymentRegularizationAvgOrderByAggregateInput = {
+    montant_impute_tnd?: SortOrder
+  }
+
+  export type PaymentRegularizationMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    reglement_regularisation_id?: SortOrder
+    reglement_impaye_id?: SortOrder
+    montant_impute_tnd?: SortOrder
+    date_imputation?: SortOrder
+    statut?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+  }
+
+  export type PaymentRegularizationMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    reglement_regularisation_id?: SortOrder
+    reglement_impaye_id?: SortOrder
+    montant_impute_tnd?: SortOrder
+    date_imputation?: SortOrder
+    statut?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+  }
+
+  export type PaymentRegularizationSumOrderByAggregateInput = {
+    montant_impute_tnd?: SortOrder
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -86267,6 +91871,13 @@ export namespace Prisma {
     connect?: CustomerPaymentWhereUniqueInput | CustomerPaymentWhereUniqueInput[]
   }
 
+  export type BankRemittanceCreateNestedManyWithoutCompte_banqueInput = {
+    create?: XOR<BankRemittanceCreateWithoutCompte_banqueInput, BankRemittanceUncheckedCreateWithoutCompte_banqueInput> | BankRemittanceCreateWithoutCompte_banqueInput[] | BankRemittanceUncheckedCreateWithoutCompte_banqueInput[]
+    connectOrCreate?: BankRemittanceCreateOrConnectWithoutCompte_banqueInput | BankRemittanceCreateOrConnectWithoutCompte_banqueInput[]
+    createMany?: BankRemittanceCreateManyCompte_banqueInputEnvelope
+    connect?: BankRemittanceWhereUniqueInput | BankRemittanceWhereUniqueInput[]
+  }
+
   export type TreasuryMovementUncheckedCreateNestedManyWithoutCompteInput = {
     create?: XOR<TreasuryMovementCreateWithoutCompteInput, TreasuryMovementUncheckedCreateWithoutCompteInput> | TreasuryMovementCreateWithoutCompteInput[] | TreasuryMovementUncheckedCreateWithoutCompteInput[]
     connectOrCreate?: TreasuryMovementCreateOrConnectWithoutCompteInput | TreasuryMovementCreateOrConnectWithoutCompteInput[]
@@ -86279,6 +91890,13 @@ export namespace Prisma {
     connectOrCreate?: CustomerPaymentCreateOrConnectWithoutCompteInput | CustomerPaymentCreateOrConnectWithoutCompteInput[]
     createMany?: CustomerPaymentCreateManyCompteInputEnvelope
     connect?: CustomerPaymentWhereUniqueInput | CustomerPaymentWhereUniqueInput[]
+  }
+
+  export type BankRemittanceUncheckedCreateNestedManyWithoutCompte_banqueInput = {
+    create?: XOR<BankRemittanceCreateWithoutCompte_banqueInput, BankRemittanceUncheckedCreateWithoutCompte_banqueInput> | BankRemittanceCreateWithoutCompte_banqueInput[] | BankRemittanceUncheckedCreateWithoutCompte_banqueInput[]
+    connectOrCreate?: BankRemittanceCreateOrConnectWithoutCompte_banqueInput | BankRemittanceCreateOrConnectWithoutCompte_banqueInput[]
+    createMany?: BankRemittanceCreateManyCompte_banqueInputEnvelope
+    connect?: BankRemittanceWhereUniqueInput | BankRemittanceWhereUniqueInput[]
   }
 
   export type EnumTreasuryAccountTypeFieldUpdateOperationsInput = {
@@ -86313,6 +91931,20 @@ export namespace Prisma {
     deleteMany?: CustomerPaymentScalarWhereInput | CustomerPaymentScalarWhereInput[]
   }
 
+  export type BankRemittanceUpdateManyWithoutCompte_banqueNestedInput = {
+    create?: XOR<BankRemittanceCreateWithoutCompte_banqueInput, BankRemittanceUncheckedCreateWithoutCompte_banqueInput> | BankRemittanceCreateWithoutCompte_banqueInput[] | BankRemittanceUncheckedCreateWithoutCompte_banqueInput[]
+    connectOrCreate?: BankRemittanceCreateOrConnectWithoutCompte_banqueInput | BankRemittanceCreateOrConnectWithoutCompte_banqueInput[]
+    upsert?: BankRemittanceUpsertWithWhereUniqueWithoutCompte_banqueInput | BankRemittanceUpsertWithWhereUniqueWithoutCompte_banqueInput[]
+    createMany?: BankRemittanceCreateManyCompte_banqueInputEnvelope
+    set?: BankRemittanceWhereUniqueInput | BankRemittanceWhereUniqueInput[]
+    disconnect?: BankRemittanceWhereUniqueInput | BankRemittanceWhereUniqueInput[]
+    delete?: BankRemittanceWhereUniqueInput | BankRemittanceWhereUniqueInput[]
+    connect?: BankRemittanceWhereUniqueInput | BankRemittanceWhereUniqueInput[]
+    update?: BankRemittanceUpdateWithWhereUniqueWithoutCompte_banqueInput | BankRemittanceUpdateWithWhereUniqueWithoutCompte_banqueInput[]
+    updateMany?: BankRemittanceUpdateManyWithWhereWithoutCompte_banqueInput | BankRemittanceUpdateManyWithWhereWithoutCompte_banqueInput[]
+    deleteMany?: BankRemittanceScalarWhereInput | BankRemittanceScalarWhereInput[]
+  }
+
   export type TreasuryMovementUncheckedUpdateManyWithoutCompteNestedInput = {
     create?: XOR<TreasuryMovementCreateWithoutCompteInput, TreasuryMovementUncheckedCreateWithoutCompteInput> | TreasuryMovementCreateWithoutCompteInput[] | TreasuryMovementUncheckedCreateWithoutCompteInput[]
     connectOrCreate?: TreasuryMovementCreateOrConnectWithoutCompteInput | TreasuryMovementCreateOrConnectWithoutCompteInput[]
@@ -86341,6 +91973,20 @@ export namespace Prisma {
     deleteMany?: CustomerPaymentScalarWhereInput | CustomerPaymentScalarWhereInput[]
   }
 
+  export type BankRemittanceUncheckedUpdateManyWithoutCompte_banqueNestedInput = {
+    create?: XOR<BankRemittanceCreateWithoutCompte_banqueInput, BankRemittanceUncheckedCreateWithoutCompte_banqueInput> | BankRemittanceCreateWithoutCompte_banqueInput[] | BankRemittanceUncheckedCreateWithoutCompte_banqueInput[]
+    connectOrCreate?: BankRemittanceCreateOrConnectWithoutCompte_banqueInput | BankRemittanceCreateOrConnectWithoutCompte_banqueInput[]
+    upsert?: BankRemittanceUpsertWithWhereUniqueWithoutCompte_banqueInput | BankRemittanceUpsertWithWhereUniqueWithoutCompte_banqueInput[]
+    createMany?: BankRemittanceCreateManyCompte_banqueInputEnvelope
+    set?: BankRemittanceWhereUniqueInput | BankRemittanceWhereUniqueInput[]
+    disconnect?: BankRemittanceWhereUniqueInput | BankRemittanceWhereUniqueInput[]
+    delete?: BankRemittanceWhereUniqueInput | BankRemittanceWhereUniqueInput[]
+    connect?: BankRemittanceWhereUniqueInput | BankRemittanceWhereUniqueInput[]
+    update?: BankRemittanceUpdateWithWhereUniqueWithoutCompte_banqueInput | BankRemittanceUpdateWithWhereUniqueWithoutCompte_banqueInput[]
+    updateMany?: BankRemittanceUpdateManyWithWhereWithoutCompte_banqueInput | BankRemittanceUpdateManyWithWhereWithoutCompte_banqueInput[]
+    deleteMany?: BankRemittanceScalarWhereInput | BankRemittanceScalarWhereInput[]
+  }
+
   export type TreasuryAccountCreateNestedOneWithoutMovementsInput = {
     create?: XOR<TreasuryAccountCreateWithoutMovementsInput, TreasuryAccountUncheckedCreateWithoutMovementsInput>
     connectOrCreate?: TreasuryAccountCreateOrConnectWithoutMovementsInput
@@ -86351,6 +91997,12 @@ export namespace Prisma {
     create?: XOR<CustomerPaymentCreateWithoutMovementsInput, CustomerPaymentUncheckedCreateWithoutMovementsInput>
     connectOrCreate?: CustomerPaymentCreateOrConnectWithoutMovementsInput
     connect?: CustomerPaymentWhereUniqueInput
+  }
+
+  export type BankRemittanceCreateNestedOneWithoutMovementsInput = {
+    create?: XOR<BankRemittanceCreateWithoutMovementsInput, BankRemittanceUncheckedCreateWithoutMovementsInput>
+    connectOrCreate?: BankRemittanceCreateOrConnectWithoutMovementsInput
+    connect?: BankRemittanceWhereUniqueInput
   }
 
   export type EnumTreasuryMovementTypeFieldUpdateOperationsInput = {
@@ -86377,6 +92029,16 @@ export namespace Prisma {
     delete?: CustomerPaymentWhereInput | boolean
     connect?: CustomerPaymentWhereUniqueInput
     update?: XOR<XOR<CustomerPaymentUpdateToOneWithWhereWithoutMovementsInput, CustomerPaymentUpdateWithoutMovementsInput>, CustomerPaymentUncheckedUpdateWithoutMovementsInput>
+  }
+
+  export type BankRemittanceUpdateOneWithoutMovementsNestedInput = {
+    create?: XOR<BankRemittanceCreateWithoutMovementsInput, BankRemittanceUncheckedCreateWithoutMovementsInput>
+    connectOrCreate?: BankRemittanceCreateOrConnectWithoutMovementsInput
+    upsert?: BankRemittanceUpsertWithoutMovementsInput
+    disconnect?: BankRemittanceWhereInput | boolean
+    delete?: BankRemittanceWhereInput | boolean
+    connect?: BankRemittanceWhereUniqueInput
+    update?: XOR<XOR<BankRemittanceUpdateToOneWithWhereWithoutMovementsInput, BankRemittanceUpdateWithoutMovementsInput>, BankRemittanceUncheckedUpdateWithoutMovementsInput>
   }
 
   export type CustomerCreateNestedOneWithoutPaymentsInput = {
@@ -86417,6 +92079,27 @@ export namespace Prisma {
     connect?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
   }
 
+  export type BankRemittanceLineCreateNestedManyWithoutReglementInput = {
+    create?: XOR<BankRemittanceLineCreateWithoutReglementInput, BankRemittanceLineUncheckedCreateWithoutReglementInput> | BankRemittanceLineCreateWithoutReglementInput[] | BankRemittanceLineUncheckedCreateWithoutReglementInput[]
+    connectOrCreate?: BankRemittanceLineCreateOrConnectWithoutReglementInput | BankRemittanceLineCreateOrConnectWithoutReglementInput[]
+    createMany?: BankRemittanceLineCreateManyReglementInputEnvelope
+    connect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+  }
+
+  export type PaymentRegularizationCreateNestedManyWithoutReglement_regularisationInput = {
+    create?: XOR<PaymentRegularizationCreateWithoutReglement_regularisationInput, PaymentRegularizationUncheckedCreateWithoutReglement_regularisationInput> | PaymentRegularizationCreateWithoutReglement_regularisationInput[] | PaymentRegularizationUncheckedCreateWithoutReglement_regularisationInput[]
+    connectOrCreate?: PaymentRegularizationCreateOrConnectWithoutReglement_regularisationInput | PaymentRegularizationCreateOrConnectWithoutReglement_regularisationInput[]
+    createMany?: PaymentRegularizationCreateManyReglement_regularisationInputEnvelope
+    connect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+  }
+
+  export type PaymentRegularizationCreateNestedManyWithoutReglement_impayeInput = {
+    create?: XOR<PaymentRegularizationCreateWithoutReglement_impayeInput, PaymentRegularizationUncheckedCreateWithoutReglement_impayeInput> | PaymentRegularizationCreateWithoutReglement_impayeInput[] | PaymentRegularizationUncheckedCreateWithoutReglement_impayeInput[]
+    connectOrCreate?: PaymentRegularizationCreateOrConnectWithoutReglement_impayeInput | PaymentRegularizationCreateOrConnectWithoutReglement_impayeInput[]
+    createMany?: PaymentRegularizationCreateManyReglement_impayeInputEnvelope
+    connect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+  }
+
   export type WithholdingTaxUncheckedCreateNestedOneWithoutReglementInput = {
     create?: XOR<WithholdingTaxCreateWithoutReglementInput, WithholdingTaxUncheckedCreateWithoutReglementInput>
     connectOrCreate?: WithholdingTaxCreateOrConnectWithoutReglementInput
@@ -86437,8 +92120,33 @@ export namespace Prisma {
     connect?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
   }
 
+  export type BankRemittanceLineUncheckedCreateNestedManyWithoutReglementInput = {
+    create?: XOR<BankRemittanceLineCreateWithoutReglementInput, BankRemittanceLineUncheckedCreateWithoutReglementInput> | BankRemittanceLineCreateWithoutReglementInput[] | BankRemittanceLineUncheckedCreateWithoutReglementInput[]
+    connectOrCreate?: BankRemittanceLineCreateOrConnectWithoutReglementInput | BankRemittanceLineCreateOrConnectWithoutReglementInput[]
+    createMany?: BankRemittanceLineCreateManyReglementInputEnvelope
+    connect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+  }
+
+  export type PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_regularisationInput = {
+    create?: XOR<PaymentRegularizationCreateWithoutReglement_regularisationInput, PaymentRegularizationUncheckedCreateWithoutReglement_regularisationInput> | PaymentRegularizationCreateWithoutReglement_regularisationInput[] | PaymentRegularizationUncheckedCreateWithoutReglement_regularisationInput[]
+    connectOrCreate?: PaymentRegularizationCreateOrConnectWithoutReglement_regularisationInput | PaymentRegularizationCreateOrConnectWithoutReglement_regularisationInput[]
+    createMany?: PaymentRegularizationCreateManyReglement_regularisationInputEnvelope
+    connect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+  }
+
+  export type PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_impayeInput = {
+    create?: XOR<PaymentRegularizationCreateWithoutReglement_impayeInput, PaymentRegularizationUncheckedCreateWithoutReglement_impayeInput> | PaymentRegularizationCreateWithoutReglement_impayeInput[] | PaymentRegularizationUncheckedCreateWithoutReglement_impayeInput[]
+    connectOrCreate?: PaymentRegularizationCreateOrConnectWithoutReglement_impayeInput | PaymentRegularizationCreateOrConnectWithoutReglement_impayeInput[]
+    createMany?: PaymentRegularizationCreateManyReglement_impayeInputEnvelope
+    connect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+  }
+
   export type EnumPaymentStatusFieldUpdateOperationsInput = {
     set?: $Enums.PaymentStatus
+  }
+
+  export type NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput = {
+    set?: $Enums.UnpaidHandlingPolicy | null
   }
 
   export type CustomerUpdateOneRequiredWithoutPaymentsNestedInput = {
@@ -86507,6 +92215,48 @@ export namespace Prisma {
     deleteMany?: TreasuryMovementScalarWhereInput | TreasuryMovementScalarWhereInput[]
   }
 
+  export type BankRemittanceLineUpdateManyWithoutReglementNestedInput = {
+    create?: XOR<BankRemittanceLineCreateWithoutReglementInput, BankRemittanceLineUncheckedCreateWithoutReglementInput> | BankRemittanceLineCreateWithoutReglementInput[] | BankRemittanceLineUncheckedCreateWithoutReglementInput[]
+    connectOrCreate?: BankRemittanceLineCreateOrConnectWithoutReglementInput | BankRemittanceLineCreateOrConnectWithoutReglementInput[]
+    upsert?: BankRemittanceLineUpsertWithWhereUniqueWithoutReglementInput | BankRemittanceLineUpsertWithWhereUniqueWithoutReglementInput[]
+    createMany?: BankRemittanceLineCreateManyReglementInputEnvelope
+    set?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    disconnect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    delete?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    connect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    update?: BankRemittanceLineUpdateWithWhereUniqueWithoutReglementInput | BankRemittanceLineUpdateWithWhereUniqueWithoutReglementInput[]
+    updateMany?: BankRemittanceLineUpdateManyWithWhereWithoutReglementInput | BankRemittanceLineUpdateManyWithWhereWithoutReglementInput[]
+    deleteMany?: BankRemittanceLineScalarWhereInput | BankRemittanceLineScalarWhereInput[]
+  }
+
+  export type PaymentRegularizationUpdateManyWithoutReglement_regularisationNestedInput = {
+    create?: XOR<PaymentRegularizationCreateWithoutReglement_regularisationInput, PaymentRegularizationUncheckedCreateWithoutReglement_regularisationInput> | PaymentRegularizationCreateWithoutReglement_regularisationInput[] | PaymentRegularizationUncheckedCreateWithoutReglement_regularisationInput[]
+    connectOrCreate?: PaymentRegularizationCreateOrConnectWithoutReglement_regularisationInput | PaymentRegularizationCreateOrConnectWithoutReglement_regularisationInput[]
+    upsert?: PaymentRegularizationUpsertWithWhereUniqueWithoutReglement_regularisationInput | PaymentRegularizationUpsertWithWhereUniqueWithoutReglement_regularisationInput[]
+    createMany?: PaymentRegularizationCreateManyReglement_regularisationInputEnvelope
+    set?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    disconnect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    delete?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    connect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    update?: PaymentRegularizationUpdateWithWhereUniqueWithoutReglement_regularisationInput | PaymentRegularizationUpdateWithWhereUniqueWithoutReglement_regularisationInput[]
+    updateMany?: PaymentRegularizationUpdateManyWithWhereWithoutReglement_regularisationInput | PaymentRegularizationUpdateManyWithWhereWithoutReglement_regularisationInput[]
+    deleteMany?: PaymentRegularizationScalarWhereInput | PaymentRegularizationScalarWhereInput[]
+  }
+
+  export type PaymentRegularizationUpdateManyWithoutReglement_impayeNestedInput = {
+    create?: XOR<PaymentRegularizationCreateWithoutReglement_impayeInput, PaymentRegularizationUncheckedCreateWithoutReglement_impayeInput> | PaymentRegularizationCreateWithoutReglement_impayeInput[] | PaymentRegularizationUncheckedCreateWithoutReglement_impayeInput[]
+    connectOrCreate?: PaymentRegularizationCreateOrConnectWithoutReglement_impayeInput | PaymentRegularizationCreateOrConnectWithoutReglement_impayeInput[]
+    upsert?: PaymentRegularizationUpsertWithWhereUniqueWithoutReglement_impayeInput | PaymentRegularizationUpsertWithWhereUniqueWithoutReglement_impayeInput[]
+    createMany?: PaymentRegularizationCreateManyReglement_impayeInputEnvelope
+    set?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    disconnect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    delete?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    connect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    update?: PaymentRegularizationUpdateWithWhereUniqueWithoutReglement_impayeInput | PaymentRegularizationUpdateWithWhereUniqueWithoutReglement_impayeInput[]
+    updateMany?: PaymentRegularizationUpdateManyWithWhereWithoutReglement_impayeInput | PaymentRegularizationUpdateManyWithWhereWithoutReglement_impayeInput[]
+    deleteMany?: PaymentRegularizationScalarWhereInput | PaymentRegularizationScalarWhereInput[]
+  }
+
   export type WithholdingTaxUncheckedUpdateOneWithoutReglementNestedInput = {
     create?: XOR<WithholdingTaxCreateWithoutReglementInput, WithholdingTaxUncheckedCreateWithoutReglementInput>
     connectOrCreate?: WithholdingTaxCreateOrConnectWithoutReglementInput
@@ -86543,6 +92293,48 @@ export namespace Prisma {
     update?: TreasuryMovementUpdateWithWhereUniqueWithoutReglementInput | TreasuryMovementUpdateWithWhereUniqueWithoutReglementInput[]
     updateMany?: TreasuryMovementUpdateManyWithWhereWithoutReglementInput | TreasuryMovementUpdateManyWithWhereWithoutReglementInput[]
     deleteMany?: TreasuryMovementScalarWhereInput | TreasuryMovementScalarWhereInput[]
+  }
+
+  export type BankRemittanceLineUncheckedUpdateManyWithoutReglementNestedInput = {
+    create?: XOR<BankRemittanceLineCreateWithoutReglementInput, BankRemittanceLineUncheckedCreateWithoutReglementInput> | BankRemittanceLineCreateWithoutReglementInput[] | BankRemittanceLineUncheckedCreateWithoutReglementInput[]
+    connectOrCreate?: BankRemittanceLineCreateOrConnectWithoutReglementInput | BankRemittanceLineCreateOrConnectWithoutReglementInput[]
+    upsert?: BankRemittanceLineUpsertWithWhereUniqueWithoutReglementInput | BankRemittanceLineUpsertWithWhereUniqueWithoutReglementInput[]
+    createMany?: BankRemittanceLineCreateManyReglementInputEnvelope
+    set?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    disconnect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    delete?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    connect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    update?: BankRemittanceLineUpdateWithWhereUniqueWithoutReglementInput | BankRemittanceLineUpdateWithWhereUniqueWithoutReglementInput[]
+    updateMany?: BankRemittanceLineUpdateManyWithWhereWithoutReglementInput | BankRemittanceLineUpdateManyWithWhereWithoutReglementInput[]
+    deleteMany?: BankRemittanceLineScalarWhereInput | BankRemittanceLineScalarWhereInput[]
+  }
+
+  export type PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationNestedInput = {
+    create?: XOR<PaymentRegularizationCreateWithoutReglement_regularisationInput, PaymentRegularizationUncheckedCreateWithoutReglement_regularisationInput> | PaymentRegularizationCreateWithoutReglement_regularisationInput[] | PaymentRegularizationUncheckedCreateWithoutReglement_regularisationInput[]
+    connectOrCreate?: PaymentRegularizationCreateOrConnectWithoutReglement_regularisationInput | PaymentRegularizationCreateOrConnectWithoutReglement_regularisationInput[]
+    upsert?: PaymentRegularizationUpsertWithWhereUniqueWithoutReglement_regularisationInput | PaymentRegularizationUpsertWithWhereUniqueWithoutReglement_regularisationInput[]
+    createMany?: PaymentRegularizationCreateManyReglement_regularisationInputEnvelope
+    set?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    disconnect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    delete?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    connect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    update?: PaymentRegularizationUpdateWithWhereUniqueWithoutReglement_regularisationInput | PaymentRegularizationUpdateWithWhereUniqueWithoutReglement_regularisationInput[]
+    updateMany?: PaymentRegularizationUpdateManyWithWhereWithoutReglement_regularisationInput | PaymentRegularizationUpdateManyWithWhereWithoutReglement_regularisationInput[]
+    deleteMany?: PaymentRegularizationScalarWhereInput | PaymentRegularizationScalarWhereInput[]
+  }
+
+  export type PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeNestedInput = {
+    create?: XOR<PaymentRegularizationCreateWithoutReglement_impayeInput, PaymentRegularizationUncheckedCreateWithoutReglement_impayeInput> | PaymentRegularizationCreateWithoutReglement_impayeInput[] | PaymentRegularizationUncheckedCreateWithoutReglement_impayeInput[]
+    connectOrCreate?: PaymentRegularizationCreateOrConnectWithoutReglement_impayeInput | PaymentRegularizationCreateOrConnectWithoutReglement_impayeInput[]
+    upsert?: PaymentRegularizationUpsertWithWhereUniqueWithoutReglement_impayeInput | PaymentRegularizationUpsertWithWhereUniqueWithoutReglement_impayeInput[]
+    createMany?: PaymentRegularizationCreateManyReglement_impayeInputEnvelope
+    set?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    disconnect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    delete?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    connect?: PaymentRegularizationWhereUniqueInput | PaymentRegularizationWhereUniqueInput[]
+    update?: PaymentRegularizationUpdateWithWhereUniqueWithoutReglement_impayeInput | PaymentRegularizationUpdateWithWhereUniqueWithoutReglement_impayeInput[]
+    updateMany?: PaymentRegularizationUpdateManyWithWhereWithoutReglement_impayeInput | PaymentRegularizationUpdateManyWithWhereWithoutReglement_impayeInput[]
+    deleteMany?: PaymentRegularizationScalarWhereInput | PaymentRegularizationScalarWhereInput[]
   }
 
   export type CustomerPaymentCreateNestedOneWithoutWithholding_taxInput = {
@@ -86613,6 +92405,172 @@ export namespace Prisma {
     delete?: PaymentScheduleWhereInput | boolean
     connect?: PaymentScheduleWhereUniqueInput
     update?: XOR<XOR<PaymentScheduleUpdateToOneWithWhereWithoutPayment_allocationsInput, PaymentScheduleUpdateWithoutPayment_allocationsInput>, PaymentScheduleUncheckedUpdateWithoutPayment_allocationsInput>
+  }
+
+  export type TreasuryAccountCreateNestedOneWithoutRemittancesInput = {
+    create?: XOR<TreasuryAccountCreateWithoutRemittancesInput, TreasuryAccountUncheckedCreateWithoutRemittancesInput>
+    connectOrCreate?: TreasuryAccountCreateOrConnectWithoutRemittancesInput
+    connect?: TreasuryAccountWhereUniqueInput
+  }
+
+  export type BankRemittanceLineCreateNestedManyWithoutBordereauInput = {
+    create?: XOR<BankRemittanceLineCreateWithoutBordereauInput, BankRemittanceLineUncheckedCreateWithoutBordereauInput> | BankRemittanceLineCreateWithoutBordereauInput[] | BankRemittanceLineUncheckedCreateWithoutBordereauInput[]
+    connectOrCreate?: BankRemittanceLineCreateOrConnectWithoutBordereauInput | BankRemittanceLineCreateOrConnectWithoutBordereauInput[]
+    createMany?: BankRemittanceLineCreateManyBordereauInputEnvelope
+    connect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+  }
+
+  export type TreasuryMovementCreateNestedManyWithoutBordereauInput = {
+    create?: XOR<TreasuryMovementCreateWithoutBordereauInput, TreasuryMovementUncheckedCreateWithoutBordereauInput> | TreasuryMovementCreateWithoutBordereauInput[] | TreasuryMovementUncheckedCreateWithoutBordereauInput[]
+    connectOrCreate?: TreasuryMovementCreateOrConnectWithoutBordereauInput | TreasuryMovementCreateOrConnectWithoutBordereauInput[]
+    createMany?: TreasuryMovementCreateManyBordereauInputEnvelope
+    connect?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
+  }
+
+  export type BankRemittanceLineUncheckedCreateNestedManyWithoutBordereauInput = {
+    create?: XOR<BankRemittanceLineCreateWithoutBordereauInput, BankRemittanceLineUncheckedCreateWithoutBordereauInput> | BankRemittanceLineCreateWithoutBordereauInput[] | BankRemittanceLineUncheckedCreateWithoutBordereauInput[]
+    connectOrCreate?: BankRemittanceLineCreateOrConnectWithoutBordereauInput | BankRemittanceLineCreateOrConnectWithoutBordereauInput[]
+    createMany?: BankRemittanceLineCreateManyBordereauInputEnvelope
+    connect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+  }
+
+  export type TreasuryMovementUncheckedCreateNestedManyWithoutBordereauInput = {
+    create?: XOR<TreasuryMovementCreateWithoutBordereauInput, TreasuryMovementUncheckedCreateWithoutBordereauInput> | TreasuryMovementCreateWithoutBordereauInput[] | TreasuryMovementUncheckedCreateWithoutBordereauInput[]
+    connectOrCreate?: TreasuryMovementCreateOrConnectWithoutBordereauInput | TreasuryMovementCreateOrConnectWithoutBordereauInput[]
+    createMany?: TreasuryMovementCreateManyBordereauInputEnvelope
+    connect?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
+  }
+
+  export type EnumRemittanceTypeFieldUpdateOperationsInput = {
+    set?: $Enums.RemittanceType
+  }
+
+  export type EnumRemittanceStatusFieldUpdateOperationsInput = {
+    set?: $Enums.RemittanceStatus
+  }
+
+  export type TreasuryAccountUpdateOneRequiredWithoutRemittancesNestedInput = {
+    create?: XOR<TreasuryAccountCreateWithoutRemittancesInput, TreasuryAccountUncheckedCreateWithoutRemittancesInput>
+    connectOrCreate?: TreasuryAccountCreateOrConnectWithoutRemittancesInput
+    upsert?: TreasuryAccountUpsertWithoutRemittancesInput
+    connect?: TreasuryAccountWhereUniqueInput
+    update?: XOR<XOR<TreasuryAccountUpdateToOneWithWhereWithoutRemittancesInput, TreasuryAccountUpdateWithoutRemittancesInput>, TreasuryAccountUncheckedUpdateWithoutRemittancesInput>
+  }
+
+  export type BankRemittanceLineUpdateManyWithoutBordereauNestedInput = {
+    create?: XOR<BankRemittanceLineCreateWithoutBordereauInput, BankRemittanceLineUncheckedCreateWithoutBordereauInput> | BankRemittanceLineCreateWithoutBordereauInput[] | BankRemittanceLineUncheckedCreateWithoutBordereauInput[]
+    connectOrCreate?: BankRemittanceLineCreateOrConnectWithoutBordereauInput | BankRemittanceLineCreateOrConnectWithoutBordereauInput[]
+    upsert?: BankRemittanceLineUpsertWithWhereUniqueWithoutBordereauInput | BankRemittanceLineUpsertWithWhereUniqueWithoutBordereauInput[]
+    createMany?: BankRemittanceLineCreateManyBordereauInputEnvelope
+    set?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    disconnect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    delete?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    connect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    update?: BankRemittanceLineUpdateWithWhereUniqueWithoutBordereauInput | BankRemittanceLineUpdateWithWhereUniqueWithoutBordereauInput[]
+    updateMany?: BankRemittanceLineUpdateManyWithWhereWithoutBordereauInput | BankRemittanceLineUpdateManyWithWhereWithoutBordereauInput[]
+    deleteMany?: BankRemittanceLineScalarWhereInput | BankRemittanceLineScalarWhereInput[]
+  }
+
+  export type TreasuryMovementUpdateManyWithoutBordereauNestedInput = {
+    create?: XOR<TreasuryMovementCreateWithoutBordereauInput, TreasuryMovementUncheckedCreateWithoutBordereauInput> | TreasuryMovementCreateWithoutBordereauInput[] | TreasuryMovementUncheckedCreateWithoutBordereauInput[]
+    connectOrCreate?: TreasuryMovementCreateOrConnectWithoutBordereauInput | TreasuryMovementCreateOrConnectWithoutBordereauInput[]
+    upsert?: TreasuryMovementUpsertWithWhereUniqueWithoutBordereauInput | TreasuryMovementUpsertWithWhereUniqueWithoutBordereauInput[]
+    createMany?: TreasuryMovementCreateManyBordereauInputEnvelope
+    set?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
+    disconnect?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
+    delete?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
+    connect?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
+    update?: TreasuryMovementUpdateWithWhereUniqueWithoutBordereauInput | TreasuryMovementUpdateWithWhereUniqueWithoutBordereauInput[]
+    updateMany?: TreasuryMovementUpdateManyWithWhereWithoutBordereauInput | TreasuryMovementUpdateManyWithWhereWithoutBordereauInput[]
+    deleteMany?: TreasuryMovementScalarWhereInput | TreasuryMovementScalarWhereInput[]
+  }
+
+  export type BankRemittanceLineUncheckedUpdateManyWithoutBordereauNestedInput = {
+    create?: XOR<BankRemittanceLineCreateWithoutBordereauInput, BankRemittanceLineUncheckedCreateWithoutBordereauInput> | BankRemittanceLineCreateWithoutBordereauInput[] | BankRemittanceLineUncheckedCreateWithoutBordereauInput[]
+    connectOrCreate?: BankRemittanceLineCreateOrConnectWithoutBordereauInput | BankRemittanceLineCreateOrConnectWithoutBordereauInput[]
+    upsert?: BankRemittanceLineUpsertWithWhereUniqueWithoutBordereauInput | BankRemittanceLineUpsertWithWhereUniqueWithoutBordereauInput[]
+    createMany?: BankRemittanceLineCreateManyBordereauInputEnvelope
+    set?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    disconnect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    delete?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    connect?: BankRemittanceLineWhereUniqueInput | BankRemittanceLineWhereUniqueInput[]
+    update?: BankRemittanceLineUpdateWithWhereUniqueWithoutBordereauInput | BankRemittanceLineUpdateWithWhereUniqueWithoutBordereauInput[]
+    updateMany?: BankRemittanceLineUpdateManyWithWhereWithoutBordereauInput | BankRemittanceLineUpdateManyWithWhereWithoutBordereauInput[]
+    deleteMany?: BankRemittanceLineScalarWhereInput | BankRemittanceLineScalarWhereInput[]
+  }
+
+  export type TreasuryMovementUncheckedUpdateManyWithoutBordereauNestedInput = {
+    create?: XOR<TreasuryMovementCreateWithoutBordereauInput, TreasuryMovementUncheckedCreateWithoutBordereauInput> | TreasuryMovementCreateWithoutBordereauInput[] | TreasuryMovementUncheckedCreateWithoutBordereauInput[]
+    connectOrCreate?: TreasuryMovementCreateOrConnectWithoutBordereauInput | TreasuryMovementCreateOrConnectWithoutBordereauInput[]
+    upsert?: TreasuryMovementUpsertWithWhereUniqueWithoutBordereauInput | TreasuryMovementUpsertWithWhereUniqueWithoutBordereauInput[]
+    createMany?: TreasuryMovementCreateManyBordereauInputEnvelope
+    set?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
+    disconnect?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
+    delete?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
+    connect?: TreasuryMovementWhereUniqueInput | TreasuryMovementWhereUniqueInput[]
+    update?: TreasuryMovementUpdateWithWhereUniqueWithoutBordereauInput | TreasuryMovementUpdateWithWhereUniqueWithoutBordereauInput[]
+    updateMany?: TreasuryMovementUpdateManyWithWhereWithoutBordereauInput | TreasuryMovementUpdateManyWithWhereWithoutBordereauInput[]
+    deleteMany?: TreasuryMovementScalarWhereInput | TreasuryMovementScalarWhereInput[]
+  }
+
+  export type BankRemittanceCreateNestedOneWithoutLignesInput = {
+    create?: XOR<BankRemittanceCreateWithoutLignesInput, BankRemittanceUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: BankRemittanceCreateOrConnectWithoutLignesInput
+    connect?: BankRemittanceWhereUniqueInput
+  }
+
+  export type CustomerPaymentCreateNestedOneWithoutRemittance_linesInput = {
+    create?: XOR<CustomerPaymentCreateWithoutRemittance_linesInput, CustomerPaymentUncheckedCreateWithoutRemittance_linesInput>
+    connectOrCreate?: CustomerPaymentCreateOrConnectWithoutRemittance_linesInput
+    connect?: CustomerPaymentWhereUniqueInput
+  }
+
+  export type EnumRemittanceLineStatusFieldUpdateOperationsInput = {
+    set?: $Enums.RemittanceLineStatus
+  }
+
+  export type BankRemittanceUpdateOneRequiredWithoutLignesNestedInput = {
+    create?: XOR<BankRemittanceCreateWithoutLignesInput, BankRemittanceUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: BankRemittanceCreateOrConnectWithoutLignesInput
+    upsert?: BankRemittanceUpsertWithoutLignesInput
+    connect?: BankRemittanceWhereUniqueInput
+    update?: XOR<XOR<BankRemittanceUpdateToOneWithWhereWithoutLignesInput, BankRemittanceUpdateWithoutLignesInput>, BankRemittanceUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type CustomerPaymentUpdateOneRequiredWithoutRemittance_linesNestedInput = {
+    create?: XOR<CustomerPaymentCreateWithoutRemittance_linesInput, CustomerPaymentUncheckedCreateWithoutRemittance_linesInput>
+    connectOrCreate?: CustomerPaymentCreateOrConnectWithoutRemittance_linesInput
+    upsert?: CustomerPaymentUpsertWithoutRemittance_linesInput
+    connect?: CustomerPaymentWhereUniqueInput
+    update?: XOR<XOR<CustomerPaymentUpdateToOneWithWhereWithoutRemittance_linesInput, CustomerPaymentUpdateWithoutRemittance_linesInput>, CustomerPaymentUncheckedUpdateWithoutRemittance_linesInput>
+  }
+
+  export type CustomerPaymentCreateNestedOneWithoutRegularizations_outInput = {
+    create?: XOR<CustomerPaymentCreateWithoutRegularizations_outInput, CustomerPaymentUncheckedCreateWithoutRegularizations_outInput>
+    connectOrCreate?: CustomerPaymentCreateOrConnectWithoutRegularizations_outInput
+    connect?: CustomerPaymentWhereUniqueInput
+  }
+
+  export type CustomerPaymentCreateNestedOneWithoutRegularizations_inInput = {
+    create?: XOR<CustomerPaymentCreateWithoutRegularizations_inInput, CustomerPaymentUncheckedCreateWithoutRegularizations_inInput>
+    connectOrCreate?: CustomerPaymentCreateOrConnectWithoutRegularizations_inInput
+    connect?: CustomerPaymentWhereUniqueInput
+  }
+
+  export type CustomerPaymentUpdateOneRequiredWithoutRegularizations_outNestedInput = {
+    create?: XOR<CustomerPaymentCreateWithoutRegularizations_outInput, CustomerPaymentUncheckedCreateWithoutRegularizations_outInput>
+    connectOrCreate?: CustomerPaymentCreateOrConnectWithoutRegularizations_outInput
+    upsert?: CustomerPaymentUpsertWithoutRegularizations_outInput
+    connect?: CustomerPaymentWhereUniqueInput
+    update?: XOR<XOR<CustomerPaymentUpdateToOneWithWhereWithoutRegularizations_outInput, CustomerPaymentUpdateWithoutRegularizations_outInput>, CustomerPaymentUncheckedUpdateWithoutRegularizations_outInput>
+  }
+
+  export type CustomerPaymentUpdateOneRequiredWithoutRegularizations_inNestedInput = {
+    create?: XOR<CustomerPaymentCreateWithoutRegularizations_inInput, CustomerPaymentUncheckedCreateWithoutRegularizations_inInput>
+    connectOrCreate?: CustomerPaymentCreateOrConnectWithoutRegularizations_inInput
+    upsert?: CustomerPaymentUpsertWithoutRegularizations_inInput
+    connect?: CustomerPaymentWhereUniqueInput
+    update?: XOR<XOR<CustomerPaymentUpdateToOneWithWhereWithoutRegularizations_inInput, CustomerPaymentUpdateWithoutRegularizations_inInput>, CustomerPaymentUncheckedUpdateWithoutRegularizations_inInput>
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -87466,6 +93424,13 @@ export namespace Prisma {
     not?: NestedEnumPaymentStatusFilter<$PrismaModel> | $Enums.PaymentStatus
   }
 
+  export type NestedEnumUnpaidHandlingPolicyNullableFilter<$PrismaModel = never> = {
+    equals?: $Enums.UnpaidHandlingPolicy | EnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.UnpaidHandlingPolicy[] | ListEnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.UnpaidHandlingPolicy[] | ListEnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumUnpaidHandlingPolicyNullableFilter<$PrismaModel> | $Enums.UnpaidHandlingPolicy | null
+  }
+
   export type NestedEnumPaymentStatusWithAggregatesFilter<$PrismaModel = never> = {
     equals?: $Enums.PaymentStatus | EnumPaymentStatusFieldRefInput<$PrismaModel>
     in?: $Enums.PaymentStatus[] | ListEnumPaymentStatusFieldRefInput<$PrismaModel>
@@ -87474,6 +93439,16 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumPaymentStatusFilter<$PrismaModel>
     _max?: NestedEnumPaymentStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumUnpaidHandlingPolicyNullableWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.UnpaidHandlingPolicy | EnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    in?: $Enums.UnpaidHandlingPolicy[] | ListEnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    notIn?: $Enums.UnpaidHandlingPolicy[] | ListEnumUnpaidHandlingPolicyFieldRefInput<$PrismaModel> | null
+    not?: NestedEnumUnpaidHandlingPolicyNullableWithAggregatesFilter<$PrismaModel> | $Enums.UnpaidHandlingPolicy | null
+    _count?: NestedIntNullableFilter<$PrismaModel>
+    _min?: NestedEnumUnpaidHandlingPolicyNullableFilter<$PrismaModel>
+    _max?: NestedEnumUnpaidHandlingPolicyNullableFilter<$PrismaModel>
   }
 
   export type NestedEnumWithholdingTaxBaseFilter<$PrismaModel = never> = {
@@ -87525,6 +93500,57 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumAllocationStatusFilter<$PrismaModel>
     _max?: NestedEnumAllocationStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumRemittanceTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceType | EnumRemittanceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceType[] | ListEnumRemittanceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceType[] | ListEnumRemittanceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceTypeFilter<$PrismaModel> | $Enums.RemittanceType
+  }
+
+  export type NestedEnumRemittanceStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceStatus | EnumRemittanceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceStatus[] | ListEnumRemittanceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceStatus[] | ListEnumRemittanceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceStatusFilter<$PrismaModel> | $Enums.RemittanceStatus
+  }
+
+  export type NestedEnumRemittanceTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceType | EnumRemittanceTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceType[] | ListEnumRemittanceTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceType[] | ListEnumRemittanceTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceTypeWithAggregatesFilter<$PrismaModel> | $Enums.RemittanceType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRemittanceTypeFilter<$PrismaModel>
+    _max?: NestedEnumRemittanceTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumRemittanceStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceStatus | EnumRemittanceStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceStatus[] | ListEnumRemittanceStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceStatus[] | ListEnumRemittanceStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceStatusWithAggregatesFilter<$PrismaModel> | $Enums.RemittanceStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRemittanceStatusFilter<$PrismaModel>
+    _max?: NestedEnumRemittanceStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumRemittanceLineStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceLineStatus | EnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceLineStatus[] | ListEnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceLineStatus[] | ListEnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceLineStatusFilter<$PrismaModel> | $Enums.RemittanceLineStatus
+  }
+
+  export type NestedEnumRemittanceLineStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.RemittanceLineStatus | EnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.RemittanceLineStatus[] | ListEnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.RemittanceLineStatus[] | ListEnumRemittanceLineStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumRemittanceLineStatusWithAggregatesFilter<$PrismaModel> | $Enums.RemittanceLineStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumRemittanceLineStatusFilter<$PrismaModel>
+    _max?: NestedEnumRemittanceLineStatusFilter<$PrismaModel>
   }
 
   export type VocabularyCreateWithoutVocabulary_typeInput = {
@@ -95914,9 +101940,12 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -95930,6 +101959,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxCreateNestedOneWithoutReglementInput
     allocations?: PaymentAllocationCreateNestedManyWithoutReglementInput
     movements?: TreasuryMovementCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentUncheckedCreateWithoutMotif_rejet_refInput = {
@@ -95955,9 +101987,12 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -95969,6 +102004,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUncheckedCreateNestedOneWithoutReglementInput
     allocations?: PaymentAllocationUncheckedCreateNestedManyWithoutReglementInput
     movements?: TreasuryMovementUncheckedCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineUncheckedCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentCreateOrConnectWithoutMotif_rejet_refInput = {
@@ -96160,10 +102198,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFilter<"CustomerPayment"> | boolean
     encours_libere_tnd?: DecimalFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
     date_encaissement?: DateTimeNullableFilter<"CustomerPayment"> | Date | string | null
+    politique_impaye_appliquee?: EnumUnpaidHandlingPolicyNullableFilter<"CustomerPayment"> | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: UuidNullableFilter<"CustomerPayment"> | string | null
     motif_rejet?: StringNullableFilter<"CustomerPayment"> | string | null
     date_rejet?: DateTimeNullableFilter<"CustomerPayment"> | Date | string | null
-    frais_rejet_tnd?: DecimalNullableFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFilter<"CustomerPayment"> | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFilter<"CustomerPayment"> | number
     notes?: StringNullableFilter<"CustomerPayment"> | string | null
     montant_lettres_fr?: StringNullableFilter<"CustomerPayment"> | string | null
     montant_lettres_ar?: StringNullableFilter<"CustomerPayment"> | string | null
@@ -97293,9 +103334,12 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -97309,6 +103353,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxCreateNestedOneWithoutReglementInput
     allocations?: PaymentAllocationCreateNestedManyWithoutReglementInput
     movements?: TreasuryMovementCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentUncheckedCreateWithoutClientInput = {
@@ -97333,10 +103380,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet_id?: string | null
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -97348,6 +103398,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUncheckedCreateNestedOneWithoutReglementInput
     allocations?: PaymentAllocationUncheckedCreateNestedManyWithoutReglementInput
     movements?: TreasuryMovementUncheckedCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineUncheckedCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentCreateOrConnectWithoutClientInput = {
@@ -108546,7 +114599,6 @@ export namespace Prisma {
     id?: string
     tenant_id: string
     session_caisse_id?: string | null
-    bordereau_id?: string | null
     type_mouvement: $Enums.TreasuryMovementType
     sens: $Enums.TreasuryMovementDirection
     montant_tnd: Decimal | DecimalJsLike | number | string
@@ -108558,6 +114610,7 @@ export namespace Prisma {
     created_at?: Date | string
     created_by: string
     reglement?: CustomerPaymentCreateNestedOneWithoutMovementsInput
+    bordereau?: BankRemittanceCreateNestedOneWithoutMovementsInput
   }
 
   export type TreasuryMovementUncheckedCreateWithoutCompteInput = {
@@ -108609,9 +114662,12 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -108625,6 +114681,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxCreateNestedOneWithoutReglementInput
     allocations?: PaymentAllocationCreateNestedManyWithoutReglementInput
     movements?: TreasuryMovementCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentUncheckedCreateWithoutCompteInput = {
@@ -108649,10 +114708,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet_id?: string | null
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -108664,6 +114726,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUncheckedCreateNestedOneWithoutReglementInput
     allocations?: PaymentAllocationUncheckedCreateNestedManyWithoutReglementInput
     movements?: TreasuryMovementUncheckedCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineUncheckedCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentCreateOrConnectWithoutCompteInput = {
@@ -108673,6 +114738,66 @@ export namespace Prisma {
 
   export type CustomerPaymentCreateManyCompteInputEnvelope = {
     data: CustomerPaymentCreateManyCompteInput | CustomerPaymentCreateManyCompteInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BankRemittanceCreateWithoutCompte_banqueInput = {
+    id?: string
+    tenant_id: string
+    numero_bordereau: string
+    exercice_comptable: number
+    type_bordereau: $Enums.RemittanceType
+    date_remise: Date | string
+    statut?: $Enums.RemittanceStatus
+    nb_pieces?: number
+    montant_total_tnd?: Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    notes?: string | null
+    submitted_at?: Date | string | null
+    submitted_by?: string | null
+    closed_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: BankRemittanceLineCreateNestedManyWithoutBordereauInput
+    movements?: TreasuryMovementCreateNestedManyWithoutBordereauInput
+  }
+
+  export type BankRemittanceUncheckedCreateWithoutCompte_banqueInput = {
+    id?: string
+    tenant_id: string
+    numero_bordereau: string
+    exercice_comptable: number
+    type_bordereau: $Enums.RemittanceType
+    date_remise: Date | string
+    statut?: $Enums.RemittanceStatus
+    nb_pieces?: number
+    montant_total_tnd?: Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    notes?: string | null
+    submitted_at?: Date | string | null
+    submitted_by?: string | null
+    closed_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: BankRemittanceLineUncheckedCreateNestedManyWithoutBordereauInput
+    movements?: TreasuryMovementUncheckedCreateNestedManyWithoutBordereauInput
+  }
+
+  export type BankRemittanceCreateOrConnectWithoutCompte_banqueInput = {
+    where: BankRemittanceWhereUniqueInput
+    create: XOR<BankRemittanceCreateWithoutCompte_banqueInput, BankRemittanceUncheckedCreateWithoutCompte_banqueInput>
+  }
+
+  export type BankRemittanceCreateManyCompte_banqueInputEnvelope = {
+    data: BankRemittanceCreateManyCompte_banqueInput | BankRemittanceCreateManyCompte_banqueInput[]
     skipDuplicates?: boolean
   }
 
@@ -108730,6 +114855,49 @@ export namespace Prisma {
     data: XOR<CustomerPaymentUpdateManyMutationInput, CustomerPaymentUncheckedUpdateManyWithoutCompteInput>
   }
 
+  export type BankRemittanceUpsertWithWhereUniqueWithoutCompte_banqueInput = {
+    where: BankRemittanceWhereUniqueInput
+    update: XOR<BankRemittanceUpdateWithoutCompte_banqueInput, BankRemittanceUncheckedUpdateWithoutCompte_banqueInput>
+    create: XOR<BankRemittanceCreateWithoutCompte_banqueInput, BankRemittanceUncheckedCreateWithoutCompte_banqueInput>
+  }
+
+  export type BankRemittanceUpdateWithWhereUniqueWithoutCompte_banqueInput = {
+    where: BankRemittanceWhereUniqueInput
+    data: XOR<BankRemittanceUpdateWithoutCompte_banqueInput, BankRemittanceUncheckedUpdateWithoutCompte_banqueInput>
+  }
+
+  export type BankRemittanceUpdateManyWithWhereWithoutCompte_banqueInput = {
+    where: BankRemittanceScalarWhereInput
+    data: XOR<BankRemittanceUpdateManyMutationInput, BankRemittanceUncheckedUpdateManyWithoutCompte_banqueInput>
+  }
+
+  export type BankRemittanceScalarWhereInput = {
+    AND?: BankRemittanceScalarWhereInput | BankRemittanceScalarWhereInput[]
+    OR?: BankRemittanceScalarWhereInput[]
+    NOT?: BankRemittanceScalarWhereInput | BankRemittanceScalarWhereInput[]
+    id?: UuidFilter<"BankRemittance"> | string
+    tenant_id?: UuidFilter<"BankRemittance"> | string
+    numero_bordereau?: StringFilter<"BankRemittance"> | string
+    exercice_comptable?: IntFilter<"BankRemittance"> | number
+    compte_banque_id?: UuidFilter<"BankRemittance"> | string
+    type_bordereau?: EnumRemittanceTypeFilter<"BankRemittance"> | $Enums.RemittanceType
+    date_remise?: DateTimeFilter<"BankRemittance"> | Date | string
+    statut?: EnumRemittanceStatusFilter<"BankRemittance"> | $Enums.RemittanceStatus
+    nb_pieces?: IntFilter<"BankRemittance"> | number
+    montant_total_tnd?: DecimalFilter<"BankRemittance"> | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: StringNullableFilter<"BankRemittance"> | string | null
+    montant_lettres_ar?: StringNullableFilter<"BankRemittance"> | string | null
+    notes?: StringNullableFilter<"BankRemittance"> | string | null
+    submitted_at?: DateTimeNullableFilter<"BankRemittance"> | Date | string | null
+    submitted_by?: UuidNullableFilter<"BankRemittance"> | string | null
+    closed_at?: DateTimeNullableFilter<"BankRemittance"> | Date | string | null
+    created_at?: DateTimeFilter<"BankRemittance"> | Date | string
+    created_by?: UuidFilter<"BankRemittance"> | string
+    updated_at?: DateTimeFilter<"BankRemittance"> | Date | string
+    updated_by?: UuidFilter<"BankRemittance"> | string
+    version_lock?: IntFilter<"BankRemittance"> | number
+  }
+
   export type TreasuryAccountCreateWithoutMovementsInput = {
     id?: string
     tenant_id: string
@@ -108751,6 +114919,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     payments?: CustomerPaymentCreateNestedManyWithoutCompteInput
+    remittances?: BankRemittanceCreateNestedManyWithoutCompte_banqueInput
   }
 
   export type TreasuryAccountUncheckedCreateWithoutMovementsInput = {
@@ -108774,6 +114943,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     payments?: CustomerPaymentUncheckedCreateNestedManyWithoutCompteInput
+    remittances?: BankRemittanceUncheckedCreateNestedManyWithoutCompte_banqueInput
   }
 
   export type TreasuryAccountCreateOrConnectWithoutMovementsInput = {
@@ -108802,9 +114972,12 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -108818,6 +114991,9 @@ export namespace Prisma {
     motif_rejet_ref?: ReasonActionCreateNestedOneWithoutRejected_paymentsInput
     withholding_tax?: WithholdingTaxCreateNestedOneWithoutReglementInput
     allocations?: PaymentAllocationCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentUncheckedCreateWithoutMovementsInput = {
@@ -108843,10 +115019,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet_id?: string | null
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -108857,11 +115036,69 @@ export namespace Prisma {
     version_lock?: number
     withholding_tax?: WithholdingTaxUncheckedCreateNestedOneWithoutReglementInput
     allocations?: PaymentAllocationUncheckedCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineUncheckedCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentCreateOrConnectWithoutMovementsInput = {
     where: CustomerPaymentWhereUniqueInput
     create: XOR<CustomerPaymentCreateWithoutMovementsInput, CustomerPaymentUncheckedCreateWithoutMovementsInput>
+  }
+
+  export type BankRemittanceCreateWithoutMovementsInput = {
+    id?: string
+    tenant_id: string
+    numero_bordereau: string
+    exercice_comptable: number
+    type_bordereau: $Enums.RemittanceType
+    date_remise: Date | string
+    statut?: $Enums.RemittanceStatus
+    nb_pieces?: number
+    montant_total_tnd?: Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    notes?: string | null
+    submitted_at?: Date | string | null
+    submitted_by?: string | null
+    closed_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    compte_banque: TreasuryAccountCreateNestedOneWithoutRemittancesInput
+    lignes?: BankRemittanceLineCreateNestedManyWithoutBordereauInput
+  }
+
+  export type BankRemittanceUncheckedCreateWithoutMovementsInput = {
+    id?: string
+    tenant_id: string
+    numero_bordereau: string
+    exercice_comptable: number
+    compte_banque_id: string
+    type_bordereau: $Enums.RemittanceType
+    date_remise: Date | string
+    statut?: $Enums.RemittanceStatus
+    nb_pieces?: number
+    montant_total_tnd?: Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    notes?: string | null
+    submitted_at?: Date | string | null
+    submitted_by?: string | null
+    closed_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: BankRemittanceLineUncheckedCreateNestedManyWithoutBordereauInput
+  }
+
+  export type BankRemittanceCreateOrConnectWithoutMovementsInput = {
+    where: BankRemittanceWhereUniqueInput
+    create: XOR<BankRemittanceCreateWithoutMovementsInput, BankRemittanceUncheckedCreateWithoutMovementsInput>
   }
 
   export type TreasuryAccountUpsertWithoutMovementsInput = {
@@ -108896,6 +115133,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     payments?: CustomerPaymentUpdateManyWithoutCompteNestedInput
+    remittances?: BankRemittanceUpdateManyWithoutCompte_banqueNestedInput
   }
 
   export type TreasuryAccountUncheckedUpdateWithoutMovementsInput = {
@@ -108919,6 +115157,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     payments?: CustomerPaymentUncheckedUpdateManyWithoutCompteNestedInput
+    remittances?: BankRemittanceUncheckedUpdateManyWithoutCompte_banqueNestedInput
   }
 
   export type CustomerPaymentUpsertWithoutMovementsInput = {
@@ -108953,9 +115192,12 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -108969,6 +115211,9 @@ export namespace Prisma {
     motif_rejet_ref?: ReasonActionUpdateOneWithoutRejected_paymentsNestedInput
     withholding_tax?: WithholdingTaxUpdateOneWithoutReglementNestedInput
     allocations?: PaymentAllocationUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentUncheckedUpdateWithoutMovementsInput = {
@@ -108994,10 +115239,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -109008,6 +115256,70 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     withholding_tax?: WithholdingTaxUncheckedUpdateOneWithoutReglementNestedInput
     allocations?: PaymentAllocationUncheckedUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUncheckedUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeNestedInput
+  }
+
+  export type BankRemittanceUpsertWithoutMovementsInput = {
+    update: XOR<BankRemittanceUpdateWithoutMovementsInput, BankRemittanceUncheckedUpdateWithoutMovementsInput>
+    create: XOR<BankRemittanceCreateWithoutMovementsInput, BankRemittanceUncheckedCreateWithoutMovementsInput>
+    where?: BankRemittanceWhereInput
+  }
+
+  export type BankRemittanceUpdateToOneWithWhereWithoutMovementsInput = {
+    where?: BankRemittanceWhereInput
+    data: XOR<BankRemittanceUpdateWithoutMovementsInput, BankRemittanceUncheckedUpdateWithoutMovementsInput>
+  }
+
+  export type BankRemittanceUpdateWithoutMovementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bordereau?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    type_bordereau?: EnumRemittanceTypeFieldUpdateOperationsInput | $Enums.RemittanceType
+    date_remise?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumRemittanceStatusFieldUpdateOperationsInput | $Enums.RemittanceStatus
+    nb_pieces?: IntFieldUpdateOperationsInput | number
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    submitted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submitted_by?: NullableStringFieldUpdateOperationsInput | string | null
+    closed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    compte_banque?: TreasuryAccountUpdateOneRequiredWithoutRemittancesNestedInput
+    lignes?: BankRemittanceLineUpdateManyWithoutBordereauNestedInput
+  }
+
+  export type BankRemittanceUncheckedUpdateWithoutMovementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bordereau?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    compte_banque_id?: StringFieldUpdateOperationsInput | string
+    type_bordereau?: EnumRemittanceTypeFieldUpdateOperationsInput | $Enums.RemittanceType
+    date_remise?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumRemittanceStatusFieldUpdateOperationsInput | $Enums.RemittanceStatus
+    nb_pieces?: IntFieldUpdateOperationsInput | number
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    submitted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submitted_by?: NullableStringFieldUpdateOperationsInput | string | null
+    closed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: BankRemittanceLineUncheckedUpdateManyWithoutBordereauNestedInput
   }
 
   export type CustomerCreateWithoutPaymentsInput = {
@@ -109114,6 +115426,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     movements?: TreasuryMovementCreateNestedManyWithoutCompteInput
+    remittances?: BankRemittanceCreateNestedManyWithoutCompte_banqueInput
   }
 
   export type TreasuryAccountUncheckedCreateWithoutPaymentsInput = {
@@ -109137,6 +115450,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     movements?: TreasuryMovementUncheckedCreateNestedManyWithoutCompteInput
+    remittances?: BankRemittanceUncheckedCreateNestedManyWithoutCompte_banqueInput
   }
 
   export type TreasuryAccountCreateOrConnectWithoutPaymentsInput = {
@@ -109205,6 +115519,9 @@ export namespace Prisma {
     numero_certificat_rs?: string | null
     date_certificat_rs?: Date | string | null
     statut_certificat?: $Enums.WithholdingCertStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
     created_at?: Date | string
     created_by: string
     updated_at?: Date | string
@@ -109222,6 +115539,9 @@ export namespace Prisma {
     numero_certificat_rs?: string | null
     date_certificat_rs?: Date | string | null
     statut_certificat?: $Enums.WithholdingCertStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
     created_at?: Date | string
     created_by: string
     updated_at?: Date | string
@@ -109278,7 +115598,6 @@ export namespace Prisma {
     id?: string
     tenant_id: string
     session_caisse_id?: string | null
-    bordereau_id?: string | null
     type_mouvement: $Enums.TreasuryMovementType
     sens: $Enums.TreasuryMovementDirection
     montant_tnd: Decimal | DecimalJsLike | number | string
@@ -109290,6 +115609,7 @@ export namespace Prisma {
     created_at?: Date | string
     created_by: string
     compte: TreasuryAccountCreateNestedOneWithoutMovementsInput
+    bordereau?: BankRemittanceCreateNestedOneWithoutMovementsInput
   }
 
   export type TreasuryMovementUncheckedCreateWithoutReglementInput = {
@@ -109317,6 +115637,116 @@ export namespace Prisma {
 
   export type TreasuryMovementCreateManyReglementInputEnvelope = {
     data: TreasuryMovementCreateManyReglementInput | TreasuryMovementCreateManyReglementInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type BankRemittanceLineCreateWithoutReglementInput = {
+    id?: string
+    tenant_id: string
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    est_representation?: boolean
+    statut_ligne?: $Enums.RemittanceLineStatus
+    date_sort?: Date | string | null
+    frais_bancaires_tnd?: Decimal | DecimalJsLike | number | string
+    created_at?: Date | string
+    bordereau: BankRemittanceCreateNestedOneWithoutLignesInput
+  }
+
+  export type BankRemittanceLineUncheckedCreateWithoutReglementInput = {
+    id?: string
+    tenant_id: string
+    bordereau_id: string
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    est_representation?: boolean
+    statut_ligne?: $Enums.RemittanceLineStatus
+    date_sort?: Date | string | null
+    frais_bancaires_tnd?: Decimal | DecimalJsLike | number | string
+    created_at?: Date | string
+  }
+
+  export type BankRemittanceLineCreateOrConnectWithoutReglementInput = {
+    where: BankRemittanceLineWhereUniqueInput
+    create: XOR<BankRemittanceLineCreateWithoutReglementInput, BankRemittanceLineUncheckedCreateWithoutReglementInput>
+  }
+
+  export type BankRemittanceLineCreateManyReglementInputEnvelope = {
+    data: BankRemittanceLineCreateManyReglementInput | BankRemittanceLineCreateManyReglementInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PaymentRegularizationCreateWithoutReglement_regularisationInput = {
+    id?: string
+    tenant_id: string
+    montant_impute_tnd: Decimal | DecimalJsLike | number | string
+    date_imputation?: Date | string
+    statut?: $Enums.AllocationStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    reglement_impaye: CustomerPaymentCreateNestedOneWithoutRegularizations_inInput
+  }
+
+  export type PaymentRegularizationUncheckedCreateWithoutReglement_regularisationInput = {
+    id?: string
+    tenant_id: string
+    reglement_impaye_id: string
+    montant_impute_tnd: Decimal | DecimalJsLike | number | string
+    date_imputation?: Date | string
+    statut?: $Enums.AllocationStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type PaymentRegularizationCreateOrConnectWithoutReglement_regularisationInput = {
+    where: PaymentRegularizationWhereUniqueInput
+    create: XOR<PaymentRegularizationCreateWithoutReglement_regularisationInput, PaymentRegularizationUncheckedCreateWithoutReglement_regularisationInput>
+  }
+
+  export type PaymentRegularizationCreateManyReglement_regularisationInputEnvelope = {
+    data: PaymentRegularizationCreateManyReglement_regularisationInput | PaymentRegularizationCreateManyReglement_regularisationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type PaymentRegularizationCreateWithoutReglement_impayeInput = {
+    id?: string
+    tenant_id: string
+    montant_impute_tnd: Decimal | DecimalJsLike | number | string
+    date_imputation?: Date | string
+    statut?: $Enums.AllocationStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    reglement_regularisation: CustomerPaymentCreateNestedOneWithoutRegularizations_outInput
+  }
+
+  export type PaymentRegularizationUncheckedCreateWithoutReglement_impayeInput = {
+    id?: string
+    tenant_id: string
+    reglement_regularisation_id: string
+    montant_impute_tnd: Decimal | DecimalJsLike | number | string
+    date_imputation?: Date | string
+    statut?: $Enums.AllocationStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type PaymentRegularizationCreateOrConnectWithoutReglement_impayeInput = {
+    where: PaymentRegularizationWhereUniqueInput
+    create: XOR<PaymentRegularizationCreateWithoutReglement_impayeInput, PaymentRegularizationUncheckedCreateWithoutReglement_impayeInput>
+  }
+
+  export type PaymentRegularizationCreateManyReglement_impayeInputEnvelope = {
+    data: PaymentRegularizationCreateManyReglement_impayeInput | PaymentRegularizationCreateManyReglement_impayeInput[]
     skipDuplicates?: boolean
   }
 
@@ -109441,6 +115871,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     movements?: TreasuryMovementUpdateManyWithoutCompteNestedInput
+    remittances?: BankRemittanceUpdateManyWithoutCompte_banqueNestedInput
   }
 
   export type TreasuryAccountUncheckedUpdateWithoutPaymentsInput = {
@@ -109464,6 +115895,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     movements?: TreasuryMovementUncheckedUpdateManyWithoutCompteNestedInput
+    remittances?: BankRemittanceUncheckedUpdateManyWithoutCompte_banqueNestedInput
   }
 
   export type ReasonActionUpsertWithoutRejected_paymentsInput = {
@@ -109544,6 +115976,9 @@ export namespace Prisma {
     numero_certificat_rs?: NullableStringFieldUpdateOperationsInput | string | null
     date_certificat_rs?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     statut_certificat?: EnumWithholdingCertStatusFieldUpdateOperationsInput | $Enums.WithholdingCertStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -109561,6 +115996,9 @@ export namespace Prisma {
     numero_certificat_rs?: NullableStringFieldUpdateOperationsInput | string | null
     date_certificat_rs?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     statut_certificat?: EnumWithholdingCertStatusFieldUpdateOperationsInput | $Enums.WithholdingCertStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -109600,6 +116038,88 @@ export namespace Prisma {
     data: XOR<TreasuryMovementUpdateManyMutationInput, TreasuryMovementUncheckedUpdateManyWithoutReglementInput>
   }
 
+  export type BankRemittanceLineUpsertWithWhereUniqueWithoutReglementInput = {
+    where: BankRemittanceLineWhereUniqueInput
+    update: XOR<BankRemittanceLineUpdateWithoutReglementInput, BankRemittanceLineUncheckedUpdateWithoutReglementInput>
+    create: XOR<BankRemittanceLineCreateWithoutReglementInput, BankRemittanceLineUncheckedCreateWithoutReglementInput>
+  }
+
+  export type BankRemittanceLineUpdateWithWhereUniqueWithoutReglementInput = {
+    where: BankRemittanceLineWhereUniqueInput
+    data: XOR<BankRemittanceLineUpdateWithoutReglementInput, BankRemittanceLineUncheckedUpdateWithoutReglementInput>
+  }
+
+  export type BankRemittanceLineUpdateManyWithWhereWithoutReglementInput = {
+    where: BankRemittanceLineScalarWhereInput
+    data: XOR<BankRemittanceLineUpdateManyMutationInput, BankRemittanceLineUncheckedUpdateManyWithoutReglementInput>
+  }
+
+  export type BankRemittanceLineScalarWhereInput = {
+    AND?: BankRemittanceLineScalarWhereInput | BankRemittanceLineScalarWhereInput[]
+    OR?: BankRemittanceLineScalarWhereInput[]
+    NOT?: BankRemittanceLineScalarWhereInput | BankRemittanceLineScalarWhereInput[]
+    id?: UuidFilter<"BankRemittanceLine"> | string
+    tenant_id?: UuidFilter<"BankRemittanceLine"> | string
+    bordereau_id?: UuidFilter<"BankRemittanceLine"> | string
+    reglement_id?: UuidFilter<"BankRemittanceLine"> | string
+    montant_tnd?: DecimalFilter<"BankRemittanceLine"> | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFilter<"BankRemittanceLine"> | boolean
+    statut_ligne?: EnumRemittanceLineStatusFilter<"BankRemittanceLine"> | $Enums.RemittanceLineStatus
+    date_sort?: DateTimeNullableFilter<"BankRemittanceLine"> | Date | string | null
+    frais_bancaires_tnd?: DecimalFilter<"BankRemittanceLine"> | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFilter<"BankRemittanceLine"> | Date | string
+  }
+
+  export type PaymentRegularizationUpsertWithWhereUniqueWithoutReglement_regularisationInput = {
+    where: PaymentRegularizationWhereUniqueInput
+    update: XOR<PaymentRegularizationUpdateWithoutReglement_regularisationInput, PaymentRegularizationUncheckedUpdateWithoutReglement_regularisationInput>
+    create: XOR<PaymentRegularizationCreateWithoutReglement_regularisationInput, PaymentRegularizationUncheckedCreateWithoutReglement_regularisationInput>
+  }
+
+  export type PaymentRegularizationUpdateWithWhereUniqueWithoutReglement_regularisationInput = {
+    where: PaymentRegularizationWhereUniqueInput
+    data: XOR<PaymentRegularizationUpdateWithoutReglement_regularisationInput, PaymentRegularizationUncheckedUpdateWithoutReglement_regularisationInput>
+  }
+
+  export type PaymentRegularizationUpdateManyWithWhereWithoutReglement_regularisationInput = {
+    where: PaymentRegularizationScalarWhereInput
+    data: XOR<PaymentRegularizationUpdateManyMutationInput, PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationInput>
+  }
+
+  export type PaymentRegularizationScalarWhereInput = {
+    AND?: PaymentRegularizationScalarWhereInput | PaymentRegularizationScalarWhereInput[]
+    OR?: PaymentRegularizationScalarWhereInput[]
+    NOT?: PaymentRegularizationScalarWhereInput | PaymentRegularizationScalarWhereInput[]
+    id?: UuidFilter<"PaymentRegularization"> | string
+    tenant_id?: UuidFilter<"PaymentRegularization"> | string
+    reglement_regularisation_id?: UuidFilter<"PaymentRegularization"> | string
+    reglement_impaye_id?: UuidFilter<"PaymentRegularization"> | string
+    montant_impute_tnd?: DecimalFilter<"PaymentRegularization"> | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFilter<"PaymentRegularization"> | Date | string
+    statut?: EnumAllocationStatusFilter<"PaymentRegularization"> | $Enums.AllocationStatus
+    cancelled_at?: DateTimeNullableFilter<"PaymentRegularization"> | Date | string | null
+    cancelled_by?: UuidNullableFilter<"PaymentRegularization"> | string | null
+    motif_annulation?: StringNullableFilter<"PaymentRegularization"> | string | null
+    created_at?: DateTimeFilter<"PaymentRegularization"> | Date | string
+    created_by?: UuidFilter<"PaymentRegularization"> | string
+  }
+
+  export type PaymentRegularizationUpsertWithWhereUniqueWithoutReglement_impayeInput = {
+    where: PaymentRegularizationWhereUniqueInput
+    update: XOR<PaymentRegularizationUpdateWithoutReglement_impayeInput, PaymentRegularizationUncheckedUpdateWithoutReglement_impayeInput>
+    create: XOR<PaymentRegularizationCreateWithoutReglement_impayeInput, PaymentRegularizationUncheckedCreateWithoutReglement_impayeInput>
+  }
+
+  export type PaymentRegularizationUpdateWithWhereUniqueWithoutReglement_impayeInput = {
+    where: PaymentRegularizationWhereUniqueInput
+    data: XOR<PaymentRegularizationUpdateWithoutReglement_impayeInput, PaymentRegularizationUncheckedUpdateWithoutReglement_impayeInput>
+  }
+
+  export type PaymentRegularizationUpdateManyWithWhereWithoutReglement_impayeInput = {
+    where: PaymentRegularizationScalarWhereInput
+    data: XOR<PaymentRegularizationUpdateManyMutationInput, PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeInput>
+  }
+
   export type CustomerPaymentCreateWithoutWithholding_taxInput = {
     id?: string
     tenant_id: string
@@ -109621,9 +116141,12 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -109637,6 +116160,9 @@ export namespace Prisma {
     motif_rejet_ref?: ReasonActionCreateNestedOneWithoutRejected_paymentsInput
     allocations?: PaymentAllocationCreateNestedManyWithoutReglementInput
     movements?: TreasuryMovementCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentUncheckedCreateWithoutWithholding_taxInput = {
@@ -109662,10 +116188,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet_id?: string | null
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -109676,6 +116205,9 @@ export namespace Prisma {
     version_lock?: number
     allocations?: PaymentAllocationUncheckedCreateNestedManyWithoutReglementInput
     movements?: TreasuryMovementUncheckedCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineUncheckedCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentCreateOrConnectWithoutWithholding_taxInput = {
@@ -109715,9 +116247,12 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -109731,6 +116266,9 @@ export namespace Prisma {
     motif_rejet_ref?: ReasonActionUpdateOneWithoutRejected_paymentsNestedInput
     allocations?: PaymentAllocationUpdateManyWithoutReglementNestedInput
     movements?: TreasuryMovementUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentUncheckedUpdateWithoutWithholding_taxInput = {
@@ -109756,10 +116294,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -109770,6 +116311,9 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     allocations?: PaymentAllocationUncheckedUpdateManyWithoutReglementNestedInput
     movements?: TreasuryMovementUncheckedUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUncheckedUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentCreateWithoutAllocationsInput = {
@@ -109793,9 +116337,12 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -109809,6 +116356,9 @@ export namespace Prisma {
     motif_rejet_ref?: ReasonActionCreateNestedOneWithoutRejected_paymentsInput
     withholding_tax?: WithholdingTaxCreateNestedOneWithoutReglementInput
     movements?: TreasuryMovementCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentUncheckedCreateWithoutAllocationsInput = {
@@ -109834,10 +116384,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet_id?: string | null
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -109848,6 +116401,9 @@ export namespace Prisma {
     version_lock?: number
     withholding_tax?: WithholdingTaxUncheckedCreateNestedOneWithoutReglementInput
     movements?: TreasuryMovementUncheckedCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineUncheckedCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_impayeInput
   }
 
   export type CustomerPaymentCreateOrConnectWithoutAllocationsInput = {
@@ -110041,9 +116597,12 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -110057,6 +116616,9 @@ export namespace Prisma {
     motif_rejet_ref?: ReasonActionUpdateOneWithoutRejected_paymentsNestedInput
     withholding_tax?: WithholdingTaxUpdateOneWithoutReglementNestedInput
     movements?: TreasuryMovementUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentUncheckedUpdateWithoutAllocationsInput = {
@@ -110082,10 +116644,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -110096,6 +116661,9 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     withholding_tax?: WithholdingTaxUncheckedUpdateOneWithoutReglementNestedInput
     movements?: TreasuryMovementUncheckedUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUncheckedUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type SalesInvoiceUpsertWithoutPayment_allocationsInput = {
@@ -110262,6 +116830,934 @@ export namespace Prisma {
     montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     montant_regle_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     statut?: EnumPaymentScheduleStatusFieldUpdateOperationsInput | $Enums.PaymentScheduleStatus
+  }
+
+  export type TreasuryAccountCreateWithoutRemittancesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    type_compte: $Enums.TreasuryAccountType
+    devise?: string
+    banque_nom?: string | null
+    rib_iban?: string | null
+    agence?: string | null
+    solde_initial_tnd?: Decimal | DecimalJsLike | number | string
+    solde_courant_tnd?: Decimal | DecimalJsLike | number | string
+    gestion_session_requise?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    movements?: TreasuryMovementCreateNestedManyWithoutCompteInput
+    payments?: CustomerPaymentCreateNestedManyWithoutCompteInput
+  }
+
+  export type TreasuryAccountUncheckedCreateWithoutRemittancesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    type_compte: $Enums.TreasuryAccountType
+    devise?: string
+    banque_nom?: string | null
+    rib_iban?: string | null
+    agence?: string | null
+    solde_initial_tnd?: Decimal | DecimalJsLike | number | string
+    solde_courant_tnd?: Decimal | DecimalJsLike | number | string
+    gestion_session_requise?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    movements?: TreasuryMovementUncheckedCreateNestedManyWithoutCompteInput
+    payments?: CustomerPaymentUncheckedCreateNestedManyWithoutCompteInput
+  }
+
+  export type TreasuryAccountCreateOrConnectWithoutRemittancesInput = {
+    where: TreasuryAccountWhereUniqueInput
+    create: XOR<TreasuryAccountCreateWithoutRemittancesInput, TreasuryAccountUncheckedCreateWithoutRemittancesInput>
+  }
+
+  export type BankRemittanceLineCreateWithoutBordereauInput = {
+    id?: string
+    tenant_id: string
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    est_representation?: boolean
+    statut_ligne?: $Enums.RemittanceLineStatus
+    date_sort?: Date | string | null
+    frais_bancaires_tnd?: Decimal | DecimalJsLike | number | string
+    created_at?: Date | string
+    reglement: CustomerPaymentCreateNestedOneWithoutRemittance_linesInput
+  }
+
+  export type BankRemittanceLineUncheckedCreateWithoutBordereauInput = {
+    id?: string
+    tenant_id: string
+    reglement_id: string
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    est_representation?: boolean
+    statut_ligne?: $Enums.RemittanceLineStatus
+    date_sort?: Date | string | null
+    frais_bancaires_tnd?: Decimal | DecimalJsLike | number | string
+    created_at?: Date | string
+  }
+
+  export type BankRemittanceLineCreateOrConnectWithoutBordereauInput = {
+    where: BankRemittanceLineWhereUniqueInput
+    create: XOR<BankRemittanceLineCreateWithoutBordereauInput, BankRemittanceLineUncheckedCreateWithoutBordereauInput>
+  }
+
+  export type BankRemittanceLineCreateManyBordereauInputEnvelope = {
+    data: BankRemittanceLineCreateManyBordereauInput | BankRemittanceLineCreateManyBordereauInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TreasuryMovementCreateWithoutBordereauInput = {
+    id?: string
+    tenant_id: string
+    session_caisse_id?: string | null
+    type_mouvement: $Enums.TreasuryMovementType
+    sens: $Enums.TreasuryMovementDirection
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    solde_avant_tnd: Decimal | DecimalJsLike | number | string
+    solde_apres_tnd: Decimal | DecimalJsLike | number | string
+    date_mouvement?: Date | string
+    reference_externe?: string | null
+    motif?: string | null
+    created_at?: Date | string
+    created_by: string
+    compte: TreasuryAccountCreateNestedOneWithoutMovementsInput
+    reglement?: CustomerPaymentCreateNestedOneWithoutMovementsInput
+  }
+
+  export type TreasuryMovementUncheckedCreateWithoutBordereauInput = {
+    id?: string
+    tenant_id: string
+    compte_tresorerie_id: string
+    session_caisse_id?: string | null
+    reglement_id?: string | null
+    type_mouvement: $Enums.TreasuryMovementType
+    sens: $Enums.TreasuryMovementDirection
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    solde_avant_tnd: Decimal | DecimalJsLike | number | string
+    solde_apres_tnd: Decimal | DecimalJsLike | number | string
+    date_mouvement?: Date | string
+    reference_externe?: string | null
+    motif?: string | null
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type TreasuryMovementCreateOrConnectWithoutBordereauInput = {
+    where: TreasuryMovementWhereUniqueInput
+    create: XOR<TreasuryMovementCreateWithoutBordereauInput, TreasuryMovementUncheckedCreateWithoutBordereauInput>
+  }
+
+  export type TreasuryMovementCreateManyBordereauInputEnvelope = {
+    data: TreasuryMovementCreateManyBordereauInput | TreasuryMovementCreateManyBordereauInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type TreasuryAccountUpsertWithoutRemittancesInput = {
+    update: XOR<TreasuryAccountUpdateWithoutRemittancesInput, TreasuryAccountUncheckedUpdateWithoutRemittancesInput>
+    create: XOR<TreasuryAccountCreateWithoutRemittancesInput, TreasuryAccountUncheckedCreateWithoutRemittancesInput>
+    where?: TreasuryAccountWhereInput
+  }
+
+  export type TreasuryAccountUpdateToOneWithWhereWithoutRemittancesInput = {
+    where?: TreasuryAccountWhereInput
+    data: XOR<TreasuryAccountUpdateWithoutRemittancesInput, TreasuryAccountUncheckedUpdateWithoutRemittancesInput>
+  }
+
+  export type TreasuryAccountUpdateWithoutRemittancesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    type_compte?: EnumTreasuryAccountTypeFieldUpdateOperationsInput | $Enums.TreasuryAccountType
+    devise?: StringFieldUpdateOperationsInput | string
+    banque_nom?: NullableStringFieldUpdateOperationsInput | string | null
+    rib_iban?: NullableStringFieldUpdateOperationsInput | string | null
+    agence?: NullableStringFieldUpdateOperationsInput | string | null
+    solde_initial_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_courant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gestion_session_requise?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    movements?: TreasuryMovementUpdateManyWithoutCompteNestedInput
+    payments?: CustomerPaymentUpdateManyWithoutCompteNestedInput
+  }
+
+  export type TreasuryAccountUncheckedUpdateWithoutRemittancesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    type_compte?: EnumTreasuryAccountTypeFieldUpdateOperationsInput | $Enums.TreasuryAccountType
+    devise?: StringFieldUpdateOperationsInput | string
+    banque_nom?: NullableStringFieldUpdateOperationsInput | string | null
+    rib_iban?: NullableStringFieldUpdateOperationsInput | string | null
+    agence?: NullableStringFieldUpdateOperationsInput | string | null
+    solde_initial_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_courant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    gestion_session_requise?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    movements?: TreasuryMovementUncheckedUpdateManyWithoutCompteNestedInput
+    payments?: CustomerPaymentUncheckedUpdateManyWithoutCompteNestedInput
+  }
+
+  export type BankRemittanceLineUpsertWithWhereUniqueWithoutBordereauInput = {
+    where: BankRemittanceLineWhereUniqueInput
+    update: XOR<BankRemittanceLineUpdateWithoutBordereauInput, BankRemittanceLineUncheckedUpdateWithoutBordereauInput>
+    create: XOR<BankRemittanceLineCreateWithoutBordereauInput, BankRemittanceLineUncheckedCreateWithoutBordereauInput>
+  }
+
+  export type BankRemittanceLineUpdateWithWhereUniqueWithoutBordereauInput = {
+    where: BankRemittanceLineWhereUniqueInput
+    data: XOR<BankRemittanceLineUpdateWithoutBordereauInput, BankRemittanceLineUncheckedUpdateWithoutBordereauInput>
+  }
+
+  export type BankRemittanceLineUpdateManyWithWhereWithoutBordereauInput = {
+    where: BankRemittanceLineScalarWhereInput
+    data: XOR<BankRemittanceLineUpdateManyMutationInput, BankRemittanceLineUncheckedUpdateManyWithoutBordereauInput>
+  }
+
+  export type TreasuryMovementUpsertWithWhereUniqueWithoutBordereauInput = {
+    where: TreasuryMovementWhereUniqueInput
+    update: XOR<TreasuryMovementUpdateWithoutBordereauInput, TreasuryMovementUncheckedUpdateWithoutBordereauInput>
+    create: XOR<TreasuryMovementCreateWithoutBordereauInput, TreasuryMovementUncheckedCreateWithoutBordereauInput>
+  }
+
+  export type TreasuryMovementUpdateWithWhereUniqueWithoutBordereauInput = {
+    where: TreasuryMovementWhereUniqueInput
+    data: XOR<TreasuryMovementUpdateWithoutBordereauInput, TreasuryMovementUncheckedUpdateWithoutBordereauInput>
+  }
+
+  export type TreasuryMovementUpdateManyWithWhereWithoutBordereauInput = {
+    where: TreasuryMovementScalarWhereInput
+    data: XOR<TreasuryMovementUpdateManyMutationInput, TreasuryMovementUncheckedUpdateManyWithoutBordereauInput>
+  }
+
+  export type BankRemittanceCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    numero_bordereau: string
+    exercice_comptable: number
+    type_bordereau: $Enums.RemittanceType
+    date_remise: Date | string
+    statut?: $Enums.RemittanceStatus
+    nb_pieces?: number
+    montant_total_tnd?: Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    notes?: string | null
+    submitted_at?: Date | string | null
+    submitted_by?: string | null
+    closed_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    compte_banque: TreasuryAccountCreateNestedOneWithoutRemittancesInput
+    movements?: TreasuryMovementCreateNestedManyWithoutBordereauInput
+  }
+
+  export type BankRemittanceUncheckedCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    numero_bordereau: string
+    exercice_comptable: number
+    compte_banque_id: string
+    type_bordereau: $Enums.RemittanceType
+    date_remise: Date | string
+    statut?: $Enums.RemittanceStatus
+    nb_pieces?: number
+    montant_total_tnd?: Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    notes?: string | null
+    submitted_at?: Date | string | null
+    submitted_by?: string | null
+    closed_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    movements?: TreasuryMovementUncheckedCreateNestedManyWithoutBordereauInput
+  }
+
+  export type BankRemittanceCreateOrConnectWithoutLignesInput = {
+    where: BankRemittanceWhereUniqueInput
+    create: XOR<BankRemittanceCreateWithoutLignesInput, BankRemittanceUncheckedCreateWithoutLignesInput>
+  }
+
+  export type CustomerPaymentCreateWithoutRemittance_linesInput = {
+    id?: string
+    tenant_id: string
+    numero_reglement: string
+    exercice_comptable: number
+    date_reglement: Date | string
+    mode_reglement: $Enums.PaymentMethod
+    session_caisse_id?: string | null
+    montant_encaisse_tnd: Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: Decimal | DecimalJsLike | number | string
+    montant_total_tnd: Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd: Decimal | DecimalJsLike | number | string
+    reference_piece?: string | null
+    banque_emettrice?: string | null
+    tireur?: string | null
+    date_echeance_piece?: Date | string | null
+    statut: $Enums.PaymentStatus
+    alerte_plafond_especes?: boolean
+    encours_libere_tnd?: Decimal | DecimalJsLike | number | string
+    date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
+    motif_rejet?: string | null
+    date_rejet?: Date | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
+    notes?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    client: CustomerCreateNestedOneWithoutPaymentsInput
+    compte?: TreasuryAccountCreateNestedOneWithoutPaymentsInput
+    motif_rejet_ref?: ReasonActionCreateNestedOneWithoutRejected_paymentsInput
+    withholding_tax?: WithholdingTaxCreateNestedOneWithoutReglementInput
+    allocations?: PaymentAllocationCreateNestedManyWithoutReglementInput
+    movements?: TreasuryMovementCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationCreateNestedManyWithoutReglement_impayeInput
+  }
+
+  export type CustomerPaymentUncheckedCreateWithoutRemittance_linesInput = {
+    id?: string
+    tenant_id: string
+    numero_reglement: string
+    exercice_comptable: number
+    client_id: string
+    date_reglement: Date | string
+    mode_reglement: $Enums.PaymentMethod
+    compte_tresorerie_id?: string | null
+    session_caisse_id?: string | null
+    montant_encaisse_tnd: Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: Decimal | DecimalJsLike | number | string
+    montant_total_tnd: Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd: Decimal | DecimalJsLike | number | string
+    reference_piece?: string | null
+    banque_emettrice?: string | null
+    tireur?: string | null
+    date_echeance_piece?: Date | string | null
+    statut: $Enums.PaymentStatus
+    alerte_plafond_especes?: boolean
+    encours_libere_tnd?: Decimal | DecimalJsLike | number | string
+    date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
+    motif_rejet_id?: string | null
+    motif_rejet?: string | null
+    date_rejet?: Date | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
+    notes?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    withholding_tax?: WithholdingTaxUncheckedCreateNestedOneWithoutReglementInput
+    allocations?: PaymentAllocationUncheckedCreateNestedManyWithoutReglementInput
+    movements?: TreasuryMovementUncheckedCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_regularisationInput
+    regularizations_in?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_impayeInput
+  }
+
+  export type CustomerPaymentCreateOrConnectWithoutRemittance_linesInput = {
+    where: CustomerPaymentWhereUniqueInput
+    create: XOR<CustomerPaymentCreateWithoutRemittance_linesInput, CustomerPaymentUncheckedCreateWithoutRemittance_linesInput>
+  }
+
+  export type BankRemittanceUpsertWithoutLignesInput = {
+    update: XOR<BankRemittanceUpdateWithoutLignesInput, BankRemittanceUncheckedUpdateWithoutLignesInput>
+    create: XOR<BankRemittanceCreateWithoutLignesInput, BankRemittanceUncheckedCreateWithoutLignesInput>
+    where?: BankRemittanceWhereInput
+  }
+
+  export type BankRemittanceUpdateToOneWithWhereWithoutLignesInput = {
+    where?: BankRemittanceWhereInput
+    data: XOR<BankRemittanceUpdateWithoutLignesInput, BankRemittanceUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type BankRemittanceUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bordereau?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    type_bordereau?: EnumRemittanceTypeFieldUpdateOperationsInput | $Enums.RemittanceType
+    date_remise?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumRemittanceStatusFieldUpdateOperationsInput | $Enums.RemittanceStatus
+    nb_pieces?: IntFieldUpdateOperationsInput | number
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    submitted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submitted_by?: NullableStringFieldUpdateOperationsInput | string | null
+    closed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    compte_banque?: TreasuryAccountUpdateOneRequiredWithoutRemittancesNestedInput
+    movements?: TreasuryMovementUpdateManyWithoutBordereauNestedInput
+  }
+
+  export type BankRemittanceUncheckedUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bordereau?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    compte_banque_id?: StringFieldUpdateOperationsInput | string
+    type_bordereau?: EnumRemittanceTypeFieldUpdateOperationsInput | $Enums.RemittanceType
+    date_remise?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumRemittanceStatusFieldUpdateOperationsInput | $Enums.RemittanceStatus
+    nb_pieces?: IntFieldUpdateOperationsInput | number
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    submitted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submitted_by?: NullableStringFieldUpdateOperationsInput | string | null
+    closed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    movements?: TreasuryMovementUncheckedUpdateManyWithoutBordereauNestedInput
+  }
+
+  export type CustomerPaymentUpsertWithoutRemittance_linesInput = {
+    update: XOR<CustomerPaymentUpdateWithoutRemittance_linesInput, CustomerPaymentUncheckedUpdateWithoutRemittance_linesInput>
+    create: XOR<CustomerPaymentCreateWithoutRemittance_linesInput, CustomerPaymentUncheckedCreateWithoutRemittance_linesInput>
+    where?: CustomerPaymentWhereInput
+  }
+
+  export type CustomerPaymentUpdateToOneWithWhereWithoutRemittance_linesInput = {
+    where?: CustomerPaymentWhereInput
+    data: XOR<CustomerPaymentUpdateWithoutRemittance_linesInput, CustomerPaymentUncheckedUpdateWithoutRemittance_linesInput>
+  }
+
+  export type CustomerPaymentUpdateWithoutRemittance_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_reglement?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    date_reglement?: DateTimeFieldUpdateOperationsInput | Date | string
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_encaisse_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reference_piece?: NullableStringFieldUpdateOperationsInput | string | null
+    banque_emettrice?: NullableStringFieldUpdateOperationsInput | string | null
+    tireur?: NullableStringFieldUpdateOperationsInput | string | null
+    date_echeance_piece?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
+    encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
+    date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    client?: CustomerUpdateOneRequiredWithoutPaymentsNestedInput
+    compte?: TreasuryAccountUpdateOneWithoutPaymentsNestedInput
+    motif_rejet_ref?: ReasonActionUpdateOneWithoutRejected_paymentsNestedInput
+    withholding_tax?: WithholdingTaxUpdateOneWithoutReglementNestedInput
+    allocations?: PaymentAllocationUpdateManyWithoutReglementNestedInput
+    movements?: TreasuryMovementUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUpdateManyWithoutReglement_impayeNestedInput
+  }
+
+  export type CustomerPaymentUncheckedUpdateWithoutRemittance_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_reglement?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    client_id?: StringFieldUpdateOperationsInput | string
+    date_reglement?: DateTimeFieldUpdateOperationsInput | Date | string
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    compte_tresorerie_id?: NullableStringFieldUpdateOperationsInput | string | null
+    session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_encaisse_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reference_piece?: NullableStringFieldUpdateOperationsInput | string | null
+    banque_emettrice?: NullableStringFieldUpdateOperationsInput | string | null
+    tireur?: NullableStringFieldUpdateOperationsInput | string | null
+    date_echeance_piece?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
+    encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
+    date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    withholding_tax?: WithholdingTaxUncheckedUpdateOneWithoutReglementNestedInput
+    allocations?: PaymentAllocationUncheckedUpdateManyWithoutReglementNestedInput
+    movements?: TreasuryMovementUncheckedUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeNestedInput
+  }
+
+  export type CustomerPaymentCreateWithoutRegularizations_outInput = {
+    id?: string
+    tenant_id: string
+    numero_reglement: string
+    exercice_comptable: number
+    date_reglement: Date | string
+    mode_reglement: $Enums.PaymentMethod
+    session_caisse_id?: string | null
+    montant_encaisse_tnd: Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: Decimal | DecimalJsLike | number | string
+    montant_total_tnd: Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd: Decimal | DecimalJsLike | number | string
+    reference_piece?: string | null
+    banque_emettrice?: string | null
+    tireur?: string | null
+    date_echeance_piece?: Date | string | null
+    statut: $Enums.PaymentStatus
+    alerte_plafond_especes?: boolean
+    encours_libere_tnd?: Decimal | DecimalJsLike | number | string
+    date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
+    motif_rejet?: string | null
+    date_rejet?: Date | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
+    notes?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    client: CustomerCreateNestedOneWithoutPaymentsInput
+    compte?: TreasuryAccountCreateNestedOneWithoutPaymentsInput
+    motif_rejet_ref?: ReasonActionCreateNestedOneWithoutRejected_paymentsInput
+    withholding_tax?: WithholdingTaxCreateNestedOneWithoutReglementInput
+    allocations?: PaymentAllocationCreateNestedManyWithoutReglementInput
+    movements?: TreasuryMovementCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineCreateNestedManyWithoutReglementInput
+    regularizations_in?: PaymentRegularizationCreateNestedManyWithoutReglement_impayeInput
+  }
+
+  export type CustomerPaymentUncheckedCreateWithoutRegularizations_outInput = {
+    id?: string
+    tenant_id: string
+    numero_reglement: string
+    exercice_comptable: number
+    client_id: string
+    date_reglement: Date | string
+    mode_reglement: $Enums.PaymentMethod
+    compte_tresorerie_id?: string | null
+    session_caisse_id?: string | null
+    montant_encaisse_tnd: Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: Decimal | DecimalJsLike | number | string
+    montant_total_tnd: Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd: Decimal | DecimalJsLike | number | string
+    reference_piece?: string | null
+    banque_emettrice?: string | null
+    tireur?: string | null
+    date_echeance_piece?: Date | string | null
+    statut: $Enums.PaymentStatus
+    alerte_plafond_especes?: boolean
+    encours_libere_tnd?: Decimal | DecimalJsLike | number | string
+    date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
+    motif_rejet_id?: string | null
+    motif_rejet?: string | null
+    date_rejet?: Date | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
+    notes?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    withholding_tax?: WithholdingTaxUncheckedCreateNestedOneWithoutReglementInput
+    allocations?: PaymentAllocationUncheckedCreateNestedManyWithoutReglementInput
+    movements?: TreasuryMovementUncheckedCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineUncheckedCreateNestedManyWithoutReglementInput
+    regularizations_in?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_impayeInput
+  }
+
+  export type CustomerPaymentCreateOrConnectWithoutRegularizations_outInput = {
+    where: CustomerPaymentWhereUniqueInput
+    create: XOR<CustomerPaymentCreateWithoutRegularizations_outInput, CustomerPaymentUncheckedCreateWithoutRegularizations_outInput>
+  }
+
+  export type CustomerPaymentCreateWithoutRegularizations_inInput = {
+    id?: string
+    tenant_id: string
+    numero_reglement: string
+    exercice_comptable: number
+    date_reglement: Date | string
+    mode_reglement: $Enums.PaymentMethod
+    session_caisse_id?: string | null
+    montant_encaisse_tnd: Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: Decimal | DecimalJsLike | number | string
+    montant_total_tnd: Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd: Decimal | DecimalJsLike | number | string
+    reference_piece?: string | null
+    banque_emettrice?: string | null
+    tireur?: string | null
+    date_echeance_piece?: Date | string | null
+    statut: $Enums.PaymentStatus
+    alerte_plafond_especes?: boolean
+    encours_libere_tnd?: Decimal | DecimalJsLike | number | string
+    date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
+    motif_rejet?: string | null
+    date_rejet?: Date | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
+    notes?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    client: CustomerCreateNestedOneWithoutPaymentsInput
+    compte?: TreasuryAccountCreateNestedOneWithoutPaymentsInput
+    motif_rejet_ref?: ReasonActionCreateNestedOneWithoutRejected_paymentsInput
+    withholding_tax?: WithholdingTaxCreateNestedOneWithoutReglementInput
+    allocations?: PaymentAllocationCreateNestedManyWithoutReglementInput
+    movements?: TreasuryMovementCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationCreateNestedManyWithoutReglement_regularisationInput
+  }
+
+  export type CustomerPaymentUncheckedCreateWithoutRegularizations_inInput = {
+    id?: string
+    tenant_id: string
+    numero_reglement: string
+    exercice_comptable: number
+    client_id: string
+    date_reglement: Date | string
+    mode_reglement: $Enums.PaymentMethod
+    compte_tresorerie_id?: string | null
+    session_caisse_id?: string | null
+    montant_encaisse_tnd: Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: Decimal | DecimalJsLike | number | string
+    montant_total_tnd: Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd: Decimal | DecimalJsLike | number | string
+    reference_piece?: string | null
+    banque_emettrice?: string | null
+    tireur?: string | null
+    date_echeance_piece?: Date | string | null
+    statut: $Enums.PaymentStatus
+    alerte_plafond_especes?: boolean
+    encours_libere_tnd?: Decimal | DecimalJsLike | number | string
+    date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
+    motif_rejet_id?: string | null
+    motif_rejet?: string | null
+    date_rejet?: Date | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
+    notes?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    withholding_tax?: WithholdingTaxUncheckedCreateNestedOneWithoutReglementInput
+    allocations?: PaymentAllocationUncheckedCreateNestedManyWithoutReglementInput
+    movements?: TreasuryMovementUncheckedCreateNestedManyWithoutReglementInput
+    remittance_lines?: BankRemittanceLineUncheckedCreateNestedManyWithoutReglementInput
+    regularizations_out?: PaymentRegularizationUncheckedCreateNestedManyWithoutReglement_regularisationInput
+  }
+
+  export type CustomerPaymentCreateOrConnectWithoutRegularizations_inInput = {
+    where: CustomerPaymentWhereUniqueInput
+    create: XOR<CustomerPaymentCreateWithoutRegularizations_inInput, CustomerPaymentUncheckedCreateWithoutRegularizations_inInput>
+  }
+
+  export type CustomerPaymentUpsertWithoutRegularizations_outInput = {
+    update: XOR<CustomerPaymentUpdateWithoutRegularizations_outInput, CustomerPaymentUncheckedUpdateWithoutRegularizations_outInput>
+    create: XOR<CustomerPaymentCreateWithoutRegularizations_outInput, CustomerPaymentUncheckedCreateWithoutRegularizations_outInput>
+    where?: CustomerPaymentWhereInput
+  }
+
+  export type CustomerPaymentUpdateToOneWithWhereWithoutRegularizations_outInput = {
+    where?: CustomerPaymentWhereInput
+    data: XOR<CustomerPaymentUpdateWithoutRegularizations_outInput, CustomerPaymentUncheckedUpdateWithoutRegularizations_outInput>
+  }
+
+  export type CustomerPaymentUpdateWithoutRegularizations_outInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_reglement?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    date_reglement?: DateTimeFieldUpdateOperationsInput | Date | string
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_encaisse_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reference_piece?: NullableStringFieldUpdateOperationsInput | string | null
+    banque_emettrice?: NullableStringFieldUpdateOperationsInput | string | null
+    tireur?: NullableStringFieldUpdateOperationsInput | string | null
+    date_echeance_piece?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
+    encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
+    date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    client?: CustomerUpdateOneRequiredWithoutPaymentsNestedInput
+    compte?: TreasuryAccountUpdateOneWithoutPaymentsNestedInput
+    motif_rejet_ref?: ReasonActionUpdateOneWithoutRejected_paymentsNestedInput
+    withholding_tax?: WithholdingTaxUpdateOneWithoutReglementNestedInput
+    allocations?: PaymentAllocationUpdateManyWithoutReglementNestedInput
+    movements?: TreasuryMovementUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUpdateManyWithoutReglementNestedInput
+    regularizations_in?: PaymentRegularizationUpdateManyWithoutReglement_impayeNestedInput
+  }
+
+  export type CustomerPaymentUncheckedUpdateWithoutRegularizations_outInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_reglement?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    client_id?: StringFieldUpdateOperationsInput | string
+    date_reglement?: DateTimeFieldUpdateOperationsInput | Date | string
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    compte_tresorerie_id?: NullableStringFieldUpdateOperationsInput | string | null
+    session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_encaisse_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reference_piece?: NullableStringFieldUpdateOperationsInput | string | null
+    banque_emettrice?: NullableStringFieldUpdateOperationsInput | string | null
+    tireur?: NullableStringFieldUpdateOperationsInput | string | null
+    date_echeance_piece?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
+    encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
+    date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    withholding_tax?: WithholdingTaxUncheckedUpdateOneWithoutReglementNestedInput
+    allocations?: PaymentAllocationUncheckedUpdateManyWithoutReglementNestedInput
+    movements?: TreasuryMovementUncheckedUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUncheckedUpdateManyWithoutReglementNestedInput
+    regularizations_in?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeNestedInput
+  }
+
+  export type CustomerPaymentUpsertWithoutRegularizations_inInput = {
+    update: XOR<CustomerPaymentUpdateWithoutRegularizations_inInput, CustomerPaymentUncheckedUpdateWithoutRegularizations_inInput>
+    create: XOR<CustomerPaymentCreateWithoutRegularizations_inInput, CustomerPaymentUncheckedCreateWithoutRegularizations_inInput>
+    where?: CustomerPaymentWhereInput
+  }
+
+  export type CustomerPaymentUpdateToOneWithWhereWithoutRegularizations_inInput = {
+    where?: CustomerPaymentWhereInput
+    data: XOR<CustomerPaymentUpdateWithoutRegularizations_inInput, CustomerPaymentUncheckedUpdateWithoutRegularizations_inInput>
+  }
+
+  export type CustomerPaymentUpdateWithoutRegularizations_inInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_reglement?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    date_reglement?: DateTimeFieldUpdateOperationsInput | Date | string
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_encaisse_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reference_piece?: NullableStringFieldUpdateOperationsInput | string | null
+    banque_emettrice?: NullableStringFieldUpdateOperationsInput | string | null
+    tireur?: NullableStringFieldUpdateOperationsInput | string | null
+    date_echeance_piece?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
+    encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
+    date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    client?: CustomerUpdateOneRequiredWithoutPaymentsNestedInput
+    compte?: TreasuryAccountUpdateOneWithoutPaymentsNestedInput
+    motif_rejet_ref?: ReasonActionUpdateOneWithoutRejected_paymentsNestedInput
+    withholding_tax?: WithholdingTaxUpdateOneWithoutReglementNestedInput
+    allocations?: PaymentAllocationUpdateManyWithoutReglementNestedInput
+    movements?: TreasuryMovementUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUpdateManyWithoutReglement_regularisationNestedInput
+  }
+
+  export type CustomerPaymentUncheckedUpdateWithoutRegularizations_inInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_reglement?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    client_id?: StringFieldUpdateOperationsInput | string
+    date_reglement?: DateTimeFieldUpdateOperationsInput | Date | string
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    compte_tresorerie_id?: NullableStringFieldUpdateOperationsInput | string | null
+    session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_encaisse_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_rs_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_non_lettre_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reference_piece?: NullableStringFieldUpdateOperationsInput | string | null
+    banque_emettrice?: NullableStringFieldUpdateOperationsInput | string | null
+    tireur?: NullableStringFieldUpdateOperationsInput | string | null
+    date_echeance_piece?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    statut?: EnumPaymentStatusFieldUpdateOperationsInput | $Enums.PaymentStatus
+    alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
+    encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
+    date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    withholding_tax?: WithholdingTaxUncheckedUpdateOneWithoutReglementNestedInput
+    allocations?: PaymentAllocationUncheckedUpdateManyWithoutReglementNestedInput
+    movements?: TreasuryMovementUncheckedUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUncheckedUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationNestedInput
   }
 
   export type VocabularyCreateManyVocabulary_typeInput = {
@@ -115309,9 +122805,12 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -115817,9 +123316,12 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -115833,6 +123335,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUpdateOneWithoutReglementNestedInput
     allocations?: PaymentAllocationUpdateManyWithoutReglementNestedInput
     movements?: TreasuryMovementUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentUncheckedUpdateWithoutMotif_rejet_refInput = {
@@ -115858,9 +123363,12 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -115872,6 +123380,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUncheckedUpdateOneWithoutReglementNestedInput
     allocations?: PaymentAllocationUncheckedUpdateManyWithoutReglementNestedInput
     movements?: TreasuryMovementUncheckedUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUncheckedUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentUncheckedUpdateManyWithoutMotif_rejet_refInput = {
@@ -115897,9 +123408,12 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -116452,10 +123966,13 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet_id?: string | null
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
@@ -117257,9 +124774,12 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -117273,6 +124793,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUpdateOneWithoutReglementNestedInput
     allocations?: PaymentAllocationUpdateManyWithoutReglementNestedInput
     movements?: TreasuryMovementUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentUncheckedUpdateWithoutClientInput = {
@@ -117297,10 +124820,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -117312,6 +124838,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUncheckedUpdateOneWithoutReglementNestedInput
     allocations?: PaymentAllocationUncheckedUpdateManyWithoutReglementNestedInput
     movements?: TreasuryMovementUncheckedUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUncheckedUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentUncheckedUpdateManyWithoutClientInput = {
@@ -117336,10 +124865,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -120924,13 +128456,39 @@ export namespace Prisma {
     alerte_plafond_especes?: boolean
     encours_libere_tnd?: Decimal | DecimalJsLike | number | string
     date_encaissement?: Date | string | null
+    politique_impaye_appliquee?: $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: Decimal | DecimalJsLike | number | string
     motif_rejet_id?: string | null
     motif_rejet?: string | null
     date_rejet?: Date | string | null
-    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: Decimal | DecimalJsLike | number | string
+    nb_rejets?: number
     notes?: string | null
     montant_lettres_fr?: string | null
     montant_lettres_ar?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type BankRemittanceCreateManyCompte_banqueInput = {
+    id?: string
+    tenant_id: string
+    numero_bordereau: string
+    exercice_comptable: number
+    type_bordereau: $Enums.RemittanceType
+    date_remise: Date | string
+    statut?: $Enums.RemittanceStatus
+    nb_pieces?: number
+    montant_total_tnd?: Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    notes?: string | null
+    submitted_at?: Date | string | null
+    submitted_by?: string | null
+    closed_at?: Date | string | null
     created_at?: Date | string
     created_by: string
     updated_at?: Date | string
@@ -120942,7 +128500,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
     session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
-    bordereau_id?: NullableStringFieldUpdateOperationsInput | string | null
     type_mouvement?: EnumTreasuryMovementTypeFieldUpdateOperationsInput | $Enums.TreasuryMovementType
     sens?: EnumTreasuryMovementDirectionFieldUpdateOperationsInput | $Enums.TreasuryMovementDirection
     montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -120954,6 +128511,7 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     reglement?: CustomerPaymentUpdateOneWithoutMovementsNestedInput
+    bordereau?: BankRemittanceUpdateOneWithoutMovementsNestedInput
   }
 
   export type TreasuryMovementUncheckedUpdateWithoutCompteInput = {
@@ -121013,9 +128571,12 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -121029,6 +128590,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUpdateOneWithoutReglementNestedInput
     allocations?: PaymentAllocationUpdateManyWithoutReglementNestedInput
     movements?: TreasuryMovementUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentUncheckedUpdateWithoutCompteInput = {
@@ -121053,10 +128617,13 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
@@ -121068,6 +128635,9 @@ export namespace Prisma {
     withholding_tax?: WithholdingTaxUncheckedUpdateOneWithoutReglementNestedInput
     allocations?: PaymentAllocationUncheckedUpdateManyWithoutReglementNestedInput
     movements?: TreasuryMovementUncheckedUpdateManyWithoutReglementNestedInput
+    remittance_lines?: BankRemittanceLineUncheckedUpdateManyWithoutReglementNestedInput
+    regularizations_out?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationNestedInput
+    regularizations_in?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeNestedInput
   }
 
   export type CustomerPaymentUncheckedUpdateManyWithoutCompteInput = {
@@ -121092,13 +128662,89 @@ export namespace Prisma {
     alerte_plafond_especes?: BoolFieldUpdateOperationsInput | boolean
     encours_libere_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     date_encaissement?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    politique_impaye_appliquee?: NullableEnumUnpaidHandlingPolicyFieldUpdateOperationsInput | $Enums.UnpaidHandlingPolicy | null
+    reliquat_impaye_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     motif_rejet_id?: NullableStringFieldUpdateOperationsInput | string | null
     motif_rejet?: NullableStringFieldUpdateOperationsInput | string | null
     date_rejet?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
-    frais_rejet_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    frais_rejet_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    nb_rejets?: IntFieldUpdateOperationsInput | number
     notes?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
     montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type BankRemittanceUpdateWithoutCompte_banqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bordereau?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    type_bordereau?: EnumRemittanceTypeFieldUpdateOperationsInput | $Enums.RemittanceType
+    date_remise?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumRemittanceStatusFieldUpdateOperationsInput | $Enums.RemittanceStatus
+    nb_pieces?: IntFieldUpdateOperationsInput | number
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    submitted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submitted_by?: NullableStringFieldUpdateOperationsInput | string | null
+    closed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: BankRemittanceLineUpdateManyWithoutBordereauNestedInput
+    movements?: TreasuryMovementUpdateManyWithoutBordereauNestedInput
+  }
+
+  export type BankRemittanceUncheckedUpdateWithoutCompte_banqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bordereau?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    type_bordereau?: EnumRemittanceTypeFieldUpdateOperationsInput | $Enums.RemittanceType
+    date_remise?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumRemittanceStatusFieldUpdateOperationsInput | $Enums.RemittanceStatus
+    nb_pieces?: IntFieldUpdateOperationsInput | number
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    submitted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submitted_by?: NullableStringFieldUpdateOperationsInput | string | null
+    closed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: BankRemittanceLineUncheckedUpdateManyWithoutBordereauNestedInput
+    movements?: TreasuryMovementUncheckedUpdateManyWithoutBordereauNestedInput
+  }
+
+  export type BankRemittanceUncheckedUpdateManyWithoutCompte_banqueInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bordereau?: StringFieldUpdateOperationsInput | string
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    type_bordereau?: EnumRemittanceTypeFieldUpdateOperationsInput | $Enums.RemittanceType
+    date_remise?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumRemittanceStatusFieldUpdateOperationsInput | $Enums.RemittanceStatus
+    nb_pieces?: IntFieldUpdateOperationsInput | number
+    montant_total_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    submitted_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    submitted_by?: NullableStringFieldUpdateOperationsInput | string | null
+    closed_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -121135,6 +128781,46 @@ export namespace Prisma {
     date_mouvement?: Date | string
     reference_externe?: string | null
     motif?: string | null
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type BankRemittanceLineCreateManyReglementInput = {
+    id?: string
+    tenant_id: string
+    bordereau_id: string
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    est_representation?: boolean
+    statut_ligne?: $Enums.RemittanceLineStatus
+    date_sort?: Date | string | null
+    frais_bancaires_tnd?: Decimal | DecimalJsLike | number | string
+    created_at?: Date | string
+  }
+
+  export type PaymentRegularizationCreateManyReglement_regularisationInput = {
+    id?: string
+    tenant_id: string
+    reglement_impaye_id: string
+    montant_impute_tnd: Decimal | DecimalJsLike | number | string
+    date_imputation?: Date | string
+    statut?: $Enums.AllocationStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type PaymentRegularizationCreateManyReglement_impayeInput = {
+    id?: string
+    tenant_id: string
+    reglement_regularisation_id: string
+    montant_impute_tnd: Decimal | DecimalJsLike | number | string
+    date_imputation?: Date | string
+    statut?: $Enums.AllocationStatus
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
     created_at?: Date | string
     created_by: string
   }
@@ -121188,7 +128874,6 @@ export namespace Prisma {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
     session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
-    bordereau_id?: NullableStringFieldUpdateOperationsInput | string | null
     type_mouvement?: EnumTreasuryMovementTypeFieldUpdateOperationsInput | $Enums.TreasuryMovementType
     sens?: EnumTreasuryMovementDirectionFieldUpdateOperationsInput | $Enums.TreasuryMovementDirection
     montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -121200,6 +128885,7 @@ export namespace Prisma {
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     compte?: TreasuryAccountUpdateOneRequiredWithoutMovementsNestedInput
+    bordereau?: BankRemittanceUpdateOneWithoutMovementsNestedInput
   }
 
   export type TreasuryMovementUncheckedUpdateWithoutReglementInput = {
@@ -121226,6 +128912,246 @@ export namespace Prisma {
     compte_tresorerie_id?: StringFieldUpdateOperationsInput | string
     session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
     bordereau_id?: NullableStringFieldUpdateOperationsInput | string | null
+    type_mouvement?: EnumTreasuryMovementTypeFieldUpdateOperationsInput | $Enums.TreasuryMovementType
+    sens?: EnumTreasuryMovementDirectionFieldUpdateOperationsInput | $Enums.TreasuryMovementDirection
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_avant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference_externe?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BankRemittanceLineUpdateWithoutReglementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFieldUpdateOperationsInput | boolean
+    statut_ligne?: EnumRemittanceLineStatusFieldUpdateOperationsInput | $Enums.RemittanceLineStatus
+    date_sort?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_bancaires_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    bordereau?: BankRemittanceUpdateOneRequiredWithoutLignesNestedInput
+  }
+
+  export type BankRemittanceLineUncheckedUpdateWithoutReglementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    bordereau_id?: StringFieldUpdateOperationsInput | string
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFieldUpdateOperationsInput | boolean
+    statut_ligne?: EnumRemittanceLineStatusFieldUpdateOperationsInput | $Enums.RemittanceLineStatus
+    date_sort?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_bancaires_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BankRemittanceLineUncheckedUpdateManyWithoutReglementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    bordereau_id?: StringFieldUpdateOperationsInput | string
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFieldUpdateOperationsInput | boolean
+    statut_ligne?: EnumRemittanceLineStatusFieldUpdateOperationsInput | $Enums.RemittanceLineStatus
+    date_sort?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_bancaires_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type PaymentRegularizationUpdateWithoutReglement_regularisationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    montant_impute_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    reglement_impaye?: CustomerPaymentUpdateOneRequiredWithoutRegularizations_inNestedInput
+  }
+
+  export type PaymentRegularizationUncheckedUpdateWithoutReglement_regularisationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reglement_impaye_id?: StringFieldUpdateOperationsInput | string
+    montant_impute_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reglement_impaye_id?: StringFieldUpdateOperationsInput | string
+    montant_impute_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PaymentRegularizationUpdateWithoutReglement_impayeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    montant_impute_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    reglement_regularisation?: CustomerPaymentUpdateOneRequiredWithoutRegularizations_outNestedInput
+  }
+
+  export type PaymentRegularizationUncheckedUpdateWithoutReglement_impayeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reglement_regularisation_id?: StringFieldUpdateOperationsInput | string
+    montant_impute_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type PaymentRegularizationUncheckedUpdateManyWithoutReglement_impayeInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reglement_regularisation_id?: StringFieldUpdateOperationsInput | string
+    montant_impute_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_imputation?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumAllocationStatusFieldUpdateOperationsInput | $Enums.AllocationStatus
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type BankRemittanceLineCreateManyBordereauInput = {
+    id?: string
+    tenant_id: string
+    reglement_id: string
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    est_representation?: boolean
+    statut_ligne?: $Enums.RemittanceLineStatus
+    date_sort?: Date | string | null
+    frais_bancaires_tnd?: Decimal | DecimalJsLike | number | string
+    created_at?: Date | string
+  }
+
+  export type TreasuryMovementCreateManyBordereauInput = {
+    id?: string
+    tenant_id: string
+    compte_tresorerie_id: string
+    session_caisse_id?: string | null
+    reglement_id?: string | null
+    type_mouvement: $Enums.TreasuryMovementType
+    sens: $Enums.TreasuryMovementDirection
+    montant_tnd: Decimal | DecimalJsLike | number | string
+    solde_avant_tnd: Decimal | DecimalJsLike | number | string
+    solde_apres_tnd: Decimal | DecimalJsLike | number | string
+    date_mouvement?: Date | string
+    reference_externe?: string | null
+    motif?: string | null
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type BankRemittanceLineUpdateWithoutBordereauInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFieldUpdateOperationsInput | boolean
+    statut_ligne?: EnumRemittanceLineStatusFieldUpdateOperationsInput | $Enums.RemittanceLineStatus
+    date_sort?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_bancaires_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    reglement?: CustomerPaymentUpdateOneRequiredWithoutRemittance_linesNestedInput
+  }
+
+  export type BankRemittanceLineUncheckedUpdateWithoutBordereauInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reglement_id?: StringFieldUpdateOperationsInput | string
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFieldUpdateOperationsInput | boolean
+    statut_ligne?: EnumRemittanceLineStatusFieldUpdateOperationsInput | $Enums.RemittanceLineStatus
+    date_sort?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_bancaires_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type BankRemittanceLineUncheckedUpdateManyWithoutBordereauInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reglement_id?: StringFieldUpdateOperationsInput | string
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    est_representation?: BoolFieldUpdateOperationsInput | boolean
+    statut_ligne?: EnumRemittanceLineStatusFieldUpdateOperationsInput | $Enums.RemittanceLineStatus
+    date_sort?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    frais_bancaires_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type TreasuryMovementUpdateWithoutBordereauInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
+    type_mouvement?: EnumTreasuryMovementTypeFieldUpdateOperationsInput | $Enums.TreasuryMovementType
+    sens?: EnumTreasuryMovementDirectionFieldUpdateOperationsInput | $Enums.TreasuryMovementDirection
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_avant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference_externe?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    compte?: TreasuryAccountUpdateOneRequiredWithoutMovementsNestedInput
+    reglement?: CustomerPaymentUpdateOneWithoutMovementsNestedInput
+  }
+
+  export type TreasuryMovementUncheckedUpdateWithoutBordereauInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    compte_tresorerie_id?: StringFieldUpdateOperationsInput | string
+    session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reglement_id?: NullableStringFieldUpdateOperationsInput | string | null
+    type_mouvement?: EnumTreasuryMovementTypeFieldUpdateOperationsInput | $Enums.TreasuryMovementType
+    sens?: EnumTreasuryMovementDirectionFieldUpdateOperationsInput | $Enums.TreasuryMovementDirection
+    montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_avant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    solde_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    reference_externe?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type TreasuryMovementUncheckedUpdateManyWithoutBordereauInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    compte_tresorerie_id?: StringFieldUpdateOperationsInput | string
+    session_caisse_id?: NullableStringFieldUpdateOperationsInput | string | null
+    reglement_id?: NullableStringFieldUpdateOperationsInput | string | null
     type_mouvement?: EnumTreasuryMovementTypeFieldUpdateOperationsInput | $Enums.TreasuryMovementType
     sens?: EnumTreasuryMovementDirectionFieldUpdateOperationsInput | $Enums.TreasuryMovementDirection
     montant_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string

@@ -128,5 +128,15 @@
     "valeur_string": "A_LA_RECEPTION",
     "modifiable": true,
     "description": "Politique de libération de l'encours consommé client pour les chèques et traites : A_LA_RECEPTION ou A_L_ENCAISSEMENT."
+  },
+  {
+    "code": "POLITIQUE_TRAITEMENT_IMPAYE",
+    "libelle_fr": "Politique de traitement des impayés",
+    "libelle_ar": "سياسة معالجة الأوراق المرفوضة (غير المستخلصة)",
+    "type_valeur": "STRING",
+    "valeur_numerique": null,
+    "valeur_string": "SUIVI_PIECE",
+    "modifiable": true,
+    "description": "Comportement lors d'un rejet bancaire : SUIVI_PIECE (factures intactes, suivi du reliquat sur la pièce rejetée, recommandée PME TN) ou REOUVERTURE_FACTURE (contre-passation du lettrage et réouverture des factures). Non rétroactif sur les pièces déjà rejetées."
   }
 ]

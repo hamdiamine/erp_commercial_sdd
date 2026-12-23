@@ -7,12 +7,26 @@ export type PaymentStatus =
   | "REMIS_EN_BANQUE"
   | "ENCAISSE"
   | "IMPAYE"
+  | "REGULARISE"
   | "ANNULE";
 export type WithholdingTaxBase = "TTC" | "HT";
-export type WithholdingCertStatus = "EN_ATTENTE" | "RECU";
+export type WithholdingCertStatus = "EN_ATTENTE" | "RECU" | "ANNULE";
+export type UnpaidHandlingPolicy = "SUIVI_PIECE" | "REOUVERTURE_FACTURE";
+export type RemittanceType = "CHEQUE" | "EFFET_ENCAISSEMENT" | "EFFET_ESCOMPTE";
+export type RemittanceStatus = "BROUILLON" | "REMIS" | "CLOTURE";
+export type RemittanceLineStatus = "EN_ATTENTE" | "ENCAISSE" | "IMPAYE";
+export type PortfolioTabStatus =
+  | "EN_PORTEFEUILLE"
+  | "REMIS_EN_BANQUE"
+  | "IMPAYE"
+  | "REGULARISE"
+  | "ENCAISSE"
+  | "TOUS";
+export type DueFilter = "ALL" | "DUE_TODAY" | "THIS_WEEK" | "OVERDUE";
 export type TreasuryMovementType =
   | "ENCAISSEMENT"
   | "REMISE_BANQUE"
+  | "FRAIS_BANCAIRES"
   | "REJET_IMPAYE"
   | "APPOINT_ENTREE"
   | "RETRAIT_TRANSFERT"
@@ -132,7 +146,13 @@ export interface CustomerPaymentDto {
   alerte_plafond_especes: boolean;
   encours_libere_tnd: string;
   date_encaissement: string | null;
+  politique_impaye_appliquee: UnpaidHandlingPolicy | null;
+  reliquat_impaye_tnd: string;
+  nb_rejets: number;
+  motif_rejet_id: string | null;
   motif_rejet: string | null;
+  date_rejet: string | null;
+  frais_rejet_tnd: string;
   notes: string | null;
   montant_lettres_fr: string | null;
   montant_lettres_ar: string | null;
@@ -145,8 +165,44 @@ export interface CustomerPaymentDto {
     numero_certificat_rs: string | null;
     date_certificat_rs: string | null;
     statut_certificat: WithholdingCertStatus;
+    cancelled_at: string | null;
+    motif_annulation: string | null;
   } | null;
   allocations: CustomerPaymentAllocationDto[];
+  regularizations_out?: Array<{
+    id: string;
+    reglement_regularisation_id: string;
+    reglement_impaye_id: string;
+    numero_reglement_lie: string;
+    montant_impute_tnd: string;
+    date_imputation: string;
+    statut: "ACTIF" | "ANNULE";
+    motif_annulation: string | null;
+  }>;
+  regularizations_in?: Array<{
+    id: string;
+    reglement_regularisation_id: string;
+    reglement_impaye_id: string;
+    numero_reglement_lie: string;
+    montant_impute_tnd: string;
+    date_imputation: string;
+    statut: "ACTIF" | "ANNULE";
+    motif_annulation: string | null;
+  }>;
+  remittances_history?: Array<{
+    id: string;
+    bordereau_id: string;
+    numero_bordereau: string;
+    type_bordereau: RemittanceType;
+    statut_bordereau: RemittanceStatus;
+    date_remise: string;
+    reglement_id: string;
+    montant_tnd: string;
+    est_representation: boolean;
+    statut_ligne: RemittanceLineStatus;
+    date_sort: string | null;
+    frais_bancaires_tnd: string;
+  }>;
   created_at: string;
   updated_at: string;
   version_lock: number;
@@ -185,6 +241,7 @@ export interface CustomerUnpaidInvoiceItem {
   montant_regle_tnd: string;
   reliquat_tnd: string;
   statut_reglement: string;
+  has_retained_withholding_tax?: boolean;
   modalite_paiement: {
     id: string;
     code: string;
@@ -194,11 +251,179 @@ export interface CustomerUnpaidInvoiceItem {
   };
 }
 
+export interface BouncedPaymentSummaryItem {
+  id: string;
+  numero_reglement: string;
+  mode_reglement: "CHEQUE" | "EFFET_TRAITE";
+  reference_piece: string;
+  banque_emettrice: string | null;
+  date_rejet: string | null;
+  motif_rejet: string | null;
+  montant_encaisse_tnd: string;
+  reliquat_impaye_tnd: string;
+  nb_rejets: number;
+}
+
 export interface CustomerUnpaidSummaryResponse {
   customer: CustomerPaymentDto["client"];
+  politique_traitement_impaye: UnpaidHandlingPolicy;
   invoices: CustomerUnpaidInvoiceItem[];
+  bounced_payments: BouncedPaymentSummaryItem[];
   advances: CustomerPaymentDto[];
   total_unpaid_tnd: string;
   total_overdue_tnd: string;
+  total_bounced_reliquat_tnd: string;
+  total_open_receivable_tnd: string;
   total_advances_tnd: string;
+}
+
+export interface PortfolioKpis {
+  en_portefeuille_count: number;
+  en_portefeuille_tnd: string;
+  echus_a_remettre_count: number;
+  echus_a_remettre_tnd: string;
+  remis_en_banque_count: number;
+  remis_en_banque_tnd: string;
+  impayes_ouverts_count: number;
+  impayes_ouverts_tnd: string;
+  encaisses_periode_count: number;
+  encaisses_periode_tnd: string;
+}
+
+export interface PortfolioPaymentDto {
+  id: string;
+  tenant_id: string;
+  numero_reglement: string;
+  exercice_comptable: number;
+  client_id: string;
+  client: {
+    id: string;
+    code_client: string;
+    raison_sociale: string;
+    matricule_fiscal: string;
+  };
+  date_reglement: string;
+  mode_reglement: PaymentMethod;
+  compte_tresorerie_id: string | null;
+  compte: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    banque_nom: string | null;
+    rib_iban: string | null;
+  } | null;
+  montant_encaisse_tnd: string;
+  montant_rs_tnd: string;
+  montant_total_tnd: string;
+  reference_piece: string | null;
+  banque_emettrice: string | null;
+  tireur: string | null;
+  date_echeance_piece: string | null;
+  statut: PaymentStatus;
+  date_encaissement: string | null;
+  politique_impaye_appliquee: UnpaidHandlingPolicy | null;
+  reliquat_impaye_tnd: string;
+  nb_rejets: number;
+  motif_rejet: string | null;
+  date_rejet: string | null;
+  frais_rejet_tnd: string;
+  withholding_tax: {
+    id: string;
+    montant_rs_tnd: string;
+    statut_certificat: WithholdingCertStatus;
+  } | null;
+  active_remittance: {
+    bordereau_id: string;
+    numero_bordereau: string;
+    statut_bordereau: RemittanceStatus;
+  } | null;
+  version_lock: number;
+}
+
+export interface PaginatedPortfolioResponse {
+  data: PortfolioPaymentDto[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    total_pages: number;
+  };
+  kpis: PortfolioKpis;
+}
+
+export interface BankRemittanceLineDto {
+  id: string;
+  bordereau_id: string;
+  numero_bordereau: string;
+  reglement_id: string;
+  montant_tnd: string;
+  est_representation: boolean;
+  statut_ligne: RemittanceLineStatus;
+  date_sort: string | null;
+  frais_bancaires_tnd: string;
+  reglement: {
+    id: string;
+    numero_reglement: string;
+    mode_reglement: PaymentMethod;
+    reference_piece: string | null;
+    banque_emettrice: string | null;
+    tireur: string | null;
+    date_echeance_piece: string | null;
+    statut: PaymentStatus;
+    politique_impaye_appliquee: UnpaidHandlingPolicy | null;
+    reliquat_impaye_tnd: string;
+    nb_rejets: number;
+    client: {
+      id: string;
+      code_client: string;
+      raison_sociale: string;
+    };
+    withholding_tax: {
+      id: string;
+      montant_rs_tnd: string;
+      statut_certificat: WithholdingCertStatus;
+    } | null;
+  };
+}
+
+export interface BankRemittanceDto {
+  id: string;
+  tenant_id: string;
+  numero_bordereau: string;
+  exercice_comptable: number;
+  compte_banque_id: string;
+  compte_banque: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+    banque_nom: string | null;
+    agence: string | null;
+    rib_iban: string | null;
+  };
+  type_bordereau: RemittanceType;
+  date_remise: string;
+  statut: RemittanceStatus;
+  nb_pieces: number;
+  montant_total_tnd: string;
+  montant_lettres_fr: string | null;
+  montant_lettres_ar: string | null;
+  notes: string | null;
+  submitted_at: string | null;
+  submitted_by: string | null;
+  closed_at: string | null;
+  lignes: BankRemittanceLineDto[];
+  created_at: string;
+  updated_at: string;
+  version_lock: number;
+}
+
+export interface PaginatedBankRemittancesResponse {
+  data: BankRemittanceDto[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    total_pages: number;
+  };
 }

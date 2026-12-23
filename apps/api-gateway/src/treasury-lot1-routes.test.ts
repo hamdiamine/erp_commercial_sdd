@@ -10,7 +10,7 @@ describe("API Gateway Route Policy — Treasury & Payments Lot 1", () => {
       target: "commercial",
       access: {
         kind: "permissions",
-        anyOf: ["treasury:read", "treasury:accounts_manage", "payment:create"]
+        anyOf: ["treasury:read", "treasury:accounts_manage", "payment:create", "remittance:manage", "payment:clear_bounce"]
       }
     });
     expect(resolveRoute("POST", "/api/treasury/accounts")).toEqual({
@@ -43,7 +43,7 @@ describe("API Gateway Route Policy — Treasury & Payments Lot 1", () => {
       target: "commercial",
       access: {
         kind: "permissions",
-        anyOf: ["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]
+        anyOf: ["treasury:read", "payment:create", "payment:allocate", "payment:cancel", "payment:clear_bounce", "remittance:manage"]
       }
     });
     expect(resolveRoute("POST", "/api/payments")).toEqual({
@@ -58,7 +58,7 @@ describe("API Gateway Route Policy — Treasury & Payments Lot 1", () => {
       target: "commercial",
       access: {
         kind: "permissions",
-        anyOf: ["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]
+        anyOf: ["treasury:read", "payment:create", "payment:allocate", "payment:cancel", "payment:clear_bounce", "remittance:manage", "withholding_tax:cancel"]
       }
     });
     expect(resolveRoute("POST", `/api/payments/${ID}/allocations`)).toEqual({

@@ -74,6 +74,28 @@
       "true": "مفعل (true)",
       "false": "معطل (false)"
     },
+    "enumOptions": {
+      "POLITIQUE_TRAITEMENT_IMPAYE": {
+        "SUIVI_PIECE": "SUIVI_PIECE — متابعة الوثيقة المرفوضة (إبقاء الفواتير خالصة، موصى به)",
+        "REOUVERTURE_FACTURE": "REOUVERTURE_FACTURE — عكس المطابقة وإعادة فتح الفواتير",
+        "help": "تُطبّق هذه السياسة فقط على الأوراق المرفوضة الجديدة بعد التعديل (لا تؤثر بأثر رجعي على الأوراق المرفوضة سابقاً)."
+      },
+      "ENCOURS_LIBERATION_CHEQUE_TRAITE": {
+        "A_LA_RECEPTION": "A_LA_RECEPTION — تحرير السقف عند الاستلام",
+        "A_L_ENCAISSEMENT": "A_L_ENCAISSEMENT — تحرير السقف عند التحصيل البنكي فقط",
+        "help": "تحدد لحظة تخفيض السقف المستهلك للحريف بالنسبة للشيكات والكمبيالات."
+      },
+      "PLAFOND_PAIEMENT_ESPECES_MODE": {
+        "ALERTE": "ALERTE — السماح مع تنبيه",
+        "BLOCAGE": "BLOCAGE — منع الخلاص",
+        "help": "السلوك المطبق عند تجاوز مبلغ الخلاص النقدي للسقف المحدد."
+      },
+      "RS_ASSIETTE_DEFAUT": {
+        "TTC": "TTC — الحساب على المبلغ شامل الأداء",
+        "HT": "HT — الحساب على المبلغ دون أداء",
+        "help": "الأساس الافتراضي لحساب الخصم من المورد."
+      }
+    },
     "lockedBadge": "مقفل",
     "editButton": "تعديل",
     "editDialogTitle": "تعديل قيمة الإعداد",

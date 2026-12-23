@@ -17,6 +17,8 @@
     "invoices": "Factures Clients",
     "creditNotes": "Avoirs Clients",
     "payments": "Règlements Clients",
+    "portfolio": "Portefeuille Chèques & Traites",
+    "remittances": "Bordereaux de Remise",
     "treasuryAccounts": "Comptes de Trésorerie",
     "companySettings": "Paramètres Société",
     "users": "Utilisateurs",

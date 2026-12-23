@@ -2,7 +2,10 @@ import type { FastifyReply, FastifyRequest } from "fastify";
 import { extractTenantContext } from "../../middlewares/tenantContext.js";
 import type {
   AllocatePaymentBody,
+  BouncePaymentBody,
   CancelPaymentBody,
+  CancelWithholdingTaxBody,
+  ClearPaymentBody,
   CreatePaymentBody,
   CustomerIdParams,
   DeallocatePaymentBody,
@@ -10,6 +13,7 @@ import type {
   PaymentAllocationIdParams,
   PaymentIdParams,
   ReceiptPdfQuery,
+  RegularizePaymentBody,
   UpdateWithholdingCertificateBody
 } from "./payments.schema.js";
 import type { PaymentsService } from "./payments.service.js";
@@ -72,6 +76,41 @@ export class PaymentsController {
     const params = request.params as PaymentIdParams;
     const body = request.body as UpdateWithholdingCertificateBody;
     const updated = await this.service.updateWithholdingCertificate(ctx, params.id, body);
+    return reply.status(200).send(updated);
+  };
+
+  cancelWithholdingTax = async (
+    request: FastifyRequest,
+    reply: FastifyReply
+  ): Promise<FastifyReply> => {
+    const ctx = extractTenantContext(request);
+    const params = request.params as PaymentIdParams;
+    const body = request.body as CancelWithholdingTaxBody;
+    const updated = await this.service.cancelWithholdingTax(ctx, params.id, body);
+    return reply.status(200).send(updated);
+  };
+
+  regularize = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {
+    const ctx = extractTenantContext(request);
+    const params = request.params as PaymentIdParams;
+    const body = request.body as RegularizePaymentBody;
+    const updated = await this.service.regularize(ctx, params.id, body);
+    return reply.status(200).send(updated);
+  };
+
+  clear = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {
+    const ctx = extractTenantContext(request);
+    const params = request.params as PaymentIdParams;
+    const body = request.body as ClearPaymentBody;
+    const updated = await this.service.clear(ctx, params.id, body);
+    return reply.status(200).send(updated);
+  };
+
+  bounce = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {
+    const ctx = extractTenantContext(request);
+    const params = request.params as PaymentIdParams;
+    const body = request.body as BouncePaymentBody;
+    const updated = await this.service.bounce(ctx, params.id, body);
     return reply.status(200).send(updated);
   };
 

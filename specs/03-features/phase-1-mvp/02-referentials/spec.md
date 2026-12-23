@@ -363,7 +363,11 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 ## 4. Règles Métier Détaillées par Objet Référentiel
 
 ### 4.1 Paramètres Généraux (`ref_parametre_general`)
-- **Initialisation (Seed) :** Les clés système sont créées par tenant de manière idempotente (ex. `FODEC_RATE_BPS = 100`, `STAMP_DUTY_MILLIMES = 1000`, `DEFAULT_VAT_RATE = 19.00`, `DEFAULT_CURRENCY = "TND"`, `INVOICE_REMINDER_DAYS_BEFORE = 5`).
+- **Initialisation (Seed) :** Les clés système sont créées par tenant de manière idempotente (ex. `FODEC_RATE_BPS = 100`, `STAMP_DUTY_MILLIMES = 1000`, `DEFAULT_VAT_RATE = 19.00`, `DEFAULT_CURRENCY = "TND"`, `INVOICE_REMINDER_DAYS_BEFORE = 5`, ainsi que les clés Trésorerie & Impayés dont **`POLITIQUE_TRAITEMENT_IMPAYE = "SUIVI_PIECE"`**).
+- **Paramètre `POLITIQUE_TRAITEMENT_IMPAYE` (Trésorerie — Lot 2) :**
+  - `type_valeur = STRING`, `modifiable = true`, valeur par défaut `"SUIVI_PIECE"`.
+  - **Valeurs autorisées :** `"SUIVI_PIECE"` (défaut recommandé pour les PME tunisiennes : les factures d'origine restent soldées et la pièce rejetée porte sa propre créance `reliquat_impaye_tnd`, représentable en banque ou régularisable) ou `"REOUVERTURE_FACTURE"` (contre-passation du lettrage et réouverture des factures/échéanciers d'origine). Toute autre valeur est rejetée avec `400 Bad Request` (`ERR-PARAM-INVALID-ENUM-VALUE`).
+  - **Effet non rétroactif :** la modification de ce paramètre ne s'applique qu'aux **nouveaux** rejets bancaires ; les pièces déjà rejetées conservent leur `politique_impaye_appliquee` figée (*snapshot*).
 - **Restriction stricte :** Aucun endpoint de création (`POST`) ni de suppression (`DELETE`) n'est exposé. Seuls l'affichage, la recherche/filtrage et la **modification des valeurs** (`PATCH /api/referentials/parameters/{id}`) sont autorisés.
 - **Validation typée :**
   - `modifiable === false` → `403 Forbidden` (`ERR-PARAM-IMMUTABLE`).
@@ -718,6 +722,7 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
 - Sous-élément du menu parent **« Paramétrage »**, accessible si `<Can anyOf={["referentials:read", "parameters:manage"]}>`.
 - DataTable `@tanstack/react-table` avec recherche plein texte et filtre par `type_valeur`.
 - **Édition de valeur uniquement :** bouton « Modifier la valeur » ouvrant un `Sheet` ou une édition contrôlée selon `type_valeur` (désactivé si `modifiable = false`). **Aucun bouton de création ni de suppression.**
+- **Paramètres énumérés avec aide contextuelle FR/AR :** pour les paramètres à valeurs contraintes (notamment `POLITIQUE_TRAITEMENT_IMPAYE` : `SUIVI_PIECE` | `REOUVERTURE_FACTURE`, `ENCOURS_LIBERATION_CHEQUE_TRAITE`, `PLAFOND_PAIEMENT_ESPECES_MODE`), le tiroir d'édition affiche un sélecteur contrôlé (`Select`) accompagné d'un texte d'aide bilingue FR/AR expliquant l'impact métier exact et le caractère non rétroactif du changement.
 
 ### 7.2 Écran Vocabulaires (`/referentials/vocabularies`)
 - Sous-élément du menu parent **« Paramétrage »**, accessible si `<Can anyOf={["referentials:read", "vocabularies:manage"]}>`.

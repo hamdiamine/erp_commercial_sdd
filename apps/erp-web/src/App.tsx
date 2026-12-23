@@ -38,6 +38,9 @@ import { CreditNoteWorkspacePage } from "./pages/sales/credit-note-workspace-pag
 import { TreasuryAccountsPage } from "./pages/treasury/treasury-accounts-page.js";
 import { PaymentsListPage } from "./pages/treasury/payments-list-page.js";
 import { PaymentWorkspacePage } from "./pages/treasury/payment-workspace-page.js";
+import { PortfolioPage } from "./pages/treasury/portfolio-page.js";
+import { RemittancesPage } from "./pages/treasury/remittances-page.js";
+import { RemittanceWorkspacePage } from "./pages/treasury/remittance-workspace-page.js";
 import { RolesPage } from "./pages/roles-page.js";
 import { UsersPage } from "./pages/users-page.js";
 import { ThemeProvider } from "./providers/theme-provider.js";
@@ -343,9 +346,60 @@ export function App() {
                   path="treasury/payments/:id"
                   element={
                     <ProtectedRoute
-                      anyOf={["treasury:read", "payment:create", "payment:allocate", "payment:cancel"]}
+                      anyOf={[
+                        "treasury:read",
+                        "payment:create",
+                        "payment:allocate",
+                        "payment:cancel",
+                        "payment:clear_bounce",
+                        "remittance:manage",
+                        "withholding_tax:cancel"
+                      ]}
                     >
                       <PaymentWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="treasury/portfolio"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "treasury:read",
+                        "remittance:manage",
+                        "payment:clear_bounce",
+                        "payment:create"
+                      ]}
+                    >
+                      <PortfolioPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="treasury/remittances"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["treasury:read", "remittance:manage", "payment:clear_bounce"]}
+                    >
+                      <RemittancesPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="treasury/remittances/new"
+                  element={
+                    <ProtectedRoute permission="remittance:manage">
+                      <RemittanceWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="treasury/remittances/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["treasury:read", "remittance:manage", "payment:clear_bounce"]}
+                    >
+                      <RemittanceWorkspacePage />
                     </ProtectedRoute>
                   }
                 />

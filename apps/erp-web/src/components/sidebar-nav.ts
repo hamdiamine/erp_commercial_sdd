@@ -162,6 +162,20 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
       },
       {
         kind: "item",
+        to: "/treasury/portfolio",
+        labelKey: "nav.portfolio",
+        icon: Wallet,
+        anyOf: ["treasury:read", "remittance:manage", "payment:clear_bounce", "payment:create"]
+      },
+      {
+        kind: "item",
+        to: "/treasury/remittances",
+        labelKey: "nav.remittances",
+        icon: FileSpreadsheet,
+        anyOf: ["treasury:read", "remittance:manage", "payment:clear_bounce"]
+      },
+      {
+        kind: "item",
         to: "/treasury/accounts",
         labelKey: "nav.treasuryAccounts",
         icon: Building2,

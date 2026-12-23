@@ -4266,34 +4266,84 @@ paths:
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
 
-  /api/payments/{id}/clear:
+  /api/payments/{id}/withholding-tax/cancel:
     post:
       tags: [Payments]
-      summary: Marquer Encaissé un chèque ou une traite remis en banque (crédit banque + libération encours si A_L_ENCAISSEMENT)
-      x-required-permission: payment:clear_bounce
+      summary: Annuler manuellement une RS EN_ATTENTE rattachée à une pièce IMPAYE en mode SUIVI_PIECE (contentieux)
+      x-required-permission: withholding_tax:cancel
       parameters:
         - $ref: '#/components/parameters/ResourceId'
       requestBody:
-        required: false
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CancelWithholdingTaxRequest' }
+      responses:
+        '200':
+          description: Retenue à la source annulée (statut ANNULE) et exclue des états fiscaux
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerPayment' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/payments/{id}/regularizations:
+    post:
+      tags: [Payments]
+      summary: Imputer tout ou partie du solde non lettré d'un règlement sur 1..N pièces impayées (mode SUIVI_PIECE, RS strictement interdite)
+      x-required-permission: payment:allocate
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
         content:
           application/json:
             schema:
               type: object
+              required: [regularizations]
               properties:
-                date_encaissement: { type: string, format: date }
+                regularizations:
+                  type: array
+                  minItems: 1
+                  items: { $ref: '#/components/schemas/PaymentRegularizationInput' }
+      responses:
+        '200':
+          description: Régularisation appliquée atomiquement (bascule à REGULARISE si reliquat_impaye_tnd = 0.000)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/CustomerPayment' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/payments/{id}/clear:
+    post:
+      tags: [Payments]
+      summary: Marquer Encaissé un chèque ou une traite remis en banque (crédit banque + frais bancaires optionnels + libération encours)
+      x-required-permission: payment:clear_bounce
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ClearPaymentRequest' }
       responses:
         '200':
           description: Pièce marquée encaissée
           content:
             application/json:
               schema: { $ref: '#/components/schemas/CustomerPayment' }
+        '400': { $ref: '#/components/responses/BadRequest' }
         '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
 
   /api/payments/{id}/bounce:
     post:
       tags: [Payments]
-      summary: Déclarer Impayé / Rejeté un chèque ou une traite (réouverture atomique factures, échéancier & encours)
+      summary: Déclarer Impayé / Rejeté un chèque ou une traite selon POLITIQUE_TRAITEMENT_IMPAYE (SUIVI_PIECE ou REOUVERTURE_FACTURE)
       x-required-permission: payment:clear_bounce
       parameters:
         - $ref: '#/components/parameters/ResourceId'
@@ -4304,7 +4354,7 @@ paths:
             schema: { $ref: '#/components/schemas/BouncePaymentRequest' }
       responses:
         '200':
-          description: Pièce déclarée impayée et factures ré-ouvertes
+          description: Pièce déclarée impayée (politique figée en snapshot sur la pièce)
           content:
             application/json:
               schema: { $ref: '#/components/schemas/CustomerPayment' }
@@ -4359,24 +4409,46 @@ paths:
   /api/treasury/remittances/portfolio:
     get:
       tags: [Treasury - Remittances]
-      summary: Lister les chèques et traites EN_PORTEFEUILLE éligibles à la remise en banque
+      summary: Lister le portefeuille Chèques & Traites avec KPIs temps réel et filtres multi-statuts
       x-required-permission: treasury:read
       parameters:
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+        - name: statut
+          in: query
+          description: Onglet de statut (TOUS retourne toutes les pièces CHEQUE/EFFET_TRAITE hors BROUILLON/ANNULE)
+          schema: { type: string, enum: [EN_PORTEFEUILLE, REMIS_EN_BANQUE, IMPAYE, REGULARISE, ENCAISSE, TOUS], default: EN_PORTEFEUILLE }
         - name: mode_reglement
           in: query
           schema: { type: string, enum: [CHEQUE, EFFET_TRAITE] }
         - name: due_filter
           in: query
           schema: { type: string, enum: [ALL, DUE_TODAY, THIS_WEEK, OVERDUE] }
+        - name: date_echeance_debut
+          in: query
+          schema: { type: string, format: date }
+        - name: date_echeance_fin
+          in: query
+          schema: { type: string, format: date }
         - name: client_id
           in: query
           schema: { type: string, format: uuid }
+        - name: banque_emettrice
+          in: query
+          schema: { type: string }
+        - name: search
+          in: query
+          schema: { type: string }
       responses:
         '200':
-          description: Pièces en portefeuille et compteurs synthétiques
+          description: Pièces du portefeuille et KPIs temps réel en millimes TND
           content:
             application/json:
-              schema: { $ref: '#/components/schemas/PaginatedCustomerPaymentsResponse' }
+              schema: { $ref: '#/components/schemas/PaginatedPortfolioResponse' }
 
   /api/treasury/remittances:
     get:
@@ -4453,6 +4525,17 @@ paths:
               schema: { $ref: '#/components/schemas/BankRemittance' }
         '400': { $ref: '#/components/responses/BadRequest' }
         '409': { $ref: '#/components/responses/Conflict' }
+    delete:
+      tags: [Treasury - Remittances]
+      summary: Supprimer un bordereau au statut BROUILLON uniquement
+      x-required-permission: remittance:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '204':
+          description: Bordereau brouillon supprimé
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
 
   /api/treasury/remittances/{id}/submit:
     post:
@@ -4468,6 +4551,44 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/BankRemittance' }
         '400': { $ref: '#/components/responses/BadRequest' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/treasury/remittances/{id}/revert-to-draft:
+    post:
+      tags: [Treasury - Remittances]
+      summary: Retourner un bordereau REMIS au statut BROUILLON tant qu'aucune pièce n'a reçu de sort bancaire (ENCAISSE / IMPAYE)
+      x-required-permission: remittance:manage
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Bordereau retourné en brouillon et pièces restituées à leur statut précédent
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BankRemittance' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/treasury/remittances/{id}/clear-batch:
+    post:
+      tags: [Treasury - Remittances]
+      summary: Encaisser en masse tout ou partie des pièces EN_ATTENTE d'un bordereau REMIS
+      x-required-permission: payment:clear_bounce
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/BatchClearRemittanceRequest' }
+      responses:
+        '200':
+          description: Pièces encaissées et statut du bordereau recalculé (CLOTURE si 100 % traitées)
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/BankRemittance' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
 
   /api/treasury/remittances/{id}/pdf:
@@ -8184,7 +8305,7 @@ components:
 
     TreasuryMovementType:
       type: string
-      enum: [ENCAISSEMENT, REMISE_BANQUE, REJET_IMPAYE, APPOINT_ENTREE, RETRAIT_TRANSFERT, ECART_CAISSE]
+      enum: [ENCAISSEMENT, REMISE_BANQUE, FRAIS_BANCAIRES, REJET_IMPAYE, APPOINT_ENTREE, RETRAIT_TRANSFERT, ECART_CAISSE]
 
     TreasuryMovementDirection:
       type: string
@@ -8192,7 +8313,7 @@ components:
 
     PaymentStatus:
       type: string
-      enum: [BROUILLON, EN_PORTEFEUILLE, REMIS_EN_BANQUE, ENCAISSE, IMPAYE, ANNULE]
+      enum: [BROUILLON, EN_PORTEFEUILLE, REMIS_EN_BANQUE, ENCAISSE, IMPAYE, REGULARISE, ANNULE]
 
     AllocationStatus:
       type: string
@@ -8204,7 +8325,11 @@ components:
 
     WithholdingCertStatus:
       type: string
-      enum: [EN_ATTENTE, RECU]
+      enum: [EN_ATTENTE, RECU, ANNULE]
+
+    UnpaidHandlingPolicy:
+      type: string
+      enum: [SUIVI_PIECE, REOUVERTURE_FACTURE]
 
     RemittanceType:
       type: string
@@ -8213,6 +8338,10 @@ components:
     RemittanceStatus:
       type: string
       enum: [BROUILLON, REMIS, CLOTURE]
+
+    RemittanceLineStatus:
+      type: string
+      enum: [EN_ATTENTE, ENCAISSE, IMPAYE]
 
     CashSessionStatus:
       type: string
@@ -8335,6 +8464,34 @@ components:
         numero_certificat_rs: { type: string, nullable: true }
         date_certificat_rs: { type: string, format: date, nullable: true }
         statut_certificat: { $ref: '#/components/schemas/WithholdingCertStatus' }
+        cancelled_at: { type: string, format: date-time, nullable: true }
+        motif_annulation: { type: string, nullable: true }
+
+    CancelWithholdingTaxRequest:
+      type: object
+      required: [motif]
+      properties:
+        motif: { type: string, minLength: 10, maxLength: 500 }
+
+    PaymentRegularizationInput:
+      type: object
+      required: [reglement_impaye_id, montant_impute_tnd]
+      properties:
+        reglement_impaye_id: { type: string, format: uuid }
+        montant_impute_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    PaymentRegularizationDto:
+      type: object
+      required: [id, reglement_regularisation_id, reglement_impaye_id, montant_impute_tnd, date_imputation, statut]
+      properties:
+        id: { type: string, format: uuid }
+        reglement_regularisation_id: { type: string, format: uuid }
+        reglement_impaye_id: { type: string, format: uuid }
+        numero_reglement_lie: { type: string }
+        montant_impute_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        date_imputation: { type: string, format: date-time }
+        statut: { $ref: '#/components/schemas/AllocationStatus' }
+        motif_annulation: { type: string, nullable: true }
 
     PaymentAllocationInput:
       type: object
@@ -8375,14 +8532,38 @@ components:
         allocations:
           type: array
           items: { $ref: '#/components/schemas/PaymentAllocationInput' }
+        regularizations:
+          type: array
+          description: Imputations sur pièces impayées (mode SUIVI_PIECE — RS strictement interdite sur cette part)
+          items: { $ref: '#/components/schemas/PaymentRegularizationInput' }
+
+    ClearPaymentRequest:
+      type: object
+      required: [date_encaissement]
+      properties:
+        date_encaissement: { type: string, format: date }
+        frais_bancaires_tnd: { $ref: '#/components/schemas/TndAmountString', default: '0.000' }
+
+    BatchClearRemittanceRequest:
+      type: object
+      required: [date_encaissement]
+      properties:
+        date_encaissement: { type: string, format: date }
+        payment_ids:
+          type: array
+          description: Optionnel — si omis, encaisse toutes les pièces EN_ATTENTE du bordereau
+          items: { type: string, format: uuid }
+        frais_bancaires_tnd: { $ref: '#/components/schemas/TndAmountString', default: '0.000' }
 
     BouncePaymentRequest:
       type: object
+      required: [date_rejet]
       properties:
         motif_rejet_id: { type: string, format: uuid, nullable: true }
         motif_rejet: { type: string, minLength: 5, maxLength: 500 }
         date_rejet: { type: string, format: date }
-        frais_rejet_tnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+        frais_rejet_tnd: { $ref: '#/components/schemas/TndAmountString', default: '0.000' }
+        debiter_frais_bancaires: { type: boolean, default: true }
 
     CustomerPayment:
       type: object
@@ -8424,6 +8605,9 @@ components:
         statut: { $ref: '#/components/schemas/PaymentStatus' }
         alerte_plafond_especes: { type: boolean }
         date_encaissement: { type: string, format: date, nullable: true }
+        politique_impaye_appliquee: { $ref: '#/components/schemas/UnpaidHandlingPolicy', nullable: true }
+        reliquat_impaye_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        nb_rejets: { type: integer, minimum: 0 }
         motif_rejet_id: { type: string, format: uuid, nullable: true }
         motif_rejet: { type: string, nullable: true }
         date_rejet: { type: string, format: date, nullable: true }
@@ -8433,7 +8617,54 @@ components:
         allocations:
           type: array
           items: { $ref: '#/components/schemas/PaymentAllocationDto' }
+        regularizations_out:
+          type: array
+          description: Imputations effectuées par ce règlement pour régulariser des pièces impayées
+          items: { $ref: '#/components/schemas/PaymentRegularizationDto' }
+        regularizations_in:
+          type: array
+          description: Règlements de régularisation reçus sur cette pièce impayée
+          items: { $ref: '#/components/schemas/PaymentRegularizationDto' }
+        remittances_history:
+          type: array
+          description: Historique complet des bordereaux dans lesquels cette pièce a été remise (y compris représentations)
+          items: { $ref: '#/components/schemas/BankRemittanceLineDto' }
         version_lock: { type: integer }
+
+    PortfolioKpis:
+      type: object
+      required:
+        - en_portefeuille_count
+        - en_portefeuille_tnd
+        - echus_a_remettre_count
+        - echus_a_remettre_tnd
+        - remis_en_banque_count
+        - remis_en_banque_tnd
+        - impayes_ouverts_count
+        - impayes_ouverts_tnd
+        - encaisses_periode_count
+        - encaisses_periode_tnd
+      properties:
+        en_portefeuille_count: { type: integer }
+        en_portefeuille_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        echus_a_remettre_count: { type: integer }
+        echus_a_remettre_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        remis_en_banque_count: { type: integer }
+        remis_en_banque_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        impayes_ouverts_count: { type: integer }
+        impayes_ouverts_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        encaisses_periode_count: { type: integer }
+        encaisses_periode_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    PaginatedPortfolioResponse:
+      type: object
+      required: [data, meta, kpis]
+      properties:
+        data:
+          type: array
+          items: { $ref: '#/components/schemas/CustomerPayment' }
+        meta: { $ref: '#/components/schemas/PaginationMeta' }
+        kpis: { $ref: '#/components/schemas/PortfolioKpis' }
 
     PaginatedCustomerPaymentsResponse:
       type: object
@@ -8449,12 +8680,27 @@ components:
 
     CustomerUnpaidSummaryResponse:
       type: object
-      required: [customer_id, encours_autorise_tnd, encours_consomme_tnd, total_advances_tnd, unpaid_invoices, available_advances]
+      required:
+        - customer_id
+        - encours_autorise_tnd
+        - encours_consomme_tnd
+        - total_advances_tnd
+        - total_bounced_reliquat_tnd
+        - total_open_receivable_tnd
+        - politique_traitement_impaye
+        - unpaid_invoices
+        - bounced_payments
+        - available_advances
       properties:
         customer_id: { type: string, format: uuid }
         encours_autorise_tnd: { $ref: '#/components/schemas/TndAmountString' }
         encours_consomme_tnd: { $ref: '#/components/schemas/TndAmountString' }
         total_advances_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        total_bounced_reliquat_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        total_open_receivable_tnd:
+          $ref: '#/components/schemas/TndAmountString'
+          description: Invariant unique = SUM(unpaid_invoices.reliquat_tnd) + SUM(bounced_payments.reliquat_impaye_tnd)
+        politique_traitement_impaye: { $ref: '#/components/schemas/UnpaidHandlingPolicy' }
         unpaid_invoices:
           type: array
           items:
@@ -8469,7 +8715,25 @@ components:
               montant_regle_tnd: { $ref: '#/components/schemas/TndAmountString' }
               reliquat_tnd: { $ref: '#/components/schemas/TndAmountString' }
               taux_rs_defaut: { type: string }
+              has_retained_withholding_tax: { type: boolean }
               is_overdue: { type: boolean }
+        bounced_payments:
+          type: array
+          description: Pièces impayées (politique_impaye_appliquee = SUIVI_PIECE) ayant reliquat_impaye_tnd > 0.000
+          items:
+            type: object
+            required: [id, numero_reglement, mode_reglement, reference_piece, date_rejet, montant_encaisse_tnd, reliquat_impaye_tnd, nb_rejets]
+            properties:
+              id: { type: string, format: uuid }
+              numero_reglement: { type: string }
+              mode_reglement: { type: string, enum: [CHEQUE, EFFET_TRAITE] }
+              reference_piece: { type: string }
+              banque_emettrice: { type: string, nullable: true }
+              date_rejet: { type: string, format: date }
+              motif_rejet: { type: string, nullable: true }
+              montant_encaisse_tnd: { $ref: '#/components/schemas/TndAmountString' }
+              reliquat_impaye_tnd: { $ref: '#/components/schemas/TndAmountString' }
+              nb_rejets: { type: integer }
         available_advances:
           type: array
           items:
@@ -8494,6 +8758,20 @@ components:
           minItems: 1
           items: { type: string, format: uuid }
 
+    BankRemittanceLineDto:
+      type: object
+      required: [id, bordereau_id, reglement_id, montant_tnd, est_representation, statut_ligne, frais_bancaires_tnd]
+      properties:
+        id: { type: string, format: uuid }
+        bordereau_id: { type: string, format: uuid }
+        numero_bordereau: { type: string }
+        reglement_id: { type: string, format: uuid }
+        montant_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        est_representation: { type: boolean }
+        statut_ligne: { $ref: '#/components/schemas/RemittanceLineStatus' }
+        date_sort: { type: string, format: date, nullable: true }
+        frais_bancaires_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
     BankRemittance:
       type: object
       required: [id, tenant_id, numero_bordereau, compte_banque_id, type_bordereau, date_remise, statut, nb_pieces, montant_total_tnd, version_lock]
@@ -8507,18 +8785,14 @@ components:
         statut: { $ref: '#/components/schemas/RemittanceStatus' }
         nb_pieces: { type: integer }
         montant_total_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        montant_lettres_fr: { type: string, nullable: true }
+        montant_lettres_ar: { type: string, nullable: true }
         notes: { type: string, nullable: true }
         submitted_at: { type: string, format: date-time, nullable: true }
         closed_at: { type: string, format: date-time, nullable: true }
         lignes:
           type: array
-          items:
-            type: object
-            required: [id, reglement_id, montant_tnd]
-            properties:
-              id: { type: string, format: uuid }
-              reglement_id: { type: string, format: uuid }
-              montant_tnd: { $ref: '#/components/schemas/TndAmountString' }
+          items: { $ref: '#/components/schemas/BankRemittanceLineDto' }
         version_lock: { type: integer }
 
     PaginatedBankRemittancesResponse:

@@ -152,6 +152,13 @@ import {
 } from "./modules/payments/payments.repository.js";
 import { registerPaymentsRoutes } from "./modules/payments/payments.route.js";
 import { PaymentsService } from "./modules/payments/payments.service.js";
+import { TreasuryRemittancesController } from "./modules/treasury-remittances/treasury-remittances.controller.js";
+import {
+  PrismaTreasuryRemittancesRepository,
+  type TreasuryRemittancesRepository
+} from "./modules/treasury-remittances/treasury-remittances.repository.js";
+import { registerTreasuryRemittancesRoutes } from "./modules/treasury-remittances/treasury-remittances.route.js";
+import { TreasuryRemittancesService } from "./modules/treasury-remittances/treasury-remittances.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -179,6 +186,7 @@ export interface CommercialAppDeps {
   creditNotesRepository?: CreditNotesRepository;
   treasuryAccountsRepository?: TreasuryAccountsRepository;
   paymentsRepository?: PaymentsRepository;
+  treasuryRemittancesRepository?: TreasuryRemittancesRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -231,6 +239,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.treasuryAccountsRepository ?? new PrismaTreasuryAccountsRepository(prisma);
   const paymentsRepository =
     deps.paymentsRepository ?? new PrismaPaymentsRepository(prisma);
+  const treasuryRemittancesRepository =
+    deps.treasuryRemittancesRepository ?? new PrismaTreasuryRemittancesRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -341,6 +351,14 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   const paymentsService = new PaymentsService(paymentsRepository, eventPublisher);
   const paymentsController = new PaymentsController(paymentsService);
 
+  const treasuryRemittancesService = new TreasuryRemittancesService(
+    treasuryRemittancesRepository,
+    eventPublisher
+  );
+  const treasuryRemittancesController = new TreasuryRemittancesController(
+    treasuryRemittancesService
+  );
+
   const app = Fastify({
     logger: false
   });
@@ -376,6 +394,7 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerCreditNotesRoutes(app, creditNotesController);
   registerTreasuryAccountsRoutes(app, treasuryAccountsController);
   registerPaymentsRoutes(app, paymentsController);
+  registerTreasuryRemittancesRoutes(app, treasuryRemittancesController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();
