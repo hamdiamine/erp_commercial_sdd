@@ -122,6 +122,17 @@ export function registerInvoicesRoutes(
   );
 
   app.post(
+    "/api/sales/invoices/:id/duplicate",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({ params: invoiceIdParamsSchema })
+      ]
+    },
+    controller.duplicate
+  );
+
+  app.post(
     "/api/sales/invoices/:id/submit",
     {
       preHandler: [

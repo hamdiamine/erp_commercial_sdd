@@ -803,6 +803,20 @@ export interface CreditNoteLinkedDeliveryNoteDto {
   type_document: DeliveryNoteType;
 }
 
+export interface CreditNoteLinkedOrderDto {
+  id: string;
+  numero_commande: string;
+  reference_bc_client: string | null;
+  statut: OrderStatus;
+}
+
+export interface CreditNoteLinkedQuoteDto {
+  id: string;
+  numero_devis: string;
+  version_num: number;
+  statut: QuoteStatus;
+}
+
 export interface CreditNoteInvoiceLinkDto {
   id: string;
   facture_id: string;
@@ -816,6 +830,8 @@ export interface CreditNoteInvoiceLinkDto {
   statut_reglement: PaymentSettlementStatus | null;
   has_reopenable_source?: boolean;
   delivery_notes?: CreditNoteLinkedDeliveryNoteDto[];
+  orders?: CreditNoteLinkedOrderDto[];
+  quotes?: CreditNoteLinkedQuoteDto[];
 }
 
 export interface SalesCreditNoteDto {
@@ -845,8 +861,13 @@ export interface SalesCreditNoteDto {
   };
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
-  reouvrir_bl_pour_refacturation: boolean;
-  reouvrirBlPourRefacturation?: boolean;
+  reouvrir_source_pour_refacturation: boolean;
+  reouvrirSourcePourRefacturation?: boolean;
+  sources_reouvertes?: boolean;
+  sources_reouvertes_at?: string | null;
+  sources_reouvertes_par?: string | null;
+  motif_reouverture_sources?: string | null;
+  canReopenSources?: boolean;
   accounting_sign: number;
   montant_brut_ht: string;
   total_remise: string;
@@ -927,7 +948,8 @@ export interface CreateSalesCreditNotePayload {
   motif_id: string;
   commentaire_motif?: string | null;
   rembourser_timbre?: boolean;
-  reouvrir_bl_pour_refacturation?: boolean;
+  reouvrir_source_pour_refacturation?: boolean;
+  reouvrirSourcePourRefacturation?: boolean;
   notes?: string | null;
   allocations: CreditNoteAllocationPayload[];
   lignes: CreditNoteLinePayload[];
@@ -940,7 +962,8 @@ export interface CreateCreditNoteFromInvoicePayload {
   motif_id: string;
   commentaire_motif?: string | null;
   rembourser_timbre?: boolean;
-  reouvrir_bl_pour_refacturation?: boolean;
+  reouvrir_source_pour_refacturation?: boolean;
+  reouvrirSourcePourRefacturation?: boolean;
   notes?: string | null;
   lignes?: Array<{
     facture_ligne_id: string;
@@ -955,7 +978,8 @@ export interface UpdateSalesCreditNotePayload {
   motif_id?: string;
   commentaire_motif?: string | null;
   rembourser_timbre?: boolean;
-  reouvrir_bl_pour_refacturation?: boolean;
+  reouvrir_source_pour_refacturation?: boolean;
+  reouvrirSourcePourRefacturation?: boolean;
   notes?: string | null;
   allocations?: CreditNoteAllocationPayload[];
   lignes?: CreditNoteLinePayload[];

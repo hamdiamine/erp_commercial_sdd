@@ -133,6 +133,7 @@ class InMemoryCreditNotesRepository implements CreditNotesRepository {
         {
           id: INV_LINE_1,
           facture_id: INV_1,
+          devis_ligne_id: null,
           bl_ligne_id: null,
           commande_ligne_id: null,
           ordre: 1,
@@ -340,7 +341,11 @@ class InMemoryCreditNotesRepository implements CreditNotesRepository {
       motif_id: data.motif_id,
       commentaire_motif: data.commentaire_motif,
       rembourser_timbre: data.rembourser_timbre,
-      reouvrir_bl_pour_refacturation: data.reouvrir_bl_pour_refacturation,
+      reouvrir_source_pour_refacturation: data.reouvrir_source_pour_refacturation,
+      sources_reouvertes: false,
+      sources_reouvertes_at: null,
+      sources_reouvertes_par: null,
+      motif_reouverture_sources: null,
       accounting_sign: data.accounting_sign,
       montant_brut_ht: data.montant_brut_ht,
       total_remise: data.total_remise,
@@ -433,7 +438,7 @@ class InMemoryCreditNotesRepository implements CreditNotesRepository {
       motif_id: data.motif_id,
       commentaire_motif: data.commentaire_motif,
       rembourser_timbre: data.rembourser_timbre,
-      reouvrir_bl_pour_refacturation: data.reouvrir_bl_pour_refacturation,
+      reouvrir_source_pour_refacturation: data.reouvrir_source_pour_refacturation,
       montant_brut_ht: data.montant_brut_ht,
       total_remise: data.total_remise,
       montant_ht: data.montant_ht,
@@ -554,7 +559,17 @@ class InMemoryCreditNotesRepository implements CreditNotesRepository {
     existing.tenant_snapshot_json = params.tenant_snapshot_json;
     existing.version_lock += 1;
 
-    return { creditNote: existing, reopenedDeliveryNoteIds: [] };
+    return {
+      creditNote: existing,
+      sourcesReouvertes: false,
+      reopenedDeliveryNoteIds: [],
+      reopenedOrderIds: [],
+      reopenedQuoteIds: []
+    };
+  }
+
+  async reopenSourcesAtomic(): Promise<never> {
+    throw new AppError(400, "ERR-AVO-REOPEN-NO-SOURCE", "No sources to reopen");
   }
 }
 

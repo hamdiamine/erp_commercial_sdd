@@ -12,6 +12,7 @@ import {
   CheckCircle2,
   ClipboardList,
   Clock,
+  Copy,
   Eye,
   FileCheck2,
   FileMinus2,
@@ -61,6 +62,7 @@ import {
   SettlementStatusBadge
 } from "../../features/sales/components/invoice-status-badge.js";
 import {
+  useDuplicateInvoiceMutation,
   useInvoicesListQuery,
   useValidateInvoiceMutation,
   type ListInvoicesFilters
@@ -121,6 +123,20 @@ export function InvoicesListPage() {
 
   const invoicesQuery = useInvoicesListQuery(filters);
   const validateMutation = useValidateInvoiceMutation();
+  const duplicateMutation = useDuplicateInvoiceMutation();
+
+  const handleDuplicate = React.useCallback(
+    async (invoiceId: string) => {
+      try {
+        const created = await duplicateMutation.mutateAsync(invoiceId);
+        toast.success(t("sales:invoices.toasts.duplicated"));
+        navigate(`/sales/invoices/${created.id}`);
+      } catch (err) {
+        toast.error(t(getApiErrorTranslationKey(err)));
+      }
+    },
+    [duplicateMutation, navigate, t]
+  );
 
   const handleConfirmValidate = async () => {
     if (!validateTarget) return;
@@ -359,6 +375,25 @@ export function InvoicesListPage() {
                 </Can>
               )}
 
+              {(inv.statut_facture === "ANNULEE_PAR_AVOIR" ||
+                inv.statut_facture === "VALIDEE" ||
+                inv.statut_facture === "ANNULEE") && (
+                <Can anyOf={["invoice:create", "sales.invoices.write"]}>
+                  <Button
+                    type="button"
+                    variant="outline"
+                    size="sm"
+                    disabled={duplicateMutation.isPending}
+                    onClick={() => void handleDuplicate(inv.id)}
+                    title={t("sales:invoices.actions.duplicate")}
+                    className="h-8 gap-1 px-2.5 text-xs"
+                  >
+                    <Copy className="h-3.5 w-3.5" />
+                    <span>{t("sales:invoices.actions.duplicateShort")}</span>
+                  </Button>
+                </Can>
+              )}
+
               <Button
                 type="button"
                 variant="ghost"
@@ -374,7 +409,7 @@ export function InvoicesListPage() {
         }
       }
     ],
-    [navigate, t]
+    [duplicateMutation.isPending, handleDuplicate, navigate, t]
   );
 
   const table = useReactTable({

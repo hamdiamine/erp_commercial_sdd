@@ -5,7 +5,8 @@ import type {
   DeliveryNoteStatus,
   DeliveryNoteType,
   InvoiceStatus,
-  OrderStatus
+  OrderStatus,
+  QuoteStatus
 } from "../../generated/prisma/index.js";
 import { AppError } from "../../lib/errors.js";
 import { InMemoryCommercialEventPublisher } from "../../lib/kafka.js";
@@ -25,6 +26,7 @@ import {
   type ListInvoicesParams,
   type OrderForInvoicingRecord,
   type OrderLineForInvoicingLookupRecord,
+  type QuoteForInvoicingRecord,
   type UninvoicedDeliveryNoteLineForOrderRecord,
   type UpdateInvoiceData,
   type ValidateInvoiceAtomicParams
@@ -41,6 +43,9 @@ import {
   type CreditNoteRecord,
   type CreditNotesRepository,
   type InvoiceForCreditNoteRecord,
+  type ReopenCreditNoteSourcesResult,
+  type ReopenSourcesAtomicParams,
+  type ReopenSourcesAtomicResult,
   type UpdateCreditNoteData,
   type ValidateCreditNoteAtomicParams,
   type ValidateCreditNoteAtomicResult
@@ -60,10 +65,51 @@ const ART_1 = "88888888-8888-4888-8888-888888888881";
 const ART_2 = "88888888-8888-4888-8888-888888888882";
 
 const QUOTE_1 = "91111111-1111-4111-8111-111111111111";
+const QUOTE_LINE_1 = "91111111-1111-4111-8111-111111111112";
+const QUOTE_2 = "91111111-1111-4111-8111-111111111121";
+const QUOTE_LINE_2 = "91111111-1111-4111-8111-111111111122";
 const CMD_1 = "92222222-2222-4222-8222-222222222221";
 const CMD_2 = "92222222-2222-4222-8222-222222222222";
 const CMD_LINE_1 = "93333333-3333-4333-8333-333333333331";
 const CMD_LINE_2 = "93333333-3333-4333-8333-333333333332";
+
+interface StoredQuote {
+  id: string;
+  tenant_id: string;
+  numero_devis: string;
+  version_num: number;
+  client_id: string;
+  modalite_paiement_id: string;
+  date_expiration: Date;
+  expiration_debloquee: boolean;
+  statut: QuoteStatus;
+  lignes: Array<{
+    id: string;
+    devis_id: string;
+    ordre: number;
+    article_id: string;
+    code_article_snapshot: string;
+    designation_snapshot_fr: string;
+    designation_snapshot_ar: string | null;
+    designation_complementaire: string | null;
+    unite_code_snapshot: string;
+    quantite: string;
+    qte_commandee: string;
+    qte_facturee_directe: string;
+    prix_unitaire_ht: string;
+    tarif_source: "TARIF_GLOBAL";
+    tarif_source_id: string | null;
+    discount_type: "PERCENT";
+    taux_remise_pct: string;
+    remise_fixe_tnd: string;
+    remise_depasse_plafond: boolean;
+    soumis_fodec: boolean;
+    tva_id: string;
+    tva_code_snapshot: string;
+    taux_tva_theorique: string;
+    taux_tva_effectif: string;
+  }>;
+}
 
 const BL_1 = "94444444-4444-4444-8444-444444444441";
 const BL_2 = "94444444-4444-4444-8444-444444444442";
@@ -140,6 +186,7 @@ class SharedSalesFlowStore {
   vatRates = new Map<string, QuoteVatRateRecord>();
   articles = new Map<string, CreditNoteArticleRecord>();
   reasons = new Map<string, CreditNoteReasonRecord>();
+  quotes = new Map<string, StoredQuote>();
   orders = new Map<string, StoredOrder>();
   deliveryNotes = new Map<string, StoredDeliveryNote>();
   invoices = new Map<string, InvoiceRecord>();
@@ -466,11 +513,95 @@ class InMemoryIntegratedInvoicesRepository implements InvoicesRepository {
   async findPenaltyFormulaById() {
     return null;
   }
-  async findOrderForInvoicing(): Promise<OrderForInvoicingRecord | null> {
-    return null;
+  async findOrderForInvoicing(
+    tenantId: string,
+    orderId: string
+  ): Promise<OrderForInvoicingRecord | null> {
+    const order = this.store.orders.get(`${tenantId}:${orderId}`);
+    if (!order) return null;
+    const customer = this.store.customers.get(`${tenantId}:${order.client_id}`)!;
+    return {
+      id: order.id,
+      tenant_id: order.tenant_id,
+      numero_commande: order.numero_commande,
+      client_id: order.client_id,
+      secteur_zone_id: customer.secteur_zone_id,
+      modalite_paiement_id: PAY_TERM_1,
+      formule_penalite_id: null,
+      statut: order.statut,
+      lignes: order.lignes.map((l, idx) => {
+        const art = this.store.articles.get(`${tenantId}:${l.article_id}`)!;
+        return {
+          id: l.id,
+          ordre: idx + 1,
+          article_id: l.article_id,
+          code_article_snapshot: art.code,
+          designation_snapshot_fr: art.designation_fr,
+          designation_snapshot_ar: art.designation_ar,
+          designation_complementaire: null,
+          unite_code_snapshot: art.unite_code,
+          qte_commandee: l.qte_commandee,
+          qte_livree: l.qte_livree,
+          qte_facturee: l.qte_facturee,
+          qte_soldee: l.qte_soldee,
+          prix_unitaire_ht: l.article_id === ART_2 ? "200.000" : "100.000",
+          tarif_source: "TARIF_GLOBAL",
+          tarif_source_id: null,
+          discount_type: "PERCENT",
+          taux_remise_pct: "0.00",
+          remise_fixe_tnd: "0.000",
+          remise_depasse_plafond: false,
+          soumis_fodec: false,
+          tva_id: VAT_19,
+          tva_code_snapshot: "TVA-19",
+          taux_tva_theorique: "19.00",
+          taux_tva_effectif: "19.00",
+          montant_ttc: l.montant_ttc
+        };
+      })
+    };
   }
-  async findQuoteForInvoicing() {
-    return null;
+  async findQuoteForInvoicing(
+    tenantId: string,
+    quoteId: string
+  ): Promise<QuoteForInvoicingRecord | null> {
+    const q = this.store.quotes.get(`${tenantId}:${quoteId}`);
+    if (!q) return null;
+    return {
+      id: q.id,
+      tenant_id: q.tenant_id,
+      numero_devis: q.numero_devis,
+      version_num: q.version_num,
+      client_id: q.client_id,
+      modalite_paiement_id: q.modalite_paiement_id,
+      date_devis: new Date("2026-06-01T00:00:00.000Z"),
+      date_expiration: q.date_expiration,
+      expiration_debloquee: q.expiration_debloquee,
+      statut: q.statut,
+      notes: null,
+      lignes: q.lignes.map((l) => ({ ...l }))
+    };
+  }
+  async createFromQuoteAtomic(
+    data: CreateInvoiceData,
+    quoteId: string
+  ): Promise<InvoiceRecord> {
+    const q = this.store.quotes.get(`${data.tenant_id}:${quoteId}`)!;
+    for (const line of data.lignes) {
+      if (!line.devis_ligne_id) continue;
+      const ql = q.lignes.find((l) => l.id === line.devis_ligne_id)!;
+      const cur = tndStringToMillimesBigInt(ql.qte_facturee_directe);
+      const add = tndStringToMillimesBigInt(line.quantite);
+      ql.qte_facturee_directe = millimesBigIntToTndString(cur + add);
+    }
+    const allConverted = q.lignes.every((l) => {
+      const qte = tndStringToMillimesBigInt(l.quantite);
+      const cmd = tndStringToMillimesBigInt(l.qte_commandee);
+      const fac = tndStringToMillimesBigInt(l.qte_facturee_directe);
+      return qte - cmd - fac <= 0n;
+    });
+    q.statut = allConverted ? "CONVERTI" : "CONVERTI_PARTIELLEMENT";
+    return this.create(data);
   }
   async findDeliveryNotesForInvoicing(
     tenantId: string,
@@ -819,6 +950,7 @@ class InMemoryIntegratedCreditNotesRepository implements CreditNotesRepository {
         lignes: inv.lignes.map((l) => ({
           id: l.id,
           facture_id: inv.id,
+          devis_ligne_id: l.devis_ligne_id ?? null,
           bl_ligne_id: l.bl_ligne_id ?? null,
           commande_ligne_id: l.commande_ligne_id,
           ordre: l.ordre,
@@ -878,7 +1010,12 @@ class InMemoryIntegratedCreditNotesRepository implements CreditNotesRepository {
       statut_reglement: inv.statut_reglement,
       has_reopenable_source:
         (inv.delivery_notes?.length ?? 0) > 0 ||
-        inv.lignes.some((l) => (l.bl_ligne_id ?? null) !== null || l.commande_ligne_id !== null),
+        inv.lignes.some(
+          (l) =>
+            (l.bl_ligne_id ?? null) !== null ||
+            l.commande_ligne_id !== null ||
+            (l.devis_ligne_id ?? null) !== null
+        ),
       delivery_notes: (inv.delivery_notes ?? []).map((dn) => {
         const liveBl = this.store.deliveryNotes.get(`${tenantId}:${dn.bon_livraison_id}`);
         return {
@@ -888,7 +1025,9 @@ class InMemoryIntegratedCreditNotesRepository implements CreditNotesRepository {
           statut: liveBl?.statut ?? "VALIDE",
           type_document: dn.type_document
         };
-      })
+      }),
+      orders: [],
+      quotes: []
     };
   }
   async create(data: CreateCreditNoteData): Promise<CreditNoteRecord> {
@@ -909,7 +1048,11 @@ class InMemoryIntegratedCreditNotesRepository implements CreditNotesRepository {
       motif_id: data.motif_id,
       commentaire_motif: data.commentaire_motif,
       rembourser_timbre: data.rembourser_timbre,
-      reouvrir_bl_pour_refacturation: data.reouvrir_bl_pour_refacturation,
+      reouvrir_source_pour_refacturation: data.reouvrir_source_pour_refacturation,
+      sources_reouvertes: false,
+      sources_reouvertes_at: null,
+      sources_reouvertes_par: null,
+      motif_reouverture_sources: null,
       accounting_sign: data.accounting_sign,
       montant_brut_ht: data.montant_brut_ht,
       total_remise: data.total_remise,
@@ -976,7 +1119,7 @@ class InMemoryIntegratedCreditNotesRepository implements CreditNotesRepository {
       ...existing,
       type_avoir: data.type_avoir,
       nature_avoir: data.nature_avoir,
-      reouvrir_bl_pour_refacturation: data.reouvrir_bl_pour_refacturation,
+      reouvrir_source_pour_refacturation: data.reouvrir_source_pour_refacturation,
       rembourser_timbre: data.rembourser_timbre,
       montant_ttc: data.montant_ttc,
       version_lock: existing.version_lock + 1,
@@ -1029,92 +1172,26 @@ class InMemoryIntegratedCreditNotesRepository implements CreditNotesRepository {
       inv.statut_reglement = nextState.statutReglement;
     }
 
-    // 2. Reopen BL & order lines if reouvrir_bl_pour_refacturation === true
-    const reopenedDeliveryNoteIds: string[] = [];
-    if (existing.reouvrir_bl_pour_refacturation) {
-      const blLineDec = new Map<string, bigint>();
-      const orderLineDec = new Map<string, bigint>();
+    // 2. Reopen sources if reouvrir_source_pour_refacturation === true
+    let reopenResult: ReopenCreditNoteSourcesResult = {
+      reopenedDeliveryNoteIds: [],
+      reopenedOrderIds: [],
+      reopenedQuoteIds: []
+    };
+    let sourcesReouvertes = existing.sources_reouvertes;
 
-      if (existing.type_avoir === "FULL") {
-        for (const link of existing.factures) {
-          const inv = this.store.invoices.get(link.facture_id)!;
-          for (const fl of inv.lignes) {
-            const qtyMilli = tndStringToMillimesBigInt(fl.quantite);
-            if (fl.bl_ligne_id) {
-              blLineDec.set(fl.bl_ligne_id, (blLineDec.get(fl.bl_ligne_id) ?? 0n) + qtyMilli);
-            }
-            if (fl.commande_ligne_id) {
-              orderLineDec.set(
-                fl.commande_ligne_id,
-                (orderLineDec.get(fl.commande_ligne_id) ?? 0n) + qtyMilli
-              );
-            }
-          }
-        }
-      } else {
-        const invLinesById = new Map<
-          string,
-          { bl_ligne_id: string | null; commande_ligne_id: string | null }
-        >();
-        for (const link of existing.factures) {
-          const inv = this.store.invoices.get(link.facture_id)!;
-          for (const fl of inv.lignes) {
-            invLinesById.set(fl.id, {
-              bl_ligne_id: fl.bl_ligne_id ?? null,
-              commande_ligne_id: fl.commande_ligne_id
-            });
-          }
-        }
-        for (const al of params.lignes) {
-          if (!al.facture_ligne_id) continue;
-          const orig = invLinesById.get(al.facture_ligne_id);
-          if (!orig) continue;
-          const qtyMilli = tndStringToMillimesBigInt(al.quantite);
-          if (orig.bl_ligne_id) {
-            blLineDec.set(orig.bl_ligne_id, (blLineDec.get(orig.bl_ligne_id) ?? 0n) + qtyMilli);
-          }
-          if (orig.commande_ligne_id) {
-            orderLineDec.set(
-              orig.commande_ligne_id,
-              (orderLineDec.get(orig.commande_ligne_id) ?? 0n) + qtyMilli
-            );
-          }
-        }
-      }
-
-      const affectedBlIds = new Set<string>();
-      for (const [blLineId, decMilli] of blLineDec.entries()) {
-        for (const bl of this.store.deliveryNotes.values()) {
-          if (bl.tenant_id !== params.tenantId) continue;
-          const blLine = bl.lignes.find((l) => l.id === blLineId);
-          if (blLine) {
-            const cur = tndStringToMillimesBigInt(blLine.qte_facturee);
-            blLine.qte_facturee = millimesBigIntToTndString(cur > decMilli ? cur - decMilli : 0n);
-            affectedBlIds.add(bl.id);
-          }
-        }
-      }
-
-      for (const [orderLineId, decMilli] of orderLineDec.entries()) {
-        for (const order of this.store.orders.values()) {
-          if (order.tenant_id !== params.tenantId) continue;
-          const ol = order.lignes.find((l) => l.id === orderLineId);
-          if (ol) {
-            const cur = tndStringToMillimesBigInt(ol.qte_facturee);
-            ol.qte_facturee = millimesBigIntToTndString(cur > decMilli ? cur - decMilli : 0n);
-          }
-        }
-      }
-
-      for (const blId of Array.from(affectedBlIds).sort()) {
-        const bl = this.store.deliveryNotes.get(`${params.tenantId}:${blId}`)!;
-        const allZero = bl.lignes.every((l) => tndStringToMillimesBigInt(l.qte_facturee) === 0n);
-        const allInvoiced = bl.lignes.every(
-          (l) => tndStringToMillimesBigInt(l.qte_facturee) >= tndStringToMillimesBigInt(l.qte_livree)
-        );
-        bl.statut = allZero ? "VALIDE" : allInvoiced ? "FACTURE" : "FACTURE_PARTIELLEMENT";
-        reopenedDeliveryNoteIds.push(blId);
-      }
+    if (existing.reouvrir_source_pour_refacturation) {
+      reopenResult = this.reopenSourcesInMemory(
+        params.tenantId,
+        existing,
+        params.lignes.map((l) => ({
+          facture_ligne_id: l.facture_ligne_id,
+          quantite: l.quantite
+        })),
+        params.userId,
+        null
+      );
+      sourcesReouvertes = true;
     }
 
     // 3. Recompute customer encours using invariant formula
@@ -1138,7 +1215,211 @@ class InMemoryIntegratedCreditNotesRepository implements CreditNotesRepository {
     existing.montant_ttc = params.montant_ttc;
     existing.version_lock += 1;
 
-    return { creditNote: existing, reopenedDeliveryNoteIds };
+    return {
+      creditNote: existing,
+      sourcesReouvertes,
+      reopenedDeliveryNoteIds: reopenResult.reopenedDeliveryNoteIds,
+      reopenedOrderIds: reopenResult.reopenedOrderIds,
+      reopenedQuoteIds: reopenResult.reopenedQuoteIds
+    };
+  }
+
+  async reopenSourcesAtomic(
+    params: ReopenSourcesAtomicParams
+  ): Promise<ReopenSourcesAtomicResult> {
+    const existing = this.store.creditNotes.get(params.creditNoteId);
+    if (!existing || existing.tenant_id !== params.tenantId) {
+      throw new AppError(404, "NOT_FOUND", "Avoir client introuvable");
+    }
+    if (existing.statut !== "VALIDEE") {
+      throw new AppError(409, "ERR-SALES-INVALID-TRANSITION", "Invalid status");
+    }
+
+    const reopenResult = this.reopenSourcesInMemory(
+      params.tenantId,
+      existing,
+      existing.lignes.map((l) => ({
+        facture_ligne_id: l.facture_ligne_id,
+        quantite: l.quantite
+      })),
+      params.userId,
+      params.motif
+    );
+
+    const nextEncours = this.store.recomputeEncours(params.tenantId, existing.client_id);
+    existing.client.encours_consomme_tnd = nextEncours;
+    for (const link of existing.factures) {
+      link.facture = this.buildInvoiceLinkMeta(params.tenantId, link.facture_id);
+    }
+
+    return {
+      creditNote: existing,
+      ...reopenResult
+    };
+  }
+
+  private reopenSourcesInMemory(
+    tenantId: string,
+    existing: CreditNoteRecord,
+    creditNoteLines: Array<{ facture_ligne_id: string | null; quantite: string }>,
+    userId: string,
+    motif: string | null
+  ): ReopenCreditNoteSourcesResult {
+    if (existing.sources_reouvertes) {
+      throw new AppError(
+        409,
+        "ERR-AVO-SOURCES-ALREADY-REOPENED",
+        "Les documents sources de cet avoir ont déjà été réouverts"
+      );
+    }
+
+    const blLineDec = new Map<string, bigint>();
+    const orderLineDec = new Map<string, bigint>();
+    const quoteLineDec = new Map<string, bigint>();
+
+    if (existing.type_avoir === "FULL") {
+      for (const link of existing.factures) {
+        const inv = this.store.invoices.get(link.facture_id)!;
+        for (const fl of inv.lignes) {
+          const qtyMilli = tndStringToMillimesBigInt(fl.quantite);
+          if (fl.bl_ligne_id) {
+            blLineDec.set(fl.bl_ligne_id, (blLineDec.get(fl.bl_ligne_id) ?? 0n) + qtyMilli);
+          }
+          if (fl.commande_ligne_id) {
+            orderLineDec.set(
+              fl.commande_ligne_id,
+              (orderLineDec.get(fl.commande_ligne_id) ?? 0n) + qtyMilli
+            );
+          }
+          if (fl.devis_ligne_id && fl.commande_ligne_id === null) {
+            quoteLineDec.set(
+              fl.devis_ligne_id,
+              (quoteLineDec.get(fl.devis_ligne_id) ?? 0n) + qtyMilli
+            );
+          }
+        }
+      }
+    } else {
+      const invLinesById = new Map<
+        string,
+        { bl_ligne_id: string | null; commande_ligne_id: string | null; devis_ligne_id: string | null }
+      >();
+      for (const link of existing.factures) {
+        const inv = this.store.invoices.get(link.facture_id)!;
+        for (const fl of inv.lignes) {
+          invLinesById.set(fl.id, {
+            bl_ligne_id: fl.bl_ligne_id ?? null,
+            commande_ligne_id: fl.commande_ligne_id,
+            devis_ligne_id: fl.devis_ligne_id ?? null
+          });
+        }
+      }
+      for (const al of creditNoteLines) {
+        if (!al.facture_ligne_id) continue;
+        const orig = invLinesById.get(al.facture_ligne_id);
+        if (!orig) continue;
+        const qtyMilli = tndStringToMillimesBigInt(al.quantite);
+        if (orig.bl_ligne_id) {
+          blLineDec.set(orig.bl_ligne_id, (blLineDec.get(orig.bl_ligne_id) ?? 0n) + qtyMilli);
+        }
+        if (orig.commande_ligne_id) {
+          orderLineDec.set(
+            orig.commande_ligne_id,
+            (orderLineDec.get(orig.commande_ligne_id) ?? 0n) + qtyMilli
+          );
+        }
+        if (orig.devis_ligne_id && orig.commande_ligne_id === null) {
+          quoteLineDec.set(
+            orig.devis_ligne_id,
+            (quoteLineDec.get(orig.devis_ligne_id) ?? 0n) + qtyMilli
+          );
+        }
+      }
+    }
+
+    if (blLineDec.size === 0 && orderLineDec.size === 0 && quoteLineDec.size === 0) {
+      throw new AppError(400, "ERR-AVO-REOPEN-NO-SOURCE", "Aucune source réouvrable");
+    }
+
+    const affectedBlIds = new Set<string>();
+    for (const [blLineId, decMilli] of blLineDec.entries()) {
+      for (const bl of this.store.deliveryNotes.values()) {
+        if (bl.tenant_id !== tenantId) continue;
+        const blLine = bl.lignes.find((l) => l.id === blLineId);
+        if (blLine) {
+          const cur = tndStringToMillimesBigInt(blLine.qte_facturee);
+          blLine.qte_facturee = millimesBigIntToTndString(cur > decMilli ? cur - decMilli : 0n);
+          affectedBlIds.add(bl.id);
+        }
+      }
+    }
+
+    const affectedOrderIds = new Set<string>();
+    for (const [orderLineId, decMilli] of orderLineDec.entries()) {
+      for (const order of this.store.orders.values()) {
+        if (order.tenant_id !== tenantId) continue;
+        const ol = order.lignes.find((l) => l.id === orderLineId);
+        if (ol) {
+          const cur = tndStringToMillimesBigInt(ol.qte_facturee);
+          ol.qte_facturee = millimesBigIntToTndString(cur > decMilli ? cur - decMilli : 0n);
+          affectedOrderIds.add(order.id);
+        }
+      }
+    }
+
+    const affectedQuoteIds = new Set<string>();
+    for (const [quoteLineId, decMilli] of quoteLineDec.entries()) {
+      for (const quote of this.store.quotes.values()) {
+        if (quote.tenant_id !== tenantId) continue;
+        const ql = quote.lignes.find((l) => l.id === quoteLineId);
+        if (ql) {
+          const cur = tndStringToMillimesBigInt(ql.qte_facturee_directe);
+          ql.qte_facturee_directe = millimesBigIntToTndString(cur > decMilli ? cur - decMilli : 0n);
+          affectedQuoteIds.add(quote.id);
+        }
+      }
+    }
+
+    const reopenedDeliveryNoteIds: string[] = [];
+    for (const blId of Array.from(affectedBlIds).sort()) {
+      const bl = this.store.deliveryNotes.get(`${tenantId}:${blId}`)!;
+      const allZero = bl.lignes.every((l) => tndStringToMillimesBigInt(l.qte_facturee) === 0n);
+      const allInvoiced = bl.lignes.every(
+        (l) => tndStringToMillimesBigInt(l.qte_facturee) >= tndStringToMillimesBigInt(l.qte_livree)
+      );
+      bl.statut = allZero ? "VALIDE" : allInvoiced ? "FACTURE" : "FACTURE_PARTIELLEMENT";
+      reopenedDeliveryNoteIds.push(blId);
+    }
+
+    const reopenedQuoteIds: string[] = [];
+    for (const quoteId of Array.from(affectedQuoteIds).sort()) {
+      const quote = this.store.quotes.get(`${tenantId}:${quoteId}`)!;
+      const allZero = quote.lignes.every(
+        (l) =>
+          tndStringToMillimesBigInt(l.qte_commandee) === 0n &&
+          tndStringToMillimesBigInt(l.qte_facturee_directe) === 0n
+      );
+      const hasRem = quote.lignes.some((l) => {
+        const qte = tndStringToMillimesBigInt(l.quantite);
+        const cmd = tndStringToMillimesBigInt(l.qte_commandee);
+        const facDir = tndStringToMillimesBigInt(l.qte_facturee_directe);
+        return qte - cmd - facDir > 0n;
+      });
+      quote.statut = allZero ? "VALIDE" : hasRem ? "CONVERTI_PARTIELLEMENT" : "CONVERTI";
+      reopenedQuoteIds.push(quoteId);
+    }
+
+    existing.sources_reouvertes = true;
+    existing.sources_reouvertes_at = new Date();
+    existing.sources_reouvertes_par = userId;
+    existing.motif_reouverture_sources = motif;
+    existing.version_lock += 1;
+
+    return {
+      reopenedDeliveryNoteIds,
+      reopenedOrderIds: Array.from(affectedOrderIds).sort(),
+      reopenedQuoteIds
+    };
   }
 }
 
@@ -1223,7 +1504,7 @@ function tenantHeaders(tenantId = TENANT_A, userId = USER_A) {
   };
 }
 
-describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)", () => {
+describe("Credit Notes — Option reouvrir_source_pour_refacturation (AC-AV-04..07)", () => {
   it("AC-AV-04: 1 Quote -> 2 Orders -> 3 BLs -> 2 Invoices -> 2 FULL Credit Notes (reouvrir=true) -> 3 BLs VALIDE -> 1 Consolidated Invoice with exact encours", async () => {
     const store = new SharedSalesFlowStore();
     store.seedTerrainScenario();
@@ -1290,7 +1571,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
     expect(store.orders.get(`${TENANT_A}:${CMD_2}`)!.lignes[0]!.qte_facturee).toBe("5.000");
     expect(store.customers.get(`${TENANT_A}:${CLIENT_1}`)!.encours_consomme_tnd).toBe("2382.000");
 
-    // 3. Create & validate AV-1 (FULL, reouvrirBlPourRefacturation = true) on FAC-1 via from-invoice
+    // 3. Create & validate AV-1 (FULL, reouvrirSourcePourRefacturation = true) on FAC-1 via from-invoice
     const av1Create = await app.inject({
       method: "POST",
       url: `/api/sales/credit-notes/from-invoice/${fac1Id}`,
@@ -1300,12 +1581,12 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
         nature_avoir: "QUANTITATIF",
         date_avoir: "2026-06-12",
         motif_id: MOTIF_1,
-        reouvrirBlPourRefacturation: true
+        reouvrirSourcePourRefacturation: true
       }
     });
     expect(av1Create.statusCode).toBe(201);
-    expect(av1Create.json().reouvrir_bl_pour_refacturation).toBe(true);
-    expect(av1Create.json().reouvrirBlPourRefacturation).toBe(true);
+    expect(av1Create.json().reouvrir_source_pour_refacturation).toBe(true);
+    expect(av1Create.json().reouvrirSourcePourRefacturation).toBe(true);
     const av1Id = av1Create.json().id as string;
 
     const av1Val = await app.inject({
@@ -1322,7 +1603,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
     expect(store.orders.get(`${TENANT_A}:${CMD_1}`)!.lignes[0]!.qte_facturee).toBe("0.000");
     expect(store.customers.get(`${TENANT_A}:${CLIENT_1}`)!.encours_consomme_tnd).toBe("2381.000");
 
-    // 4. Create & validate AV-2 (FULL, reouvrir_bl_pour_refacturation = true) on FAC-2 via direct POST
+    // 4. Create & validate AV-2 (FULL, reouvrir_source_pour_refacturation = true) on FAC-2 via direct POST
     const av2Create = await app.inject({
       method: "POST",
       url: "/api/sales/credit-notes",
@@ -1333,7 +1614,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
         type_avoir: "FULL",
         nature_avoir: "QUANTITATIF",
         motif_id: MOTIF_1,
-        reouvrir_bl_pour_refacturation: true,
+        reouvrir_source_pour_refacturation: true,
         allocations: [{ facture_id: fac2Id, montant_impute_tnd: "1191.000" }],
         lignes: [
           {
@@ -1370,11 +1651,11 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
     );
     expect(validatedEvents).toHaveLength(2);
     expect(validatedEvents[0]!.payload).toMatchObject({
-      reouvrirBlPourRefacturation: true,
+      reouvrirSourcePourRefacturation: true,
       reopenedDeliveryNoteIds: [BL_1, BL_2]
     });
     expect(validatedEvents[1]!.payload).toMatchObject({
-      reouvrirBlPourRefacturation: true,
+      reouvrirSourcePourRefacturation: true,
       reopenedDeliveryNoteIds: [BL_3]
     });
 
@@ -1408,7 +1689,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
     expect(store.customers.get(`${TENANT_A}:${CLIENT_1}`)!.encours_consomme_tnd).toBe("2381.000");
   });
 
-  it("AC-AV-05: PARTIAL quantitative credit note with reouvrirBlPourRefacturation = true decrements only credited qty and reopens BL as FACTURE_PARTIELLEMENT", async () => {
+  it("AC-AV-05: PARTIAL quantitative credit note with reouvrirSourcePourRefacturation = true decrements only credited qty and reopens BL as FACTURE_PARTIELLEMENT", async () => {
     const store = new SharedSalesFlowStore();
     store.seedTerrainScenario();
     const events = new InMemoryCommercialEventPublisher();
@@ -1439,7 +1720,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
     const facLineId = facVal.json().lignes[0].id as string;
     expect(store.deliveryNotes.get(`${TENANT_A}:${BL_2}`)!.statut).toBe("FACTURE");
 
-    // PARTIAL quantitative credit note for 2.000 units with reouvrirBlPourRefacturation = true
+    // PARTIAL quantitative credit note for 2.000 units with reouvrirSourcePourRefacturation = true
     const cnCreate = await app.inject({
       method: "POST",
       url: `/api/sales/credit-notes/from-invoice/${facId}`,
@@ -1449,7 +1730,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
         nature_avoir: "QUANTITATIF",
         date_avoir: "2026-06-12",
         motif_id: MOTIF_1,
-        reouvrirBlPourRefacturation: true,
+        reouvrirSourcePourRefacturation: true,
         lignes: [{ factureLigneId: facLineId, quantite: "2.000" }]
       }
     });
@@ -1472,7 +1753,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
       (e) => e.event_type === "commercial.credit_note.validated"
     );
     expect(validatedEvent?.payload).toMatchObject({
-      reouvrirBlPourRefacturation: true,
+      reouvrirSourcePourRefacturation: true,
       reopenedDeliveryNoteIds: [BL_2]
     });
 
@@ -1498,7 +1779,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
     expect(store.orders.get(`${TENANT_A}:${CMD_1}`)!.lignes[0]!.qte_facturee).toBe("6.000");
   });
 
-  it("AC-AV-06: default reouvrirBlPourRefacturation = false leaves BLs FACTURE and qte_facturee unchanged", async () => {
+  it("AC-AV-06: default reouvrirSourcePourRefacturation = false leaves BLs FACTURE and qte_facturee unchanged", async () => {
     const store = new SharedSalesFlowStore();
     store.seedTerrainScenario();
     const events = new InMemoryCommercialEventPublisher();
@@ -1535,7 +1816,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
       }
     });
     expect(cnCreate.statusCode).toBe(201);
-    expect(cnCreate.json().reouvrir_bl_pour_refacturation).toBe(false);
+    expect(cnCreate.json().reouvrir_source_pour_refacturation).toBe(false);
 
     const cnVal = await app.inject({
       method: "POST",
@@ -1554,7 +1835,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
       (e) => e.event_type === "commercial.credit_note.validated"
     );
     expect(validatedEvent?.payload).toMatchObject({
-      reouvrirBlPourRefacturation: false,
+      reouvrirSourcePourRefacturation: false,
       reopenedDeliveryNoteIds: []
     });
   });
@@ -1675,7 +1956,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
       delivery_notes: []
     });
 
-    // 1. Direct invoice without BL/order + reouvrirBlPourRefacturation = true => 400 ERR-AVO-REOPEN-NO-SOURCE
+    // 1. Direct invoice without BL/order + reouvrirSourcePourRefacturation = true => 400 ERR-AVO-REOPEN-NO-SOURCE
     const directRes = await app.inject({
       method: "POST",
       url: `/api/sales/credit-notes/from-invoice/${directInvId}`,
@@ -1685,7 +1966,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
         nature_avoir: "QUANTITATIF",
         date_avoir: "2026-06-12",
         motif_id: MOTIF_1,
-        reouvrirBlPourRefacturation: true
+        reouvrirSourcePourRefacturation: true
       }
     });
     expect(directRes.statusCode).toBe(400);
@@ -1716,7 +1997,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
         type_avoir: "PARTIAL",
         nature_avoir: "FINANCIER",
         motif_id: MOTIF_1,
-        reouvrirBlPourRefacturation: true,
+        reouvrirSourcePourRefacturation: true,
         allocations: [{ facture_id: blFacId, montant_impute_tnd: "119.000" }],
         lignes: [
           {
@@ -1741,7 +2022,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
         nature_avoir: "QUANTITATIF",
         date_avoir: "2026-06-12",
         motif_id: MOTIF_1,
-        reouvrirBlPourRefacturation: true
+        reouvrirSourcePourRefacturation: true
       }
     });
     expect(validCn.statusCode).toBe(201);
@@ -1757,7 +2038,7 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
       method: "PATCH",
       url: `/api/sales/credit-notes/${validCnId}`,
       headers: tenantHeaders(),
-      payload: { reouvrirBlPourRefacturation: false }
+      payload: { reouvrirSourcePourRefacturation: false }
     });
     expect(patchAfterVal.statusCode).toBe(409);
     expect(patchAfterVal.json().code).toBe("ERR-AVO-IMMUTABLE");
@@ -1779,9 +2060,541 @@ describe("Credit Notes — Option reouvrir_bl_pour_refacturation (AC-AV-04..07)"
         nature_avoir: "QUANTITATIF",
         date_avoir: "2026-06-12",
         motif_id: MOTIF_1,
-        reouvrirBlPourRefacturation: true
+        reouvrirSourcePourRefacturation: true
       }
     });
     expect(crossFromInv.statusCode).toBe(404);
+  });
+
+  it("AC-AV-08 (Parcours 1): Devis -> Facture directe -> Avoir frees qte_facturee_directe, resets Quote status, and allows immediate re-invoicing", async () => {
+    const store = new SharedSalesFlowStore();
+    store.quotes.set(`${TENANT_A}:${QUOTE_1}`, {
+      id: QUOTE_1,
+      tenant_id: TENANT_A,
+      numero_devis: "DEV-2026-00100",
+      version_num: 1,
+      client_id: CLIENT_1,
+      modalite_paiement_id: PAY_TERM_1,
+      date_expiration: new Date("2026-12-31T00:00:00.000Z"),
+      expiration_debloquee: false,
+      statut: "VALIDE",
+      lignes: [
+        {
+          id: QUOTE_LINE_1,
+          devis_id: QUOTE_1,
+          ordre: 1,
+          article_id: ART_1,
+          code_article_snapshot: "ART-01",
+          designation_snapshot_fr: "Routeur Industriel",
+          designation_snapshot_ar: "موجه صناعي",
+          designation_complementaire: null,
+          unite_code_snapshot: "U",
+          quantite: "10.000",
+          qte_commandee: "0.000",
+          qte_facturee_directe: "0.000",
+          prix_unitaire_ht: "100.000",
+          tarif_source: "TARIF_GLOBAL",
+          tarif_source_id: null,
+          discount_type: "PERCENT",
+          taux_remise_pct: "0.00",
+          remise_fixe_tnd: "0.000",
+          remise_depasse_plafond: false,
+          soumis_fodec: false,
+          tva_id: VAT_19,
+          tva_code_snapshot: "TVA-19",
+          taux_tva_theorique: "19.00",
+          taux_tva_effectif: "19.00"
+        }
+      ]
+    });
+
+    const events = new InMemoryCommercialEventPublisher();
+    const app = buildApp({
+      invoicesRepository: new InMemoryIntegratedInvoicesRepository(store),
+      creditNotesRepository: new InMemoryIntegratedCreditNotesRepository(store),
+      salesPricingRepository: buildSalesPricingRepo(store),
+      eventPublisher: events
+    });
+
+    // 1. Invoice Quote directly for 10 units -> Quote becomes CONVERTI
+    const facRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/from-quote/${QUOTE_1}`,
+      headers: tenantHeaders(),
+      payload: { date_facture: "2026-06-10" }
+    });
+    expect(facRes.statusCode).toBe(201);
+    const facId = facRes.json().id as string;
+    const facLineId = facRes.json().lignes[0].id as string;
+    expect(store.quotes.get(`${TENANT_A}:${QUOTE_1}`)!.statut).toBe("CONVERTI");
+    expect(store.quotes.get(`${TENANT_A}:${QUOTE_1}`)!.lignes[0]!.qte_facturee_directe).toBe("10.000");
+
+    await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/${facId}/validate`,
+      headers: tenantHeaders(),
+      payload: {}
+    });
+
+    // 2. PARTIAL quantitative credit note for 4 units with reouvrirSourcePourRefacturation = true
+    const cnPartial = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/from-invoice/${facId}`,
+      headers: tenantHeaders(),
+      payload: {
+        type_avoir: "PARTIAL",
+        nature_avoir: "QUANTITATIF",
+        date_avoir: "2026-06-12",
+        motif_id: MOTIF_1,
+        reouvrirSourcePourRefacturation: true,
+        lignes: [{ facture_ligne_id: facLineId, quantite: "4.000" }]
+      }
+    });
+    expect(cnPartial.statusCode).toBe(201);
+    const cnPartialVal = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/${cnPartial.json().id}/validate`,
+      headers: tenantHeaders()
+    });
+    expect(cnPartialVal.statusCode).toBe(200);
+    expect(store.quotes.get(`${TENANT_A}:${QUOTE_1}`)!.lignes[0]!.qte_facturee_directe).toBe("6.000");
+    expect(store.quotes.get(`${TENANT_A}:${QUOTE_1}`)!.statut).toBe("CONVERTI_PARTIELLEMENT");
+
+    const valEvent = events.events.find((e) => e.event_type === "commercial.credit_note.validated");
+    expect(valEvent?.payload).toMatchObject({
+      reouvrirSourcePourRefacturation: true,
+      sourcesReouvertes: true,
+      reopenedQuoteIds: [QUOTE_1]
+    });
+
+    // 3. Re-invoice the freed 4 units immediately from Quote -> Quote returns to CONVERTI
+    const reFac = await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/from-quote/${QUOTE_1}`,
+      headers: tenantHeaders(),
+      payload: { date_facture: "2026-06-15" }
+    });
+    expect(reFac.statusCode).toBe(201);
+    expect(reFac.json().lignes[0].quantite).toBe("4.000");
+    expect(store.quotes.get(`${TENANT_A}:${QUOTE_1}`)!.statut).toBe("CONVERTI");
+
+    // 4. FULL credit note on a fully direct-invoiced Quote -> Quote resets to VALIDE
+    store.quotes.set(`${TENANT_A}:${QUOTE_2}`, {
+      id: QUOTE_2,
+      tenant_id: TENANT_A,
+      numero_devis: "DEV-2026-00101",
+      version_num: 1,
+      client_id: CLIENT_1,
+      modalite_paiement_id: PAY_TERM_1,
+      date_expiration: new Date("2026-12-31T00:00:00.000Z"),
+      expiration_debloquee: false,
+      statut: "VALIDE",
+      lignes: [
+        {
+          id: QUOTE_LINE_2,
+          devis_id: QUOTE_2,
+          ordre: 1,
+          article_id: ART_1,
+          code_article_snapshot: "ART-01",
+          designation_snapshot_fr: "Routeur Industriel",
+          designation_snapshot_ar: "موجه صناعي",
+          designation_complementaire: null,
+          unite_code_snapshot: "U",
+          quantite: "5.000",
+          qte_commandee: "0.000",
+          qte_facturee_directe: "0.000",
+          prix_unitaire_ht: "100.000",
+          tarif_source: "TARIF_GLOBAL",
+          tarif_source_id: null,
+          discount_type: "PERCENT",
+          taux_remise_pct: "0.00",
+          remise_fixe_tnd: "0.000",
+          remise_depasse_plafond: false,
+          soumis_fodec: false,
+          tva_id: VAT_19,
+          tva_code_snapshot: "TVA-19",
+          taux_tva_theorique: "19.00",
+          taux_tva_effectif: "19.00"
+        }
+      ]
+    });
+    const fac2Res = await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/from-quote/${QUOTE_2}`,
+      headers: tenantHeaders(),
+      payload: { date_facture: "2026-06-10" }
+    });
+    const fac2Id = fac2Res.json().id as string;
+    await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/${fac2Id}/validate`,
+      headers: tenantHeaders(),
+      payload: {}
+    });
+    const cnFull = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/from-invoice/${fac2Id}`,
+      headers: tenantHeaders(),
+      payload: {
+        type_avoir: "FULL",
+        nature_avoir: "QUANTITATIF",
+        date_avoir: "2026-06-12",
+        motif_id: MOTIF_1,
+        reouvrirSourcePourRefacturation: true
+      }
+    });
+    await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/${cnFull.json().id}/validate`,
+      headers: tenantHeaders()
+    });
+    expect(store.quotes.get(`${TENANT_A}:${QUOTE_2}`)!.lignes[0]!.qte_facturee_directe).toBe("0.000");
+    expect(store.quotes.get(`${TENANT_A}:${QUOTE_2}`)!.statut).toBe("VALIDE");
+  });
+
+  it("AC-AV-09 (Parcours 2): BC -> Facture directe (Service) -> Avoir frees order qte_facturee without touching quote qte_commandee", async () => {
+    const store = new SharedSalesFlowStore();
+    store.quotes.set(`${TENANT_A}:${QUOTE_1}`, {
+      id: QUOTE_1,
+      tenant_id: TENANT_A,
+      numero_devis: "DEV-2026-00200",
+      version_num: 1,
+      client_id: CLIENT_1,
+      modalite_paiement_id: PAY_TERM_1,
+      date_expiration: new Date("2026-12-31T00:00:00.000Z"),
+      expiration_debloquee: false,
+      statut: "CONVERTI",
+      lignes: [
+        {
+          id: QUOTE_LINE_1,
+          devis_id: QUOTE_1,
+          ordre: 1,
+          article_id: ART_1,
+          code_article_snapshot: "ART-01",
+          designation_snapshot_fr: "Prestation Conseil",
+          designation_snapshot_ar: null,
+          designation_complementaire: null,
+          unite_code_snapshot: "U",
+          quantite: "10.000",
+          qte_commandee: "10.000",
+          qte_facturee_directe: "0.000",
+          prix_unitaire_ht: "100.000",
+          tarif_source: "TARIF_GLOBAL",
+          tarif_source_id: null,
+          discount_type: "PERCENT",
+          taux_remise_pct: "0.00",
+          remise_fixe_tnd: "0.000",
+          remise_depasse_plafond: false,
+          soumis_fodec: false,
+          tva_id: VAT_19,
+          tva_code_snapshot: "TVA-19",
+          taux_tva_theorique: "19.00",
+          taux_tva_effectif: "19.00"
+        }
+      ]
+    });
+    store.orders.set(`${TENANT_A}:${CMD_1}`, {
+      id: CMD_1,
+      tenant_id: TENANT_A,
+      devis_id: QUOTE_1,
+      numero_commande: "CMD-2026-00200",
+      reference_bc_client: "PO-SRV-200",
+      client_id: CLIENT_1,
+      statut: "EN_COURS",
+      lignes: [
+        {
+          id: CMD_LINE_1,
+          commande_id: CMD_1,
+          article_id: ART_1,
+          qte_commandee: "10.000",
+          qte_livree: "0.000",
+          qte_facturee: "0.000",
+          qte_soldee: "0.000",
+          montant_ttc: "1190.000"
+        }
+      ]
+    });
+    store.recomputeEncours(TENANT_A, CLIENT_1);
+
+    const events = new InMemoryCommercialEventPublisher();
+    const app = buildApp({
+      invoicesRepository: new InMemoryIntegratedInvoicesRepository(store),
+      creditNotesRepository: new InMemoryIntegratedCreditNotesRepository(store),
+      salesPricingRepository: buildSalesPricingRepo(store),
+      eventPublisher: events
+    });
+
+    // 1. Invoice order directly (no BL -> ORDER_REMAINING) & validate
+    const facRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/from-order/${CMD_1}`,
+      headers: tenantHeaders(),
+      payload: { mode: "ORDER_REMAINING", date_facture: "2026-06-10" }
+    });
+    expect(facRes.statusCode).toBe(201);
+    const facId = facRes.json().id as string;
+    await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/${facId}/validate`,
+      headers: tenantHeaders(),
+      payload: {}
+    });
+    expect(store.orders.get(`${TENANT_A}:${CMD_1}`)!.lignes[0]!.qte_facturee).toBe("10.000");
+    expect(store.customers.get(`${TENANT_A}:${CLIENT_1}`)!.encours_consomme_tnd).toBe("1191.000");
+
+    // 2. FULL credit note with reouvrirSourcePourRefacturation = true
+    const cnRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/from-invoice/${facId}`,
+      headers: tenantHeaders(),
+      payload: {
+        type_avoir: "FULL",
+        nature_avoir: "QUANTITATIF",
+        date_avoir: "2026-06-12",
+        motif_id: MOTIF_1,
+        reouvrirSourcePourRefacturation: true
+      }
+    });
+    expect(cnRes.statusCode).toBe(201);
+    const cnVal = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/${cnRes.json().id}/validate`,
+      headers: tenantHeaders()
+    });
+    expect(cnVal.statusCode).toBe(200);
+
+    // Order qte_facturee decremented to 0.000, while Quote qte_commandee stays 10.000 (BC still exists)
+    expect(store.orders.get(`${TENANT_A}:${CMD_1}`)!.lignes[0]!.qte_facturee).toBe("0.000");
+    expect(store.quotes.get(`${TENANT_A}:${QUOTE_1}`)!.lignes[0]!.qte_commandee).toBe("10.000");
+    expect(store.quotes.get(`${TENANT_A}:${QUOTE_1}`)!.statut).toBe("CONVERTI");
+    expect(store.customers.get(`${TENANT_A}:${CLIENT_1}`)!.encours_consomme_tnd).toBe("1190.000");
+
+    const valEvent = events.events.find((e) => e.event_type === "commercial.credit_note.validated");
+    expect(valEvent?.payload).toMatchObject({
+      reopenedOrderIds: [CMD_1],
+      reopenedQuoteIds: []
+    });
+
+    // 3. Re-invoice the order immediately
+    const reFac = await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/from-order/${CMD_1}`,
+      headers: tenantHeaders(),
+      payload: { mode: "ORDER_REMAINING", date_facture: "2026-06-15" }
+    });
+    expect(reFac.statusCode).toBe(201);
+  });
+
+  it("AC-AV-10 (Parcours 3): Retroactive POST /reopen-sources on already VALIDEE credit note frees 3 BLs for consolidation and rejects 2nd attempt with 409", async () => {
+    const store = new SharedSalesFlowStore();
+    store.seedTerrainScenario();
+    const events = new InMemoryCommercialEventPublisher();
+    const app = buildApp({
+      invoicesRepository: new InMemoryIntegratedInvoicesRepository(store),
+      creditNotesRepository: new InMemoryIntegratedCreditNotesRepository(store),
+      salesPricingRepository: buildSalesPricingRepo(store),
+      eventPublisher: events
+    });
+
+    // 1. Invoice all 3 BLs into 1 invoice and validate
+    const facRes = await app.inject({
+      method: "POST",
+      url: "/api/sales/invoices/from-delivery-notes",
+      headers: tenantHeaders(),
+      payload: { deliveryNoteIds: [BL_1, BL_2, BL_3], date_facture: "2026-06-10" }
+    });
+    const facId = facRes.json().id as string;
+    await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/${facId}/validate`,
+      headers: tenantHeaders(),
+      payload: {}
+    });
+
+    // 2. Create & validate FULL credit note WITHOUT checking reopen (default false)
+    const cnRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/from-invoice/${facId}`,
+      headers: tenantHeaders(),
+      payload: {
+        type_avoir: "FULL",
+        nature_avoir: "QUANTITATIF",
+        date_avoir: "2026-06-12",
+        motif_id: MOTIF_1
+      }
+    });
+    const cnId = cnRes.json().id as string;
+    const cnVal = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/${cnId}/validate`,
+      headers: tenantHeaders()
+    });
+    expect(cnVal.statusCode).toBe(200);
+    expect(cnVal.json().sources_reouvertes).toBe(false);
+    expect(cnVal.json().canReopenSources).toBe(true);
+    expect(store.deliveryNotes.get(`${TENANT_A}:${BL_1}`)!.statut).toBe("FACTURE");
+    expect(store.customers.get(`${TENANT_A}:${CLIENT_1}`)!.encours_consomme_tnd).toBe("0.000");
+
+    // 3. Reject short motif (< 10 chars) with 400
+    const shortMotif = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/${cnId}/reopen-sources`,
+      headers: tenantHeaders(),
+      payload: { motif: "Oubli" }
+    });
+    expect(shortMotif.statusCode).toBe(400);
+
+    // 4. Cross-tenant isolation -> 404
+    const crossReopen = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/${cnId}/reopen-sources`,
+      headers: tenantHeaders(TENANT_B, USER_B),
+      payload: { motif: "Tentative cross-tenant interdite sur cet avoir" }
+    });
+    expect(crossReopen.statusCode).toBe(404);
+
+    // 5. Valid retroactive reopen -> frees all 3 BLs + orders + restores encours to 2380.000
+    const reopenRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/${cnId}/reopen-sources`,
+      headers: tenantHeaders(),
+      payload: {
+        motif: "Oubli de cocher la réouverture lors de la validation — regroupement client"
+      }
+    });
+    expect(reopenRes.statusCode).toBe(200);
+    expect(reopenRes.json().sources_reouvertes).toBe(true);
+    expect(reopenRes.json().canReopenSources).toBe(false);
+    expect(store.deliveryNotes.get(`${TENANT_A}:${BL_1}`)!.statut).toBe("VALIDE");
+    expect(store.deliveryNotes.get(`${TENANT_A}:${BL_2}`)!.statut).toBe("VALIDE");
+    expect(store.deliveryNotes.get(`${TENANT_A}:${BL_3}`)!.statut).toBe("VALIDE");
+    expect(store.customers.get(`${TENANT_A}:${CLIENT_1}`)!.encours_consomme_tnd).toBe("2380.000");
+
+    const reopenEvent = events.events.find(
+      (e) => e.event_type === "commercial.credit_note.sources_reopened"
+    );
+    expect(reopenEvent?.payload).toMatchObject({
+      credit_note_id: cnId,
+      reopened_delivery_note_ids: [BL_1, BL_2, BL_3],
+      reopened_order_ids: [CMD_1, CMD_2],
+      reopened_quote_ids: []
+    });
+
+    // 6. Second attempt strictly rejected with 409 ERR-AVO-SOURCES-ALREADY-REOPENED
+    const secondAttempt = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/${cnId}/reopen-sources`,
+      headers: tenantHeaders(),
+      payload: { motif: "Seconde tentative qui doit être bloquée en 409" }
+    });
+    expect(secondAttempt.statusCode).toBe(409);
+    expect(secondAttempt.json().code).toBe("ERR-AVO-SOURCES-ALREADY-REOPENED");
+
+    // 7. Consolidate the 3 freed BLs into 1 Invoice and validate -> encours = 2381.000
+    const consoRes = await app.inject({
+      method: "POST",
+      url: "/api/sales/invoices/from-delivery-notes",
+      headers: tenantHeaders(),
+      payload: { deliveryNoteIds: [BL_1, BL_2, BL_3], date_facture: "2026-06-15" }
+    });
+    expect(consoRes.statusCode).toBe(201);
+    const consoVal = await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/${consoRes.json().id}/validate`,
+      headers: tenantHeaders(),
+      payload: {}
+    });
+    expect(consoVal.statusCode).toBe(200);
+    expect(store.customers.get(`${TENANT_A}:${CLIENT_1}`)!.encours_consomme_tnd).toBe("2381.000");
+  });
+
+  it("AC-FAC-09 (Parcours 4): Virgin invoice ANNULEE_PAR_AVOIR -> POST /invoices/:id/duplicate creates clean EN_COURS draft with zero residual source links", async () => {
+    const store = new SharedSalesFlowStore();
+    const events = new InMemoryCommercialEventPublisher();
+    const app = buildApp({
+      invoicesRepository: new InMemoryIntegratedInvoicesRepository(store),
+      creditNotesRepository: new InMemoryIntegratedCreditNotesRepository(store),
+      salesPricingRepository: buildSalesPricingRepo(store),
+      eventPublisher: events
+    });
+
+    // 1. Create & validate virgin direct invoice
+    const directRes = await app.inject({
+      method: "POST",
+      url: "/api/sales/invoices",
+      headers: tenantHeaders(),
+      payload: {
+        client_id: CLIENT_1,
+        date_facture: "2026-06-10",
+        modalite_paiement_id: PAY_TERM_1,
+        valant_bl: true,
+        notes: "Prestation annuelle",
+        lignes: [{ article_id: ART_1, quantite: "2.000", prix_unitaire_ht: "100.000" }]
+      }
+    });
+    expect(directRes.statusCode).toBe(201);
+    const origId = directRes.json().id as string;
+    await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/${origId}/validate`,
+      headers: tenantHeaders(),
+      payload: {}
+    });
+
+    // 2. Cancel by FULL credit note -> ANNULEE_PAR_AVOIR
+    const cnRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/from-invoice/${origId}`,
+      headers: tenantHeaders(),
+      payload: {
+        type_avoir: "FULL",
+        nature_avoir: "QUANTITATIF",
+        date_avoir: "2026-06-12",
+        motif_id: MOTIF_1
+      }
+    });
+    await app.inject({
+      method: "POST",
+      url: `/api/sales/credit-notes/${cnRes.json().id}/validate`,
+      headers: tenantHeaders()
+    });
+    expect(store.invoices.get(origId)!.statut_facture).toBe("ANNULEE_PAR_AVOIR");
+
+    // 3. Cross-tenant duplicate -> 404
+    const crossDup = await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/${origId}/duplicate`,
+      headers: tenantHeaders(TENANT_B, USER_B)
+    });
+    expect(crossDup.statusCode).toBe(404);
+
+    // 4. Duplicate invoice -> 201 EN_COURS draft with zero source links & exact fiscal totals
+    const dupRes = await app.inject({
+      method: "POST",
+      url: `/api/sales/invoices/${origId}/duplicate`,
+      headers: tenantHeaders()
+    });
+    expect(dupRes.statusCode).toBe(201);
+    const dup = dupRes.json();
+    expect(dup.id).not.toBe(origId);
+    expect(dup.statut_facture).toBe("EN_COURS");
+    expect(dup.reference_facture).toMatch(/^BROUIL-FAC-/);
+    expect(dup.devis_id).toBeNull();
+    expect(dup.commande_id).toBeNull();
+    expect(dup.delivery_notes).toEqual([]);
+    expect(dup.valant_bl).toBe(true);
+    expect(dup.notes).toBe("Prestation annuelle");
+    expect(dup.net_a_payer_ttc).toBe("239.000");
+    expect(dup.lignes).toHaveLength(1);
+    expect(dup.lignes[0].bl_ligne_id).toBeNull();
+    expect(dup.lignes[0].commande_ligne_id).toBeNull();
+    expect(dup.lignes[0].devis_ligne_id).toBeNull();
+
+    const dupEvent = events.events.find(
+      (e) =>
+        e.event_type === "commercial.invoice.created" &&
+        (e.payload as Record<string, unknown>).duplicated_from_invoice_id === origId
+    );
+    expect(dupEvent).toBeDefined();
   });
 });

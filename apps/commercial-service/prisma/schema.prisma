@@ -1229,9 +1229,13 @@ model SalesCreditNote {
   date_avoir                   DateTime         @db.Date
   motif_id                       String           @db.Uuid
   commentaire_motif              String?          @db.Text
-  rembourser_timbre              Boolean          @default(false)
-  reouvrir_bl_pour_refacturation Boolean          @default(false)
-  accounting_sign                Int              @default(-1)
+  rembourser_timbre                    Boolean          @default(false)
+  reouvrir_source_pour_refacturation   Boolean          @default(false)
+  sources_reouvertes                   Boolean          @default(false)
+  sources_reouvertes_at                DateTime?        @db.Timestamptz(6)
+  sources_reouvertes_par               String?          @db.Uuid
+  motif_reouverture_sources            String?          @db.Text
+  accounting_sign                      Int              @default(-1)
   montant_brut_ht              Decimal          @default(0.000) @db.Decimal(15, 3)
   total_remise                 Decimal          @default(0.000) @db.Decimal(15, 3)
   montant_ht                   Decimal          @default(0.000) @db.Decimal(15, 3)

@@ -431,6 +431,8 @@
       "validate": "Valider",
       "validateInvoice": "Valider la facture",
       "cancelValidation": "Annuler validation",
+      "duplicate": "Dupliquer en nouvelle facture",
+      "duplicateShort": "Dupliquer",
       "previewPdf": "Aperçu PDF",
       "createCreditNote": "Créer un Avoir"
     },
@@ -528,6 +530,7 @@
     },
     "toasts": {
       "created": "Facture {{reference}} créée avec succès.",
+      "duplicated": "Facture dupliquée en nouveau brouillon avec succès.",
       "updated": "Facture {{reference}} enregistrée.",
       "submitted": "Facture soumise à validation.",
       "validated": "Facture validée sous la référence légale {{reference}}.",
@@ -595,6 +598,7 @@
       "openControl": "Ouvrir / Contrôler",
       "validate": "Valider",
       "validateCreditNote": "Valider l'avoir",
+      "reopenSources": "Réouvrir les sources pour refacturation",
       "submit": "Soumettre à validation",
       "save": "Enregistrer",
       "previewPdf": "Aperçu PDF"
@@ -610,11 +614,12 @@
       "reasonCommentPlaceholder": "Précisions sur le retour ou le geste commercial...",
       "refundStampDuty": "Rembourser le timbre fiscal",
       "refundStampDutyTooltip": "En fiscalité tunisienne, le timbre fiscal est remboursé par défaut sur un Avoir Total et conservé sur un Avoir Partiel.",
-      "reopenDeliveryNotes": "Réouvrir les BL / Commandes pour refacturation",
-      "reopenDeliveryNotesDescription": "Activer pour une correction ou un regroupement de factures (les BL redeviennent facturables). Laisser désactivé pour un retour marchandise ou une remise commerciale.",
-      "reopenDeliveryNotesFinancialDisabled": "Non disponible pour un avoir financier pur sans lien quantité.",
-      "reopenedDeliveryNotesTitle": "Bons de livraison réouverts pour refacturation",
-      "reopenedDeliveryNotesHint": "Ces bons de livraison sont de nouveau éligibles à la facturation consolidée :",
+      "reopenSources": "Réouvrir les documents sources (Devis / Commandes / BL) pour refacturation",
+      "reopenSourcesDescription": "Activer pour une correction ou un regroupement de factures (les Devis, Commandes ou BL redeviennent facturables). Laisser désactivé pour un retour marchandise ou une remise commerciale.",
+      "reopenSourcesFinancialDisabled": "Non disponible pour un avoir financier pur sans lien quantité.",
+      "reopenedSourcesTitle": "Documents sources réouverts pour refacturation",
+      "reopenedSourcesHint": "Ces documents sources sont de nouveau éligibles à la facturation :",
+      "reopenSourcesReasonLabel": "Motif de réouverture",
       "notes": "Notes / Observations",
       "notesPlaceholder": "Notes internes ou observations complémentaires..."
     },
@@ -674,6 +679,15 @@
         "invoicesImpactTitle": "Mise à jour des reliquats factures",
         "confirm": "Valider définitivement"
       },
+      "reopenSources": {
+        "title": "Réouvrir les sources pour refacturation",
+        "description": "Cette action de rattrapage libère les quantités facturées des documents sources liés à l'avoir {{reference}}. Elle ne peut être exécutée qu'une seule fois.",
+        "previewTitle": "Documents qui redeviendront facturables",
+        "motifLabel": "Motif de réouverture",
+        "motifPlaceholder": "Ex. Oubli de cocher la réouverture lors de la validation — refacturation groupée demandée par le client",
+        "motifHint": "Minimum 10 caractères requis pour la traçabilité d'audit.",
+        "confirm": "Confirmer la réouverture"
+      },
       "pdf": {
         "title": "Aperçu PDF — Facture d'Avoir",
         "print": "Imprimer",
@@ -684,7 +698,8 @@
       "created": "Avoir client créé en brouillon.",
       "updated": "Avoir client enregistré.",
       "submitted": "Avoir soumis à validation.",
-      "validated": "Avoir validé sous la référence légale {{reference}}."
+      "validated": "Avoir validé sous la référence légale {{reference}}.",
+      "sourcesReopened": "Documents sources réouverts pour refacturation avec succès."
     }
   },
   "deliveryNotes": {

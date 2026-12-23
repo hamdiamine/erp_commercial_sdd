@@ -1185,6 +1185,12 @@ const ROUTE_RULES: readonly RouteRule[] = [
   },
   {
     method: "POST",
+    pattern: new RegExp(`^/api/sales/invoices/${UUID_SEG}/duplicate$`),
+    access: { kind: "permissions", anyOf: ["invoice:create", "sales.invoices.write"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
     pattern: new RegExp(`^/api/sales/invoices/${UUID_SEG}/submit$`),
     access: { kind: "permissions", anyOf: ["invoice:create", "sales.invoices.write"] },
     target: "commercial"
@@ -1301,6 +1307,15 @@ const ROUTE_RULES: readonly RouteRule[] = [
     access: {
       kind: "permissions",
       anyOf: ["credit_note:validate", "sales.credit_notes.validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/sales/credit-notes/${UUID_SEG}/reopen-sources$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["credit_note:reopen_sources"]
     },
     target: "commercial"
   },

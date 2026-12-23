@@ -15,7 +15,9 @@ import type {
   DeliveryNoteType,
   InvoiceStatus,
   LineDiscountType,
-  PaymentSettlementStatus
+  OrderStatus,
+  PaymentSettlementStatus,
+  QuoteStatus
 } from "../../generated/prisma/index.js";
 import { generateCreditNotePdfBuffer } from "../../lib/credit-note-pdf.js";
 import { AppError } from "../../lib/errors.js";
@@ -47,6 +49,7 @@ import type {
   CreditNoteAllocationInput,
   CreditNoteLineInput,
   ListCreditNotesQuery,
+  ReopenCreditNoteSourcesBody,
   UpdateCreditNoteBody
 } from "./credit-notes.schema.js";
 
@@ -95,6 +98,20 @@ export interface CreditNoteLinkedDeliveryNoteDto {
   type_document: DeliveryNoteType;
 }
 
+export interface CreditNoteLinkedOrderDto {
+  id: string;
+  numero_commande: string;
+  reference_bc_client: string | null;
+  statut: OrderStatus;
+}
+
+export interface CreditNoteLinkedQuoteDto {
+  id: string;
+  numero_devis: string;
+  version_num: number;
+  statut: QuoteStatus;
+}
+
 export interface CreditNoteInvoiceLinkDto {
   id: string;
   facture_id: string;
@@ -108,6 +125,8 @@ export interface CreditNoteInvoiceLinkDto {
   statut_reglement: PaymentSettlementStatus | null;
   has_reopenable_source: boolean;
   delivery_notes: CreditNoteLinkedDeliveryNoteDto[];
+  orders: CreditNoteLinkedOrderDto[];
+  quotes: CreditNoteLinkedQuoteDto[];
 }
 
 export interface CreditNoteDto {
@@ -137,8 +156,13 @@ export interface CreditNoteDto {
   };
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
-  reouvrir_bl_pour_refacturation: boolean;
-  reouvrirBlPourRefacturation: boolean;
+  reouvrir_source_pour_refacturation: boolean;
+  reouvrirSourcePourRefacturation: boolean;
+  sources_reouvertes: boolean;
+  sources_reouvertes_at: string | null;
+  sources_reouvertes_par: string | null;
+  motif_reouverture_sources: string | null;
+  canReopenSources: boolean;
   accounting_sign: number;
   montant_brut_ht: string;
   total_remise: string;
@@ -334,6 +358,14 @@ function toDto(rec: CreditNoteRecord): CreditNoteDto {
     ? (rec.ventilation_tva_json as VatBreakdownItem[])
     : [];
 
+  const hasAnyReopenableSource = rec.factures.some((f) => Boolean(f.facture?.has_reopenable_source));
+  const isFinancialPartial = rec.type_avoir === "PARTIAL" && rec.nature_avoir === "FINANCIER";
+  const canReopenSources =
+    rec.statut === "VALIDEE" &&
+    !rec.sources_reouvertes &&
+    !isFinancialPartial &&
+    hasAnyReopenableSource;
+
   return {
     id: rec.id,
     tenant_id: rec.tenant_id,
@@ -349,8 +381,15 @@ function toDto(rec: CreditNoteRecord): CreditNoteDto {
     motif: rec.motif,
     commentaire_motif: rec.commentaire_motif,
     rembourser_timbre: rec.rembourser_timbre,
-    reouvrir_bl_pour_refacturation: rec.reouvrir_bl_pour_refacturation,
-    reouvrirBlPourRefacturation: rec.reouvrir_bl_pour_refacturation,
+    reouvrir_source_pour_refacturation: rec.reouvrir_source_pour_refacturation,
+    reouvrirSourcePourRefacturation: rec.reouvrir_source_pour_refacturation,
+    sources_reouvertes: rec.sources_reouvertes,
+    sources_reouvertes_at: rec.sources_reouvertes_at
+      ? rec.sources_reouvertes_at.toISOString()
+      : null,
+    sources_reouvertes_par: rec.sources_reouvertes_par,
+    motif_reouverture_sources: rec.motif_reouverture_sources,
+    canReopenSources,
     accounting_sign: rec.accounting_sign,
     montant_brut_ht: rec.montant_brut_ht,
     total_remise: rec.total_remise,
@@ -397,6 +436,18 @@ function toDto(rec: CreditNoteRecord): CreditNoteDto {
         date_livraison: formatIsoDate(dn.date_livraison),
         statut: dn.statut,
         type_document: dn.type_document
+      })),
+      orders: (f.facture?.orders ?? []).map((ord) => ({
+        id: ord.id,
+        numero_commande: ord.numero_commande,
+        reference_bc_client: ord.reference_bc_client,
+        statut: ord.statut
+      })),
+      quotes: (f.facture?.quotes ?? []).map((q) => ({
+        id: q.id,
+        numero_devis: q.numero_devis,
+        version_num: q.version_num,
+        statut: q.statut
       }))
     }))
   };
@@ -761,26 +812,33 @@ export class CreditNotesService {
   }
 
   private assertReopenEligibility(params: {
-    reouvrirBl: boolean;
+    reouvrirSource: boolean;
     typeAvoir: CreditNoteType;
     natureAvoir: CreditNoteNature;
     invoicesById: Map<string, InvoiceForCreditNoteRecord>;
     lines: Array<{ facture_ligne_id?: string | null | undefined }>;
   }): void {
-    if (!params.reouvrirBl) return;
+    if (!params.reouvrirSource) return;
 
     if (params.typeAvoir === "PARTIAL" && params.natureAvoir === "FINANCIER") {
       throw new AppError(
         400,
         "ERR-AVO-REOPEN-NO-SOURCE",
-        "La réouverture des BL / Commandes n'est pas autorisée pour un avoir financier pur sans lien quantité"
+        "La réouverture des sources (Devis / Commandes / BL) n'est pas autorisée pour un avoir financier pur sans lien quantité"
       );
     }
 
     if (params.typeAvoir === "FULL") {
       let hasSource = false;
       for (const inv of params.invoicesById.values()) {
-        if (inv.lignes.some((l) => l.bl_ligne_id !== null || l.commande_ligne_id !== null)) {
+        if (
+          inv.lignes.some(
+            (l) =>
+              l.bl_ligne_id !== null ||
+              l.commande_ligne_id !== null ||
+              l.devis_ligne_id !== null
+          )
+        ) {
           hasSource = true;
           break;
         }
@@ -789,13 +847,13 @@ export class CreditNotesService {
         throw new AppError(
           400,
           "ERR-AVO-REOPEN-NO-SOURCE",
-          "Aucune ligne de facture imputée n'est rattachée à un Bon de Livraison ou une Commande"
+          "Aucune ligne de facture imputée n'est rattachée à un Devis, une Commande ou un Bon de Livraison"
         );
       }
       return;
     }
 
-    // PARTIAL quantitative: at least one credited line must reference an invoice line linked to a BL or Order
+    // PARTIAL quantitative: at least one credited line must reference an invoice line linked to a BL, Order, or Quote
     const invoiceLinesById = new Map<string, InvoiceForCreditNoteRecord["lignes"][number]>();
     for (const inv of params.invoicesById.values()) {
       for (const l of inv.lignes) {
@@ -806,14 +864,19 @@ export class CreditNotesService {
     const hasLinkedSourceLine = params.lines.some((line) => {
       if (!line.facture_ligne_id) return false;
       const orig = invoiceLinesById.get(line.facture_ligne_id);
-      return Boolean(orig && (orig.bl_ligne_id !== null || orig.commande_ligne_id !== null));
+      return Boolean(
+        orig &&
+          (orig.bl_ligne_id !== null ||
+            orig.commande_ligne_id !== null ||
+            orig.devis_ligne_id !== null)
+      );
     });
 
     if (!hasLinkedSourceLine) {
       throw new AppError(
         400,
         "ERR-AVO-REOPEN-NO-SOURCE",
-        "Aucune ligne de l'avoir ne référence une ligne de facture liée à un Bon de Livraison ou une Commande"
+        "Aucune ligne de l'avoir ne référence une ligne de facture liée à un Devis, une Commande ou un Bon de Livraison"
       );
     }
   }
@@ -847,8 +910,8 @@ export class CreditNotesService {
     }
 
     const primaryInvoice = invoicesById.get(body.allocations[0]!.facture_id)!;
-    const reouvrirBl =
-      body.reouvrir_bl_pour_refacturation ?? body.reouvrirBlPourRefacturation ?? false;
+    const reouvrirSource =
+      body.reouvrir_source_pour_refacturation ?? body.reouvrirSourcePourRefacturation ?? false;
 
     // Auto-attach facture_ligne_id for FULL credit notes if not explicitly provided
     const normalizedLines: CreditNoteLineInput[] = body.lignes.map((line, idx) => {
@@ -868,7 +931,7 @@ export class CreditNotesService {
     });
 
     this.assertReopenEligibility({
-      reouvrirBl,
+      reouvrirSource,
       typeAvoir: body.type_avoir,
       natureAvoir: body.nature_avoir,
       invoicesById,
@@ -915,7 +978,7 @@ export class CreditNotesService {
       motif_id: reason.id,
       commentaire_motif: body.commentaire_motif ?? null,
       rembourser_timbre: rembourserTimbreEffective,
-      reouvrir_bl_pour_refacturation: reouvrirBl,
+      reouvrir_source_pour_refacturation: reouvrirSource,
       accounting_sign: fiscalResult.accounting_sign,
       montant_brut_ht: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_gross_ht_millimes)),
       total_remise: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_discount_millimes)),
@@ -1043,11 +1106,11 @@ export class CreditNotesService {
       });
     }
 
-    const reouvrirBl =
-      body.reouvrir_bl_pour_refacturation ?? body.reouvrirBlPourRefacturation ?? false;
+    const reouvrirSource =
+      body.reouvrir_source_pour_refacturation ?? body.reouvrirSourcePourRefacturation ?? false;
 
     this.assertReopenEligibility({
-      reouvrirBl,
+      reouvrirSource,
       typeAvoir: body.type_avoir,
       natureAvoir: body.nature_avoir,
       invoicesById: invoicesMap,
@@ -1094,7 +1157,7 @@ export class CreditNotesService {
       motif_id: reason.id,
       commentaire_motif: body.commentaire_motif ?? null,
       rembourser_timbre: rembourserTimbreEffective,
-      reouvrir_bl_pour_refacturation: reouvrirBl,
+      reouvrir_source_pour_refacturation: reouvrirSource,
       accounting_sign: fiscalResult.accounting_sign,
       montant_brut_ht: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_gross_ht_millimes)),
       total_remise: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_discount_millimes)),
@@ -1174,12 +1237,12 @@ export class CreditNotesService {
     const nextNature: CreditNoteNature = body.nature_avoir ?? existing.nature_avoir;
     const nextRembourserTimbre =
       body.rembourser_timbre !== undefined ? body.rembourser_timbre : existing.rembourser_timbre;
-    const explicitReouvrirBl =
-      body.reouvrir_bl_pour_refacturation ?? body.reouvrirBlPourRefacturation;
-    const nextReouvrirBl =
-      explicitReouvrirBl !== undefined
-        ? explicitReouvrirBl
-        : existing.reouvrir_bl_pour_refacturation;
+    const explicitReouvrirSource =
+      body.reouvrir_source_pour_refacturation ?? body.reouvrirSourcePourRefacturation;
+    const nextReouvrirSource =
+      explicitReouvrirSource !== undefined
+        ? explicitReouvrirSource
+        : existing.reouvrir_source_pour_refacturation;
 
     const nextAllocationsInput: CreditNoteAllocationInput[] =
       body.allocations ??
@@ -1225,7 +1288,7 @@ export class CreditNotesService {
     }));
 
     this.assertReopenEligibility({
-      reouvrirBl: nextReouvrirBl,
+      reouvrirSource: nextReouvrirSource,
       typeAvoir: nextType,
       natureAvoir: nextNature,
       invoicesById,
@@ -1267,7 +1330,7 @@ export class CreditNotesService {
       commentaire_motif:
         body.commentaire_motif !== undefined ? body.commentaire_motif : existing.commentaire_motif,
       rembourser_timbre: rembourserTimbreEffective,
-      reouvrir_bl_pour_refacturation: nextReouvrirBl,
+      reouvrir_source_pour_refacturation: nextReouvrirSource,
       montant_brut_ht: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_gross_ht_millimes)),
       total_remise: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_discount_millimes)),
       montant_ht: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_net_ht_millimes)),
@@ -1377,7 +1440,7 @@ export class CreditNotesService {
     }));
 
     this.assertReopenEligibility({
-      reouvrirBl: existing.reouvrir_bl_pour_refacturation,
+      reouvrirSource: existing.reouvrir_source_pour_refacturation,
       typeAvoir: existing.type_avoir,
       natureAvoir: existing.nature_avoir,
       invoicesById,
@@ -1413,7 +1476,13 @@ export class CreditNotesService {
     const fiscalParams = await this.repository.findFiscalParams(ctx.tenantId);
     const tenantSnapshot = await this.repository.findTenantSnapshot(ctx.tenantId);
 
-    const { creditNote: validated, reopenedDeliveryNoteIds } = await this.repository.validateAtomic({
+    const {
+      creditNote: validated,
+      sourcesReouvertes,
+      reopenedDeliveryNoteIds,
+      reopenedOrderIds,
+      reopenedQuoteIds
+    } = await this.repository.validateAtomic({
       tenantId: ctx.tenantId,
       creditNoteId: existing.id,
       userId: ctx.userId,
@@ -1457,8 +1526,11 @@ export class CreditNotesService {
         type_avoir: validated.type_avoir,
         total_ttc: validated.montant_ttc,
         refund_stamp_duty: validated.rembourser_timbre,
-        reouvrirBlPourRefacturation: validated.reouvrir_bl_pour_refacturation,
+        reouvrirSourcePourRefacturation: validated.reouvrir_source_pour_refacturation,
+        sourcesReouvertes,
         reopenedDeliveryNoteIds,
+        reopenedOrderIds,
+        reopenedQuoteIds,
         allocations: validated.factures.map((f) => ({
           facture_id: f.facture_id,
           montant_affecte_tnd: f.montant_impute_tnd
@@ -1468,6 +1540,71 @@ export class CreditNotesService {
     });
 
     return toDto(validated);
+  }
+
+  async reopenSources(
+    ctx: CreditNoteActorContext,
+    id: string,
+    body: ReopenCreditNoteSourcesBody
+  ): Promise<CreditNoteDto> {
+    const existing = await this.repository.findById(ctx.tenantId, id);
+    if (!existing) {
+      throw new AppError(404, "NOT_FOUND", "Avoir client introuvable");
+    }
+    if (existing.statut !== "VALIDEE") {
+      throw new AppError(
+        409,
+        "ERR-SALES-INVALID-TRANSITION",
+        "La réouverture a posteriori des sources n'est autorisée que sur un avoir déjà validé"
+      );
+    }
+    if (existing.sources_reouvertes) {
+      throw new AppError(
+        409,
+        "ERR-AVO-SOURCES-ALREADY-REOPENED",
+        "Les documents sources de cet avoir ont déjà été réouverts"
+      );
+    }
+
+    const invoiceIds = existing.factures.map((f) => f.facture_id);
+    const invoicesById = await this.repository.findInvoicesByIds(ctx.tenantId, invoiceIds);
+
+    this.assertReopenEligibility({
+      reouvrirSource: true,
+      typeAvoir: existing.type_avoir,
+      natureAvoir: existing.nature_avoir,
+      invoicesById,
+      lines: existing.lignes
+    });
+
+    const reopened = await this.repository.reopenSourcesAtomic({
+      tenantId: ctx.tenantId,
+      creditNoteId: existing.id,
+      userId: ctx.userId,
+      motif: body.motif
+    });
+
+    await this.eventPublisher.publish({
+      event_id: crypto.randomUUID(),
+      event_type: "commercial.credit_note.sources_reopened",
+      event_version: 1,
+      timestamp: new Date().toISOString(),
+      tenant_id: ctx.tenantId,
+      user_id: ctx.userId,
+      correlation_id: ctx.correlationId,
+      payload: {
+        credit_note_id: reopened.creditNote.id,
+        credit_note_number: reopened.creditNote.reference_avoir,
+        customer_id: reopened.creditNote.client_id,
+        motif_reouverture_sources: body.motif,
+        reopened_delivery_note_ids: reopened.reopenedDeliveryNoteIds,
+        reopened_order_ids: reopened.reopenedOrderIds,
+        reopened_quote_ids: reopened.reopenedQuoteIds,
+        reopened_at: (reopened.creditNote.sources_reouvertes_at ?? new Date()).toISOString()
+      }
+    });
+
+    return toDto(reopened.creditNote);
   }
 
   async generatePdf(

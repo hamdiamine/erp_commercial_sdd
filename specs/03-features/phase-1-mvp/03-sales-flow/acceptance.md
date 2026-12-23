@@ -312,6 +312,19 @@
   - **When** un utilisateur tente d'activer `valant_bl = true` via `PATCH /api/sales/invoices/{FAC_BL.id}`
   - **Then** l'API rejette avec `400 Bad Request` (`ERR-FAC-VALANT-BL-CONFLICT`).
 
+### AC-FAC-09 — Duplication en 1 Clic d'une Facture Vierge `ANNULEE_PAR_AVOIR` (`POST /api/sales/invoices/{id}/duplicate`)
+- **Given** une facture vierge `FAC-V1` (créée sans Devis, ni BC, ni BL : `devis_id = null`, `commande_id = null`, `com_facture_bl` vide, `bl_ligne_id = commande_ligne_id = devis_ligne_id = null`), portant `valant_bl = true`, `modalite_paiement_id = MOD_30J`, `notes = "Prestation annuelle"`, et 2 lignes d'articles, passée au statut **`ANNULEE_PAR_AVOIR`** suite à un avoir total
+- **When** un utilisateur disposant de `invoice:create` appelle `POST /api/sales/invoices/{FAC-V1.id}/duplicate`
+- **Then** l'API répond `201 Created` avec une nouvelle facture brouillon `FAC-V2` :
+  - `statut_facture = EN_COURS` et identifiant temporaire non séquentiel (`BROUIL-FAC-*`)
+  - `date_facture = today` (date du jour)
+  - reprend à l'identique `client_id`, `modalite_paiement_id = MOD_30J`, `valant_bl = true`, `notes = "Prestation annuelle"` et les 2 lignes (articles, désignations, quantités, PU HT, remises, TVA, FODEC)
+  - ne recopie **aucun** lien source (`devis_id = null`, `commande_id = null`, `com_facture_bl` vide, `bl_ligne_id = null`, `commande_ligne_id = null`, `devis_ligne_id = null`)
+  - recalcule les totaux via `@repo/fiscal-tn` à la date du jour et publie `commercial.invoice.created` (`duplicated_from_invoice_id = FAC-V1.id`)
+- **When** on tente de dupliquer une facture issue d'un BL/BC/Devis
+- **Then** la facture dupliquée est également purgée de tout lien source (`devis_id = commande_id = null`, `com_facture_bl` vide, `bl_ligne_id = commande_ligne_id = devis_ligne_id = null`), empêchant toute double facturation de la source d'origine
+- **And** lors de la validation de `FAC-V2` (`POST /api/sales/invoices/{FAC-V2.id}/validate`), les contrôles normaux de statut client, exercice fiscal `OPEN` et encours s'appliquent intégralement.
+
 ---
 
 ## 7. Cycle de Vie Avoirs Clients (`PROC-04` — `/api/sales/credit-notes`)
@@ -345,7 +358,7 @@
   - **When** un second règlement réel de `250.000` solde le reliquat (`montant_regle_tnd = "400.000"`, `reliquat_tnd = "0.000"`)
   - **Then** `F4.statut` reste `VALIDEE` et `F4.statut_reglement` passe à **`REGLEE_TOTALEMENT`** (invariant vérifié : `500.000 - 100.000 - 400.000 = 0.000`).
 
-### AC-AV-04 — Regroupement & Refacturation Complète (`2 Commandes → 3 BL → 2 Factures → 2 Avoirs FULL avec reouvrir_bl = true → 1 Facture Consolidée`) & Cohérence Exacte de l'Encours
+### AC-AV-04 — Regroupement & Refacturation Complète (`2 Commandes → 3 BL → 2 Factures → 2 Avoirs FULL avec reouvrir_source = true → 1 Facture Consolidée`) & Cohérence Exacte de l'Encours
 - **Given** un client actif `CL-01` avec `encours_consomme_tnd = "0.000"`, `STAMP_DUTY_MILLIMES = 1000` (`1.000 TND`), TVA `19 %` (hors FODEC)
 - **And** deux commandes ouvertes de `CL-01` :
   - `CMD-1` : ligne `CL1` (`ART-01`, `qte_commandee = "10.000"`, `PU HT = 100.000`, soit `1190.000 TND TTC`)
@@ -357,47 +370,84 @@
   - `FAC-1` facturant `BL-1` + `BL-2` (`1190.000 + 1.000 timbre = 1191.000 TND`) → `BL-1` et `BL-2` passent `FACTURE`, `CL1.qte_facturee = "10.000"`
   - `FAC-2` facturant `BL-3` (`1190.000 + 1.000 timbre = 1191.000 TND`) → `BL-3` passe `FACTURE`, `CL2.qte_facturee = "5.000"`
   *(encours client après validation de `FAC-1` et `FAC-2` = `"2382.000"`, zéro double comptage)*
-- **When** l'utilisateur crée et valide deux avoirs totaux (`type_avoir = FULL`, `refund_stamp_duty = true`, **`reouvrir_bl_pour_refacturation = true`**) :
+- **When** l'utilisateur crée et valide deux avoirs totaux (`type_avoir = FULL`, `refund_stamp_duty = true`, **`reouvrir_source_pour_refacturation = true`**) :
   - `AV-1` imputant `FAC-1` (`1191.000 TND`)
   - `AV-2` imputant `FAC-2` (`1191.000 TND`)
 - **Then** dans la même transaction ACID que chaque validation d'avoir :
   - `FAC-1` et `FAC-2` passent au statut `ANNULEE_PAR_AVOIR` (`reliquat_tnd = "0.000"`)
   - `BL-1`, `BL-2` et `BL-3` voient toutes leurs lignes ramenées à `qte_facturee = "0.000"` et repassent atomiquement au statut **`VALIDE`** (« À facturer »)
   - `CL1.qte_facturee` et `CL2.qte_facturee` sur `CMD-1` et `CMD-2` reviennent atomiquement à **`"0.000"`**
+  - `AV-1` et `AV-2` enregistrent `sources_reouvertes = true`, `sources_reouvertes_at`, `sources_reouvertes_par`
   - `ref_client.encours_consomme_tnd` est recalculé exactement à **`"2380.000"`** (engagement réel des marchandises livrées en attente de refacturation — ni tombé à `0.000`, ni doublé)
-  - Chaque événement Kafka `commercial.credit_note.validated` porte `reouvrirBlPourRefacturation = true` et la liste exacte `reopenedDeliveryNoteIds` (`[BL-1.id, BL-2.id]` pour `AV-1`, `[BL-3.id]` pour `AV-2`)
+  - Chaque événement Kafka `commercial.credit_note.validated` porte `reouvrirSourcePourRefacturation = true`, `sourcesReouvertes = true`, `reopenedDeliveryNoteIds` (`[BL-1.id, BL-2.id]` pour `AV-1`, `[BL-3.id]` pour `AV-2`) et `reopenedOrderIds` (`[CMD-1.id]` pour `AV-1`, `[CMD-2.id]` pour `AV-2`)
 - **When** l'utilisateur crée une **unique facture consolidée** `FAC-CONSO` via `POST /api/sales/invoices/from-delivery-notes` avec `deliveryNoteIds = [BL-1.id, BL-2.id, BL-3.id]` puis la valide
 - **Then** `FAC-CONSO` reprend les 3 BL pour un total de `2380.000 + 1.000 (un seul timbre) = 2381.000 TND`
 - **And** `BL-1`, `BL-2` et `BL-3` repassent à **`FACTURE`**, `CL1.qte_facturee = "10.000"`, `CL2.qte_facturee = "5.000"`
 - **And** `ref_client.encours_consomme_tnd` vaut exactement **`"2381.000"`** (zéro double comptage, zéro dérive).
 
-### AC-AV-05 — Avoir Partiel Quantitatif (`PARTIAL`) avec `reouvrir_bl_pour_refacturation = true` Réouvrant un BL en `FACTURE_PARTIELLEMENT`
+### AC-AV-05 — Avoir Partiel Quantitatif (`PARTIAL`) avec `reouvrir_source_pour_refacturation = true` Réouvrant un BL en `FACTURE_PARTIELLEMENT`
 - **Given** une commande `CMD-P` (`CL1`, `qte_commandee = "10.000"`), un BL validé `BL-P` (`BLL1`, `qte_livree = "10.000"`) et une facture validée `FAC-P` facturant les `"10.000"` unités (`BL-P.statut = FACTURE`, `BLL1.qte_facturee = "10.000"`, `CL1.qte_facturee = "10.000"`)
-- **When** on crée et valide un avoir **`PARTIAL`** quantitatif (`nature_avoir = QUANTITE`, **`reouvrir_bl_pour_refacturation = true`**) portant sur `"4.000"` unités liées explicitement via `facture_ligne_id = FL1.id`
+- **When** on crée et valide un avoir **`PARTIAL`** quantitatif (`nature_avoir = QUANTITATIF`, **`reouvrir_source_pour_refacturation = true`**) portant sur `"4.000"` unités liées explicitement via `facture_ligne_id = FL1.id`
 - **Then** dans la même transaction ACID :
   - `BLL1.qte_facturee` est décrémentée de `"4.000"` pour passer à **`"6.000"`** (plancher `0.000`)
   - `CL1.qte_facturee` est décrémentée de `"4.000"` pour passer à **`"6.000"`** (plancher `0.000`)
   - `BL-P.statut` repasse automatiquement de `FACTURE` à **`FACTURE_PARTIELLEMENT`** (`0 < 6.000 < 10.000`)
-  - `commercial.credit_note.validated` inclut `reouvrirBlPourRefacturation = true` et `reopenedDeliveryNoteIds = [BL-P.id]`
+  - `sources_reouvertes = true`, `sources_reouvertes_at` et `sources_reouvertes_par` sont renseignés
+  - `commercial.credit_note.validated` inclut `reouvrirSourcePourRefacturation = true`, `sourcesReouvertes = true`, `reopenedDeliveryNoteIds = [BL-P.id]` et `reopenedOrderIds = [CMD-P.id]`
   - Un appel ultérieur à `POST /api/sales/invoices/from-delivery-notes` sur `[BL-P.id]` propose exactement le reliquat de **`"4.000"`** unités à refacturer, et la validation de cette nouvelle facture ramène `BL-P.statut` à `FACTURE` sans aucun écart d'encours.
 
-### AC-AV-06 — Avoir avec `reouvrir_bl_pour_refacturation = false` (Défaut — Retour Marchandise / Remise) Laissant les BL Clôturés
+### AC-AV-06 — Avoir avec `reouvrir_source_pour_refacturation = false` (Défaut — Retour Marchandise / Remise) Laissant les Sources Clôturées
 - **Given** un BL validé `BL-RET` (`qte_livree = "5.000"`) intégralement facturé par `FAC-RET` (`BL-RET.statut = FACTURE`, `qte_facturee = "5.000"`, `FAC-RET.net_a_payer_ttc = "596.000"`, `encours_consomme_tnd = "596.000"`)
-- **When** on crée et valide un avoir `FULL` (ou `PARTIAL`) sur `FAC-RET` sans cocher l'option (`reouvrir_bl_pour_refacturation = false`, valeur par défaut)
-- **Then** `BL-RET.statut` reste **`FACTURE`**, `com_bon_livraison_ligne.qte_facturee` et `com_commande_ligne.qte_facturee` restent strictement inchangées à **`"5.000"`**
+- **When** on crée et valide un avoir `FULL` (ou `PARTIAL`) sur `FAC-RET` sans cocher l'option (`reouvrir_source_pour_refacturation = false`, valeur par défaut)
+- **Then** `BL-RET.statut` reste **`FACTURE`**, `com_bon_livraison_ligne.qte_facturee` et `com_commande_ligne.qte_facturee` restent strictement inchangées à **`"5.000"`**, et `com_avoir.sources_reouvertes` reste **`false`**
 - **And** `ref_client.encours_consomme_tnd` diminue du montant crédité (`"0.000"` pour un avoir total)
-- **And** `commercial.credit_note.validated` publie `reouvrirBlPourRefacturation = false` et `reopenedDeliveryNoteIds = []`.
+- **And** `commercial.credit_note.validated` publie `reouvrirSourcePourRefacturation = false`, `sourcesReouvertes = false`, `reopenedDeliveryNoteIds = []`, `reopenedOrderIds = []`, `reopenedQuoteIds = []`.
 
 ### AC-AV-07 — Garde-fous `ERR-AVO-REOPEN-NO-SOURCE` & Immuabilité après Validation
-- **Given** une facture directe validée `FAC-DIR` créée sans aucun BL ni commande (`bl_ligne_id = null`, `commande_ligne_id = null` sur toutes ses lignes)
-- **When** on tente de créer (`POST /api/sales/credit-notes`) ou de modifier (`PATCH`) un avoir imputant `FAC-DIR` avec `reouvrir_bl_pour_refacturation = true`
+- **Given** une facture vierge validée `FAC-DIR` créée sans aucun Devis, ni Commande, ni BL (`bl_ligne_id = null`, `commande_ligne_id = null`, `devis_ligne_id = null` sur toutes ses lignes)
+- **When** on tente de créer (`POST /api/sales/credit-notes`) ou de modifier (`PATCH`) un avoir imputant `FAC-DIR` avec `reouvrir_source_pour_refacturation = true`
 - **Then** l'API rejette avec `400 Bad Request` (`ERR-AVO-REOPEN-NO-SOURCE`)
-- **Given** une facture validée `FAC-BL` issue d'un BL
-- **When** on tente de créer ou modifier un avoir **financier pur** (`type_avoir = PARTIAL`, `nature_avoir = FINANCIER`, sans lien quantité/`facture_ligne_id`) sur `FAC-BL` avec `reouvrir_bl_pour_refacturation = true`
+- **Given** une facture validée `FAC-BL` issue d'un BL, d'une Commande ou d'un Devis
+- **When** on tente de créer ou modifier un avoir **financier pur** (`type_avoir = PARTIAL`, `nature_avoir = FINANCIER`, sans lien quantité/`facture_ligne_id`) sur `FAC-BL` avec `reouvrir_source_pour_refacturation = true`
 - **Then** l'API rejette avec `400 Bad Request` (`ERR-AVO-REOPEN-NO-SOURCE`)
 - **Given** un avoir validé (`statut !== EN_COURS`)
-- **When** un utilisateur tente de modifier `reouvrir_bl_pour_refacturation` via `PATCH /api/sales/credit-notes/{id}`
+- **When** un utilisateur tente de modifier `reouvrir_source_pour_refacturation` via `PATCH /api/sales/credit-notes/{id}`
 - **Then** l'API rejette avec `409 Conflict`.
+
+### AC-AV-08 — `Devis → Facture directe → Avoir` Réouvrant `qte_facturee_directe` et Recalculant `com_devis.statut`
+- **Given** un devis `DEV-100` au statut `VALIDE` comportant une ligne `DL1` (`ART-01`, `quantite = "10.000"`, `qte_commandee = "0.000"`, `qte_facturee_directe = "0.000"`)
+- **And** une facture directe validée `FAC-D` générée depuis `DEV-100` (`POST /api/sales/invoices/from-quote/{DEV-100.id}`) pour `"10.000"` unités (`devis_ligne_id = DL1.id`, `commande_ligne_id = null`) faisant passer `DL1.qte_facturee_directe` à `"10.000"` et `DEV-100.statut` à **`CONVERTI`**
+- **When** on crée et valide un avoir **`PARTIAL`** quantitatif (`reouvrir_source_pour_refacturation = true`, `facture_ligne_id = FL1.id`, `quantite = "4.000"`)
+- **Then** dans la même transaction ACID :
+  - `DL1.qte_facturee_directe` est décrémentée à **`"6.000"`** (plancher `0.000`)
+  - `DEV-100.statut` passe automatiquement de `CONVERTI` à **`CONVERTI_PARTIELLEMENT`** (reliquat disponible `= 4.000`)
+  - `sources_reouvertes = true`, `reopenedQuoteIds = [DEV-100.id]` dans `commercial.credit_note.validated`
+- **When** sur un second devis `DEV-101` intégralement facturé directement (`qte_commandee = "0.000"`, `qte_facturee_directe = "10.000"`, `statut = CONVERTI`), on valide un avoir **`FULL`** avec `reouvrir_source_pour_refacturation = true`
+- **Then** `qte_facturee_directe` revient à **`"0.000"`** sur toutes les lignes, et `DEV-101.statut` repasse atomiquement à **`VALIDE`** (puisque `qte_commandee === 0` et `qte_facturee_directe === 0` partout) et redevient immédiatement facturable ou convertible en commande.
+
+### AC-AV-09 — `BC → Facture directe → Avoir` Réouvrant `com_commande_ligne.qte_facturee` Sans Toucher `com_devis_ligne.qte_commandee`
+- **Given** un devis `DEV-200` (`DL1`, `quantite = "10.000"`) converti en commande `CMD-200` (`CL1`, `devis_ligne_id = DL1.id`, `qte_commandee = "10.000"`, `DL1.qte_commandee = "10.000"`, `DEV-200.statut = CONVERTI`)
+- **And** une facture directe validée `FAC-BC` issue de `CMD-200` en mode `ORDER_REMAINING` sans BL (`commande_ligne_id = CL1.id`, `bl_ligne_id = null`, `CL1.qte_facturee = "10.000"`)
+- **When** on crée et valide un avoir **`FULL`** sur `FAC-BC` avec **`reouvrir_source_pour_refacturation = true`**
+- **Then** dans la même transaction ACID :
+  - `CL1.qte_facturee` est décrémentée à **`"0.000"`** (plancher `0.000`) et `CMD-200` redevient immédiatement facturable pour `"10.000"` unités
+  - **`DL1.qte_commandee` reste strictement inchangée à `"10.000"`** et `DEV-200.statut` reste **`CONVERTI`** (le BC existe toujours)
+  - `sources_reouvertes = true` et `commercial.credit_note.validated` inclut `reopenedOrderIds = [CMD-200.id]` et `reopenedQuoteIds = []`.
+
+### AC-AV-10 — Rattrapage a Posteriori (`POST /api/sales/credit-notes/{id}/reopen-sources`) & Rejet `409` sur 2ᵉ Tentative
+- **Given** un avoir `AV-RETRO` déjà validé (`statut = VALIDEE`) sur une facture issue d'un BL `BL-R` et d'une commande `CMD-R` (ou d'un devis `DEV-R`), créé initialement avec `reouvrir_source_pour_refacturation = false` (`sources_reouvertes = false`)
+- **When** un utilisateur **sans** la permission `credit_note:reopen_sources` appelle `POST /api/sales/credit-notes/{AV-RETRO.id}/reopen-sources`
+- **Then** `api-gateway` rejette avec `403 Forbidden`
+- **When** un utilisateur habilité `credit_note:reopen_sources` appelle `POST /api/sales/credit-notes/{AV-RETRO.id}/reopen-sources` avec `motif = "Oubli"` (< 10 caractères)
+- **Then** l'API rejette avec `400 Bad Request`
+- **When** cet utilisateur appelle `POST /api/sales/credit-notes/{AV-RETRO.id}/reopen-sources` avec `motif = "Oubli de cocher la réouverture lors de la validation — refacturation groupée demandée par le client"`
+- **Then** dans une transaction ACID :
+  - les compteurs sources (`com_bon_livraison_ligne.qte_facturee` + `com_bon_livraison.statut`, `com_commande_ligne.qte_facturee`, et/ou `com_devis_ligne.qte_facturee_directe` + `com_devis.statut`) sont libérés exactement comme à la validation ;
+  - `AV-RETRO` enregistre `sources_reouvertes = true`, `sources_reouvertes_at`, `sources_reouvertes_par = user.id`, `motif_reouverture_sources` ;
+  - `ref_client.encours_consomme_tnd` est recalculé atomiquement sans double comptage ;
+  - l'événement Kafka **`commercial.credit_note.sources_reopened`** est publié sur `commercial.events` ;
+- **When** un utilisateur tente un **2ᵉ appel** à `POST /api/sales/credit-notes/{AV-RETRO.id}/reopen-sources` sur le même avoir
+- **Then** l'API rejette strictement avec **`409 Conflict` (`ERR-AVO-SOURCES-ALREADY-REOPENED`)** et aucun compteur n'est décrémenté une seconde fois.
 
 ---
 
@@ -477,11 +527,16 @@
   - les lignes éligibles **pré-cochées à 100 % du reliquat**, avec quantités éditables (`dir="ltr" tabular-nums`) **plafonnées en temps réel** au reliquat disponible ;
   - le champ **`N° BC Client`** directement accessible dans la modale pour le tirage `Devis → Commande`.
 
-### AC-UX-08 — Workspace Avoirs Clients : Switch `Réouvrir les BL / Commandes pour refacturation`, Aide Contextuelle & Liens BL Réouverts
+### AC-UX-08 — Workspace Avoirs & Factures : Réouverture des Sources (Brouillon & Rattrapage), Badge Liens & Duplication Facture
 - **Given** un utilisateur dans le workspace **Avoirs Clients** (`/sales/credit-notes/new` ou brouillon `EN_COURS`, testé en **FR LTR**, **AR RTL**, **Light** et **Dark**)
-- **When** il sélectionne une facture directe sans aucun BL ni commande rattaché (ou bascule en avoir financier pur)
-- **Then** le switch **`Réouvrir les BL / Commandes pour refacturation`** est masqué (ou désactivé avec explication i18n, zéro texte en dur)
-- **When** il sélectionne une ou plusieurs factures rattachées à des BL ou Commandes (avoir `FULL` ou `PARTIAL` quantitatif)
-- **Then** le switch **`Réouvrir les BL / Commandes pour refacturation`** s'affiche (décoché par défaut, `<Label>` sans astérisque obligatoire, propriétés logiques Tailwind `ms-*`/`me-*`) accompagné d'une **aide contextuelle courte** distinguant les deux usages (*coché : correction / regroupement → BL « À facturer »* ; *décoché : retour marchandise ou remise → BL clôturés*)
-- **When** l'avoir est validé avec le switch activé
-- **Then** le switch devient lecture seule et un **bandeau / badge discret** (tokens sémantiques Light/Dark) affiche les **liens cliquables** vers chaque BL réouvert (`/sales/delivery-notes/:id`) dont le numéro légal est strictement isolé en `dir="ltr" tabular-nums`.
+- **When** il sélectionne une facture vierge sans aucun Devis, BC ni BL rattaché (ou bascule en avoir financier pur)
+- **Then** le switch **`Réouvrir les documents sources (Devis / BC / BL) pour refacturation`** est masqué (ou désactivé avec explication i18n, zéro texte en dur)
+- **When** il sélectionne une ou plusieurs factures rattachées à un Devis, une Commande (BC) ou un BL (avoir `FULL` ou `PARTIAL` quantitatif)
+- **Then** le switch **`Réouvrir les documents sources (Devis / BC / BL) pour refacturation`** s'affiche (décoché par défaut, `<Label>` sans astérisque obligatoire, propriétés logiques Tailwind `ms-*`/`me-*`) accompagné d'une **aide contextuelle courte** distinguant les deux usages (*coché : correction / regroupement → sources facturables* ; *décoché : retour marchandise ou remise → sources clôturées*)
+- **When** un avoir déjà validé (`VALIDEE`) comporte `sources_reouvertes === false` sur une facture issue d'un Devis, BC ou BL, et est consulté par un utilisateur détenant `credit_note:reopen_sources`
+- **Then** le bouton **`Réouvrir les sources pour refacturation`** s'affiche et ouvre une modale avec aperçu des documents sources impactés et champ **`Motif`** (`<Label required />`, `aria-required="true"`, min 10 car., légende `* Champs obligatoires` / `* حقول إلزامية`, zéro `*` en dur dans i18n)
+- **When** `sources_reouvertes === true` (après validation avec switch activé ou après rattrapage a posteriori)
+- **Then** le bouton de rattrapage n'est plus affiché et un **badge vert discret** (tokens sémantiques Light/Dark, RTL) affiche les **liens cliquables** vers chaque Devis (`/sales/quotes/:id`), BC (`/sales/orders/:id`) et BL (`/sales/delivery-notes/:id`) réouvert avec son numéro légal strictement isolé en `dir="ltr" tabular-nums`
+- **Given** un utilisateur disposant de `invoice:create` sur la liste `/sales/invoices` ou le workspace d'une facture `ANNULEE_PAR_AVOIR`, `VALIDEE` ou `ANNULEE`
+- **When** il clique sur **`Dupliquer en nouvelle facture`**
+- **Then** l'application appelle `POST /api/sales/invoices/{id}/duplicate` et redirige directement vers le workspace du nouveau brouillon créé (`/sales/invoices/:newId`).

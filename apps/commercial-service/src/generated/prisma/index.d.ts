@@ -46704,7 +46704,11 @@ export namespace Prisma {
     motif_id: string | null
     commentaire_motif: string | null
     rembourser_timbre: boolean | null
-    reouvrir_bl_pour_refacturation: boolean | null
+    reouvrir_source_pour_refacturation: boolean | null
+    sources_reouvertes: boolean | null
+    sources_reouvertes_at: Date | null
+    sources_reouvertes_par: string | null
+    motif_reouverture_sources: string | null
     accounting_sign: number | null
     montant_brut_ht: Decimal | null
     total_remise: Decimal | null
@@ -46744,7 +46748,11 @@ export namespace Prisma {
     motif_id: string | null
     commentaire_motif: string | null
     rembourser_timbre: boolean | null
-    reouvrir_bl_pour_refacturation: boolean | null
+    reouvrir_source_pour_refacturation: boolean | null
+    sources_reouvertes: boolean | null
+    sources_reouvertes_at: Date | null
+    sources_reouvertes_par: string | null
+    motif_reouverture_sources: string | null
     accounting_sign: number | null
     montant_brut_ht: Decimal | null
     total_remise: Decimal | null
@@ -46784,7 +46792,11 @@ export namespace Prisma {
     motif_id: number
     commentaire_motif: number
     rembourser_timbre: number
-    reouvrir_bl_pour_refacturation: number
+    reouvrir_source_pour_refacturation: number
+    sources_reouvertes: number
+    sources_reouvertes_at: number
+    sources_reouvertes_par: number
+    motif_reouverture_sources: number
     accounting_sign: number
     montant_brut_ht: number
     total_remise: number
@@ -46859,7 +46871,11 @@ export namespace Prisma {
     motif_id?: true
     commentaire_motif?: true
     rembourser_timbre?: true
-    reouvrir_bl_pour_refacturation?: true
+    reouvrir_source_pour_refacturation?: true
+    sources_reouvertes?: true
+    sources_reouvertes_at?: true
+    sources_reouvertes_par?: true
+    motif_reouverture_sources?: true
     accounting_sign?: true
     montant_brut_ht?: true
     total_remise?: true
@@ -46899,7 +46915,11 @@ export namespace Prisma {
     motif_id?: true
     commentaire_motif?: true
     rembourser_timbre?: true
-    reouvrir_bl_pour_refacturation?: true
+    reouvrir_source_pour_refacturation?: true
+    sources_reouvertes?: true
+    sources_reouvertes_at?: true
+    sources_reouvertes_par?: true
+    motif_reouverture_sources?: true
     accounting_sign?: true
     montant_brut_ht?: true
     total_remise?: true
@@ -46939,7 +46959,11 @@ export namespace Prisma {
     motif_id?: true
     commentaire_motif?: true
     rembourser_timbre?: true
-    reouvrir_bl_pour_refacturation?: true
+    reouvrir_source_pour_refacturation?: true
+    sources_reouvertes?: true
+    sources_reouvertes_at?: true
+    sources_reouvertes_par?: true
+    motif_reouverture_sources?: true
     accounting_sign?: true
     montant_brut_ht?: true
     total_remise?: true
@@ -47069,7 +47093,11 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif: string | null
     rembourser_timbre: boolean
-    reouvrir_bl_pour_refacturation: boolean
+    reouvrir_source_pour_refacturation: boolean
+    sources_reouvertes: boolean
+    sources_reouvertes_at: Date | null
+    sources_reouvertes_par: string | null
+    motif_reouverture_sources: string | null
     accounting_sign: number
     montant_brut_ht: Decimal
     total_remise: Decimal
@@ -47131,7 +47159,11 @@ export namespace Prisma {
     motif_id?: boolean
     commentaire_motif?: boolean
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: boolean
+    sources_reouvertes_par?: boolean
+    motif_reouverture_sources?: boolean
     accounting_sign?: boolean
     montant_brut_ht?: boolean
     total_remise?: boolean
@@ -47179,7 +47211,11 @@ export namespace Prisma {
     motif_id?: boolean
     commentaire_motif?: boolean
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: boolean
+    sources_reouvertes_par?: boolean
+    motif_reouverture_sources?: boolean
     accounting_sign?: boolean
     montant_brut_ht?: boolean
     total_remise?: boolean
@@ -47224,7 +47260,11 @@ export namespace Prisma {
     motif_id?: boolean
     commentaire_motif?: boolean
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: boolean
+    sources_reouvertes_par?: boolean
+    motif_reouverture_sources?: boolean
     accounting_sign?: boolean
     montant_brut_ht?: boolean
     total_remise?: boolean
@@ -47269,7 +47309,11 @@ export namespace Prisma {
     motif_id?: boolean
     commentaire_motif?: boolean
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: boolean
+    sources_reouvertes_par?: boolean
+    motif_reouverture_sources?: boolean
     accounting_sign?: boolean
     montant_brut_ht?: boolean
     total_remise?: boolean
@@ -47299,7 +47343,7 @@ export namespace Prisma {
     version_lock?: boolean
   }
 
-  export type SalesCreditNoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "reference_avoir" | "has_legal_number" | "exercice_comptable" | "client_id" | "type_avoir" | "nature_avoir" | "date_avoir" | "motif_id" | "commentaire_motif" | "rembourser_timbre" | "reouvrir_bl_pour_refacturation" | "accounting_sign" | "montant_brut_ht" | "total_remise" | "montant_ht" | "montant_fodec" | "total_base_tva" | "montant_tva" | "total_tva_suspendue" | "timbre_fiscal" | "montant_ttc" | "vat_suspension_applied" | "vat_suspension_cert_snapshot" | "vat_suspension_po_snapshot" | "montant_lettres_fr" | "montant_lettres_ar" | "ventilation_tva_json" | "client_snapshot_json" | "tenant_snapshot_json" | "notes" | "statut" | "validated_by" | "validated_at" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["salesCreditNote"]>
+  export type SalesCreditNoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "reference_avoir" | "has_legal_number" | "exercice_comptable" | "client_id" | "type_avoir" | "nature_avoir" | "date_avoir" | "motif_id" | "commentaire_motif" | "rembourser_timbre" | "reouvrir_source_pour_refacturation" | "sources_reouvertes" | "sources_reouvertes_at" | "sources_reouvertes_par" | "motif_reouverture_sources" | "accounting_sign" | "montant_brut_ht" | "total_remise" | "montant_ht" | "montant_fodec" | "total_base_tva" | "montant_tva" | "total_tva_suspendue" | "timbre_fiscal" | "montant_ttc" | "vat_suspension_applied" | "vat_suspension_cert_snapshot" | "vat_suspension_po_snapshot" | "montant_lettres_fr" | "montant_lettres_ar" | "ventilation_tva_json" | "client_snapshot_json" | "tenant_snapshot_json" | "notes" | "statut" | "validated_by" | "validated_at" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["salesCreditNote"]>
   export type SalesCreditNoteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | CustomerDefaultArgs<ExtArgs>
     motif?: boolean | ReasonActionDefaultArgs<ExtArgs>
@@ -47337,7 +47381,11 @@ export namespace Prisma {
       motif_id: string
       commentaire_motif: string | null
       rembourser_timbre: boolean
-      reouvrir_bl_pour_refacturation: boolean
+      reouvrir_source_pour_refacturation: boolean
+      sources_reouvertes: boolean
+      sources_reouvertes_at: Date | null
+      sources_reouvertes_par: string | null
+      motif_reouverture_sources: string | null
       accounting_sign: number
       montant_brut_ht: Prisma.Decimal
       total_remise: Prisma.Decimal
@@ -47804,7 +47852,11 @@ export namespace Prisma {
     readonly motif_id: FieldRef<"SalesCreditNote", 'String'>
     readonly commentaire_motif: FieldRef<"SalesCreditNote", 'String'>
     readonly rembourser_timbre: FieldRef<"SalesCreditNote", 'Boolean'>
-    readonly reouvrir_bl_pour_refacturation: FieldRef<"SalesCreditNote", 'Boolean'>
+    readonly reouvrir_source_pour_refacturation: FieldRef<"SalesCreditNote", 'Boolean'>
+    readonly sources_reouvertes: FieldRef<"SalesCreditNote", 'Boolean'>
+    readonly sources_reouvertes_at: FieldRef<"SalesCreditNote", 'DateTime'>
+    readonly sources_reouvertes_par: FieldRef<"SalesCreditNote", 'String'>
+    readonly motif_reouverture_sources: FieldRef<"SalesCreditNote", 'String'>
     readonly accounting_sign: FieldRef<"SalesCreditNote", 'Int'>
     readonly montant_brut_ht: FieldRef<"SalesCreditNote", 'Decimal'>
     readonly total_remise: FieldRef<"SalesCreditNote", 'Decimal'>
@@ -62642,7 +62694,11 @@ export namespace Prisma {
     motif_id: 'motif_id',
     commentaire_motif: 'commentaire_motif',
     rembourser_timbre: 'rembourser_timbre',
-    reouvrir_bl_pour_refacturation: 'reouvrir_bl_pour_refacturation',
+    reouvrir_source_pour_refacturation: 'reouvrir_source_pour_refacturation',
+    sources_reouvertes: 'sources_reouvertes',
+    sources_reouvertes_at: 'sources_reouvertes_at',
+    sources_reouvertes_par: 'sources_reouvertes_par',
+    motif_reouverture_sources: 'motif_reouverture_sources',
     accounting_sign: 'accounting_sign',
     montant_brut_ht: 'montant_brut_ht',
     total_remise: 'total_remise',
@@ -67605,7 +67661,11 @@ export namespace Prisma {
     motif_id?: UuidFilter<"SalesCreditNote"> | string
     commentaire_motif?: StringNullableFilter<"SalesCreditNote"> | string | null
     rembourser_timbre?: BoolFilter<"SalesCreditNote"> | boolean
-    reouvrir_bl_pour_refacturation?: BoolFilter<"SalesCreditNote"> | boolean
+    reouvrir_source_pour_refacturation?: BoolFilter<"SalesCreditNote"> | boolean
+    sources_reouvertes?: BoolFilter<"SalesCreditNote"> | boolean
+    sources_reouvertes_at?: DateTimeNullableFilter<"SalesCreditNote"> | Date | string | null
+    sources_reouvertes_par?: UuidNullableFilter<"SalesCreditNote"> | string | null
+    motif_reouverture_sources?: StringNullableFilter<"SalesCreditNote"> | string | null
     accounting_sign?: IntFilter<"SalesCreditNote"> | number
     montant_brut_ht?: DecimalFilter<"SalesCreditNote"> | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFilter<"SalesCreditNote"> | Decimal | DecimalJsLike | number | string
@@ -67652,7 +67712,11 @@ export namespace Prisma {
     motif_id?: SortOrder
     commentaire_motif?: SortOrderInput | SortOrder
     rembourser_timbre?: SortOrder
-    reouvrir_bl_pour_refacturation?: SortOrder
+    reouvrir_source_pour_refacturation?: SortOrder
+    sources_reouvertes?: SortOrder
+    sources_reouvertes_at?: SortOrderInput | SortOrder
+    sources_reouvertes_par?: SortOrderInput | SortOrder
+    motif_reouverture_sources?: SortOrderInput | SortOrder
     accounting_sign?: SortOrder
     montant_brut_ht?: SortOrder
     total_remise?: SortOrder
@@ -67703,7 +67767,11 @@ export namespace Prisma {
     motif_id?: UuidFilter<"SalesCreditNote"> | string
     commentaire_motif?: StringNullableFilter<"SalesCreditNote"> | string | null
     rembourser_timbre?: BoolFilter<"SalesCreditNote"> | boolean
-    reouvrir_bl_pour_refacturation?: BoolFilter<"SalesCreditNote"> | boolean
+    reouvrir_source_pour_refacturation?: BoolFilter<"SalesCreditNote"> | boolean
+    sources_reouvertes?: BoolFilter<"SalesCreditNote"> | boolean
+    sources_reouvertes_at?: DateTimeNullableFilter<"SalesCreditNote"> | Date | string | null
+    sources_reouvertes_par?: UuidNullableFilter<"SalesCreditNote"> | string | null
+    motif_reouverture_sources?: StringNullableFilter<"SalesCreditNote"> | string | null
     accounting_sign?: IntFilter<"SalesCreditNote"> | number
     montant_brut_ht?: DecimalFilter<"SalesCreditNote"> | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFilter<"SalesCreditNote"> | Decimal | DecimalJsLike | number | string
@@ -67750,7 +67818,11 @@ export namespace Prisma {
     motif_id?: SortOrder
     commentaire_motif?: SortOrderInput | SortOrder
     rembourser_timbre?: SortOrder
-    reouvrir_bl_pour_refacturation?: SortOrder
+    reouvrir_source_pour_refacturation?: SortOrder
+    sources_reouvertes?: SortOrder
+    sources_reouvertes_at?: SortOrderInput | SortOrder
+    sources_reouvertes_par?: SortOrderInput | SortOrder
+    motif_reouverture_sources?: SortOrderInput | SortOrder
     accounting_sign?: SortOrder
     montant_brut_ht?: SortOrder
     total_remise?: SortOrder
@@ -67801,7 +67873,11 @@ export namespace Prisma {
     motif_id?: UuidWithAggregatesFilter<"SalesCreditNote"> | string
     commentaire_motif?: StringNullableWithAggregatesFilter<"SalesCreditNote"> | string | null
     rembourser_timbre?: BoolWithAggregatesFilter<"SalesCreditNote"> | boolean
-    reouvrir_bl_pour_refacturation?: BoolWithAggregatesFilter<"SalesCreditNote"> | boolean
+    reouvrir_source_pour_refacturation?: BoolWithAggregatesFilter<"SalesCreditNote"> | boolean
+    sources_reouvertes?: BoolWithAggregatesFilter<"SalesCreditNote"> | boolean
+    sources_reouvertes_at?: DateTimeNullableWithAggregatesFilter<"SalesCreditNote"> | Date | string | null
+    sources_reouvertes_par?: UuidNullableWithAggregatesFilter<"SalesCreditNote"> | string | null
+    motif_reouverture_sources?: StringNullableWithAggregatesFilter<"SalesCreditNote"> | string | null
     accounting_sign?: IntWithAggregatesFilter<"SalesCreditNote"> | number
     montant_brut_ht?: DecimalWithAggregatesFilter<"SalesCreditNote"> | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalWithAggregatesFilter<"SalesCreditNote"> | Decimal | DecimalJsLike | number | string
@@ -73965,7 +74041,11 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -74012,7 +74092,11 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -74055,7 +74139,11 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -74102,7 +74190,11 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -74147,7 +74239,11 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -74188,7 +74284,11 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -74231,7 +74331,11 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -79587,7 +79691,11 @@ export namespace Prisma {
     motif_id?: SortOrder
     commentaire_motif?: SortOrder
     rembourser_timbre?: SortOrder
-    reouvrir_bl_pour_refacturation?: SortOrder
+    reouvrir_source_pour_refacturation?: SortOrder
+    sources_reouvertes?: SortOrder
+    sources_reouvertes_at?: SortOrder
+    sources_reouvertes_par?: SortOrder
+    motif_reouverture_sources?: SortOrder
     accounting_sign?: SortOrder
     montant_brut_ht?: SortOrder
     total_remise?: SortOrder
@@ -79645,7 +79753,11 @@ export namespace Prisma {
     motif_id?: SortOrder
     commentaire_motif?: SortOrder
     rembourser_timbre?: SortOrder
-    reouvrir_bl_pour_refacturation?: SortOrder
+    reouvrir_source_pour_refacturation?: SortOrder
+    sources_reouvertes?: SortOrder
+    sources_reouvertes_at?: SortOrder
+    sources_reouvertes_par?: SortOrder
+    motif_reouverture_sources?: SortOrder
     accounting_sign?: SortOrder
     montant_brut_ht?: SortOrder
     total_remise?: SortOrder
@@ -79685,7 +79797,11 @@ export namespace Prisma {
     motif_id?: SortOrder
     commentaire_motif?: SortOrder
     rembourser_timbre?: SortOrder
-    reouvrir_bl_pour_refacturation?: SortOrder
+    reouvrir_source_pour_refacturation?: SortOrder
+    sources_reouvertes?: SortOrder
+    sources_reouvertes_at?: SortOrder
+    sources_reouvertes_par?: SortOrder
+    motif_reouverture_sources?: SortOrder
     accounting_sign?: SortOrder
     montant_brut_ht?: SortOrder
     total_remise?: SortOrder
@@ -95682,7 +95798,11 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -95727,7 +95847,11 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -95960,7 +96084,11 @@ export namespace Prisma {
     motif_id?: UuidFilter<"SalesCreditNote"> | string
     commentaire_motif?: StringNullableFilter<"SalesCreditNote"> | string | null
     rembourser_timbre?: BoolFilter<"SalesCreditNote"> | boolean
-    reouvrir_bl_pour_refacturation?: BoolFilter<"SalesCreditNote"> | boolean
+    reouvrir_source_pour_refacturation?: BoolFilter<"SalesCreditNote"> | boolean
+    sources_reouvertes?: BoolFilter<"SalesCreditNote"> | boolean
+    sources_reouvertes_at?: DateTimeNullableFilter<"SalesCreditNote"> | Date | string | null
+    sources_reouvertes_par?: UuidNullableFilter<"SalesCreditNote"> | string | null
+    motif_reouverture_sources?: StringNullableFilter<"SalesCreditNote"> | string | null
     accounting_sign?: IntFilter<"SalesCreditNote"> | number
     montant_brut_ht?: DecimalFilter<"SalesCreditNote"> | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFilter<"SalesCreditNote"> | Decimal | DecimalJsLike | number | string
@@ -97049,7 +97177,11 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -97094,7 +97226,11 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -105339,7 +105475,11 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -105385,7 +105525,11 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -105761,7 +105905,11 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -105807,7 +105955,11 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -106191,7 +106343,11 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -106237,7 +106393,11 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -106420,7 +106580,11 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -106466,7 +106630,11 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -115084,7 +115252,11 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -115493,7 +115665,11 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -115538,7 +115714,11 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -115582,7 +115762,11 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -116212,7 +116396,11 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
-    reouvrir_bl_pour_refacturation?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
     accounting_sign?: number
     montant_brut_ht?: Decimal | DecimalJsLike | number | string
     total_remise?: Decimal | DecimalJsLike | number | string
@@ -116917,7 +117105,11 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -116962,7 +117154,11 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
@@ -117006,7 +117202,11 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
-    reouvrir_bl_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
     accounting_sign?: IntFieldUpdateOperationsInput | number
     montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
     total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string

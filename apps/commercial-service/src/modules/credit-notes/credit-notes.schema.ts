@@ -84,8 +84,8 @@ export const createCreditNoteBodySchema = z.object({
   motif_id: z.string().uuid(),
   commentaire_motif: z.string().trim().max(2000).nullable().optional(),
   rembourser_timbre: z.boolean().optional(),
-  reouvrir_bl_pour_refacturation: z.boolean().optional(),
-  reouvrirBlPourRefacturation: z.boolean().optional(),
+  reouvrir_source_pour_refacturation: z.boolean().optional(),
+  reouvrirSourcePourRefacturation: z.boolean().optional(),
   notes: z.string().trim().max(2000).nullable().optional(),
   allocations: z.array(creditNoteAllocationInputSchema).min(1, "Au moins une facture imputée est requise"),
   lignes: z.array(creditNoteLineInputSchema).min(1, "Au moins une ligne est requise")
@@ -98,8 +98,8 @@ export const createCreditNoteFromInvoiceBodySchema = z.object({
   motif_id: z.string().uuid(),
   commentaire_motif: z.string().trim().max(2000).nullable().optional(),
   rembourser_timbre: z.boolean().optional(),
-  reouvrir_bl_pour_refacturation: z.boolean().optional(),
-  reouvrirBlPourRefacturation: z.boolean().optional(),
+  reouvrir_source_pour_refacturation: z.boolean().optional(),
+  reouvrirSourcePourRefacturation: z.boolean().optional(),
   notes: z.string().trim().max(2000).nullable().optional(),
   lignes: z
     .array(
@@ -119,12 +119,20 @@ export const updateCreditNoteBodySchema = z.object({
   motif_id: z.string().uuid().optional(),
   commentaire_motif: z.string().trim().max(2000).nullable().optional(),
   rembourser_timbre: z.boolean().optional(),
-  reouvrir_bl_pour_refacturation: z.boolean().optional(),
-  reouvrirBlPourRefacturation: z.boolean().optional(),
+  reouvrir_source_pour_refacturation: z.boolean().optional(),
+  reouvrirSourcePourRefacturation: z.boolean().optional(),
   notes: z.string().trim().max(2000).nullable().optional(),
   allocations: z.array(creditNoteAllocationInputSchema).min(1).optional(),
   lignes: z.array(creditNoteLineInputSchema).min(1).optional(),
   version_lock: z.number().int().min(1).optional()
+});
+
+export const reopenCreditNoteSourcesBodySchema = z.object({
+  motif: z
+    .string()
+    .trim()
+    .min(10, "Le motif de réouverture des sources doit contenir au moins 10 caractères")
+    .max(2000)
 });
 
 export type ListCreditNotesQuery = z.infer<typeof listCreditNotesQuerySchema>;
@@ -133,3 +141,4 @@ export type CreditNoteLineInput = z.infer<typeof creditNoteLineInputSchema>;
 export type CreateCreditNoteBody = z.infer<typeof createCreditNoteBodySchema>;
 export type CreateCreditNoteFromInvoiceBody = z.infer<typeof createCreditNoteFromInvoiceBodySchema>;
 export type UpdateCreditNoteBody = z.infer<typeof updateCreditNoteBodySchema>;
+export type ReopenCreditNoteSourcesBody = z.infer<typeof reopenCreditNoteSourcesBodySchema>;

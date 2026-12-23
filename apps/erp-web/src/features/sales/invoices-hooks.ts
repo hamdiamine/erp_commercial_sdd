@@ -194,6 +194,20 @@ export function useValidateInvoiceMutation() {
   });
 }
 
+export function useDuplicateInvoiceMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: (id: string) =>
+      apiRequest<SalesInvoiceDto>(`/api/sales/invoices/${id}/duplicate`, {
+        method: "POST",
+        body: {}
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: SALES_INVOICES_KEY });
+    }
+  });
+}
+
 export function useCancelInvoiceValidationMutation() {
   const queryClient = useQueryClient();
   return useMutation({

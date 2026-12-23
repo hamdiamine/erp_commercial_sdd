@@ -114,6 +114,8 @@ channels:
         $ref: '#/components/messages/CommercialCreditNoteCreated'
       creditNoteValidated:
         $ref: '#/components/messages/CommercialCreditNoteValidated'
+      creditNoteSourcesReopened:
+        $ref: '#/components/messages/CommercialCreditNoteSourcesReopened'
       paymentRecorded:
         $ref: '#/components/messages/CommercialPaymentRecorded'
       paymentAllocated:
@@ -392,6 +394,11 @@ components:
                   billing_mode:
                     type: string
                     enum: [DELIVERED_ONLY, ORDER_REMAINING, FROM_DELIVERY_NOTES, FROM_QUOTE, DIRECT]
+                  duplicated_from_invoice_id:
+                    type: string
+                    format: uuid
+                    nullable: true
+                    description: Identifiant de la facture d'origine si le brouillon a été créé via POST /api/sales/invoices/{id}/duplicate.
                   valant_bl:
                     type: boolean
                   total_ttc:
@@ -445,6 +452,11 @@ components:
                   billing_mode:
                     type: string
                     enum: [DELIVERED_ONLY, ORDER_REMAINING, FROM_DELIVERY_NOTES, FROM_QUOTE, DIRECT]
+                  duplicated_from_invoice_id:
+                    type: string
+                    format: uuid
+                    nullable: true
+                    description: Identifiant de la facture d'origine si le brouillon a été créé via POST /api/sales/invoices/{id}/duplicate.
                   valant_bl:
                     type: boolean
                   total_ht:
@@ -1033,8 +1045,11 @@ components:
                   - type_avoir
                   - total_ttc
                   - refund_stamp_duty
-                  - reouvrirBlPourRefacturation
+                  - reouvrirSourcePourRefacturation
+                  - sourcesReouvertes
                   - reopenedDeliveryNoteIds
+                  - reopenedOrderIds
+                  - reopenedQuoteIds
                   - allocations
                   - validated_at
                 properties:
@@ -1044,13 +1059,24 @@ components:
                   type_avoir: { type: string, enum: [FULL, PARTIAL] }
                   total_ttc: { $ref: '#/components/schemas/TndAmountString' }
                   refund_stamp_duty: { type: boolean }
-                  reouvrirBlPourRefacturation:
+                  reouvrirSourcePourRefacturation:
                     type: boolean
-                    description: Indique si la validation de l'avoir a déclenché la réouverture des BL et lignes de commandes liés pour refacturation.
+                    description: Indique si l'option de réouverture des documents sources (Devis / BC / BL) était activée à la validation.
+                  sourcesReouvertes:
+                    type: boolean
+                    description: Indique si la réouverture atomique des sources a été effectivement exécutée à la validation.
                   reopenedDeliveryNoteIds:
                     type: array
                     items: { type: string, format: uuid }
-                    description: Liste des identifiants des Bons de Livraison réouverts (tableau vide si reouvrirBlPourRefacturation = false).
+                    description: Liste des identifiants des Bons de Livraison réouverts (tableau vide si non réouvert ou aucun BL).
+                  reopenedOrderIds:
+                    type: array
+                    items: { type: string, format: uuid }
+                    description: Liste des identifiants des Commandes (BC) dont qte_facturee a été décrémentée.
+                  reopenedQuoteIds:
+                    type: array
+                    items: { type: string, format: uuid }
+                    description: Liste des identifiants des Devis dont qte_facturee_directe a été décrémentée.
                   allocations:
                     type: array
                     minItems: 1
@@ -1061,6 +1087,43 @@ components:
                         facture_id: { type: string, format: uuid }
                         montant_affecte_tnd: { $ref: '#/components/schemas/TndAmountString' }
                   validated_at: { type: string, format: date-time }
+
+    CommercialCreditNoteSourcesReopened:
+      name: commercial.credit_note.sources_reopened
+      title: Rattrapage motivé a posteriori — Réouverture des documents sources (Devis / BC / BL) sur un avoir déjà validé
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.credit_note.sources_reopened
+              payload:
+                type: object
+                required:
+                  - credit_note_id
+                  - credit_note_number
+                  - customer_id
+                  - motif_reouverture_sources
+                  - reopened_delivery_note_ids
+                  - reopened_order_ids
+                  - reopened_quote_ids
+                  - reopened_at
+                properties:
+                  credit_note_id: { type: string, format: uuid }
+                  credit_note_number: { type: string }
+                  customer_id: { type: string, format: uuid }
+                  motif_reouverture_sources: { type: string }
+                  reopened_delivery_note_ids:
+                    type: array
+                    items: { type: string, format: uuid }
+                  reopened_order_ids:
+                    type: array
+                    items: { type: string, format: uuid }
+                  reopened_quote_ids:
+                    type: array
+                    items: { type: string, format: uuid }
+                  reopened_at: { type: string, format: date-time }
 
     CommercialDeliveryNoteCreated:
       name: commercial.delivery_note.created

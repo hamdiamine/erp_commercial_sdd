@@ -9,6 +9,7 @@ import {
   creditNotePdfQuerySchema,
   fromInvoiceParamsSchema,
   listCreditNotesQuerySchema,
+  reopenCreditNoteSourcesBodySchema,
   updateCreditNoteBodySchema
 } from "./credit-notes.schema.js";
 
@@ -97,6 +98,20 @@ export function registerCreditNotesRoutes(
       ]
     },
     controller.validate
+  );
+
+  app.post(
+    "/api/sales/credit-notes/:id/reopen-sources",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({
+          params: creditNoteIdParamsSchema,
+          body: reopenCreditNoteSourcesBodySchema
+        })
+      ]
+    },
+    controller.reopenSources
   );
 
   app.get(

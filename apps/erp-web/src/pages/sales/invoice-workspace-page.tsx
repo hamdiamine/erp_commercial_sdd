@@ -66,6 +66,7 @@ import {
 import {
   useCancelInvoiceValidationMutation,
   useCreateInvoiceMutation,
+  useDuplicateInvoiceMutation,
   useInvoiceDetailQuery,
   useSubmitInvoiceMutation,
   useUpdateInvoiceMutation,
@@ -228,6 +229,7 @@ export function InvoiceWorkspacePage() {
   const submitMutation = useSubmitInvoiceMutation();
   const validateMutation = useValidateInvoiceMutation();
   const cancelValidationMutation = useCancelInvoiceValidationMutation();
+  const duplicateMutation = useDuplicateInvoiceMutation();
 
   const [clientId, setClientId] = React.useState("");
   const [dateFacture, setDateFacture] = React.useState(() => new Date().toISOString().slice(0, 10));
@@ -940,6 +942,38 @@ export function InvoiceWorkspacePage() {
                   </DropdownMenuItem>
                 </DropdownMenuContent>
               </DropdownMenu>
+            </Can>
+          )}
+
+          {!isNew && invoice && (
+            <Can anyOf={["invoice:create", "sales.invoices.write"]}>
+              <Button
+                type="button"
+                variant="outline"
+                size="sm"
+                disabled={duplicateMutation.isPending}
+                onClick={() => {
+                  void duplicateMutation
+                    .mutateAsync(invoice.id)
+                    .then((created) => {
+                      toast.success(t("sales:invoices.toasts.duplicated"));
+                      navigate(`/sales/invoices/${created.id}`);
+                    })
+                    .catch((err: unknown) => {
+                      toast.error(
+                        err instanceof Error ? err.message : t("common:states.error")
+                      );
+                    });
+                }}
+                className="gap-1.5"
+              >
+                {duplicateMutation.isPending ? (
+                  <Loader2 className="h-4 w-4 animate-spin" />
+                ) : (
+                  <Copy className="h-4 w-4" />
+                )}
+                <span>{t("sales:invoices.actions.duplicate")}</span>
+              </Button>
             </Can>
           )}
 

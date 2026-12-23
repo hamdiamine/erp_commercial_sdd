@@ -1190,6 +1190,185 @@ export class InvoicesService {
     return toDto(created, getTodayIso());
   }
 
+  async duplicate(ctx: InvoiceActorContext, id: string): Promise<InvoiceDto> {
+    const source = await this.repository.findById(ctx.tenantId, id);
+    if (!source) {
+      throw new AppError(404, "NOT_FOUND", "Facture client introuvable");
+    }
+
+    const customer = await this.repository.findCustomerById(ctx.tenantId, source.client_id);
+    if (!customer) {
+      throw new AppError(404, "NOT_FOUND", "Client introuvable");
+    }
+
+    const paymentTerm = await this.repository.findPaymentTermById(
+      ctx.tenantId,
+      source.modalite_paiement_id
+    );
+    if (!paymentTerm) {
+      throw new AppError(404, "NOT_FOUND", "Modalité de paiement introuvable");
+    }
+
+    const fiscalParams = await this.repository.getTenantFiscalParams(ctx.tenantId);
+    const tenantSnapshot = await this.repository.getTenantCompanySnapshot(ctx.tenantId);
+    const todayIso = getTodayIso();
+
+    const fiscalLines: FiscalLineInput[] = source.lignes.map((line, idx) => {
+      const unitPriceMillimes = Number(tndStringToMillimesBigInt(line.prix_unitaire_ht));
+      const discountValue =
+        line.discount_type === "PERCENT"
+          ? percentStringToBps(line.taux_remise_pct)
+          : line.discount_type === "FIXED"
+            ? Number(tndStringToMillimesBigInt(line.remise_fixe_tnd))
+            : 0;
+      const vatRateBps = percentStringToBps(line.taux_tva_theorique);
+
+      return {
+        line_id: `dup-line-${idx + 1}`,
+        quantity: line.quantite,
+        unit_price_ht_millimes: unitPriceMillimes,
+        discount: {
+          type: line.discount_type,
+          value: discountValue
+        },
+        fodec_applicable: line.soumis_fodec,
+        vat_code: line.tva_code_snapshot,
+        vat_rate_bps: vatRateBps
+      };
+    });
+
+    const fiscal = calculateDocumentTotals({
+      document_type: "INVOICE",
+      document_date: todayIso,
+      tenant_config: {
+        currency: "TND",
+        fodec_rate_bps: fiscalParams.fodecRateBps,
+        stamp_duty_millimes: fiscalParams.stampDutyMillimes
+      },
+      customer: buildCustomerFiscalProfile(customer),
+      lines: fiscalLines
+    });
+
+    const linesWrite: InvoiceLineWriteData[] = source.lignes.map((line, idx) => {
+      const fLine = fiscal.lines[idx]!;
+      return {
+        ordre: idx + 1,
+        devis_ligne_id: null,
+        commande_ligne_id: null,
+        bl_ligne_id: null,
+        article_id: line.article_id,
+        code_article_snapshot: line.code_article_snapshot,
+        designation_snapshot_fr: line.designation_snapshot_fr,
+        designation_snapshot_ar: line.designation_snapshot_ar,
+        designation_complementaire: line.designation_complementaire,
+        unite_code_snapshot: line.unite_code_snapshot,
+        quantite: line.quantite,
+        prix_unitaire_ht: line.prix_unitaire_ht,
+        prix_verrouille: line.prix_verrouille,
+        tarif_source: line.tarif_source,
+        tarif_source_id: line.tarif_source_id,
+        discount_type: line.discount_type,
+        taux_remise_pct: line.taux_remise_pct,
+        remise_fixe_tnd: line.remise_fixe_tnd,
+        remise_depasse_plafond: line.remise_depasse_plafond,
+        soumis_fodec: line.soumis_fodec,
+        tva_id: line.tva_id,
+        tva_code_snapshot: fLine.vat_code,
+        taux_tva_theorique: bpsToPercentString(fLine.theoretical_vat_rate_bps),
+        taux_tva_effectif: bpsToPercentString(fLine.effective_vat_rate_bps),
+        brut_ht: millimesBigIntToTndString(BigInt(fLine.gross_ht_millimes)),
+        montant_remise: millimesBigIntToTndString(BigInt(fLine.discount_millimes)),
+        net_ht: millimesBigIntToTndString(BigInt(fLine.net_ht_millimes)),
+        montant_fodec: millimesBigIntToTndString(BigInt(fLine.fodec_millimes)),
+        base_tva: millimesBigIntToTndString(BigInt(fLine.vat_base_millimes)),
+        montant_tva: millimesBigIntToTndString(BigInt(fLine.line_vat_millimes)),
+        montant_ttc: millimesBigIntToTndString(BigInt(fLine.line_ttc_millimes))
+      };
+    });
+
+    const montantHt = millimesBigIntToTndString(BigInt(fiscal.totals.total_net_ht_millimes));
+    const montantTtc = millimesBigIntToTndString(BigInt(fiscal.totals.total_ttc_millimes));
+    const netAPayerMillimes = BigInt(fiscal.totals.total_ttc_millimes);
+    const netAPayerTtc = montantTtc;
+
+    const { lastDueDate } = buildPaymentSchedule(todayIso, paymentTerm, netAPayerMillimes);
+    const exercice = Number(todayIso.slice(0, 4));
+    const tempRef = `BROUIL-FAC-${crypto.randomUUID().slice(0, 8).toUpperCase()}`;
+
+    const hadDeliveryNotes = (source.delivery_notes?.length ?? 0) > 0;
+    const valantBl = hadDeliveryNotes
+      ? await this.resolveDefaultValantBl(
+          ctx.tenantId,
+          linesWrite.map((l) => l.article_id),
+          undefined
+        )
+      : Boolean(source.valant_bl);
+
+    const created = await this.repository.create({
+      tenant_id: ctx.tenantId,
+      reference_facture: tempRef,
+      exercice_comptable: exercice,
+      devis_id: null,
+      commande_id: null,
+      valant_bl: valantBl,
+      client_id: customer.id,
+      secteur_zone_id: customer.secteur_zone_id,
+      modalite_paiement_id: paymentTerm.id,
+      formule_penalite_id: source.formule_penalite_id ?? null,
+      date_facture: parseIsoDate(todayIso),
+      date_echeance: lastDueDate,
+      nb_jours_retard_penalite: 0,
+      penalite_calculee_tnd: "0.000",
+      penalite_appliquee_tnd: "0.000",
+      penalite_surchargee: false,
+      penalite_motif_surcharge: null,
+      montant_brut_ht: millimesBigIntToTndString(BigInt(fiscal.totals.total_gross_ht_millimes)),
+      total_remise: millimesBigIntToTndString(BigInt(fiscal.totals.total_discount_millimes)),
+      montant_ht: montantHt,
+      montant_fodec: millimesBigIntToTndString(BigInt(fiscal.totals.total_fodec_millimes)),
+      total_base_tva: millimesBigIntToTndString(BigInt(fiscal.totals.total_vat_base_millimes)),
+      montant_tva: millimesBigIntToTndString(BigInt(fiscal.totals.total_vat_millimes)),
+      total_tva_suspendue: millimesBigIntToTndString(
+        BigInt(fiscal.totals.total_suspended_vat_millimes)
+      ),
+      timbre_fiscal_applique: fiscal.stamp_duty_applied,
+      timbre_fiscal: millimesBigIntToTndString(BigInt(fiscal.totals.stamp_duty_millimes)),
+      montant_ttc: montantTtc,
+      net_a_payer_ttc: netAPayerTtc,
+      vat_suspension_applied: fiscal.vat_suspension.applied,
+      vat_suspension_cert_snapshot: fiscal.vat_suspension.certificate_number,
+      vat_suspension_po_snapshot: fiscal.vat_suspension.purchase_order_ref,
+      montant_lettres_fr: amountToWordsTnd(netAPayerMillimes, "fr"),
+      montant_lettres_ar: amountToWordsTnd(netAPayerMillimes, "ar"),
+      ventilation_tva_json: fiscal.vat_breakdown,
+      client_snapshot_json: buildClientSnapshot(customer),
+      tenant_snapshot_json: tenantSnapshot,
+      notes: source.notes ?? null,
+      user_id: ctx.userId,
+      lignes: linesWrite
+    });
+
+    await this.eventPublisher.publish({
+      event_id: crypto.randomUUID(),
+      event_type: "commercial.invoice.created",
+      event_version: 1,
+      timestamp: new Date().toISOString(),
+      tenant_id: ctx.tenantId,
+      user_id: ctx.userId,
+      correlation_id: ctx.correlationId,
+      payload: {
+        invoice_id: created.id,
+        customer_id: created.client_id,
+        billing_mode: "DIRECT",
+        duplicated_from_invoice_id: source.id,
+        valant_bl: created.valant_bl,
+        total_ttc: created.net_a_payer_ttc
+      }
+    });
+
+    return toDto(created, todayIso);
+  }
+
   async createFromOrder(
     ctx: InvoiceActorContext,
     orderId: string,

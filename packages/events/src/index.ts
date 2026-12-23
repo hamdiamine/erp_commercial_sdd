@@ -381,7 +381,14 @@ export const commercialInvoiceCreatedEventSchema = baseEventEnvelopeSchema.exten
   payload: z.object({
     invoice_id: z.string().uuid(),
     customer_id: z.string().uuid(),
+    source_quote_id: z.string().uuid().nullable().optional(),
     source_delivery_note_ids: z.array(z.string().uuid()).optional(),
+    source_order_ids: z.array(z.string().uuid()).optional(),
+    billing_mode: z
+      .enum(["DELIVERED_ONLY", "ORDER_REMAINING", "FROM_DELIVERY_NOTES", "FROM_QUOTE", "DIRECT"])
+      .optional(),
+    duplicated_from_invoice_id: z.string().uuid().nullable().optional(),
+    valant_bl: z.boolean().optional(),
     total_ttc: tndAmountStringSchema
   })
 });
@@ -435,8 +442,11 @@ export const commercialCreditNoteValidatedEventSchema = baseEventEnvelopeSchema.
     type_avoir: z.enum(["FULL", "PARTIAL"]),
     total_ttc: tndAmountStringSchema,
     refund_stamp_duty: z.boolean(),
-    reouvrirBlPourRefacturation: z.boolean().default(false),
+    reouvrirSourcePourRefacturation: z.boolean().default(false),
+    sourcesReouvertes: z.boolean().default(false),
     reopenedDeliveryNoteIds: z.array(z.string().uuid()).default([]),
+    reopenedOrderIds: z.array(z.string().uuid()).default([]),
+    reopenedQuoteIds: z.array(z.string().uuid()).default([]),
     allocations: z
       .array(
         z.object({
@@ -446,6 +456,20 @@ export const commercialCreditNoteValidatedEventSchema = baseEventEnvelopeSchema.
       )
       .min(1),
     validated_at: z.string().datetime()
+  })
+});
+
+export const commercialCreditNoteSourcesReopenedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.credit_note.sources_reopened"),
+  payload: z.object({
+    credit_note_id: z.string().uuid(),
+    credit_note_number: z.string().min(1),
+    customer_id: z.string().uuid(),
+    motif_reouverture_sources: z.string().min(10),
+    reopened_delivery_note_ids: z.array(z.string().uuid()).default([]),
+    reopened_order_ids: z.array(z.string().uuid()).default([]),
+    reopened_quote_ids: z.array(z.string().uuid()).default([]),
+    reopened_at: z.string().datetime()
   })
 });
 
@@ -551,6 +575,7 @@ export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialInvoiceValidationCancelledEventSchema,
   commercialCreditNoteCreatedEventSchema,
   commercialCreditNoteValidatedEventSchema,
+  commercialCreditNoteSourcesReopenedEventSchema,
   commercialPaymentRecordedEventSchema,
   commercialPaymentAllocatedEventSchema,
   commercialPaymentDeallocatedEventSchema,
@@ -613,6 +638,9 @@ export type CommercialInvoiceValidationCancelledEvent = z.infer<
 >;
 export type CommercialCreditNoteCreatedEvent = z.infer<typeof commercialCreditNoteCreatedEventSchema>;
 export type CommercialCreditNoteValidatedEvent = z.infer<typeof commercialCreditNoteValidatedEventSchema>;
+export type CommercialCreditNoteSourcesReopenedEvent = z.infer<
+  typeof commercialCreditNoteSourcesReopenedEventSchema
+>;
 export type CommercialPaymentRecordedEvent = z.infer<typeof commercialPaymentRecordedEventSchema>;
 export type CommercialPaymentAllocatedEvent = z.infer<
   typeof commercialPaymentAllocatedEventSchema
@@ -660,6 +688,7 @@ export const kafkaEventSchema = z.discriminatedUnion("event_type", [
   commercialInvoiceValidationCancelledEventSchema,
   commercialCreditNoteCreatedEventSchema,
   commercialCreditNoteValidatedEventSchema,
+  commercialCreditNoteSourcesReopenedEventSchema,
   commercialPaymentRecordedEventSchema,
   commercialPaymentAllocatedEventSchema,
   commercialPaymentDeallocatedEventSchema,

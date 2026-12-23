@@ -1218,46 +1218,50 @@ model PaymentSchedule {
 }
 
 model SalesCreditNote {
-  id                             String           @id @default(uuid()) @db.Uuid
-  tenant_id                      String           @db.Uuid
-  reference_avoir                String           @db.VarChar(40)
-  has_legal_number               Boolean          @default(false)
-  exercice_comptable             Int
-  client_id                      String           @db.Uuid
-  type_avoir                     CreditNoteType   @default(PARTIAL)
-  nature_avoir                   CreditNoteNature @default(QUANTITATIF)
-  date_avoir                     DateTime         @db.Date
-  motif_id                       String           @db.Uuid
-  commentaire_motif              String?          @db.Text
-  rembourser_timbre              Boolean          @default(false)
-  reouvrir_bl_pour_refacturation Boolean          @default(false)
-  accounting_sign                Int              @default(-1)
-  montant_brut_ht                Decimal          @default(0.000) @db.Decimal(15, 3)
-  total_remise                   Decimal          @default(0.000) @db.Decimal(15, 3)
-  montant_ht                     Decimal          @default(0.000) @db.Decimal(15, 3)
-  montant_fodec                  Decimal          @default(0.000) @db.Decimal(15, 3)
-  total_base_tva                 Decimal          @default(0.000) @db.Decimal(15, 3)
-  montant_tva                    Decimal          @default(0.000) @db.Decimal(15, 3)
-  total_tva_suspendue            Decimal          @default(0.000) @db.Decimal(15, 3)
-  timbre_fiscal                  Decimal          @default(0.000) @db.Decimal(15, 3)
-  montant_ttc                    Decimal          @default(0.000) @db.Decimal(15, 3)
-  vat_suspension_applied         Boolean          @default(false)
-  vat_suspension_cert_snapshot   String?          @db.VarChar(80)
-  vat_suspension_po_snapshot     String?          @db.VarChar(80)
-  montant_lettres_fr             String?          @db.Text
-  montant_lettres_ar             String?          @db.Text
-  ventilation_tva_json           Json             @default("[]")
-  client_snapshot_json           Json
-  tenant_snapshot_json           Json?
-  notes                          String?          @db.Text
-  statut                         CreditNoteStatus @default(EN_COURS)
-  validated_by                   String?          @db.Uuid
-  validated_at                   DateTime?        @db.Timestamptz(6)
-  created_at                     DateTime         @default(now()) @db.Timestamptz(6)
-  created_by                     String           @db.Uuid
-  updated_at                     DateTime         @updatedAt @db.Timestamptz(6)
-  updated_by                     String           @db.Uuid
-  version_lock                   Int              @default(1)
+  id                                 String           @id @default(uuid()) @db.Uuid
+  tenant_id                          String           @db.Uuid
+  reference_avoir                    String           @db.VarChar(40)
+  has_legal_number                   Boolean          @default(false)
+  exercice_comptable                 Int
+  client_id                          String           @db.Uuid
+  type_avoir                         CreditNoteType   @default(PARTIAL)
+  nature_avoir                       CreditNoteNature @default(QUANTITATIF)
+  date_avoir                         DateTime         @db.Date
+  motif_id                           String           @db.Uuid
+  commentaire_motif                  String?          @db.Text
+  rembourser_timbre                  Boolean          @default(false)
+  reouvrir_source_pour_refacturation Boolean          @default(false)
+  sources_reouvertes                 Boolean          @default(false)
+  sources_reouvertes_at              DateTime?        @db.Timestamptz(6)
+  sources_reouvertes_par             String?          @db.Uuid
+  motif_reouverture_sources          String?          @db.Text
+  accounting_sign                    Int              @default(-1)
+  montant_brut_ht                    Decimal          @default(0.000) @db.Decimal(15, 3)
+  total_remise                       Decimal          @default(0.000) @db.Decimal(15, 3)
+  montant_ht                         Decimal          @default(0.000) @db.Decimal(15, 3)
+  montant_fodec                      Decimal          @default(0.000) @db.Decimal(15, 3)
+  total_base_tva                     Decimal          @default(0.000) @db.Decimal(15, 3)
+  montant_tva                        Decimal          @default(0.000) @db.Decimal(15, 3)
+  total_tva_suspendue                Decimal          @default(0.000) @db.Decimal(15, 3)
+  timbre_fiscal                      Decimal          @default(0.000) @db.Decimal(15, 3)
+  montant_ttc                        Decimal          @default(0.000) @db.Decimal(15, 3)
+  vat_suspension_applied             Boolean          @default(false)
+  vat_suspension_cert_snapshot       String?          @db.VarChar(80)
+  vat_suspension_po_snapshot         String?          @db.VarChar(80)
+  montant_lettres_fr                 String?          @db.Text
+  montant_lettres_ar                 String?          @db.Text
+  ventilation_tva_json               Json             @default("[]")
+  client_snapshot_json               Json
+  tenant_snapshot_json               Json?
+  notes                              String?          @db.Text
+  statut                             CreditNoteStatus @default(EN_COURS)
+  validated_by                       String?          @db.Uuid
+  validated_at                       DateTime?        @db.Timestamptz(6)
+  created_at                         DateTime         @default(now()) @db.Timestamptz(6)
+  created_by                         String           @db.Uuid
+  updated_at                         DateTime         @updatedAt @db.Timestamptz(6)
+  updated_by                         String           @db.Uuid
+  version_lock                       Int              @default(1)
 
   client   Customer                @relation(fields: [client_id], references: [id], onDelete: Restrict)
   motif    ReasonAction            @relation(fields: [motif_id], references: [id], onDelete: Restrict)

@@ -1,7 +1,8 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { CheckCircle2, Download, Loader2, Printer } from "lucide-react";
+import { CheckCircle2, Download, Loader2, Printer, RotateCcw } from "lucide-react";
 import {
+  Badge,
   Button,
   Dialog,
   DialogContent,
@@ -9,13 +10,20 @@ import {
   DialogFooter,
   DialogHeader,
   DialogTitle,
+  Label,
   Sheet,
   SheetContent,
   SheetDescription,
   SheetHeader,
-  SheetTitle
+  SheetTitle,
+  Textarea
 } from "@repo/ui";
 import { apiRequestBlob } from "../../../lib/api-client.js";
+import type {
+  CreditNoteLinkedDeliveryNoteDto,
+  CreditNoteLinkedOrderDto,
+  CreditNoteLinkedQuoteDto
+} from "../types.js";
 
 export interface CreditNoteValidationImpactRow {
   reference_facture: string;
@@ -300,5 +308,133 @@ export function CreditNotePdfPreviewSheet({
         </div>
       </SheetContent>
     </Sheet>
+  );
+}
+
+interface ReopenCreditNoteSourcesDialogProps {
+  open: boolean;
+  onOpenChange: (open: boolean) => void;
+  referenceAvoir: string;
+  deliveryNotes: CreditNoteLinkedDeliveryNoteDto[];
+  orders: CreditNoteLinkedOrderDto[];
+  quotes: CreditNoteLinkedQuoteDto[];
+  isPending: boolean;
+  onConfirm: (motif: string) => Promise<void>;
+}
+
+export function ReopenCreditNoteSourcesDialog({
+  open,
+  onOpenChange,
+  referenceAvoir,
+  deliveryNotes,
+  orders,
+  quotes,
+  isPending,
+  onConfirm
+}: ReopenCreditNoteSourcesDialogProps) {
+  const { t } = useTranslation(["sales", "common"]);
+  const [motif, setMotif] = React.useState("");
+
+  React.useEffect(() => {
+    if (open) {
+      setMotif("");
+    }
+  }, [open]);
+
+  const trimmed = motif.trim();
+  const isValid = trimmed.length >= 10;
+
+  return (
+    <Dialog open={open} onOpenChange={onOpenChange}>
+      <DialogContent className="sm:max-w-lg" closeLabel={t("common:actions.close")}>
+        <DialogHeader className="text-start">
+          <DialogTitle className="flex items-center gap-2">
+            <RotateCcw className="h-5 w-5 text-primary" />
+            <span>{t("sales:creditNotes.modals.reopenSources.title")}</span>
+          </DialogTitle>
+          <DialogDescription>
+            {t("sales:creditNotes.modals.reopenSources.description", {
+              reference: referenceAvoir
+            })}
+          </DialogDescription>
+        </DialogHeader>
+
+        <div className="space-y-4 py-2 text-start">
+          <div className="space-y-2 rounded-md border border-border bg-muted/30 p-3 text-xs">
+            <p className="font-semibold text-foreground">
+              {t("sales:creditNotes.modals.reopenSources.previewTitle")}
+            </p>
+            <div className="flex flex-wrap items-center gap-1.5">
+              {deliveryNotes.map((dn) => (
+                <Badge key={dn.id} variant="outline" className="gap-1 bg-card">
+                  <span dir="ltr" className="font-mono tabular-nums">
+                    {dn.numero_bl}
+                  </span>
+                </Badge>
+              ))}
+              {orders.map((ord) => (
+                <Badge key={ord.id} variant="outline" className="gap-1 bg-card">
+                  <span dir="ltr" className="font-mono tabular-nums">
+                    {ord.numero_commande}
+                  </span>
+                </Badge>
+              ))}
+              {quotes.map((q) => (
+                <Badge key={q.id} variant="outline" className="gap-1 bg-card">
+                  <span dir="ltr" className="font-mono tabular-nums">
+                    {q.numero_devis}
+                  </span>
+                </Badge>
+              ))}
+            </div>
+          </div>
+
+          <div className="space-y-1.5">
+            <Label htmlFor="reopen-sources-motif" required>
+              {t("sales:creditNotes.modals.reopenSources.motifLabel")}
+            </Label>
+            <Textarea
+              id="reopen-sources-motif"
+              value={motif}
+              onChange={(e) => setMotif(e.target.value)}
+              placeholder={t("sales:creditNotes.modals.reopenSources.motifPlaceholder")}
+              rows={3}
+              aria-required="true"
+              aria-invalid={motif.length > 0 && !isValid}
+            />
+            <p className="text-xs text-muted-foreground">
+              {t("sales:creditNotes.modals.reopenSources.motifHint")}
+            </p>
+          </div>
+
+          <p className="text-xs text-muted-foreground">
+            <span className="me-1 text-destructive" aria-hidden="true">
+              *
+            </span>
+            {t("common:form.requiredFieldsLegend")}
+          </p>
+        </div>
+
+        <DialogFooter className="gap-2">
+          <Button
+            type="button"
+            variant="outline"
+            onClick={() => onOpenChange(false)}
+            disabled={isPending}
+          >
+            {t("common:actions.cancel")}
+          </Button>
+          <Button
+            type="button"
+            disabled={!isValid || isPending}
+            onClick={() => void onConfirm(trimmed)}
+            className="gap-1.5"
+          >
+            {isPending && <Loader2 className="h-4 w-4 animate-spin" />}
+            <span>{t("sales:creditNotes.modals.reopenSources.confirm")}</span>
+          </Button>
+        </DialogFooter>
+      </DialogContent>
+    </Dialog>
   );
 }

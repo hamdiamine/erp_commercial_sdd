@@ -4,6 +4,7 @@ import type {
   CreateCreditNoteBody,
   CreateCreditNoteFromInvoiceBody,
   ListCreditNotesQuery,
+  ReopenCreditNoteSourcesBody,
   UpdateCreditNoteBody
 } from "./credit-notes.schema.js";
 import type { CreditNotesService } from "./credit-notes.service.js";
@@ -59,6 +60,17 @@ export class CreditNotesController {
     const ctx = extractTenantContext(req);
     const { id } = req.params as { id: string };
     const result = await this.service.validate(ctx, id);
+    return reply.status(200).send(result);
+  };
+
+  reopenSources = async (req: FastifyRequest, reply: FastifyReply) => {
+    const ctx = extractTenantContext(req);
+    const { id } = req.params as { id: string };
+    const result = await this.service.reopenSources(
+      ctx,
+      id,
+      req.body as ReopenCreditNoteSourcesBody
+    );
     return reply.status(200).send(result);
   };
 

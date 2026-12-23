@@ -80,6 +80,13 @@ export class InvoicesController {
     return reply.status(200).send(updated);
   };
 
+  duplicate = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {
+    const ctx = extractTenantContext(request);
+    const params = request.params as InvoiceIdParams;
+    const duplicated = await this.service.duplicate(ctx, params.id);
+    return reply.status(201).send(duplicated);
+  };
+
   submit = async (request: FastifyRequest, reply: FastifyReply): Promise<FastifyReply> => {
     const ctx = extractTenantContext(request);
     const params = request.params as InvoiceIdParams;
