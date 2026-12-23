@@ -279,8 +279,8 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
 | `statut` | `ActiveStatus` | `NOT NULL`, défaut `ACTIF` |
 | Audit | Colonnes standard | Obligatoires |
 
-- **Contrainte d'unicité par combinaison d'axes :**
-  `CREATE UNIQUE INDEX ref_tarification_tenant_axes_unique ON ref_tarification (tenant_id, article_id, COALESCE(secteur_zone_id, '00000000-0000-0000-0000-000000000000'::uuid), COALESCE(categorie_client_id, '00000000-0000-0000-0000-000000000000'::uuid));`
+- **Contrainte d'unicité par combinaison d'axes (PostgreSQL 15+ `NULLS NOT DISTINCT`) :**
+  `CREATE UNIQUE INDEX ref_tarification_tenant_axes_unique ON ref_tarification (tenant_id, article_id, secteur_zone_id, categorie_client_id) NULLS NOT DISTINCT;`
 
 #### `PricingPeriod` (`ref_tarification_periode`)
 | Champ | Type SQL / Prisma | Contraintes & Règles |
@@ -452,7 +452,16 @@ Table d'association dédiée matérialisant la hiérarchie orientée acyclique (
   - Statuts `ACTIF`, `INACTIF`, `OBSOLETE`. Suppression physique interdite.
 
 ### 4.6 Tarification Historisée par Périodes (`ref_tarification`, `ref_tarification_periode`)
-- **Unicité par combinaison d'axes :** au sein d'un même `tenant_id`, il ne peut exister qu'une seule fiche `ref_tarification` pour une même combinaison `(article_id, secteur_zone_id, categorie_client_id)` (valeurs `NULL` traitées comme identiques). Tout doublon retourne `409 Conflict` (`ERR-TAR-DUPLICATE`).
+- **Unicité par combinaison d'axes :** au sein d'un même `tenant_id`, il ne peut exister qu'une seule fiche `ref_tarification` pour une même combinaison `(article_id, secteur_zone_id, categorie_client_id)` (valeurs `NULL` traitées comme identiques via `NULLS NOT DISTINCT`). Tout doublon retourne `409 Conflict` (`ERR-TAR-DUPLICATE`).
+- **Filtrage contextuel des articles éligibles à la création (`GET /api/referentials/pricing/available-articles`) :**
+  - **Paramètres de requête optionnels :**
+    - `q` : recherche texte insensible à la casse sur `code`, `designation_fr` et `designation_ar`.
+    - `categorieClientId` : `UUID` ou absent/`null` (mappé sur `ref_tarification.categorie_client_id`).
+    - `entiteIndexationId` : `UUID` ou absent/`null` (mappé sur `ref_tarification.secteur_zone_id`).
+  - **Règle d'éligibilité (miroir exact de `NULLS NOT DISTINCT`) :** retourne exclusivement les articles de `ref_article_service` appartenant au **`tenant_id` courant** (issu uniquement de `x-tenant-id`), ayant **`statut = ACTIF`**, et pour lesquels il n'existe **aucune** ligne dans `ref_tarification` correspondant à la combinaison exacte `(tenant_id, article_id, secteur_zone_id, categorie_client_id)` en comparant `NULL` avec `NULL` (`IS NOT DISTINCT FROM`).
+  - **Exemples normatifs :**
+    - Si `categorieClientId` et `entiteIndexationId` sont absents/vides (tarif global par défaut) : exclut tous les articles ayant déjà un tarif global `(secteur_zone_id IS NULL, categorie_client_id IS NULL)`, mais **conserve** les articles actifs qui ne possèdent qu'un tarif spécifique à une catégorie client ou à une entité.
+    - Si `categorieClientId = Grossiste` est sélectionné (et `entiteIndexationId` absent) : retourne tous les articles actifs n'ayant pas encore de tarif pour `(secteur_zone_id IS NULL, categorie_client_id = Grossiste)`, **même s'ils possèdent déjà un tarif global**.
 - **Règle d'indexation par entité (`type_entite_indexation_id`) :**
   - Si `article.type_entite_indexation_id !== null` et `secteur_zone_id !== null`, l'entité `secteur_zone` référencée doit impérativement appartenir au même `tenant_id` (`404` sinon) et vérifier **`secteur_zone.type_entite_id === article.type_entite_indexation_id`** (`400 Bad Request`, `ERR-TAR-INDEX-ENTITY-MISMATCH` sinon).
   - Si `article.type_entite_indexation_id === null` et qu'un `secteur_zone_id` est fourni, le service rejette la requête (`400 Bad Request`, `ERR-TAR-INDEX-ENTITY-MISMATCH`) car l'article est configuré en tarification globale (non indexée par entité).
@@ -760,6 +769,11 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
 
 ### 7.7 Écran « Tarification » (`/referentials/pricing`)
 - Sous-élément du menu parent **« Paramétrage »**, accessible si `<Can anyOf={["referentials:read", "price_lists:manage"]}>`.
+- **Formulaire « Nouvelle Tarification » — Filtrage contextuel des articles éligibles :**
+  - À l'ouverture du formulaire (portée globale par défaut : `entiteIndexationId = null`, `categorieClientId = null`), le sélecteur d'article appelle `GET /api/referentials/pricing/available-articles` et n'affiche que les articles actifs éligibles pour cette combinaison exacte.
+  - Tout changement de **Catégorie Client** (`categorieClientId`), d'**Entité d'indexation** (`entiteIndexationId`) ou de recherche (`q`) rafraîchit dynamiquement la liste des articles éligibles via `GET /api/referentials/pricing/available-articles`.
+  - **Prévention des collisions d'unicité :** si un article déjà sélectionné dans le formulaire ne fait plus partie des articles éligibles après changement de catégorie client ou d'entité d'indexation, l'interface affiche un avertissement inline clair (ou réinitialise la sélection avec message explicite) afin d'empêcher en amont toute collision `409 Conflict` (`ERR-TAR-DUPLICATE`).
+  - **État vide explicite (FR/AR — zéro texte en dur, namespace `referentials`) :** si aucun article n'est éligible pour la combinaison choisie, le sélecteur affiche un état vide explicite (FR : *« Tous les articles actifs disposent déjà d'une tarification pour cette combinaison »* ; AR : *« جميع الأصناف النشطة لها تسعيرة بالفعل لهذه التوليفة »*).
 - **Sélection d'article & Combinaisons d'indexation :**
   - Recherche et sélection d'un article actif du catalogue.
   - Affichage et création des fiches de tarification (`ref_tarification`) par combinaison d'axes :

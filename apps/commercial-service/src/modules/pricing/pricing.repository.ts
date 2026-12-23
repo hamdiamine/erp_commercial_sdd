@@ -74,6 +74,12 @@ export interface PricingDetailRecord extends PricingRecord {
   periods: PricingPeriodRecord[];
 }
 
+export interface AvailablePricingArticlesFilter {
+  q?: string;
+  categorie_client_id: string | null;
+  secteur_zone_id: string | null;
+}
+
 export interface ListPricingFilter {
   article_id?: string;
   secteur_zone_id?: string;
@@ -107,6 +113,10 @@ export interface OpenPricingPeriodRepoResult {
 
 export interface PricingRepository {
   findManyByTenant(tenantId: string, filter: ListPricingFilter): Promise<PricingRecord[]>;
+  findAvailableArticles(
+    tenantId: string,
+    filter: AvailablePricingArticlesFilter
+  ): Promise<PricingArticleSummaryRecord[]>;
   findByIdWithPeriods(tenantId: string, id: string): Promise<PricingDetailRecord | null>;
   findByAxesInTenant(
     tenantId: string,
@@ -332,6 +342,58 @@ export class PrismaPricingRepository implements PricingRepository {
       const { periods: _periods, ...summary } = mapped;
       return summary;
     });
+  }
+
+  async findAvailableArticles(
+    tenantId: string,
+    filter: AvailablePricingArticlesFilter
+  ): Promise<PricingArticleSummaryRecord[]> {
+    const rows = await this.prisma.articleService.findMany({
+      where: {
+        tenant_id: tenantId,
+        statut: "ACTIF",
+        ...(filter.q
+          ? {
+              OR: [
+                { code: { contains: filter.q, mode: "insensitive" } },
+                { designation_fr: { contains: filter.q, mode: "insensitive" } },
+                { designation_ar: { contains: filter.q, mode: "insensitive" } }
+              ]
+            }
+          : {}),
+        pricings: {
+          none: {
+            tenant_id: tenantId,
+            categorie_client_id: filter.categorie_client_id,
+            secteur_zone_id: filter.secteur_zone_id
+          }
+        }
+      },
+      select: {
+        id: true,
+        code: true,
+        designation_fr: true,
+        designation_ar: true,
+        type_entite_indexation_id: true,
+        famille_id: true,
+        statut: true,
+        famille: {
+          select: { tva_defaut_id: true }
+        }
+      },
+      orderBy: [{ code: "asc" }]
+    });
+
+    return rows.map((row) => ({
+      id: row.id,
+      code: row.code,
+      designation_fr: row.designation_fr,
+      designation_ar: row.designation_ar,
+      type_entite_indexation_id: row.type_entite_indexation_id,
+      famille_id: row.famille_id,
+      tva_defaut_id: row.famille.tva_defaut_id,
+      statut: row.statut
+    }));
   }
 
   async findByIdWithPeriods(tenantId: string, id: string): Promise<PricingDetailRecord | null> {

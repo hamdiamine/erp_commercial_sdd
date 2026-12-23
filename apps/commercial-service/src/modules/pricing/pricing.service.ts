@@ -8,6 +8,7 @@ import type {
   PricingRepository
 } from "./pricing.repository.js";
 import type {
+  AvailablePricingArticlesQuery,
   CreatePricingBody,
   ListPricingQuery,
   OpenPricingPeriodBody,
@@ -76,6 +77,16 @@ export interface PricingDto {
 
 export interface PricingDetailDto extends PricingDto {
   periods: PricingPeriodDto[];
+}
+
+export interface AvailablePricingArticleDto {
+  id: string;
+  code: string;
+  designation_fr: string;
+  designation_ar: string | null;
+  type_entite_indexation_id: string | null;
+  famille_id: string;
+  tva_defaut_id: string;
 }
 
 /**
@@ -177,6 +188,27 @@ export class PricingService {
     });
 
     return rows.map(toPricingDto);
+  }
+
+  async listAvailableArticles(
+    ctx: PricingActorContext,
+    query: AvailablePricingArticlesQuery = {}
+  ): Promise<AvailablePricingArticleDto[]> {
+    const rows = await this.repository.findAvailableArticles(ctx.tenantId, {
+      ...(query.q ? { q: query.q } : {}),
+      categorie_client_id: query.categorieClientId ?? null,
+      secteur_zone_id: query.entiteIndexationId ?? null
+    });
+
+    return rows.map((row) => ({
+      id: row.id,
+      code: row.code,
+      designation_fr: row.designation_fr,
+      designation_ar: row.designation_ar,
+      type_entite_indexation_id: row.type_entite_indexation_id,
+      famille_id: row.famille_id,
+      tva_defaut_id: row.tva_defaut_id
+    }));
   }
 
   async getById(ctx: PricingActorContext, id: string): Promise<PricingDetailDto> {

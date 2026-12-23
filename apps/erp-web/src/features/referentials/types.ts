@@ -534,6 +534,16 @@ export interface PricingPeriod {
   version_lock: number;
 }
 
+export interface AvailablePricingArticle {
+  id: string;
+  code: string;
+  designation_fr: string;
+  designation_ar: string | null;
+  type_entite_indexation_id: string | null;
+  famille_id: string;
+  tva_defaut_id: string;
+}
+
 export interface PricingItem {
   id: string;
   tenant_id: string;

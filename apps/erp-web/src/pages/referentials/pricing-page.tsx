@@ -4,7 +4,7 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { useTranslation } from "react-i18next";
 import { toast } from "sonner";
-import { AlertCircle, History, Plus, Power, Tags } from "lucide-react";
+import { AlertCircle, History, Plus, Power, Search, Tags } from "lucide-react";
 import {
   Badge,
   Button,
@@ -33,6 +33,7 @@ import { Can } from "../../features/auth/can.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomerCategoriesQuery } from "../../features/referentials/customer-categories-hooks.js";
 import {
+  useAvailablePricingArticlesQuery,
   useCreatePricingMutation,
   usePricingFamiliesQuery,
   usePricingListQuery,
@@ -79,6 +80,8 @@ export function PricingPage() {
   const [selectedPricingId, setSelectedPricingId] = React.useState<string | null>(null);
   const [periodsOpen, setPeriodsOpen] = React.useState(false);
   const [apiError, setApiError] = React.useState<string | null>(null);
+  const [articleSearch, setArticleSearch] = React.useState("");
+  const [collisionNotice, setCollisionNotice] = React.useState<string | null>(null);
 
   // Reference datasets
   const articlesQuery = useCatalogItemsListQuery("ACTIF");
@@ -149,25 +152,105 @@ export function PricingPage() {
   });
 
   const watchedModalArticleId = form.watch("article_id");
-  const modalArticle = React.useMemo(
-    () => articles.find((a) => a.id === watchedModalArticleId) ?? null,
-    [articles, watchedModalArticleId]
+  const watchedModalCategoryId = form.watch("categorie_client_id");
+  const watchedModalSectorId = form.watch("secteur_zone_id");
+
+  const availableArticlesQuery = useAvailablePricingArticlesQuery({
+    categorieClientId: watchedModalCategoryId || undefined,
+    entiteIndexationId: watchedModalSectorId || undefined,
+    q: articleSearch.trim() || undefined,
+    enabled: createOpen
+  });
+
+  const availableArticles = React.useMemo(
+    () => availableArticlesQuery.data ?? [],
+    [availableArticlesQuery.data]
   );
+
+  const modalArticle = React.useMemo(() => {
+    if (!watchedModalArticleId) return null;
+    const fromAvailable = availableArticles.find((a) => a.id === watchedModalArticleId);
+    if (fromAvailable) return fromAvailable;
+    const fromAll = articles.find((a) => a.id === watchedModalArticleId);
+    if (!fromAll) return null;
+    return {
+      id: fromAll.id,
+      code: fromAll.code,
+      designation_fr: fromAll.designation_fr,
+      designation_ar: fromAll.designation_ar,
+      type_entite_indexation_id: fromAll.type_entite_indexation_id,
+      famille_id: fromAll.famille_id,
+      tva_defaut_id: familyDefaultVatMap.get(fromAll.famille_id) ?? ""
+    };
+  }, [availableArticles, articles, familyDefaultVatMap, watchedModalArticleId]);
 
   const modalSectors = React.useMemo(() => {
     if (!modalArticle || !modalArticle.type_entite_indexation_id) return [];
     return sectors.filter((s) => s.type_entite_id === modalArticle.type_entite_indexation_id);
   }, [modalArticle, sectors]);
 
-  // Pre-fill VAT with the article family's default VAT & reset entity when article changes
+  // Pre-fill VAT with the article family's default VAT & keep entity coherent when article changes
   React.useEffect(() => {
     if (!modalArticle) return;
-    const defaultVatId = familyDefaultVatMap.get(modalArticle.famille_id);
+    const defaultVatId = modalArticle.tva_defaut_id || familyDefaultVatMap.get(modalArticle.famille_id);
     if (defaultVatId && activeVatRates.some((v) => v.id === defaultVatId)) {
       form.setValue("tva_id", defaultVatId, { shouldValidate: true });
     }
-    form.setValue("secteur_zone_id", "");
-  }, [modalArticle, familyDefaultVatMap, activeVatRates, form]);
+    const currentSectorId = form.getValues("secteur_zone_id");
+    if (currentSectorId) {
+      const stillValid =
+        Boolean(modalArticle.type_entite_indexation_id) &&
+        sectors.some(
+          (s) => s.id === currentSectorId && s.type_entite_id === modalArticle.type_entite_indexation_id
+        );
+      if (!stillValid) {
+        form.setValue("secteur_zone_id", "");
+      }
+    }
+  }, [modalArticle, familyDefaultVatMap, activeVatRates, sectors, form]);
+
+  // Reset article selection with an inline notice if changing category/entity creates a pricing collision
+  React.useEffect(() => {
+    if (!createOpen || !watchedModalArticleId) return;
+    if (!availableArticlesQuery.isSuccess || availableArticlesQuery.isFetching) return;
+
+    const isStillAvailable = availableArticles.some((a) => a.id === watchedModalArticleId);
+    if (isStillAvailable) return;
+
+    const trimmedSearch = articleSearch.trim().toLowerCase();
+    const matchesSearch =
+      !trimmedSearch ||
+      !modalArticle ||
+      [modalArticle.code, modalArticle.designation_fr, modalArticle.designation_ar ?? ""].some(
+        (field) => field.toLowerCase().includes(trimmedSearch)
+      );
+
+    if (!matchesSearch) return;
+
+    const label = modalArticle
+      ? `${modalArticle.code} — ${
+          isAr && modalArticle.designation_ar
+            ? modalArticle.designation_ar
+            : modalArticle.designation_fr
+        }`
+      : watchedModalArticleId;
+
+    form.setValue("article_id", "", { shouldValidate: true });
+    setCollisionNotice(
+      t("referentials:pricing.createDialog.articleCollisionReset", { article: label })
+    );
+  }, [
+    createOpen,
+    watchedModalArticleId,
+    availableArticlesQuery.isSuccess,
+    availableArticlesQuery.isFetching,
+    availableArticles,
+    articleSearch,
+    modalArticle,
+    isAr,
+    form,
+    t
+  ]);
 
   const resolveApiError = React.useCallback(
     (err: unknown): string => {
@@ -183,14 +266,12 @@ export function PricingPage() {
 
   const openCreateModal = () => {
     setApiError(null);
-    const initialArticle = selectedFilterArticle ?? articles[0] ?? null;
-    const initialVat =
-      (initialArticle ? familyDefaultVatMap.get(initialArticle.famille_id) : undefined) ??
-      activeVatRates[0]?.id ??
-      "";
+    setArticleSearch("");
+    setCollisionNotice(null);
+    const initialVat = activeVatRates[0]?.id ?? "";
 
     form.reset({
-      article_id: initialArticle?.id ?? "",
+      article_id: "",
       secteur_zone_id: "",
       categorie_client_id: "",
       tva_id: initialVat,
@@ -510,24 +591,88 @@ export function PricingPage() {
               </div>
             )}
 
-            {/* Article */}
+            {collisionNotice && (
+              <div
+                role="alert"
+                className="flex items-start gap-2 rounded-md border border-destructive/40 bg-muted p-3 text-sm text-foreground"
+              >
+                <AlertCircle className="mt-0.5 h-4 w-4 shrink-0 text-destructive" />
+                <span>{collisionNotice}</span>
+              </div>
+            )}
+
+            {/* Customer category (optional — placed first so selecting a category immediately refreshes eligible articles) */}
+            <div className="space-y-1.5">
+              <Label htmlFor="create-pricing-category">
+                {t("referentials:pricing.createDialog.customerCategoryLabel")}
+              </Label>
+              <select
+                id="create-pricing-category"
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                {...form.register("categorie_client_id", {
+                  onChange: () => setCollisionNotice(null)
+                })}
+              >
+                <option value="">
+                  {t("referentials:pricing.createDialog.customerCategoryPlaceholder")}
+                </option>
+                {customerCategories.map((cat) => (
+                  <option key={cat.id} value={cat.id}>
+                    {cat.code} — {isAr && cat.libelle_ar ? cat.libelle_ar : cat.libelle_fr}
+                  </option>
+                ))}
+              </select>
+            </div>
+
+            {/* Article (contextually filtered by GET /api/referentials/pricing/available-articles) */}
             <div className="space-y-1.5">
               <Label htmlFor="create-pricing-article" required>
                 {t("referentials:pricing.createDialog.articleLabel")}
               </Label>
+              <div className="relative">
+                <Search className="pointer-events-none absolute start-3 top-1/2 h-4 w-4 -translate-y-1/2 text-muted-foreground" />
+                <Input
+                  id="create-pricing-article-search"
+                  type="search"
+                  value={articleSearch}
+                  onChange={(e) => setArticleSearch(e.target.value)}
+                  placeholder={t("referentials:pricing.createDialog.articleSearchPlaceholder")}
+                  className="ps-9"
+                />
+              </div>
               <select
                 id="create-pricing-article"
                 aria-required="true"
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                {...form.register("article_id")}
+                disabled={availableArticlesQuery.isLoading || availableArticles.length === 0}
+                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+                {...form.register("article_id", {
+                  onChange: () => setCollisionNotice(null)
+                })}
               >
-                <option value="">{t("referentials:pricing.createDialog.articlePlaceholder")}</option>
-                {articles.map((art) => (
+                <option value="">
+                  {availableArticlesQuery.isLoading
+                    ? t("referentials:pricing.createDialog.articleLoading")
+                    : availableArticles.length === 0
+                      ? articleSearch.trim()
+                        ? t("referentials:pricing.createDialog.articleEmptySearch")
+                        : t("referentials:pricing.createDialog.articleEmptyAllPriced")
+                      : t("referentials:pricing.createDialog.articlePlaceholder")}
+                </option>
+                {availableArticles.map((art) => (
                   <option key={art.id} value={art.id}>
                     {art.code} — {isAr && art.designation_ar ? art.designation_ar : art.designation_fr}
                   </option>
                 ))}
               </select>
+              {!availableArticlesQuery.isLoading &&
+                availableArticlesQuery.isSuccess &&
+                availableArticles.length === 0 && (
+                  <p className="text-xs text-muted-foreground">
+                    {articleSearch.trim()
+                      ? t("referentials:pricing.createDialog.articleEmptySearch")
+                      : t("referentials:pricing.createDialog.articleEmptyAllPriced")}
+                  </p>
+                )}
             </div>
 
             {/* Entity (dynamically filtered by article.type_entite_indexation_id) */}
@@ -539,7 +684,9 @@ export function PricingPage() {
                 id="create-pricing-entity"
                 disabled={!modalArticle || !modalArticle.type_entite_indexation_id}
                 className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background disabled:cursor-not-allowed disabled:opacity-50 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                {...form.register("secteur_zone_id")}
+                {...form.register("secteur_zone_id", {
+                  onChange: () => setCollisionNotice(null)
+                })}
               >
                 <option value="">
                   {modalArticle && !modalArticle.type_entite_indexation_id
@@ -557,27 +704,6 @@ export function PricingPage() {
                   ? t("referentials:pricing.createDialog.entityGlobalHint")
                   : t("referentials:pricing.createDialog.entityFilteredHint")}
               </p>
-            </div>
-
-            {/* Customer category (optional) */}
-            <div className="space-y-1.5">
-              <Label htmlFor="create-pricing-category">
-                {t("referentials:pricing.createDialog.customerCategoryLabel")}
-              </Label>
-              <select
-                id="create-pricing-category"
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                {...form.register("categorie_client_id")}
-              >
-                <option value="">
-                  {t("referentials:pricing.createDialog.customerCategoryPlaceholder")}
-                </option>
-                {customerCategories.map((cat) => (
-                  <option key={cat.id} value={cat.id}>
-                    {cat.code} — {isAr && cat.libelle_ar ? cat.libelle_ar : cat.libelle_fr}
-                  </option>
-                ))}
-              </select>
             </div>
 
             {/* VAT (pre-filled from article family's default VAT) */}

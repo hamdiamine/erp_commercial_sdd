@@ -522,6 +522,12 @@ const ROUTE_RULES: readonly RouteRule[] = [
   },
   {
     method: "GET",
+    pattern: /^\/api\/referentials\/pricing\/available-articles$/,
+    access: { kind: "permissions", anyOf: ["referentials:read", "price_lists:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
     pattern: new RegExp(`^/api/referentials/pricing/${UUID_SEG}$`),
     access: { kind: "permissions", anyOf: ["referentials:read", "price_lists:manage"] },
     target: "commercial"

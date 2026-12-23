@@ -1,6 +1,7 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { extractTenantContext } from "../../middlewares/tenantContext.js";
 import type {
+  AvailablePricingArticlesQuery,
   CreatePricingBody,
   ListPricingQuery,
   OpenPricingPeriodBody,
@@ -16,6 +17,16 @@ export class PricingController {
     const ctx = extractTenantContext(request);
     const query = request.query as ListPricingQuery;
     const data = await this.service.list(ctx, query);
+    return reply.status(200).send({ data });
+  };
+
+  listAvailableArticles = async (
+    request: FastifyRequest,
+    reply: FastifyReply
+  ): Promise<FastifyReply> => {
+    const ctx = extractTenantContext(request);
+    const query = request.query as AvailablePricingArticlesQuery;
+    const data = await this.service.listAvailableArticles(ctx, query);
     return reply.status(200).send({ data });
   };
 

@@ -3,6 +3,7 @@ import { requireTenantContext } from "../../middlewares/tenantContext.js";
 import { validateRequest } from "../../middlewares/validateRequest.js";
 import type { PricingController } from "./pricing.controller.js";
 import {
+  availablePricingArticlesQuerySchema,
   createPricingBodySchema,
   listPricingQuerySchema,
   openPricingPeriodBodySchema,
@@ -23,6 +24,17 @@ export function registerPricingRoutes(
       ]
     },
     controller.list
+  );
+
+  app.get(
+    "/api/referentials/pricing/available-articles",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({ query: availablePricingArticlesQuerySchema })
+      ]
+    },
+    controller.listAvailableArticles
   );
 
   app.get(

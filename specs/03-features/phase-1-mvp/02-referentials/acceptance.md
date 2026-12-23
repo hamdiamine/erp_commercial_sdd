@@ -265,6 +265,41 @@ Feature: Paramétrage Métier & Référentiels Multi-Tenant (commercial-service 
     And aucune route de modification ou suppression rétroactive n'est autorisée sur la période clôturée "P1" (rejet "ERR-TAR-PERIOD-CLOSED" ou HTTP 404/405)
     And sur l'écran "/referentials/pricing" de "apps/erp-web", le sélecteur d'entité ne propose que les secteurs de type "DIRECTION_REGIONALE", la période ouverte "P2" et l'historique clos "P1" sont affichés en 'dir="ltr"' + "tabular-nums", et le formulaire "Ouvrir une nouvelle période tarifaire" indique explicitement la date de clôture automatique (J-1) de la période en cours
 
+  Scenario: Filtrage contextuel des articles éligibles à la création d'une tarification (portée globale, catégorie client, entité, articles inactifs et isolation tenant_id)
+    Given dans "Tenant A", les articles suivants existent :
+      | code        | designation_fr       | statut   |
+      | ART-GLOB    | Article Global       | ACTIF    |
+      | ART-CAT     | Article Catégorie    | ACTIF    |
+      | ART-LIBRE   | Article Sans Tarif   | ACTIF    |
+      | ART-INACTIF | Article Désactivé    | INACTIF  |
+      | ART-OBS     | Article Obsolète     | OBSOLETE |
+    And une catégorie client "GROSSISTE" (id "{id_cat_grossiste}") et une catégorie "DETAIL" (id "{id_cat_detail}") existent dans "Tenant A"
+    And une tarification globale (secteur_zone_id = null, categorie_client_id = null) existe déjà pour "ART-GLOB" dans "Tenant A"
+    And une tarification spécifique (secteur_zone_id = null, categorie_client_id = "{id_cat_grossiste}") existe déjà pour "ART-CAT" dans "Tenant A" (sans tarif global)
+    And dans "Tenant B", un article actif "ART-B-1" et une tarification globale pour "ART-B-1" existent
+    When "admin-a@alpha.tn" appelle GET "/api/referentials/pricing/available-articles" (portée globale par défaut : categorieClientId et entiteIndexationId absents)
+    Then la réponse a le statut HTTP 200
+    And la liste exclut "ART-GLOB" (déjà tarifé en global)
+    And la liste conserve "ART-CAT" (n'a qu'un tarif spécifique à "GROSSISTE", pas de tarif global) et "ART-LIBRE"
+    And la liste exclut "ART-INACTIF" et "ART-OBS" (statut différent de "ACTIF")
+    And la liste ne contient aucun article de "Tenant B" ("ART-B-1" absent)
+    When "admin-a@alpha.tn" appelle GET "/api/referentials/pricing/available-articles?categorieClientId={id_cat_grossiste}"
+    Then la réponse a le statut HTTP 200
+    And "ART-GLOB" réapparaît comme éligible pour la combinaison (entite = null, categorie = "GROSSISTE") bien qu'il possède déjà un tarif global
+    And "ART-LIBRE" est présent
+    And "ART-CAT" est exclu car il possède déjà un tarif pour (entite = null, categorie = "GROSSISTE")
+    And "ART-INACTIF" et "ART-OBS" restent exclus
+    When "admin-a@alpha.tn" appelle GET "/api/referentials/pricing/available-articles?categorieClientId={id_cat_grossiste}&q=GLOB"
+    Then la réponse a le statut HTTP 200 et retourne uniquement "ART-GLOB"
+    When "admin-b@beta.tn" appelle GET "/api/referentials/pricing/available-articles"
+    Then la réponse a le statut HTTP 200, exclut "ART-B-1" (déjà tarifé en global dans "Tenant B") et ne retourne aucun article de "Tenant A"
+    And sur le formulaire "Nouvelle Tarification" de l'écran "/referentials/pricing" dans "apps/erp-web" :
+      | comportement | attendu |
+      | Ouverture initiale (portée globale) | Appelle GET "/api/referentials/pricing/available-articles" et masque "ART-GLOB" ainsi que les articles inactifs |
+      | Changement de Catégorie Client vers "GROSSISTE" | Rafraîchit dynamiquement la liste ; "ART-GLOB" redevient sélectionnable et "ART-CAT" est exclu |
+      | Article déjà sélectionné devenu inéligible après changement d'axe | Affiche un avertissement inline clair (ou réinitialise la sélection avec message explicite) avant soumission |
+      | Aucun article actif éligible pour la combinaison choisie | Affiche l'état vide explicite FR/AR ("Tous les articles actifs disposent déjà d'une tarification pour cette combinaison") |
+
   # --------------------------------------------------------------------------
   # 7. Catégories Clients & Clients — MF Tunisien, Suspension TVA & Statut Workflow
   # --------------------------------------------------------------------------

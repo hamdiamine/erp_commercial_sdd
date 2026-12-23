@@ -3,6 +3,7 @@ import { apiRequest } from "../../lib/api-client.js";
 import type {
   ActiveStatus,
   ArticleFamily,
+  AvailablePricingArticle,
   CreatePricingInput,
   OpenPricingPeriodInput,
   PricingDetail,
@@ -47,6 +48,61 @@ function buildPricingQueryString(filters: PricingFilterParams): string {
     qs.set("statut", filters.statut);
   }
   return qs.toString();
+}
+
+export interface AvailablePricingArticlesParams {
+  q?: string | undefined;
+  categorieClientId?: string | undefined;
+  entiteIndexationId?: string | undefined;
+  enabled?: boolean | undefined;
+}
+
+function buildAvailableArticlesQueryString(
+  params: Omit<AvailablePricingArticlesParams, "enabled">
+): string {
+  const qs = new URLSearchParams();
+  const trimmedQ = params.q?.trim();
+  if (trimmedQ) {
+    qs.set("q", trimmedQ);
+  }
+  if (params.categorieClientId) {
+    qs.set("categorieClientId", params.categorieClientId);
+  }
+  if (params.entiteIndexationId) {
+    qs.set("entiteIndexationId", params.entiteIndexationId);
+  }
+  return qs.toString();
+}
+
+export function useAvailablePricingArticlesQuery(params: AvailablePricingArticlesParams = {}) {
+  const { q, categorieClientId, entiteIndexationId, enabled = true } = params;
+  const normalizedQ = q?.trim() || undefined;
+  const normalizedCat = categorieClientId || undefined;
+  const normalizedEntite = entiteIndexationId || undefined;
+
+  return useQuery({
+    queryKey: [
+      ...PRICING_QUERY_KEY,
+      "available-articles",
+      {
+        categorieClientId: normalizedCat ?? null,
+        entiteIndexationId: normalizedEntite ?? null,
+        q: normalizedQ ?? ""
+      }
+    ],
+    enabled,
+    queryFn: async () => {
+      const suffix = buildAvailableArticlesQueryString({
+        q: normalizedQ,
+        categorieClientId: normalizedCat,
+        entiteIndexationId: normalizedEntite
+      });
+      const res = await apiRequest<{ data: AvailablePricingArticle[] }>(
+        `/api/referentials/pricing/available-articles${suffix ? `?${suffix}` : ""}`
+      );
+      return res.data;
+    }
+  });
 }
 
 export function usePricingListQuery(filters: PricingFilterParams = {}) {

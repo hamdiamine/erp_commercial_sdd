@@ -37,6 +37,11 @@ describe("api-gateway route policy — Lot 6 (Price Lists & Penalty Formulas)", 
       target: "commercial",
       access: { kind: "permissions", anyOf: ["referentials:read", "price_lists:manage"] }
     });
+    expect(resolveRoute("GET", "/api/referentials/pricing/available-articles")).toEqual({
+      target: "commercial",
+      access: { kind: "permissions", anyOf: ["referentials:read", "price_lists:manage"] }
+    });
+    expect(resolveRoute("POST", "/api/referentials/pricing/available-articles")).toBeNull();
   });
 
   it("routes penalty-formulas endpoints to commercial-service with proper RBAC", () => {

@@ -1818,6 +1818,58 @@ paths:
         '409':
           $ref: '#/components/responses/Conflict'
 
+  /api/referentials/pricing/available-articles:
+    get:
+      tags: [Referentials - Pricing]
+      summary: Lister les articles actifs éligibles à une nouvelle tarification pour une combinaison d'axes donnée
+      description: >
+        Retourne uniquement les articles de statut ACTIF du tenant courant pour lesquels il n'existe aucune ligne
+        dans ref_tarification correspondant à la combinaison exacte (tenant_id, article_id, secteur_zone_id, categorie_client_id),
+        en comparant NULL avec NULL (miroir exact de la contrainte PostgreSQL NULLS NOT DISTINCT).
+      x-required-permission:
+        - referentials:read
+        - price_lists:manage
+      parameters:
+        - name: q
+          in: query
+          required: false
+          description: Recherche texte insensible à la casse sur le code ou la désignation (FR/AR) de l'article
+          schema:
+            type: string
+        - name: categorieClientId
+          in: query
+          required: false
+          description: UUID de la catégorie client (mappé sur ref_tarification.categorie_client_id ; absent = NULL)
+          schema:
+            type: string
+            format: uuid
+        - name: entiteIndexationId
+          in: query
+          required: false
+          description: UUID de l'entité d'indexation / secteur (mappé sur ref_tarification.secteur_zone_id ; absent = NULL)
+          schema:
+            type: string
+            format: uuid
+      responses:
+        '200':
+          description: Liste des articles actifs éligibles pour la combinaison demandée
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/PricingAvailableArticle'
+        '400':
+          $ref: '#/components/responses/BadRequest'
+        '401':
+          $ref: '#/components/responses/Unauthorized'
+        '403':
+          $ref: '#/components/responses/Forbidden'
+
   /api/referentials/pricing/{id}:
     get:
       tags: [Referentials - Pricing]
@@ -6042,6 +6094,36 @@ components:
           type: array
           items:
             $ref: '#/components/schemas/ResolvedCharacteristicLine'
+
+    PricingAvailableArticle:
+      type: object
+      required: [id, code, designation_fr, famille_id, sous_famille_id, statut]
+      properties:
+        id:
+          type: string
+          format: uuid
+        code:
+          type: string
+        designation_fr:
+          type: string
+        designation_ar:
+          type: [string, 'null']
+        famille_id:
+          type: string
+          format: uuid
+        sous_famille_id:
+          type: string
+          format: uuid
+        type_entite_indexation_id:
+          type: [string, 'null']
+          format: uuid
+        type_entite_indexation:
+          oneOf:
+            - $ref: '#/components/schemas/VocabularySummary'
+            - type: 'null'
+        statut:
+          type: string
+          enum: [ACTIF]
 
     PricingPeriod:
       type: object

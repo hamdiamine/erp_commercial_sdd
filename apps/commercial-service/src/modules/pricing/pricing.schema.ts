@@ -36,6 +36,22 @@ export const pricingIdParamsSchema = z.object({
   id: z.string().uuid()
 });
 
+const optionalTrimmedStringSchema = z.preprocess(
+  (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+  z.string().trim().min(1).optional()
+);
+
+const optionalUuidQuerySchema = z.preprocess(
+  (value) => (typeof value === "string" && value.trim() === "" ? undefined : value),
+  z.string().uuid().optional()
+);
+
+export const availablePricingArticlesQuerySchema = z.object({
+  q: optionalTrimmedStringSchema,
+  categorieClientId: optionalUuidQuerySchema,
+  entiteIndexationId: optionalUuidQuerySchema
+});
+
 export const listPricingQuerySchema = z.object({
   articleId: z.string().uuid().optional(),
   article_id: z.string().uuid().optional(),
@@ -73,6 +89,7 @@ export const updatePricingStatusBodySchema = z
   .strict();
 
 export type PricingIdParams = z.infer<typeof pricingIdParamsSchema>;
+export type AvailablePricingArticlesQuery = z.infer<typeof availablePricingArticlesQuerySchema>;
 export type ListPricingQuery = z.infer<typeof listPricingQuerySchema>;
 export type CreatePricingBody = z.infer<typeof createPricingBodySchema>;
 export type OpenPricingPeriodBody = z.infer<typeof openPricingPeriodBodySchema>;

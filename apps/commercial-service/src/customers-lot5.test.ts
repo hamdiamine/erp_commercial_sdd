@@ -529,6 +529,10 @@ class MinimalPricingRepoForWiring implements PricingRepository {
 
   constructor(private readonly categoriesRepo: InMemoryCustomerCategoriesRepository) {}
 
+  async findAvailableArticles(): Promise<PricingArticleSummaryRecord[]> {
+    return [this.article];
+  }
+
   async findManyByTenant(tenantId: string, filter: ListPricingFilter): Promise<PricingRecord[]> {
     return Array.from(this.pricings.values())
       .filter((p) => {

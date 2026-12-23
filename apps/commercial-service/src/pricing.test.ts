@@ -1,11 +1,12 @@
 import crypto from "node:crypto";
-import { afterEach, beforeEach, describe, expect, it } from "vitest";
+import { afterEach, beforeEach, describe, expect, it, vi } from "vitest";
 import type { FastifyInstance } from "fastify";
 import { buildApp } from "./app.js";
 import { AppError } from "./lib/errors.js";
 import { InMemoryCommercialEventPublisher } from "./lib/kafka.js";
 import type { ActiveStatus } from "./generated/prisma/index.js";
 import type {
+  AvailablePricingArticlesFilter,
   CreatePricingWithInitialPeriodInput,
   ListPricingFilter,
   OpenPricingPeriodRepoInput,
@@ -19,6 +20,8 @@ import type {
   PricingSectorSummaryRecord,
   PricingVatSummaryRecord
 } from "./modules/pricing/pricing.repository.js";
+import { PrismaPricingRepository } from "./modules/pricing/pricing.repository.js";
+import type { PrismaClient } from "./generated/prisma/index.js";
 import { subtractOneCalendarDay } from "./modules/pricing/pricing.service.js";
 
 const TENANT_A = "11111111-1111-4111-8111-111111111111";
@@ -38,6 +41,12 @@ const TVA_19_B = "50000000-0000-4000-8000-000000000003";
 const ART_INDEXED_A = "60000000-0000-4000-8000-000000000001";
 const ART_GLOBAL_A = "60000000-0000-4000-8000-000000000002";
 const ART_B = "60000000-0000-4000-8000-000000000003";
+const ART_FREE_A = "60000000-0000-4000-8000-000000000004";
+const ART_INACTIVE_A = "60000000-0000-4000-8000-000000000005";
+const ART_OBSOLETE_A = "60000000-0000-4000-8000-000000000006";
+
+const CAT_GROSSISTE_A = "80000000-0000-4000-8000-000000000001";
+const CAT_DETAIL_A = "80000000-0000-4000-8000-000000000002";
 
 const SEC_DR_TUN_A = "70000000-0000-4000-8000-000000000001";
 const SEC_GOV_TUN_A = "70000000-0000-4000-8000-000000000002";
@@ -138,6 +147,66 @@ class InMemoryPricingRepository implements PricingRepository {
         statut: "ACTIF"
       }
     });
+    this.articles.set(ART_FREE_A, {
+      tenantId: TENANT_A,
+      rec: {
+        id: ART_FREE_A,
+        code: "ART-LIBRE",
+        designation_fr: "Article Sans Tarif",
+        designation_ar: "صنف بدون تسعيرة",
+        type_entite_indexation_id: null,
+        famille_id: FAM_A,
+        tva_defaut_id: TVA_19_A,
+        statut: "ACTIF"
+      }
+    });
+    this.articles.set(ART_INACTIVE_A, {
+      tenantId: TENANT_A,
+      rec: {
+        id: ART_INACTIVE_A,
+        code: "ART-INACTIF",
+        designation_fr: "Article Désactivé",
+        designation_ar: null,
+        type_entite_indexation_id: null,
+        famille_id: FAM_A,
+        tva_defaut_id: TVA_19_A,
+        statut: "INACTIF"
+      }
+    });
+    this.articles.set(ART_OBSOLETE_A, {
+      tenantId: TENANT_A,
+      rec: {
+        id: ART_OBSOLETE_A,
+        code: "ART-OBS",
+        designation_fr: "Article Obsolète",
+        designation_ar: null,
+        type_entite_indexation_id: null,
+        famille_id: FAM_A,
+        tva_defaut_id: TVA_19_A,
+        statut: "OBSOLETE"
+      }
+    });
+
+    this.customerCategories.set(CAT_GROSSISTE_A, {
+      tenantId: TENANT_A,
+      rec: {
+        id: CAT_GROSSISTE_A,
+        code: "GROSSISTE",
+        libelle_fr: "Grossistes",
+        libelle_ar: "تجار الجملة",
+        statut: "ACTIF"
+      }
+    });
+    this.customerCategories.set(CAT_DETAIL_A, {
+      tenantId: TENANT_A,
+      rec: {
+        id: CAT_DETAIL_A,
+        code: "DETAIL",
+        libelle_fr: "Détaillants",
+        libelle_ar: "تجار التفصيل",
+        statut: "ACTIF"
+      }
+    });
 
     this.sectors.set(SEC_DR_TUN_A, {
       tenantId: TENANT_A,
@@ -215,6 +284,40 @@ class InMemoryPricingRepository implements PricingRepository {
       }
     }
     return result;
+  }
+
+  async findAvailableArticles(
+    tenantId: string,
+    filter: AvailablePricingArticlesFilter
+  ): Promise<PricingArticleSummaryRecord[]> {
+    const qLower = filter.q?.toLowerCase();
+    const pricedArticleIds = new Set<string>();
+    for (const header of this.pricings.values()) {
+      if (
+        header.tenant_id === tenantId &&
+        header.categorie_client_id === filter.categorie_client_id &&
+        header.secteur_zone_id === filter.secteur_zone_id
+      ) {
+        pricedArticleIds.add(header.article_id);
+      }
+    }
+
+    const result: PricingArticleSummaryRecord[] = [];
+    for (const entry of this.articles.values()) {
+      if (entry.tenantId !== tenantId) continue;
+      if (entry.rec.statut !== "ACTIF") continue;
+      if (pricedArticleIds.has(entry.rec.id)) continue;
+      if (qLower) {
+        const matches =
+          entry.rec.code.toLowerCase().includes(qLower) ||
+          entry.rec.designation_fr.toLowerCase().includes(qLower) ||
+          (entry.rec.designation_ar?.toLowerCase().includes(qLower) ?? false);
+        if (!matches) continue;
+      }
+      result.push(entry.rec);
+    }
+
+    return result.sort((a, b) => a.code.localeCompare(b.code));
   }
 
   async findByIdWithPeriods(tenantId: string, id: string): Promise<PricingDetailRecord | null> {
@@ -701,5 +804,224 @@ describe("Pricing module (Lot 3B — ref_tarification & ref_tarification_periode
       }
     });
     expect(crossSectorRes.statusCode).toBe(404);
+  });
+
+  it("filters available articles contextually by global scope, customer category, entity, status, search q, and tenant_id", async () => {
+    // 1. Create a global pricing (categorie = null, entite = null) for ART_GLOBAL_A (LIC-001)
+    const createGlobalRes = await app.inject({
+      method: "POST",
+      url: "/api/referentials/pricing",
+      headers: tenantHeaders(TENANT_A, USER_A),
+      payload: {
+        article_id: ART_GLOBAL_A,
+        tva_id: TVA_19_A,
+        prix_unitaire_ht: "200.000",
+        date_debut: "2026-01-01"
+      }
+    });
+    expect(createGlobalRes.statusCode).toBe(201);
+
+    // 2. Create a category-specific pricing (categorie = GROSSISTE, entite = null) for ART_INDEXED_A (SRV-001)
+    const createCatRes = await app.inject({
+      method: "POST",
+      url: "/api/referentials/pricing",
+      headers: tenantHeaders(TENANT_A, USER_A),
+      payload: {
+        article_id: ART_INDEXED_A,
+        categorie_client_id: CAT_GROSSISTE_A,
+        tva_id: TVA_19_A,
+        prix_unitaire_ht: "180.000",
+        date_debut: "2026-01-01"
+      }
+    });
+    expect(createCatRes.statusCode).toBe(201);
+
+    // 3. Create an entity-specific pricing (categorie = null, entite = SEC_DR_TUN_A) for ART_INDEXED_A
+    const createEntityRes = await app.inject({
+      method: "POST",
+      url: "/api/referentials/pricing",
+      headers: tenantHeaders(TENANT_A, USER_A),
+      payload: {
+        article_id: ART_INDEXED_A,
+        secteur_zone_id: SEC_DR_TUN_A,
+        tva_id: TVA_19_A,
+        prix_unitaire_ht: "190.000",
+        date_debut: "2026-01-01"
+      }
+    });
+    expect(createEntityRes.statusCode).toBe(201);
+
+    // 4. Create a global pricing in Tenant B for ART_B
+    const createTenantBRes = await app.inject({
+      method: "POST",
+      url: "/api/referentials/pricing",
+      headers: tenantHeaders(TENANT_B, USER_B),
+      payload: {
+        article_id: ART_B,
+        tva_id: TVA_19_B,
+        prix_unitaire_ht: "300.000",
+        date_debut: "2026-01-01"
+      }
+    });
+    expect(createTenantBRes.statusCode).toBe(201);
+
+    // A. Default global scope (null, null):
+    // - excludes ART_GLOBAL_A (already globally priced)
+    // - includes ART_INDEXED_A (only has GROSSISTE and SEC_DR_TUN_A pricings, no global) & ART_FREE_A
+    // - excludes ART_INACTIVE_A, ART_OBSOLETE_A, and ART_B (Tenant B)
+    const globalRes = await app.inject({
+      method: "GET",
+      url: "/api/referentials/pricing/available-articles",
+      headers: tenantHeaders(TENANT_A, USER_A)
+    });
+    expect(globalRes.statusCode).toBe(200);
+    const globalCodes = (globalRes.json().data as Array<{ code: string }>).map((a) => a.code);
+    expect(globalCodes).toEqual(["ART-LIBRE", "SRV-001"]);
+
+    // B. Filter by categorieClientId = CAT_GROSSISTE_A:
+    // - ART_GLOBAL_A (LIC-001) REAPPEARS (only has global pricing, not GROSSISTE)
+    // - ART_FREE_A (ART-LIBRE) is present
+    // - ART_INDEXED_A (SRV-001) is EXCLUDED (already priced for GROSSISTE)
+    // - INACTIF & OBSOLETE remain excluded
+    const catARes = await app.inject({
+      method: "GET",
+      url: `/api/referentials/pricing/available-articles?categorieClientId=${CAT_GROSSISTE_A}`,
+      headers: tenantHeaders(TENANT_A, USER_A)
+    });
+    expect(catARes.statusCode).toBe(200);
+    const catACodes = (catARes.json().data as Array<{ code: string }>).map((a) => a.code);
+    expect(catACodes).toEqual(["ART-LIBRE", "LIC-001"]);
+
+    // C. Filter by categorieClientId = CAT_DETAIL_A:
+    // - ART_INDEXED_A (SRV-001) REAPPEARS (no pricing for DETAIL)
+    const catBRes = await app.inject({
+      method: "GET",
+      url: `/api/referentials/pricing/available-articles?categorieClientId=${CAT_DETAIL_A}`,
+      headers: tenantHeaders(TENANT_A, USER_A)
+    });
+    expect(catBRes.statusCode).toBe(200);
+    const catBCodes = (catBRes.json().data as Array<{ code: string }>).map((a) => a.code);
+    expect(catBCodes).toEqual(["ART-LIBRE", "LIC-001", "SRV-001"]);
+
+    // D. Filter by entiteIndexationId = SEC_DR_TUN_A:
+    // - ART_INDEXED_A (SRV-001) is EXCLUDED for (null, SEC_DR_TUN_A)
+    const entityRes = await app.inject({
+      method: "GET",
+      url: `/api/referentials/pricing/available-articles?entiteIndexationId=${SEC_DR_TUN_A}`,
+      headers: tenantHeaders(TENANT_A, USER_A)
+    });
+    expect(entityRes.statusCode).toBe(200);
+    const entityCodes = (entityRes.json().data as Array<{ code: string }>).map((a) => a.code);
+    expect(entityCodes).toEqual(["ART-LIBRE", "LIC-001"]);
+
+    // E. Case-insensitive search q on code / designation_fr / designation_ar
+    const searchCodeRes = await app.inject({
+      method: "GET",
+      url: `/api/referentials/pricing/available-articles?categorieClientId=${CAT_GROSSISTE_A}&q=lic`,
+      headers: tenantHeaders(TENANT_A, USER_A)
+    });
+    expect(searchCodeRes.statusCode).toBe(200);
+    expect((searchCodeRes.json().data as Array<{ code: string }>).map((a) => a.code)).toEqual([
+      "LIC-001"
+    ]);
+
+    const searchArRes = await app.inject({
+      method: "GET",
+      url: `/api/referentials/pricing/available-articles?q=${encodeURIComponent("بدون")}`,
+      headers: tenantHeaders(TENANT_A, USER_A)
+    });
+    expect(searchArRes.statusCode).toBe(200);
+    expect((searchArRes.json().data as Array<{ code: string }>).map((a) => a.code)).toEqual([
+      "ART-LIBRE"
+    ]);
+
+    // F. Strict tenant_id isolation: Tenant B excludes ART_B (globally priced) and never sees Tenant A articles
+    const tenantBGlobalRes = await app.inject({
+      method: "GET",
+      url: "/api/referentials/pricing/available-articles",
+      headers: tenantHeaders(TENANT_B, USER_B)
+    });
+    expect(tenantBGlobalRes.statusCode).toBe(200);
+    expect(tenantBGlobalRes.json().data).toEqual([]);
+
+    // G. Invalid UUID query parameter returns 400 Bad Request
+    const invalidUuidRes = await app.inject({
+      method: "GET",
+      url: "/api/referentials/pricing/available-articles?categorieClientId=not-a-uuid",
+      headers: tenantHeaders(TENANT_A, USER_A)
+    });
+    expect(invalidUuidRes.statusCode).toBe(400);
+  });
+
+  it("builds the exact tenant-isolated Prisma query in PrismaPricingRepository.findAvailableArticles", async () => {
+    const findMany = vi.fn().mockResolvedValue([
+      {
+        id: ART_GLOBAL_A,
+        code: "LIC-001",
+        designation_fr: "Licence Globale",
+        designation_ar: null,
+        type_entite_indexation_id: null,
+        famille_id: FAM_A,
+        statut: "ACTIF",
+        famille: { tva_defaut_id: TVA_19_A }
+      }
+    ]);
+
+    const mockPrisma = {
+      articleService: { findMany }
+    } as unknown as PrismaClient;
+
+    const prismaRepo = new PrismaPricingRepository(mockPrisma);
+    const items = await prismaRepo.findAvailableArticles(TENANT_A, {
+      q: "LIC",
+      categorie_client_id: CAT_GROSSISTE_A,
+      secteur_zone_id: null
+    });
+
+    expect(findMany).toHaveBeenCalledTimes(1);
+    expect(findMany).toHaveBeenCalledWith({
+      where: {
+        tenant_id: TENANT_A,
+        statut: "ACTIF",
+        OR: [
+          { code: { contains: "LIC", mode: "insensitive" } },
+          { designation_fr: { contains: "LIC", mode: "insensitive" } },
+          { designation_ar: { contains: "LIC", mode: "insensitive" } }
+        ],
+        pricings: {
+          none: {
+            tenant_id: TENANT_A,
+            categorie_client_id: CAT_GROSSISTE_A,
+            secteur_zone_id: null
+          }
+        }
+      },
+      select: {
+        id: true,
+        code: true,
+        designation_fr: true,
+        designation_ar: true,
+        type_entite_indexation_id: true,
+        famille_id: true,
+        statut: true,
+        famille: {
+          select: { tva_defaut_id: true }
+        }
+      },
+      orderBy: [{ code: "asc" }]
+    });
+
+    expect(items).toEqual([
+      {
+        id: ART_GLOBAL_A,
+        code: "LIC-001",
+        designation_fr: "Licence Globale",
+        designation_ar: null,
+        type_entite_indexation_id: null,
+        famille_id: FAM_A,
+        tva_defaut_id: TVA_19_A,
+        statut: "ACTIF"
+      }
+    ]);
   });
 });
