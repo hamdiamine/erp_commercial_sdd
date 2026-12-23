@@ -610,6 +610,11 @@
       "reasonCommentPlaceholder": "Précisions sur le retour ou le geste commercial...",
       "refundStampDuty": "Rembourser le timbre fiscal",
       "refundStampDutyTooltip": "En fiscalité tunisienne, le timbre fiscal est remboursé par défaut sur un Avoir Total et conservé sur un Avoir Partiel.",
+      "reopenDeliveryNotes": "Réouvrir les BL / Commandes pour refacturation",
+      "reopenDeliveryNotesDescription": "Activer pour une correction ou un regroupement de factures (les BL redeviennent facturables). Laisser désactivé pour un retour marchandise ou une remise commerciale.",
+      "reopenDeliveryNotesFinancialDisabled": "Non disponible pour un avoir financier pur sans lien quantité.",
+      "reopenedDeliveryNotesTitle": "Bons de livraison réouverts pour refacturation",
+      "reopenedDeliveryNotesHint": "Ces bons de livraison sont de nouveau éligibles à la facturation consolidée :",
       "notes": "Notes / Observations",
       "notesPlaceholder": "Notes internes ou observations complémentaires..."
     },

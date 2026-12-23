@@ -345,6 +345,60 @@
   - **When** un second règlement réel de `250.000` solde le reliquat (`montant_regle_tnd = "400.000"`, `reliquat_tnd = "0.000"`)
   - **Then** `F4.statut` reste `VALIDEE` et `F4.statut_reglement` passe à **`REGLEE_TOTALEMENT`** (invariant vérifié : `500.000 - 100.000 - 400.000 = 0.000`).
 
+### AC-AV-04 — Regroupement & Refacturation Complète (`2 Commandes → 3 BL → 2 Factures → 2 Avoirs FULL avec reouvrir_bl = true → 1 Facture Consolidée`) & Cohérence Exacte de l'Encours
+- **Given** un client actif `CL-01` avec `encours_consomme_tnd = "0.000"`, `STAMP_DUTY_MILLIMES = 1000` (`1.000 TND`), TVA `19 %` (hors FODEC)
+- **And** deux commandes ouvertes de `CL-01` :
+  - `CMD-1` : ligne `CL1` (`ART-01`, `qte_commandee = "10.000"`, `PU HT = 100.000`, soit `1190.000 TND TTC`)
+  - `CMD-2` : ligne `CL2` (`ART-02`, `qte_commandee = "5.000"`, `PU HT = 200.000`, soit `1190.000 TND TTC`)
+  *(encours client après création des 2 commandes = `"2380.000"`)*
+- **And** trois BL validés livrant 100 % des deux commandes :
+  - `BL-1` (`qte_livree = "4.000"` sur `CL1`), `BL-2` (`qte_livree = "6.000"` sur `CL1`), `BL-3` (`qte_livree = "5.000"` sur `CL2`)
+- **And** deux factures validées initialement :
+  - `FAC-1` facturant `BL-1` + `BL-2` (`1190.000 + 1.000 timbre = 1191.000 TND`) → `BL-1` et `BL-2` passent `FACTURE`, `CL1.qte_facturee = "10.000"`
+  - `FAC-2` facturant `BL-3` (`1190.000 + 1.000 timbre = 1191.000 TND`) → `BL-3` passe `FACTURE`, `CL2.qte_facturee = "5.000"`
+  *(encours client après validation de `FAC-1` et `FAC-2` = `"2382.000"`, zéro double comptage)*
+- **When** l'utilisateur crée et valide deux avoirs totaux (`type_avoir = FULL`, `refund_stamp_duty = true`, **`reouvrir_bl_pour_refacturation = true`**) :
+  - `AV-1` imputant `FAC-1` (`1191.000 TND`)
+  - `AV-2` imputant `FAC-2` (`1191.000 TND`)
+- **Then** dans la même transaction ACID que chaque validation d'avoir :
+  - `FAC-1` et `FAC-2` passent au statut `ANNULEE_PAR_AVOIR` (`reliquat_tnd = "0.000"`)
+  - `BL-1`, `BL-2` et `BL-3` voient toutes leurs lignes ramenées à `qte_facturee = "0.000"` et repassent atomiquement au statut **`VALIDE`** (« À facturer »)
+  - `CL1.qte_facturee` et `CL2.qte_facturee` sur `CMD-1` et `CMD-2` reviennent atomiquement à **`"0.000"`**
+  - `ref_client.encours_consomme_tnd` est recalculé exactement à **`"2380.000"`** (engagement réel des marchandises livrées en attente de refacturation — ni tombé à `0.000`, ni doublé)
+  - Chaque événement Kafka `commercial.credit_note.validated` porte `reouvrirBlPourRefacturation = true` et la liste exacte `reopenedDeliveryNoteIds` (`[BL-1.id, BL-2.id]` pour `AV-1`, `[BL-3.id]` pour `AV-2`)
+- **When** l'utilisateur crée une **unique facture consolidée** `FAC-CONSO` via `POST /api/sales/invoices/from-delivery-notes` avec `deliveryNoteIds = [BL-1.id, BL-2.id, BL-3.id]` puis la valide
+- **Then** `FAC-CONSO` reprend les 3 BL pour un total de `2380.000 + 1.000 (un seul timbre) = 2381.000 TND`
+- **And** `BL-1`, `BL-2` et `BL-3` repassent à **`FACTURE`**, `CL1.qte_facturee = "10.000"`, `CL2.qte_facturee = "5.000"`
+- **And** `ref_client.encours_consomme_tnd` vaut exactement **`"2381.000"`** (zéro double comptage, zéro dérive).
+
+### AC-AV-05 — Avoir Partiel Quantitatif (`PARTIAL`) avec `reouvrir_bl_pour_refacturation = true` Réouvrant un BL en `FACTURE_PARTIELLEMENT`
+- **Given** une commande `CMD-P` (`CL1`, `qte_commandee = "10.000"`), un BL validé `BL-P` (`BLL1`, `qte_livree = "10.000"`) et une facture validée `FAC-P` facturant les `"10.000"` unités (`BL-P.statut = FACTURE`, `BLL1.qte_facturee = "10.000"`, `CL1.qte_facturee = "10.000"`)
+- **When** on crée et valide un avoir **`PARTIAL`** quantitatif (`nature_avoir = QUANTITE`, **`reouvrir_bl_pour_refacturation = true`**) portant sur `"4.000"` unités liées explicitement via `facture_ligne_id = FL1.id`
+- **Then** dans la même transaction ACID :
+  - `BLL1.qte_facturee` est décrémentée de `"4.000"` pour passer à **`"6.000"`** (plancher `0.000`)
+  - `CL1.qte_facturee` est décrémentée de `"4.000"` pour passer à **`"6.000"`** (plancher `0.000`)
+  - `BL-P.statut` repasse automatiquement de `FACTURE` à **`FACTURE_PARTIELLEMENT`** (`0 < 6.000 < 10.000`)
+  - `commercial.credit_note.validated` inclut `reouvrirBlPourRefacturation = true` et `reopenedDeliveryNoteIds = [BL-P.id]`
+  - Un appel ultérieur à `POST /api/sales/invoices/from-delivery-notes` sur `[BL-P.id]` propose exactement le reliquat de **`"4.000"`** unités à refacturer, et la validation de cette nouvelle facture ramène `BL-P.statut` à `FACTURE` sans aucun écart d'encours.
+
+### AC-AV-06 — Avoir avec `reouvrir_bl_pour_refacturation = false` (Défaut — Retour Marchandise / Remise) Laissant les BL Clôturés
+- **Given** un BL validé `BL-RET` (`qte_livree = "5.000"`) intégralement facturé par `FAC-RET` (`BL-RET.statut = FACTURE`, `qte_facturee = "5.000"`, `FAC-RET.net_a_payer_ttc = "596.000"`, `encours_consomme_tnd = "596.000"`)
+- **When** on crée et valide un avoir `FULL` (ou `PARTIAL`) sur `FAC-RET` sans cocher l'option (`reouvrir_bl_pour_refacturation = false`, valeur par défaut)
+- **Then** `BL-RET.statut` reste **`FACTURE`**, `com_bon_livraison_ligne.qte_facturee` et `com_commande_ligne.qte_facturee` restent strictement inchangées à **`"5.000"`**
+- **And** `ref_client.encours_consomme_tnd` diminue du montant crédité (`"0.000"` pour un avoir total)
+- **And** `commercial.credit_note.validated` publie `reouvrirBlPourRefacturation = false` et `reopenedDeliveryNoteIds = []`.
+
+### AC-AV-07 — Garde-fous `ERR-AVO-REOPEN-NO-SOURCE` & Immuabilité après Validation
+- **Given** une facture directe validée `FAC-DIR` créée sans aucun BL ni commande (`bl_ligne_id = null`, `commande_ligne_id = null` sur toutes ses lignes)
+- **When** on tente de créer (`POST /api/sales/credit-notes`) ou de modifier (`PATCH`) un avoir imputant `FAC-DIR` avec `reouvrir_bl_pour_refacturation = true`
+- **Then** l'API rejette avec `400 Bad Request` (`ERR-AVO-REOPEN-NO-SOURCE`)
+- **Given** une facture validée `FAC-BL` issue d'un BL
+- **When** on tente de créer ou modifier un avoir **financier pur** (`type_avoir = PARTIAL`, `nature_avoir = FINANCIER`, sans lien quantité/`facture_ligne_id`) sur `FAC-BL` avec `reouvrir_bl_pour_refacturation = true`
+- **Then** l'API rejette avec `400 Bad Request` (`ERR-AVO-REOPEN-NO-SOURCE`)
+- **Given** un avoir validé (`statut !== EN_COURS`)
+- **When** un utilisateur tente de modifier `reouvrir_bl_pour_refacturation` via `PATCH /api/sales/credit-notes/{id}`
+- **Then** l'API rejette avec `409 Conflict`.
+
 ---
 
 ## 8. Isolation Multi-Tenant & RBAC
@@ -422,3 +476,12 @@
   - un **filtre Client** en haut qui se **verrouille automatiquement** sur le client du 1er document coché en mode multi-commandes ou multi-BL ;
   - les lignes éligibles **pré-cochées à 100 % du reliquat**, avec quantités éditables (`dir="ltr" tabular-nums`) **plafonnées en temps réel** au reliquat disponible ;
   - le champ **`N° BC Client`** directement accessible dans la modale pour le tirage `Devis → Commande`.
+
+### AC-UX-08 — Workspace Avoirs Clients : Switch `Réouvrir les BL / Commandes pour refacturation`, Aide Contextuelle & Liens BL Réouverts
+- **Given** un utilisateur dans le workspace **Avoirs Clients** (`/sales/credit-notes/new` ou brouillon `EN_COURS`, testé en **FR LTR**, **AR RTL**, **Light** et **Dark**)
+- **When** il sélectionne une facture directe sans aucun BL ni commande rattaché (ou bascule en avoir financier pur)
+- **Then** le switch **`Réouvrir les BL / Commandes pour refacturation`** est masqué (ou désactivé avec explication i18n, zéro texte en dur)
+- **When** il sélectionne une ou plusieurs factures rattachées à des BL ou Commandes (avoir `FULL` ou `PARTIAL` quantitatif)
+- **Then** le switch **`Réouvrir les BL / Commandes pour refacturation`** s'affiche (décoché par défaut, `<Label>` sans astérisque obligatoire, propriétés logiques Tailwind `ms-*`/`me-*`) accompagné d'une **aide contextuelle courte** distinguant les deux usages (*coché : correction / regroupement → BL « À facturer »* ; *décoché : retour marchandise ou remise → BL clôturés*)
+- **When** l'avoir est validé avec le switch activé
+- **Then** le switch devient lecture seule et un **bandeau / badge discret** (tokens sémantiques Light/Dark) affiche les **liens cliquables** vers chaque BL réouvert (`/sales/delivery-notes/:id`) dont le numéro légal est strictement isolé en `dir="ltr" tabular-nums`.

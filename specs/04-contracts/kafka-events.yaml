@@ -1033,6 +1033,8 @@ components:
                   - type_avoir
                   - total_ttc
                   - refund_stamp_duty
+                  - reouvrirBlPourRefacturation
+                  - reopenedDeliveryNoteIds
                   - allocations
                   - validated_at
                 properties:
@@ -1042,6 +1044,13 @@ components:
                   type_avoir: { type: string, enum: [FULL, PARTIAL] }
                   total_ttc: { $ref: '#/components/schemas/TndAmountString' }
                   refund_stamp_duty: { type: boolean }
+                  reouvrirBlPourRefacturation:
+                    type: boolean
+                    description: Indique si la validation de l'avoir a déclenché la réouverture des BL et lignes de commandes liés pour refacturation.
+                  reopenedDeliveryNoteIds:
+                    type: array
+                    items: { type: string, format: uuid }
+                    description: Liste des identifiants des Bons de Livraison réouverts (tableau vide si reouvrirBlPourRefacturation = false).
                   allocations:
                     type: array
                     minItems: 1

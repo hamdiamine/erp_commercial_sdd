@@ -1,6 +1,8 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "../../lib/api-client.js";
+import { SALES_DELIVERY_NOTES_KEY } from "./delivery-notes-hooks.js";
 import { SALES_INVOICES_KEY } from "./invoices-hooks.js";
+import { SALES_ORDERS_KEY } from "./orders-hooks.js";
 import type {
   CreateCreditNoteFromInvoicePayload,
   CreateSalesCreditNotePayload,
@@ -148,6 +150,8 @@ export function useValidateCreditNoteMutation() {
       void queryClient.invalidateQueries({ queryKey: SALES_CREDIT_NOTES_KEY });
       void queryClient.invalidateQueries({ queryKey: [...SALES_CREDIT_NOTES_KEY, "detail", id] });
       void queryClient.invalidateQueries({ queryKey: SALES_INVOICES_KEY });
+      void queryClient.invalidateQueries({ queryKey: SALES_DELIVERY_NOTES_KEY });
+      void queryClient.invalidateQueries({ queryKey: SALES_ORDERS_KEY });
     }
   });
 }

@@ -435,6 +435,8 @@ export const commercialCreditNoteValidatedEventSchema = baseEventEnvelopeSchema.
     type_avoir: z.enum(["FULL", "PARTIAL"]),
     total_ttc: tndAmountStringSchema,
     refund_stamp_duty: z.boolean(),
+    reouvrirBlPourRefacturation: z.boolean().default(false),
+    reopenedDeliveryNoteIds: z.array(z.string().uuid()).default([]),
     allocations: z
       .array(
         z.object({

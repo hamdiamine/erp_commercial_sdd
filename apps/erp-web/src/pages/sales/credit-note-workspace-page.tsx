@@ -9,6 +9,7 @@ import {
   Info,
   Loader2,
   Plus,
+  RotateCcw,
   Save,
   Send,
   Trash2
@@ -20,6 +21,7 @@ import {
   type FiscalLineInput
 } from "@repo/fiscal-tn";
 import {
+  Badge,
   Button,
   Card,
   CardContent,
@@ -29,6 +31,7 @@ import {
   Label,
   RequiredMark,
   Skeleton,
+  Switch,
   cn
 } from "@repo/ui";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
@@ -59,8 +62,10 @@ import {
   useInvoicesListQuery
 } from "../../features/sales/invoices-hooks.js";
 import type {
+  CreditNoteLinkedDeliveryNoteDto,
   CreditNoteNature,
   CreditNoteType,
+  DeliveryNoteStatus,
   LineDiscountType,
   SalesInvoiceDto
 } from "../../features/sales/types.js";
@@ -94,6 +99,8 @@ interface EditableAllocation {
   reliquat_avant: string;
   montant_impute_tnd: string;
   timbre_fiscal_applique: boolean;
+  has_reopenable_source: boolean;
+  delivery_notes: CreditNoteLinkedDeliveryNoteDto[];
 }
 
 function makeLocalId(): string {
@@ -166,6 +173,7 @@ export function CreditNoteWorkspacePage() {
   const [motifId, setMotifId] = React.useState("");
   const [commentaireMotif, setCommentaireMotif] = React.useState("");
   const [rembourserTimbre, setRembourserTimbre] = React.useState(initialType === "FULL");
+  const [reouvrirBl, setReouvrirBl] = React.useState(false);
   const [notes, setNotes] = React.useState("");
   const [allocations, setAllocations] = React.useState<EditableAllocation[]>([]);
   const [lines, setLines] = React.useState<EditableCreditNoteLine[]>([]);
@@ -224,6 +232,11 @@ export function CreditNoteWorkspacePage() {
     setMotifId(creditNote.motif_id);
     setCommentaireMotif(creditNote.commentaire_motif ?? "");
     setRembourserTimbre(creditNote.rembourser_timbre);
+    setReouvrirBl(
+      Boolean(
+        creditNote.reouvrir_bl_pour_refacturation ?? creditNote.reouvrirBlPourRefacturation ?? false
+      )
+    );
     setNotes(creditNote.notes ?? "");
     setAllocations(
       creditNote.factures.map((f) => ({
@@ -233,7 +246,9 @@ export function CreditNoteWorkspacePage() {
         net_a_payer_ttc: f.net_a_payer_ttc ?? "0.000",
         reliquat_avant: f.reliquat_tnd ?? "0.000",
         montant_impute_tnd: f.montant_impute_tnd,
-        timbre_fiscal_applique: creditNote.rembourser_timbre
+        timbre_fiscal_applique: creditNote.rembourser_timbre,
+        has_reopenable_source: Boolean(f.has_reopenable_source),
+        delivery_notes: f.delivery_notes ?? []
       }))
     );
     setLines(
@@ -263,10 +278,25 @@ export function CreditNoteWorkspacePage() {
   // Hydrate from prefillInvoiceId (?invoiceId=...&type=FULL|PARTIAL)
   const applyInvoicePrefill = React.useCallback(
     (inv: SalesInvoiceDto, mode: CreditNoteType) => {
+      const invHasSource = Boolean(
+        inv.commande_id ||
+          (inv.delivery_notes && inv.delivery_notes.length > 0) ||
+          inv.lignes.some((l) => Boolean(l.commande_ligne_id || l.bl_ligne_id))
+      );
+      const invDeliveryNotes: CreditNoteLinkedDeliveryNoteDto[] = (inv.delivery_notes ?? []).map(
+        (dn) => ({
+          id: dn.bon_livraison_id,
+          numero_bl: dn.numero_bl,
+          date_livraison: dn.date_livraison,
+          statut: "FACTURE" as DeliveryNoteStatus,
+          type_document: dn.type_document
+        })
+      );
       setClientId(inv.client_id);
       setTypeAvoir(mode);
       setNatureAvoir("QUANTITATIF");
       setRembourserTimbre(mode === "FULL" ? inv.timbre_fiscal_applique : false);
+      setReouvrirBl(false);
       setAllocations([
         {
           facture_id: inv.id,
@@ -275,7 +305,9 @@ export function CreditNoteWorkspacePage() {
           net_a_payer_ttc: inv.net_a_payer_ttc,
           reliquat_avant: inv.reliquat_tnd,
           montant_impute_tnd: inv.net_a_payer_ttc,
-          timbre_fiscal_applique: inv.timbre_fiscal_applique
+          timbre_fiscal_applique: inv.timbre_fiscal_applique,
+          has_reopenable_source: invHasSource,
+          delivery_notes: invDeliveryNotes
         }
       ]);
       setLines(
@@ -463,10 +495,50 @@ export function CreditNoteWorkspacePage() {
     );
   }, [clientInvoicesQuery.data, allocations]);
 
+  const hasReopenableSource = React.useMemo(
+    () => allocations.some((a) => a.has_reopenable_source),
+    [allocations]
+  );
+  const isFinancialPartial = typeAvoir === "PARTIAL" && natureAvoir === "FINANCIER";
+  const canReopenBl = hasReopenableSource && !isFinancialPartial;
+
+  React.useEffect(() => {
+    if (!isReadOnly && !canReopenBl && reouvrirBl) {
+      setReouvrirBl(false);
+    }
+  }, [isReadOnly, canReopenBl, reouvrirBl]);
+
+  const reopenedDeliveryNotes = React.useMemo(() => {
+    const map = new Map<string, CreditNoteLinkedDeliveryNoteDto>();
+    for (const alloc of allocations) {
+      for (const dn of alloc.delivery_notes) {
+        if (!map.has(dn.id)) {
+          map.set(dn.id, dn);
+        }
+      }
+    }
+    return Array.from(map.values());
+  }, [allocations]);
+
   const handleAddInvoiceAllocation = () => {
     if (!selectedInvoiceToAdd) return;
     const inv = availableInvoices.find((i) => i.id === selectedInvoiceToAdd);
     if (!inv) return;
+
+    const invHasSource = Boolean(
+      inv.commande_id ||
+        (inv.delivery_notes && inv.delivery_notes.length > 0) ||
+        inv.lignes.some((l) => Boolean(l.commande_ligne_id || l.bl_ligne_id))
+    );
+    const invDeliveryNotes: CreditNoteLinkedDeliveryNoteDto[] = (inv.delivery_notes ?? []).map(
+      (dn) => ({
+        id: dn.bon_livraison_id,
+        numero_bl: dn.numero_bl,
+        date_livraison: dn.date_livraison,
+        statut: "FACTURE" as DeliveryNoteStatus,
+        type_document: dn.type_document
+      })
+    );
 
     const newAlloc: EditableAllocation = {
       facture_id: inv.id,
@@ -476,7 +548,9 @@ export function CreditNoteWorkspacePage() {
       reliquat_avant: inv.reliquat_tnd,
       montant_impute_tnd:
         allocations.length === 0 ? inv.reliquat_tnd : "0.000",
-      timbre_fiscal_applique: inv.timbre_fiscal_applique
+      timbre_fiscal_applique: inv.timbre_fiscal_applique,
+      has_reopenable_source: invHasSource,
+      delivery_notes: invDeliveryNotes
     };
 
     if (typeAvoir === "FULL") {
@@ -610,6 +684,7 @@ export function CreditNoteWorkspacePage() {
           motif_id: motifId,
           commentaire_motif: commentaireMotif || null,
           rembourser_timbre: rembourserTimbre,
+          reouvrir_bl_pour_refacturation: canReopenBl ? reouvrirBl : false,
           notes: notes || null,
           allocations: allocPayloads,
           lignes: linePayloads
@@ -626,6 +701,7 @@ export function CreditNoteWorkspacePage() {
             motif_id: motifId,
             commentaire_motif: commentaireMotif || null,
             rembourser_timbre: rembourserTimbre,
+            reouvrir_bl_pour_refacturation: canReopenBl ? reouvrirBl : false,
             notes: notes || null,
             allocations: allocPayloads,
             lignes: linePayloads,
@@ -922,9 +998,66 @@ export function CreditNoteWorkspacePage() {
                 className="h-4 w-4 rounded border-input accent-primary"
               />
             </div>
+
+            {(hasReopenableSource || (isReadOnly && reouvrirBl)) && (
+              <div className="space-y-1.5 rounded-md border border-border bg-muted/30 px-3 py-2.5 text-start">
+                <div className="flex items-center justify-between gap-3">
+                  <label
+                    htmlFor="cn-reopen-bl"
+                    className={cn(
+                      "text-sm font-medium text-foreground",
+                      !(isReadOnly || !canReopenBl) && "cursor-pointer"
+                    )}
+                  >
+                    {t("sales:creditNotes.fields.reopenDeliveryNotes")}
+                  </label>
+                  <Switch
+                    id="cn-reopen-bl"
+                    checked={reouvrirBl}
+                    disabled={isReadOnly || !canReopenBl}
+                    onCheckedChange={setReouvrirBl}
+                  />
+                </div>
+                <p className="text-xs text-muted-foreground">
+                  {isFinancialPartial
+                    ? t("sales:creditNotes.fields.reopenDeliveryNotesFinancialDisabled")
+                    : t("sales:creditNotes.fields.reopenDeliveryNotesDescription")}
+                </p>
+              </div>
+            )}
           </div>
         </CardContent>
       </Card>
+
+      {currentStatus === "VALIDEE" && reouvrirBl && reopenedDeliveryNotes.length > 0 && (
+        <div className="flex flex-wrap items-start gap-3 rounded-lg border border-emerald-500/30 bg-emerald-500/5 px-4 py-3 text-start">
+          <RotateCcw className="mt-0.5 h-4 w-4 shrink-0 text-emerald-600 dark:text-emerald-400" />
+          <div className="space-y-1.5 text-xs">
+            <p className="font-semibold text-foreground">
+              {t("sales:creditNotes.fields.reopenedDeliveryNotesTitle")}
+            </p>
+            <p className="text-muted-foreground">
+              {t("sales:creditNotes.fields.reopenedDeliveryNotesHint")}
+            </p>
+            <div className="flex flex-wrap items-center gap-2 pt-0.5">
+              {reopenedDeliveryNotes.map((dn) => (
+                <Link
+                  key={dn.id}
+                  to={`/sales/delivery-notes/${dn.id}`}
+                  className="inline-flex items-center gap-1.5 rounded-md border border-border bg-card px-2.5 py-1 text-xs font-medium text-primary transition-colors hover:bg-muted"
+                >
+                  <span dir="ltr" className="font-mono tabular-nums">
+                    {dn.numero_bl}
+                  </span>
+                  <Badge variant="outline" className="text-[10px]">
+                    {t(`sales:deliveryNotes.status.${dn.statut}`)}
+                  </Badge>
+                </Link>
+              ))}
+            </div>
+          </div>
+        </div>
+      )}
 
       {/* Multi-Invoice Allocations Block */}
       <Card>

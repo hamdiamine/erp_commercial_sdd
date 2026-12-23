@@ -3,6 +3,8 @@ import type {
   CreditNoteNature,
   CreditNoteStatus,
   CreditNoteType,
+  DeliveryNoteStatus,
+  DeliveryNoteType,
   InvoiceStatus,
   LineDiscountType,
   PaymentSettlementStatus,
@@ -47,6 +49,8 @@ export interface CreditNoteArticleRecord {
 export interface InvoiceLineForCreditNoteRecord {
   id: string;
   facture_id: string;
+  bl_ligne_id: string | null;
+  commande_ligne_id: string | null;
   ordre: number;
   article_id: string;
   code_article_snapshot: string;
@@ -117,6 +121,14 @@ export interface CreditNoteLineRecord {
   montant_ttc: string;
 }
 
+export interface CreditNoteLinkedDeliveryNoteRecord {
+  id: string;
+  numero_bl: string;
+  date_livraison: Date;
+  statut: DeliveryNoteStatus;
+  type_document: DeliveryNoteType;
+}
+
 export interface CreditNoteInvoiceLinkRecord {
   id: string;
   tenant_id: string;
@@ -133,6 +145,8 @@ export interface CreditNoteInvoiceLinkRecord {
         reliquat_tnd: string;
         statut_facture: InvoiceStatus;
         statut_reglement: PaymentSettlementStatus;
+        has_reopenable_source?: boolean;
+        delivery_notes?: CreditNoteLinkedDeliveryNoteRecord[];
       }
     | undefined;
 }
@@ -150,6 +164,7 @@ export interface CreditNoteRecord {
   motif_id: string;
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
+  reouvrir_bl_pour_refacturation: boolean;
   accounting_sign: number;
   montant_brut_ht: string;
   total_remise: string;
@@ -261,6 +276,7 @@ export interface CreateCreditNoteData {
   motif_id: string;
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
+  reouvrir_bl_pour_refacturation: boolean;
   accounting_sign: number;
   montant_brut_ht: string;
   total_remise: string;
@@ -297,6 +313,7 @@ export interface UpdateCreditNoteData {
   motif_id: string;
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
+  reouvrir_bl_pour_refacturation: boolean;
   montant_brut_ht: string;
   total_remise: string;
   montant_ht: string;
@@ -362,6 +379,11 @@ export interface ValidateCreditNoteAtomicParams {
   ) => ComputeInvoiceAfterCreditNoteResult;
 }
 
+export interface ValidateCreditNoteAtomicResult {
+  creditNote: CreditNoteRecord;
+  reopenedDeliveryNoteIds: string[];
+}
+
 export interface CreditNotesRepository {
   list(filter: CreditNoteListFilter): Promise<{ items: CreditNoteRecord[]; total: number }>;
   getKpis(tenantId: string, monthStart: Date, monthEnd: Date): Promise<CreditNoteKpisRecord>;
@@ -381,7 +403,7 @@ export interface CreditNotesRepository {
   create(data: CreateCreditNoteData): Promise<CreditNoteRecord>;
   update(data: UpdateCreditNoteData): Promise<CreditNoteRecord | "CONFLICT" | null>;
   submit(tenantId: string, id: string, userId: string): Promise<CreditNoteRecord>;
-  validateAtomic(params: ValidateCreditNoteAtomicParams): Promise<CreditNoteRecord>;
+  validateAtomic(params: ValidateCreditNoteAtomicParams): Promise<ValidateCreditNoteAtomicResult>;
 }
 
 export function formatCreditNoteNumber(format: string, exercice: number, seq: number): string {
@@ -426,7 +448,26 @@ const CREDIT_NOTE_INCLUDE = {
           net_a_payer_ttc: true,
           reliquat_tnd: true,
           statut_facture: true,
-          statut_reglement: true
+          statut_reglement: true,
+          delivery_note_links: {
+            include: {
+              bon_livraison: {
+                select: {
+                  id: true,
+                  numero_bl: true,
+                  date_livraison: true,
+                  statut: true,
+                  type_document: true
+                }
+              }
+            }
+          },
+          lignes: {
+            select: {
+              bl_ligne_id: true,
+              commande_ligne_id: true
+            }
+          }
         }
       }
     }
@@ -451,6 +492,7 @@ function mapCreditNote(row: PrismaCreditNoteFull): CreditNoteRecord {
     motif_id: row.motif_id,
     commentaire_motif: row.commentaire_motif,
     rembourser_timbre: row.rembourser_timbre,
+    reouvrir_bl_pour_refacturation: row.reouvrir_bl_pour_refacturation,
     accounting_sign: row.accounting_sign,
     montant_brut_ht: row.montant_brut_ht.toFixed(3),
     total_remise: row.total_remise.toFixed(3),
@@ -538,7 +580,19 @@ function mapCreditNote(row: PrismaCreditNoteFull): CreditNoteRecord {
             net_a_payer_ttc: f.facture.net_a_payer_ttc.toFixed(3),
             reliquat_tnd: f.facture.reliquat_tnd.toFixed(3),
             statut_facture: f.facture.statut_facture,
-            statut_reglement: f.facture.statut_reglement
+            statut_reglement: f.facture.statut_reglement,
+            has_reopenable_source:
+              f.facture.delivery_note_links.length > 0 ||
+              f.facture.lignes.some(
+                (il) => il.bl_ligne_id !== null || il.commande_ligne_id !== null
+              ),
+            delivery_notes: f.facture.delivery_note_links.map((link) => ({
+              id: link.bon_livraison.id,
+              numero_bl: link.bon_livraison.numero_bl,
+              date_livraison: link.bon_livraison.date_livraison,
+              statut: link.bon_livraison.statut,
+              type_document: link.bon_livraison.type_document
+            }))
           }
         : undefined
     }))
@@ -827,6 +881,8 @@ export class PrismaCreditNotesRepository implements CreditNotesRepository {
         lignes: inv.lignes.map((l) => ({
           id: l.id,
           facture_id: l.facture_id,
+          bl_ligne_id: l.bl_ligne_id,
+          commande_ligne_id: l.commande_ligne_id,
           ordre: l.ordre,
           article_id: l.article_id,
           code_article_snapshot: l.code_article_snapshot,
@@ -899,6 +955,7 @@ export class PrismaCreditNotesRepository implements CreditNotesRepository {
         motif_id: data.motif_id,
         commentaire_motif: data.commentaire_motif,
         rembourser_timbre: data.rembourser_timbre,
+        reouvrir_bl_pour_refacturation: data.reouvrir_bl_pour_refacturation,
         accounting_sign: data.accounting_sign,
         montant_brut_ht: data.montant_brut_ht,
         total_remise: data.total_remise,
@@ -998,6 +1055,7 @@ export class PrismaCreditNotesRepository implements CreditNotesRepository {
           motif_id: data.motif_id,
           commentaire_motif: data.commentaire_motif,
           rembourser_timbre: data.rembourser_timbre,
+          reouvrir_bl_pour_refacturation: data.reouvrir_bl_pour_refacturation,
           montant_brut_ht: data.montant_brut_ht,
           total_remise: data.total_remise,
           montant_ht: data.montant_ht,
@@ -1079,7 +1137,9 @@ export class PrismaCreditNotesRepository implements CreditNotesRepository {
     return mapCreditNote(updated);
   }
 
-  async validateAtomic(params: ValidateCreditNoteAtomicParams): Promise<CreditNoteRecord> {
+  async validateAtomic(
+    params: ValidateCreditNoteAtomicParams
+  ): Promise<ValidateCreditNoteAtomicResult> {
     return this.db.$transaction(async (tx) => {
       const existing = await tx.salesCreditNote.findFirstOrThrow({
         where: { id: params.creditNoteId, tenant_id: params.tenantId },
@@ -1200,18 +1260,250 @@ export class PrismaCreditNotesRepository implements CreditNotesRepository {
         );
       }
 
-      // 3. Decrement customer encours_consomme_tnd under FOR UPDATE lock
-      const lockedCustomers = await tx.$queryRaw<Array<{ encours_consomme_tnd: Prisma.Decimal }>>`
-        SELECT "encours_consomme_tnd"
+      // 3. Reopen BL & order lines atomically if reouvrir_bl_pour_refacturation === true
+      const reopenedDeliveryNoteIds: string[] = [];
+      if (existing.reouvrir_bl_pour_refacturation) {
+        const blLineDecrements = new Map<string, bigint>();
+        const orderLineDecrements = new Map<string, bigint>();
+
+        if (existing.type_avoir === "FULL") {
+          const invoiceIds = sortedLinks.map((l) => l.facture_id);
+          const invoiceLines = await tx.salesInvoiceLine.findMany({
+            where: {
+              tenant_id: params.tenantId,
+              facture_id: { in: invoiceIds }
+            },
+            select: {
+              bl_ligne_id: true,
+              commande_ligne_id: true,
+              quantite: true
+            }
+          });
+
+          for (const fl of invoiceLines) {
+            const qtyMilli = tndStringToMillimesBigInt(fl.quantite.toFixed(3));
+            if (qtyMilli <= 0n) continue;
+            if (fl.bl_ligne_id) {
+              blLineDecrements.set(
+                fl.bl_ligne_id,
+                (blLineDecrements.get(fl.bl_ligne_id) ?? 0n) + qtyMilli
+              );
+            }
+            if (fl.commande_ligne_id) {
+              orderLineDecrements.set(
+                fl.commande_ligne_id,
+                (orderLineDecrements.get(fl.commande_ligne_id) ?? 0n) + qtyMilli
+              );
+            }
+          }
+        } else {
+          const referencedInvoiceLineIds = Array.from(
+            new Set(
+              params.lignes
+                .map((l) => l.facture_ligne_id)
+                .filter((id): id is string => typeof id === "string" && id.length > 0)
+            )
+          );
+
+          if (referencedInvoiceLineIds.length > 0) {
+            const invoiceLines = await tx.salesInvoiceLine.findMany({
+              where: {
+                tenant_id: params.tenantId,
+                id: { in: referencedInvoiceLineIds }
+              },
+              select: {
+                id: true,
+                bl_ligne_id: true,
+                commande_ligne_id: true
+              }
+            });
+            const invLineById = new Map(invoiceLines.map((fl) => [fl.id, fl]));
+
+            for (const al of params.lignes) {
+              if (!al.facture_ligne_id) continue;
+              const fl = invLineById.get(al.facture_ligne_id);
+              if (!fl) continue;
+              const qtyMilli = tndStringToMillimesBigInt(al.quantite);
+              if (qtyMilli <= 0n) continue;
+              if (fl.bl_ligne_id) {
+                blLineDecrements.set(
+                  fl.bl_ligne_id,
+                  (blLineDecrements.get(fl.bl_ligne_id) ?? 0n) + qtyMilli
+                );
+              }
+              if (fl.commande_ligne_id) {
+                orderLineDecrements.set(
+                  fl.commande_ligne_id,
+                  (orderLineDecrements.get(fl.commande_ligne_id) ?? 0n) + qtyMilli
+                );
+              }
+            }
+          }
+        }
+
+        // Lock & decrement delivery note lines in deterministic order
+        const affectedBlIds = new Set<string>();
+        const sortedBlLineIds = Array.from(blLineDecrements.keys()).sort();
+        for (const blLineId of sortedBlLineIds) {
+          const decMilli = blLineDecrements.get(blLineId) ?? 0n;
+          if (decMilli <= 0n) continue;
+          const lockedBlLines = await tx.$queryRaw<
+            Array<{ id: string; bon_livraison_id: string; qte_facturee: Prisma.Decimal }>
+          >`
+            SELECT "id", "bon_livraison_id", "qte_facturee"
+            FROM "com_bon_livraison_ligne"
+            WHERE "id" = ${blLineId}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+            FOR UPDATE
+          `;
+          const blLine = lockedBlLines[0];
+          if (!blLine) continue;
+          const currentFac = tndStringToMillimesBigInt(blLine.qte_facturee.toFixed(3));
+          const nextFac = currentFac > decMilli ? currentFac - decMilli : 0n;
+          await tx.deliveryNoteLine.update({
+            where: { id: blLine.id },
+            data: { qte_facturee: millimesBigIntToTndString(nextFac) }
+          });
+          affectedBlIds.add(blLine.bon_livraison_id);
+        }
+
+        // Lock & decrement order lines in deterministic order
+        const sortedOrderLineIds = Array.from(orderLineDecrements.keys()).sort();
+        for (const orderLineId of sortedOrderLineIds) {
+          const decMilli = orderLineDecrements.get(orderLineId) ?? 0n;
+          if (decMilli <= 0n) continue;
+          const lockedOrderLines = await tx.$queryRaw<
+            Array<{ id: string; qte_facturee: Prisma.Decimal }>
+          >`
+            SELECT "id", "qte_facturee"
+            FROM "com_commande_ligne"
+            WHERE "id" = ${orderLineId}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+            FOR UPDATE
+          `;
+          const orderLine = lockedOrderLines[0];
+          if (!orderLine) continue;
+          const currentFac = tndStringToMillimesBigInt(orderLine.qte_facturee.toFixed(3));
+          const nextFac = currentFac > decMilli ? currentFac - decMilli : 0n;
+          await tx.salesOrderLine.update({
+            where: { id: orderLine.id },
+            data: { qte_facturee: millimesBigIntToTndString(nextFac) }
+          });
+        }
+
+        // Recalculate status for each affected delivery note
+        const sortedBlIds = Array.from(affectedBlIds).sort();
+        for (const blId of sortedBlIds) {
+          await tx.$queryRaw`
+            SELECT "id"
+            FROM "com_bon_livraison"
+            WHERE "id" = ${blId}::uuid AND "tenant_id" = ${params.tenantId}::uuid
+            FOR UPDATE
+          `;
+          const blLines = await tx.deliveryNoteLine.findMany({
+            where: { tenant_id: params.tenantId, bon_livraison_id: blId },
+            select: { qte_livree: true, qte_facturee: true }
+          });
+          const allZero = blLines.every(
+            (l) => tndStringToMillimesBigInt(l.qte_facturee.toFixed(3)) === 0n
+          );
+          const allInvoiced =
+            blLines.length > 0 &&
+            blLines.every(
+              (l) =>
+                tndStringToMillimesBigInt(l.qte_facturee.toFixed(3)) >=
+                tndStringToMillimesBigInt(l.qte_livree.toFixed(3))
+            );
+          const nextBlStatus: DeliveryNoteStatus = allZero
+            ? "VALIDE"
+            : allInvoiced
+              ? "FACTURE"
+              : "FACTURE_PARTIELLEMENT";
+
+          await tx.deliveryNote.update({
+            where: { id: blId },
+            data: {
+              statut: nextBlStatus,
+              updated_by: params.userId,
+              version_lock: { increment: 1 }
+            }
+          });
+          reopenedDeliveryNoteIds.push(blId);
+        }
+      }
+
+      // 4. Recompute customer encours_consomme_tnd under FOR UPDATE lock (zero double counting)
+      await tx.$queryRaw`
+        SELECT "id"
         FROM "ref_client"
         WHERE "id" = ${existing.client_id}::uuid AND "tenant_id" = ${params.tenantId}::uuid
         FOR UPDATE
       `;
-      const currentEncours = lockedCustomers[0]
-        ? tndStringToMillimesBigInt(lockedCustomers[0].encours_consomme_tnd.toFixed(3))
-        : 0n;
-      const creditMillimes = tndStringToMillimesBigInt(params.montant_ttc);
-      const nextEncours = currentEncours > creditMillimes ? currentEncours - creditMillimes : 0n;
+
+      const activeOrders = await tx.salesOrder.findMany({
+        where: {
+          tenant_id: params.tenantId,
+          client_id: existing.client_id,
+          statut: { in: ["EN_COURS", "LIVREE_PARTIELLEMENT", "LIVREE"] }
+        },
+        include: { lignes: true }
+      });
+
+      let ordersMillimes = 0n;
+      for (const order of activeOrders) {
+        for (const line of order.lignes) {
+          const cmdMilli = tndStringToMillimesBigInt(line.qte_commandee.toFixed(3));
+          const facMilli = tndStringToMillimesBigInt(line.qte_facturee.toFixed(3));
+          const solMilli = tndStringToMillimesBigInt(line.qte_soldee.toFixed(3));
+          const remainingQty = cmdMilli - facMilli - solMilli;
+          if (remainingQty > 0n && cmdMilli > 0n) {
+            const lineTtc = tndStringToMillimesBigInt(line.montant_ttc.toFixed(3));
+            ordersMillimes += (lineTtc * remainingQty * 2n + cmdMilli) / (2n * cmdMilli);
+          }
+        }
+      }
+
+      const directBlLines = await tx.deliveryNoteLine.findMany({
+        where: {
+          tenant_id: params.tenantId,
+          commande_ligne_id: null,
+          bon_livraison: {
+            tenant_id: params.tenantId,
+            client_id: existing.client_id,
+            statut: { in: ["VALIDE", "FACTURE_PARTIELLEMENT"] }
+          }
+        },
+        select: {
+          qte_livree: true,
+          qte_facturee: true,
+          montant_ttc: true
+        }
+      });
+
+      let directBlMillimes = 0n;
+      for (const line of directBlLines) {
+        const livMilli = tndStringToMillimesBigInt(line.qte_livree.toFixed(3));
+        const facMilli = tndStringToMillimesBigInt(line.qte_facturee.toFixed(3));
+        const remainingQty = livMilli - facMilli;
+        if (remainingQty > 0n && livMilli > 0n) {
+          const lineTtc = tndStringToMillimesBigInt(line.montant_ttc.toFixed(3));
+          directBlMillimes += (lineTtc * remainingQty * 2n + livMilli) / (2n * livMilli);
+        }
+      }
+
+      const validatedInvoices = await tx.salesInvoice.findMany({
+        where: {
+          tenant_id: params.tenantId,
+          client_id: existing.client_id,
+          statut_facture: "VALIDEE"
+        },
+        select: { reliquat_tnd: true }
+      });
+
+      let invoicesMillimes = 0n;
+      for (const inv of validatedInvoices) {
+        invoicesMillimes += tndStringToMillimesBigInt(inv.reliquat_tnd.toFixed(3));
+      }
+
+      const nextEncours = ordersMillimes + directBlMillimes + invoicesMillimes;
 
       await tx.customer.update({
         where: { id: existing.client_id },
@@ -1221,7 +1513,7 @@ export class PrismaCreditNotesRepository implements CreditNotesRepository {
         }
       });
 
-      // 4. Freeze lines & credit note header as VALIDEE
+      // 5. Freeze lines & credit note header as VALIDEE
       await tx.salesCreditNoteLine.deleteMany({
         where: { avoir_id: existing.id, tenant_id: params.tenantId }
       });
@@ -1288,7 +1580,10 @@ export class PrismaCreditNotesRepository implements CreditNotesRepository {
         include: CREDIT_NOTE_INCLUDE
       });
 
-      return mapCreditNote(updated);
+      return {
+        creditNote: mapCreditNote(updated),
+        reopenedDeliveryNoteIds
+      };
     });
   }
 }

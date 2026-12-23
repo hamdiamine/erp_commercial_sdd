@@ -11,6 +11,8 @@ import type {
   CreditNoteNature,
   CreditNoteStatus,
   CreditNoteType,
+  DeliveryNoteStatus,
+  DeliveryNoteType,
   InvoiceStatus,
   LineDiscountType,
   PaymentSettlementStatus
@@ -59,6 +61,7 @@ export interface CreditNoteLineDto {
   ordre: number;
   facture_id: string | null;
   facture_ligne_id: string | null;
+  factureLigneId: string | null;
   article_id: string | null;
   code_article_snapshot: string;
   designation_snapshot_fr: string;
@@ -84,6 +87,14 @@ export interface CreditNoteLineDto {
   montant_ttc: string;
 }
 
+export interface CreditNoteLinkedDeliveryNoteDto {
+  id: string;
+  numero_bl: string;
+  date_livraison: string;
+  statut: DeliveryNoteStatus;
+  type_document: DeliveryNoteType;
+}
+
 export interface CreditNoteInvoiceLinkDto {
   id: string;
   facture_id: string;
@@ -95,6 +106,8 @@ export interface CreditNoteInvoiceLinkDto {
   reliquat_tnd: string | null;
   statut_facture: InvoiceStatus | null;
   statut_reglement: PaymentSettlementStatus | null;
+  has_reopenable_source: boolean;
+  delivery_notes: CreditNoteLinkedDeliveryNoteDto[];
 }
 
 export interface CreditNoteDto {
@@ -124,6 +137,8 @@ export interface CreditNoteDto {
   };
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
+  reouvrir_bl_pour_refacturation: boolean;
+  reouvrirBlPourRefacturation: boolean;
   accounting_sign: number;
   montant_brut_ht: string;
   total_remise: string;
@@ -287,6 +302,7 @@ function toLineDto(line: CreditNoteLineRecord): CreditNoteLineDto {
     ordre: line.ordre,
     facture_id: line.facture_id,
     facture_ligne_id: line.facture_ligne_id,
+    factureLigneId: line.facture_ligne_id,
     article_id: line.article_id,
     code_article_snapshot: line.code_article_snapshot,
     designation_snapshot_fr: line.designation_snapshot_fr,
@@ -333,6 +349,8 @@ function toDto(rec: CreditNoteRecord): CreditNoteDto {
     motif: rec.motif,
     commentaire_motif: rec.commentaire_motif,
     rembourser_timbre: rec.rembourser_timbre,
+    reouvrir_bl_pour_refacturation: rec.reouvrir_bl_pour_refacturation,
+    reouvrirBlPourRefacturation: rec.reouvrir_bl_pour_refacturation,
     accounting_sign: rec.accounting_sign,
     montant_brut_ht: rec.montant_brut_ht,
     total_remise: rec.total_remise,
@@ -371,7 +389,15 @@ function toDto(rec: CreditNoteRecord): CreditNoteDto {
       net_a_payer_ttc: f.facture?.net_a_payer_ttc ?? null,
       reliquat_tnd: f.facture?.reliquat_tnd ?? null,
       statut_facture: f.facture?.statut_facture ?? null,
-      statut_reglement: f.facture?.statut_reglement ?? null
+      statut_reglement: f.facture?.statut_reglement ?? null,
+      has_reopenable_source: Boolean(f.facture?.has_reopenable_source),
+      delivery_notes: (f.facture?.delivery_notes ?? []).map((dn) => ({
+        id: dn.id,
+        numero_bl: dn.numero_bl,
+        date_livraison: formatIsoDate(dn.date_livraison),
+        statut: dn.statut,
+        type_document: dn.type_document
+      }))
     }))
   };
 }
@@ -481,8 +507,9 @@ export class CreditNotesService {
         throw new AppError(400, "ERR-AVO-INVALID-VAT", `Taux TVA introuvable pour la ligne ${i + 1}`);
       }
 
-      const invoiceLineRef = input.facture_ligne_id
-        ? invoiceLinesById.get(input.facture_ligne_id)
+      const normalizedFactureLigneId = input.facture_ligne_id ?? input.factureLigneId ?? null;
+      const invoiceLineRef = normalizedFactureLigneId
+        ? invoiceLinesById.get(normalizedFactureLigneId)
         : undefined;
       const article = input.article_id ? articleMap.get(input.article_id) : undefined;
 
@@ -549,7 +576,7 @@ export class CreditNotesService {
       resolvedMeta.push({
         ordre: i + 1,
         facture_id: input.facture_id ?? invoiceLineRef?.facture_id ?? null,
-        facture_ligne_id: input.facture_ligne_id ?? null,
+        facture_ligne_id: normalizedFactureLigneId,
         article_id: input.article_id ?? invoiceLineRef?.line.article_id ?? null,
         code_article_snapshot: codeArticle,
         designation_snapshot_fr: designationFr,
@@ -733,6 +760,64 @@ export class CreditNotesService {
     return { invoicesById, allocationsWrite };
   }
 
+  private assertReopenEligibility(params: {
+    reouvrirBl: boolean;
+    typeAvoir: CreditNoteType;
+    natureAvoir: CreditNoteNature;
+    invoicesById: Map<string, InvoiceForCreditNoteRecord>;
+    lines: Array<{ facture_ligne_id?: string | null | undefined }>;
+  }): void {
+    if (!params.reouvrirBl) return;
+
+    if (params.typeAvoir === "PARTIAL" && params.natureAvoir === "FINANCIER") {
+      throw new AppError(
+        400,
+        "ERR-AVO-REOPEN-NO-SOURCE",
+        "La réouverture des BL / Commandes n'est pas autorisée pour un avoir financier pur sans lien quantité"
+      );
+    }
+
+    if (params.typeAvoir === "FULL") {
+      let hasSource = false;
+      for (const inv of params.invoicesById.values()) {
+        if (inv.lignes.some((l) => l.bl_ligne_id !== null || l.commande_ligne_id !== null)) {
+          hasSource = true;
+          break;
+        }
+      }
+      if (!hasSource) {
+        throw new AppError(
+          400,
+          "ERR-AVO-REOPEN-NO-SOURCE",
+          "Aucune ligne de facture imputée n'est rattachée à un Bon de Livraison ou une Commande"
+        );
+      }
+      return;
+    }
+
+    // PARTIAL quantitative: at least one credited line must reference an invoice line linked to a BL or Order
+    const invoiceLinesById = new Map<string, InvoiceForCreditNoteRecord["lignes"][number]>();
+    for (const inv of params.invoicesById.values()) {
+      for (const l of inv.lignes) {
+        invoiceLinesById.set(l.id, l);
+      }
+    }
+
+    const hasLinkedSourceLine = params.lines.some((line) => {
+      if (!line.facture_ligne_id) return false;
+      const orig = invoiceLinesById.get(line.facture_ligne_id);
+      return Boolean(orig && (orig.bl_ligne_id !== null || orig.commande_ligne_id !== null));
+    });
+
+    if (!hasLinkedSourceLine) {
+      throw new AppError(
+        400,
+        "ERR-AVO-REOPEN-NO-SOURCE",
+        "Aucune ligne de l'avoir ne référence une ligne de facture liée à un Bon de Livraison ou une Commande"
+      );
+    }
+  }
+
   async create(ctx: CreditNoteActorContext, body: CreateCreditNoteBody): Promise<CreditNoteDto> {
     const customer = await this.repository.findCustomerById(ctx.tenantId, body.client_id);
     if (!customer) {
@@ -762,6 +847,33 @@ export class CreditNotesService {
     }
 
     const primaryInvoice = invoicesById.get(body.allocations[0]!.facture_id)!;
+    const reouvrirBl =
+      body.reouvrir_bl_pour_refacturation ?? body.reouvrirBlPourRefacturation ?? false;
+
+    // Auto-attach facture_ligne_id for FULL credit notes if not explicitly provided
+    const normalizedLines: CreditNoteLineInput[] = body.lignes.map((line, idx) => {
+      const explicitLineId = line.facture_ligne_id ?? line.factureLigneId ?? null;
+      if (explicitLineId || body.type_avoir !== "FULL") {
+        return { ...line, facture_ligne_id: explicitLineId };
+      }
+      const matched =
+        (line.article_id
+          ? primaryInvoice.lignes.find((il) => il.article_id === line.article_id)
+          : undefined) ?? primaryInvoice.lignes[idx];
+      return {
+        ...line,
+        facture_id: line.facture_id ?? primaryInvoice.id,
+        facture_ligne_id: matched?.id ?? null
+      };
+    });
+
+    this.assertReopenEligibility({
+      reouvrirBl,
+      typeAvoir: body.type_avoir,
+      natureAvoir: body.nature_avoir,
+      invoicesById,
+      lines: normalizedLines
+    });
 
     const { fiscalResult, rembourserTimbreEffective, linesWrite } =
       await this.computeCreditNoteLinesAndTotals({
@@ -771,7 +883,7 @@ export class CreditNotesService {
         typeAvoir: body.type_avoir,
         rembourserTimbre: body.rembourser_timbre,
         originalStampDutyCharged: primaryInvoice.timbre_fiscal_applique,
-        lines: body.lignes,
+        lines: normalizedLines,
         invoicesById
       });
 
@@ -803,6 +915,7 @@ export class CreditNotesService {
       motif_id: reason.id,
       commentaire_motif: body.commentaire_motif ?? null,
       rembourser_timbre: rembourserTimbreEffective,
+      reouvrir_bl_pour_refacturation: reouvrirBl,
       accounting_sign: fiscalResult.accounting_sign,
       montant_brut_ht: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_gross_ht_millimes)),
       total_remise: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_discount_millimes)),
@@ -901,7 +1014,8 @@ export class CreditNotesService {
     } else {
       const invLineMap = new Map(invoice.lignes.map((l) => [l.id, l]));
       selectedLines = body.lignes.map((reqLine) => {
-        const orig = invLineMap.get(reqLine.facture_ligne_id);
+        const reqFactureLigneId = reqLine.facture_ligne_id ?? reqLine.factureLigneId;
+        const orig = reqFactureLigneId ? invLineMap.get(reqFactureLigneId) : undefined;
         if (!orig) {
           throw new AppError(
             400,
@@ -928,6 +1042,17 @@ export class CreditNotesService {
         };
       });
     }
+
+    const reouvrirBl =
+      body.reouvrir_bl_pour_refacturation ?? body.reouvrirBlPourRefacturation ?? false;
+
+    this.assertReopenEligibility({
+      reouvrirBl,
+      typeAvoir: body.type_avoir,
+      natureAvoir: body.nature_avoir,
+      invoicesById: invoicesMap,
+      lines: selectedLines
+    });
 
     const { fiscalResult, rembourserTimbreEffective, linesWrite } =
       await this.computeCreditNoteLinesAndTotals({
@@ -969,6 +1094,7 @@ export class CreditNotesService {
       motif_id: reason.id,
       commentaire_motif: body.commentaire_motif ?? null,
       rembourser_timbre: rembourserTimbreEffective,
+      reouvrir_bl_pour_refacturation: reouvrirBl,
       accounting_sign: fiscalResult.accounting_sign,
       montant_brut_ht: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_gross_ht_millimes)),
       total_remise: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_discount_millimes)),
@@ -1026,7 +1152,7 @@ export class CreditNotesService {
     }
     if (existing.statut !== "EN_COURS") {
       throw new AppError(
-        400,
+        409,
         "ERR-AVO-IMMUTABLE",
         "Modification interdite : seuls les avoirs au statut EN_COURS peuvent être modifiés"
       );
@@ -1048,6 +1174,12 @@ export class CreditNotesService {
     const nextNature: CreditNoteNature = body.nature_avoir ?? existing.nature_avoir;
     const nextRembourserTimbre =
       body.rembourser_timbre !== undefined ? body.rembourser_timbre : existing.rembourser_timbre;
+    const explicitReouvrirBl =
+      body.reouvrir_bl_pour_refacturation ?? body.reouvrirBlPourRefacturation;
+    const nextReouvrirBl =
+      explicitReouvrirBl !== undefined
+        ? explicitReouvrirBl
+        : existing.reouvrir_bl_pour_refacturation;
 
     const nextAllocationsInput: CreditNoteAllocationInput[] =
       body.allocations ??
@@ -1087,6 +1219,19 @@ export class CreditNotesService {
       );
     }
 
+    const normalizedNextLines: CreditNoteLineInput[] = nextLinesInput.map((l) => ({
+      ...l,
+      facture_ligne_id: l.facture_ligne_id ?? l.factureLigneId ?? null
+    }));
+
+    this.assertReopenEligibility({
+      reouvrirBl: nextReouvrirBl,
+      typeAvoir: nextType,
+      natureAvoir: nextNature,
+      invoicesById,
+      lines: normalizedNextLines
+    });
+
     const { fiscalResult, rembourserTimbreEffective, linesWrite } =
       await this.computeCreditNoteLinesAndTotals({
         tenantId: ctx.tenantId,
@@ -1095,7 +1240,7 @@ export class CreditNotesService {
         typeAvoir: nextType,
         rembourserTimbre: nextRembourserTimbre,
         originalStampDutyCharged: primaryInvoice.timbre_fiscal_applique,
-        lines: nextLinesInput,
+        lines: normalizedNextLines,
         invoicesById
       });
 
@@ -1122,6 +1267,7 @@ export class CreditNotesService {
       commentaire_motif:
         body.commentaire_motif !== undefined ? body.commentaire_motif : existing.commentaire_motif,
       rembourser_timbre: rembourserTimbreEffective,
+      reouvrir_bl_pour_refacturation: nextReouvrirBl,
       montant_brut_ht: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_gross_ht_millimes)),
       total_remise: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_discount_millimes)),
       montant_ht: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_net_ht_millimes)),
@@ -1230,6 +1376,14 @@ export class CreditNotesService {
       tva_id: l.tva_id
     }));
 
+    this.assertReopenEligibility({
+      reouvrirBl: existing.reouvrir_bl_pour_refacturation,
+      typeAvoir: existing.type_avoir,
+      natureAvoir: existing.nature_avoir,
+      invoicesById,
+      lines: linesInput
+    });
+
     const dateAvoirIso = formatIsoDate(existing.date_avoir);
     const { fiscalResult, linesWrite } = await this.computeCreditNoteLinesAndTotals({
       tenantId: ctx.tenantId,
@@ -1259,7 +1413,7 @@ export class CreditNotesService {
     const fiscalParams = await this.repository.findFiscalParams(ctx.tenantId);
     const tenantSnapshot = await this.repository.findTenantSnapshot(ctx.tenantId);
 
-    const validated = await this.repository.validateAtomic({
+    const { creditNote: validated, reopenedDeliveryNoteIds } = await this.repository.validateAtomic({
       tenantId: ctx.tenantId,
       creditNoteId: existing.id,
       userId: ctx.userId,
@@ -1303,6 +1457,8 @@ export class CreditNotesService {
         type_avoir: validated.type_avoir,
         total_ttc: validated.montant_ttc,
         refund_stamp_duty: validated.rembourser_timbre,
+        reouvrirBlPourRefacturation: validated.reouvrir_bl_pour_refacturation,
+        reopenedDeliveryNoteIds,
         allocations: validated.factures.map((f) => ({
           facture_id: f.facture_id,
           montant_affecte_tnd: f.montant_impute_tnd

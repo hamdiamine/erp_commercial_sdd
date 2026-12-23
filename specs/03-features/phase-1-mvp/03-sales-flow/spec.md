@@ -334,10 +334,10 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
 
 ### 4.7 Avoirs Clients : `SalesCreditNote` (`com_avoir`), `SalesCreditNoteLine` (`com_avoir_ligne`) & `CreditNoteInvoiceLink` (`com_avoir_facture`)
 #### `SalesCreditNote` (`com_avoir`)
-- `id`, `tenant_id`, `numero_avoir` (`UNIQUE(tenant_id, numero_avoir)` — temporaire en brouillon, définitif sans trou à `VALIDE`), `exercice` (`INT`), `client_id` (FK `ref_client`), `date_avoir` (`DATE`), `type_avoir` (`FULL | PARTIAL`), `nature_avoir` (`QUANTITE | FINANCIER`), `motif_id` (`UUID?`, FK `ref_motif_action`), `motif_texte` (`TEXT NOT NULL`), `refund_stamp_duty` (`BOOLEAN`), `timbre_fiscal_tnd` (`DECIMAL(15,3)`), `accounting_sign` (`INT`, toujours `-1`), `statut` (`BROUILLON | VALIDE | LETTRE`), totaux fiscaux positifs (`total_brut_ht`, `total_remise`, `total_net_ht`, `total_fodec`, `total_base_tva`, `total_tva`, `total_tva_suspendue`, `total_ttc`), `montant_lettres_fr`, `montant_lettres_ar`, `vat_breakdown_json`, `client_snapshot_json`, `tenant_snapshot_json`, `validated_by`, `validated_at`, colonnes d'audit.
+- `id`, `tenant_id`, `numero_avoir` (`UNIQUE(tenant_id, numero_avoir)` — temporaire en brouillon, définitif sans trou à `VALIDE`), `exercice` (`INT`), `client_id` (FK `ref_client`), `date_avoir` (`DATE`), `type_avoir` (`FULL | PARTIAL`), `nature_avoir` (`QUANTITE | FINANCIER`), `motif_id` (`UUID?`, FK `ref_motif_action`), `motif_texte` (`TEXT NOT NULL`), `refund_stamp_duty` (`BOOLEAN`), `reouvrir_bl_pour_refacturation` (`BOOLEAN NOT NULL`, défaut `false` — distingue un avoir de correction/regroupement de factures réouvrant les BL/Commandes d'un avoir de retour marchandise ou remise laissant les BL clôturés ; modifiable uniquement au statut brouillon `EN_COURS`), `timbre_fiscal_tnd` (`DECIMAL(15,3)`), `accounting_sign` (`INT`, toujours `-1`), `statut` (`BROUILLON | VALIDE | LETTRE` — `EN_COURS` en brouillon dans `commercial_db`), totaux fiscaux positifs (`total_brut_ht`, `total_remise`, `total_net_ht`, `total_fodec`, `total_base_tva`, `total_tva`, `total_tva_suspendue`, `total_ttc`), `montant_lettres_fr`, `montant_lettres_ar`, `vat_breakdown_json`, `client_snapshot_json`, `tenant_snapshot_json`, `validated_by`, `validated_at`, colonnes d'audit.
 
 #### `SalesCreditNoteLine` (`com_avoir_ligne`)
-- Colonnes snapshot/fiscales identiques à `com_facture_ligne` + `facture_ligne_id` (`UUID?`, FK → `com_facture_ligne(id)`).
+- Colonnes snapshot/fiscales identiques à `com_facture_ligne` + `facture_id` (`UUID?`, FK → `com_facture(id)`, `ON DELETE RESTRICT`, index `(tenant_id, facture_id)`) + **`facture_ligne_id`** (`UUID?`, FK → `com_facture_ligne(id)`, `ON DELETE RESTRICT`, index `(tenant_id, facture_ligne_id)` — obligatoire pour la traçabilité exacte ligne à ligne vers `com_facture_ligne.bl_ligne_id` et `com_facture_ligne.commande_ligne_id`, indispensable aussi bien sur les avoirs `FULL` que `PARTIAL` lorsque `reouvrir_bl_pour_refacturation = true`).
 
 #### `CreditNoteInvoiceLink` (`com_avoir_facture`)
 - `id`, `tenant_id`, `avoir_id` (FK `com_avoir`, `ON DELETE CASCADE`), `facture_id` (FK `com_facture`, `ON DELETE RESTRICT`), `montant_affecte_tnd` (`DECIMAL(15,3)` > `0`).
@@ -384,7 +384,7 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
   - Annulation en 2 temps (`POST /api/sales/orders/{id}/request-cancel` → `EN_ANNULATION`, puis `POST /api/sales/orders/{id}/decide-cancel` avec `decision = VALIDER | REFUSER`) : exige **`annulation_validee_par !== annulation_demandee_par`** (`403 Forbidden`, `ERR-CMD-SELF-APPROVE-FORBIDDEN`). Si validée → `ANNULEE` et libération d'encours ; si refusée → retour à `statut_avant_annulation`.
 - **Recalcul temps réel de `ref_client.encours_consomme_tnd` (zéro double comptage Commande / BL / Facture) :**
   $$\text{encours\_consomme\_tnd} = \sum_{\substack{\text{cmd} \in \{\text{EN\_COURS}, \text{LIVREE\_PARTIELLEMENT}, \text{LIVREE}\}}} \text{reliquat\_non\_facture\_ttc}(\text{cmd}) + \sum_{\substack{\text{lignes BL directes } (\text{commande\_ligne\_id IS NULL}) \\ \text{sur BL } \in \{\text{VALIDE}, \text{FACTURE\_PARTIELLEMENT}\}}} \text{reliquat\_non\_facture\_ttc}(\text{bl\_ligne}) + \sum_{\text{fac} \in \{\text{VALIDEE}\}} \text{fac.reliquat\_tnd}$$
-  *(Toute ligne de BL rattachée à une commande via `commande_ligne_id` — y compris dans un BL multi-commandes où `bl.commande_id IS NULL` — est déjà couverte par le reliquat non facturé de sa commande ; seules les lignes de BL directes sans `commande_ligne_id` consomment l'encours dès validation du BL jusqu'à leur facturation ; dès validation de la facture, l'encours bascule sans double comptage sur la facture.)*
+  *(Toute ligne de BL rattachée à une commande via `commande_ligne_id` — y compris dans un BL multi-commandes où `bl.commande_id IS NULL` — est déjà couverte par le reliquat non facturé de sa commande ; seules les lignes de BL directes sans `commande_ligne_id` consomment l'encours dès validation du BL jusqu'à leur facturation ; dès validation de la facture, l'encours bascule sans double comptage sur la facture. Lors de la validation d'un avoir avec `reouvrir_bl_pour_refacturation = true`, la baisse de `SUM(fac.reliquat_tnd)` et la restauration symétrique de `reliquat_non_facture_ttc` sur les commandes/BL réouverts s'effectuent dans la même transaction ACID avant le recalcul final de `encours_consomme_tnd` : l'encours reflète exactement l'engagement livré en attente de refacturation, puis bascule sur la nouvelle facture consolidée sans aucun double comptage ni dérive — le timbre fiscal n'étant comptabilisé qu'une seule fois sur la facture consolidée. À l'inverse, si `reouvrir_bl_pour_refacturation = false`, les `qte_facturee` restent inchangées et l'encours client diminue définitivement du montant crédité.)*
   Recalculé atomiquement sous verrou `SELECT FOR UPDATE` sur `ref_client` à chaque changement d'état impactant une commande, un BL direct, une facture ou un avoir.
 
 ### 5.3 Bons de Livraison & PV de Réception (`com_bon_livraison`) — Support Multi-Commandes (`N:M`)
@@ -491,8 +491,15 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
     - `credit_note_type = type_avoir` (`FULL` | `PARTIAL`)
     - `original_stamp_duty_charged` déduit de la facture principale liée
     - `refund_stamp_duty` : par défaut `true` sur `FULL` (si timbre perçu à l'origine), `false` sur `PARTIAL`, surchargeable explicitement avant validation.
+- **Option `reouvrir_bl_pour_refacturation` — Conditions d'éligibilité & Garde-fous :**
+  - Permet de distinguer explicitement un avoir de **correction / regroupement de factures** (`reouvrir_bl_pour_refacturation = true`, réouvrant les BL et lignes de commandes à facturer) d'un avoir de **retour marchandise ou geste commercial** (`reouvrir_bl_pour_refacturation = false`, valeur par défaut laissant les BL clôturés).
+  - **Conditions d'éligibilité strictes :** `reouvrir_bl_pour_refacturation = true` n'est autorisé **que si** :
+    1. L'avoir impute au moins une facture liée à des lignes de BL (`com_facture_ligne.bl_ligne_id IS NOT NULL`) ou de Commande (`com_facture_ligne.commande_ligne_id IS NOT NULL`), **et**
+    2. Il s'agit d'un avoir **`FULL`** (annulation totale de facture) ou d'un avoir **`PARTIAL`** quantitatif portant sur des quantités liées à `com_avoir_ligne.facture_ligne_id`.
+  - **Rejet systématique (`400 Bad Request`, `ERR-AVO-REOPEN-NO-SOURCE`) :** tout avoir financier pur (`nature_avoir = FINANCIER`) sans lien quantité/ligne (`facture_ligne_id`), ou portant uniquement sur des factures directes sans aucun lien BL ni commande, est rejeté avec `ERR-AVO-REOPEN-NO-SOURCE` dès la création (`POST`), la modification (`PATCH`) et re-vérifié à la validation (`POST .../validate`).
+  - **Mutabilité :** `reouvrir_bl_pour_refacturation` n'est modifiable que tant que l'avoir est en brouillon (`statut === EN_COURS`), puis figé de manière immuable à la validation (`409 Conflict` sinon).
 - **Validation & Lettrage atomique (`POST /api/sales/credit-notes/{id}/validate`, requiert `credit_note:validate`) :**
-  1. Vérifie exercice fiscal `OPEN` et contrôle plafond `SUM(avoirs) <= facture.net_a_payer_ttc` sous verrou sur les factures liées.
+  1. Vérifie exercice fiscal `OPEN`, re-vérifie l'éligibilité de `reouvrir_bl_pour_refacturation` (`ERR-AVO-REOPEN-NO-SOURCE` le cas échéant) et contrôle le plafond `SUM(avoirs) <= facture.net_a_payer_ttc` sous verrou sur les factures liées.
   2. Attribue le numéro séquentiel continu sans trou (`AV-AAAA-NNNNN`).
   3. Fige les snapshots et montants en lettres FR/AR.
   4. Met à jour pour chaque facture liée (un avoir n'est **jamais** un règlement : il n'incrémente jamais `montant_regle_tnd`) :
@@ -508,8 +515,19 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
          - Si `montant_regle_tnd === 0.000` et `reliquat_tnd > 0.000` → reste **`NON_REGLEE`** (jamais `REGLEE_PARTIELLEMENT`).
          - Si `montant_regle_tnd > 0.000` et `reliquat_tnd > 0.000` → **`REGLEE_PARTIELLEMENT`**.
          - Si `montant_regle_tnd > 0.000` et `reliquat_tnd === 0.000` → **`REGLEE_TOTALEMENT`**.
-     - Recalcule `ref_client.encours_consomme_tnd` (les factures `ANNULEE_PAR_AVOIR` et la part créditée par avoir n'entrent plus dans l'encours consommé).
-  5. Passe l'avoir au statut `LETTRE` (ou `VALIDE` si non affecté) et publie `commercial.credit_note.validated`.
+  5. **Réouverture atomique des BL et Commandes (si `reouvrir_bl_pour_refacturation === true`) :**
+     - **Si `reouvrir_bl_pour_refacturation === false` (défaut) :** aucune modification sur `com_bon_livraison`, `com_bon_livraison_ligne.qte_facturee` ni `com_commande_ligne.qte_facturee` (les BL restent clôturés).
+     - **Si `reouvrir_bl_pour_refacturation === true` :** dans la **même transaction ACID** (sous verrou `SELECT ... FOR UPDATE` sur les lignes de BL, BL et lignes de commandes impactés) :
+       1. Pour chaque ligne créditée (toutes les lignes `com_facture_ligne` des factures imputées si `type_avoir === FULL`, ou chaque `com_avoir_ligne` liée à `facture_ligne_id` si `type_avoir === PARTIAL`) :
+          - Si la `com_facture_ligne` porte un `bl_ligne_id` : décrémente `com_bon_livraison_ligne.qte_facturee = MAX(0.000, qte_facturee - quantite_creditee)` (plancher `0.000`).
+          - Si la `com_facture_ligne` porte un `commande_ligne_id` : décrémente `com_commande_ligne.qte_facturee = MAX(0.000, qte_facturee - quantite_creditee)` (plancher `0.000`).
+       2. Pour chaque `com_bon_livraison` unique impacté, recalcule automatiquement son `statut` :
+          - **`VALIDE`** si toutes ses lignes ont `qte_facturee === 0.000` (`SUM(qte_facturee) === 0`) ;
+          - **`FACTURE_PARTIELLEMENT`** si `0 < SUM(qte_facturee) < SUM(qte_livree)` ;
+          - **`FACTURE`** sinon (`SUM(qte_facturee) >= SUM(qte_livree)`).
+       3. Les BL ainsi réouverts redeviennent immédiatement éligibles à une facturation consolidée (`POST /api/sales/invoices/from-delivery-notes`) ou par commande (`POST /api/sales/invoices/from-order/{orderId}` en mode `DELIVERED_ONLY`) pour leur nouveau reliquat `qte_livree - qte_facturee`.
+  6. **Recalcul final de `ref_client.encours_consomme_tnd` :** exécuté en fin de transaction sous verrou `SELECT ... FOR UPDATE` sur `ref_client`, garantissant l'absence totale de double comptage ou de dérive d'encours entre l'annulation par avoir et la validation ultérieure d'une nouvelle facture consolidée sur les BL réouverts.
+  7. Passe l'avoir au statut `LETTRE` (ou `VALIDE` si non affecté) et publie `commercial.credit_note.validated` sur Kafka en incluant `reouvrirBlPourRefacturation` (`boolean`) et `reopenedDeliveryNoteIds` (`UUID[]`, vide `[]` si `false`).
 
 ---
 
@@ -544,6 +562,7 @@ Si aucune Fiche Tarif active ne correspond (ou systématiquement en complément 
 | `ERR-FAC-IMMUTABLE-USE-CREDIT-NOTE` | `409` | Annulation de validation impossible (règlement ou avoir existant) : émettre un Avoir |
 | `ERR-AV-INVOICE-MISMATCH` | `400` | Facture rattachée non validée ou appartenant à un autre client/tenant |
 | `ERR-AV-EXCEEDS-INVOICE` | `400` | Cumul des avoirs affectés supérieur au `net_a_payer_ttc` de la facture |
+| `ERR-AVO-REOPEN-NO-SOURCE` | `400` | Option `reouvrir_bl_pour_refacturation = true` interdite : avoir financier pur sans lien quantité/ligne ou facture(s) directe(s) sans BL ni commande rattachée |
 | `ERR-CONCURRENCY-CONFLICT` | `409` | `version_lock` obsolète lors d'un `PATCH` |
 
 ---
@@ -686,7 +705,10 @@ Afin de prendre en charge le découpage B2B (`1 Devis → N Commandes`, `N Comma
      - Notes / observations commerciales.
      - **Aperçu dynamique de l'échéancier de paiement** (tranches, dates calculées selon `RG-MOD-01`, montants TND `dir="ltr" tabular-nums`).
      - Sur Facture : bloc **Pénalité de retard** affichant la formule liée, le nombre de jours de retard, le montant calculé par AST et (si `modifiable_facture = true`) le champ de surcharge + motif obligatoire.
-     - Sur Avoir : **assistant de lettrage multi-factures** (sélection 1..N factures validées du client, contrôle en temps réel du plafond `<= net_a_payer_ttc` et switch `refund_stamp_duty`).
+     - Sur Avoir : **assistant de lettrage multi-factures** (sélection 1..N factures validées du client, contrôle en temps réel du plafond `<= net_a_payer_ttc`, switch `refund_stamp_duty` et option **`reouvrir_bl_pour_refacturation`**) :
+       - **Switch *« Réouvrir les BL / Commandes pour refacturation »*** (`@repo/ui` `<Switch>` + `<Label>` sans `required` car booléen optionnel à défaut `false`, zéro texte en dur FR/AR, propriétés logiques RTL `ms-*`/`me-*`, tokens sémantiques Light/Dark) : affiché/activé **uniquement** lorsque la ou les factures imputées possèdent des BL ou des Commandes rattachés et que l'avoir est éligible (`FULL` ou `PARTIAL` quantitatif avec lignes liées) ; masqué ou désactivé avec explication i18n sinon, et figé en lecture seule hors brouillon (`statut !== EN_COURS`).
+       - **Aide contextuelle courte et explicite** (FR/AR, `text-muted-foreground`) distinguant clairement les deux usages : *coché → correction / regroupement de factures : les BL redeviennent « À facturer »* ; *décoché → retour marchandise ou remise : les BL restent clôturés*.
+       - **Bandeau / badge discret des BL réouverts :** sur un avoir validé ayant `reouvrir_bl_pour_refacturation = true` et au moins un BL réouvert, affiche un bandeau/badge discret (tokens sémantiques Light/Dark, RTL) listant les **liens cliquables** vers chaque BL réouvert (`/sales/delivery-notes/:id`) avec leur numéro légal isolé en `dir="ltr" className="tabular-nums"`.
    - **Colonne `end` (carte récapitulative sticky calculée à chaque frappe via `@repo/fiscal-tn`) :**
      - Total Brut HT, Total Remises, **Total Net HT**, FODEC (1 %), tableau compact de **Ventilation TVA par taux** (Base, Taux, Montant TVA, TVA suspendue le cas échéant), Timbre Fiscal, Pénalité de retard, **Net à Payer TTC** (mis en évidence en `text-xl font-bold tabular-nums` `dir="ltr"`) + **Montant en toutes lettres (FR/AR)**.
 6. **Prévisualisation PDF intégrée :**

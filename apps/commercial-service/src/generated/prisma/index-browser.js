@@ -767,6 +767,7 @@ exports.Prisma.SalesCreditNoteScalarFieldEnum = {
   motif_id: 'motif_id',
   commentaire_motif: 'commentaire_motif',
   rembourser_timbre: 'rembourser_timbre',
+  reouvrir_bl_pour_refacturation: 'reouvrir_bl_pour_refacturation',
   accounting_sign: 'accounting_sign',
   montant_brut_ht: 'montant_brut_ht',
   total_remise: 'total_remise',

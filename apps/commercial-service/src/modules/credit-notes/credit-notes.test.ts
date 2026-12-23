@@ -24,7 +24,8 @@ import {
   type CreditNotesRepository,
   type InvoiceForCreditNoteRecord,
   type UpdateCreditNoteData,
-  type ValidateCreditNoteAtomicParams
+  type ValidateCreditNoteAtomicParams,
+  type ValidateCreditNoteAtomicResult
 } from "./credit-notes.repository.js";
 import { computeInvoiceStateAfterCreditNote } from "./credit-notes.service.js";
 import type { PaymentScheduleStatus } from "../../generated/prisma/index.js";
@@ -132,6 +133,8 @@ class InMemoryCreditNotesRepository implements CreditNotesRepository {
         {
           id: INV_LINE_1,
           facture_id: INV_1,
+          bl_ligne_id: null,
+          commande_ligne_id: null,
           ordre: 1,
           article_id: ART_1,
           code_article_snapshot: "ART-01",
@@ -337,6 +340,7 @@ class InMemoryCreditNotesRepository implements CreditNotesRepository {
       motif_id: data.motif_id,
       commentaire_motif: data.commentaire_motif,
       rembourser_timbre: data.rembourser_timbre,
+      reouvrir_bl_pour_refacturation: data.reouvrir_bl_pour_refacturation,
       accounting_sign: data.accounting_sign,
       montant_brut_ht: data.montant_brut_ht,
       total_remise: data.total_remise,
@@ -429,6 +433,7 @@ class InMemoryCreditNotesRepository implements CreditNotesRepository {
       motif_id: data.motif_id,
       commentaire_motif: data.commentaire_motif,
       rembourser_timbre: data.rembourser_timbre,
+      reouvrir_bl_pour_refacturation: data.reouvrir_bl_pour_refacturation,
       montant_brut_ht: data.montant_brut_ht,
       total_remise: data.total_remise,
       montant_ht: data.montant_ht,
@@ -487,7 +492,9 @@ class InMemoryCreditNotesRepository implements CreditNotesRepository {
     return existing;
   }
 
-  async validateAtomic(params: ValidateCreditNoteAtomicParams): Promise<CreditNoteRecord> {
+  async validateAtomic(
+    params: ValidateCreditNoteAtomicParams
+  ): Promise<ValidateCreditNoteAtomicResult> {
     const existing = this.creditNotes.get(params.creditNoteId)!;
     const seqKey = `${params.tenantId}:CREDIT_NOTE:${params.exerciceComptable}`;
     const nextSeq = (this.sequences.get(seqKey) ?? 0) + 1;
@@ -547,7 +554,7 @@ class InMemoryCreditNotesRepository implements CreditNotesRepository {
     existing.tenant_snapshot_json = params.tenant_snapshot_json;
     existing.version_lock += 1;
 
-    return existing;
+    return { creditNote: existing, reopenedDeliveryNoteIds: [] };
   }
 }
 
@@ -636,7 +643,7 @@ describe("Sales Flow Lot 4 — Credit Notes (Avoirs Clients)", () => {
       headers: headersFor(),
       payload: { notes: "Tentative modification" }
     });
-    expect(patchAfterValidate.statusCode).toBe(400);
+    expect(patchAfterValidate.statusCode).toBe(409);
     expect(patchAfterValidate.json().code).toBe("ERR-AVO-IMMUTABLE");
 
     // PDF generation non-empty

@@ -60,6 +60,7 @@ export const creditNoteAllocationInputSchema = z.object({
 export const creditNoteLineInputSchema = z.object({
   facture_id: z.string().uuid().nullable().optional(),
   facture_ligne_id: z.string().uuid().nullable().optional(),
+  factureLigneId: z.string().uuid().nullable().optional(),
   article_id: z.string().uuid().nullable().optional(),
   code_article_snapshot: z.string().trim().max(30).optional(),
   designation_snapshot_fr: z.string().trim().min(1).max(200).optional(),
@@ -83,6 +84,8 @@ export const createCreditNoteBodySchema = z.object({
   motif_id: z.string().uuid(),
   commentaire_motif: z.string().trim().max(2000).nullable().optional(),
   rembourser_timbre: z.boolean().optional(),
+  reouvrir_bl_pour_refacturation: z.boolean().optional(),
+  reouvrirBlPourRefacturation: z.boolean().optional(),
   notes: z.string().trim().max(2000).nullable().optional(),
   allocations: z.array(creditNoteAllocationInputSchema).min(1, "Au moins une facture imputée est requise"),
   lignes: z.array(creditNoteLineInputSchema).min(1, "Au moins une ligne est requise")
@@ -95,11 +98,14 @@ export const createCreditNoteFromInvoiceBodySchema = z.object({
   motif_id: z.string().uuid(),
   commentaire_motif: z.string().trim().max(2000).nullable().optional(),
   rembourser_timbre: z.boolean().optional(),
+  reouvrir_bl_pour_refacturation: z.boolean().optional(),
+  reouvrirBlPourRefacturation: z.boolean().optional(),
   notes: z.string().trim().max(2000).nullable().optional(),
   lignes: z
     .array(
       z.object({
-        facture_ligne_id: z.string().uuid(),
+        facture_ligne_id: z.string().uuid().optional(),
+        factureLigneId: z.string().uuid().optional(),
         quantite: positiveQtyString
       })
     )
@@ -113,6 +119,8 @@ export const updateCreditNoteBodySchema = z.object({
   motif_id: z.string().uuid().optional(),
   commentaire_motif: z.string().trim().max(2000).nullable().optional(),
   rembourser_timbre: z.boolean().optional(),
+  reouvrir_bl_pour_refacturation: z.boolean().optional(),
+  reouvrirBlPourRefacturation: z.boolean().optional(),
   notes: z.string().trim().max(2000).nullable().optional(),
   allocations: z.array(creditNoteAllocationInputSchema).min(1).optional(),
   lignes: z.array(creditNoteLineInputSchema).min(1).optional(),

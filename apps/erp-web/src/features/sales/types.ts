@@ -478,7 +478,9 @@ export type PaymentScheduleStatus =
 
 export interface SalesInvoiceLineDto {
   id: string;
+  devis_ligne_id?: string | null;
   commande_ligne_id: string | null;
+  bl_ligne_id?: string | null;
   ordre: number;
   article_id: string;
   code_article_snapshot: string;
@@ -793,6 +795,14 @@ export interface SalesCreditNoteLineDto {
   montant_ttc: string;
 }
 
+export interface CreditNoteLinkedDeliveryNoteDto {
+  id: string;
+  numero_bl: string;
+  date_livraison: string;
+  statut: DeliveryNoteStatus;
+  type_document: DeliveryNoteType;
+}
+
 export interface CreditNoteInvoiceLinkDto {
   id: string;
   facture_id: string;
@@ -804,6 +814,8 @@ export interface CreditNoteInvoiceLinkDto {
   reliquat_tnd: string | null;
   statut_facture: InvoiceStatus | null;
   statut_reglement: PaymentSettlementStatus | null;
+  has_reopenable_source?: boolean;
+  delivery_notes?: CreditNoteLinkedDeliveryNoteDto[];
 }
 
 export interface SalesCreditNoteDto {
@@ -833,6 +845,8 @@ export interface SalesCreditNoteDto {
   };
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
+  reouvrir_bl_pour_refacturation: boolean;
+  reouvrirBlPourRefacturation?: boolean;
   accounting_sign: number;
   montant_brut_ht: string;
   total_remise: string;
@@ -913,6 +927,7 @@ export interface CreateSalesCreditNotePayload {
   motif_id: string;
   commentaire_motif?: string | null;
   rembourser_timbre?: boolean;
+  reouvrir_bl_pour_refacturation?: boolean;
   notes?: string | null;
   allocations: CreditNoteAllocationPayload[];
   lignes: CreditNoteLinePayload[];
@@ -925,6 +940,7 @@ export interface CreateCreditNoteFromInvoicePayload {
   motif_id: string;
   commentaire_motif?: string | null;
   rembourser_timbre?: boolean;
+  reouvrir_bl_pour_refacturation?: boolean;
   notes?: string | null;
   lignes?: Array<{
     facture_ligne_id: string;
@@ -939,6 +955,7 @@ export interface UpdateSalesCreditNotePayload {
   motif_id?: string;
   commentaire_motif?: string | null;
   rembourser_timbre?: boolean;
+  reouvrir_bl_pour_refacturation?: boolean;
   notes?: string | null;
   allocations?: CreditNoteAllocationPayload[];
   lignes?: CreditNoteLinePayload[];
