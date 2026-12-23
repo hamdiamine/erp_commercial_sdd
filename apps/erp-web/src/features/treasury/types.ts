@@ -235,11 +235,14 @@ export interface CustomerUnpaidInvoiceItem {
   echue: boolean;
   jours_retard: number;
   montant_ht: string;
+  timbre_fiscal: string;
+  total_ttc_hors_timbre_tnd: string;
   montant_ttc: string;
   net_a_payer_ttc: string;
   montant_avoirs_tnd: string;
   montant_regle_tnd: string;
   reliquat_tnd: string;
+  montant_rs_deja_retenu_tnd: string;
   statut_reglement: string;
   has_retained_withholding_tax?: boolean;
   modalite_paiement: {

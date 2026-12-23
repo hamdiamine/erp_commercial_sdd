@@ -56,7 +56,9 @@ import type {
 } from "../../features/treasury/types.js";
 import {
   computeAutoRsMillimes,
+  computeInvoiceLineBaseRsMillimes,
   computePaymentCascade,
+  computeTotalBaseRsMillimes,
   millimesToTnd,
   parsePctToBps,
   parseTndToMillimes,
@@ -112,6 +114,7 @@ export function PaymentWorkspacePage() {
   const [regularizationsMap, setRegularizationsMap] = React.useState<Record<string, string>>({});
   const prefilledRef = React.useRef(false);
   const prefilledBouncedRef = React.useRef(false);
+  const rsDefaultsAppliedRef = React.useRef(false);
 
   // Detail dialogs
   const [certDialogOpen, setCertDialogOpen] = React.useState(false);
@@ -133,7 +136,7 @@ export function PaymentWorkspacePage() {
   const certMutation = useUpdateWithholdingCertificate();
   const cancelMutation = useCancelPayment();
 
-  // Runtime parameters (cash ceiling)
+  // Runtime parameters (cash ceiling & RS defaults)
   const runtimeParams = React.useMemo(() => {
     const items = parametersQuery.data ?? [];
     const get = (code: string) => items.find((p) => p.code === code);
@@ -142,8 +145,18 @@ export function PaymentWorkspacePage() {
     const defaultRs = get("RS_TAUX_DEFAUT_PCT")?.valeur_numerique
       ? Number(get("RS_TAUX_DEFAUT_PCT")!.valeur_numerique).toFixed(2)
       : "1.00";
-    return { limitVal, modeVal, defaultRs };
+    const defaultRsAssiette: WithholdingTaxBase =
+      get("RS_ASSIETTE_DEFAUT")?.valeur_string === "HT" ? "HT" : "TTC";
+    return { limitVal, modeVal, defaultRs, defaultRsAssiette };
   }, [parametersQuery.data]);
+
+  // Apply tenant default RS_ASSIETTE_DEFAUT & RS_TAUX_DEFAUT_PCT once parameters load
+  React.useEffect(() => {
+    if (!isNew || rsDefaultsAppliedRef.current || !parametersQuery.data) return;
+    rsDefaultsAppliedRef.current = true;
+    setAssietteType(runtimeParams.defaultRsAssiette);
+    setTauxRsPct(runtimeParams.defaultRs);
+  }, [isNew, parametersQuery.data, runtimeParams.defaultRsAssiette, runtimeParams.defaultRs]);
 
   // Prefill client from ?clientId=...
   React.useEffect(() => {
@@ -172,9 +185,17 @@ export function PaymentWorkspacePage() {
     setTireur(inv.client_snapshot?.raison_sociale ?? "");
   }, [isNew, prefillInvoiceQuery.data, clientId]);
 
-  // Prefill invoice amount, mode and RS once unpaid invoices load
+  // Prefill invoice amount, mode and RS once unpaid invoices and parameters load
   React.useEffect(() => {
-    if (!isNew || prefilledRef.current || !prefillInvoiceId || !unpaidQuery.data) return;
+    if (
+      !isNew ||
+      prefilledRef.current ||
+      !prefillInvoiceId ||
+      !unpaidQuery.data ||
+      parametersQuery.isLoading
+    ) {
+      return;
+    }
     const target = unpaidQuery.data.invoices.find((i) => i.id === prefillInvoiceId);
     if (!target) return;
     prefilledRef.current = true;
@@ -182,10 +203,13 @@ export function PaymentWorkspacePage() {
     if (target.modalite_paiement?.mode_reglement) {
       setModeReglement(target.modalite_paiement.mode_reglement);
     }
+    const effectiveAssiette = runtimeParams.defaultRsAssiette;
+    setAssietteType(effectiveAssiette);
     const rsRateStr = target.modalite_paiement?.taux_rs_defaut ?? "0.00";
     const rsBps = parsePctToBps(rsRateStr);
     if (rsBps > 0n) {
-      const rsM = computeAutoRsMillimes(relMillimes, rsRateStr, true);
+      const baseRsM = computeInvoiceLineBaseRsMillimes(relMillimes, target, effectiveAssiette);
+      const rsM = computeAutoRsMillimes(baseRsM, rsRateStr, true);
       const netEnc = relMillimes > rsM ? relMillimes - rsM : relMillimes;
       setApplyRs(true);
       setIsRsManual(false);
@@ -199,7 +223,13 @@ export function PaymentWorkspacePage() {
       setMontantEncaisse(target.reliquat_tnd);
     }
     setAllocationsMap({ [target.id]: target.reliquat_tnd });
-  }, [isNew, prefillInvoiceId, unpaidQuery.data]);
+  }, [
+    isNew,
+    prefillInvoiceId,
+    unpaidQuery.data,
+    parametersQuery.isLoading,
+    runtimeParams.defaultRsAssiette
+  ]);
 
   // Auto-select first matching treasury account when mode changes
   const filteredAccounts = React.useMemo(() => {
@@ -220,10 +250,20 @@ export function PaymentWorkspacePage() {
     }
   }, [isNew, modeReglement, filteredAccounts, compteId]);
 
+  const openInvoices = React.useMemo(
+    () => unpaidQuery.data?.invoices ?? [],
+    [unpaidQuery.data?.invoices]
+  );
+
   // Exact BigInt live calculations
   const totalAllocatedInvoicesMillimes = React.useMemo(
     () => sumAmountsMapMillimes(allocationsMap),
     [allocationsMap]
+  );
+
+  const baseRsMillimes = React.useMemo(
+    () => computeTotalBaseRsMillimes(allocationsMap, openInvoices, assietteType),
+    [allocationsMap, openInvoices, assietteType]
   );
 
   const totalRegularizedMillimes = React.useMemo(
@@ -255,12 +295,14 @@ export function PaymentWorkspacePage() {
   const applyCascade = (overrides?: {
     allocationsMap?: Record<string, string>;
     regularizationsMap?: Record<string, string>;
+    assietteType?: WithholdingTaxBase;
     applyRs?: boolean;
     tauxRsPct?: string;
     manualRsOverride?: string | null;
   }) => {
     const nextAlloc = overrides?.allocationsMap ?? allocationsMap;
     const nextReg = overrides?.regularizationsMap ?? regularizationsMap;
+    const nextAssiette = overrides?.assietteType ?? assietteType;
     const nextApplyRs = overrides?.applyRs ?? applyRs;
     const nextTaux = overrides?.tauxRsPct ?? tauxRsPct;
     const nextManual =
@@ -273,6 +315,8 @@ export function PaymentWorkspacePage() {
     const result = computePaymentCascade({
       allocationsMap: nextAlloc,
       regularizationsMap: nextReg,
+      invoices: openInvoices,
+      assietteType: nextAssiette,
       applyRs: nextApplyRs,
       tauxRsPct: nextTaux,
       manualRsOverride: nextManual,
@@ -389,9 +433,7 @@ export function PaymentWorkspacePage() {
                 taux_rs_pct: Number(tauxRsPct.replace(",", ".")).toFixed(2),
                 assiette_type: assietteType,
                 montant_assiette_tnd: millimesToTnd(
-                  totalAllocatedInvoicesMillimes > 0n
-                    ? totalAllocatedInvoicesMillimes
-                    : encaisseMillimes + rsMillimes
+                  baseRsMillimes > 0n ? baseRsMillimes : encaisseMillimes + rsMillimes
                 ),
                 montant_rs_tnd: millimesToTnd(rsMillimes),
                 numero_certificat_rs: certReceived ? certNum.trim() || null : null,
@@ -492,7 +534,6 @@ export function PaymentWorkspacePage() {
   }
 
   const payment = paymentQuery.data;
-  const openInvoices = unpaidQuery.data?.invoices ?? [];
   const openBouncedPayments = unpaidQuery.data?.bounced_payments ?? [];
   const needAccount = modeReglement === "ESPECES" || modeReglement === "VIREMENT";
   const needRefPiece = modeReglement !== "ESPECES";
@@ -835,11 +876,16 @@ export function PaymentWorkspacePage() {
                       <select
                         id="rs-base"
                         value={assietteType}
-                        onChange={(e) => setAssietteType(e.target.value as WithholdingTaxBase)}
+                        onChange={(e) => {
+                          const nextAssiette = e.target.value as WithholdingTaxBase;
+                          setAssietteType(nextAssiette);
+                          setIsRsManual(false);
+                          applyCascade({ assietteType: nextAssiette, manualRsOverride: null });
+                        }}
                         className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
                       >
-                        <option value="TTC">TTC</option>
-                        <option value="HT">HT</option>
+                        <option value="TTC">{t("payments:workspace.assietteOptions.TTC")}</option>
+                        <option value="HT">{t("payments:workspace.assietteOptions.HT")}</option>
                       </select>
                     </div>
                     <div className="space-y-1.5">
@@ -850,7 +896,7 @@ export function PaymentWorkspacePage() {
                         id="rs-assiette"
                         dir="ltr"
                         className="bg-muted/50 tabular-nums"
-                        value={millimesToTnd(totalAllocatedInvoicesMillimes)}
+                        value={millimesToTnd(baseRsMillimes)}
                         readOnly
                       />
                     </div>
@@ -934,9 +980,16 @@ export function PaymentWorkspacePage() {
               {/* Live Summary Banner */}
               <div className="space-y-3 rounded-lg border border-border bg-card p-4">
                 <div className="flex flex-wrap items-center justify-between gap-2 rounded-md border border-border bg-muted/40 px-3 py-2 text-xs">
-                  <span className="font-medium text-muted-foreground">
-                    {t("payments:workspace.summary.balanceEquation")}
-                  </span>
+                  <div className="flex flex-wrap items-center gap-2">
+                    <span className="font-medium text-muted-foreground">
+                      {t("payments:workspace.summary.balanceEquation")}
+                    </span>
+                    <Badge variant="outline" className="text-[11px] font-normal">
+                      {t("payments:workspace.summary.assietteBadge", {
+                        assiette: t(`payments:workspace.assietteOptions.${assietteType}`)
+                      })}
+                    </Badge>
+                  </div>
                   <div className="flex flex-wrap items-center gap-1.5 text-foreground">
                     <span className="text-muted-foreground">
                       {t("payments:workspace.summary.collected")}
@@ -974,7 +1027,7 @@ export function PaymentWorkspacePage() {
                       {t("payments:workspace.summary.baseRs")}
                     </div>
                     <div dir="ltr" className="text-base font-semibold tabular-nums">
-                      {millimesToTnd(totalAllocatedInvoicesMillimes)} TND
+                      {millimesToTnd(baseRsMillimes)} TND
                     </div>
                   </div>
                   <div>
@@ -1210,6 +1263,16 @@ export function PaymentWorkspacePage() {
                                   className="ms-2 border-amber-500/50 text-[10px] text-amber-700 dark:text-amber-300"
                                 >
                                   {t("payments:workspace.retainedRsInvoiceBadge")}
+                                </Badge>
+                              )}
+                              {parseTndToMillimes(inv.montant_rs_deja_retenu_tnd) > 0n && (
+                                <Badge
+                                  variant="secondary"
+                                  className="ms-2 text-[10px] font-normal tabular-nums"
+                                >
+                                  {t("payments:workspace.alreadyWithheldRsBadge", {
+                                    amount: inv.montant_rs_deja_retenu_tnd
+                                  })}
                                 </Badge>
                               )}
                             </td>

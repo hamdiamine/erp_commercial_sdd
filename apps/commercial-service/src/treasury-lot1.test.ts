@@ -61,6 +61,7 @@ interface SharedTreasuryStore {
       date_facture: Date;
       date_echeance: Date;
       montant_ht: string;
+      timbre_fiscal?: string;
       montant_ttc: string;
       net_a_payer_ttc: string;
       montant_avoirs_tnd: string;
@@ -308,7 +309,29 @@ class InMemoryPaymentsRepository implements PaymentsRepository {
         inv.statut_facture === "VALIDEE" &&
         tndToMillimesBigInt(inv.reliquat_tnd) > 0n
       ) {
-        invoices.push({ ...inv, has_retained_withholding_tax: false });
+        const timbreStr = inv.timbre_fiscal ?? "0.000";
+        const netM = tndToMillimesBigInt(inv.net_a_payer_ttc);
+        const timbreM = tndToMillimesBigInt(timbreStr);
+        const ttcHorsTimbreM = netM > timbreM ? netM - timbreM : 0n;
+        let rsDejaRetenuM = 0n;
+        for (const p of this.store.payments) {
+          if (
+            p.tenant_id === tenantId &&
+            p.statut !== "ANNULE" &&
+            p.withholding_tax &&
+            p.withholding_tax.statut_certificat !== "ANNULE" &&
+            p.allocations.some((a) => a.facture_id === inv.id && a.statut === "ACTIF")
+          ) {
+            rsDejaRetenuM += tndToMillimesBigInt(p.withholding_tax.montant_rs_tnd);
+          }
+        }
+        invoices.push({
+          ...inv,
+          timbre_fiscal: timbreStr,
+          total_ttc_hors_timbre_tnd: millimesBigIntToTnd(ttcHorsTimbreM),
+          montant_rs_deja_retenu_tnd: millimesBigIntToTnd(rsDejaRetenuM),
+          has_retained_withholding_tax: false
+        });
       }
     }
     invoices.sort((a, b) => a.date_echeance.getTime() - b.date_echeance.getTime());
@@ -1314,5 +1337,126 @@ describe("04-payments-collections — Lot 1 (Accounts, Payments, RS, Allocations
       headers: headersFor(TENANT_B, USER_B)
     });
     expect(resCrossPay.statusCode).toBe(404);
+  });
+
+  it("Exposes TTC hors timbre, timbre_fiscal & montant_rs_deja_retenu_tnd and accepts manual RS (0.000 then 11.900)", async () => {
+    const { app, store, customerId } = createTestContext();
+
+    const invTypeId = crypto.randomUUID();
+    store.invoices.set(invTypeId, {
+      id: invTypeId,
+      tenant_id: TENANT_A,
+      client_id: customerId,
+      reference_facture: "FAC-2026-RS01",
+      date_facture: new Date("2026-06-10T00:00:00.000Z"),
+      date_echeance: new Date("2026-07-10T00:00:00.000Z"),
+      montant_ht: "1000.000",
+      timbre_fiscal: "1.000",
+      montant_ttc: "1191.000",
+      net_a_payer_ttc: "1191.000",
+      montant_avoirs_tnd: "0.000",
+      montant_regle_tnd: "0.000",
+      reliquat_tnd: "1191.000",
+      statut_facture: "VALIDEE",
+      statut_reglement: "NON_REGLEE",
+      modalite_paiement: {
+        id: crypto.randomUUID(),
+        code: "VIR30",
+        libelle_fr: "Virement 30j",
+        mode_reglement: "VIREMENT",
+        taux_rs_defaut: "1.00"
+      },
+      echeancier: [
+        {
+          id: crypto.randomUUID(),
+          numero_tranche: 1,
+          date_echeance: new Date("2026-07-10T00:00:00.000Z"),
+          montant_tnd: "1191.000",
+          montant_regle_tnd: "0.000",
+          statut: "EN_ATTENTE"
+        }
+      ]
+    });
+
+    const resBank = await app.inject({
+      method: "POST",
+      url: "/api/treasury/accounts",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        code: "BNK-RS",
+        libelle_fr: "Banque RS",
+        type_compte: "BANQUE",
+        banque_nom: "BIAT",
+        rib_iban: "08101000123456789012"
+      }
+    });
+    const bank = resBank.json();
+
+    // 1. Check exposed fields on unpaid invoices endpoint
+    const resUnpaidBefore = await app.inject({
+      method: "GET",
+      url: `/api/payments/customers/${customerId}/unpaid-invoices`,
+      headers: headersFor(TENANT_A, USER_A)
+    });
+    expect(resUnpaidBefore.statusCode).toBe(200);
+    const invBefore = resUnpaidBefore
+      .json()
+      .invoices.find((i: { id: string }) => i.id === invTypeId);
+    expect(invBefore).toBeDefined();
+    expect(invBefore.montant_ht).toBe("1000.000");
+    expect(invBefore.timbre_fiscal).toBe("1.000");
+    expect(invBefore.total_ttc_hors_timbre_tnd).toBe("1190.000");
+    expect(invBefore.net_a_payer_ttc).toBe("1191.000");
+    expect(invBefore.reliquat_tnd).toBe("1191.000");
+    expect(invBefore.montant_rs_deja_retenu_tnd).toBe("0.000");
+
+    // 2. Tranche 1: 500.000 imputed with manual RS = 0.000 (withholding_tax: null)
+    const resT1 = await app.inject({
+      method: "POST",
+      url: "/api/payments",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        client_id: customerId,
+        date_reglement: "2026-06-15",
+        mode_reglement: "VIREMENT",
+        compte_tresorerie_id: bank.id,
+        reference_piece: "VIR-RS-T1",
+        montant_encaisse_tnd: "500.000",
+        withholding_tax: null,
+        allocations: [{ facture_id: invTypeId, montant_impute_tnd: "500.000" }]
+      }
+    });
+    expect(resT1.statusCode).toBe(201);
+    expect(resT1.json().montant_rs_tnd).toBe("0.000");
+    expect(store.invoices.get(invTypeId)?.reliquat_tnd).toBe("691.000");
+
+    // 3. Tranche 2: 691.000 balance with manual full-invoice RS = 11.900 (Encaissé = 679.100)
+    const resT2 = await app.inject({
+      method: "POST",
+      url: "/api/payments",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        client_id: customerId,
+        date_reglement: "2026-06-25",
+        mode_reglement: "VIREMENT",
+        compte_tresorerie_id: bank.id,
+        reference_piece: "VIR-RS-T2",
+        montant_encaisse_tnd: "679.100",
+        withholding_tax: {
+          taux_rs_pct: "1.00",
+          assiette_type: "TTC",
+          montant_assiette_tnd: "690.420",
+          montant_rs_tnd: "11.900"
+        },
+        allocations: [{ facture_id: invTypeId, montant_impute_tnd: "691.000" }]
+      }
+    });
+    expect(resT2.statusCode).toBe(201);
+    const t2 = resT2.json();
+    expect(t2.montant_encaisse_tnd).toBe("679.100");
+    expect(t2.montant_rs_tnd).toBe("11.900");
+    expect(t2.montant_total_tnd).toBe("691.000");
+    expect(store.invoices.get(invTypeId)?.reliquat_tnd).toBe("0.000");
+    expect(store.invoices.get(invTypeId)?.statut_reglement).toBe("REGLEE_TOTALEMENT");
   });
 });

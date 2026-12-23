@@ -160,11 +160,14 @@ export interface CustomerUnpaidSummaryDto {
     echue: boolean;
     jours_retard: number;
     montant_ht: string;
+    timbre_fiscal: string;
+    total_ttc_hors_timbre_tnd: string;
     montant_ttc: string;
     net_a_payer_ttc: string;
     montant_avoirs_tnd: string;
     montant_regle_tnd: string;
     reliquat_tnd: string;
+    montant_rs_deja_retenu_tnd: string;
     statut_reglement: UnpaidInvoiceRecord["statut_reglement"];
     has_retained_withholding_tax: boolean;
     modalite_paiement: UnpaidInvoiceRecord["modalite_paiement"];
@@ -395,11 +398,14 @@ export class PaymentsService {
         echue,
         jours_retard: echue ? diffDays : 0,
         montant_ht: inv.montant_ht,
+        timbre_fiscal: inv.timbre_fiscal,
+        total_ttc_hors_timbre_tnd: inv.total_ttc_hors_timbre_tnd,
         montant_ttc: inv.montant_ttc,
         net_a_payer_ttc: inv.net_a_payer_ttc,
         montant_avoirs_tnd: inv.montant_avoirs_tnd,
         montant_regle_tnd: inv.montant_regle_tnd,
         reliquat_tnd: inv.reliquat_tnd,
+        montant_rs_deja_retenu_tnd: inv.montant_rs_deja_retenu_tnd,
         statut_reglement: inv.statut_reglement,
         has_retained_withholding_tax: inv.has_retained_withholding_tax,
         modalite_paiement: inv.modalite_paiement,

@@ -188,11 +188,14 @@ export interface UnpaidInvoiceRecord {
   date_facture: Date;
   date_echeance: Date;
   montant_ht: string;
+  timbre_fiscal: string;
+  total_ttc_hors_timbre_tnd: string;
   montant_ttc: string;
   net_a_payer_ttc: string;
   montant_avoirs_tnd: string;
   montant_regle_tnd: string;
   reliquat_tnd: string;
+  montant_rs_deja_retenu_tnd: string;
   statut_facture: InvoiceStatus;
   statut_reglement: PaymentSettlementStatus;
   has_retained_withholding_tax: boolean;
@@ -1009,12 +1012,27 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
           payment_allocations: {
             where: {
               reglement: {
-                statut: "IMPAYE",
-                politique_impaye_appliquee: "REOUVERTURE_FACTURE",
-                withholding_tax: { statut_certificat: "RECU" }
+                statut: { not: "ANNULE" },
+                withholding_tax: { isNot: null }
               }
             },
-            select: { id: true }
+            select: {
+              id: true,
+              statut: true,
+              reglement: {
+                select: {
+                  id: true,
+                  statut: true,
+                  politique_impaye_appliquee: true,
+                  withholding_tax: {
+                    select: {
+                      statut_certificat: true,
+                      montant_rs_tnd: true
+                    }
+                  }
+                }
+              }
+            }
           }
         },
         orderBy: [{ date_echeance: "asc" }, { date_facture: "asc" }]
@@ -1045,36 +1063,71 @@ export class PrismaPaymentsRepository implements PaymentsRepository {
     return {
       customer,
       politique_traitement_impaye: runtimeParams.politique_traitement_impaye,
-      invoices: invoiceRows.map((inv) => ({
-        id: inv.id,
-        reference_facture: inv.reference_facture,
-        date_facture: inv.date_facture,
-        date_echeance: inv.date_echeance,
-        montant_ht: inv.montant_ht.toFixed(3),
-        montant_ttc: inv.montant_ttc.toFixed(3),
-        net_a_payer_ttc: inv.net_a_payer_ttc.toFixed(3),
-        montant_avoirs_tnd: inv.montant_avoirs_tnd.toFixed(3),
-        montant_regle_tnd: inv.montant_regle_tnd.toFixed(3),
-        reliquat_tnd: inv.reliquat_tnd.toFixed(3),
-        statut_facture: inv.statut_facture,
-        statut_reglement: inv.statut_reglement,
-        has_retained_withholding_tax: inv.payment_allocations.length > 0,
-        modalite_paiement: {
-          id: inv.modalite_paiement.id,
-          code: inv.modalite_paiement.code,
-          libelle_fr: inv.modalite_paiement.libelle_fr,
-          mode_reglement: inv.modalite_paiement.mode_reglement,
-          taux_rs_defaut: inv.modalite_paiement.taux_rs_defaut.toFixed(2)
-        },
-        echeancier: inv.echeancier.map((tr) => ({
-          id: tr.id,
-          numero_tranche: tr.numero_tranche,
-          date_echeance: tr.date_echeance,
-          montant_tnd: tr.montant_tnd.toFixed(3),
-          montant_regle_tnd: tr.montant_regle_tnd.toFixed(3),
-          statut: tr.statut
-        }))
-      })),
+      invoices: invoiceRows.map((inv) => {
+        const netAPayerMillimes = tndToMillimesBigInt(inv.net_a_payer_ttc);
+        const timbreMillimes = tndToMillimesBigInt(inv.timbre_fiscal);
+        const ttcHorsTimbreMillimes =
+          netAPayerMillimes > timbreMillimes ? netAPayerMillimes - timbreMillimes : 0n;
+
+        const seenRsPaymentIds = new Set<string>();
+        let rsDejaRetenuMillimes = 0n;
+        let hasRetainedWithholdingTax = false;
+
+        for (const alloc of inv.payment_allocations) {
+          const wt = alloc.reglement.withholding_tax;
+          if (!wt || wt.statut_certificat === "ANNULE") continue;
+
+          const isRetainedAfterBounce =
+            alloc.reglement.statut === "IMPAYE" &&
+            alloc.reglement.politique_impaye_appliquee === "REOUVERTURE_FACTURE" &&
+            wt.statut_certificat === "RECU";
+          if (isRetainedAfterBounce) {
+            hasRetainedWithholdingTax = true;
+          }
+
+          if (
+            (alloc.statut === "ACTIF" || isRetainedAfterBounce) &&
+            !seenRsPaymentIds.has(alloc.reglement.id)
+          ) {
+            seenRsPaymentIds.add(alloc.reglement.id);
+            rsDejaRetenuMillimes += tndToMillimesBigInt(wt.montant_rs_tnd);
+          }
+        }
+
+        return {
+          id: inv.id,
+          reference_facture: inv.reference_facture,
+          date_facture: inv.date_facture,
+          date_echeance: inv.date_echeance,
+          montant_ht: inv.montant_ht.toFixed(3),
+          timbre_fiscal: inv.timbre_fiscal.toFixed(3),
+          total_ttc_hors_timbre_tnd: millimesBigIntToTnd(ttcHorsTimbreMillimes),
+          montant_ttc: inv.montant_ttc.toFixed(3),
+          net_a_payer_ttc: inv.net_a_payer_ttc.toFixed(3),
+          montant_avoirs_tnd: inv.montant_avoirs_tnd.toFixed(3),
+          montant_regle_tnd: inv.montant_regle_tnd.toFixed(3),
+          reliquat_tnd: inv.reliquat_tnd.toFixed(3),
+          montant_rs_deja_retenu_tnd: millimesBigIntToTnd(rsDejaRetenuMillimes),
+          statut_facture: inv.statut_facture,
+          statut_reglement: inv.statut_reglement,
+          has_retained_withholding_tax: hasRetainedWithholdingTax,
+          modalite_paiement: {
+            id: inv.modalite_paiement.id,
+            code: inv.modalite_paiement.code,
+            libelle_fr: inv.modalite_paiement.libelle_fr,
+            mode_reglement: inv.modalite_paiement.mode_reglement,
+            taux_rs_defaut: inv.modalite_paiement.taux_rs_defaut.toFixed(2)
+          },
+          echeancier: inv.echeancier.map((tr) => ({
+            id: tr.id,
+            numero_tranche: tr.numero_tranche,
+            date_echeance: tr.date_echeance,
+            montant_tnd: tr.montant_tnd.toFixed(3),
+            montant_regle_tnd: tr.montant_regle_tnd.toFixed(3),
+            statut: tr.statut
+          }))
+        };
+      }),
       bounced_payments: bouncedRows.map(mapPayment),
       advances: advanceRows.map(mapPayment)
     };

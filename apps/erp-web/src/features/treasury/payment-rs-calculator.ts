@@ -1,4 +1,13 @@
 import { halfUpDiv } from "@repo/fiscal-tn";
+import type { WithholdingTaxBase } from "./types.js";
+
+export interface InvoiceFiscalBasis {
+  id: string;
+  montant_ht: string;
+  timbre_fiscal?: string;
+  total_ttc_hors_timbre_tnd?: string;
+  net_a_payer_ttc: string;
+}
 
 export function parseTndToMillimes(raw: string): bigint {
   const cleaned = raw.replace(",", ".").trim();
@@ -25,7 +34,73 @@ export function sumAmountsMapMillimes(map: Record<string, string>): bigint {
 }
 
 /**
- * Computes Withholding Tax (RS) strictly from the invoice allocation base (`baseRsMillimes`)
+ * Resolves the full-invoice RS fiscal base (`assietteTotaleFacture`) in millimes
+ * according to the tenant `RS_ASSIETTE_DEFAUT` setting:
+ * - "TTC": TTC excluding stamp duty (`total_ttc_hors_timbre_tnd` = `net_a_payer_ttc - timbre_fiscal`)
+ * - "HT": Net HT (`montant_ht`)
+ */
+export function computeInvoiceRsAssietteMillimes(
+  invoice: InvoiceFiscalBasis,
+  assietteType: WithholdingTaxBase
+): bigint {
+  if (assietteType === "HT") {
+    return parseTndToMillimes(invoice.montant_ht);
+  }
+  if (invoice.total_ttc_hors_timbre_tnd !== undefined) {
+    return parseTndToMillimes(invoice.total_ttc_hors_timbre_tnd);
+  }
+  const netAPayer = parseTndToMillimes(invoice.net_a_payer_ttc);
+  const timbre = parseTndToMillimes(invoice.timbre_fiscal ?? "0.000");
+  return netAPayer > timbre ? netAPayer - timbre : 0n;
+}
+
+/**
+ * Computes the prorated RS base (`baseRsLigne`) for a single invoice allocation:
+ * - Full invoice payment (`montantImpute === netAPayer`): exact `assietteTotaleFacture`
+ * - Partial payment / balance settlement: `roundHalfUp3(montantImpute * assietteTotaleFacture / netAPayer)`
+ */
+export function computeInvoiceLineBaseRsMillimes(
+  montantImputeMillimes: bigint,
+  invoice: InvoiceFiscalBasis | undefined,
+  assietteType: WithholdingTaxBase
+): bigint {
+  if (montantImputeMillimes <= 0n) return 0n;
+  if (!invoice) return montantImputeMillimes;
+
+  const netAPayerMillimes = parseTndToMillimes(invoice.net_a_payer_ttc);
+  const assietteTotaleMillimes = computeInvoiceRsAssietteMillimes(invoice, assietteType);
+  if (netAPayerMillimes <= 0n || assietteTotaleMillimes <= 0n) return 0n;
+
+  if (montantImputeMillimes === netAPayerMillimes) {
+    return assietteTotaleMillimes;
+  }
+
+  return halfUpDiv(montantImputeMillimes * assietteTotaleMillimes, netAPayerMillimes);
+}
+
+/**
+ * Aggregates `baseRsTnd` strictly over selected invoices (bounced-piece regularizations are excluded).
+ */
+export function computeTotalBaseRsMillimes(
+  allocationsMap: Record<string, string>,
+  invoices: readonly InvoiceFiscalBasis[] | ReadonlyMap<string, InvoiceFiscalBasis>,
+  assietteType: WithholdingTaxBase
+): bigint {
+  const byId: ReadonlyMap<string, InvoiceFiscalBasis> = Array.isArray(invoices)
+    ? new Map(invoices.map((inv: InvoiceFiscalBasis) => [inv.id, inv] as const))
+    : (invoices as ReadonlyMap<string, InvoiceFiscalBasis>);
+
+  let total = 0n;
+  for (const [invoiceId, rawAmount] of Object.entries(allocationsMap)) {
+    const imputed = parseTndToMillimes(rawAmount);
+    if (imputed <= 0n) continue;
+    total += computeInvoiceLineBaseRsMillimes(imputed, byId.get(invoiceId), assietteType);
+  }
+  return total;
+}
+
+/**
+ * Computes Withholding Tax (RS) strictly from the fiscal base (`baseRsMillimes`)
  * using exact BigInt Half-Up rounding to the millime.
  * Never derives RS from `montantEncaisse`.
  */
@@ -42,20 +117,25 @@ export function computeAutoRsMillimes(
 
 /**
  * Computes the suggested collected amount:
- * (baseRsMillimes - rsMillimes) + totalRegularizedMillimes
+ * (SUM(factures.montantImpute) - montantRsTnd) + SUM(regularisations.montantImpute)
  */
 export function computeSuggestedEncaisseMillimes(
-  baseRsMillimes: bigint,
+  totalAllocatedInvoicesMillimes: bigint,
   rsMillimes: bigint,
   totalRegularizedMillimes: bigint
 ): bigint {
-  const netInvoices = baseRsMillimes > rsMillimes ? baseRsMillimes - rsMillimes : 0n;
+  const netInvoices =
+    totalAllocatedInvoicesMillimes > rsMillimes
+      ? totalAllocatedInvoicesMillimes - rsMillimes
+      : 0n;
   return netInvoices + totalRegularizedMillimes;
 }
 
 export interface PaymentCascadeInput {
   allocationsMap: Record<string, string>;
   regularizationsMap: Record<string, string>;
+  invoices?: readonly InvoiceFiscalBasis[];
+  assietteType?: WithholdingTaxBase;
   applyRs: boolean;
   tauxRsPct: string;
   manualRsOverride?: string | null;
@@ -63,6 +143,7 @@ export interface PaymentCascadeInput {
 }
 
 export interface PaymentCascadeResult {
+  totalAllocatedInvoicesMillimes: bigint;
   baseRsMillimes: bigint;
   totalRegularizedMillimes: bigint;
   rsMillimes: bigint;
@@ -74,9 +155,15 @@ export interface PaymentCascadeResult {
 }
 
 export function computePaymentCascade(input: PaymentCascadeInput): PaymentCascadeResult {
-  const baseRsMillimes = sumAmountsMapMillimes(input.allocationsMap);
+  const assietteType: WithholdingTaxBase = input.assietteType ?? "TTC";
+  const totalAllocatedInvoicesMillimes = sumAmountsMapMillimes(input.allocationsMap);
   const totalRegularizedMillimes = sumAmountsMapMillimes(input.regularizationsMap);
-  const isRsLockedByPureRegularization = totalRegularizedMillimes > 0n && baseRsMillimes === 0n;
+  const baseRsMillimes = input.invoices
+    ? computeTotalBaseRsMillimes(input.allocationsMap, input.invoices, assietteType)
+    : totalAllocatedInvoicesMillimes;
+
+  const isRsLockedByPureRegularization =
+    totalRegularizedMillimes > 0n && totalAllocatedInvoicesMillimes === 0n;
   const effectiveApplyRs = input.applyRs && !isRsLockedByPureRegularization;
 
   let rsMillimes = 0n;
@@ -92,14 +179,19 @@ export function computePaymentCascade(input: PaymentCascadeInput): PaymentCascad
     }
   }
 
-  const hasSelections = baseRsMillimes > 0n || totalRegularizedMillimes > 0n;
+  const hasSelections = totalAllocatedInvoicesMillimes > 0n || totalRegularizedMillimes > 0n;
   const montantEncaisseTnd = hasSelections
     ? millimesToTnd(
-        computeSuggestedEncaisseMillimes(baseRsMillimes, rsMillimes, totalRegularizedMillimes)
+        computeSuggestedEncaisseMillimes(
+          totalAllocatedInvoicesMillimes,
+          rsMillimes,
+          totalRegularizedMillimes
+        )
       )
     : input.currentMontantEncaisse;
 
   return {
+    totalAllocatedInvoicesMillimes,
     baseRsMillimes,
     totalRegularizedMillimes,
     rsMillimes,
