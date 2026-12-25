@@ -74,7 +74,7 @@ tags:
   - name: Inventory - Warehouses
     description: Gestion multi-dépôts par tenant et dépôt principal par défaut (stk_depot)
   - name: Inventory - Stock
-    description: États de stock par dépôt, CUMP, Grand Livre immuable (stk_mouvement) et ajustements manuels
+    description: États de stock par dépôt, CUMP, Grand Livre immuable (stk_mouvement), mouvements manuels autorisés, contre-passations et clôture d'exercice
   - name: Inventory - Transfers
     description: Transferts inter-dépôts atomiques (stk_transfert)
   - name: Inventory - Inventories
@@ -5265,19 +5265,61 @@ paths:
         '401': { $ref: '#/components/responses/Unauthorized' }
         '403': { $ref: '#/components/responses/Forbidden' }
 
-  /api/inventory/adjustments:
+  /api/inventory/movements/manual:
     post:
       tags: [Inventory - Stock]
-      summary: Enregistrer un ajustement manuel de stock (AJUSTEMENT_MANUEL)
+      summary: Enregistrer un mouvement manuel de stock autorisé (INITIALISATION, CONSOMMATION, AJUSTEMENT_ENTREE, AJUSTEMENT_SORTIE)
+      description: >
+        Seuls les 4 types manuels (ManualStockMovementType) sont acceptés.
+        Toute tentative d'envoyer un type automatique (LIVRAISON, ENTREE_ACHAT, RETOUR_CLIENT, etc.)
+        est rejetée avec 400 Bad Request (ERR-STK-AUTO-MOVEMENT-FORBIDDEN).
+        Rejette également toute écriture sur période clôturée (409 Conflict, ERR-STK-PERIOD-LOCKED).
       x-required-permissions: [stock:adjust]
       requestBody:
         required: true
         content:
           application/json:
-            schema: { $ref: '#/components/schemas/CreateStockAdjustmentRequest' }
+            schema: { $ref: '#/components/schemas/CreateManualStockMovementRequest' }
       responses:
         '201':
-          description: Mouvement d'ajustement enregistré
+          description: Mouvement manuel enregistré
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [movement, warnings]
+                properties:
+                  movement: { $ref: '#/components/schemas/StockMovement' }
+                  warnings:
+                    type: array
+                    items: { $ref: '#/components/schemas/StockWarning' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/movements/{id}/reverse:
+    post:
+      tags: [Inventory - Stock]
+      summary: Contre-passer un mouvement de stock existant (génère ANNULATION_SORTIE ou ANNULATION_ENTREE lié par mouvement_origine_id)
+      description: >
+        Écrit un mouvement miroir immuable référençant le mouvement d'origine via mouvement_origine_id.
+        Une sortie génère ANNULATION_SORTIE au cout_unitaire_tnd exact du mouvement annulé.
+        Une entrée génère ANNULATION_ENTREE au CUMP courant avec contrôle strict de la politique de stock négatif.
+        Rejette toute double annulation (409 Conflict, ERR-STK-MOVEMENT-ALREADY-REVERSED)
+        et toute opération sur période clôturée (409 Conflict, ERR-STK-PERIOD-LOCKED).
+      x-required-permissions: [stock:adjust]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/ReverseStockMovementRequest' }
+      responses:
+        '201':
+          description: Mouvement de contre-passation enregistré
           content:
             application/json:
               schema:
@@ -10582,16 +10624,31 @@ components:
 
     StockMovementType:
       type: string
+      description: Nomenclature consolidée TypeMouvementStock (7 ENTREE + 7 SORTIE ; distinction Automatique vs Manuel)
       enum:
+        - INITIALISATION
         - ENTREE_ACHAT
-        - SORTIE_VENTE
         - RETOUR_CLIENT
-        - RETOUR_FOURNISSEUR
-        - TRANSFERT_SORTIE
         - TRANSFERT_ENTREE
         - INVENTAIRE_PLUS
+        - ANNULATION_SORTIE
+        - AJUSTEMENT_ENTREE
+        - LIVRAISON
+        - CONSOMMATION
+        - RETOUR_FOURNISSEUR
+        - TRANSFERT_SORTIE
         - INVENTAIRE_MOINS
-        - AJUSTEMENT_MANUEL
+        - ANNULATION_ENTREE
+        - AJUSTEMENT_SORTIE
+
+    ManualStockMovementType:
+      type: string
+      description: Sous-ensemble strict des types autorisés en saisie manuelle (tout autre type est Automatique et rejeté avec ERR-STK-AUTO-MOVEMENT-FORBIDDEN)
+      enum:
+        - INITIALISATION
+        - CONSOMMATION
+        - AJUSTEMENT_ENTREE
+        - AJUSTEMENT_SORTIE
 
     StockMovementDirection:
       type: string
@@ -10760,20 +10817,35 @@ components:
         source_doc_type: { type: string }
         source_doc_id: { type: [string, 'null'], format: uuid }
         source_doc_numero: { type: [string, 'null'] }
+        mouvement_origine_id: { type: [string, 'null'], format: uuid, description: 'Référence auto-référencée vers le stk_mouvement annulé (obligatoire sur ANNULATION_SORTIE et ANNULATION_ENTREE)' }
+        beneficiaire_ref: { type: [string, 'null'], maxLength: 150, description: 'Référence projet, technicien, SAV ou démo (optionnel sur CONSOMMATION)' }
         motif: { type: [string, 'null'] }
         date_mouvement: { type: string, format: date-time }
         created_by: { type: string, format: uuid }
 
-    CreateStockAdjustmentRequest:
+    CreateManualStockMovementRequest:
       type: object
-      required: [depot_id, article_id, sens, quantite, motif]
+      required: [depot_id, article_id, type_mouvement, quantite]
+      description: >
+        Crée un mouvement manuel autorisé (INITIALISATION, CONSOMMATION, AJUSTEMENT_ENTREE, AJUSTEMENT_SORTIE).
+        cout_unitaire_tnd est obligatoire pour INITIALISATION (et pour AJUSTEMENT_ENTREE si CUMP courant = 0).
+        motif (min 5 caractères) est obligatoire pour CONSOMMATION, AJUSTEMENT_ENTREE et AJUSTEMENT_SORTIE.
       properties:
         depot_id: { type: string, format: uuid }
         article_id: { type: string, format: uuid }
-        sens: { $ref: '#/components/schemas/StockMovementDirection' }
+        type_mouvement: { $ref: '#/components/schemas/ManualStockMovementType' }
         quantite: { type: string, example: '5.000' }
         cout_unitaire_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        motif: { type: [string, 'null'], minLength: 5 }
+        beneficiaire_ref: { type: [string, 'null'], maxLength: 150 }
+        date_mouvement: { type: [string, 'null'], format: date-time }
+
+    ReverseStockMovementRequest:
+      type: object
+      required: [motif]
+      properties:
         motif: { type: string, minLength: 5 }
+        date_mouvement: { type: [string, 'null'], format: date-time }
 
     StockTransferLineInput:
       type: object

@@ -97,7 +97,7 @@ stateDiagram-v2
     - Calcule le **prix unitaire net HT** de la ligne (`net_ht / qte_recue` arrondi Half-Up au millime — hors TVA déductible).
     - Génère atomiquement un mouvement `ENTREE_ACHAT` dans `stk_mouvement` sur `br.depot_id` et **recalcule le CUMP** selon `RG-STK-03`.
   - Passe `stock_mouvement_genere = true`, statut `VALIDE`, et publie `commercial.purchase.receipt.validated`.
-- **RG-BR-05 :** Un BR `VALIDE` ne peut plus être annulé (correction via Avoir Fournisseur avec `retour_stock = true` ou ajustement).
+- **RG-BR-05 :** Un BR `VALIDE` ne peut plus être annulé (correction via Avoir Fournisseur avec `retour_stock = true`, `AJUSTEMENT_SORTIE` ou contre-passation `ANNULATION_ENTREE`).
 
 ### 4.4 Facture Fournisseur (`ach_facture`)
 ```mermaid
