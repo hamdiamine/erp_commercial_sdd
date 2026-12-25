@@ -1,6 +1,7 @@
 import * as React from "react";
 import { useTranslation } from "react-i18next";
-import { CheckCircle2, Info, RotateCcw } from "lucide-react";
+import { toast } from "sonner";
+import { CheckCircle2, Download, Info, Loader2, RotateCcw } from "lucide-react";
 import {
   Badge,
   Button,
@@ -20,7 +21,7 @@ import { DocumentReferenceLink } from "../../../../components/document-links/doc
 import { EmptyState, ErrorState } from "../../../../components/page-states.js";
 import { formatLocalizedDate } from "../../../../lib/format.js";
 import type { SupportedLanguage } from "../../../../i18n/config.js";
-import { useClient360StatementQuery } from "../hooks.js";
+import { downloadClientStatementPdf, useClient360StatementQuery } from "../hooks.js";
 
 function formatTnd(val: string): string {
   const num = Number(val);
@@ -43,6 +44,23 @@ export function StatementTab({ clientId, enabled }: StatementTabProps) {
   const [dateFrom, setDateFrom] = React.useState("");
   const [dateTo, setDateTo] = React.useState("");
   const [page, setPage] = React.useState(1);
+  const [isExportingPdf, setIsExportingPdf] = React.useState(false);
+
+  const handleExportPdf = async () => {
+    setIsExportingPdf(true);
+    try {
+      await downloadClientStatementPdf({
+        clientId,
+        ...(dateFrom ? { dateFrom } : {}),
+        ...(dateTo ? { dateTo } : {}),
+        lang
+      });
+    } catch {
+      toast.error(t("referentials:client360.statement.exportPdfError"));
+    } finally {
+      setIsExportingPdf(false);
+    }
+  };
 
   const query = useClient360StatementQuery(
     clientId,
@@ -132,6 +150,21 @@ export function StatementTab({ clientId, enabled }: StatementTabProps) {
           </div>
 
           <div className="flex flex-wrap items-center gap-2">
+            <Button
+              type="button"
+              variant="outline"
+              size="sm"
+              disabled={isExportingPdf}
+              onClick={() => void handleExportPdf()}
+              className="gap-1.5"
+            >
+              {isExportingPdf ? (
+                <Loader2 className="h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                <Download className="h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              <span>{t("referentials:client360.statement.exportPdf")}</span>
+            </Button>
             {data.isReconciled ? (
               <Badge variant="success" className="gap-1">
                 <CheckCircle2 className="h-3 w-3" aria-hidden="true" />

@@ -37,6 +37,21 @@ export const client360StatementQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(500).default(50)
 });
 
+export const client360StatementPdfQuerySchema = z.object({
+  dateFrom: isoDateSchema.optional(),
+  dateTo: isoDateSchema.optional(),
+  date_from: isoDateSchema.optional(),
+  date_to: isoDateSchema.optional(),
+  lang: z.enum(["fr", "ar"]).default("fr")
+});
+
+export const client360AnalyticsQuerySchema = z.object({
+  period: z.enum(["12m", "current_year", "all"]).default("12m"),
+  topLimit: z.coerce.number().int().min(1).max(20).default(10)
+});
+
 export type Client360Params = z.infer<typeof client360ParamsSchema>;
 export type Client360DashboardQuery = z.infer<typeof client360DashboardQuerySchema>;
 export type Client360StatementQuery = z.infer<typeof client360StatementQuerySchema>;
+export type Client360StatementPdfQuery = z.infer<typeof client360StatementPdfQuerySchema>;
+export type Client360AnalyticsQuery = z.infer<typeof client360AnalyticsQuerySchema>;

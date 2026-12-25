@@ -2,6 +2,7 @@ import * as React from "react";
 import { useParams } from "react-router-dom";
 import { useTranslation } from "react-i18next";
 import {
+  BarChart3,
   BookOpen,
   FileSpreadsheet,
   Info,
@@ -16,6 +17,7 @@ import { Client360AlertsBanner, type Client360AlertActions } from "../../feature
 import { Client360Header } from "../../features/referentials/client-360/client-360-header.js";
 import { Client360Kpis } from "../../features/referentials/client-360/client-360-kpis.js";
 import { useClient360DashboardQuery } from "../../features/referentials/client-360/hooks.js";
+import { AnalyticsTab } from "../../features/referentials/client-360/tabs/analytics-tab.js";
 import { BillingTab } from "../../features/referentials/client-360/tabs/billing-tab.js";
 import { OverviewTab } from "../../features/referentials/client-360/tabs/overview-tab.js";
 import { ProfileTab } from "../../features/referentials/client-360/tabs/profile-tab.js";
@@ -188,6 +190,12 @@ export function Customer360Page() {
       visible: true
     },
     {
+      id: "analytics",
+      label: t("referentials:client360.tabs.analytics"),
+      icon: BarChart3,
+      visible: canSeeSales && dashboard.permissionsScope.sales
+    },
+    {
       id: "statement",
       label: t("referentials:client360.tabs.statement"),
       icon: BookOpen,
@@ -282,6 +290,10 @@ export function Customer360Page() {
       <div>
         {activeTab === "overview" ? (
           <OverviewTab dashboard={dashboard} actions={alertActions} />
+        ) : null}
+
+        {activeTab === "analytics" && canSeeSales && id ? (
+          <AnalyticsTab clientId={id} enabled={activeTab === "analytics"} />
         ) : null}
 
         {activeTab === "statement" && canSeeStatement && id ? (

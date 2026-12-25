@@ -1,13 +1,16 @@
 import * as React from "react";
 import { Link } from "react-router-dom";
 import { useTranslation } from "react-i18next";
+import { toast } from "sonner";
 import {
   ArrowLeft,
   Building2,
   ClipboardList,
   CreditCard,
+  Download,
   FileSpreadsheet,
   FileText,
+  Loader2,
   Mail,
   Pencil,
   Phone,
@@ -18,6 +21,7 @@ import {
 import { Badge, Button, cn } from "@repo/ui";
 import { Can } from "../../auth/can.js";
 import { Client360Switcher } from "./client-360-switcher.js";
+import { downloadClientStatementPdf } from "./hooks.js";
 import type { Client360DashboardResponse, CustomerRiskBadgeStatus } from "./types.js";
 
 const riskBadgeVariant: Record<
@@ -50,6 +54,19 @@ export function Client360Header({
 }: Client360HeaderProps) {
   const { t, i18n } = useTranslation(["referentials", "common"]);
   const isAr = i18n.language === "ar";
+  const lang: "fr" | "ar" = isAr ? "ar" : "fr";
+  const [isExportingPdf, setIsExportingPdf] = React.useState(false);
+
+  const handleExportPdf = async () => {
+    setIsExportingPdf(true);
+    try {
+      await downloadClientStatementPdf({ clientId: profil.id, lang });
+    } catch {
+      toast.error(t("referentials:client360.statement.exportPdfError"));
+    } finally {
+      setIsExportingPdf(false);
+    }
+  };
 
   const categoryLabel =
     isAr && profil.categorieClient.libelleAr
@@ -146,6 +163,34 @@ export function Client360Header({
               aria-hidden="true"
             />
           </Button>
+
+          <Can
+            anyOf={[
+              "referentials:read",
+              "customers:manage",
+              "sales:read",
+              "sales.invoices.read",
+              "treasury:read",
+              "payment:create",
+              "payment:allocate"
+            ]}
+          >
+            <Button
+              type="button"
+              size="sm"
+              variant="ghost"
+              disabled={isExportingPdf}
+              onClick={() => void handleExportPdf()}
+              className="text-muted-foreground hover:text-foreground"
+            >
+              {isExportingPdf ? (
+                <Loader2 className="me-1.5 h-3.5 w-3.5 animate-spin" aria-hidden="true" />
+              ) : (
+                <Download className="me-1.5 h-3.5 w-3.5" aria-hidden="true" />
+              )}
+              {t("referentials:client360.statement.exportPdfShort")}
+            </Button>
+          </Can>
 
           <Can permission="customers:manage">
             <Button asChild size="sm" variant="ghost" className="text-muted-foreground hover:text-foreground">

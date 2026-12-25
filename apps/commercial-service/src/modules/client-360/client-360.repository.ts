@@ -74,6 +74,89 @@ export interface Client360StatementRawData {
   openBouncedPayments: OpenBouncedPaymentInput[];
 }
 
+export interface Client360StatementPdfContext {
+  tenant: {
+    companyName: string;
+    taxId: string | null;
+    rneNumber: string | null;
+    address: string | null;
+    phone: string | null;
+    email: string | null;
+  };
+  client: {
+    code: string;
+    raisonSociale: string;
+    matriculeFiscal: string;
+    adresse: string;
+    telephone: string | null;
+    emailFacturation: string | null;
+  };
+  portfolioInProgressMillimes: bigint;
+  portfolioInProgressCount: number;
+  rsPendingMillimes: bigint;
+  rsPendingCount: number;
+}
+
+export interface Client360AnalyticsInvoiceSummary {
+  dateFacture: string;
+  montantHtMillimes: bigint;
+}
+
+export interface Client360AnalyticsCreditNoteSummary {
+  dateAvoir: string;
+  montantHtMillimes: bigint;
+}
+
+export interface Client360AnalyticsArticleLine {
+  articleId: string;
+  code: string;
+  designationFr: string;
+  designationAr: string | null;
+  quantiteMillimes: bigint;
+  netHtMillimes: bigint;
+  montantTtcMillimes: bigint;
+  dateDocument: string;
+}
+
+export interface Client360AnalyticsArticleCreditLine {
+  articleId: string;
+  quantiteMillimes: bigint;
+  netHtMillimes: bigint;
+  montantTtcMillimes: bigint;
+}
+
+export interface Client360AnalyticsSettledInvoice {
+  id: string;
+  dateFacture: string;
+  dateEcheance: string;
+  netAPayerMillimes: bigint;
+  allocations: Array<{
+    montantImputeMillimes: bigint;
+    paymentStatut: string;
+    dateReglement: string;
+    dateEncaissement: string | null;
+    politiqueImpayeAppliquee: string | null;
+    regularizationDates: string[];
+  }>;
+}
+
+export interface Client360AnalyticsBouncedIncident {
+  id: string;
+  nbRejets: number;
+  montantEncaisseMillimes: bigint;
+}
+
+export interface Client360AnalyticsRawData {
+  exists: boolean;
+  delaiContractuelJours: number | null;
+  monthlyInvoices: Client360AnalyticsInvoiceSummary[];
+  monthlyCreditNotes: Client360AnalyticsCreditNoteSummary[];
+  invoiceArticleLines: Client360AnalyticsArticleLine[];
+  creditNoteArticleLines: Client360AnalyticsArticleCreditLine[];
+  settledInvoices: Client360AnalyticsSettledInvoice[];
+  bouncedIncidents12m: Client360AnalyticsBouncedIncident[];
+}
+
 export interface Client360Repository {
   getDashboardRawData(params: {
     tenantId: string;
@@ -89,6 +172,21 @@ export interface Client360Repository {
     tenantId: string;
     clientId: string;
   }): Promise<Client360StatementRawData>;
+
+  getStatementPdfContext(params: {
+    tenantId: string;
+    clientId: string;
+  }): Promise<Client360StatementPdfContext | null>;
+
+  getAnalyticsRawData(params: {
+    tenantId: string;
+    clientId: string;
+    monthlyRangeStart: Date;
+    monthlyRangeEnd: Date;
+    periodStart?: Date;
+    periodEnd?: Date;
+    bouncedStartDate: Date;
+  }): Promise<Client360AnalyticsRawData>;
 }
 
 export class PrismaClient360Repository implements Client360Repository {
@@ -668,6 +766,356 @@ export class PrismaClient360Repository implements Client360Repository {
       payments,
       openInvoices,
       openBouncedPayments
+    };
+  }
+
+  async getStatementPdfContext(params: {
+    tenantId: string;
+    clientId: string;
+  }): Promise<Client360StatementPdfContext | null> {
+    const { tenantId, clientId } = params;
+
+    const [customer, companyParams, portfolioAgg, rsPendingAgg] = await Promise.all([
+      this.prisma.customer.findFirst({
+        where: { tenant_id: tenantId, id: clientId },
+        select: {
+          code_client: true,
+          raison_sociale: true,
+          matricule_fiscal: true,
+          adresse: true,
+          telephone: true,
+          email_facturation: true
+        }
+      }),
+      this.prisma.generalParameter.findMany({
+        where: {
+          tenant_id: tenantId,
+          code: {
+            in: [
+              "COMPANY_NAME",
+              "COMPANY_TAX_ID",
+              "COMPANY_RNE",
+              "COMPANY_ADDRESS",
+              "COMPANY_PHONE",
+              "COMPANY_EMAIL"
+            ]
+          }
+        },
+        select: { code: true, valeur_string: true }
+      }),
+      this.prisma.customerPayment.aggregate({
+        where: {
+          tenant_id: tenantId,
+          client_id: clientId,
+          mode_reglement: { in: ["CHEQUE", "EFFET_TRAITE"] },
+          statut: { in: ["EN_PORTEFEUILLE", "REMIS_EN_BANQUE"] }
+        },
+        _sum: { montant_encaisse_tnd: true },
+        _count: { id: true }
+      }),
+      this.prisma.withholdingTax.aggregate({
+        where: {
+          tenant_id: tenantId,
+          statut_certificat: "EN_ATTENTE",
+          reglement: {
+            tenant_id: tenantId,
+            client_id: clientId,
+            statut: { notIn: ["ANNULE", "BROUILLON"] }
+          }
+        },
+        _sum: { montant_rs_tnd: true },
+        _count: { id: true }
+      })
+    ]);
+
+    if (!customer) {
+      return null;
+    }
+
+    const paramMap = new Map<string, string>();
+    for (const row of companyParams) {
+      if (row.valeur_string && row.valeur_string.trim().length > 0) {
+        paramMap.set(row.code, row.valeur_string.trim());
+      }
+    }
+
+    return {
+      tenant: {
+        companyName: paramMap.get("COMPANY_NAME") ?? "SOCIETE EMETTRICE",
+        taxId: paramMap.get("COMPANY_TAX_ID") ?? null,
+        rneNumber: paramMap.get("COMPANY_RNE") ?? null,
+        address: paramMap.get("COMPANY_ADDRESS") ?? null,
+        phone: paramMap.get("COMPANY_PHONE") ?? null,
+        email: paramMap.get("COMPANY_EMAIL") ?? null
+      },
+      client: {
+        code: customer.code_client,
+        raisonSociale: customer.raison_sociale,
+        matriculeFiscal: customer.matricule_fiscal,
+        adresse: customer.adresse,
+        telephone: customer.telephone,
+        emailFacturation: customer.email_facturation
+      },
+      portfolioInProgressMillimes: decimalToMillimes(portfolioAgg._sum.montant_encaisse_tnd),
+      portfolioInProgressCount: portfolioAgg._count.id,
+      rsPendingMillimes: decimalToMillimes(rsPendingAgg._sum.montant_rs_tnd),
+      rsPendingCount: rsPendingAgg._count.id
+    };
+  }
+
+  async getAnalyticsRawData(params: {
+    tenantId: string;
+    clientId: string;
+    monthlyRangeStart: Date;
+    monthlyRangeEnd: Date;
+    periodStart?: Date;
+    periodEnd?: Date;
+    bouncedStartDate: Date;
+  }): Promise<Client360AnalyticsRawData> {
+    const {
+      tenantId,
+      clientId,
+      monthlyRangeStart,
+      monthlyRangeEnd,
+      periodStart,
+      periodEnd,
+      bouncedStartDate
+    } = params;
+
+    const customer = await this.prisma.customer.findFirst({
+      where: { tenant_id: tenantId, id: clientId },
+      select: {
+        id: true,
+        modalite_paiement: {
+          select: { nb_jours: true }
+        }
+      }
+    });
+
+    if (!customer) {
+      return {
+        exists: false,
+        delaiContractuelJours: null,
+        monthlyInvoices: [],
+        monthlyCreditNotes: [],
+        invoiceArticleLines: [],
+        creditNoteArticleLines: [],
+        settledInvoices: [],
+        bouncedIncidents12m: []
+      };
+    }
+
+    const invoicePeriodDateFilter =
+      periodStart && periodEnd
+        ? { date_facture: { gte: periodStart, lte: periodEnd } }
+        : {};
+    const creditNotePeriodDateFilter =
+      periodStart && periodEnd
+        ? { date_avoir: { gte: periodStart, lte: periodEnd } }
+        : {};
+
+    const [
+      monthlyInvoiceRows,
+      monthlyCreditNoteRows,
+      invoiceLineRows,
+      creditNoteLineRows,
+      settledInvoiceRows,
+      bouncedRows
+    ] = await Promise.all([
+      this.prisma.salesInvoice.findMany({
+        where: {
+          tenant_id: tenantId,
+          client_id: clientId,
+          statut_facture: { in: ["VALIDEE", "ANNULEE_PAR_AVOIR"] },
+          date_facture: { gte: monthlyRangeStart, lte: monthlyRangeEnd }
+        },
+        select: {
+          date_facture: true,
+          montant_ht: true
+        }
+      }),
+      this.prisma.salesCreditNote.findMany({
+        where: {
+          tenant_id: tenantId,
+          client_id: clientId,
+          statut: "VALIDEE",
+          date_avoir: { gte: monthlyRangeStart, lte: monthlyRangeEnd }
+        },
+        select: {
+          date_avoir: true,
+          montant_ht: true
+        }
+      }),
+      this.prisma.salesInvoiceLine.findMany({
+        where: {
+          tenant_id: tenantId,
+          facture: {
+            tenant_id: tenantId,
+            client_id: clientId,
+            statut_facture: { in: ["VALIDEE", "ANNULEE_PAR_AVOIR"] },
+            ...invoicePeriodDateFilter
+          }
+        },
+        select: {
+          article_id: true,
+          code_article_snapshot: true,
+          designation_snapshot_fr: true,
+          designation_snapshot_ar: true,
+          quantite: true,
+          net_ht: true,
+          montant_ttc: true,
+          facture: {
+            select: { date_facture: true }
+          }
+        }
+      }),
+      this.prisma.salesCreditNoteLine.findMany({
+        where: {
+          tenant_id: tenantId,
+          article_id: { not: null },
+          avoir: {
+            tenant_id: tenantId,
+            client_id: clientId,
+            statut: "VALIDEE",
+            ...creditNotePeriodDateFilter
+          }
+        },
+        select: {
+          article_id: true,
+          quantite: true,
+          net_ht: true,
+          montant_ttc: true
+        }
+      }),
+      this.prisma.salesInvoice.findMany({
+        where: {
+          tenant_id: tenantId,
+          client_id: clientId,
+          statut_facture: "VALIDEE",
+          reliquat_tnd: 0,
+          ...invoicePeriodDateFilter
+        },
+        select: {
+          id: true,
+          date_facture: true,
+          date_echeance: true,
+          net_a_payer_ttc: true,
+          payment_allocations: {
+            where: {
+              statut: "ACTIF",
+              reglement: {
+                statut: { notIn: ["BROUILLON", "ANNULE"] }
+              }
+            },
+            select: {
+              montant_impute_tnd: true,
+              reglement: {
+                select: {
+                  statut: true,
+                  date_reglement: true,
+                  date_encaissement: true,
+                  politique_impaye_appliquee: true,
+                  regularizations_in: {
+                    where: {
+                      statut: "ACTIF",
+                      reglement_regularisation: {
+                        statut: { notIn: ["BROUILLON", "ANNULE"] }
+                      }
+                    },
+                    select: {
+                      reglement_regularisation: {
+                        select: {
+                          date_reglement: true,
+                          date_encaissement: true
+                        }
+                      }
+                    }
+                  }
+                }
+              }
+            }
+          }
+        }
+      }),
+      this.prisma.customerPayment.findMany({
+        where: {
+          tenant_id: tenantId,
+          client_id: clientId,
+          AND: [
+            {
+              OR: [{ nb_rejets: { gt: 0 } }, { statut: { in: ["IMPAYE", "REGULARISE"] } }]
+            },
+            {
+              OR: [
+                { date_rejet: { gte: bouncedStartDate } },
+                { date_rejet: null, date_reglement: { gte: bouncedStartDate } }
+              ]
+            }
+          ]
+        },
+        select: {
+          id: true,
+          nb_rejets: true,
+          montant_encaisse_tnd: true
+        }
+      })
+    ]);
+
+    return {
+      exists: true,
+      delaiContractuelJours: customer.modalite_paiement?.nb_jours ?? null,
+      monthlyInvoices: monthlyInvoiceRows.map((inv) => ({
+        dateFacture: formatDateOnlyUtc(inv.date_facture),
+        montantHtMillimes: decimalToMillimes(inv.montant_ht)
+      })),
+      monthlyCreditNotes: monthlyCreditNoteRows.map((cn) => ({
+        dateAvoir: formatDateOnlyUtc(cn.date_avoir),
+        montantHtMillimes: decimalToMillimes(cn.montant_ht)
+      })),
+      invoiceArticleLines: invoiceLineRows.map((line) => ({
+        articleId: line.article_id,
+        code: line.code_article_snapshot,
+        designationFr: line.designation_snapshot_fr,
+        designationAr: line.designation_snapshot_ar,
+        quantiteMillimes: decimalToMillimes(line.quantite),
+        netHtMillimes: decimalToMillimes(line.net_ht),
+        montantTtcMillimes: decimalToMillimes(line.montant_ttc),
+        dateDocument: formatDateOnlyUtc(line.facture.date_facture)
+      })),
+      creditNoteArticleLines: creditNoteLineRows
+        .filter((line): line is typeof line & { article_id: string } => line.article_id !== null)
+        .map((line) => ({
+          articleId: line.article_id,
+          quantiteMillimes: decimalToMillimes(line.quantite),
+          netHtMillimes: decimalToMillimes(line.net_ht),
+          montantTtcMillimes: decimalToMillimes(line.montant_ttc)
+        })),
+      settledInvoices: settledInvoiceRows.map((inv) => ({
+        id: inv.id,
+        dateFacture: formatDateOnlyUtc(inv.date_facture),
+        dateEcheance: formatDateOnlyUtc(inv.date_echeance),
+        netAPayerMillimes: decimalToMillimes(inv.net_a_payer_ttc),
+        allocations: inv.payment_allocations.map((alloc) => ({
+          montantImputeMillimes: decimalToMillimes(alloc.montant_impute_tnd),
+          paymentStatut: alloc.reglement.statut,
+          dateReglement: formatDateOnlyUtc(alloc.reglement.date_reglement),
+          dateEncaissement: alloc.reglement.date_encaissement
+            ? formatDateOnlyUtc(alloc.reglement.date_encaissement)
+            : null,
+          politiqueImpayeAppliquee: alloc.reglement.politique_impaye_appliquee,
+          regularizationDates: alloc.reglement.regularizations_in.map((r) =>
+            formatDateOnlyUtc(
+              r.reglement_regularisation.date_encaissement ??
+                r.reglement_regularisation.date_reglement
+            )
+          )
+        }))
+      })),
+      bouncedIncidents12m: bouncedRows.map((b) => ({
+        id: b.id,
+        nbRejets: Math.max(1, b.nb_rejets),
+        montantEncaisseMillimes: decimalToMillimes(b.montant_encaisse_tnd)
+      }))
     };
   }
 }

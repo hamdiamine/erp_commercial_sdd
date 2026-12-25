@@ -756,6 +756,38 @@ const ROUTE_RULES: readonly RouteRule[] = [
     },
     target: "commercial"
   },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/clients/${UUID_SEG}/statement/pdf$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "referentials:read",
+        "customers:manage",
+        "sales:read",
+        "sales.invoices.read",
+        "treasury:read",
+        "payment:create",
+        "payment:allocate"
+      ]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/clients/${UUID_SEG}/analytics$`),
+    access: {
+      kind: "permissions",
+      anyOf: [
+        "referentials:read",
+        "customers:manage",
+        "sales:read",
+        "sales.invoices.read",
+        "treasury:read"
+      ]
+    },
+    target: "commercial"
+  },
 
   // ==========================================================================
   // Commercial Service — Referentials Lot 6 (Price Lists & Penalty Formulas)

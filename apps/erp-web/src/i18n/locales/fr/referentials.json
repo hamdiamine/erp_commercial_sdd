@@ -1171,6 +1171,7 @@
     },
     "tabs": {
       "overview": "Synthèse",
+      "analytics": "Analyse & Performance",
       "statement": "Relevé de compte",
       "sales": "Cycle Ventes",
       "billing": "Facturation",
@@ -1209,6 +1210,9 @@
     },
     "statement": {
       "errorTitle": "Impossible de charger le relevé de compte",
+      "exportPdf": "Exporter PDF",
+      "exportPdfShort": "Relevé PDF",
+      "exportPdfError": "Impossible de générer le relevé de compte PDF.",
       "dateFrom": "Du",
       "dateTo": "Au",
       "reconciledBadge": "Réconcilié avec la créance ouverte",
@@ -1291,6 +1295,48 @@
         "EN_ATTENTE": "En attente",
         "RECU": "Reçu",
         "ANNULE": "Annulé"
+      }
+    },
+    "analytics": {
+      "errorTitle": "Impossible de charger les analyses client",
+      "subtitle": "Évolution du chiffre d'affaires net, comportement de paiement (DSO) et top articles achetés.",
+      "periodAria": "Période d'analyse",
+      "periods": {
+        "12m": "12 mois glissants",
+        "current_year": "Année en cours",
+        "all": "Tout"
+      },
+      "payment": {
+        "dsoLabel": "DSO réel",
+        "daysUnit": "jours",
+        "vsContractual": "Contractuel : {{contractual}} j ({{diff}} j)",
+        "punctualityLabel": "Ponctualité",
+        "analyzedCount": "Sur {{count}} facture(s) soldée(s)",
+        "avgLateLabel": "Retard moyen",
+        "avgLateHint": "Uniquement sur les paiements tardifs",
+        "bouncedLabel": "Incidents impayés (12 mois)",
+        "insufficientData": "Données insuffisantes"
+      },
+      "chart": {
+        "title": "Évolution CA Net mensuel (N vs N-1)",
+        "subtitle": "Factures validées HT déduction faite des avoirs validés sur 12 mois.",
+        "seriesN": "Période N",
+        "seriesN1": "Période N-1",
+        "hoverHint": "Survolez un mois pour afficher le détail en TND"
+      },
+      "topArticles": {
+        "title": "Top Articles achetés",
+        "subtitle": "Classés par CA Net HT décroissant (quantités nettes après avoirs).",
+        "emptyTitle": "Aucun article facturé",
+        "emptyDescription": "Aucune ligne de facture validée pour ce client sur la période sélectionnée.",
+        "columns": {
+          "code": "Code",
+          "designation": "Désignation",
+          "netQty": "Quantité nette",
+          "caNetHt": "CA Net HT (TND)",
+          "share": "Part du CA",
+          "lastPurchase": "Dernier achat"
+        }
       }
     }
   }

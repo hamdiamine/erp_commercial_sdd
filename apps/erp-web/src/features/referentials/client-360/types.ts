@@ -141,8 +141,51 @@ export interface Client360StatementResponse {
   };
 }
 
+export type Client360AnalyticsPeriod = "12m" | "current_year" | "all";
+
+export interface Client360MonthlyCaPoint {
+  mois: string;
+  caNetNTnd: string;
+  caNetN1Tnd: string;
+  nbFacturesN: number;
+  nbAvoirsN: number;
+}
+
+export interface Client360TopArticleItem {
+  articleId: string;
+  code: string;
+  designation: string;
+  designationAr: string | null;
+  quantiteNette: string;
+  caNetHtTnd: string;
+  caNetTtcTnd: string;
+  partCaPourcent: number;
+  derniereDateAchat: string;
+}
+
+export interface Client360AnalyticsResponse {
+  clientId: string;
+  period: Client360AnalyticsPeriod;
+  evolutionCaMensuel: Client360MonthlyCaPoint[];
+  totalCaNetNTnd: string;
+  totalCaNetN1Tnd: string;
+  variationPourcent: string | null;
+  topArticles: Client360TopArticleItem[];
+  comportementPaiement: {
+    dsoReelJours: number | null;
+    delaiContractuelJours: number | null;
+    ecartDsoJours: number | null;
+    tauxPaiementATempsPourcent: number | null;
+    retardMoyenJours: number | null;
+    nbFacturesAnalysees: number;
+    nbIncidentsImpayes12m: number;
+    montantIncidentsImpayes12mTnd: string;
+  };
+}
+
 export type Client360TabId =
   | "overview"
+  | "analytics"
   | "statement"
   | "sales"
   | "billing"

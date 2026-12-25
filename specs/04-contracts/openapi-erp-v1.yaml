@@ -4803,6 +4803,56 @@ paths:
         '400': { $ref: '#/components/responses/BadRequest' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  /api/clients/{id}/statement/pdf:
+    get:
+      tags: [Referentials - Customers]
+      summary: Export PDF du relevé / extrait de compte client (FR/AR, montant en lettres TND, pointage portefeuille & RS)
+      x-required-permission: referentials:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: dateFrom
+          in: query
+          schema: { type: string, format: date }
+        - name: dateTo
+          in: query
+          schema: { type: string, format: date }
+        - name: lang
+          in: query
+          schema: { type: string, enum: [fr, ar], default: fr }
+      responses:
+        '200':
+          description: Document PDF du relevé de compte client
+          content:
+            application/pdf:
+              schema:
+                type: string
+                format: binary
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/clients/{id}/analytics:
+    get:
+      tags: [Referentials - Customers]
+      summary: Analytics Client 360° (Évolution CA Net 12m N vs N-1, Top Articles, DSO réel & comportement de paiement)
+      x-required-permission: referentials:read
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+        - name: period
+          in: query
+          schema: { type: string, enum: [12m, current_year, all], default: 12m }
+        - name: topLimit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 20, default: 10 }
+      responses:
+        '200':
+          description: Agrégats analytiques du client sur la période demandée
+          content:
+            application/json:
+              schema:
+                type: object
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
 components:
   securitySchemes:
     bearerAuth:

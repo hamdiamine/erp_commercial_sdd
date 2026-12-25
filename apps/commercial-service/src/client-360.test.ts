@@ -282,13 +282,19 @@ describe("Client 360° — Dashboard KPIs, Aging Balance, Account Statement & Mu
       await testPrisma.withholdingTax.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.customerPayment.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.creditNoteInvoiceLink.deleteMany({ where: { tenant_id: tid } });
+      await testPrisma.salesCreditNoteLine.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.salesCreditNote.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.invoiceDeliveryNoteLink.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.deliveryNote.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.paymentSchedule.deleteMany({ where: { tenant_id: tid } });
+      await testPrisma.salesInvoiceLine.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.salesInvoice.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.salesOrder.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.salesQuote.deleteMany({ where: { tenant_id: tid } });
+      await testPrisma.articleService.deleteMany({ where: { tenant_id: tid } });
+      await testPrisma.articleSubFamily.deleteMany({ where: { tenant_id: tid } });
+      await testPrisma.articleFamily.deleteMany({ where: { tenant_id: tid } });
+      await testPrisma.vatRate.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.customer.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.treasuryAccount.deleteMany({ where: { tenant_id: tid } });
       await testPrisma.customerCategory.deleteMany({ where: { tenant_id: tid } });
@@ -778,5 +784,401 @@ describe("Client 360° — Dashboard KPIs, Aging Balance, Account Statement & Mu
       headers: headersFor(TENANT_B, USER_B)
     });
     expect(stmtRes.statusCode).toBe(404);
+
+    const pdfRes = await app.inject({
+      method: "GET",
+      url: `/api/clients/${clientA.id}/statement/pdf`,
+      headers: headersFor(TENANT_B, USER_B)
+    });
+    expect(pdfRes.statusCode).toBe(404);
+
+    const analyticsRes = await app.inject({
+      method: "GET",
+      url: `/api/clients/${clientA.id}/analytics`,
+      headers: headersFor(TENANT_B, USER_B)
+    });
+    expect(analyticsRes.statusCode).toBe(404);
+  });
+
+  it("7. Export PDF Relevé de compte : 200 application/pdf valide en FR et AR, respecte dateFrom/dateTo et valide les dates", async () => {
+    const client = await createCustomer(TENANT_A, USER_A, "C360-PDF");
+    const today = daysOffsetIso(0);
+    const future = daysOffsetIso(30);
+
+    await createValidatedInvoice(
+      TENANT_A,
+      USER_A,
+      client.id,
+      "FAC-PDF-01",
+      "1250.500",
+      today,
+      future
+    );
+
+    const pdfFrRes = await app.inject({
+      method: "GET",
+      url: `/api/clients/${client.id}/statement/pdf?dateFrom=${daysOffsetIso(-30)}&dateTo=${today}&lang=fr`,
+      headers: headersFor(TENANT_A, USER_A)
+    });
+    expect(pdfFrRes.statusCode).toBe(200);
+    expect(pdfFrRes.headers["content-type"]).toContain("application/pdf");
+    expect(pdfFrRes.rawPayload.length).toBeGreaterThan(500);
+    expect(pdfFrRes.rawPayload.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+
+    const pdfArRes = await app.inject({
+      method: "GET",
+      url: `/api/clients/${client.id}/statement/pdf?lang=ar`,
+      headers: headersFor(TENANT_A, USER_A)
+    });
+    expect(pdfArRes.statusCode).toBe(200);
+    expect(pdfArRes.headers["content-type"]).toContain("application/pdf");
+    expect(pdfArRes.rawPayload.length).toBeGreaterThan(500);
+    expect(pdfArRes.rawPayload.subarray(0, 5).toString("ascii")).toBe("%PDF-");
+
+    // Invalid date range => 400
+    const badRangeRes = await app.inject({
+      method: "GET",
+      url: `/api/clients/${client.id}/statement/pdf?dateFrom=2026-12-31&dateTo=2026-01-01`,
+      headers: headersFor(TENANT_A, USER_A)
+    });
+    expect(badRangeRes.statusCode).toBe(400);
+  });
+
+  it("8. Analytics Client 360° : CA mensuel N vs N-1 (Factures - Avoirs, hors brouillons), Top Articles net, DSO réel & ponctualité", async () => {
+    const client = await createCustomer(TENANT_A, USER_A, "C360-ANA");
+
+    // Seed 1 VAT rate + 1 family + 1 subfamily + 2 articles
+    const vat = await testPrisma.vatRate.create({
+      data: {
+        tenant_id: TENANT_A,
+        code: "TVA19-ANA",
+        taux: "19.00",
+        libelle: "TVA 19%",
+        created_by: USER_A,
+        updated_by: USER_A
+      }
+    });
+    const vocabTypeArt = await testPrisma.vocabularyType.create({
+      data: {
+        tenant_id: TENANT_A,
+        code: "TYPE_ART_ANA",
+        libelle_fr: "Type Article",
+        created_by: USER_A,
+        updated_by: USER_A
+      }
+    });
+    const vocabArt = await testPrisma.vocabulary.create({
+      data: {
+        tenant_id: TENANT_A,
+        type_vocabulaire_id: vocabTypeArt.id,
+        code: "PRODUIT_ANA",
+        libelle_fr: "Produit",
+        created_by: USER_A,
+        updated_by: USER_A
+      }
+    });
+    const family = await testPrisma.articleFamily.create({
+      data: {
+        tenant_id: TENANT_A,
+        code: "FAM-ANA",
+        libelle_fr: "Famille Ana",
+        nature_id: vocabArt.id,
+        tva_defaut_id: vat.id,
+        compte_produit: "701000",
+        created_by: USER_A,
+        updated_by: USER_A
+      }
+    });
+    const subFamily = await testPrisma.articleSubFamily.create({
+      data: {
+        tenant_id: TENANT_A,
+        famille_id: family.id,
+        code: "SFAM-ANA",
+        libelle_fr: "Sous-Famille Ana",
+        path: "/FAM-ANA/SFAM-ANA",
+        created_by: USER_A,
+        updated_by: USER_A
+      }
+    });
+    const artA = await testPrisma.articleService.create({
+      data: {
+        tenant_id: TENANT_A,
+        code: "ART-ANA-A",
+        type_article_id: vocabArt.id,
+        designation_fr: "Compresseur Pro",
+        famille_id: family.id,
+        sous_famille_id: subFamily.id,
+        unite_id: vocabArt.id,
+        created_by: USER_A,
+        updated_by: USER_A
+      }
+    });
+    const artB = await testPrisma.articleService.create({
+      data: {
+        tenant_id: TENANT_A,
+        code: "ART-ANA-B",
+        type_article_id: vocabArt.id,
+        designation_fr: "Filtre Standard",
+        famille_id: family.id,
+        sous_famille_id: subFamily.id,
+        unite_id: vocabArt.id,
+        created_by: USER_A,
+        updated_by: USER_A
+      }
+    });
+
+    const today = daysOffsetIso(0);
+    const inv1Date = daysOffsetIso(-40);
+    const inv1Due = daysOffsetIso(-10); // 30 days term
+    const inv1Paid = daysOffsetIso(-20); // paid 20 days after invoice (on time, -10d vs due)
+
+    const inv2Date = daysOffsetIso(-50);
+    const inv2Due = daysOffsetIso(-20); // 30 days term
+    const inv2Paid = daysOffsetIso(-10); // paid 40 days after invoice (10 days late)
+
+    // Current year settled invoice 1: 1000.000 HT (Art A qty 2 x 500)
+    const inv1 = await createValidatedInvoice(
+      TENANT_A,
+      USER_A,
+      client.id,
+      "FAC-ANA-01",
+      "1000.000",
+      inv1Date,
+      inv1Due
+    );
+    await testPrisma.salesInvoiceLine.create({
+      data: {
+        tenant_id: TENANT_A,
+        facture_id: inv1.id,
+        ordre: 1,
+        article_id: artA.id,
+        code_article_snapshot: artA.code,
+        designation_snapshot_fr: artA.designation_fr,
+        unite_code_snapshot: "U",
+        quantite: "2.000",
+        prix_unitaire_ht: "500.000",
+        tarif_source: "MANUEL",
+        tva_id: vat.id,
+        tva_code_snapshot: vat.code,
+        taux_tva_theorique: "19.00",
+        taux_tva_effectif: "19.00",
+        brut_ht: "1000.000",
+        montant_remise: "0.000",
+        net_ht: "1000.000",
+        montant_fodec: "0.000",
+        base_tva: "1000.000",
+        montant_tva: "190.000",
+        montant_ttc: "1190.000"
+      }
+    });
+
+    // Current year settled invoice 2: 500.000 HT (Art B qty 5 x 100)
+    const inv2 = await createValidatedInvoice(
+      TENANT_A,
+      USER_A,
+      client.id,
+      "FAC-ANA-02",
+      "500.000",
+      inv2Date,
+      inv2Due
+    );
+    await testPrisma.salesInvoiceLine.create({
+      data: {
+        tenant_id: TENANT_A,
+        facture_id: inv2.id,
+        ordre: 1,
+        article_id: artB.id,
+        code_article_snapshot: artB.code,
+        designation_snapshot_fr: artB.designation_fr,
+        unite_code_snapshot: "U",
+        quantite: "5.000",
+        prix_unitaire_ht: "100.000",
+        tarif_source: "MANUEL",
+        tva_id: vat.id,
+        tva_code_snapshot: vat.code,
+        taux_tva_theorique: "19.00",
+        taux_tva_effectif: "19.00",
+        brut_ht: "500.000",
+        montant_remise: "0.000",
+        net_ht: "500.000",
+        montant_fodec: "0.000",
+        base_tva: "500.000",
+        montant_tva: "95.000",
+        montant_ttc: "595.000"
+      }
+    });
+
+    // Draft invoice (must be excluded from analytics)
+    await testPrisma.salesInvoice.create({
+      data: {
+        tenant_id: TENANT_A,
+        reference_facture: "FAC-ANA-DRAFT",
+        has_legal_number: false,
+        exercice_comptable: new Date().getUTCFullYear(),
+        client_id: client.id,
+        secteur_zone_id: sectorAId,
+        modalite_paiement_id: paymentTermAId,
+        date_facture: new Date(`${today}T00:00:00.000Z`),
+        date_echeance: new Date(`${today}T00:00:00.000Z`),
+        montant_ht: "9999.000",
+        montant_ttc: "9999.000",
+        net_a_payer_ttc: "9999.000",
+        reliquat_tnd: "9999.000",
+        statut_facture: "EN_COURS",
+        statut_reglement: "NON_REGLEE",
+        client_snapshot_json: { raison_sociale: "Client Ana" },
+        created_by: USER_A,
+        updated_by: USER_A
+      }
+    });
+
+    // Validated credit note on Art A: -250.000 HT (qty 0.5) => Net Art A = 750.000 HT, qty 1.500
+    const cn = await testPrisma.salesCreditNote.create({
+      data: {
+        tenant_id: TENANT_A,
+        reference_avoir: "AV-ANA-01",
+        has_legal_number: true,
+        exercice_comptable: new Date().getUTCFullYear(),
+        client_id: client.id,
+        type_avoir: "PARTIAL",
+        date_avoir: new Date(`${inv1Date}T00:00:00.000Z`),
+        motif_id: reasonAId,
+        montant_ht: "250.000",
+        montant_ttc: "297.500",
+        statut: "VALIDEE",
+        client_snapshot_json: { raison_sociale: "Client Ana" },
+        created_by: USER_A,
+        updated_by: USER_A
+      }
+    });
+    await testPrisma.salesCreditNoteLine.create({
+      data: {
+        tenant_id: TENANT_A,
+        avoir_id: cn.id,
+        ordre: 1,
+        article_id: artA.id,
+        code_article_snapshot: artA.code,
+        designation_snapshot_fr: artA.designation_fr,
+        unite_code_snapshot: "U",
+        quantite: "0.500",
+        prix_unitaire_ht: "500.000",
+        tva_id: vat.id,
+        tva_code_snapshot: vat.code,
+        taux_tva_theorique: "19.00",
+        taux_tva_effectif: "19.00",
+        brut_ht: "250.000",
+        montant_remise: "0.000",
+        net_ht: "250.000",
+        montant_fodec: "0.000",
+        base_tva: "250.000",
+        montant_tva: "47.500",
+        montant_ttc: "297.500"
+      }
+    });
+
+    // Previous year (N-1) invoice: 1000.000 HT (same month last year)
+    const prevYearDate = `${Number(inv1Date.slice(0, 4)) - 1}${inv1Date.slice(4)}`;
+    await createValidatedInvoice(
+      TENANT_A,
+      USER_A,
+      client.id,
+      "FAC-ANA-N1",
+      "1000.000",
+      prevYearDate,
+      prevYearDate
+    );
+
+    // Settle inv1 (on time: 20d) & inv2 (10d late: 40d) via cash payments
+    const pay1Res = await app.inject({
+      method: "POST",
+      url: "/api/payments",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        client_id: client.id,
+        date_reglement: inv1Paid,
+        mode_reglement: "ESPECES",
+        montant_encaisse_tnd: "1000.000",
+        compte_tresorerie_id: cashAId,
+        allocations: [{ facture_id: inv1.id, montant_impute_tnd: "1000.000" }]
+      }
+    });
+    expect(pay1Res.statusCode).toBe(201);
+
+    const pay2Res = await app.inject({
+      method: "POST",
+      url: "/api/payments",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        client_id: client.id,
+        date_reglement: inv2Paid,
+        mode_reglement: "ESPECES",
+        montant_encaisse_tnd: "500.000",
+        compte_tresorerie_id: cashAId,
+        allocations: [{ facture_id: inv2.id, montant_impute_tnd: "500.000" }]
+      }
+    });
+    expect(pay2Res.statusCode).toBe(201);
+
+    const anaRes = await app.inject({
+      method: "GET",
+      url: `/api/clients/${client.id}/analytics?period=12m&topLimit=10`,
+      headers: headersFor(TENANT_A, USER_A)
+    });
+    expect(anaRes.statusCode).toBe(200);
+    const ana = anaRes.json();
+
+    // Monthly evolution: 12 months, Total N = (1000 + 500 - 250) = 1250.000, Total N-1 = 1000.000, +25.00%
+    expect(ana.evolutionCaMensuel).toHaveLength(12);
+    expect(ana.totalCaNetNTnd).toBe("1250.000");
+    expect(ana.totalCaNetN1Tnd).toBe("1000.000");
+    expect(ana.variationPourcent).toBe("+25.00");
+
+    // Top Articles: Art A (750.000 HT, 60%) before Art B (500.000 HT, 40%)
+    expect(ana.topArticles).toHaveLength(2);
+    expect(ana.topArticles[0]).toMatchObject({
+      code: "ART-ANA-A",
+      quantiteNette: "1.500",
+      caNetHtTnd: "750.000",
+      partCaPourcent: 60
+    });
+    expect(ana.topArticles[1]).toMatchObject({
+      code: "ART-ANA-B",
+      quantiteNette: "5.000",
+      caNetHtTnd: "500.000",
+      partCaPourcent: 40
+    });
+
+    // Payment behavior:
+    // Weighted DSO = (20*1000 + 40*500) / 1500 = 40000/1500 = 26.7 days
+    expect(ana.comportementPaiement.nbFacturesAnalysees).toBe(2);
+    expect(ana.comportementPaiement.dsoReelJours).toBe(26.7);
+    expect(ana.comportementPaiement.tauxPaiementATempsPourcent).toBe(50);
+    expect(ana.comportementPaiement.retardMoyenJours).toBe(10);
+    expect(ana.comportementPaiement.nbIncidentsImpayes12m).toBe(0);
+  });
+
+  it("9. Analytics Client 360° : comportement propre lorsque le client a 0 facture réglée", async () => {
+    const emptyClient = await createCustomer(TENANT_A, USER_A, "C360-EMPTY");
+
+    const res = await app.inject({
+      method: "GET",
+      url: `/api/clients/${emptyClient.id}/analytics?period=12m`,
+      headers: headersFor(TENANT_A, USER_A)
+    });
+    expect(res.statusCode).toBe(200);
+    const body = res.json();
+
+    expect(body.evolutionCaMensuel).toHaveLength(12);
+    expect(body.totalCaNetNTnd).toBe("0.000");
+    expect(body.variationPourcent).toBeNull();
+    expect(body.topArticles).toEqual([]);
+    expect(body.comportementPaiement).toMatchObject({
+      dsoReelJours: null,
+      tauxPaiementATempsPourcent: null,
+      retardMoyenJours: null,
+      nbFacturesAnalysees: 0,
+      nbIncidentsImpayes12m: 0,
+      montantIncidentsImpayes12mTnd: "0.000"
+    });
   });
 });

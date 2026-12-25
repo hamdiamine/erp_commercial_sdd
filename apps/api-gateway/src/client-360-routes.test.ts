@@ -37,4 +37,44 @@ describe("API Gateway Route Policy — Client 360°", () => {
       ]
     });
   });
+
+  it("routes GET /api/clients/:id/statement/pdf to commercial with statement read permissions", () => {
+    const resolved = resolveRoute(
+      "GET",
+      `/api/clients/${SAMPLE_ID}/statement/pdf?dateFrom=2026-01-01&lang=fr`
+    );
+    expect(resolved).not.toBeNull();
+    expect(resolved?.target).toBe("commercial");
+    expect(resolved?.access).toEqual({
+      kind: "permissions",
+      anyOf: [
+        "referentials:read",
+        "customers:manage",
+        "sales:read",
+        "sales.invoices.read",
+        "treasury:read",
+        "payment:create",
+        "payment:allocate"
+      ]
+    });
+  });
+
+  it("routes GET /api/clients/:id/analytics to commercial with read permissions", () => {
+    const resolved = resolveRoute(
+      "GET",
+      `/api/clients/${SAMPLE_ID}/analytics?period=12m&topLimit=10`
+    );
+    expect(resolved).not.toBeNull();
+    expect(resolved?.target).toBe("commercial");
+    expect(resolved?.access).toEqual({
+      kind: "permissions",
+      anyOf: [
+        "referentials:read",
+        "customers:manage",
+        "sales:read",
+        "sales.invoices.read",
+        "treasury:read"
+      ]
+    });
+  });
 });
