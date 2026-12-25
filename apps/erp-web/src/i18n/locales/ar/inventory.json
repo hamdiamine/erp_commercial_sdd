@@ -147,6 +147,9 @@
       "alertOnly": "تحت عتبة التنبيه فقط",
       "nonZeroOnly": "المخزون غير الصفري فقط",
       "manualAdjustment": "حركة يدوية",
+      "modeRealtime": "الوضعية الآنية",
+      "modeByFiscalYear": "حسب السنة المالية",
+      "fiscalYearLabel": "السنة المالية",
       "emptyTitle": "لا يوجد مخزون مسجل",
       "emptyDescription": "قم بتسجيل تهيئة أولية أو حركة يدوية لبدء متابعة أرصدة المخزون.",
       "kpis": {
@@ -163,7 +166,11 @@
         "alertThreshold": "عتبة التنبيه",
         "cump": "التكلفة المتوسطة (د.ت)",
         "valuation": "قيمة المخزون (د.ت)",
-        "status": "الحالة"
+        "status": "الحالة",
+        "initialStock": "المخزون الافتتاحي",
+        "entries": "الإدخالات",
+        "exits": "الإخراجات",
+        "finalStock": "المخزون النهائي"
       },
       "statuses": {
         "OK": "متوفر",
@@ -274,6 +281,177 @@
       },
       "alertThreshold": "عتبة التنبيه للمخزون",
       "safetyStock": "مخزون الأمان"
+    },
+    "transfers": {
+      "title": "التحويلات بين المستودعات",
+      "subtitle": "انقل الكميات بين المستودعات مع الإخراج بالتكلفة المتوسطة للمصدر وإعادة احتساب تكلفة الوجهة.",
+      "newTransfer": "تحويل جديد",
+      "createTitle": "تحويل جديد بين المستودعات",
+      "detailTitle": "تحويل {{numero}}",
+      "searchPlaceholder": "ابحث بالرقم أو السبب...",
+      "allStatuses": "كل الحالات",
+      "allSources": "كل مستودعات المصدر",
+      "allDestinations": "كل مستودعات الوجهة",
+      "emptyTitle": "لا توجد تحويلات",
+      "emptyDescription": "أنشئ تحويلاً لنقل المواد بين مستودعين نشطين.",
+      "statuses": {
+        "BROUILLON": "مسودة",
+        "VALIDE": "مصادق عليه",
+        "ANNULE": "ملغى"
+      },
+      "columns": {
+        "number": "الرقم",
+        "date": "التاريخ",
+        "source": "مستودع المصدر",
+        "destination": "مستودع الوجهة",
+        "linesCount": "الأسطر",
+        "status": "الحالة",
+        "article": "المادة",
+        "availableSource": "المتاح بالمصدر",
+        "quantity": "الكمية",
+        "unitCost": "تكلفة المصدر (د.ت)",
+        "totalValue": "القيمة (د.ت)"
+      },
+      "fields": {
+        "sourceWarehouse": "مستودع المصدر",
+        "destinationWarehouse": "مستودع الوجهة",
+        "selectWarehouse": "اختر مستودعاً",
+        "dateTransfert": "تاريخ التحويل",
+        "motif": "السبب",
+        "motifPlaceholder": "مثال: تزويد فرع صفاقس",
+        "notes": "ملاحظات",
+        "selectArticle": "اختر مادة متابعة في المخزون"
+      },
+      "actions": {
+        "addLine": "إضافة سطر",
+        "saveDraft": "حفظ المسودة",
+        "validate": "المصادقة على التحويل",
+        "cancel": "إلغاء المسودة",
+        "backToList": "العودة إلى التحويلات"
+      },
+      "cancelDialog": {
+        "title": "إلغاء مسودة التحويل؟",
+        "description": "ستتحول هذه المسودة إلى حالة ملغى دون إنشاء أي حركة مخزون.",
+        "motifLabel": "سبب الإلغاء",
+        "confirm": "تأكيد الإلغاء"
+      },
+      "generatedMovements": "الحركات المنشأة في دفتر المخزون",
+      "toasts": {
+        "created": "تم إنشاء مسودة التحويل.",
+        "updated": "تم تحديث مسودة التحويل.",
+        "validated": "تمت المصادقة على التحويل بنجاح.",
+        "cancelled": "تم إلغاء التحويل.",
+        "sameWarehouseError": "يجب أن يختلف مستودع الوجهة عن مستودع المصدر."
+      }
+    },
+    "inventories": {
+      "title": "الجرد الفعلي",
+      "subtitle": "الجرد الفعلي حسب المستودع، احتساب الفوارق فورياً والتسوية الذرية للمخزون.",
+      "newInventory": "جرد جديد",
+      "createTitle": "جرد فعلي جديد",
+      "detailTitle": "جرد {{numero}}",
+      "searchPlaceholder": "ابحث بالرقم أو الملاحظات...",
+      "allStatuses": "كل الحالات",
+      "emptyTitle": "لا توجد عمليات جرد",
+      "emptyDescription": "ابدأ جرداً على مستودع لمقارنة المخزون الفعلي بالمخزون النظري.",
+      "statuses": {
+        "BROUILLON": "مسودة",
+        "EN_COURS": "قيد التنفيذ",
+        "VALIDE": "مصادق عليه",
+        "ANNULE": "ملغى"
+      },
+      "scopes": {
+        "COMPLET": "شامل (كل المواد المتابعة في المخزون)",
+        "PARTIEL": "جزئي (مواد مختارة)"
+      },
+      "kpis": {
+        "countedLines": "الأسطر المحصاة",
+        "positiveVariance": "الفوارق الموجبة (+)",
+        "negativeVariance": "الفوارق السالبة (-)"
+      },
+      "columns": {
+        "number": "الرقم",
+        "date": "التاريخ",
+        "warehouse": "المستودع",
+        "scope": "النطاق",
+        "linesCount": "المواد",
+        "status": "الحالة",
+        "article": "المادة",
+        "theoreticalQty": "الكمية النظرية",
+        "countedQty": "الكمية المحصاة",
+        "variance": "الفارق",
+        "cump": "التكلفة المتوسطة (د.ت)",
+        "varianceValue": "قيمة الفارق (د.ت)",
+        "reason": "سبب الفارق"
+      },
+      "fields": {
+        "warehouse": "المستودع",
+        "selectWarehouse": "اختر مستودعاً",
+        "dateInventaire": "تاريخ الجرد",
+        "scope": "النطاق",
+        "notes": "ملاحظات",
+        "reasonPlaceholder": "مثال: تلف، فائض، خطأ ترتيب"
+      },
+      "actions": {
+        "create": "بدء الجرد",
+        "saveCounts": "حفظ الإحصاء",
+        "validate": "المصادقة على الجرد",
+        "cancel": "إلغاء الجرد",
+        "backToList": "العودة إلى الجرد"
+      },
+      "validateDialog": {
+        "title": "المصادقة على الجرد الفعلي؟",
+        "description": "هذا الإجراء نهائي. سينشئ {{plusCount}} حركة جرد (+) و {{minusCount}} حركة جرد (-) في دفتر المخزون (مع تجاهل {{zeroCount}} سطر دون فارق).",
+        "confirm": "تأكيد المصادقة"
+      },
+      "cancelDialog": {
+        "title": "إلغاء الجرد؟",
+        "description": "سيتم إلغاء الجرد دون إنشاء أي حركة مخزون.",
+        "motifLabel": "سبب الإلغاء",
+        "confirm": "تأكيد الإلغاء"
+      },
+      "generatedMovements": "حركات الفوارق المنشأة",
+      "toasts": {
+        "created": "تم تهيئة الجرد بالرصيد النظري.",
+        "countsSaved": "تم حفظ الإحصاء.",
+        "validated": "تمت المصادقة على الجرد وإنشاء الحركات.",
+        "cancelled": "تم إلغاء الجرد."
+      }
+    },
+    "closings": {
+      "title": "إقفال السنة المالية للمخزون",
+      "subtitle": "النموذج أ — دفتر حركات مستمر، لقطة نهائية غير قابلة للتعديل وإقفال الفترة.",
+      "activeLockTitle": "تاريخ الإقفال النشط",
+      "noLockActive": "لم يتم أي إقفال بعد (جميع الفترات مفتوحة)",
+      "lockActiveHint": "يُمنع نهائياً أي قيد أو تحويل أو جرد بتاريخ يسبق أو يساوي {{date}}.",
+      "closeAction": "إقفال سنة مالية",
+      "emptyTitle": "لا توجد سنوات مالية مقفلة",
+      "emptyDescription": "أقفل السنة المالية بعد المصادقة على جرد نهاية السنة لتثبيت أرصدة الإقفال.",
+      "columns": {
+        "fiscalYear": "السنة المالية",
+        "closingDate": "تاريخ الإقفال",
+        "linesCount": "الأسطر المثبتة",
+        "totalValue": "قيمة الإقفال (د.ت)",
+        "closedAt": "تاريخ التنفيذ",
+        "actions": "الإجراءات",
+        "article": "المادة",
+        "warehouse": "المستودع",
+        "closingQty": "كمية الإقفال",
+        "closingCump": "تكلفة الإقفال (د.ت)",
+        "closingValue": "قيمة الإقفال (د.ت)"
+      },
+      "viewSnapshot": "عرض اللقطة",
+      "snapshotTitle": "لقطة الإقفال — السنة المالية {{year}}",
+      "dialog": {
+        "title": "إقفال سنة مالية للمخزون",
+        "description": "هذا الإجراء غير قابل للتراجع. سيتم تثبيت الأرصدة بتاريخ 31/12 وإقفال جميع الحركات السابقة نهائياً دون إنشاء أي حركات تهيئة مكررة في 01/01.",
+        "fiscalYearLabel": "السنة المالية المراد إقفالها",
+        "closingDateLabel": "تاريخ الإقفال",
+        "confirm": "تأكيد الإقفال النهائي"
+      },
+      "toasts": {
+        "closed": "تم إقفال السنة المالية {{year}} وتثبيت تاريخ الإقفال."
+      }
     }
   }
 }

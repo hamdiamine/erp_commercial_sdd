@@ -96,5 +96,6 @@ export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
   { code: "stock_transfer:create", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockTransferCreate" },
   { code: "stock_transfer:validate", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockTransferValidate" },
   { code: "stock_inventory:create", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockInventoryCreate" },
-  { code: "stock_inventory:validate", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockInventoryValidate" }
+  { code: "stock_inventory:validate", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockInventoryValidate" },
+  { code: "stock:close_period", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockClosePeriod" }
 ] as const;

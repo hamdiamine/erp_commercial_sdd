@@ -36,6 +36,11 @@ import { SupplierFormPage } from "./pages/referentials/supplier-form-page.js";
 import { WarehousesPage } from "./pages/inventory/warehouses-page.js";
 import { StockLevelsPage } from "./pages/inventory/stock-levels-page.js";
 import { StockMovementsPage } from "./pages/inventory/stock-movements-page.js";
+import { StockTransfersListPage } from "./pages/inventory/stock-transfers-list-page.js";
+import { StockTransferWorkspacePage } from "./pages/inventory/stock-transfer-workspace-page.js";
+import { StockInventoriesListPage } from "./pages/inventory/stock-inventories-list-page.js";
+import { StockInventoryWorkspacePage } from "./pages/inventory/stock-inventory-workspace-page.js";
+import { StockClosingsPage } from "./pages/inventory/stock-closings-page.js";
 import { Customer360Page } from "./pages/referentials/customer-360-page.js";
 import { Clients360DirectoryPage } from "./pages/sales/clients-360-directory-page.js";
 import { PriceListsPage } from "./pages/referentials/price-lists-page.js";
@@ -647,6 +652,82 @@ export function App() {
                 <Route
                   path="inventory/movements"
                   element={<Navigate to="/stock/movements" replace />}
+                />
+                <Route
+                  path="stock/transfers"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["inventory:read", "stock_transfer:create", "stock_transfer:validate"]}
+                    >
+                      <StockTransfersListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="stock/transfers/new"
+                  element={
+                    <ProtectedRoute permission="stock_transfer:create">
+                      <StockTransferWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="stock/transfers/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["inventory:read", "stock_transfer:create", "stock_transfer:validate"]}
+                    >
+                      <StockTransferWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="inventory/transfers"
+                  element={<Navigate to="/stock/transfers" replace />}
+                />
+                <Route
+                  path="stock/inventories"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["inventory:read", "stock_inventory:create", "stock_inventory:validate"]}
+                    >
+                      <StockInventoriesListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="stock/inventories/new"
+                  element={
+                    <ProtectedRoute permission="stock_inventory:create">
+                      <StockInventoryWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="stock/inventories/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["inventory:read", "stock_inventory:create", "stock_inventory:validate"]}
+                    >
+                      <StockInventoryWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="inventory/inventories"
+                  element={<Navigate to="/stock/inventories" replace />}
+                />
+                <Route
+                  path="stock/closings"
+                  element={
+                    <ProtectedRoute anyOf={["inventory:read", "stock:close_period"]}>
+                      <StockClosingsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="inventory/closings"
+                  element={<Navigate to="/stock/closings" replace />}
                 />
                 {/* Backwards-compatible redirects from /referentials/customers* */}
                 <Route path="referentials/customers" element={<LegacyCustomersListRedirect />} />

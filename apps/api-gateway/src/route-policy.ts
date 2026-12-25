@@ -1729,6 +1729,112 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: new RegExp(`^/api/inventory/movements/${UUID_SEG}/reverse$`),
     access: { kind: "permissions", anyOf: ["stock:adjust"] },
     target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Phase 2 Lot 1B (Transfers, Inventories, Closings)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/inventory\/transfers$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["inventory:read", "stock_transfer:create", "stock_transfer:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/inventory\/transfers$/,
+    access: { kind: "permissions", anyOf: ["stock_transfer:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/inventory/transfers/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["inventory:read", "stock_transfer:create", "stock_transfer:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/inventory/transfers/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["stock_transfer:create"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/inventory/transfers/${UUID_SEG}/validate$`),
+    access: { kind: "permissions", anyOf: ["stock_transfer:validate"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/inventory/transfers/${UUID_SEG}/cancel$`),
+    access: { kind: "permissions", anyOf: ["stock_transfer:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/inventory\/inventories$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["inventory:read", "stock_inventory:create", "stock_inventory:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/inventory\/inventories$/,
+    access: { kind: "permissions", anyOf: ["stock_inventory:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/inventory/inventories/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["inventory:read", "stock_inventory:create", "stock_inventory:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/inventory/inventories/${UUID_SEG}/counts$`),
+    access: { kind: "permissions", anyOf: ["stock_inventory:create"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/inventory/inventories/${UUID_SEG}/validate$`),
+    access: { kind: "permissions", anyOf: ["stock_inventory:validate"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/inventory/inventories/${UUID_SEG}/cancel$`),
+    access: { kind: "permissions", anyOf: ["stock_inventory:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/inventory\/closings$/,
+    access: { kind: "permissions", anyOf: ["inventory:read", "stock:close_period"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/inventory\/closings\/\d{4}$/,
+    access: { kind: "permissions", anyOf: ["inventory:read", "stock:close_period"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/inventory\/closings$/,
+    access: { kind: "permissions", anyOf: ["stock:close_period"] },
+    target: "commercial"
   }
 ];
 

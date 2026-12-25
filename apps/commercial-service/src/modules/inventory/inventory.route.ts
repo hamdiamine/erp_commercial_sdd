@@ -4,10 +4,13 @@ import { validateRequest } from "../../middlewares/validateRequest.js";
 import type { InventoryController } from "./inventory.controller.js";
 import {
   createManualStockMovementBodySchema,
+  createStockClosingBodySchema,
+  listStockClosingLinesQuerySchema,
   listStockLevelsQuerySchema,
   listStockMovementsQuerySchema,
   reverseStockMovementBodySchema,
-  reverseStockMovementParamsSchema
+  reverseStockMovementParamsSchema,
+  stockClosingExerciceParamsSchema
 } from "./inventory.schema.js";
 
 export function registerInventoryRoutes(
@@ -59,5 +62,38 @@ export function registerInventoryRoutes(
       ]
     },
     controller.reverseMovement
+  );
+
+  app.get(
+    "/api/inventory/closings",
+    {
+      preHandler: [requireTenantContext]
+    },
+    controller.listClosings
+  );
+
+  app.get(
+    "/api/inventory/closings/:exercice",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({
+          params: stockClosingExerciceParamsSchema,
+          query: listStockClosingLinesQuerySchema
+        })
+      ]
+    },
+    controller.getClosingDetails
+  );
+
+  app.post(
+    "/api/inventory/closings",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({ body: createStockClosingBodySchema })
+      ]
+    },
+    controller.closeFiscalYear
   );
 }

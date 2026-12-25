@@ -39,6 +39,8 @@ export function StockLevelsPage() {
   const [depotId, setDepotId] = React.useState("");
   const [search, setSearch] = React.useState("");
   const [alertOnly, setAlertOnly] = React.useState(false);
+  const [viewMode, setViewMode] = React.useState<"realtime" | "fiscalYear">("realtime");
+  const [exercice, setExercice] = React.useState<number>(() => new Date().getFullYear());
   const [page, setPage] = React.useState(1);
   const [manualOpen, setManualOpen] = React.useState(false);
 
@@ -48,6 +50,7 @@ export function StockLevelsPage() {
     ...(depotId ? { depot_id: depotId } : {}),
     ...(search.trim() ? { search: search.trim() } : {}),
     ...(alertOnly ? { alert_only: true } : {}),
+    ...(viewMode === "fiscalYear" ? { exercice } : {}),
     page,
     limit: 25
   });
@@ -172,6 +175,40 @@ export function StockLevelsPage() {
               />
               <span>{t("inventory:stock.levels.alertOnly")}</span>
             </label>
+
+            <div className="flex items-center gap-2">
+              <select
+                value={viewMode}
+                onChange={(e) => {
+                  setViewMode(e.target.value as "realtime" | "fiscalYear");
+                  setPage(1);
+                }}
+                aria-label={t("inventory:stock.levels.fiscalYearLabel")}
+                className="flex h-9 rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
+              >
+                <option value="realtime">{t("inventory:stock.levels.modeRealtime")}</option>
+                <option value="fiscalYear">{t("inventory:stock.levels.modeByFiscalYear")}</option>
+              </select>
+
+              {viewMode === "fiscalYear" && (
+                <Input
+                  type="number"
+                  min={2000}
+                  max={2100}
+                  dir="ltr"
+                  value={exercice}
+                  onChange={(e) => {
+                    const y = Number(e.target.value);
+                    if (Number.isInteger(y)) {
+                      setExercice(y);
+                      setPage(1);
+                    }
+                  }}
+                  className="w-24 font-mono tabular-nums"
+                  aria-label={t("inventory:stock.levels.fiscalYearLabel")}
+                />
+              )}
+            </div>
           </div>
         </CardHeader>
 
@@ -201,18 +238,37 @@ export function StockLevelsPage() {
                       <TableHead className="text-start">
                         {t("inventory:stock.levels.columns.warehouse")}
                       </TableHead>
-                      <TableHead className="text-end">
-                        {t("inventory:stock.levels.columns.physical")}
-                      </TableHead>
-                      <TableHead className="text-end">
-                        {t("inventory:stock.levels.columns.reserved")}
-                      </TableHead>
-                      <TableHead className="text-end">
-                        {t("inventory:stock.levels.columns.available")}
-                      </TableHead>
-                      <TableHead className="text-end">
-                        {t("inventory:stock.levels.columns.alertThreshold")}
-                      </TableHead>
+                      {viewMode === "fiscalYear" ? (
+                        <>
+                          <TableHead className="text-end">
+                            {t("inventory:stock.levels.columns.initialStock")}
+                          </TableHead>
+                          <TableHead className="text-end">
+                            {t("inventory:stock.levels.columns.entries")}
+                          </TableHead>
+                          <TableHead className="text-end">
+                            {t("inventory:stock.levels.columns.exits")}
+                          </TableHead>
+                          <TableHead className="text-end">
+                            {t("inventory:stock.levels.columns.finalStock")}
+                          </TableHead>
+                        </>
+                      ) : (
+                        <>
+                          <TableHead className="text-end">
+                            {t("inventory:stock.levels.columns.physical")}
+                          </TableHead>
+                          <TableHead className="text-end">
+                            {t("inventory:stock.levels.columns.reserved")}
+                          </TableHead>
+                          <TableHead className="text-end">
+                            {t("inventory:stock.levels.columns.available")}
+                          </TableHead>
+                          <TableHead className="text-end">
+                            {t("inventory:stock.levels.columns.alertThreshold")}
+                          </TableHead>
+                        </>
+                      )}
                       <TableHead className="text-end">
                         {t("inventory:stock.levels.columns.cump")}
                       </TableHead>
@@ -246,26 +302,53 @@ export function StockLevelsPage() {
                               : row.depot.libelle_fr}
                           </span>
                         </TableCell>
-                        <TableCell className="text-end">
-                          <span dir="ltr" className="font-mono text-sm tabular-nums">
-                            {row.qte_physique}
-                          </span>
-                        </TableCell>
-                        <TableCell className="text-end">
-                          <span dir="ltr" className="font-mono text-sm tabular-nums text-muted-foreground">
-                            {row.qte_reservee}
-                          </span>
-                        </TableCell>
-                        <TableCell className="text-end">
-                          <span dir="ltr" className="font-mono text-sm font-semibold tabular-nums">
-                            {row.qte_disponible}
-                          </span>
-                        </TableCell>
-                        <TableCell className="text-end">
-                          <span dir="ltr" className="font-mono text-xs tabular-nums text-muted-foreground">
-                            {row.article.seuil_alerte_stock ?? "—"}
-                          </span>
-                        </TableCell>
+                        {viewMode === "fiscalYear" ? (
+                          <>
+                            <TableCell className="text-end">
+                              <span dir="ltr" className="font-mono text-sm tabular-nums">
+                                {row.qte_initiale ?? "0.000"}
+                              </span>
+                            </TableCell>
+                            <TableCell className="text-end">
+                              <span dir="ltr" className="font-mono text-sm tabular-nums text-emerald-600 dark:text-emerald-400">
+                                +{row.total_entrees ?? "0.000"}
+                              </span>
+                            </TableCell>
+                            <TableCell className="text-end">
+                              <span dir="ltr" className="font-mono text-sm tabular-nums text-destructive">
+                                -{row.total_sorties ?? "0.000"}
+                              </span>
+                            </TableCell>
+                            <TableCell className="text-end">
+                              <span dir="ltr" className="font-mono text-sm font-semibold tabular-nums">
+                                {row.qte_finale ?? row.qte_physique}
+                              </span>
+                            </TableCell>
+                          </>
+                        ) : (
+                          <>
+                            <TableCell className="text-end">
+                              <span dir="ltr" className="font-mono text-sm tabular-nums">
+                                {row.qte_physique}
+                              </span>
+                            </TableCell>
+                            <TableCell className="text-end">
+                              <span dir="ltr" className="font-mono text-sm tabular-nums text-muted-foreground">
+                                {row.qte_reservee}
+                              </span>
+                            </TableCell>
+                            <TableCell className="text-end">
+                              <span dir="ltr" className="font-mono text-sm font-semibold tabular-nums">
+                                {row.qte_disponible}
+                              </span>
+                            </TableCell>
+                            <TableCell className="text-end">
+                              <span dir="ltr" className="font-mono text-xs tabular-nums text-muted-foreground">
+                                {row.article.seuil_alerte_stock ?? "—"}
+                              </span>
+                            </TableCell>
+                          </>
+                        )}
                         <TableCell className="text-end">
                           <span dir="ltr" className="font-mono text-sm tabular-nums">
                             {row.cump_tnd}

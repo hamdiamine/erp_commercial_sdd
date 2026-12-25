@@ -1180,6 +1180,101 @@ exports.Prisma.StockMovementScalarFieldEnum = {
   created_by: 'created_by'
 };
 
+exports.Prisma.StockTransferScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  numero_transfert: 'numero_transfert',
+  has_legal_number: 'has_legal_number',
+  exercice_comptable: 'exercice_comptable',
+  depot_source_id: 'depot_source_id',
+  depot_destination_id: 'depot_destination_id',
+  date_transfert: 'date_transfert',
+  statut: 'statut',
+  motif: 'motif',
+  notes: 'notes',
+  validated_at: 'validated_at',
+  validated_by: 'validated_by',
+  cancelled_at: 'cancelled_at',
+  cancelled_by: 'cancelled_by',
+  motif_annulation: 'motif_annulation',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.StockTransferLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  transfert_id: 'transfert_id',
+  ordre: 'ordre',
+  article_id: 'article_id',
+  code_article_snapshot: 'code_article_snapshot',
+  designation_snapshot_fr: 'designation_snapshot_fr',
+  designation_snapshot_ar: 'designation_snapshot_ar',
+  unite_code_snapshot: 'unite_code_snapshot',
+  quantite: 'quantite',
+  cout_unitaire_tnd: 'cout_unitaire_tnd',
+  valeur_totale_tnd: 'valeur_totale_tnd'
+};
+
+exports.Prisma.StockInventoryScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  numero_inventaire: 'numero_inventaire',
+  has_legal_number: 'has_legal_number',
+  exercice_comptable: 'exercice_comptable',
+  depot_id: 'depot_id',
+  portee: 'portee',
+  date_inventaire: 'date_inventaire',
+  statut: 'statut',
+  notes: 'notes',
+  validated_at: 'validated_at',
+  validated_by: 'validated_by',
+  cancelled_at: 'cancelled_at',
+  cancelled_by: 'cancelled_by',
+  motif_annulation: 'motif_annulation',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.StockInventoryLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  inventaire_id: 'inventaire_id',
+  ordre: 'ordre',
+  article_id: 'article_id',
+  code_article_snapshot: 'code_article_snapshot',
+  designation_snapshot_fr: 'designation_snapshot_fr',
+  designation_snapshot_ar: 'designation_snapshot_ar',
+  unite_code_snapshot: 'unite_code_snapshot',
+  qte_theorique: 'qte_theorique',
+  qte_comptee: 'qte_comptee',
+  ecart: 'ecart',
+  cump_reference_tnd: 'cump_reference_tnd',
+  cout_unitaire_tnd: 'cout_unitaire_tnd',
+  valeur_ecart_tnd: 'valeur_ecart_tnd',
+  motif_ecart: 'motif_ecart'
+};
+
+exports.Prisma.StockFiscalYearClosureScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  exercice: 'exercice',
+  date_cloture: 'date_cloture',
+  depot_id: 'depot_id',
+  article_id: 'article_id',
+  qte_cloture: 'qte_cloture',
+  cump_cloture_tnd: 'cump_cloture_tnd',
+  valeur_cloture_tnd: 'valeur_cloture_tnd',
+  cloture_at: 'cloture_at',
+  cloture_by: 'cloture_by'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1308,7 +1403,9 @@ exports.SalesDocumentType = exports.$Enums.SalesDocumentType = {
   INVOICE: 'INVOICE',
   CREDIT_NOTE: 'CREDIT_NOTE',
   PAYMENT: 'PAYMENT',
-  REMITTANCE: 'REMITTANCE'
+  REMITTANCE: 'REMITTANCE',
+  STOCK_TRANSFER: 'STOCK_TRANSFER',
+  STOCK_INVENTORY: 'STOCK_INVENTORY'
 };
 
 exports.QuoteStatus = exports.$Enums.QuoteStatus = {
@@ -1527,6 +1624,24 @@ exports.StockSourceDocType = exports.$Enums.StockSourceDocType = {
   REVERSAL: 'REVERSAL'
 };
 
+exports.StockTransferStatus = exports.$Enums.StockTransferStatus = {
+  BROUILLON: 'BROUILLON',
+  VALIDE: 'VALIDE',
+  ANNULE: 'ANNULE'
+};
+
+exports.StockInventoryScope = exports.$Enums.StockInventoryScope = {
+  COMPLET: 'COMPLET',
+  PARTIEL: 'PARTIEL'
+};
+
+exports.StockInventoryStatus = exports.$Enums.StockInventoryStatus = {
+  BROUILLON: 'BROUILLON',
+  EN_COURS: 'EN_COURS',
+  VALIDE: 'VALIDE',
+  ANNULE: 'ANNULE'
+};
+
 exports.Prisma.ModelName = {
   GeneralParameter: 'GeneralParameter',
   VocabularyType: 'VocabularyType',
@@ -1574,7 +1689,12 @@ exports.Prisma.ModelName = {
   Supplier: 'Supplier',
   Warehouse: 'Warehouse',
   StockLevel: 'StockLevel',
-  StockMovement: 'StockMovement'
+  StockMovement: 'StockMovement',
+  StockTransfer: 'StockTransfer',
+  StockTransferLine: 'StockTransferLine',
+  StockInventory: 'StockInventory',
+  StockInventoryLine: 'StockInventoryLine',
+  StockFiscalYearClosure: 'StockFiscalYearClosure'
 };
 
 /**

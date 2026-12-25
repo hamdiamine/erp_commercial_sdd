@@ -549,6 +549,50 @@ class InMemoryInventoryRepository implements InventoryRepository {
     });
     return { items: filtered, total: filtered.length };
   }
+
+  async findStockLevelsByFiscalYear(): Promise<StockLevelsQueryResult> {
+    return {
+      items: [],
+      total: 0,
+      total_valeur_stock_tnd: "0.000",
+      kpis: { nb_articles_stockes: 0, nb_sous_seuil: 0, nb_rupture_ou_negatif: 0 }
+    };
+  }
+
+  async listClosings() {
+    return [];
+  }
+
+  async findClosingLines() {
+    return { items: [], total: 0, summary: null };
+  }
+
+  async countClosingsForYear(): Promise<number> {
+    return 0;
+  }
+
+  async findLatestClosedFiscalYear(): Promise<number | null> {
+    return null;
+  }
+
+  async countOpenDocumentsUpToDate(): Promise<{
+    openTransfers: number;
+    openInventories: number;
+  }> {
+    return { openTransfers: 0, openInventories: 0 };
+  }
+
+  async computeClosingSnapshotUpToDate() {
+    return [];
+  }
+
+  async insertClosingSnapshot(): Promise<void> {
+    // no-op
+  }
+
+  async upsertTenantStockLockDate(): Promise<void> {
+    // no-op
+  }
 }
 
 describe("Lot 1A — Pure CUMP & Millimes arithmetic", () => {

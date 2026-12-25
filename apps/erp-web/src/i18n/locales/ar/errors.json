@@ -156,6 +156,18 @@
     "ERR-STK-MOVEMENT-NOT-FOUND": "حركة المخزون غير موجودة.",
     "ERR-STK-MOVEMENT-ALREADY-REVERSED": "تمت معاكسة هذه الحركة مسبقاً أو أنها حركة معاكسة بحد ذاتها.",
     "ERR-STK-PERIOD-LOCKED": "فترة المخزون مغلقة ومقفلة: لا يُسمح بأي قيد في هذا التاريخ.",
+    "ERR-STK-TRANSFER-SAME-WAREHOUSE": "يجب أن يكون مستودع المصدر ومستودع الوجهة مختلفين.",
+    "ERR-STK-NON-STOCKED-ARTICLE": "لا يُسمح بهذه العملية إلا للمواد المتابعة في المخزون.",
+    "ERR-STK-TRANSFER-NOT-FOUND": "تحويل المخزون غير موجود.",
+    "ERR-STK-TRANSFER-INVALID-STATUS": "هذا الإجراء غير مسموح به للحالة الحالية للتحويل.",
+    "ERR-STK-INVENTORY-ALREADY-OPEN": "يوجد جرد مفتوح مسبقاً على هذا المستودع. يرجى المصادقة عليه أو إلغاؤه أولاً.",
+    "ERR-STK-INVENTORY-INCOMPLETE": "يجب إدخال الكمية المحصاة لجميع أسطر الجرد قبل المصادقة.",
+    "ERR-STK-INVENTORY-NOT-FOUND": "الجرد الفعلي غير موجود.",
+    "ERR-STK-INVENTORY-INVALID-STATUS": "هذا الإجراء غير مسموح به للحالة الحالية للجرد.",
+    "ERR-STK-FISCAL-YEAR-ALREADY-CLOSED": "هذه السنة المالية للمخزون مقفلة مسبقاً.",
+    "ERR-STK-FISCAL-YEAR-ORDER": "لا يمكن إقفال هذه السنة المالية قبل فترة مقفلة مسبقاً.",
+    "ERR-STK-OPEN-DOCUMENTS-IN-PERIOD": "يتعذر الإقفال: توجد تحويلات أو عمليات جرد مفتوحة ضمن هذه الفترة.",
+    "ERR-STK-CLOSING-NOT-FOUND": "إقفال السنة المالية للمخزون غير موجود.",
     "NETWORK": "تعذر الاتصال بالخادم. تحقق من اتصالك بالإنترنت.",
     "UNKNOWN": "حدث خطأ غير متوقع."
   }

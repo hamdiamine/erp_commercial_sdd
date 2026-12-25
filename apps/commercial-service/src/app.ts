@@ -187,6 +187,20 @@ import {
 } from "./modules/inventory/inventory.repository.js";
 import { registerInventoryRoutes } from "./modules/inventory/inventory.route.js";
 import { InventoryService } from "./modules/inventory/inventory.service.js";
+import { StockTransfersController } from "./modules/stock-transfers/stock-transfers.controller.js";
+import {
+  PrismaStockTransfersRepository,
+  type StockTransfersRepository
+} from "./modules/stock-transfers/stock-transfers.repository.js";
+import { registerStockTransfersRoutes } from "./modules/stock-transfers/stock-transfers.route.js";
+import { StockTransfersService } from "./modules/stock-transfers/stock-transfers.service.js";
+import { StockInventoriesController } from "./modules/stock-inventories/stock-inventories.controller.js";
+import {
+  PrismaStockInventoriesRepository,
+  type StockInventoriesRepository
+} from "./modules/stock-inventories/stock-inventories.repository.js";
+import { registerStockInventoriesRoutes } from "./modules/stock-inventories/stock-inventories.route.js";
+import { StockInventoriesService } from "./modules/stock-inventories/stock-inventories.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -219,6 +233,8 @@ export interface CommercialAppDeps {
   suppliersRepository?: SuppliersRepository;
   warehousesRepository?: WarehousesRepository;
   inventoryRepository?: InventoryRepository;
+  stockTransfersRepository?: StockTransfersRepository;
+  stockInventoriesRepository?: StockInventoriesRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -281,6 +297,10 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.warehousesRepository ?? new PrismaWarehousesRepository(prisma);
   const inventoryRepository =
     deps.inventoryRepository ?? new PrismaInventoryRepository(prisma);
+  const stockTransfersRepository =
+    deps.stockTransfersRepository ?? new PrismaStockTransfersRepository(prisma);
+  const stockInventoriesRepository =
+    deps.stockInventoriesRepository ?? new PrismaStockInventoriesRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -411,6 +431,20 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   const inventoryService = new InventoryService(inventoryRepository, eventPublisher);
   const inventoryController = new InventoryController(inventoryService);
 
+  const stockTransfersService = new StockTransfersService(
+    stockTransfersRepository,
+    inventoryService,
+    eventPublisher
+  );
+  const stockTransfersController = new StockTransfersController(stockTransfersService);
+
+  const stockInventoriesService = new StockInventoriesService(
+    stockInventoriesRepository,
+    inventoryService,
+    eventPublisher
+  );
+  const stockInventoriesController = new StockInventoriesController(stockInventoriesService);
+
   const app = Fastify({
     logger: false
   });
@@ -451,6 +485,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerSuppliersRoutes(app, suppliersController);
   registerWarehousesRoutes(app, warehousesController);
   registerInventoryRoutes(app, inventoryController);
+  registerStockTransfersRoutes(app, stockTransfersController);
+  registerStockInventoriesRoutes(app, stockInventoriesController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();

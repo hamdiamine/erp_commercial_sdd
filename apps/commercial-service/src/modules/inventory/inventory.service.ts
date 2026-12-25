@@ -15,6 +15,8 @@ import type {
   InventoryRepository,
   LockedStockLevelRow,
   StockArticleInfo,
+  StockClosingLineRecord,
+  StockClosingSummaryRecord,
   StockLevelListRecord,
   StockMovementRecord,
   StockTx
@@ -22,6 +24,8 @@ import type {
 import {
   MANUAL_STOCK_MOVEMENT_TYPES,
   type CreateManualStockMovementBody,
+  type CreateStockClosingBody,
+  type ListStockClosingLinesQuery,
   type ListStockLevelsQuery,
   type ListStockMovementsQuery,
   type ManualStockMovementType,
@@ -115,6 +119,23 @@ export interface StockLevelsListResponseDto {
     nb_sous_seuil: number;
     nb_rupture_ou_negatif: number;
   };
+  exercice?: number;
+}
+
+export interface StockClosingsListResponseDto {
+  date_verrouillage_stock: string | null;
+  data: StockClosingSummaryRecord[];
+}
+
+export interface StockClosingDetailResponseDto {
+  summary: StockClosingSummaryRecord;
+  data: StockClosingLineRecord[];
+  meta: {
+    page: number;
+    limit: number;
+    total: number;
+    total_pages: number;
+  };
 }
 
 export interface StockMovementsListResponseDto {
@@ -196,6 +217,25 @@ export class InventoryService {
           { field: "date_mouvement", reason: movementIsoDate },
           { field: "date_verrouillage_stock", reason: lockDate }
         ]
+      );
+    }
+  }
+
+  /**
+   * Acquires row-level FOR UPDATE locks on (depot_id, article_id) pairs in caller-supplied
+   * deterministic order to prevent deadlocks on multi-warehouse transfers.
+   */
+  async lockStockLevelPairs(
+    tx: StockTx,
+    tenantId: string,
+    pairs: ReadonlyArray<{ depotId: string; articleId: string }>
+  ): Promise<void> {
+    for (const pair of pairs) {
+      await this.repository.ensureAndLockStockLevel(
+        tenantId,
+        pair.depotId,
+        pair.articleId,
+        tx
       );
     }
   }
@@ -633,7 +673,7 @@ export class InventoryService {
     ctx: InventoryActorContext,
     query: ListStockLevelsQuery
   ): Promise<StockLevelsListResponseDto> {
-    const result = await this.repository.findStockLevels(ctx.tenantId, {
+    const filter = {
       ...(query.depot_id ? { depot_id: query.depot_id } : {}),
       ...(query.article_id ? { article_id: query.article_id } : {}),
       ...(query.search ? { search: query.search } : {}),
@@ -641,7 +681,16 @@ export class InventoryService {
       ...(query.non_zero_only !== undefined ? { non_zero_only: query.non_zero_only } : {}),
       page: query.page,
       limit: query.limit
-    });
+    };
+
+    const result =
+      query.exercice !== undefined
+        ? await this.repository.findStockLevelsByFiscalYear(
+            ctx.tenantId,
+            query.exercice,
+            filter
+          )
+        : await this.repository.findStockLevels(ctx.tenantId, filter);
 
     return {
       data: result.items,
@@ -652,8 +701,179 @@ export class InventoryService {
         total_pages: Math.max(1, Math.ceil(result.total / query.limit))
       },
       total_valeur_stock_tnd: result.total_valeur_stock_tnd,
-      kpis: result.kpis
+      kpis: result.kpis,
+      ...(query.exercice !== undefined ? { exercice: query.exercice } : {})
     };
+  }
+
+  async listClosings(ctx: InventoryActorContext): Promise<StockClosingsListResponseDto> {
+    const [dateVerrouillageStock, data] = await Promise.all([
+      this.repository.findTenantStockLockDate(ctx.tenantId),
+      this.repository.listClosings(ctx.tenantId)
+    ]);
+    return {
+      date_verrouillage_stock: dateVerrouillageStock,
+      data
+    };
+  }
+
+  async getClosingDetails(
+    ctx: InventoryActorContext,
+    exercice: number,
+    query: ListStockClosingLinesQuery
+  ): Promise<StockClosingDetailResponseDto> {
+    const { items, total, summary } = await this.repository.findClosingLines(
+      ctx.tenantId,
+      exercice,
+      {
+        ...(query.depot_id ? { depot_id: query.depot_id } : {}),
+        ...(query.search ? { search: query.search } : {}),
+        page: query.page,
+        limit: query.limit
+      }
+    );
+
+    if (!summary) {
+      throw new AppError(
+        404,
+        "ERR-STK-CLOSING-NOT-FOUND",
+        `Stock closing snapshot for fiscal year ${exercice} was not found`
+      );
+    }
+
+    return {
+      summary,
+      data: items,
+      meta: {
+        page: query.page,
+        limit: query.limit,
+        total,
+        total_pages: Math.max(1, Math.ceil(total / query.limit))
+      }
+    };
+  }
+
+  /**
+   * Model A Stock Fiscal Year Closing:
+   * - Freezes an immutable snapshot in `stk_cloture_exercice` as of `date_cloture` (YYYY-12-31)
+   * - Sets `DATE_VERROUILLAGE_STOCK = date_cloture` in `ref_parametre_general`
+   * - Never creates any `INITIALISATION` movement on 01/01/N+1.
+   */
+  async closeFiscalYear(
+    ctx: InventoryActorContext,
+    body: CreateStockClosingBody
+  ): Promise<StockClosingSummaryRecord> {
+    const exercice = body.exercice;
+    const dateClotureIso = body.date_cloture ?? `${exercice}-12-31`;
+    if (!dateClotureIso.startsWith(`${exercice}-`)) {
+      throw new AppError(
+        400,
+        "ERR-VALIDATION",
+        `Closing date ${dateClotureIso} must belong to fiscal year ${exercice}`
+      );
+    }
+
+    const summary = await this.repository.runInTransaction(async (tx) => {
+      const existingCount = await this.repository.countClosingsForYear(
+        ctx.tenantId,
+        exercice,
+        tx
+      );
+      const currentLockDate = await this.repository.findTenantStockLockDate(ctx.tenantId, tx);
+      if (existingCount > 0 || (currentLockDate !== null && currentLockDate === dateClotureIso)) {
+        throw new AppError(
+          409,
+          "ERR-STK-FISCAL-YEAR-ALREADY-CLOSED",
+          `Stock fiscal year ${exercice} is already closed`
+        );
+      }
+
+      const latestClosedYear = await this.repository.findLatestClosedFiscalYear(
+        ctx.tenantId,
+        tx
+      );
+      if (
+        (latestClosedYear !== null && exercice <= latestClosedYear) ||
+        (currentLockDate !== null && dateClotureIso <= currentLockDate)
+      ) {
+        throw new AppError(
+          409,
+          "ERR-STK-FISCAL-YEAR-ORDER",
+          `Fiscal year ${exercice} cannot be closed before or on an already locked period`
+        );
+      }
+
+      const { openTransfers, openInventories } =
+        await this.repository.countOpenDocumentsUpToDate(ctx.tenantId, dateClotureIso, tx);
+      if (openTransfers > 0 || openInventories > 0) {
+        throw new AppError(
+          409,
+          "ERR-STK-OPEN-DOCUMENTS-IN-PERIOD",
+          `Cannot close fiscal year ${exercice}: ${openTransfers} open transfer(s) and ${openInventories} open inventory(ies) remain in period`,
+          [
+            { field: "open_transfers", reason: String(openTransfers) },
+            { field: "open_inventories", reason: String(openInventories) }
+          ]
+        );
+      }
+
+      const snapshotRows = await this.repository.computeClosingSnapshotUpToDate(
+        ctx.tenantId,
+        dateClotureIso,
+        tx
+      );
+
+      const dateCloture = new Date(`${dateClotureIso}T00:00:00.000Z`);
+      await this.repository.insertClosingSnapshot(
+        ctx.tenantId,
+        {
+          exercice,
+          dateCloture,
+          clotureBy: ctx.userId,
+          rows: snapshotRows
+        },
+        tx
+      );
+
+      await this.repository.upsertTenantStockLockDate(
+        ctx.tenantId,
+        dateClotureIso,
+        ctx.userId,
+        tx
+      );
+
+      let totalMillimes = 0n;
+      for (const r of snapshotRows) {
+        totalMillimes += parseScaled3(r.valeur_cloture_tnd);
+      }
+
+      return {
+        exercice,
+        date_cloture: dateClotureIso,
+        nb_lignes: snapshotRows.length,
+        valeur_totale_tnd: formatScaled3(totalMillimes),
+        cloture_at: new Date(),
+        cloture_by: ctx.userId
+      };
+    });
+
+    await this.eventPublisher.publish({
+      event_id: crypto.randomUUID(),
+      event_type: "commercial.stock.fiscal_year.closed",
+      event_version: 1,
+      timestamp: new Date().toISOString(),
+      tenant_id: ctx.tenantId,
+      user_id: ctx.userId,
+      correlation_id: ctx.correlationId,
+      payload: {
+        exercice: summary.exercice,
+        date_cloture: summary.date_cloture,
+        nb_lignes_figees: summary.nb_lignes,
+        valeur_totale_tnd: summary.valeur_totale_tnd
+      }
+    });
+
+    return summary;
   }
 
   async listStockMovements(

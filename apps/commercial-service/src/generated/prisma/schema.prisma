@@ -95,6 +95,8 @@ enum SalesDocumentType {
   CREDIT_NOTE
   PAYMENT
   REMITTANCE
+  STOCK_TRANSFER
+  STOCK_INVENTORY
 }
 
 enum TreasuryAccountType {
@@ -277,15 +279,20 @@ enum WarehouseType {
 }
 
 enum StockMovementType {
+  INITIALISATION
   ENTREE_ACHAT
-  SORTIE_VENTE
   RETOUR_CLIENT
-  RETOUR_FOURNISSEUR
-  TRANSFERT_SORTIE
   TRANSFERT_ENTREE
   INVENTAIRE_PLUS
+  ANNULATION_SORTIE
+  AJUSTEMENT_ENTREE
+  LIVRAISON
+  CONSOMMATION
+  RETOUR_FOURNISSEUR
+  TRANSFERT_SORTIE
   INVENTAIRE_MOINS
-  AJUSTEMENT_MANUEL
+  ANNULATION_ENTREE
+  AJUSTEMENT_SORTIE
 }
 
 enum StockMovementDirection {
@@ -294,6 +301,7 @@ enum StockMovementDirection {
 }
 
 enum StockSourceDocType {
+  INITIALIZATION
   GOODS_RECEIPT
   SUPPLIER_INVOICE
   SUPPLIER_CREDIT_NOTE
@@ -302,7 +310,27 @@ enum StockSourceDocType {
   CREDIT_NOTE
   STOCK_TRANSFER
   STOCK_INVENTORY
+  CONSUMPTION
   MANUAL_ADJUSTMENT
+  REVERSAL
+}
+
+enum StockTransferStatus {
+  BROUILLON
+  VALIDE
+  ANNULE
+}
+
+enum StockInventoryScope {
+  COMPLET
+  PARTIEL
+}
+
+enum StockInventoryStatus {
+  BROUILLON
+  EN_COURS
+  VALIDE
+  ANNULE
 }
 
 enum SupplierCategory {
@@ -565,13 +593,13 @@ model ArticleService {
   updated_by                String              @db.Uuid
   version_lock              Int                 @default(1)
 
-  famille                ArticleFamily           @relation(fields: [famille_id], references: [id], onDelete: Restrict)
-  sous_famille           ArticleSubFamily        @relation(fields: [sous_famille_id], references: [id], onDelete: Restrict)
-  type_article           Vocabulary              @relation("ArticleTypeVocabulary", fields: [type_article_id], references: [id], onDelete: Restrict)
-  marque                 Vocabulary?             @relation("ArticleBrandVocabulary", fields: [marque_id], references: [id], onDelete: Restrict)
-  modele                 Vocabulary?             @relation("ArticleModelVocabulary", fields: [modele_id], references: [id], onDelete: Restrict)
-  unite                  Vocabulary              @relation("ArticleUnitVocabulary", fields: [unite_id], references: [id], onDelete: Restrict)
-  type_entite_indexation Vocabulary?             @relation("ArticleIndexEntityTypeVocabulary", fields: [type_entite_indexation_id], references: [id], onDelete: Restrict)
+  famille                ArticleFamily            @relation(fields: [famille_id], references: [id], onDelete: Restrict)
+  sous_famille           ArticleSubFamily         @relation(fields: [sous_famille_id], references: [id], onDelete: Restrict)
+  type_article           Vocabulary               @relation("ArticleTypeVocabulary", fields: [type_article_id], references: [id], onDelete: Restrict)
+  marque                 Vocabulary?              @relation("ArticleBrandVocabulary", fields: [marque_id], references: [id], onDelete: Restrict)
+  modele                 Vocabulary?              @relation("ArticleModelVocabulary", fields: [modele_id], references: [id], onDelete: Restrict)
+  unite                  Vocabulary               @relation("ArticleUnitVocabulary", fields: [unite_id], references: [id], onDelete: Restrict)
+  type_entite_indexation Vocabulary?              @relation("ArticleIndexEntityTypeVocabulary", fields: [type_entite_indexation_id], references: [id], onDelete: Restrict)
   caracteristiques       ArticleCharacteristic[]
   pricings               Pricing[]
   price_list_lines       PriceListLine[]
@@ -582,6 +610,9 @@ model ArticleService {
   credit_note_lines      SalesCreditNoteLine[]
   stock_levels           StockLevel[]
   stock_movements        StockMovement[]
+  stock_transfer_lines   StockTransferLine[]
+  stock_inventory_lines  StockInventoryLine[]
+  stock_closures         StockFiscalYearClosure[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -1857,8 +1888,12 @@ model Warehouse {
   updated_by   String        @db.Uuid
   version_lock Int           @default(1)
 
-  stock_levels    StockLevel[]
-  stock_movements StockMovement[]
+  stock_levels        StockLevel[]
+  stock_movements     StockMovement[]
+  transfers_as_source StockTransfer[]          @relation("StockTransferSourceWarehouse")
+  transfers_as_dest   StockTransfer[]          @relation("StockTransferDestinationWarehouse")
+  stock_inventories   StockInventory[]
+  stock_closures      StockFiscalYearClosure[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -1890,31 +1925,180 @@ model StockLevel {
 }
 
 model StockMovement {
-  id                String                 @id @default(uuid()) @db.Uuid
-  tenant_id         String                 @db.Uuid
-  depot_id          String                 @db.Uuid
-  article_id        String                 @db.Uuid
-  type_mouvement    StockMovementType
-  sens              StockMovementDirection
-  quantite          Decimal                @db.Decimal(12, 3)
-  cout_unitaire_tnd Decimal                @db.Decimal(15, 3)
-  valeur_totale_tnd Decimal                @db.Decimal(15, 3)
-  cump_apres_tnd    Decimal                @db.Decimal(15, 3)
-  stock_apres       Decimal                @db.Decimal(12, 3)
-  source_doc_type   StockSourceDocType
-  source_doc_id     String?                @db.Uuid
-  source_doc_numero String?                @db.VarChar(40)
-  motif             String?                @db.Text
-  date_mouvement    DateTime               @default(now()) @db.Timestamptz(6)
-  created_at        DateTime               @default(now()) @db.Timestamptz(6)
-  created_by        String                 @db.Uuid
+  id                   String                 @id @default(uuid()) @db.Uuid
+  tenant_id            String                 @db.Uuid
+  depot_id             String                 @db.Uuid
+  article_id           String                 @db.Uuid
+  type_mouvement       StockMovementType
+  sens                 StockMovementDirection
+  quantite             Decimal                @db.Decimal(12, 3)
+  cout_unitaire_tnd    Decimal                @db.Decimal(15, 3)
+  valeur_totale_tnd    Decimal                @db.Decimal(15, 3)
+  cump_apres_tnd       Decimal                @db.Decimal(15, 3)
+  stock_apres          Decimal                @db.Decimal(12, 3)
+  source_doc_type      StockSourceDocType
+  source_doc_id        String?                @db.Uuid
+  source_doc_numero    String?                @db.VarChar(40)
+  mouvement_origine_id String?                @db.Uuid
+  beneficiaire_ref     String?                @db.VarChar(150)
+  motif                String?                @db.Text
+  date_mouvement       DateTime               @default(now()) @db.Timestamptz(6)
+  created_at           DateTime               @default(now()) @db.Timestamptz(6)
+  created_by           String                 @db.Uuid
 
-  depot   Warehouse      @relation(fields: [depot_id], references: [id], onDelete: Restrict)
-  article ArticleService @relation(fields: [article_id], references: [id], onDelete: Restrict)
+  depot             Warehouse       @relation(fields: [depot_id], references: [id], onDelete: Restrict)
+  article           ArticleService  @relation(fields: [article_id], references: [id], onDelete: Restrict)
+  mouvement_origine StockMovement?  @relation("StockMovementReversal", fields: [mouvement_origine_id], references: [id], onDelete: Restrict)
+  contre_passations StockMovement[] @relation("StockMovementReversal")
 
   @@index([tenant_id, depot_id, article_id, date_mouvement])
   @@index([tenant_id, article_id, date_mouvement])
   @@index([tenant_id, source_doc_type, source_doc_id])
+  @@index([tenant_id, mouvement_origine_id])
   @@index([tenant_id, date_mouvement])
   @@map("stk_mouvement")
+}
+
+// ============================================================================
+// PHASE 2 — LOT 1B : TRANSFERTS INTER-DÉPÔTS, INVENTAIRES & CLÔTURE D'EXERCICE
+// ============================================================================
+
+model StockTransfer {
+  id                   String              @id @default(uuid()) @db.Uuid
+  tenant_id            String              @db.Uuid
+  numero_transfert     String              @db.VarChar(40)
+  has_legal_number     Boolean             @default(false)
+  exercice_comptable   Int
+  depot_source_id      String              @db.Uuid
+  depot_destination_id String              @db.Uuid
+  date_transfert       DateTime            @db.Date
+  statut               StockTransferStatus @default(BROUILLON)
+  motif                String?             @db.Text
+  notes                String?             @db.Text
+  validated_at         DateTime?           @db.Timestamptz(6)
+  validated_by         String?             @db.Uuid
+  cancelled_at         DateTime?           @db.Timestamptz(6)
+  cancelled_by         String?             @db.Uuid
+  motif_annulation     String?             @db.Text
+  created_at           DateTime            @default(now()) @db.Timestamptz(6)
+  created_by           String              @db.Uuid
+  updated_at           DateTime            @updatedAt @db.Timestamptz(6)
+  updated_by           String              @db.Uuid
+  version_lock         Int                 @default(1)
+
+  depot_source      Warehouse           @relation("StockTransferSourceWarehouse", fields: [depot_source_id], references: [id], onDelete: Restrict)
+  depot_destination Warehouse           @relation("StockTransferDestinationWarehouse", fields: [depot_destination_id], references: [id], onDelete: Restrict)
+  lignes            StockTransferLine[]
+
+  @@unique([tenant_id, numero_transfert])
+  @@index([tenant_id])
+  @@index([tenant_id, statut])
+  @@index([tenant_id, depot_source_id])
+  @@index([tenant_id, depot_destination_id])
+  @@index([tenant_id, date_transfert])
+  @@map("stk_transfert")
+}
+
+model StockTransferLine {
+  id                      String  @id @default(uuid()) @db.Uuid
+  tenant_id               String  @db.Uuid
+  transfert_id            String  @db.Uuid
+  ordre                   Int     @default(0)
+  article_id              String  @db.Uuid
+  code_article_snapshot   String  @db.VarChar(30)
+  designation_snapshot_fr String  @db.VarChar(200)
+  designation_snapshot_ar String? @db.VarChar(200)
+  unite_code_snapshot     String  @db.VarChar(40)
+  quantite                Decimal @db.Decimal(12, 3)
+  cout_unitaire_tnd       Decimal @default(0.000) @db.Decimal(15, 3)
+  valeur_totale_tnd       Decimal @default(0.000) @db.Decimal(15, 3)
+
+  transfert StockTransfer  @relation(fields: [transfert_id], references: [id], onDelete: Cascade)
+  article   ArticleService @relation(fields: [article_id], references: [id], onDelete: Restrict)
+
+  @@index([tenant_id, transfert_id])
+  @@index([tenant_id, article_id])
+  @@map("stk_transfert_ligne")
+}
+
+model StockInventory {
+  id                 String               @id @default(uuid()) @db.Uuid
+  tenant_id          String               @db.Uuid
+  numero_inventaire  String               @db.VarChar(40)
+  has_legal_number   Boolean              @default(false)
+  exercice_comptable Int
+  depot_id           String               @db.Uuid
+  portee             StockInventoryScope  @default(COMPLET)
+  date_inventaire    DateTime             @db.Date
+  statut             StockInventoryStatus @default(BROUILLON)
+  notes              String?              @db.Text
+  validated_at       DateTime?            @db.Timestamptz(6)
+  validated_by       String?              @db.Uuid
+  cancelled_at       DateTime?            @db.Timestamptz(6)
+  cancelled_by       String?              @db.Uuid
+  motif_annulation   String?              @db.Text
+  created_at         DateTime             @default(now()) @db.Timestamptz(6)
+  created_by         String               @db.Uuid
+  updated_at         DateTime             @updatedAt @db.Timestamptz(6)
+  updated_by         String               @db.Uuid
+  version_lock       Int                  @default(1)
+
+  depot  Warehouse            @relation(fields: [depot_id], references: [id], onDelete: Restrict)
+  lignes StockInventoryLine[]
+
+  @@unique([tenant_id, numero_inventaire])
+  @@index([tenant_id])
+  @@index([tenant_id, depot_id, statut])
+  @@index([tenant_id, date_inventaire])
+  @@map("stk_inventaire")
+}
+
+model StockInventoryLine {
+  id                      String   @id @default(uuid()) @db.Uuid
+  tenant_id               String   @db.Uuid
+  inventaire_id           String   @db.Uuid
+  ordre                   Int      @default(0)
+  article_id              String   @db.Uuid
+  code_article_snapshot   String   @db.VarChar(30)
+  designation_snapshot_fr String   @db.VarChar(200)
+  designation_snapshot_ar String?  @db.VarChar(200)
+  unite_code_snapshot     String   @db.VarChar(40)
+  qte_theorique           Decimal  @db.Decimal(12, 3)
+  qte_comptee             Decimal? @db.Decimal(12, 3)
+  ecart                   Decimal? @db.Decimal(12, 3)
+  cump_reference_tnd      Decimal  @default(0.000) @db.Decimal(15, 3)
+  cout_unitaire_tnd       Decimal? @db.Decimal(15, 3)
+  valeur_ecart_tnd        Decimal? @db.Decimal(15, 3)
+  motif_ecart             String?  @db.Text
+
+  inventaire StockInventory @relation(fields: [inventaire_id], references: [id], onDelete: Cascade)
+  article    ArticleService @relation(fields: [article_id], references: [id], onDelete: Restrict)
+
+  @@unique([tenant_id, inventaire_id, article_id])
+  @@index([tenant_id, inventaire_id])
+  @@index([tenant_id, article_id])
+  @@map("stk_inventaire_ligne")
+}
+
+model StockFiscalYearClosure {
+  id                 String   @id @default(uuid()) @db.Uuid
+  tenant_id          String   @db.Uuid
+  exercice           Int
+  date_cloture       DateTime @db.Date
+  depot_id           String   @db.Uuid
+  article_id         String   @db.Uuid
+  qte_cloture        Decimal  @db.Decimal(12, 3)
+  cump_cloture_tnd   Decimal  @db.Decimal(15, 3)
+  valeur_cloture_tnd Decimal  @db.Decimal(15, 3)
+  cloture_at         DateTime @default(now()) @db.Timestamptz(6)
+  cloture_by         String   @db.Uuid
+
+  depot   Warehouse      @relation(fields: [depot_id], references: [id], onDelete: Restrict)
+  article ArticleService @relation(fields: [article_id], references: [id], onDelete: Restrict)
+
+  @@unique([tenant_id, exercice, depot_id, article_id])
+  @@index([tenant_id, exercice])
+  @@index([tenant_id, depot_id])
+  @@index([tenant_id, article_id])
+  @@map("stk_cloture_exercice")
 }

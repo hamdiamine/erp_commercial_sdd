@@ -1,10 +1,12 @@
 import type * as React from "react";
 import {
+  ArrowLeftRight,
   BadgePercent,
   BellRing,
   Boxes,
   Building2,
   Calculator,
+  ClipboardCheck,
   ClipboardList,
   CreditCard,
   Factory,
@@ -16,6 +18,7 @@ import {
   Home,
   Layers,
   ListChecks,
+  Lock,
   MapPin,
   Package,
   Percent,
@@ -187,6 +190,30 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
         labelKey: "nav.stockMovements",
         icon: History,
         anyOf: ["inventory:read", "stock:adjust"]
+      },
+      {
+        kind: "item",
+        to: "/stock/transfers",
+        matchPrefixes: ["/inventory/transfers"],
+        labelKey: "nav.stockTransfers",
+        icon: ArrowLeftRight,
+        anyOf: ["inventory:read", "stock_transfer:create", "stock_transfer:validate"]
+      },
+      {
+        kind: "item",
+        to: "/stock/inventories",
+        matchPrefixes: ["/inventory/inventories"],
+        labelKey: "nav.stockInventories",
+        icon: ClipboardCheck,
+        anyOf: ["inventory:read", "stock_inventory:create", "stock_inventory:validate"]
+      },
+      {
+        kind: "item",
+        to: "/stock/closings",
+        matchPrefixes: ["/inventory/closings"],
+        labelKey: "nav.stockClosings",
+        icon: Lock,
+        anyOf: ["inventory:read", "stock:close_period"]
       }
     ]
   },

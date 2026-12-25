@@ -82,6 +82,7 @@ export const listStockLevelsQuerySchema = z.object({
   search: z.string().trim().min(1).max(120).optional(),
   alert_only: booleanQuerySchema,
   non_zero_only: booleanQuerySchema,
+  exercice: z.coerce.number().int().min(2000).max(2100).optional(),
   page: z.coerce.number().int().min(1).default(1),
   limit: z.coerce.number().int().min(1).max(100).default(25)
 });
@@ -128,9 +129,31 @@ export const reverseStockMovementBodySchema = z.object({
   date_mouvement: z.string().datetime().nullable().optional()
 });
 
+export const createStockClosingBodySchema = z.object({
+  exercice: z.coerce.number().int().min(2000).max(2100),
+  date_cloture: z
+    .string()
+    .regex(/^\d{4}-\d{2}-\d{2}$/, "Expected YYYY-MM-DD date")
+    .optional()
+});
+
+export const stockClosingExerciceParamsSchema = z.object({
+  exercice: z.coerce.number().int().min(2000).max(2100)
+});
+
+export const listStockClosingLinesQuerySchema = z.object({
+  depot_id: z.string().uuid().optional(),
+  search: z.string().trim().min(1).max(120).optional(),
+  page: z.coerce.number().int().min(1).default(1),
+  limit: z.coerce.number().int().min(1).max(100).default(25)
+});
+
 export type ManualStockMovementType = (typeof MANUAL_STOCK_MOVEMENT_TYPES)[number];
 export type ListStockLevelsQuery = z.infer<typeof listStockLevelsQuerySchema>;
 export type ListStockMovementsQuery = z.infer<typeof listStockMovementsQuerySchema>;
 export type CreateManualStockMovementBody = z.infer<typeof createManualStockMovementBodySchema>;
 export type ReverseStockMovementParams = z.infer<typeof reverseStockMovementParamsSchema>;
 export type ReverseStockMovementBody = z.infer<typeof reverseStockMovementBodySchema>;
+export type CreateStockClosingBody = z.infer<typeof createStockClosingBodySchema>;
+export type StockClosingExerciceParams = z.infer<typeof stockClosingExerciceParamsSchema>;
+export type ListStockClosingLinesQuery = z.infer<typeof listStockClosingLinesQuerySchema>;

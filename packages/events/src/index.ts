@@ -714,6 +714,37 @@ export const commercialStockMovementRecordedEventSchema = baseEventEnvelopeSchem
   })
 });
 
+export const commercialStockTransferValidatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.stock.transfer.validated"),
+  payload: z.object({
+    transfer_id: z.string().uuid(),
+    numero_transfert: z.string().min(1),
+    depot_source_id: z.string().uuid(),
+    depot_destination_id: z.string().uuid(),
+    nb_lignes: z.number().int().min(1)
+  })
+});
+
+export const commercialStockInventoryValidatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.stock.inventory.validated"),
+  payload: z.object({
+    inventory_id: z.string().uuid(),
+    numero_inventaire: z.string().min(1),
+    depot_id: z.string().uuid(),
+    nb_lignes_ecart: z.number().int().min(0)
+  })
+});
+
+export const commercialStockFiscalYearClosedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.stock.fiscal_year.closed"),
+  payload: z.object({
+    exercice: z.number().int().min(2000).max(2100),
+    date_cloture: z.string().regex(/^\d{4}-\d{2}-\d{2}$/),
+    nb_lignes_figees: z.number().int().min(0),
+    valeur_totale_tnd: tndAmountStringSchema
+  })
+});
+
 export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialReferentialCreatedEventSchema,
   commercialReferentialUpdatedEventSchema,
@@ -757,7 +788,10 @@ export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialRemittanceSubmittedEventSchema,
   commercialRemittanceRevertedEventSchema,
   commercialRemittanceClosedEventSchema,
-  commercialStockMovementRecordedEventSchema
+  commercialStockMovementRecordedEventSchema,
+  commercialStockTransferValidatedEventSchema,
+  commercialStockInventoryValidatedEventSchema,
+  commercialStockFiscalYearClosedEventSchema
 ]);
 
 export type CommercialReferentialCreatedEvent = z.infer<
@@ -855,6 +889,15 @@ export type CommercialRemittanceClosedEvent = z.infer<typeof commercialRemittanc
 export type CommercialStockMovementRecordedEvent = z.infer<
   typeof commercialStockMovementRecordedEventSchema
 >;
+export type CommercialStockTransferValidatedEvent = z.infer<
+  typeof commercialStockTransferValidatedEventSchema
+>;
+export type CommercialStockInventoryValidatedEvent = z.infer<
+  typeof commercialStockInventoryValidatedEventSchema
+>;
+export type CommercialStockFiscalYearClosedEvent = z.infer<
+  typeof commercialStockFiscalYearClosedEventSchema
+>;
 export type CommercialEvent = z.infer<typeof commercialEventSchema>;
 
 export const kafkaEventSchema = z.discriminatedUnion("event_type", [
@@ -904,7 +947,10 @@ export const kafkaEventSchema = z.discriminatedUnion("event_type", [
   commercialRemittanceSubmittedEventSchema,
   commercialRemittanceRevertedEventSchema,
   commercialRemittanceClosedEventSchema,
-  commercialStockMovementRecordedEventSchema
+  commercialStockMovementRecordedEventSchema,
+  commercialStockTransferValidatedEventSchema,
+  commercialStockInventoryValidatedEventSchema,
+  commercialStockFiscalYearClosedEventSchema
 ]);
 
 export type KafkaEvent = z.infer<typeof kafkaEventSchema>;

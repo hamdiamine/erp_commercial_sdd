@@ -186,14 +186,14 @@ export const DOCUMENT_LINK_REGISTRY: Record<DocumentLinkType, DocumentLinkConfig
     labelKey: "common:linkedDocuments.types.STOCK_TRANSFER",
     icon: ArrowLeftRight,
     readPermissionsAnyOf: ["inventory:read", "stock_transfer:create", "stock_transfer:validate"],
-    buildUrl: (id) => `/inventory/transfers/${encodeURIComponent(id)}`
+    buildUrl: (id) => `/stock/transfers/${encodeURIComponent(id)}`
   },
   STOCK_INVENTORY: {
     docType: "STOCK_INVENTORY",
     labelKey: "common:linkedDocuments.types.STOCK_INVENTORY",
     icon: ClipboardCheck,
     readPermissionsAnyOf: ["inventory:read", "stock_inventory:create", "stock_inventory:validate"],
-    buildUrl: (id) => `/inventory/inventories/${encodeURIComponent(id)}`
+    buildUrl: (id) => `/stock/inventories/${encodeURIComponent(id)}`
   },
   BANK_ACCOUNT: {
     docType: "BANK_ACCOUNT",

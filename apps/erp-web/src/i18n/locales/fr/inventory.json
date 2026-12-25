@@ -147,6 +147,9 @@
       "alertOnly": "Sous seuil d'alerte uniquement",
       "nonZeroOnly": "Stock non nul uniquement",
       "manualAdjustment": "Mouvement manuel",
+      "modeRealtime": "État temps réel",
+      "modeByFiscalYear": "Par exercice",
+      "fiscalYearLabel": "Exercice",
       "emptyTitle": "Aucun stock enregistré",
       "emptyDescription": "Enregistrez une initialisation ou un mouvement manuel pour alimenter vos soldes de stock.",
       "kpis": {
@@ -163,7 +166,11 @@
         "alertThreshold": "Seuil alerte",
         "cump": "CUMP (TND)",
         "valuation": "Valeur stock (TND)",
-        "status": "Statut"
+        "status": "Statut",
+        "initialStock": "Stock initial",
+        "entries": "Entrées",
+        "exits": "Sorties",
+        "finalStock": "Stock final"
       },
       "statuses": {
         "OK": "OK",
@@ -274,6 +281,177 @@
       },
       "alertThreshold": "Seuil d'alerte stock",
       "safetyStock": "Stock de sécurité"
+    },
+    "transfers": {
+      "title": "Transferts inter-dépôts",
+      "subtitle": "Déplacez des quantités entre dépôts avec sortie au CUMP source et recalcul atomique du CUMP destination.",
+      "newTransfer": "Nouveau transfert",
+      "createTitle": "Nouveau transfert inter-dépôts",
+      "detailTitle": "Transfert {{numero}}",
+      "searchPlaceholder": "Rechercher par numéro ou motif...",
+      "allStatuses": "Tous les statuts",
+      "allSources": "Tous les dépôts sources",
+      "allDestinations": "Tous les dépôts destinations",
+      "emptyTitle": "Aucun transfert inter-dépôts",
+      "emptyDescription": "Créez un transfert pour déplacer des articles entre deux dépôts actifs.",
+      "statuses": {
+        "BROUILLON": "Brouillon",
+        "VALIDE": "Validé",
+        "ANNULE": "Annulé"
+      },
+      "columns": {
+        "number": "Numéro",
+        "date": "Date",
+        "source": "Dépôt source",
+        "destination": "Dépôt destination",
+        "linesCount": "Lignes",
+        "status": "Statut",
+        "article": "Article",
+        "availableSource": "Dispo. source",
+        "quantity": "Quantité",
+        "unitCost": "CUMP source (TND)",
+        "totalValue": "Valeur (TND)"
+      },
+      "fields": {
+        "sourceWarehouse": "Dépôt source",
+        "destinationWarehouse": "Dépôt destination",
+        "selectWarehouse": "Sélectionner un dépôt",
+        "dateTransfert": "Date du transfert",
+        "motif": "Motif",
+        "motifPlaceholder": "Ex. Réapprovisionnement agence Sfax",
+        "notes": "Notes",
+        "selectArticle": "Sélectionner un article stocké"
+      },
+      "actions": {
+        "addLine": "Ajouter une ligne",
+        "saveDraft": "Enregistrer le brouillon",
+        "validate": "Valider le transfert",
+        "cancel": "Annuler le brouillon",
+        "backToList": "Retour aux transferts"
+      },
+      "cancelDialog": {
+        "title": "Annuler le transfert en brouillon ?",
+        "description": "Ce brouillon passera au statut Annulé sans générer de mouvement de stock.",
+        "motifLabel": "Motif d'annulation",
+        "confirm": "Confirmer l'annulation"
+      },
+      "generatedMovements": "Mouvements générés dans le Grand Livre",
+      "toasts": {
+        "created": "Brouillon de transfert créé.",
+        "updated": "Brouillon de transfert mis à jour.",
+        "validated": "Transfert validé avec succès.",
+        "cancelled": "Transfert annulé.",
+        "sameWarehouseError": "Le dépôt destination doit être différent du dépôt source."
+      }
+    },
+    "inventories": {
+      "title": "Inventaires physiques",
+      "subtitle": "Comptage physique par dépôt, calcul instantané des écarts et régularisation atomique.",
+      "newInventory": "Nouvel inventaire",
+      "createTitle": "Nouvel inventaire physique",
+      "detailTitle": "Inventaire {{numero}}",
+      "searchPlaceholder": "Rechercher par numéro ou notes...",
+      "allStatuses": "Tous les statuts",
+      "emptyTitle": "Aucun inventaire physique",
+      "emptyDescription": "Lancez un inventaire sur un dépôt pour comparer le stock physique au stock théorique.",
+      "statuses": {
+        "BROUILLON": "Brouillon",
+        "EN_COURS": "En cours",
+        "VALIDE": "Validé",
+        "ANNULE": "Annulé"
+      },
+      "scopes": {
+        "COMPLET": "Complet (tous les articles stockés)",
+        "PARTIEL": "Partiel (sélection d'articles)"
+      },
+      "kpis": {
+        "countedLines": "Lignes comptées",
+        "positiveVariance": "Écarts positifs (+)",
+        "negativeVariance": "Écarts négatifs (-)"
+      },
+      "columns": {
+        "number": "Numéro",
+        "date": "Date",
+        "warehouse": "Dépôt",
+        "scope": "Portée",
+        "linesCount": "Articles",
+        "status": "Statut",
+        "article": "Article",
+        "theoreticalQty": "Qté théorique",
+        "countedQty": "Qté comptée",
+        "variance": "Écart",
+        "cump": "CUMP (TND)",
+        "varianceValue": "Valeur écart (TND)",
+        "reason": "Motif écart"
+      },
+      "fields": {
+        "warehouse": "Dépôt",
+        "selectWarehouse": "Sélectionner un dépôt",
+        "dateInventaire": "Date d'inventaire",
+        "scope": "Portée",
+        "notes": "Notes",
+        "reasonPlaceholder": "Ex. Casse, surplus, erreur de rangement"
+      },
+      "actions": {
+        "create": "Démarrer l'inventaire",
+        "saveCounts": "Enregistrer les comptages",
+        "validate": "Valider l'inventaire",
+        "cancel": "Annuler l'inventaire",
+        "backToList": "Retour aux inventaires"
+      },
+      "validateDialog": {
+        "title": "Valider l'inventaire physique ?",
+        "description": "Cette action est définitive. Elle générera {{plusCount}} mouvement(s) INVENTAIRE_PLUS et {{minusCount}} mouvement(s) INVENTAIRE_MOINS dans le Grand Livre ({{zeroCount}} ligne(s) sans écart ignorée(s)).",
+        "confirm": "Confirmer la validation"
+      },
+      "cancelDialog": {
+        "title": "Annuler l'inventaire ?",
+        "description": "L'inventaire sera annulé sans générer aucun mouvement de stock.",
+        "motifLabel": "Motif d'annulation",
+        "confirm": "Confirmer l'annulation"
+      },
+      "generatedMovements": "Mouvements d'écart générés",
+      "toasts": {
+        "created": "Inventaire initialisé avec le snapshot théorique.",
+        "countsSaved": "Comptages enregistrés.",
+        "validated": "Inventaire validé et mouvements générés.",
+        "cancelled": "Inventaire annulé."
+      }
+    },
+    "closings": {
+      "title": "Clôture d'exercice stock",
+      "subtitle": "Modèle A — Grand Livre continu, snapshot immuable de fin d'exercice et verrouillage de période.",
+      "activeLockTitle": "Date de verrouillage active",
+      "noLockActive": "Aucune clôture effectuée (toutes les périodes sont ouvertes)",
+      "lockActiveHint": "Tout mouvement, transfert ou inventaire daté jusqu'au {{date}} inclus est définitivement bloqué.",
+      "closeAction": "Clôturer un exercice",
+      "emptyTitle": "Aucun exercice clôturé",
+      "emptyDescription": "Clôturez un exercice après validation de votre inventaire de fin d'année pour figer les soldes de clôture.",
+      "columns": {
+        "fiscalYear": "Exercice",
+        "closingDate": "Date de clôture",
+        "linesCount": "Lignes figées",
+        "totalValue": "Valeur de clôture (TND)",
+        "closedAt": "Clôturé le",
+        "actions": "Actions",
+        "article": "Article",
+        "warehouse": "Dépôt",
+        "closingQty": "Qté clôture",
+        "closingCump": "CUMP clôture (TND)",
+        "closingValue": "Valeur clôture (TND)"
+      },
+      "viewSnapshot": "Consulter le snapshot",
+      "snapshotTitle": "Snapshot de clôture — Exercice {{year}}",
+      "dialog": {
+        "title": "Clôturer un exercice stock",
+        "description": "Cette opération est irréversible. Les soldes au 31/12 seront figés dans stk_cloture_exercice, tout mouvement antérieur ou égal à la date de clôture sera définitivement verrouillé, et aucun doublon INITIALISATION ne sera créé au 01/01 de l'exercice suivant.",
+        "fiscalYearLabel": "Exercice à clôturer",
+        "closingDateLabel": "Date de clôture",
+        "confirm": "Confirmer la clôture définitive"
+      },
+      "toasts": {
+        "closed": "Exercice {{year}} clôturé et période verrouillée."
+      }
     }
   }
 }

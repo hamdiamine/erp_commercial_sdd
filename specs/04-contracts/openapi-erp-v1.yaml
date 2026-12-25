@@ -5598,6 +5598,33 @@ paths:
             application/json:
               schema: { $ref: '#/components/schemas/StockInventory' }
         '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/inventory/closings:
+    get:
+      tags: [Inventory - Closings]
+      summary: Lister les clôtures d'exercice stock (Modèle A) et la date de verrouillage active
+      x-required-permissions: [inventory:read, stock:close_period]
+      responses:
+        '200':
+          description: Historique des exercices clôturés
+    post:
+      tags: [Inventory - Closings]
+      summary: Clôturer un exercice stock (snapshot immuable stk_cloture_exercice + DATE_VERROUILLAGE_STOCK)
+      x-required-permissions: [stock:close_period]
+      responses:
+        '201':
+          description: Exercice clôturé
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/closings/{exercice}:
+    get:
+      tags: [Inventory - Closings]
+      summary: Détail paginé des lignes figées d'un exercice stock clôturé
+      x-required-permissions: [inventory:read, stock:close_period]
+      responses:
+        '200':
+          description: Lignes figées de clôture
+        '404': { $ref: '#/components/responses/NotFound' }
         '409': { $ref: '#/components/responses/Conflict' }
 
   # ============================================================================

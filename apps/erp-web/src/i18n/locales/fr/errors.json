@@ -156,6 +156,18 @@
     "ERR-STK-MOVEMENT-NOT-FOUND": "Mouvement de stock introuvable.",
     "ERR-STK-MOVEMENT-ALREADY-REVERSED": "Ce mouvement a déjà été contre-passé ou constitue lui-même une contre-passation.",
     "ERR-STK-PERIOD-LOCKED": "La période de stock est clôturée et verrouillée : aucune écriture n'est autorisée à cette date.",
+    "ERR-STK-TRANSFER-SAME-WAREHOUSE": "Le dépôt source et le dépôt destination doivent être différents.",
+    "ERR-STK-NON-STOCKED-ARTICLE": "Seuls les articles gérés en stock peuvent faire l'objet de cette opération.",
+    "ERR-STK-TRANSFER-NOT-FOUND": "Transfert inter-dépôts introuvable.",
+    "ERR-STK-TRANSFER-INVALID-STATUS": "Cette action n'est pas autorisée pour le statut actuel du transfert.",
+    "ERR-STK-INVENTORY-ALREADY-OPEN": "Un inventaire est déjà ouvert sur ce dépôt. Validez-le ou annulez-le avant d'en ouvrir un nouveau.",
+    "ERR-STK-INVENTORY-INCOMPLETE": "Toutes les lignes de l'inventaire doivent avoir une quantité comptée avant validation.",
+    "ERR-STK-INVENTORY-NOT-FOUND": "Inventaire physique introuvable.",
+    "ERR-STK-INVENTORY-INVALID-STATUS": "Cette action n'est pas autorisée pour le statut actuel de l'inventaire.",
+    "ERR-STK-FISCAL-YEAR-ALREADY-CLOSED": "Cet exercice stock est déjà clôturé.",
+    "ERR-STK-FISCAL-YEAR-ORDER": "L'exercice ne peut pas être clôturé avant ou à la même date qu'une période déjà verrouillée.",
+    "ERR-STK-OPEN-DOCUMENTS-IN-PERIOD": "Impossible de clôturer : des transferts ou inventaires de la période sont encore ouverts.",
+    "ERR-STK-CLOSING-NOT-FOUND": "Clôture d'exercice stock introuvable.",
     "NETWORK": "Impossible de joindre le serveur. Vérifiez votre connexion.",
     "UNKNOWN": "Une erreur inattendue s'est produite."
   }

@@ -85,6 +85,63 @@ export interface StockLevelListRecord {
   derniere_entree_at: Date | null;
   derniere_sortie_at: Date | null;
   updated_at: Date;
+  // Populated when querying by fiscal year (Model A)
+  qte_initiale?: string;
+  total_entrees?: string;
+  total_sorties?: string;
+  qte_finale?: string;
+  valeur_finale_tnd?: string;
+}
+
+export interface StockClosingSummaryRecord {
+  exercice: number;
+  date_cloture: string;
+  nb_lignes: number;
+  valeur_totale_tnd: string;
+  cloture_at: Date;
+  cloture_by: string;
+}
+
+export interface StockClosingLineRecord {
+  id: string;
+  tenant_id: string;
+  exercice: number;
+  date_cloture: string;
+  depot_id: string;
+  depot: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  };
+  article_id: string;
+  article: {
+    id: string;
+    code: string;
+    designation_fr: string;
+    designation_ar: string | null;
+    unite_code: string;
+  };
+  qte_cloture: string;
+  cump_cloture_tnd: string;
+  valeur_cloture_tnd: string;
+  cloture_at: Date;
+  cloture_by: string;
+}
+
+export interface ClosingSnapshotRowInput {
+  depot_id: string;
+  article_id: string;
+  qte_cloture: string;
+  cump_cloture_tnd: string;
+  valeur_cloture_tnd: string;
+}
+
+export interface ListStockClosingLinesFilter {
+  depot_id?: string;
+  search?: string;
+  page: number;
+  limit: number;
 }
 
 export interface StockMovementRecord {
@@ -233,10 +290,53 @@ export interface InventoryRepository {
     tenantId: string,
     filter: ListStockLevelsFilter
   ): Promise<StockLevelsQueryResult>;
+  findStockLevelsByFiscalYear(
+    tenantId: string,
+    exercice: number,
+    filter: ListStockLevelsFilter
+  ): Promise<StockLevelsQueryResult>;
   findStockMovements(
     tenantId: string,
     filter: ListStockMovementsFilter
   ): Promise<{ items: StockMovementRecord[]; total: number }>;
+  listClosings(tenantId: string): Promise<StockClosingSummaryRecord[]>;
+  findClosingLines(
+    tenantId: string,
+    exercice: number,
+    filter: ListStockClosingLinesFilter
+  ): Promise<{
+    items: StockClosingLineRecord[];
+    total: number;
+    summary: StockClosingSummaryRecord | null;
+  }>;
+  countClosingsForYear(tenantId: string, exercice: number, tx?: StockTx): Promise<number>;
+  findLatestClosedFiscalYear(tenantId: string, tx?: StockTx): Promise<number | null>;
+  countOpenDocumentsUpToDate(
+    tenantId: string,
+    dateClotureIso: string,
+    tx?: StockTx
+  ): Promise<{ openTransfers: number; openInventories: number }>;
+  computeClosingSnapshotUpToDate(
+    tenantId: string,
+    dateClotureIso: string,
+    tx: StockTx
+  ): Promise<ClosingSnapshotRowInput[]>;
+  insertClosingSnapshot(
+    tenantId: string,
+    params: {
+      exercice: number;
+      dateCloture: Date;
+      clotureBy: string;
+      rows: ClosingSnapshotRowInput[];
+    },
+    tx: StockTx
+  ): Promise<void>;
+  upsertTenantStockLockDate(
+    tenantId: string,
+    dateClotureIso: string,
+    userId: string,
+    tx: StockTx
+  ): Promise<void>;
 }
 
 function computeAlertStatus(
@@ -736,5 +836,563 @@ export class PrismaInventoryRepository implements InventoryRepository {
       items: rows.map(mapMovement),
       total
     };
+  }
+
+  async findStockLevelsByFiscalYear(
+    tenantId: string,
+    exercice: number,
+    filter: ListStockLevelsFilter
+  ): Promise<StockLevelsQueryResult> {
+    const yearStart = new Date(`${exercice}-01-01T00:00:00.000Z`);
+    const yearEnd = new Date(`${exercice}-12-31T23:59:59.999Z`);
+
+    const prevClosings = await this.prisma.stockFiscalYearClosure.findMany({
+      where: {
+        tenant_id: tenantId,
+        exercice: exercice - 1,
+        ...(filter.depot_id ? { depot_id: filter.depot_id } : {}),
+        ...(filter.article_id ? { article_id: filter.article_id } : {})
+      },
+      include: {
+        depot: { select: { id: true, code: true, libelle_fr: true, libelle_ar: true } },
+        article: {
+          select: {
+            id: true,
+            code: true,
+            designation_fr: true,
+            designation_ar: true,
+            mode_gestion_stock: true,
+            politique_stock_negatif: true,
+            seuil_alerte_stock: true,
+            stock_securite: true,
+            unite: { select: { code: true } }
+          }
+        }
+      }
+    });
+
+    const yearMovements = await this.prisma.stockMovement.findMany({
+      where: {
+        tenant_id: tenantId,
+        ...(filter.depot_id ? { depot_id: filter.depot_id } : {}),
+        ...(filter.article_id ? { article_id: filter.article_id } : {}),
+        date_mouvement: { gte: yearStart, lte: yearEnd }
+      },
+      include: {
+        depot: { select: { id: true, code: true, libelle_fr: true, libelle_ar: true } },
+        article: {
+          select: {
+            id: true,
+            code: true,
+            designation_fr: true,
+            designation_ar: true,
+            mode_gestion_stock: true,
+            politique_stock_negatif: true,
+            seuil_alerte_stock: true,
+            stock_securite: true,
+            unite: { select: { code: true } }
+          }
+        }
+      },
+      orderBy: [{ date_mouvement: "asc" }, { created_at: "asc" }]
+    });
+
+    type Bucket = {
+      depot: { id: string; code: string; libelle_fr: string; libelle_ar: string | null };
+      article: {
+        id: string;
+        code: string;
+        designation_fr: string;
+        designation_ar: string | null;
+        mode_gestion_stock: StockManagementMode;
+        politique_stock_negatif: NegativeStockPolicy;
+        seuil_alerte_stock: string | null;
+        stock_securite: string | null;
+        unite_code: string;
+      };
+      qteInitiale: bigint;
+      totalEntrees: bigint;
+      totalSorties: bigint;
+      cumpMillimes: bigint;
+      lastEntreeAt: Date | null;
+      lastSortieAt: Date | null;
+      updatedAt: Date;
+    };
+
+    const buckets = new Map<string, Bucket>();
+
+    for (const c of prevClosings) {
+      const key = `${c.depot_id}:${c.article_id}`;
+      buckets.set(key, {
+        depot: c.depot,
+        article: {
+          id: c.article.id,
+          code: c.article.code,
+          designation_fr: c.article.designation_fr,
+          designation_ar: c.article.designation_ar,
+          mode_gestion_stock: c.article.mode_gestion_stock,
+          politique_stock_negatif: c.article.politique_stock_negatif,
+          seuil_alerte_stock: c.article.seuil_alerte_stock
+            ? toFixed3(c.article.seuil_alerte_stock)
+            : null,
+          stock_securite: c.article.stock_securite ? toFixed3(c.article.stock_securite) : null,
+          unite_code: c.article.unite.code
+        },
+        qteInitiale: parseScaled3(toFixed3(c.qte_cloture)),
+        totalEntrees: 0n,
+        totalSorties: 0n,
+        cumpMillimes: parseScaled3(toFixed3(c.cump_cloture_tnd)),
+        lastEntreeAt: null,
+        lastSortieAt: null,
+        updatedAt: c.cloture_at
+      });
+    }
+
+    for (const m of yearMovements) {
+      const key = `${m.depot_id}:${m.article_id}`;
+      let bucket = buckets.get(key);
+      if (!bucket) {
+        bucket = {
+          depot: m.depot,
+          article: {
+            id: m.article.id,
+            code: m.article.code,
+            designation_fr: m.article.designation_fr,
+            designation_ar: m.article.designation_ar,
+            mode_gestion_stock: m.article.mode_gestion_stock,
+            politique_stock_negatif: m.article.politique_stock_negatif,
+            seuil_alerte_stock: m.article.seuil_alerte_stock
+              ? toFixed3(m.article.seuil_alerte_stock)
+              : null,
+            stock_securite: m.article.stock_securite ? toFixed3(m.article.stock_securite) : null,
+            unite_code: m.article.unite.code
+          },
+          qteInitiale: 0n,
+          totalEntrees: 0n,
+          totalSorties: 0n,
+          cumpMillimes: 0n,
+          lastEntreeAt: null,
+          lastSortieAt: null,
+          updatedAt: m.date_mouvement
+        };
+        buckets.set(key, bucket);
+      }
+
+      const qty = parseScaled3(toFixed3(m.quantite));
+      if (m.sens === "ENTREE") {
+        bucket.totalEntrees += qty;
+        bucket.lastEntreeAt = m.date_mouvement;
+      } else {
+        bucket.totalSorties += qty;
+        bucket.lastSortieAt = m.date_mouvement;
+      }
+      bucket.cumpMillimes = parseScaled3(toFixed3(m.cump_apres_tnd));
+      bucket.updatedAt = m.date_mouvement;
+    }
+
+    const searchLower = filter.search?.toLowerCase();
+    let totalValueMillimes = 0n;
+    let nbSousSeuil = 0;
+    let nbRuptureOuNegatif = 0;
+
+    const allMapped: StockLevelListRecord[] = Array.from(buckets.entries())
+      .sort(([, a], [, b]) => {
+        const cmp = a.article.code.localeCompare(b.article.code);
+        return cmp !== 0 ? cmp : a.depot.code.localeCompare(b.depot.code);
+      })
+      .filter(([, b]) => {
+        if (!searchLower) return true;
+        return (
+          b.article.code.toLowerCase().includes(searchLower) ||
+          b.article.designation_fr.toLowerCase().includes(searchLower) ||
+          (b.article.designation_ar?.toLowerCase().includes(searchLower) ?? false)
+        );
+      })
+      .map(([key, b]) => {
+        const qteFinale = b.qteInitiale + b.totalEntrees - b.totalSorties;
+        const valueMillimes = calculateValueMillimes(qteFinale, b.cumpMillimes);
+        const qteFinaleStr = formatScaled3(qteFinale);
+        const cumpStr = formatScaled3(b.cumpMillimes);
+        const valeurStr = formatScaled3(valueMillimes);
+
+        totalValueMillimes += valueMillimes;
+        const statutAlerte = computeAlertStatus(qteFinaleStr, b.article.seuil_alerte_stock);
+        if (statutAlerte === "SOUS_SEUIL") nbSousSeuil += 1;
+        if (statutAlerte === "RUPTURE" || statutAlerte === "NEGATIF") nbRuptureOuNegatif += 1;
+
+        return {
+          id: `${exercice}:${key}`,
+          tenant_id: tenantId,
+          depot_id: b.depot.id,
+          depot: b.depot,
+          article_id: b.article.id,
+          article: b.article,
+          qte_physique: qteFinaleStr,
+          qte_reservee: "0.000",
+          qte_disponible: qteFinaleStr,
+          cump_tnd: cumpStr,
+          valeur_stock_tnd: valeurStr,
+          statut_alerte: statutAlerte,
+          derniere_entree_at: b.lastEntreeAt,
+          derniere_sortie_at: b.lastSortieAt,
+          updated_at: b.updatedAt,
+          qte_initiale: formatScaled3(b.qteInitiale),
+          total_entrees: formatScaled3(b.totalEntrees),
+          total_sorties: formatScaled3(b.totalSorties),
+          qte_finale: qteFinaleStr,
+          valeur_finale_tnd: valeurStr
+        };
+      });
+
+    const filtered = allMapped.filter((item) => {
+      if (filter.non_zero_only && parseScaled3(item.qte_physique) === 0n) {
+        return false;
+      }
+      if (filter.alert_only && item.statut_alerte === "OK") {
+        return false;
+      }
+      return true;
+    });
+
+    const total = filtered.length;
+    const start = (filter.page - 1) * filter.limit;
+    const paged = filtered.slice(start, start + filter.limit);
+
+    return {
+      items: paged,
+      total,
+      total_valeur_stock_tnd: formatScaled3(totalValueMillimes),
+      kpis: {
+        nb_articles_stockes: allMapped.length,
+        nb_sous_seuil: nbSousSeuil,
+        nb_rupture_ou_negatif: nbRuptureOuNegatif
+      }
+    };
+  }
+
+  async listClosings(tenantId: string): Promise<StockClosingSummaryRecord[]> {
+    const rows = await this.prisma.stockFiscalYearClosure.findMany({
+      where: { tenant_id: tenantId },
+      select: {
+        exercice: true,
+        date_cloture: true,
+        valeur_cloture_tnd: true,
+        cloture_at: true,
+        cloture_by: true
+      },
+      orderBy: [{ exercice: "desc" }]
+    });
+
+    const byYear = new Map<
+      number,
+      {
+        exercice: number;
+        date_cloture: string;
+        nb_lignes: number;
+        totalMillimes: bigint;
+        cloture_at: Date;
+        cloture_by: string;
+      }
+    >();
+
+    for (const r of rows) {
+      const existing = byYear.get(r.exercice);
+      const valMillimes = parseScaled3(toFixed3(r.valeur_cloture_tnd));
+      if (!existing) {
+        byYear.set(r.exercice, {
+          exercice: r.exercice,
+          date_cloture: r.date_cloture.toISOString().slice(0, 10),
+          nb_lignes: 1,
+          totalMillimes: valMillimes,
+          cloture_at: r.cloture_at,
+          cloture_by: r.cloture_by
+        });
+      } else {
+        existing.nb_lignes += 1;
+        existing.totalMillimes += valMillimes;
+      }
+    }
+
+    return Array.from(byYear.values()).map((item) => ({
+      exercice: item.exercice,
+      date_cloture: item.date_cloture,
+      nb_lignes: item.nb_lignes,
+      valeur_totale_tnd: formatScaled3(item.totalMillimes),
+      cloture_at: item.cloture_at,
+      cloture_by: item.cloture_by
+    }));
+  }
+
+  async findClosingLines(
+    tenantId: string,
+    exercice: number,
+    filter: ListStockClosingLinesFilter
+  ): Promise<{
+    items: StockClosingLineRecord[];
+    total: number;
+    summary: StockClosingSummaryRecord | null;
+  }> {
+    const allYearRows = await this.prisma.stockFiscalYearClosure.findMany({
+      where: { tenant_id: tenantId, exercice },
+      select: {
+        date_cloture: true,
+        valeur_cloture_tnd: true,
+        cloture_at: true,
+        cloture_by: true
+      }
+    });
+
+    if (allYearRows.length === 0) {
+      return { items: [], total: 0, summary: null };
+    }
+
+    let totalMillimes = 0n;
+    for (const r of allYearRows) {
+      totalMillimes += parseScaled3(toFixed3(r.valeur_cloture_tnd));
+    }
+    const first = allYearRows[0]!;
+    const summary: StockClosingSummaryRecord = {
+      exercice,
+      date_cloture: first.date_cloture.toISOString().slice(0, 10),
+      nb_lignes: allYearRows.length,
+      valeur_totale_tnd: formatScaled3(totalMillimes),
+      cloture_at: first.cloture_at,
+      cloture_by: first.cloture_by
+    };
+
+    const where: Prisma.StockFiscalYearClosureWhereInput = {
+      tenant_id: tenantId,
+      exercice,
+      ...(filter.depot_id ? { depot_id: filter.depot_id } : {})
+    };
+    if (filter.search) {
+      where.article = {
+        OR: [
+          { code: { contains: filter.search, mode: "insensitive" } },
+          { designation_fr: { contains: filter.search, mode: "insensitive" } },
+          { designation_ar: { contains: filter.search, mode: "insensitive" } }
+        ]
+      };
+    }
+
+    const skip = (filter.page - 1) * filter.limit;
+    const [rows, total] = await this.prisma.$transaction([
+      this.prisma.stockFiscalYearClosure.findMany({
+        where,
+        include: {
+          depot: { select: { id: true, code: true, libelle_fr: true, libelle_ar: true } },
+          article: {
+            select: {
+              id: true,
+              code: true,
+              designation_fr: true,
+              designation_ar: true,
+              unite: { select: { code: true } }
+            }
+          }
+        },
+        orderBy: [{ article: { code: "asc" } }, { depot: { code: "asc" } }],
+        skip,
+        take: filter.limit
+      }),
+      this.prisma.stockFiscalYearClosure.count({ where })
+    ]);
+
+    return {
+      items: rows.map((r) => ({
+        id: r.id,
+        tenant_id: r.tenant_id,
+        exercice: r.exercice,
+        date_cloture: r.date_cloture.toISOString().slice(0, 10),
+        depot_id: r.depot_id,
+        depot: r.depot,
+        article_id: r.article_id,
+        article: {
+          id: r.article.id,
+          code: r.article.code,
+          designation_fr: r.article.designation_fr,
+          designation_ar: r.article.designation_ar,
+          unite_code: r.article.unite.code
+        },
+        qte_cloture: toFixed3(r.qte_cloture),
+        cump_cloture_tnd: toFixed3(r.cump_cloture_tnd),
+        valeur_cloture_tnd: toFixed3(r.valeur_cloture_tnd),
+        cloture_at: r.cloture_at,
+        cloture_by: r.cloture_by
+      })),
+      total,
+      summary
+    };
+  }
+
+  async countClosingsForYear(
+    tenantId: string,
+    exercice: number,
+    tx?: StockTx
+  ): Promise<number> {
+    const db = tx ?? this.prisma;
+    return db.stockFiscalYearClosure.count({
+      where: { tenant_id: tenantId, exercice }
+    });
+  }
+
+  async findLatestClosedFiscalYear(
+    tenantId: string,
+    tx?: StockTx
+  ): Promise<number | null> {
+    const db = tx ?? this.prisma;
+    const row = await db.stockFiscalYearClosure.findFirst({
+      where: { tenant_id: tenantId },
+      orderBy: { exercice: "desc" },
+      select: { exercice: true }
+    });
+    return row?.exercice ?? null;
+  }
+
+  async countOpenDocumentsUpToDate(
+    tenantId: string,
+    dateClotureIso: string,
+    tx?: StockTx
+  ): Promise<{ openTransfers: number; openInventories: number }> {
+    const db = tx ?? this.prisma;
+    const cutoffDate = new Date(`${dateClotureIso}T00:00:00.000Z`);
+
+    const [openTransfers, openInventories] = await Promise.all([
+      db.stockTransfer.count({
+        where: {
+          tenant_id: tenantId,
+          statut: "BROUILLON",
+          date_transfert: { lte: cutoffDate }
+        }
+      }),
+      db.stockInventory.count({
+        where: {
+          tenant_id: tenantId,
+          statut: { in: ["BROUILLON", "EN_COURS"] },
+          date_inventaire: { lte: cutoffDate }
+        }
+      })
+    ]);
+
+    return { openTransfers, openInventories };
+  }
+
+  async computeClosingSnapshotUpToDate(
+    tenantId: string,
+    dateClotureIso: string,
+    tx: StockTx
+  ): Promise<ClosingSnapshotRowInput[]> {
+    const cutoffTimestamp = new Date(`${dateClotureIso}T23:59:59.999Z`);
+    const movements = await tx.stockMovement.findMany({
+      where: {
+        tenant_id: tenantId,
+        date_mouvement: { lte: cutoffTimestamp }
+      },
+      select: {
+        depot_id: true,
+        article_id: true,
+        sens: true,
+        quantite: true,
+        cump_apres_tnd: true
+      },
+      orderBy: [{ date_mouvement: "asc" }, { created_at: "asc" }]
+    });
+
+    const acc = new Map<
+      string,
+      {
+        depot_id: string;
+        article_id: string;
+        qtyScaled: bigint;
+        cumpMillimes: bigint;
+      }
+    >();
+
+    for (const m of movements) {
+      const key = `${m.depot_id}:${m.article_id}`;
+      let entry = acc.get(key);
+      if (!entry) {
+        entry = {
+          depot_id: m.depot_id,
+          article_id: m.article_id,
+          qtyScaled: 0n,
+          cumpMillimes: 0n
+        };
+        acc.set(key, entry);
+      }
+      const qty = parseScaled3(toFixed3(m.quantite));
+      entry.qtyScaled += m.sens === "ENTREE" ? qty : -qty;
+      entry.cumpMillimes = parseScaled3(toFixed3(m.cump_apres_tnd));
+    }
+
+    return Array.from(acc.values()).map((entry) => {
+      const valMillimes = calculateValueMillimes(entry.qtyScaled, entry.cumpMillimes);
+      return {
+        depot_id: entry.depot_id,
+        article_id: entry.article_id,
+        qte_cloture: formatScaled3(entry.qtyScaled),
+        cump_cloture_tnd: formatScaled3(entry.cumpMillimes),
+        valeur_cloture_tnd: formatScaled3(valMillimes)
+      };
+    });
+  }
+
+  async insertClosingSnapshot(
+    tenantId: string,
+    params: {
+      exercice: number;
+      dateCloture: Date;
+      clotureBy: string;
+      rows: ClosingSnapshotRowInput[];
+    },
+    tx: StockTx
+  ): Promise<void> {
+    if (params.rows.length === 0) return;
+    await tx.stockFiscalYearClosure.createMany({
+      data: params.rows.map((r) => ({
+        tenant_id: tenantId,
+        exercice: params.exercice,
+        date_cloture: params.dateCloture,
+        depot_id: r.depot_id,
+        article_id: r.article_id,
+        qte_cloture: r.qte_cloture,
+        cump_cloture_tnd: r.cump_cloture_tnd,
+        valeur_cloture_tnd: r.valeur_cloture_tnd,
+        cloture_by: params.clotureBy
+      }))
+    });
+  }
+
+  async upsertTenantStockLockDate(
+    tenantId: string,
+    dateClotureIso: string,
+    userId: string,
+    tx: StockTx
+  ): Promise<void> {
+    await tx.generalParameter.upsert({
+      where: {
+        tenant_id_code: {
+          tenant_id: tenantId,
+          code: "DATE_VERROUILLAGE_STOCK"
+        }
+      },
+      update: {
+        valeur_string: dateClotureIso,
+        updated_by: userId,
+        version_lock: { increment: 1 }
+      },
+      create: {
+        tenant_id: tenantId,
+        code: "DATE_VERROUILLAGE_STOCK",
+        libelle_fr: "Date de verrouillage stock (clôture exercice)",
+        libelle_ar: "تاريخ إغلاق المخزون (إقفال السنة المالية)",
+        type_valeur: "STRING",
+        valeur_string: dateClotureIso,
+        modifiable: false,
+        description: "Date de clôture du dernier exercice stock (Modèle A)",
+        created_by: userId,
+        updated_by: userId
+      }
+    });
   }
 }

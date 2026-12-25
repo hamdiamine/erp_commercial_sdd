@@ -19,6 +19,8 @@ describe("document-links registry, URL mapping, RBAC degradation & sensitive sta
     expect(getDocumentLinkUrl("PAYMENT", id)).toBe(`/treasury/payments/${id}`);
     expect(getDocumentLinkUrl("REMITTANCE", id)).toBe(`/treasury/remittances/${id}`);
     expect(getDocumentLinkUrl("CLIENT", id)).toBe(`/clients/${id}`);
+    expect(getDocumentLinkUrl("STOCK_TRANSFER", id)).toBe(`/stock/transfers/${id}`);
+    expect(getDocumentLinkUrl("STOCK_INVENTORY", id)).toBe(`/stock/inventories/${id}`);
     expect(getDocumentLinkUrl("BANK_ACCOUNT", id)).toBe(`/treasury/accounts?selectedId=${id}`);
   });
 

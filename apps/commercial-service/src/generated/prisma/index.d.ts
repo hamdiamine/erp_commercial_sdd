@@ -248,6 +248,31 @@ export type StockLevel = $Result.DefaultSelection<Prisma.$StockLevelPayload>
  * 
  */
 export type StockMovement = $Result.DefaultSelection<Prisma.$StockMovementPayload>
+/**
+ * Model StockTransfer
+ * 
+ */
+export type StockTransfer = $Result.DefaultSelection<Prisma.$StockTransferPayload>
+/**
+ * Model StockTransferLine
+ * 
+ */
+export type StockTransferLine = $Result.DefaultSelection<Prisma.$StockTransferLinePayload>
+/**
+ * Model StockInventory
+ * 
+ */
+export type StockInventory = $Result.DefaultSelection<Prisma.$StockInventoryPayload>
+/**
+ * Model StockInventoryLine
+ * 
+ */
+export type StockInventoryLine = $Result.DefaultSelection<Prisma.$StockInventoryLinePayload>
+/**
+ * Model StockFiscalYearClosure
+ * 
+ */
+export type StockFiscalYearClosure = $Result.DefaultSelection<Prisma.$StockFiscalYearClosurePayload>
 
 /**
  * Enums
@@ -375,7 +400,9 @@ export const SalesDocumentType: {
   INVOICE: 'INVOICE',
   CREDIT_NOTE: 'CREDIT_NOTE',
   PAYMENT: 'PAYMENT',
-  REMITTANCE: 'REMITTANCE'
+  REMITTANCE: 'REMITTANCE',
+  STOCK_TRANSFER: 'STOCK_TRANSFER',
+  STOCK_INVENTORY: 'STOCK_INVENTORY'
 };
 
 export type SalesDocumentType = (typeof SalesDocumentType)[keyof typeof SalesDocumentType]
@@ -684,6 +711,33 @@ export const StockSourceDocType: {
 export type StockSourceDocType = (typeof StockSourceDocType)[keyof typeof StockSourceDocType]
 
 
+export const StockTransferStatus: {
+  BROUILLON: 'BROUILLON',
+  VALIDE: 'VALIDE',
+  ANNULE: 'ANNULE'
+};
+
+export type StockTransferStatus = (typeof StockTransferStatus)[keyof typeof StockTransferStatus]
+
+
+export const StockInventoryScope: {
+  COMPLET: 'COMPLET',
+  PARTIEL: 'PARTIEL'
+};
+
+export type StockInventoryScope = (typeof StockInventoryScope)[keyof typeof StockInventoryScope]
+
+
+export const StockInventoryStatus: {
+  BROUILLON: 'BROUILLON',
+  EN_COURS: 'EN_COURS',
+  VALIDE: 'VALIDE',
+  ANNULE: 'ANNULE'
+};
+
+export type StockInventoryStatus = (typeof StockInventoryStatus)[keyof typeof StockInventoryStatus]
+
+
 export const SupplierCategory: {
   LOCAL: 'LOCAL',
   ETRANGER: 'ETRANGER',
@@ -871,6 +925,18 @@ export const StockMovementDirection: typeof $Enums.StockMovementDirection
 export type StockSourceDocType = $Enums.StockSourceDocType
 
 export const StockSourceDocType: typeof $Enums.StockSourceDocType
+
+export type StockTransferStatus = $Enums.StockTransferStatus
+
+export const StockTransferStatus: typeof $Enums.StockTransferStatus
+
+export type StockInventoryScope = $Enums.StockInventoryScope
+
+export const StockInventoryScope: typeof $Enums.StockInventoryScope
+
+export type StockInventoryStatus = $Enums.StockInventoryStatus
+
+export const StockInventoryStatus: typeof $Enums.StockInventoryStatus
 
 export type SupplierCategory = $Enums.SupplierCategory
 
@@ -1467,6 +1533,56 @@ export class PrismaClient<
     * ```
     */
   get stockMovement(): Prisma.StockMovementDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.stockTransfer`: Exposes CRUD operations for the **StockTransfer** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StockTransfers
+    * const stockTransfers = await prisma.stockTransfer.findMany()
+    * ```
+    */
+  get stockTransfer(): Prisma.StockTransferDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.stockTransferLine`: Exposes CRUD operations for the **StockTransferLine** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StockTransferLines
+    * const stockTransferLines = await prisma.stockTransferLine.findMany()
+    * ```
+    */
+  get stockTransferLine(): Prisma.StockTransferLineDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.stockInventory`: Exposes CRUD operations for the **StockInventory** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StockInventories
+    * const stockInventories = await prisma.stockInventory.findMany()
+    * ```
+    */
+  get stockInventory(): Prisma.StockInventoryDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.stockInventoryLine`: Exposes CRUD operations for the **StockInventoryLine** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StockInventoryLines
+    * const stockInventoryLines = await prisma.stockInventoryLine.findMany()
+    * ```
+    */
+  get stockInventoryLine(): Prisma.StockInventoryLineDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.stockFiscalYearClosure`: Exposes CRUD operations for the **StockFiscalYearClosure** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StockFiscalYearClosures
+    * const stockFiscalYearClosures = await prisma.stockFiscalYearClosure.findMany()
+    * ```
+    */
+  get stockFiscalYearClosure(): Prisma.StockFiscalYearClosureDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1954,7 +2070,12 @@ export namespace Prisma {
     Supplier: 'Supplier',
     Warehouse: 'Warehouse',
     StockLevel: 'StockLevel',
-    StockMovement: 'StockMovement'
+    StockMovement: 'StockMovement',
+    StockTransfer: 'StockTransfer',
+    StockTransferLine: 'StockTransferLine',
+    StockInventory: 'StockInventory',
+    StockInventoryLine: 'StockInventoryLine',
+    StockFiscalYearClosure: 'StockFiscalYearClosure'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1973,7 +2094,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "characteristicProfile" | "characteristicProfileLine" | "articleCharacteristic" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction" | "customerCategory" | "customer" | "priceList" | "priceListLine" | "penaltyFormula" | "documentSequence" | "salesQuote" | "salesQuoteLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "paymentSchedule" | "salesCreditNote" | "salesCreditNoteLine" | "creditNoteInvoiceLink" | "deliveryNote" | "deliveryNoteLine" | "invoiceDeliveryNoteLink" | "treasuryAccount" | "treasuryMovement" | "customerPayment" | "withholdingTax" | "paymentAllocation" | "bankRemittance" | "bankRemittanceLine" | "paymentRegularization" | "supplier" | "warehouse" | "stockLevel" | "stockMovement"
+      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "characteristicProfile" | "characteristicProfileLine" | "articleCharacteristic" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction" | "customerCategory" | "customer" | "priceList" | "priceListLine" | "penaltyFormula" | "documentSequence" | "salesQuote" | "salesQuoteLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "paymentSchedule" | "salesCreditNote" | "salesCreditNoteLine" | "creditNoteInvoiceLink" | "deliveryNote" | "deliveryNoteLine" | "invoiceDeliveryNoteLink" | "treasuryAccount" | "treasuryMovement" | "customerPayment" | "withholdingTax" | "paymentAllocation" | "bankRemittance" | "bankRemittanceLine" | "paymentRegularization" | "supplier" | "warehouse" | "stockLevel" | "stockMovement" | "stockTransfer" | "stockTransferLine" | "stockInventory" | "stockInventoryLine" | "stockFiscalYearClosure"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -5455,6 +5576,376 @@ export namespace Prisma {
           }
         }
       }
+      StockTransfer: {
+        payload: Prisma.$StockTransferPayload<ExtArgs>
+        fields: Prisma.StockTransferFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StockTransferFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StockTransferFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferPayload>
+          }
+          findFirst: {
+            args: Prisma.StockTransferFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StockTransferFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferPayload>
+          }
+          findMany: {
+            args: Prisma.StockTransferFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferPayload>[]
+          }
+          create: {
+            args: Prisma.StockTransferCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferPayload>
+          }
+          createMany: {
+            args: Prisma.StockTransferCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StockTransferCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferPayload>[]
+          }
+          delete: {
+            args: Prisma.StockTransferDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferPayload>
+          }
+          update: {
+            args: Prisma.StockTransferUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferPayload>
+          }
+          deleteMany: {
+            args: Prisma.StockTransferDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StockTransferUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StockTransferUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferPayload>[]
+          }
+          upsert: {
+            args: Prisma.StockTransferUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferPayload>
+          }
+          aggregate: {
+            args: Prisma.StockTransferAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStockTransfer>
+          }
+          groupBy: {
+            args: Prisma.StockTransferGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StockTransferGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StockTransferCountArgs<ExtArgs>
+            result: $Utils.Optional<StockTransferCountAggregateOutputType> | number
+          }
+        }
+      }
+      StockTransferLine: {
+        payload: Prisma.$StockTransferLinePayload<ExtArgs>
+        fields: Prisma.StockTransferLineFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StockTransferLineFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferLinePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StockTransferLineFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferLinePayload>
+          }
+          findFirst: {
+            args: Prisma.StockTransferLineFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferLinePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StockTransferLineFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferLinePayload>
+          }
+          findMany: {
+            args: Prisma.StockTransferLineFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferLinePayload>[]
+          }
+          create: {
+            args: Prisma.StockTransferLineCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferLinePayload>
+          }
+          createMany: {
+            args: Prisma.StockTransferLineCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StockTransferLineCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferLinePayload>[]
+          }
+          delete: {
+            args: Prisma.StockTransferLineDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferLinePayload>
+          }
+          update: {
+            args: Prisma.StockTransferLineUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferLinePayload>
+          }
+          deleteMany: {
+            args: Prisma.StockTransferLineDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StockTransferLineUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StockTransferLineUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferLinePayload>[]
+          }
+          upsert: {
+            args: Prisma.StockTransferLineUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockTransferLinePayload>
+          }
+          aggregate: {
+            args: Prisma.StockTransferLineAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStockTransferLine>
+          }
+          groupBy: {
+            args: Prisma.StockTransferLineGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StockTransferLineGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StockTransferLineCountArgs<ExtArgs>
+            result: $Utils.Optional<StockTransferLineCountAggregateOutputType> | number
+          }
+        }
+      }
+      StockInventory: {
+        payload: Prisma.$StockInventoryPayload<ExtArgs>
+        fields: Prisma.StockInventoryFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StockInventoryFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StockInventoryFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryPayload>
+          }
+          findFirst: {
+            args: Prisma.StockInventoryFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StockInventoryFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryPayload>
+          }
+          findMany: {
+            args: Prisma.StockInventoryFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryPayload>[]
+          }
+          create: {
+            args: Prisma.StockInventoryCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryPayload>
+          }
+          createMany: {
+            args: Prisma.StockInventoryCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StockInventoryCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryPayload>[]
+          }
+          delete: {
+            args: Prisma.StockInventoryDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryPayload>
+          }
+          update: {
+            args: Prisma.StockInventoryUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryPayload>
+          }
+          deleteMany: {
+            args: Prisma.StockInventoryDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StockInventoryUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StockInventoryUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryPayload>[]
+          }
+          upsert: {
+            args: Prisma.StockInventoryUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryPayload>
+          }
+          aggregate: {
+            args: Prisma.StockInventoryAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStockInventory>
+          }
+          groupBy: {
+            args: Prisma.StockInventoryGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StockInventoryGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StockInventoryCountArgs<ExtArgs>
+            result: $Utils.Optional<StockInventoryCountAggregateOutputType> | number
+          }
+        }
+      }
+      StockInventoryLine: {
+        payload: Prisma.$StockInventoryLinePayload<ExtArgs>
+        fields: Prisma.StockInventoryLineFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StockInventoryLineFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryLinePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StockInventoryLineFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryLinePayload>
+          }
+          findFirst: {
+            args: Prisma.StockInventoryLineFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryLinePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StockInventoryLineFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryLinePayload>
+          }
+          findMany: {
+            args: Prisma.StockInventoryLineFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryLinePayload>[]
+          }
+          create: {
+            args: Prisma.StockInventoryLineCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryLinePayload>
+          }
+          createMany: {
+            args: Prisma.StockInventoryLineCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StockInventoryLineCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryLinePayload>[]
+          }
+          delete: {
+            args: Prisma.StockInventoryLineDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryLinePayload>
+          }
+          update: {
+            args: Prisma.StockInventoryLineUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryLinePayload>
+          }
+          deleteMany: {
+            args: Prisma.StockInventoryLineDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StockInventoryLineUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StockInventoryLineUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryLinePayload>[]
+          }
+          upsert: {
+            args: Prisma.StockInventoryLineUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockInventoryLinePayload>
+          }
+          aggregate: {
+            args: Prisma.StockInventoryLineAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStockInventoryLine>
+          }
+          groupBy: {
+            args: Prisma.StockInventoryLineGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StockInventoryLineGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StockInventoryLineCountArgs<ExtArgs>
+            result: $Utils.Optional<StockInventoryLineCountAggregateOutputType> | number
+          }
+        }
+      }
+      StockFiscalYearClosure: {
+        payload: Prisma.$StockFiscalYearClosurePayload<ExtArgs>
+        fields: Prisma.StockFiscalYearClosureFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StockFiscalYearClosureFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockFiscalYearClosurePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StockFiscalYearClosureFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockFiscalYearClosurePayload>
+          }
+          findFirst: {
+            args: Prisma.StockFiscalYearClosureFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockFiscalYearClosurePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StockFiscalYearClosureFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockFiscalYearClosurePayload>
+          }
+          findMany: {
+            args: Prisma.StockFiscalYearClosureFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockFiscalYearClosurePayload>[]
+          }
+          create: {
+            args: Prisma.StockFiscalYearClosureCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockFiscalYearClosurePayload>
+          }
+          createMany: {
+            args: Prisma.StockFiscalYearClosureCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StockFiscalYearClosureCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockFiscalYearClosurePayload>[]
+          }
+          delete: {
+            args: Prisma.StockFiscalYearClosureDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockFiscalYearClosurePayload>
+          }
+          update: {
+            args: Prisma.StockFiscalYearClosureUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockFiscalYearClosurePayload>
+          }
+          deleteMany: {
+            args: Prisma.StockFiscalYearClosureDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StockFiscalYearClosureUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StockFiscalYearClosureUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockFiscalYearClosurePayload>[]
+          }
+          upsert: {
+            args: Prisma.StockFiscalYearClosureUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockFiscalYearClosurePayload>
+          }
+          aggregate: {
+            args: Prisma.StockFiscalYearClosureAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStockFiscalYearClosure>
+          }
+          groupBy: {
+            args: Prisma.StockFiscalYearClosureGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StockFiscalYearClosureGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StockFiscalYearClosureCountArgs<ExtArgs>
+            result: $Utils.Optional<StockFiscalYearClosureCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -5598,6 +6089,11 @@ export namespace Prisma {
     warehouse?: WarehouseOmit
     stockLevel?: StockLevelOmit
     stockMovement?: StockMovementOmit
+    stockTransfer?: StockTransferOmit
+    stockTransferLine?: StockTransferLineOmit
+    stockInventory?: StockInventoryOmit
+    stockInventoryLine?: StockInventoryLineOmit
+    stockFiscalYearClosure?: StockFiscalYearClosureOmit
   }
 
   /* Types for Logging */
@@ -6126,6 +6622,9 @@ export namespace Prisma {
     credit_note_lines: number
     stock_levels: number
     stock_movements: number
+    stock_transfer_lines: number
+    stock_inventory_lines: number
+    stock_closures: number
   }
 
   export type ArticleServiceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -6139,6 +6638,9 @@ export namespace Prisma {
     credit_note_lines?: boolean | ArticleServiceCountOutputTypeCountCredit_note_linesArgs
     stock_levels?: boolean | ArticleServiceCountOutputTypeCountStock_levelsArgs
     stock_movements?: boolean | ArticleServiceCountOutputTypeCountStock_movementsArgs
+    stock_transfer_lines?: boolean | ArticleServiceCountOutputTypeCountStock_transfer_linesArgs
+    stock_inventory_lines?: boolean | ArticleServiceCountOutputTypeCountStock_inventory_linesArgs
+    stock_closures?: boolean | ArticleServiceCountOutputTypeCountStock_closuresArgs
   }
 
   // Custom InputTypes
@@ -6220,6 +6722,27 @@ export namespace Prisma {
    */
   export type ArticleServiceCountOutputTypeCountStock_movementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StockMovementWhereInput
+  }
+
+  /**
+   * ArticleServiceCountOutputType without action
+   */
+  export type ArticleServiceCountOutputTypeCountStock_transfer_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockTransferLineWhereInput
+  }
+
+  /**
+   * ArticleServiceCountOutputType without action
+   */
+  export type ArticleServiceCountOutputTypeCountStock_inventory_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockInventoryLineWhereInput
+  }
+
+  /**
+   * ArticleServiceCountOutputType without action
+   */
+  export type ArticleServiceCountOutputTypeCountStock_closuresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockFiscalYearClosureWhereInput
   }
 
 
@@ -7232,11 +7755,19 @@ export namespace Prisma {
   export type WarehouseCountOutputType = {
     stock_levels: number
     stock_movements: number
+    transfers_as_source: number
+    transfers_as_dest: number
+    stock_inventories: number
+    stock_closures: number
   }
 
   export type WarehouseCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     stock_levels?: boolean | WarehouseCountOutputTypeCountStock_levelsArgs
     stock_movements?: boolean | WarehouseCountOutputTypeCountStock_movementsArgs
+    transfers_as_source?: boolean | WarehouseCountOutputTypeCountTransfers_as_sourceArgs
+    transfers_as_dest?: boolean | WarehouseCountOutputTypeCountTransfers_as_destArgs
+    stock_inventories?: boolean | WarehouseCountOutputTypeCountStock_inventoriesArgs
+    stock_closures?: boolean | WarehouseCountOutputTypeCountStock_closuresArgs
   }
 
   // Custom InputTypes
@@ -7262,6 +7793,34 @@ export namespace Prisma {
    */
   export type WarehouseCountOutputTypeCountStock_movementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StockMovementWhereInput
+  }
+
+  /**
+   * WarehouseCountOutputType without action
+   */
+  export type WarehouseCountOutputTypeCountTransfers_as_sourceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockTransferWhereInput
+  }
+
+  /**
+   * WarehouseCountOutputType without action
+   */
+  export type WarehouseCountOutputTypeCountTransfers_as_destArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockTransferWhereInput
+  }
+
+  /**
+   * WarehouseCountOutputType without action
+   */
+  export type WarehouseCountOutputTypeCountStock_inventoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockInventoryWhereInput
+  }
+
+  /**
+   * WarehouseCountOutputType without action
+   */
+  export type WarehouseCountOutputTypeCountStock_closuresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockFiscalYearClosureWhereInput
   }
 
 
@@ -7293,6 +7852,68 @@ export namespace Prisma {
    */
   export type StockMovementCountOutputTypeCountContre_passationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StockMovementWhereInput
+  }
+
+
+  /**
+   * Count Type StockTransferCountOutputType
+   */
+
+  export type StockTransferCountOutputType = {
+    lignes: number
+  }
+
+  export type StockTransferCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lignes?: boolean | StockTransferCountOutputTypeCountLignesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * StockTransferCountOutputType without action
+   */
+  export type StockTransferCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferCountOutputType
+     */
+    select?: StockTransferCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * StockTransferCountOutputType without action
+   */
+  export type StockTransferCountOutputTypeCountLignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockTransferLineWhereInput
+  }
+
+
+  /**
+   * Count Type StockInventoryCountOutputType
+   */
+
+  export type StockInventoryCountOutputType = {
+    lignes: number
+  }
+
+  export type StockInventoryCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    lignes?: boolean | StockInventoryCountOutputTypeCountLignesArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * StockInventoryCountOutputType without action
+   */
+  export type StockInventoryCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryCountOutputType
+     */
+    select?: StockInventoryCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * StockInventoryCountOutputType without action
+   */
+  export type StockInventoryCountOutputTypeCountLignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockInventoryLineWhereInput
   }
 
 
@@ -18177,6 +18798,9 @@ export namespace Prisma {
     credit_note_lines?: boolean | ArticleService$credit_note_linesArgs<ExtArgs>
     stock_levels?: boolean | ArticleService$stock_levelsArgs<ExtArgs>
     stock_movements?: boolean | ArticleService$stock_movementsArgs<ExtArgs>
+    stock_transfer_lines?: boolean | ArticleService$stock_transfer_linesArgs<ExtArgs>
+    stock_inventory_lines?: boolean | ArticleService$stock_inventory_linesArgs<ExtArgs>
+    stock_closures?: boolean | ArticleService$stock_closuresArgs<ExtArgs>
     _count?: boolean | ArticleServiceCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["articleService"]>
 
@@ -18297,6 +18921,9 @@ export namespace Prisma {
     credit_note_lines?: boolean | ArticleService$credit_note_linesArgs<ExtArgs>
     stock_levels?: boolean | ArticleService$stock_levelsArgs<ExtArgs>
     stock_movements?: boolean | ArticleService$stock_movementsArgs<ExtArgs>
+    stock_transfer_lines?: boolean | ArticleService$stock_transfer_linesArgs<ExtArgs>
+    stock_inventory_lines?: boolean | ArticleService$stock_inventory_linesArgs<ExtArgs>
+    stock_closures?: boolean | ArticleService$stock_closuresArgs<ExtArgs>
     _count?: boolean | ArticleServiceCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ArticleServiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -18338,6 +18965,9 @@ export namespace Prisma {
       credit_note_lines: Prisma.$SalesCreditNoteLinePayload<ExtArgs>[]
       stock_levels: Prisma.$StockLevelPayload<ExtArgs>[]
       stock_movements: Prisma.$StockMovementPayload<ExtArgs>[]
+      stock_transfer_lines: Prisma.$StockTransferLinePayload<ExtArgs>[]
+      stock_inventory_lines: Prisma.$StockInventoryLinePayload<ExtArgs>[]
+      stock_closures: Prisma.$StockFiscalYearClosurePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -18776,6 +19406,9 @@ export namespace Prisma {
     credit_note_lines<T extends ArticleService$credit_note_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$credit_note_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesCreditNoteLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     stock_levels<T extends ArticleService$stock_levelsArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$stock_levelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     stock_movements<T extends ArticleService$stock_movementsArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$stock_movementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    stock_transfer_lines<T extends ArticleService$stock_transfer_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$stock_transfer_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    stock_inventory_lines<T extends ArticleService$stock_inventory_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$stock_inventory_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    stock_closures<T extends ArticleService$stock_closuresArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$stock_closuresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -19520,6 +20153,78 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: StockMovementScalarFieldEnum | StockMovementScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleService.stock_transfer_lines
+   */
+  export type ArticleService$stock_transfer_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+    where?: StockTransferLineWhereInput
+    orderBy?: StockTransferLineOrderByWithRelationInput | StockTransferLineOrderByWithRelationInput[]
+    cursor?: StockTransferLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockTransferLineScalarFieldEnum | StockTransferLineScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleService.stock_inventory_lines
+   */
+  export type ArticleService$stock_inventory_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+    where?: StockInventoryLineWhereInput
+    orderBy?: StockInventoryLineOrderByWithRelationInput | StockInventoryLineOrderByWithRelationInput[]
+    cursor?: StockInventoryLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockInventoryLineScalarFieldEnum | StockInventoryLineScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleService.stock_closures
+   */
+  export type ArticleService$stock_closuresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+    where?: StockFiscalYearClosureWhereInput
+    orderBy?: StockFiscalYearClosureOrderByWithRelationInput | StockFiscalYearClosureOrderByWithRelationInput[]
+    cursor?: StockFiscalYearClosureWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockFiscalYearClosureScalarFieldEnum | StockFiscalYearClosureScalarFieldEnum[]
   }
 
   /**
@@ -68681,6 +69386,10 @@ export namespace Prisma {
     version_lock?: boolean
     stock_levels?: boolean | Warehouse$stock_levelsArgs<ExtArgs>
     stock_movements?: boolean | Warehouse$stock_movementsArgs<ExtArgs>
+    transfers_as_source?: boolean | Warehouse$transfers_as_sourceArgs<ExtArgs>
+    transfers_as_dest?: boolean | Warehouse$transfers_as_destArgs<ExtArgs>
+    stock_inventories?: boolean | Warehouse$stock_inventoriesArgs<ExtArgs>
+    stock_closures?: boolean | Warehouse$stock_closuresArgs<ExtArgs>
     _count?: boolean | WarehouseCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["warehouse"]>
 
@@ -68739,6 +69448,10 @@ export namespace Prisma {
   export type WarehouseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     stock_levels?: boolean | Warehouse$stock_levelsArgs<ExtArgs>
     stock_movements?: boolean | Warehouse$stock_movementsArgs<ExtArgs>
+    transfers_as_source?: boolean | Warehouse$transfers_as_sourceArgs<ExtArgs>
+    transfers_as_dest?: boolean | Warehouse$transfers_as_destArgs<ExtArgs>
+    stock_inventories?: boolean | Warehouse$stock_inventoriesArgs<ExtArgs>
+    stock_closures?: boolean | Warehouse$stock_closuresArgs<ExtArgs>
     _count?: boolean | WarehouseCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type WarehouseIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -68749,6 +69462,10 @@ export namespace Prisma {
     objects: {
       stock_levels: Prisma.$StockLevelPayload<ExtArgs>[]
       stock_movements: Prisma.$StockMovementPayload<ExtArgs>[]
+      transfers_as_source: Prisma.$StockTransferPayload<ExtArgs>[]
+      transfers_as_dest: Prisma.$StockTransferPayload<ExtArgs>[]
+      stock_inventories: Prisma.$StockInventoryPayload<ExtArgs>[]
+      stock_closures: Prisma.$StockFiscalYearClosurePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -69161,6 +69878,10 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     stock_levels<T extends Warehouse$stock_levelsArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$stock_levelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     stock_movements<T extends Warehouse$stock_movementsArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$stock_movementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    transfers_as_source<T extends Warehouse$transfers_as_sourceArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$transfers_as_sourceArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    transfers_as_dest<T extends Warehouse$transfers_as_destArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$transfers_as_destArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    stock_inventories<T extends Warehouse$stock_inventoriesArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$stock_inventoriesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    stock_closures<T extends Warehouse$stock_closuresArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$stock_closuresArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -69637,6 +70358,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: StockMovementScalarFieldEnum | StockMovementScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse.transfers_as_source
+   */
+  export type Warehouse$transfers_as_sourceArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+    where?: StockTransferWhereInput
+    orderBy?: StockTransferOrderByWithRelationInput | StockTransferOrderByWithRelationInput[]
+    cursor?: StockTransferWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockTransferScalarFieldEnum | StockTransferScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse.transfers_as_dest
+   */
+  export type Warehouse$transfers_as_destArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+    where?: StockTransferWhereInput
+    orderBy?: StockTransferOrderByWithRelationInput | StockTransferOrderByWithRelationInput[]
+    cursor?: StockTransferWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockTransferScalarFieldEnum | StockTransferScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse.stock_inventories
+   */
+  export type Warehouse$stock_inventoriesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryInclude<ExtArgs> | null
+    where?: StockInventoryWhereInput
+    orderBy?: StockInventoryOrderByWithRelationInput | StockInventoryOrderByWithRelationInput[]
+    cursor?: StockInventoryWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockInventoryScalarFieldEnum | StockInventoryScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse.stock_closures
+   */
+  export type Warehouse$stock_closuresArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+    where?: StockFiscalYearClosureWhereInput
+    orderBy?: StockFiscalYearClosureOrderByWithRelationInput | StockFiscalYearClosureOrderByWithRelationInput[]
+    cursor?: StockFiscalYearClosureWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockFiscalYearClosureScalarFieldEnum | StockFiscalYearClosureScalarFieldEnum[]
   }
 
   /**
@@ -72217,6 +73034,6329 @@ export namespace Prisma {
 
 
   /**
+   * Model StockTransfer
+   */
+
+  export type AggregateStockTransfer = {
+    _count: StockTransferCountAggregateOutputType | null
+    _avg: StockTransferAvgAggregateOutputType | null
+    _sum: StockTransferSumAggregateOutputType | null
+    _min: StockTransferMinAggregateOutputType | null
+    _max: StockTransferMaxAggregateOutputType | null
+  }
+
+  export type StockTransferAvgAggregateOutputType = {
+    exercice_comptable: number | null
+    version_lock: number | null
+  }
+
+  export type StockTransferSumAggregateOutputType = {
+    exercice_comptable: number | null
+    version_lock: number | null
+  }
+
+  export type StockTransferMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    numero_transfert: string | null
+    has_legal_number: boolean | null
+    exercice_comptable: number | null
+    depot_source_id: string | null
+    depot_destination_id: string | null
+    date_transfert: Date | null
+    statut: $Enums.StockTransferStatus | null
+    motif: string | null
+    notes: string | null
+    validated_at: Date | null
+    validated_by: string | null
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type StockTransferMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    numero_transfert: string | null
+    has_legal_number: boolean | null
+    exercice_comptable: number | null
+    depot_source_id: string | null
+    depot_destination_id: string | null
+    date_transfert: Date | null
+    statut: $Enums.StockTransferStatus | null
+    motif: string | null
+    notes: string | null
+    validated_at: Date | null
+    validated_by: string | null
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type StockTransferCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    numero_transfert: number
+    has_legal_number: number
+    exercice_comptable: number
+    depot_source_id: number
+    depot_destination_id: number
+    date_transfert: number
+    statut: number
+    motif: number
+    notes: number
+    validated_at: number
+    validated_by: number
+    cancelled_at: number
+    cancelled_by: number
+    motif_annulation: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type StockTransferAvgAggregateInputType = {
+    exercice_comptable?: true
+    version_lock?: true
+  }
+
+  export type StockTransferSumAggregateInputType = {
+    exercice_comptable?: true
+    version_lock?: true
+  }
+
+  export type StockTransferMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_transfert?: true
+    has_legal_number?: true
+    exercice_comptable?: true
+    depot_source_id?: true
+    depot_destination_id?: true
+    date_transfert?: true
+    statut?: true
+    motif?: true
+    notes?: true
+    validated_at?: true
+    validated_by?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type StockTransferMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_transfert?: true
+    has_legal_number?: true
+    exercice_comptable?: true
+    depot_source_id?: true
+    depot_destination_id?: true
+    date_transfert?: true
+    statut?: true
+    motif?: true
+    notes?: true
+    validated_at?: true
+    validated_by?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type StockTransferCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_transfert?: true
+    has_legal_number?: true
+    exercice_comptable?: true
+    depot_source_id?: true
+    depot_destination_id?: true
+    date_transfert?: true
+    statut?: true
+    motif?: true
+    notes?: true
+    validated_at?: true
+    validated_by?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type StockTransferAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockTransfer to aggregate.
+     */
+    where?: StockTransferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockTransfers to fetch.
+     */
+    orderBy?: StockTransferOrderByWithRelationInput | StockTransferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StockTransferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockTransfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockTransfers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StockTransfers
+    **/
+    _count?: true | StockTransferCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: StockTransferAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StockTransferSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StockTransferMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StockTransferMaxAggregateInputType
+  }
+
+  export type GetStockTransferAggregateType<T extends StockTransferAggregateArgs> = {
+        [P in keyof T & keyof AggregateStockTransfer]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStockTransfer[P]>
+      : GetScalarType<T[P], AggregateStockTransfer[P]>
+  }
+
+
+
+
+  export type StockTransferGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockTransferWhereInput
+    orderBy?: StockTransferOrderByWithAggregationInput | StockTransferOrderByWithAggregationInput[]
+    by: StockTransferScalarFieldEnum[] | StockTransferScalarFieldEnum
+    having?: StockTransferScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StockTransferCountAggregateInputType | true
+    _avg?: StockTransferAvgAggregateInputType
+    _sum?: StockTransferSumAggregateInputType
+    _min?: StockTransferMinAggregateInputType
+    _max?: StockTransferMaxAggregateInputType
+  }
+
+  export type StockTransferGroupByOutputType = {
+    id: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number: boolean
+    exercice_comptable: number
+    depot_source_id: string
+    depot_destination_id: string
+    date_transfert: Date
+    statut: $Enums.StockTransferStatus
+    motif: string | null
+    notes: string | null
+    validated_at: Date | null
+    validated_by: string | null
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: StockTransferCountAggregateOutputType | null
+    _avg: StockTransferAvgAggregateOutputType | null
+    _sum: StockTransferSumAggregateOutputType | null
+    _min: StockTransferMinAggregateOutputType | null
+    _max: StockTransferMaxAggregateOutputType | null
+  }
+
+  type GetStockTransferGroupByPayload<T extends StockTransferGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StockTransferGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StockTransferGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StockTransferGroupByOutputType[P]>
+            : GetScalarType<T[P], StockTransferGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StockTransferSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_transfert?: boolean
+    has_legal_number?: boolean
+    exercice_comptable?: boolean
+    depot_source_id?: boolean
+    depot_destination_id?: boolean
+    date_transfert?: boolean
+    statut?: boolean
+    motif?: boolean
+    notes?: boolean
+    validated_at?: boolean
+    validated_by?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    depot_source?: boolean | WarehouseDefaultArgs<ExtArgs>
+    depot_destination?: boolean | WarehouseDefaultArgs<ExtArgs>
+    lignes?: boolean | StockTransfer$lignesArgs<ExtArgs>
+    _count?: boolean | StockTransferCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockTransfer"]>
+
+  export type StockTransferSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_transfert?: boolean
+    has_legal_number?: boolean
+    exercice_comptable?: boolean
+    depot_source_id?: boolean
+    depot_destination_id?: boolean
+    date_transfert?: boolean
+    statut?: boolean
+    motif?: boolean
+    notes?: boolean
+    validated_at?: boolean
+    validated_by?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    depot_source?: boolean | WarehouseDefaultArgs<ExtArgs>
+    depot_destination?: boolean | WarehouseDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockTransfer"]>
+
+  export type StockTransferSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_transfert?: boolean
+    has_legal_number?: boolean
+    exercice_comptable?: boolean
+    depot_source_id?: boolean
+    depot_destination_id?: boolean
+    date_transfert?: boolean
+    statut?: boolean
+    motif?: boolean
+    notes?: boolean
+    validated_at?: boolean
+    validated_by?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    depot_source?: boolean | WarehouseDefaultArgs<ExtArgs>
+    depot_destination?: boolean | WarehouseDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockTransfer"]>
+
+  export type StockTransferSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    numero_transfert?: boolean
+    has_legal_number?: boolean
+    exercice_comptable?: boolean
+    depot_source_id?: boolean
+    depot_destination_id?: boolean
+    date_transfert?: boolean
+    statut?: boolean
+    motif?: boolean
+    notes?: boolean
+    validated_at?: boolean
+    validated_by?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type StockTransferOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "numero_transfert" | "has_legal_number" | "exercice_comptable" | "depot_source_id" | "depot_destination_id" | "date_transfert" | "statut" | "motif" | "notes" | "validated_at" | "validated_by" | "cancelled_at" | "cancelled_by" | "motif_annulation" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["stockTransfer"]>
+  export type StockTransferInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot_source?: boolean | WarehouseDefaultArgs<ExtArgs>
+    depot_destination?: boolean | WarehouseDefaultArgs<ExtArgs>
+    lignes?: boolean | StockTransfer$lignesArgs<ExtArgs>
+    _count?: boolean | StockTransferCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type StockTransferIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot_source?: boolean | WarehouseDefaultArgs<ExtArgs>
+    depot_destination?: boolean | WarehouseDefaultArgs<ExtArgs>
+  }
+  export type StockTransferIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot_source?: boolean | WarehouseDefaultArgs<ExtArgs>
+    depot_destination?: boolean | WarehouseDefaultArgs<ExtArgs>
+  }
+
+  export type $StockTransferPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StockTransfer"
+    objects: {
+      depot_source: Prisma.$WarehousePayload<ExtArgs>
+      depot_destination: Prisma.$WarehousePayload<ExtArgs>
+      lignes: Prisma.$StockTransferLinePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      numero_transfert: string
+      has_legal_number: boolean
+      exercice_comptable: number
+      depot_source_id: string
+      depot_destination_id: string
+      date_transfert: Date
+      statut: $Enums.StockTransferStatus
+      motif: string | null
+      notes: string | null
+      validated_at: Date | null
+      validated_by: string | null
+      cancelled_at: Date | null
+      cancelled_by: string | null
+      motif_annulation: string | null
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["stockTransfer"]>
+    composites: {}
+  }
+
+  type StockTransferGetPayload<S extends boolean | null | undefined | StockTransferDefaultArgs> = $Result.GetResult<Prisma.$StockTransferPayload, S>
+
+  type StockTransferCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StockTransferFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StockTransferCountAggregateInputType | true
+    }
+
+  export interface StockTransferDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StockTransfer'], meta: { name: 'StockTransfer' } }
+    /**
+     * Find zero or one StockTransfer that matches the filter.
+     * @param {StockTransferFindUniqueArgs} args - Arguments to find a StockTransfer
+     * @example
+     * // Get one StockTransfer
+     * const stockTransfer = await prisma.stockTransfer.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StockTransferFindUniqueArgs>(args: SelectSubset<T, StockTransferFindUniqueArgs<ExtArgs>>): Prisma__StockTransferClient<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StockTransfer that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StockTransferFindUniqueOrThrowArgs} args - Arguments to find a StockTransfer
+     * @example
+     * // Get one StockTransfer
+     * const stockTransfer = await prisma.stockTransfer.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StockTransferFindUniqueOrThrowArgs>(args: SelectSubset<T, StockTransferFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StockTransferClient<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockTransfer that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferFindFirstArgs} args - Arguments to find a StockTransfer
+     * @example
+     * // Get one StockTransfer
+     * const stockTransfer = await prisma.stockTransfer.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StockTransferFindFirstArgs>(args?: SelectSubset<T, StockTransferFindFirstArgs<ExtArgs>>): Prisma__StockTransferClient<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockTransfer that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferFindFirstOrThrowArgs} args - Arguments to find a StockTransfer
+     * @example
+     * // Get one StockTransfer
+     * const stockTransfer = await prisma.stockTransfer.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StockTransferFindFirstOrThrowArgs>(args?: SelectSubset<T, StockTransferFindFirstOrThrowArgs<ExtArgs>>): Prisma__StockTransferClient<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StockTransfers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StockTransfers
+     * const stockTransfers = await prisma.stockTransfer.findMany()
+     * 
+     * // Get first 10 StockTransfers
+     * const stockTransfers = await prisma.stockTransfer.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const stockTransferWithIdOnly = await prisma.stockTransfer.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StockTransferFindManyArgs>(args?: SelectSubset<T, StockTransferFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StockTransfer.
+     * @param {StockTransferCreateArgs} args - Arguments to create a StockTransfer.
+     * @example
+     * // Create one StockTransfer
+     * const StockTransfer = await prisma.stockTransfer.create({
+     *   data: {
+     *     // ... data to create a StockTransfer
+     *   }
+     * })
+     * 
+     */
+    create<T extends StockTransferCreateArgs>(args: SelectSubset<T, StockTransferCreateArgs<ExtArgs>>): Prisma__StockTransferClient<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StockTransfers.
+     * @param {StockTransferCreateManyArgs} args - Arguments to create many StockTransfers.
+     * @example
+     * // Create many StockTransfers
+     * const stockTransfer = await prisma.stockTransfer.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StockTransferCreateManyArgs>(args?: SelectSubset<T, StockTransferCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StockTransfers and returns the data saved in the database.
+     * @param {StockTransferCreateManyAndReturnArgs} args - Arguments to create many StockTransfers.
+     * @example
+     * // Create many StockTransfers
+     * const stockTransfer = await prisma.stockTransfer.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StockTransfers and only return the `id`
+     * const stockTransferWithIdOnly = await prisma.stockTransfer.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StockTransferCreateManyAndReturnArgs>(args?: SelectSubset<T, StockTransferCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StockTransfer.
+     * @param {StockTransferDeleteArgs} args - Arguments to delete one StockTransfer.
+     * @example
+     * // Delete one StockTransfer
+     * const StockTransfer = await prisma.stockTransfer.delete({
+     *   where: {
+     *     // ... filter to delete one StockTransfer
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StockTransferDeleteArgs>(args: SelectSubset<T, StockTransferDeleteArgs<ExtArgs>>): Prisma__StockTransferClient<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StockTransfer.
+     * @param {StockTransferUpdateArgs} args - Arguments to update one StockTransfer.
+     * @example
+     * // Update one StockTransfer
+     * const stockTransfer = await prisma.stockTransfer.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StockTransferUpdateArgs>(args: SelectSubset<T, StockTransferUpdateArgs<ExtArgs>>): Prisma__StockTransferClient<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StockTransfers.
+     * @param {StockTransferDeleteManyArgs} args - Arguments to filter StockTransfers to delete.
+     * @example
+     * // Delete a few StockTransfers
+     * const { count } = await prisma.stockTransfer.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StockTransferDeleteManyArgs>(args?: SelectSubset<T, StockTransferDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockTransfers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StockTransfers
+     * const stockTransfer = await prisma.stockTransfer.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StockTransferUpdateManyArgs>(args: SelectSubset<T, StockTransferUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockTransfers and returns the data updated in the database.
+     * @param {StockTransferUpdateManyAndReturnArgs} args - Arguments to update many StockTransfers.
+     * @example
+     * // Update many StockTransfers
+     * const stockTransfer = await prisma.stockTransfer.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StockTransfers and only return the `id`
+     * const stockTransferWithIdOnly = await prisma.stockTransfer.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StockTransferUpdateManyAndReturnArgs>(args: SelectSubset<T, StockTransferUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StockTransfer.
+     * @param {StockTransferUpsertArgs} args - Arguments to update or create a StockTransfer.
+     * @example
+     * // Update or create a StockTransfer
+     * const stockTransfer = await prisma.stockTransfer.upsert({
+     *   create: {
+     *     // ... data to create a StockTransfer
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StockTransfer we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StockTransferUpsertArgs>(args: SelectSubset<T, StockTransferUpsertArgs<ExtArgs>>): Prisma__StockTransferClient<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StockTransfers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferCountArgs} args - Arguments to filter StockTransfers to count.
+     * @example
+     * // Count the number of StockTransfers
+     * const count = await prisma.stockTransfer.count({
+     *   where: {
+     *     // ... the filter for the StockTransfers we want to count
+     *   }
+     * })
+    **/
+    count<T extends StockTransferCountArgs>(
+      args?: Subset<T, StockTransferCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StockTransferCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StockTransfer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StockTransferAggregateArgs>(args: Subset<T, StockTransferAggregateArgs>): Prisma.PrismaPromise<GetStockTransferAggregateType<T>>
+
+    /**
+     * Group by StockTransfer.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StockTransferGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StockTransferGroupByArgs['orderBy'] }
+        : { orderBy?: StockTransferGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StockTransferGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStockTransferGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StockTransfer model
+   */
+  readonly fields: StockTransferFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StockTransfer.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StockTransferClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    depot_source<T extends WarehouseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WarehouseDefaultArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    depot_destination<T extends WarehouseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WarehouseDefaultArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    lignes<T extends StockTransfer$lignesArgs<ExtArgs> = {}>(args?: Subset<T, StockTransfer$lignesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StockTransfer model
+   */
+  interface StockTransferFieldRefs {
+    readonly id: FieldRef<"StockTransfer", 'String'>
+    readonly tenant_id: FieldRef<"StockTransfer", 'String'>
+    readonly numero_transfert: FieldRef<"StockTransfer", 'String'>
+    readonly has_legal_number: FieldRef<"StockTransfer", 'Boolean'>
+    readonly exercice_comptable: FieldRef<"StockTransfer", 'Int'>
+    readonly depot_source_id: FieldRef<"StockTransfer", 'String'>
+    readonly depot_destination_id: FieldRef<"StockTransfer", 'String'>
+    readonly date_transfert: FieldRef<"StockTransfer", 'DateTime'>
+    readonly statut: FieldRef<"StockTransfer", 'StockTransferStatus'>
+    readonly motif: FieldRef<"StockTransfer", 'String'>
+    readonly notes: FieldRef<"StockTransfer", 'String'>
+    readonly validated_at: FieldRef<"StockTransfer", 'DateTime'>
+    readonly validated_by: FieldRef<"StockTransfer", 'String'>
+    readonly cancelled_at: FieldRef<"StockTransfer", 'DateTime'>
+    readonly cancelled_by: FieldRef<"StockTransfer", 'String'>
+    readonly motif_annulation: FieldRef<"StockTransfer", 'String'>
+    readonly created_at: FieldRef<"StockTransfer", 'DateTime'>
+    readonly created_by: FieldRef<"StockTransfer", 'String'>
+    readonly updated_at: FieldRef<"StockTransfer", 'DateTime'>
+    readonly updated_by: FieldRef<"StockTransfer", 'String'>
+    readonly version_lock: FieldRef<"StockTransfer", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StockTransfer findUnique
+   */
+  export type StockTransferFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+    /**
+     * Filter, which StockTransfer to fetch.
+     */
+    where: StockTransferWhereUniqueInput
+  }
+
+  /**
+   * StockTransfer findUniqueOrThrow
+   */
+  export type StockTransferFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+    /**
+     * Filter, which StockTransfer to fetch.
+     */
+    where: StockTransferWhereUniqueInput
+  }
+
+  /**
+   * StockTransfer findFirst
+   */
+  export type StockTransferFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+    /**
+     * Filter, which StockTransfer to fetch.
+     */
+    where?: StockTransferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockTransfers to fetch.
+     */
+    orderBy?: StockTransferOrderByWithRelationInput | StockTransferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockTransfers.
+     */
+    cursor?: StockTransferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockTransfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockTransfers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockTransfers.
+     */
+    distinct?: StockTransferScalarFieldEnum | StockTransferScalarFieldEnum[]
+  }
+
+  /**
+   * StockTransfer findFirstOrThrow
+   */
+  export type StockTransferFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+    /**
+     * Filter, which StockTransfer to fetch.
+     */
+    where?: StockTransferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockTransfers to fetch.
+     */
+    orderBy?: StockTransferOrderByWithRelationInput | StockTransferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockTransfers.
+     */
+    cursor?: StockTransferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockTransfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockTransfers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockTransfers.
+     */
+    distinct?: StockTransferScalarFieldEnum | StockTransferScalarFieldEnum[]
+  }
+
+  /**
+   * StockTransfer findMany
+   */
+  export type StockTransferFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+    /**
+     * Filter, which StockTransfers to fetch.
+     */
+    where?: StockTransferWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockTransfers to fetch.
+     */
+    orderBy?: StockTransferOrderByWithRelationInput | StockTransferOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StockTransfers.
+     */
+    cursor?: StockTransferWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockTransfers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockTransfers.
+     */
+    skip?: number
+    distinct?: StockTransferScalarFieldEnum | StockTransferScalarFieldEnum[]
+  }
+
+  /**
+   * StockTransfer create
+   */
+  export type StockTransferCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StockTransfer.
+     */
+    data: XOR<StockTransferCreateInput, StockTransferUncheckedCreateInput>
+  }
+
+  /**
+   * StockTransfer createMany
+   */
+  export type StockTransferCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StockTransfers.
+     */
+    data: StockTransferCreateManyInput | StockTransferCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StockTransfer createManyAndReturn
+   */
+  export type StockTransferCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * The data used to create many StockTransfers.
+     */
+    data: StockTransferCreateManyInput | StockTransferCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockTransfer update
+   */
+  export type StockTransferUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StockTransfer.
+     */
+    data: XOR<StockTransferUpdateInput, StockTransferUncheckedUpdateInput>
+    /**
+     * Choose, which StockTransfer to update.
+     */
+    where: StockTransferWhereUniqueInput
+  }
+
+  /**
+   * StockTransfer updateMany
+   */
+  export type StockTransferUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StockTransfers.
+     */
+    data: XOR<StockTransferUpdateManyMutationInput, StockTransferUncheckedUpdateManyInput>
+    /**
+     * Filter which StockTransfers to update
+     */
+    where?: StockTransferWhereInput
+    /**
+     * Limit how many StockTransfers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockTransfer updateManyAndReturn
+   */
+  export type StockTransferUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * The data used to update StockTransfers.
+     */
+    data: XOR<StockTransferUpdateManyMutationInput, StockTransferUncheckedUpdateManyInput>
+    /**
+     * Filter which StockTransfers to update
+     */
+    where?: StockTransferWhereInput
+    /**
+     * Limit how many StockTransfers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockTransfer upsert
+   */
+  export type StockTransferUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StockTransfer to update in case it exists.
+     */
+    where: StockTransferWhereUniqueInput
+    /**
+     * In case the StockTransfer found by the `where` argument doesn't exist, create a new StockTransfer with this data.
+     */
+    create: XOR<StockTransferCreateInput, StockTransferUncheckedCreateInput>
+    /**
+     * In case the StockTransfer was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StockTransferUpdateInput, StockTransferUncheckedUpdateInput>
+  }
+
+  /**
+   * StockTransfer delete
+   */
+  export type StockTransferDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+    /**
+     * Filter which StockTransfer to delete.
+     */
+    where: StockTransferWhereUniqueInput
+  }
+
+  /**
+   * StockTransfer deleteMany
+   */
+  export type StockTransferDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockTransfers to delete
+     */
+    where?: StockTransferWhereInput
+    /**
+     * Limit how many StockTransfers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockTransfer.lignes
+   */
+  export type StockTransfer$lignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+    where?: StockTransferLineWhereInput
+    orderBy?: StockTransferLineOrderByWithRelationInput | StockTransferLineOrderByWithRelationInput[]
+    cursor?: StockTransferLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockTransferLineScalarFieldEnum | StockTransferLineScalarFieldEnum[]
+  }
+
+  /**
+   * StockTransfer without action
+   */
+  export type StockTransferDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransfer
+     */
+    select?: StockTransferSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransfer
+     */
+    omit?: StockTransferOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model StockTransferLine
+   */
+
+  export type AggregateStockTransferLine = {
+    _count: StockTransferLineCountAggregateOutputType | null
+    _avg: StockTransferLineAvgAggregateOutputType | null
+    _sum: StockTransferLineSumAggregateOutputType | null
+    _min: StockTransferLineMinAggregateOutputType | null
+    _max: StockTransferLineMaxAggregateOutputType | null
+  }
+
+  export type StockTransferLineAvgAggregateOutputType = {
+    ordre: number | null
+    quantite: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_totale_tnd: Decimal | null
+  }
+
+  export type StockTransferLineSumAggregateOutputType = {
+    ordre: number | null
+    quantite: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_totale_tnd: Decimal | null
+  }
+
+  export type StockTransferLineMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    transfert_id: string | null
+    ordre: number | null
+    article_id: string | null
+    code_article_snapshot: string | null
+    designation_snapshot_fr: string | null
+    designation_snapshot_ar: string | null
+    unite_code_snapshot: string | null
+    quantite: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_totale_tnd: Decimal | null
+  }
+
+  export type StockTransferLineMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    transfert_id: string | null
+    ordre: number | null
+    article_id: string | null
+    code_article_snapshot: string | null
+    designation_snapshot_fr: string | null
+    designation_snapshot_ar: string | null
+    unite_code_snapshot: string | null
+    quantite: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_totale_tnd: Decimal | null
+  }
+
+  export type StockTransferLineCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    transfert_id: number
+    ordre: number
+    article_id: number
+    code_article_snapshot: number
+    designation_snapshot_fr: number
+    designation_snapshot_ar: number
+    unite_code_snapshot: number
+    quantite: number
+    cout_unitaire_tnd: number
+    valeur_totale_tnd: number
+    _all: number
+  }
+
+
+  export type StockTransferLineAvgAggregateInputType = {
+    ordre?: true
+    quantite?: true
+    cout_unitaire_tnd?: true
+    valeur_totale_tnd?: true
+  }
+
+  export type StockTransferLineSumAggregateInputType = {
+    ordre?: true
+    quantite?: true
+    cout_unitaire_tnd?: true
+    valeur_totale_tnd?: true
+  }
+
+  export type StockTransferLineMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    transfert_id?: true
+    ordre?: true
+    article_id?: true
+    code_article_snapshot?: true
+    designation_snapshot_fr?: true
+    designation_snapshot_ar?: true
+    unite_code_snapshot?: true
+    quantite?: true
+    cout_unitaire_tnd?: true
+    valeur_totale_tnd?: true
+  }
+
+  export type StockTransferLineMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    transfert_id?: true
+    ordre?: true
+    article_id?: true
+    code_article_snapshot?: true
+    designation_snapshot_fr?: true
+    designation_snapshot_ar?: true
+    unite_code_snapshot?: true
+    quantite?: true
+    cout_unitaire_tnd?: true
+    valeur_totale_tnd?: true
+  }
+
+  export type StockTransferLineCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    transfert_id?: true
+    ordre?: true
+    article_id?: true
+    code_article_snapshot?: true
+    designation_snapshot_fr?: true
+    designation_snapshot_ar?: true
+    unite_code_snapshot?: true
+    quantite?: true
+    cout_unitaire_tnd?: true
+    valeur_totale_tnd?: true
+    _all?: true
+  }
+
+  export type StockTransferLineAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockTransferLine to aggregate.
+     */
+    where?: StockTransferLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockTransferLines to fetch.
+     */
+    orderBy?: StockTransferLineOrderByWithRelationInput | StockTransferLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StockTransferLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockTransferLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockTransferLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StockTransferLines
+    **/
+    _count?: true | StockTransferLineCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: StockTransferLineAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StockTransferLineSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StockTransferLineMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StockTransferLineMaxAggregateInputType
+  }
+
+  export type GetStockTransferLineAggregateType<T extends StockTransferLineAggregateArgs> = {
+        [P in keyof T & keyof AggregateStockTransferLine]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStockTransferLine[P]>
+      : GetScalarType<T[P], AggregateStockTransferLine[P]>
+  }
+
+
+
+
+  export type StockTransferLineGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockTransferLineWhereInput
+    orderBy?: StockTransferLineOrderByWithAggregationInput | StockTransferLineOrderByWithAggregationInput[]
+    by: StockTransferLineScalarFieldEnum[] | StockTransferLineScalarFieldEnum
+    having?: StockTransferLineScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StockTransferLineCountAggregateInputType | true
+    _avg?: StockTransferLineAvgAggregateInputType
+    _sum?: StockTransferLineSumAggregateInputType
+    _min?: StockTransferLineMinAggregateInputType
+    _max?: StockTransferLineMaxAggregateInputType
+  }
+
+  export type StockTransferLineGroupByOutputType = {
+    id: string
+    tenant_id: string
+    transfert_id: string
+    ordre: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar: string | null
+    unite_code_snapshot: string
+    quantite: Decimal
+    cout_unitaire_tnd: Decimal
+    valeur_totale_tnd: Decimal
+    _count: StockTransferLineCountAggregateOutputType | null
+    _avg: StockTransferLineAvgAggregateOutputType | null
+    _sum: StockTransferLineSumAggregateOutputType | null
+    _min: StockTransferLineMinAggregateOutputType | null
+    _max: StockTransferLineMaxAggregateOutputType | null
+  }
+
+  type GetStockTransferLineGroupByPayload<T extends StockTransferLineGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StockTransferLineGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StockTransferLineGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StockTransferLineGroupByOutputType[P]>
+            : GetScalarType<T[P], StockTransferLineGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StockTransferLineSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    transfert_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    unite_code_snapshot?: boolean
+    quantite?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_totale_tnd?: boolean
+    transfert?: boolean | StockTransferDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockTransferLine"]>
+
+  export type StockTransferLineSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    transfert_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    unite_code_snapshot?: boolean
+    quantite?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_totale_tnd?: boolean
+    transfert?: boolean | StockTransferDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockTransferLine"]>
+
+  export type StockTransferLineSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    transfert_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    unite_code_snapshot?: boolean
+    quantite?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_totale_tnd?: boolean
+    transfert?: boolean | StockTransferDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockTransferLine"]>
+
+  export type StockTransferLineSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    transfert_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    unite_code_snapshot?: boolean
+    quantite?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_totale_tnd?: boolean
+  }
+
+  export type StockTransferLineOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "transfert_id" | "ordre" | "article_id" | "code_article_snapshot" | "designation_snapshot_fr" | "designation_snapshot_ar" | "unite_code_snapshot" | "quantite" | "cout_unitaire_tnd" | "valeur_totale_tnd", ExtArgs["result"]["stockTransferLine"]>
+  export type StockTransferLineInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transfert?: boolean | StockTransferDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type StockTransferLineIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transfert?: boolean | StockTransferDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type StockTransferLineIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    transfert?: boolean | StockTransferDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+
+  export type $StockTransferLinePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StockTransferLine"
+    objects: {
+      transfert: Prisma.$StockTransferPayload<ExtArgs>
+      article: Prisma.$ArticleServicePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      transfert_id: string
+      ordre: number
+      article_id: string
+      code_article_snapshot: string
+      designation_snapshot_fr: string
+      designation_snapshot_ar: string | null
+      unite_code_snapshot: string
+      quantite: Prisma.Decimal
+      cout_unitaire_tnd: Prisma.Decimal
+      valeur_totale_tnd: Prisma.Decimal
+    }, ExtArgs["result"]["stockTransferLine"]>
+    composites: {}
+  }
+
+  type StockTransferLineGetPayload<S extends boolean | null | undefined | StockTransferLineDefaultArgs> = $Result.GetResult<Prisma.$StockTransferLinePayload, S>
+
+  type StockTransferLineCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StockTransferLineFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StockTransferLineCountAggregateInputType | true
+    }
+
+  export interface StockTransferLineDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StockTransferLine'], meta: { name: 'StockTransferLine' } }
+    /**
+     * Find zero or one StockTransferLine that matches the filter.
+     * @param {StockTransferLineFindUniqueArgs} args - Arguments to find a StockTransferLine
+     * @example
+     * // Get one StockTransferLine
+     * const stockTransferLine = await prisma.stockTransferLine.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StockTransferLineFindUniqueArgs>(args: SelectSubset<T, StockTransferLineFindUniqueArgs<ExtArgs>>): Prisma__StockTransferLineClient<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StockTransferLine that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StockTransferLineFindUniqueOrThrowArgs} args - Arguments to find a StockTransferLine
+     * @example
+     * // Get one StockTransferLine
+     * const stockTransferLine = await prisma.stockTransferLine.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StockTransferLineFindUniqueOrThrowArgs>(args: SelectSubset<T, StockTransferLineFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StockTransferLineClient<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockTransferLine that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferLineFindFirstArgs} args - Arguments to find a StockTransferLine
+     * @example
+     * // Get one StockTransferLine
+     * const stockTransferLine = await prisma.stockTransferLine.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StockTransferLineFindFirstArgs>(args?: SelectSubset<T, StockTransferLineFindFirstArgs<ExtArgs>>): Prisma__StockTransferLineClient<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockTransferLine that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferLineFindFirstOrThrowArgs} args - Arguments to find a StockTransferLine
+     * @example
+     * // Get one StockTransferLine
+     * const stockTransferLine = await prisma.stockTransferLine.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StockTransferLineFindFirstOrThrowArgs>(args?: SelectSubset<T, StockTransferLineFindFirstOrThrowArgs<ExtArgs>>): Prisma__StockTransferLineClient<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StockTransferLines that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferLineFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StockTransferLines
+     * const stockTransferLines = await prisma.stockTransferLine.findMany()
+     * 
+     * // Get first 10 StockTransferLines
+     * const stockTransferLines = await prisma.stockTransferLine.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const stockTransferLineWithIdOnly = await prisma.stockTransferLine.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StockTransferLineFindManyArgs>(args?: SelectSubset<T, StockTransferLineFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StockTransferLine.
+     * @param {StockTransferLineCreateArgs} args - Arguments to create a StockTransferLine.
+     * @example
+     * // Create one StockTransferLine
+     * const StockTransferLine = await prisma.stockTransferLine.create({
+     *   data: {
+     *     // ... data to create a StockTransferLine
+     *   }
+     * })
+     * 
+     */
+    create<T extends StockTransferLineCreateArgs>(args: SelectSubset<T, StockTransferLineCreateArgs<ExtArgs>>): Prisma__StockTransferLineClient<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StockTransferLines.
+     * @param {StockTransferLineCreateManyArgs} args - Arguments to create many StockTransferLines.
+     * @example
+     * // Create many StockTransferLines
+     * const stockTransferLine = await prisma.stockTransferLine.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StockTransferLineCreateManyArgs>(args?: SelectSubset<T, StockTransferLineCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StockTransferLines and returns the data saved in the database.
+     * @param {StockTransferLineCreateManyAndReturnArgs} args - Arguments to create many StockTransferLines.
+     * @example
+     * // Create many StockTransferLines
+     * const stockTransferLine = await prisma.stockTransferLine.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StockTransferLines and only return the `id`
+     * const stockTransferLineWithIdOnly = await prisma.stockTransferLine.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StockTransferLineCreateManyAndReturnArgs>(args?: SelectSubset<T, StockTransferLineCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StockTransferLine.
+     * @param {StockTransferLineDeleteArgs} args - Arguments to delete one StockTransferLine.
+     * @example
+     * // Delete one StockTransferLine
+     * const StockTransferLine = await prisma.stockTransferLine.delete({
+     *   where: {
+     *     // ... filter to delete one StockTransferLine
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StockTransferLineDeleteArgs>(args: SelectSubset<T, StockTransferLineDeleteArgs<ExtArgs>>): Prisma__StockTransferLineClient<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StockTransferLine.
+     * @param {StockTransferLineUpdateArgs} args - Arguments to update one StockTransferLine.
+     * @example
+     * // Update one StockTransferLine
+     * const stockTransferLine = await prisma.stockTransferLine.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StockTransferLineUpdateArgs>(args: SelectSubset<T, StockTransferLineUpdateArgs<ExtArgs>>): Prisma__StockTransferLineClient<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StockTransferLines.
+     * @param {StockTransferLineDeleteManyArgs} args - Arguments to filter StockTransferLines to delete.
+     * @example
+     * // Delete a few StockTransferLines
+     * const { count } = await prisma.stockTransferLine.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StockTransferLineDeleteManyArgs>(args?: SelectSubset<T, StockTransferLineDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockTransferLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferLineUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StockTransferLines
+     * const stockTransferLine = await prisma.stockTransferLine.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StockTransferLineUpdateManyArgs>(args: SelectSubset<T, StockTransferLineUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockTransferLines and returns the data updated in the database.
+     * @param {StockTransferLineUpdateManyAndReturnArgs} args - Arguments to update many StockTransferLines.
+     * @example
+     * // Update many StockTransferLines
+     * const stockTransferLine = await prisma.stockTransferLine.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StockTransferLines and only return the `id`
+     * const stockTransferLineWithIdOnly = await prisma.stockTransferLine.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StockTransferLineUpdateManyAndReturnArgs>(args: SelectSubset<T, StockTransferLineUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StockTransferLine.
+     * @param {StockTransferLineUpsertArgs} args - Arguments to update or create a StockTransferLine.
+     * @example
+     * // Update or create a StockTransferLine
+     * const stockTransferLine = await prisma.stockTransferLine.upsert({
+     *   create: {
+     *     // ... data to create a StockTransferLine
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StockTransferLine we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StockTransferLineUpsertArgs>(args: SelectSubset<T, StockTransferLineUpsertArgs<ExtArgs>>): Prisma__StockTransferLineClient<$Result.GetResult<Prisma.$StockTransferLinePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StockTransferLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferLineCountArgs} args - Arguments to filter StockTransferLines to count.
+     * @example
+     * // Count the number of StockTransferLines
+     * const count = await prisma.stockTransferLine.count({
+     *   where: {
+     *     // ... the filter for the StockTransferLines we want to count
+     *   }
+     * })
+    **/
+    count<T extends StockTransferLineCountArgs>(
+      args?: Subset<T, StockTransferLineCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StockTransferLineCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StockTransferLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferLineAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StockTransferLineAggregateArgs>(args: Subset<T, StockTransferLineAggregateArgs>): Prisma.PrismaPromise<GetStockTransferLineAggregateType<T>>
+
+    /**
+     * Group by StockTransferLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockTransferLineGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StockTransferLineGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StockTransferLineGroupByArgs['orderBy'] }
+        : { orderBy?: StockTransferLineGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StockTransferLineGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStockTransferLineGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StockTransferLine model
+   */
+  readonly fields: StockTransferLineFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StockTransferLine.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StockTransferLineClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    transfert<T extends StockTransferDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StockTransferDefaultArgs<ExtArgs>>): Prisma__StockTransferClient<$Result.GetResult<Prisma.$StockTransferPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    article<T extends ArticleServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleServiceDefaultArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StockTransferLine model
+   */
+  interface StockTransferLineFieldRefs {
+    readonly id: FieldRef<"StockTransferLine", 'String'>
+    readonly tenant_id: FieldRef<"StockTransferLine", 'String'>
+    readonly transfert_id: FieldRef<"StockTransferLine", 'String'>
+    readonly ordre: FieldRef<"StockTransferLine", 'Int'>
+    readonly article_id: FieldRef<"StockTransferLine", 'String'>
+    readonly code_article_snapshot: FieldRef<"StockTransferLine", 'String'>
+    readonly designation_snapshot_fr: FieldRef<"StockTransferLine", 'String'>
+    readonly designation_snapshot_ar: FieldRef<"StockTransferLine", 'String'>
+    readonly unite_code_snapshot: FieldRef<"StockTransferLine", 'String'>
+    readonly quantite: FieldRef<"StockTransferLine", 'Decimal'>
+    readonly cout_unitaire_tnd: FieldRef<"StockTransferLine", 'Decimal'>
+    readonly valeur_totale_tnd: FieldRef<"StockTransferLine", 'Decimal'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StockTransferLine findUnique
+   */
+  export type StockTransferLineFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+    /**
+     * Filter, which StockTransferLine to fetch.
+     */
+    where: StockTransferLineWhereUniqueInput
+  }
+
+  /**
+   * StockTransferLine findUniqueOrThrow
+   */
+  export type StockTransferLineFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+    /**
+     * Filter, which StockTransferLine to fetch.
+     */
+    where: StockTransferLineWhereUniqueInput
+  }
+
+  /**
+   * StockTransferLine findFirst
+   */
+  export type StockTransferLineFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+    /**
+     * Filter, which StockTransferLine to fetch.
+     */
+    where?: StockTransferLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockTransferLines to fetch.
+     */
+    orderBy?: StockTransferLineOrderByWithRelationInput | StockTransferLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockTransferLines.
+     */
+    cursor?: StockTransferLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockTransferLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockTransferLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockTransferLines.
+     */
+    distinct?: StockTransferLineScalarFieldEnum | StockTransferLineScalarFieldEnum[]
+  }
+
+  /**
+   * StockTransferLine findFirstOrThrow
+   */
+  export type StockTransferLineFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+    /**
+     * Filter, which StockTransferLine to fetch.
+     */
+    where?: StockTransferLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockTransferLines to fetch.
+     */
+    orderBy?: StockTransferLineOrderByWithRelationInput | StockTransferLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockTransferLines.
+     */
+    cursor?: StockTransferLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockTransferLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockTransferLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockTransferLines.
+     */
+    distinct?: StockTransferLineScalarFieldEnum | StockTransferLineScalarFieldEnum[]
+  }
+
+  /**
+   * StockTransferLine findMany
+   */
+  export type StockTransferLineFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+    /**
+     * Filter, which StockTransferLines to fetch.
+     */
+    where?: StockTransferLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockTransferLines to fetch.
+     */
+    orderBy?: StockTransferLineOrderByWithRelationInput | StockTransferLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StockTransferLines.
+     */
+    cursor?: StockTransferLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockTransferLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockTransferLines.
+     */
+    skip?: number
+    distinct?: StockTransferLineScalarFieldEnum | StockTransferLineScalarFieldEnum[]
+  }
+
+  /**
+   * StockTransferLine create
+   */
+  export type StockTransferLineCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StockTransferLine.
+     */
+    data: XOR<StockTransferLineCreateInput, StockTransferLineUncheckedCreateInput>
+  }
+
+  /**
+   * StockTransferLine createMany
+   */
+  export type StockTransferLineCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StockTransferLines.
+     */
+    data: StockTransferLineCreateManyInput | StockTransferLineCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StockTransferLine createManyAndReturn
+   */
+  export type StockTransferLineCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * The data used to create many StockTransferLines.
+     */
+    data: StockTransferLineCreateManyInput | StockTransferLineCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockTransferLine update
+   */
+  export type StockTransferLineUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StockTransferLine.
+     */
+    data: XOR<StockTransferLineUpdateInput, StockTransferLineUncheckedUpdateInput>
+    /**
+     * Choose, which StockTransferLine to update.
+     */
+    where: StockTransferLineWhereUniqueInput
+  }
+
+  /**
+   * StockTransferLine updateMany
+   */
+  export type StockTransferLineUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StockTransferLines.
+     */
+    data: XOR<StockTransferLineUpdateManyMutationInput, StockTransferLineUncheckedUpdateManyInput>
+    /**
+     * Filter which StockTransferLines to update
+     */
+    where?: StockTransferLineWhereInput
+    /**
+     * Limit how many StockTransferLines to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockTransferLine updateManyAndReturn
+   */
+  export type StockTransferLineUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * The data used to update StockTransferLines.
+     */
+    data: XOR<StockTransferLineUpdateManyMutationInput, StockTransferLineUncheckedUpdateManyInput>
+    /**
+     * Filter which StockTransferLines to update
+     */
+    where?: StockTransferLineWhereInput
+    /**
+     * Limit how many StockTransferLines to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockTransferLine upsert
+   */
+  export type StockTransferLineUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StockTransferLine to update in case it exists.
+     */
+    where: StockTransferLineWhereUniqueInput
+    /**
+     * In case the StockTransferLine found by the `where` argument doesn't exist, create a new StockTransferLine with this data.
+     */
+    create: XOR<StockTransferLineCreateInput, StockTransferLineUncheckedCreateInput>
+    /**
+     * In case the StockTransferLine was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StockTransferLineUpdateInput, StockTransferLineUncheckedUpdateInput>
+  }
+
+  /**
+   * StockTransferLine delete
+   */
+  export type StockTransferLineDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+    /**
+     * Filter which StockTransferLine to delete.
+     */
+    where: StockTransferLineWhereUniqueInput
+  }
+
+  /**
+   * StockTransferLine deleteMany
+   */
+  export type StockTransferLineDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockTransferLines to delete
+     */
+    where?: StockTransferLineWhereInput
+    /**
+     * Limit how many StockTransferLines to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockTransferLine without action
+   */
+  export type StockTransferLineDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockTransferLine
+     */
+    select?: StockTransferLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockTransferLine
+     */
+    omit?: StockTransferLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockTransferLineInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model StockInventory
+   */
+
+  export type AggregateStockInventory = {
+    _count: StockInventoryCountAggregateOutputType | null
+    _avg: StockInventoryAvgAggregateOutputType | null
+    _sum: StockInventorySumAggregateOutputType | null
+    _min: StockInventoryMinAggregateOutputType | null
+    _max: StockInventoryMaxAggregateOutputType | null
+  }
+
+  export type StockInventoryAvgAggregateOutputType = {
+    exercice_comptable: number | null
+    version_lock: number | null
+  }
+
+  export type StockInventorySumAggregateOutputType = {
+    exercice_comptable: number | null
+    version_lock: number | null
+  }
+
+  export type StockInventoryMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    numero_inventaire: string | null
+    has_legal_number: boolean | null
+    exercice_comptable: number | null
+    depot_id: string | null
+    portee: $Enums.StockInventoryScope | null
+    date_inventaire: Date | null
+    statut: $Enums.StockInventoryStatus | null
+    notes: string | null
+    validated_at: Date | null
+    validated_by: string | null
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type StockInventoryMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    numero_inventaire: string | null
+    has_legal_number: boolean | null
+    exercice_comptable: number | null
+    depot_id: string | null
+    portee: $Enums.StockInventoryScope | null
+    date_inventaire: Date | null
+    statut: $Enums.StockInventoryStatus | null
+    notes: string | null
+    validated_at: Date | null
+    validated_by: string | null
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type StockInventoryCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    numero_inventaire: number
+    has_legal_number: number
+    exercice_comptable: number
+    depot_id: number
+    portee: number
+    date_inventaire: number
+    statut: number
+    notes: number
+    validated_at: number
+    validated_by: number
+    cancelled_at: number
+    cancelled_by: number
+    motif_annulation: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type StockInventoryAvgAggregateInputType = {
+    exercice_comptable?: true
+    version_lock?: true
+  }
+
+  export type StockInventorySumAggregateInputType = {
+    exercice_comptable?: true
+    version_lock?: true
+  }
+
+  export type StockInventoryMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_inventaire?: true
+    has_legal_number?: true
+    exercice_comptable?: true
+    depot_id?: true
+    portee?: true
+    date_inventaire?: true
+    statut?: true
+    notes?: true
+    validated_at?: true
+    validated_by?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type StockInventoryMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_inventaire?: true
+    has_legal_number?: true
+    exercice_comptable?: true
+    depot_id?: true
+    portee?: true
+    date_inventaire?: true
+    statut?: true
+    notes?: true
+    validated_at?: true
+    validated_by?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type StockInventoryCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    numero_inventaire?: true
+    has_legal_number?: true
+    exercice_comptable?: true
+    depot_id?: true
+    portee?: true
+    date_inventaire?: true
+    statut?: true
+    notes?: true
+    validated_at?: true
+    validated_by?: true
+    cancelled_at?: true
+    cancelled_by?: true
+    motif_annulation?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type StockInventoryAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockInventory to aggregate.
+     */
+    where?: StockInventoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockInventories to fetch.
+     */
+    orderBy?: StockInventoryOrderByWithRelationInput | StockInventoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StockInventoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockInventories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockInventories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StockInventories
+    **/
+    _count?: true | StockInventoryCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: StockInventoryAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StockInventorySumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StockInventoryMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StockInventoryMaxAggregateInputType
+  }
+
+  export type GetStockInventoryAggregateType<T extends StockInventoryAggregateArgs> = {
+        [P in keyof T & keyof AggregateStockInventory]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStockInventory[P]>
+      : GetScalarType<T[P], AggregateStockInventory[P]>
+  }
+
+
+
+
+  export type StockInventoryGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockInventoryWhereInput
+    orderBy?: StockInventoryOrderByWithAggregationInput | StockInventoryOrderByWithAggregationInput[]
+    by: StockInventoryScalarFieldEnum[] | StockInventoryScalarFieldEnum
+    having?: StockInventoryScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StockInventoryCountAggregateInputType | true
+    _avg?: StockInventoryAvgAggregateInputType
+    _sum?: StockInventorySumAggregateInputType
+    _min?: StockInventoryMinAggregateInputType
+    _max?: StockInventoryMaxAggregateInputType
+  }
+
+  export type StockInventoryGroupByOutputType = {
+    id: string
+    tenant_id: string
+    numero_inventaire: string
+    has_legal_number: boolean
+    exercice_comptable: number
+    depot_id: string
+    portee: $Enums.StockInventoryScope
+    date_inventaire: Date
+    statut: $Enums.StockInventoryStatus
+    notes: string | null
+    validated_at: Date | null
+    validated_by: string | null
+    cancelled_at: Date | null
+    cancelled_by: string | null
+    motif_annulation: string | null
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: StockInventoryCountAggregateOutputType | null
+    _avg: StockInventoryAvgAggregateOutputType | null
+    _sum: StockInventorySumAggregateOutputType | null
+    _min: StockInventoryMinAggregateOutputType | null
+    _max: StockInventoryMaxAggregateOutputType | null
+  }
+
+  type GetStockInventoryGroupByPayload<T extends StockInventoryGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StockInventoryGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StockInventoryGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StockInventoryGroupByOutputType[P]>
+            : GetScalarType<T[P], StockInventoryGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StockInventorySelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_inventaire?: boolean
+    has_legal_number?: boolean
+    exercice_comptable?: boolean
+    depot_id?: boolean
+    portee?: boolean
+    date_inventaire?: boolean
+    statut?: boolean
+    notes?: boolean
+    validated_at?: boolean
+    validated_by?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    lignes?: boolean | StockInventory$lignesArgs<ExtArgs>
+    _count?: boolean | StockInventoryCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockInventory"]>
+
+  export type StockInventorySelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_inventaire?: boolean
+    has_legal_number?: boolean
+    exercice_comptable?: boolean
+    depot_id?: boolean
+    portee?: boolean
+    date_inventaire?: boolean
+    statut?: boolean
+    notes?: boolean
+    validated_at?: boolean
+    validated_by?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockInventory"]>
+
+  export type StockInventorySelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    numero_inventaire?: boolean
+    has_legal_number?: boolean
+    exercice_comptable?: boolean
+    depot_id?: boolean
+    portee?: boolean
+    date_inventaire?: boolean
+    statut?: boolean
+    notes?: boolean
+    validated_at?: boolean
+    validated_by?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockInventory"]>
+
+  export type StockInventorySelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    numero_inventaire?: boolean
+    has_legal_number?: boolean
+    exercice_comptable?: boolean
+    depot_id?: boolean
+    portee?: boolean
+    date_inventaire?: boolean
+    statut?: boolean
+    notes?: boolean
+    validated_at?: boolean
+    validated_by?: boolean
+    cancelled_at?: boolean
+    cancelled_by?: boolean
+    motif_annulation?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type StockInventoryOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "numero_inventaire" | "has_legal_number" | "exercice_comptable" | "depot_id" | "portee" | "date_inventaire" | "statut" | "notes" | "validated_at" | "validated_by" | "cancelled_at" | "cancelled_by" | "motif_annulation" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["stockInventory"]>
+  export type StockInventoryInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    lignes?: boolean | StockInventory$lignesArgs<ExtArgs>
+    _count?: boolean | StockInventoryCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type StockInventoryIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+  }
+  export type StockInventoryIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+  }
+
+  export type $StockInventoryPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StockInventory"
+    objects: {
+      depot: Prisma.$WarehousePayload<ExtArgs>
+      lignes: Prisma.$StockInventoryLinePayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      numero_inventaire: string
+      has_legal_number: boolean
+      exercice_comptable: number
+      depot_id: string
+      portee: $Enums.StockInventoryScope
+      date_inventaire: Date
+      statut: $Enums.StockInventoryStatus
+      notes: string | null
+      validated_at: Date | null
+      validated_by: string | null
+      cancelled_at: Date | null
+      cancelled_by: string | null
+      motif_annulation: string | null
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["stockInventory"]>
+    composites: {}
+  }
+
+  type StockInventoryGetPayload<S extends boolean | null | undefined | StockInventoryDefaultArgs> = $Result.GetResult<Prisma.$StockInventoryPayload, S>
+
+  type StockInventoryCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StockInventoryFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StockInventoryCountAggregateInputType | true
+    }
+
+  export interface StockInventoryDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StockInventory'], meta: { name: 'StockInventory' } }
+    /**
+     * Find zero or one StockInventory that matches the filter.
+     * @param {StockInventoryFindUniqueArgs} args - Arguments to find a StockInventory
+     * @example
+     * // Get one StockInventory
+     * const stockInventory = await prisma.stockInventory.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StockInventoryFindUniqueArgs>(args: SelectSubset<T, StockInventoryFindUniqueArgs<ExtArgs>>): Prisma__StockInventoryClient<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StockInventory that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StockInventoryFindUniqueOrThrowArgs} args - Arguments to find a StockInventory
+     * @example
+     * // Get one StockInventory
+     * const stockInventory = await prisma.stockInventory.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StockInventoryFindUniqueOrThrowArgs>(args: SelectSubset<T, StockInventoryFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StockInventoryClient<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockInventory that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryFindFirstArgs} args - Arguments to find a StockInventory
+     * @example
+     * // Get one StockInventory
+     * const stockInventory = await prisma.stockInventory.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StockInventoryFindFirstArgs>(args?: SelectSubset<T, StockInventoryFindFirstArgs<ExtArgs>>): Prisma__StockInventoryClient<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockInventory that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryFindFirstOrThrowArgs} args - Arguments to find a StockInventory
+     * @example
+     * // Get one StockInventory
+     * const stockInventory = await prisma.stockInventory.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StockInventoryFindFirstOrThrowArgs>(args?: SelectSubset<T, StockInventoryFindFirstOrThrowArgs<ExtArgs>>): Prisma__StockInventoryClient<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StockInventories that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StockInventories
+     * const stockInventories = await prisma.stockInventory.findMany()
+     * 
+     * // Get first 10 StockInventories
+     * const stockInventories = await prisma.stockInventory.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const stockInventoryWithIdOnly = await prisma.stockInventory.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StockInventoryFindManyArgs>(args?: SelectSubset<T, StockInventoryFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StockInventory.
+     * @param {StockInventoryCreateArgs} args - Arguments to create a StockInventory.
+     * @example
+     * // Create one StockInventory
+     * const StockInventory = await prisma.stockInventory.create({
+     *   data: {
+     *     // ... data to create a StockInventory
+     *   }
+     * })
+     * 
+     */
+    create<T extends StockInventoryCreateArgs>(args: SelectSubset<T, StockInventoryCreateArgs<ExtArgs>>): Prisma__StockInventoryClient<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StockInventories.
+     * @param {StockInventoryCreateManyArgs} args - Arguments to create many StockInventories.
+     * @example
+     * // Create many StockInventories
+     * const stockInventory = await prisma.stockInventory.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StockInventoryCreateManyArgs>(args?: SelectSubset<T, StockInventoryCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StockInventories and returns the data saved in the database.
+     * @param {StockInventoryCreateManyAndReturnArgs} args - Arguments to create many StockInventories.
+     * @example
+     * // Create many StockInventories
+     * const stockInventory = await prisma.stockInventory.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StockInventories and only return the `id`
+     * const stockInventoryWithIdOnly = await prisma.stockInventory.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StockInventoryCreateManyAndReturnArgs>(args?: SelectSubset<T, StockInventoryCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StockInventory.
+     * @param {StockInventoryDeleteArgs} args - Arguments to delete one StockInventory.
+     * @example
+     * // Delete one StockInventory
+     * const StockInventory = await prisma.stockInventory.delete({
+     *   where: {
+     *     // ... filter to delete one StockInventory
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StockInventoryDeleteArgs>(args: SelectSubset<T, StockInventoryDeleteArgs<ExtArgs>>): Prisma__StockInventoryClient<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StockInventory.
+     * @param {StockInventoryUpdateArgs} args - Arguments to update one StockInventory.
+     * @example
+     * // Update one StockInventory
+     * const stockInventory = await prisma.stockInventory.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StockInventoryUpdateArgs>(args: SelectSubset<T, StockInventoryUpdateArgs<ExtArgs>>): Prisma__StockInventoryClient<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StockInventories.
+     * @param {StockInventoryDeleteManyArgs} args - Arguments to filter StockInventories to delete.
+     * @example
+     * // Delete a few StockInventories
+     * const { count } = await prisma.stockInventory.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StockInventoryDeleteManyArgs>(args?: SelectSubset<T, StockInventoryDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockInventories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StockInventories
+     * const stockInventory = await prisma.stockInventory.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StockInventoryUpdateManyArgs>(args: SelectSubset<T, StockInventoryUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockInventories and returns the data updated in the database.
+     * @param {StockInventoryUpdateManyAndReturnArgs} args - Arguments to update many StockInventories.
+     * @example
+     * // Update many StockInventories
+     * const stockInventory = await prisma.stockInventory.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StockInventories and only return the `id`
+     * const stockInventoryWithIdOnly = await prisma.stockInventory.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StockInventoryUpdateManyAndReturnArgs>(args: SelectSubset<T, StockInventoryUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StockInventory.
+     * @param {StockInventoryUpsertArgs} args - Arguments to update or create a StockInventory.
+     * @example
+     * // Update or create a StockInventory
+     * const stockInventory = await prisma.stockInventory.upsert({
+     *   create: {
+     *     // ... data to create a StockInventory
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StockInventory we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StockInventoryUpsertArgs>(args: SelectSubset<T, StockInventoryUpsertArgs<ExtArgs>>): Prisma__StockInventoryClient<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StockInventories.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryCountArgs} args - Arguments to filter StockInventories to count.
+     * @example
+     * // Count the number of StockInventories
+     * const count = await prisma.stockInventory.count({
+     *   where: {
+     *     // ... the filter for the StockInventories we want to count
+     *   }
+     * })
+    **/
+    count<T extends StockInventoryCountArgs>(
+      args?: Subset<T, StockInventoryCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StockInventoryCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StockInventory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StockInventoryAggregateArgs>(args: Subset<T, StockInventoryAggregateArgs>): Prisma.PrismaPromise<GetStockInventoryAggregateType<T>>
+
+    /**
+     * Group by StockInventory.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StockInventoryGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StockInventoryGroupByArgs['orderBy'] }
+        : { orderBy?: StockInventoryGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StockInventoryGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStockInventoryGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StockInventory model
+   */
+  readonly fields: StockInventoryFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StockInventory.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StockInventoryClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    depot<T extends WarehouseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WarehouseDefaultArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    lignes<T extends StockInventory$lignesArgs<ExtArgs> = {}>(args?: Subset<T, StockInventory$lignesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StockInventory model
+   */
+  interface StockInventoryFieldRefs {
+    readonly id: FieldRef<"StockInventory", 'String'>
+    readonly tenant_id: FieldRef<"StockInventory", 'String'>
+    readonly numero_inventaire: FieldRef<"StockInventory", 'String'>
+    readonly has_legal_number: FieldRef<"StockInventory", 'Boolean'>
+    readonly exercice_comptable: FieldRef<"StockInventory", 'Int'>
+    readonly depot_id: FieldRef<"StockInventory", 'String'>
+    readonly portee: FieldRef<"StockInventory", 'StockInventoryScope'>
+    readonly date_inventaire: FieldRef<"StockInventory", 'DateTime'>
+    readonly statut: FieldRef<"StockInventory", 'StockInventoryStatus'>
+    readonly notes: FieldRef<"StockInventory", 'String'>
+    readonly validated_at: FieldRef<"StockInventory", 'DateTime'>
+    readonly validated_by: FieldRef<"StockInventory", 'String'>
+    readonly cancelled_at: FieldRef<"StockInventory", 'DateTime'>
+    readonly cancelled_by: FieldRef<"StockInventory", 'String'>
+    readonly motif_annulation: FieldRef<"StockInventory", 'String'>
+    readonly created_at: FieldRef<"StockInventory", 'DateTime'>
+    readonly created_by: FieldRef<"StockInventory", 'String'>
+    readonly updated_at: FieldRef<"StockInventory", 'DateTime'>
+    readonly updated_by: FieldRef<"StockInventory", 'String'>
+    readonly version_lock: FieldRef<"StockInventory", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StockInventory findUnique
+   */
+  export type StockInventoryFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryInclude<ExtArgs> | null
+    /**
+     * Filter, which StockInventory to fetch.
+     */
+    where: StockInventoryWhereUniqueInput
+  }
+
+  /**
+   * StockInventory findUniqueOrThrow
+   */
+  export type StockInventoryFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryInclude<ExtArgs> | null
+    /**
+     * Filter, which StockInventory to fetch.
+     */
+    where: StockInventoryWhereUniqueInput
+  }
+
+  /**
+   * StockInventory findFirst
+   */
+  export type StockInventoryFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryInclude<ExtArgs> | null
+    /**
+     * Filter, which StockInventory to fetch.
+     */
+    where?: StockInventoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockInventories to fetch.
+     */
+    orderBy?: StockInventoryOrderByWithRelationInput | StockInventoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockInventories.
+     */
+    cursor?: StockInventoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockInventories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockInventories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockInventories.
+     */
+    distinct?: StockInventoryScalarFieldEnum | StockInventoryScalarFieldEnum[]
+  }
+
+  /**
+   * StockInventory findFirstOrThrow
+   */
+  export type StockInventoryFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryInclude<ExtArgs> | null
+    /**
+     * Filter, which StockInventory to fetch.
+     */
+    where?: StockInventoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockInventories to fetch.
+     */
+    orderBy?: StockInventoryOrderByWithRelationInput | StockInventoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockInventories.
+     */
+    cursor?: StockInventoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockInventories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockInventories.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockInventories.
+     */
+    distinct?: StockInventoryScalarFieldEnum | StockInventoryScalarFieldEnum[]
+  }
+
+  /**
+   * StockInventory findMany
+   */
+  export type StockInventoryFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryInclude<ExtArgs> | null
+    /**
+     * Filter, which StockInventories to fetch.
+     */
+    where?: StockInventoryWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockInventories to fetch.
+     */
+    orderBy?: StockInventoryOrderByWithRelationInput | StockInventoryOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StockInventories.
+     */
+    cursor?: StockInventoryWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockInventories from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockInventories.
+     */
+    skip?: number
+    distinct?: StockInventoryScalarFieldEnum | StockInventoryScalarFieldEnum[]
+  }
+
+  /**
+   * StockInventory create
+   */
+  export type StockInventoryCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StockInventory.
+     */
+    data: XOR<StockInventoryCreateInput, StockInventoryUncheckedCreateInput>
+  }
+
+  /**
+   * StockInventory createMany
+   */
+  export type StockInventoryCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StockInventories.
+     */
+    data: StockInventoryCreateManyInput | StockInventoryCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StockInventory createManyAndReturn
+   */
+  export type StockInventoryCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * The data used to create many StockInventories.
+     */
+    data: StockInventoryCreateManyInput | StockInventoryCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockInventory update
+   */
+  export type StockInventoryUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StockInventory.
+     */
+    data: XOR<StockInventoryUpdateInput, StockInventoryUncheckedUpdateInput>
+    /**
+     * Choose, which StockInventory to update.
+     */
+    where: StockInventoryWhereUniqueInput
+  }
+
+  /**
+   * StockInventory updateMany
+   */
+  export type StockInventoryUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StockInventories.
+     */
+    data: XOR<StockInventoryUpdateManyMutationInput, StockInventoryUncheckedUpdateManyInput>
+    /**
+     * Filter which StockInventories to update
+     */
+    where?: StockInventoryWhereInput
+    /**
+     * Limit how many StockInventories to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockInventory updateManyAndReturn
+   */
+  export type StockInventoryUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * The data used to update StockInventories.
+     */
+    data: XOR<StockInventoryUpdateManyMutationInput, StockInventoryUncheckedUpdateManyInput>
+    /**
+     * Filter which StockInventories to update
+     */
+    where?: StockInventoryWhereInput
+    /**
+     * Limit how many StockInventories to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockInventory upsert
+   */
+  export type StockInventoryUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StockInventory to update in case it exists.
+     */
+    where: StockInventoryWhereUniqueInput
+    /**
+     * In case the StockInventory found by the `where` argument doesn't exist, create a new StockInventory with this data.
+     */
+    create: XOR<StockInventoryCreateInput, StockInventoryUncheckedCreateInput>
+    /**
+     * In case the StockInventory was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StockInventoryUpdateInput, StockInventoryUncheckedUpdateInput>
+  }
+
+  /**
+   * StockInventory delete
+   */
+  export type StockInventoryDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryInclude<ExtArgs> | null
+    /**
+     * Filter which StockInventory to delete.
+     */
+    where: StockInventoryWhereUniqueInput
+  }
+
+  /**
+   * StockInventory deleteMany
+   */
+  export type StockInventoryDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockInventories to delete
+     */
+    where?: StockInventoryWhereInput
+    /**
+     * Limit how many StockInventories to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockInventory.lignes
+   */
+  export type StockInventory$lignesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+    where?: StockInventoryLineWhereInput
+    orderBy?: StockInventoryLineOrderByWithRelationInput | StockInventoryLineOrderByWithRelationInput[]
+    cursor?: StockInventoryLineWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockInventoryLineScalarFieldEnum | StockInventoryLineScalarFieldEnum[]
+  }
+
+  /**
+   * StockInventory without action
+   */
+  export type StockInventoryDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventory
+     */
+    select?: StockInventorySelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventory
+     */
+    omit?: StockInventoryOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model StockInventoryLine
+   */
+
+  export type AggregateStockInventoryLine = {
+    _count: StockInventoryLineCountAggregateOutputType | null
+    _avg: StockInventoryLineAvgAggregateOutputType | null
+    _sum: StockInventoryLineSumAggregateOutputType | null
+    _min: StockInventoryLineMinAggregateOutputType | null
+    _max: StockInventoryLineMaxAggregateOutputType | null
+  }
+
+  export type StockInventoryLineAvgAggregateOutputType = {
+    ordre: number | null
+    qte_theorique: Decimal | null
+    qte_comptee: Decimal | null
+    ecart: Decimal | null
+    cump_reference_tnd: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_ecart_tnd: Decimal | null
+  }
+
+  export type StockInventoryLineSumAggregateOutputType = {
+    ordre: number | null
+    qte_theorique: Decimal | null
+    qte_comptee: Decimal | null
+    ecart: Decimal | null
+    cump_reference_tnd: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_ecart_tnd: Decimal | null
+  }
+
+  export type StockInventoryLineMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    inventaire_id: string | null
+    ordre: number | null
+    article_id: string | null
+    code_article_snapshot: string | null
+    designation_snapshot_fr: string | null
+    designation_snapshot_ar: string | null
+    unite_code_snapshot: string | null
+    qte_theorique: Decimal | null
+    qte_comptee: Decimal | null
+    ecart: Decimal | null
+    cump_reference_tnd: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_ecart_tnd: Decimal | null
+    motif_ecart: string | null
+  }
+
+  export type StockInventoryLineMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    inventaire_id: string | null
+    ordre: number | null
+    article_id: string | null
+    code_article_snapshot: string | null
+    designation_snapshot_fr: string | null
+    designation_snapshot_ar: string | null
+    unite_code_snapshot: string | null
+    qte_theorique: Decimal | null
+    qte_comptee: Decimal | null
+    ecart: Decimal | null
+    cump_reference_tnd: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_ecart_tnd: Decimal | null
+    motif_ecart: string | null
+  }
+
+  export type StockInventoryLineCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    inventaire_id: number
+    ordre: number
+    article_id: number
+    code_article_snapshot: number
+    designation_snapshot_fr: number
+    designation_snapshot_ar: number
+    unite_code_snapshot: number
+    qte_theorique: number
+    qte_comptee: number
+    ecart: number
+    cump_reference_tnd: number
+    cout_unitaire_tnd: number
+    valeur_ecart_tnd: number
+    motif_ecart: number
+    _all: number
+  }
+
+
+  export type StockInventoryLineAvgAggregateInputType = {
+    ordre?: true
+    qte_theorique?: true
+    qte_comptee?: true
+    ecart?: true
+    cump_reference_tnd?: true
+    cout_unitaire_tnd?: true
+    valeur_ecart_tnd?: true
+  }
+
+  export type StockInventoryLineSumAggregateInputType = {
+    ordre?: true
+    qte_theorique?: true
+    qte_comptee?: true
+    ecart?: true
+    cump_reference_tnd?: true
+    cout_unitaire_tnd?: true
+    valeur_ecart_tnd?: true
+  }
+
+  export type StockInventoryLineMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    inventaire_id?: true
+    ordre?: true
+    article_id?: true
+    code_article_snapshot?: true
+    designation_snapshot_fr?: true
+    designation_snapshot_ar?: true
+    unite_code_snapshot?: true
+    qte_theorique?: true
+    qte_comptee?: true
+    ecart?: true
+    cump_reference_tnd?: true
+    cout_unitaire_tnd?: true
+    valeur_ecart_tnd?: true
+    motif_ecart?: true
+  }
+
+  export type StockInventoryLineMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    inventaire_id?: true
+    ordre?: true
+    article_id?: true
+    code_article_snapshot?: true
+    designation_snapshot_fr?: true
+    designation_snapshot_ar?: true
+    unite_code_snapshot?: true
+    qte_theorique?: true
+    qte_comptee?: true
+    ecart?: true
+    cump_reference_tnd?: true
+    cout_unitaire_tnd?: true
+    valeur_ecart_tnd?: true
+    motif_ecart?: true
+  }
+
+  export type StockInventoryLineCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    inventaire_id?: true
+    ordre?: true
+    article_id?: true
+    code_article_snapshot?: true
+    designation_snapshot_fr?: true
+    designation_snapshot_ar?: true
+    unite_code_snapshot?: true
+    qte_theorique?: true
+    qte_comptee?: true
+    ecart?: true
+    cump_reference_tnd?: true
+    cout_unitaire_tnd?: true
+    valeur_ecart_tnd?: true
+    motif_ecart?: true
+    _all?: true
+  }
+
+  export type StockInventoryLineAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockInventoryLine to aggregate.
+     */
+    where?: StockInventoryLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockInventoryLines to fetch.
+     */
+    orderBy?: StockInventoryLineOrderByWithRelationInput | StockInventoryLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StockInventoryLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockInventoryLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockInventoryLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StockInventoryLines
+    **/
+    _count?: true | StockInventoryLineCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: StockInventoryLineAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StockInventoryLineSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StockInventoryLineMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StockInventoryLineMaxAggregateInputType
+  }
+
+  export type GetStockInventoryLineAggregateType<T extends StockInventoryLineAggregateArgs> = {
+        [P in keyof T & keyof AggregateStockInventoryLine]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStockInventoryLine[P]>
+      : GetScalarType<T[P], AggregateStockInventoryLine[P]>
+  }
+
+
+
+
+  export type StockInventoryLineGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockInventoryLineWhereInput
+    orderBy?: StockInventoryLineOrderByWithAggregationInput | StockInventoryLineOrderByWithAggregationInput[]
+    by: StockInventoryLineScalarFieldEnum[] | StockInventoryLineScalarFieldEnum
+    having?: StockInventoryLineScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StockInventoryLineCountAggregateInputType | true
+    _avg?: StockInventoryLineAvgAggregateInputType
+    _sum?: StockInventoryLineSumAggregateInputType
+    _min?: StockInventoryLineMinAggregateInputType
+    _max?: StockInventoryLineMaxAggregateInputType
+  }
+
+  export type StockInventoryLineGroupByOutputType = {
+    id: string
+    tenant_id: string
+    inventaire_id: string
+    ordre: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar: string | null
+    unite_code_snapshot: string
+    qte_theorique: Decimal
+    qte_comptee: Decimal | null
+    ecart: Decimal | null
+    cump_reference_tnd: Decimal
+    cout_unitaire_tnd: Decimal | null
+    valeur_ecart_tnd: Decimal | null
+    motif_ecart: string | null
+    _count: StockInventoryLineCountAggregateOutputType | null
+    _avg: StockInventoryLineAvgAggregateOutputType | null
+    _sum: StockInventoryLineSumAggregateOutputType | null
+    _min: StockInventoryLineMinAggregateOutputType | null
+    _max: StockInventoryLineMaxAggregateOutputType | null
+  }
+
+  type GetStockInventoryLineGroupByPayload<T extends StockInventoryLineGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StockInventoryLineGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StockInventoryLineGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StockInventoryLineGroupByOutputType[P]>
+            : GetScalarType<T[P], StockInventoryLineGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StockInventoryLineSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    inventaire_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    unite_code_snapshot?: boolean
+    qte_theorique?: boolean
+    qte_comptee?: boolean
+    ecart?: boolean
+    cump_reference_tnd?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_ecart_tnd?: boolean
+    motif_ecart?: boolean
+    inventaire?: boolean | StockInventoryDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockInventoryLine"]>
+
+  export type StockInventoryLineSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    inventaire_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    unite_code_snapshot?: boolean
+    qte_theorique?: boolean
+    qte_comptee?: boolean
+    ecart?: boolean
+    cump_reference_tnd?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_ecart_tnd?: boolean
+    motif_ecart?: boolean
+    inventaire?: boolean | StockInventoryDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockInventoryLine"]>
+
+  export type StockInventoryLineSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    inventaire_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    unite_code_snapshot?: boolean
+    qte_theorique?: boolean
+    qte_comptee?: boolean
+    ecart?: boolean
+    cump_reference_tnd?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_ecart_tnd?: boolean
+    motif_ecart?: boolean
+    inventaire?: boolean | StockInventoryDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockInventoryLine"]>
+
+  export type StockInventoryLineSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    inventaire_id?: boolean
+    ordre?: boolean
+    article_id?: boolean
+    code_article_snapshot?: boolean
+    designation_snapshot_fr?: boolean
+    designation_snapshot_ar?: boolean
+    unite_code_snapshot?: boolean
+    qte_theorique?: boolean
+    qte_comptee?: boolean
+    ecart?: boolean
+    cump_reference_tnd?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_ecart_tnd?: boolean
+    motif_ecart?: boolean
+  }
+
+  export type StockInventoryLineOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "inventaire_id" | "ordre" | "article_id" | "code_article_snapshot" | "designation_snapshot_fr" | "designation_snapshot_ar" | "unite_code_snapshot" | "qte_theorique" | "qte_comptee" | "ecart" | "cump_reference_tnd" | "cout_unitaire_tnd" | "valeur_ecart_tnd" | "motif_ecart", ExtArgs["result"]["stockInventoryLine"]>
+  export type StockInventoryLineInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    inventaire?: boolean | StockInventoryDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type StockInventoryLineIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    inventaire?: boolean | StockInventoryDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type StockInventoryLineIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    inventaire?: boolean | StockInventoryDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+
+  export type $StockInventoryLinePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StockInventoryLine"
+    objects: {
+      inventaire: Prisma.$StockInventoryPayload<ExtArgs>
+      article: Prisma.$ArticleServicePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      inventaire_id: string
+      ordre: number
+      article_id: string
+      code_article_snapshot: string
+      designation_snapshot_fr: string
+      designation_snapshot_ar: string | null
+      unite_code_snapshot: string
+      qte_theorique: Prisma.Decimal
+      qte_comptee: Prisma.Decimal | null
+      ecart: Prisma.Decimal | null
+      cump_reference_tnd: Prisma.Decimal
+      cout_unitaire_tnd: Prisma.Decimal | null
+      valeur_ecart_tnd: Prisma.Decimal | null
+      motif_ecart: string | null
+    }, ExtArgs["result"]["stockInventoryLine"]>
+    composites: {}
+  }
+
+  type StockInventoryLineGetPayload<S extends boolean | null | undefined | StockInventoryLineDefaultArgs> = $Result.GetResult<Prisma.$StockInventoryLinePayload, S>
+
+  type StockInventoryLineCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StockInventoryLineFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StockInventoryLineCountAggregateInputType | true
+    }
+
+  export interface StockInventoryLineDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StockInventoryLine'], meta: { name: 'StockInventoryLine' } }
+    /**
+     * Find zero or one StockInventoryLine that matches the filter.
+     * @param {StockInventoryLineFindUniqueArgs} args - Arguments to find a StockInventoryLine
+     * @example
+     * // Get one StockInventoryLine
+     * const stockInventoryLine = await prisma.stockInventoryLine.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StockInventoryLineFindUniqueArgs>(args: SelectSubset<T, StockInventoryLineFindUniqueArgs<ExtArgs>>): Prisma__StockInventoryLineClient<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StockInventoryLine that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StockInventoryLineFindUniqueOrThrowArgs} args - Arguments to find a StockInventoryLine
+     * @example
+     * // Get one StockInventoryLine
+     * const stockInventoryLine = await prisma.stockInventoryLine.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StockInventoryLineFindUniqueOrThrowArgs>(args: SelectSubset<T, StockInventoryLineFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StockInventoryLineClient<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockInventoryLine that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryLineFindFirstArgs} args - Arguments to find a StockInventoryLine
+     * @example
+     * // Get one StockInventoryLine
+     * const stockInventoryLine = await prisma.stockInventoryLine.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StockInventoryLineFindFirstArgs>(args?: SelectSubset<T, StockInventoryLineFindFirstArgs<ExtArgs>>): Prisma__StockInventoryLineClient<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockInventoryLine that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryLineFindFirstOrThrowArgs} args - Arguments to find a StockInventoryLine
+     * @example
+     * // Get one StockInventoryLine
+     * const stockInventoryLine = await prisma.stockInventoryLine.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StockInventoryLineFindFirstOrThrowArgs>(args?: SelectSubset<T, StockInventoryLineFindFirstOrThrowArgs<ExtArgs>>): Prisma__StockInventoryLineClient<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StockInventoryLines that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryLineFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StockInventoryLines
+     * const stockInventoryLines = await prisma.stockInventoryLine.findMany()
+     * 
+     * // Get first 10 StockInventoryLines
+     * const stockInventoryLines = await prisma.stockInventoryLine.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const stockInventoryLineWithIdOnly = await prisma.stockInventoryLine.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StockInventoryLineFindManyArgs>(args?: SelectSubset<T, StockInventoryLineFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StockInventoryLine.
+     * @param {StockInventoryLineCreateArgs} args - Arguments to create a StockInventoryLine.
+     * @example
+     * // Create one StockInventoryLine
+     * const StockInventoryLine = await prisma.stockInventoryLine.create({
+     *   data: {
+     *     // ... data to create a StockInventoryLine
+     *   }
+     * })
+     * 
+     */
+    create<T extends StockInventoryLineCreateArgs>(args: SelectSubset<T, StockInventoryLineCreateArgs<ExtArgs>>): Prisma__StockInventoryLineClient<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StockInventoryLines.
+     * @param {StockInventoryLineCreateManyArgs} args - Arguments to create many StockInventoryLines.
+     * @example
+     * // Create many StockInventoryLines
+     * const stockInventoryLine = await prisma.stockInventoryLine.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StockInventoryLineCreateManyArgs>(args?: SelectSubset<T, StockInventoryLineCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StockInventoryLines and returns the data saved in the database.
+     * @param {StockInventoryLineCreateManyAndReturnArgs} args - Arguments to create many StockInventoryLines.
+     * @example
+     * // Create many StockInventoryLines
+     * const stockInventoryLine = await prisma.stockInventoryLine.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StockInventoryLines and only return the `id`
+     * const stockInventoryLineWithIdOnly = await prisma.stockInventoryLine.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StockInventoryLineCreateManyAndReturnArgs>(args?: SelectSubset<T, StockInventoryLineCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StockInventoryLine.
+     * @param {StockInventoryLineDeleteArgs} args - Arguments to delete one StockInventoryLine.
+     * @example
+     * // Delete one StockInventoryLine
+     * const StockInventoryLine = await prisma.stockInventoryLine.delete({
+     *   where: {
+     *     // ... filter to delete one StockInventoryLine
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StockInventoryLineDeleteArgs>(args: SelectSubset<T, StockInventoryLineDeleteArgs<ExtArgs>>): Prisma__StockInventoryLineClient<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StockInventoryLine.
+     * @param {StockInventoryLineUpdateArgs} args - Arguments to update one StockInventoryLine.
+     * @example
+     * // Update one StockInventoryLine
+     * const stockInventoryLine = await prisma.stockInventoryLine.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StockInventoryLineUpdateArgs>(args: SelectSubset<T, StockInventoryLineUpdateArgs<ExtArgs>>): Prisma__StockInventoryLineClient<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StockInventoryLines.
+     * @param {StockInventoryLineDeleteManyArgs} args - Arguments to filter StockInventoryLines to delete.
+     * @example
+     * // Delete a few StockInventoryLines
+     * const { count } = await prisma.stockInventoryLine.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StockInventoryLineDeleteManyArgs>(args?: SelectSubset<T, StockInventoryLineDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockInventoryLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryLineUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StockInventoryLines
+     * const stockInventoryLine = await prisma.stockInventoryLine.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StockInventoryLineUpdateManyArgs>(args: SelectSubset<T, StockInventoryLineUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockInventoryLines and returns the data updated in the database.
+     * @param {StockInventoryLineUpdateManyAndReturnArgs} args - Arguments to update many StockInventoryLines.
+     * @example
+     * // Update many StockInventoryLines
+     * const stockInventoryLine = await prisma.stockInventoryLine.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StockInventoryLines and only return the `id`
+     * const stockInventoryLineWithIdOnly = await prisma.stockInventoryLine.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StockInventoryLineUpdateManyAndReturnArgs>(args: SelectSubset<T, StockInventoryLineUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StockInventoryLine.
+     * @param {StockInventoryLineUpsertArgs} args - Arguments to update or create a StockInventoryLine.
+     * @example
+     * // Update or create a StockInventoryLine
+     * const stockInventoryLine = await prisma.stockInventoryLine.upsert({
+     *   create: {
+     *     // ... data to create a StockInventoryLine
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StockInventoryLine we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StockInventoryLineUpsertArgs>(args: SelectSubset<T, StockInventoryLineUpsertArgs<ExtArgs>>): Prisma__StockInventoryLineClient<$Result.GetResult<Prisma.$StockInventoryLinePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StockInventoryLines.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryLineCountArgs} args - Arguments to filter StockInventoryLines to count.
+     * @example
+     * // Count the number of StockInventoryLines
+     * const count = await prisma.stockInventoryLine.count({
+     *   where: {
+     *     // ... the filter for the StockInventoryLines we want to count
+     *   }
+     * })
+    **/
+    count<T extends StockInventoryLineCountArgs>(
+      args?: Subset<T, StockInventoryLineCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StockInventoryLineCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StockInventoryLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryLineAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StockInventoryLineAggregateArgs>(args: Subset<T, StockInventoryLineAggregateArgs>): Prisma.PrismaPromise<GetStockInventoryLineAggregateType<T>>
+
+    /**
+     * Group by StockInventoryLine.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockInventoryLineGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StockInventoryLineGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StockInventoryLineGroupByArgs['orderBy'] }
+        : { orderBy?: StockInventoryLineGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StockInventoryLineGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStockInventoryLineGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StockInventoryLine model
+   */
+  readonly fields: StockInventoryLineFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StockInventoryLine.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StockInventoryLineClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    inventaire<T extends StockInventoryDefaultArgs<ExtArgs> = {}>(args?: Subset<T, StockInventoryDefaultArgs<ExtArgs>>): Prisma__StockInventoryClient<$Result.GetResult<Prisma.$StockInventoryPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    article<T extends ArticleServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleServiceDefaultArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StockInventoryLine model
+   */
+  interface StockInventoryLineFieldRefs {
+    readonly id: FieldRef<"StockInventoryLine", 'String'>
+    readonly tenant_id: FieldRef<"StockInventoryLine", 'String'>
+    readonly inventaire_id: FieldRef<"StockInventoryLine", 'String'>
+    readonly ordre: FieldRef<"StockInventoryLine", 'Int'>
+    readonly article_id: FieldRef<"StockInventoryLine", 'String'>
+    readonly code_article_snapshot: FieldRef<"StockInventoryLine", 'String'>
+    readonly designation_snapshot_fr: FieldRef<"StockInventoryLine", 'String'>
+    readonly designation_snapshot_ar: FieldRef<"StockInventoryLine", 'String'>
+    readonly unite_code_snapshot: FieldRef<"StockInventoryLine", 'String'>
+    readonly qte_theorique: FieldRef<"StockInventoryLine", 'Decimal'>
+    readonly qte_comptee: FieldRef<"StockInventoryLine", 'Decimal'>
+    readonly ecart: FieldRef<"StockInventoryLine", 'Decimal'>
+    readonly cump_reference_tnd: FieldRef<"StockInventoryLine", 'Decimal'>
+    readonly cout_unitaire_tnd: FieldRef<"StockInventoryLine", 'Decimal'>
+    readonly valeur_ecart_tnd: FieldRef<"StockInventoryLine", 'Decimal'>
+    readonly motif_ecart: FieldRef<"StockInventoryLine", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StockInventoryLine findUnique
+   */
+  export type StockInventoryLineFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+    /**
+     * Filter, which StockInventoryLine to fetch.
+     */
+    where: StockInventoryLineWhereUniqueInput
+  }
+
+  /**
+   * StockInventoryLine findUniqueOrThrow
+   */
+  export type StockInventoryLineFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+    /**
+     * Filter, which StockInventoryLine to fetch.
+     */
+    where: StockInventoryLineWhereUniqueInput
+  }
+
+  /**
+   * StockInventoryLine findFirst
+   */
+  export type StockInventoryLineFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+    /**
+     * Filter, which StockInventoryLine to fetch.
+     */
+    where?: StockInventoryLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockInventoryLines to fetch.
+     */
+    orderBy?: StockInventoryLineOrderByWithRelationInput | StockInventoryLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockInventoryLines.
+     */
+    cursor?: StockInventoryLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockInventoryLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockInventoryLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockInventoryLines.
+     */
+    distinct?: StockInventoryLineScalarFieldEnum | StockInventoryLineScalarFieldEnum[]
+  }
+
+  /**
+   * StockInventoryLine findFirstOrThrow
+   */
+  export type StockInventoryLineFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+    /**
+     * Filter, which StockInventoryLine to fetch.
+     */
+    where?: StockInventoryLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockInventoryLines to fetch.
+     */
+    orderBy?: StockInventoryLineOrderByWithRelationInput | StockInventoryLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockInventoryLines.
+     */
+    cursor?: StockInventoryLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockInventoryLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockInventoryLines.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockInventoryLines.
+     */
+    distinct?: StockInventoryLineScalarFieldEnum | StockInventoryLineScalarFieldEnum[]
+  }
+
+  /**
+   * StockInventoryLine findMany
+   */
+  export type StockInventoryLineFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+    /**
+     * Filter, which StockInventoryLines to fetch.
+     */
+    where?: StockInventoryLineWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockInventoryLines to fetch.
+     */
+    orderBy?: StockInventoryLineOrderByWithRelationInput | StockInventoryLineOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StockInventoryLines.
+     */
+    cursor?: StockInventoryLineWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockInventoryLines from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockInventoryLines.
+     */
+    skip?: number
+    distinct?: StockInventoryLineScalarFieldEnum | StockInventoryLineScalarFieldEnum[]
+  }
+
+  /**
+   * StockInventoryLine create
+   */
+  export type StockInventoryLineCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StockInventoryLine.
+     */
+    data: XOR<StockInventoryLineCreateInput, StockInventoryLineUncheckedCreateInput>
+  }
+
+  /**
+   * StockInventoryLine createMany
+   */
+  export type StockInventoryLineCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StockInventoryLines.
+     */
+    data: StockInventoryLineCreateManyInput | StockInventoryLineCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StockInventoryLine createManyAndReturn
+   */
+  export type StockInventoryLineCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * The data used to create many StockInventoryLines.
+     */
+    data: StockInventoryLineCreateManyInput | StockInventoryLineCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockInventoryLine update
+   */
+  export type StockInventoryLineUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StockInventoryLine.
+     */
+    data: XOR<StockInventoryLineUpdateInput, StockInventoryLineUncheckedUpdateInput>
+    /**
+     * Choose, which StockInventoryLine to update.
+     */
+    where: StockInventoryLineWhereUniqueInput
+  }
+
+  /**
+   * StockInventoryLine updateMany
+   */
+  export type StockInventoryLineUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StockInventoryLines.
+     */
+    data: XOR<StockInventoryLineUpdateManyMutationInput, StockInventoryLineUncheckedUpdateManyInput>
+    /**
+     * Filter which StockInventoryLines to update
+     */
+    where?: StockInventoryLineWhereInput
+    /**
+     * Limit how many StockInventoryLines to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockInventoryLine updateManyAndReturn
+   */
+  export type StockInventoryLineUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * The data used to update StockInventoryLines.
+     */
+    data: XOR<StockInventoryLineUpdateManyMutationInput, StockInventoryLineUncheckedUpdateManyInput>
+    /**
+     * Filter which StockInventoryLines to update
+     */
+    where?: StockInventoryLineWhereInput
+    /**
+     * Limit how many StockInventoryLines to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockInventoryLine upsert
+   */
+  export type StockInventoryLineUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StockInventoryLine to update in case it exists.
+     */
+    where: StockInventoryLineWhereUniqueInput
+    /**
+     * In case the StockInventoryLine found by the `where` argument doesn't exist, create a new StockInventoryLine with this data.
+     */
+    create: XOR<StockInventoryLineCreateInput, StockInventoryLineUncheckedCreateInput>
+    /**
+     * In case the StockInventoryLine was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StockInventoryLineUpdateInput, StockInventoryLineUncheckedUpdateInput>
+  }
+
+  /**
+   * StockInventoryLine delete
+   */
+  export type StockInventoryLineDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+    /**
+     * Filter which StockInventoryLine to delete.
+     */
+    where: StockInventoryLineWhereUniqueInput
+  }
+
+  /**
+   * StockInventoryLine deleteMany
+   */
+  export type StockInventoryLineDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockInventoryLines to delete
+     */
+    where?: StockInventoryLineWhereInput
+    /**
+     * Limit how many StockInventoryLines to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockInventoryLine without action
+   */
+  export type StockInventoryLineDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockInventoryLine
+     */
+    select?: StockInventoryLineSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockInventoryLine
+     */
+    omit?: StockInventoryLineOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockInventoryLineInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model StockFiscalYearClosure
+   */
+
+  export type AggregateStockFiscalYearClosure = {
+    _count: StockFiscalYearClosureCountAggregateOutputType | null
+    _avg: StockFiscalYearClosureAvgAggregateOutputType | null
+    _sum: StockFiscalYearClosureSumAggregateOutputType | null
+    _min: StockFiscalYearClosureMinAggregateOutputType | null
+    _max: StockFiscalYearClosureMaxAggregateOutputType | null
+  }
+
+  export type StockFiscalYearClosureAvgAggregateOutputType = {
+    exercice: number | null
+    qte_cloture: Decimal | null
+    cump_cloture_tnd: Decimal | null
+    valeur_cloture_tnd: Decimal | null
+  }
+
+  export type StockFiscalYearClosureSumAggregateOutputType = {
+    exercice: number | null
+    qte_cloture: Decimal | null
+    cump_cloture_tnd: Decimal | null
+    valeur_cloture_tnd: Decimal | null
+  }
+
+  export type StockFiscalYearClosureMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    exercice: number | null
+    date_cloture: Date | null
+    depot_id: string | null
+    article_id: string | null
+    qte_cloture: Decimal | null
+    cump_cloture_tnd: Decimal | null
+    valeur_cloture_tnd: Decimal | null
+    cloture_at: Date | null
+    cloture_by: string | null
+  }
+
+  export type StockFiscalYearClosureMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    exercice: number | null
+    date_cloture: Date | null
+    depot_id: string | null
+    article_id: string | null
+    qte_cloture: Decimal | null
+    cump_cloture_tnd: Decimal | null
+    valeur_cloture_tnd: Decimal | null
+    cloture_at: Date | null
+    cloture_by: string | null
+  }
+
+  export type StockFiscalYearClosureCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    exercice: number
+    date_cloture: number
+    depot_id: number
+    article_id: number
+    qte_cloture: number
+    cump_cloture_tnd: number
+    valeur_cloture_tnd: number
+    cloture_at: number
+    cloture_by: number
+    _all: number
+  }
+
+
+  export type StockFiscalYearClosureAvgAggregateInputType = {
+    exercice?: true
+    qte_cloture?: true
+    cump_cloture_tnd?: true
+    valeur_cloture_tnd?: true
+  }
+
+  export type StockFiscalYearClosureSumAggregateInputType = {
+    exercice?: true
+    qte_cloture?: true
+    cump_cloture_tnd?: true
+    valeur_cloture_tnd?: true
+  }
+
+  export type StockFiscalYearClosureMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    exercice?: true
+    date_cloture?: true
+    depot_id?: true
+    article_id?: true
+    qte_cloture?: true
+    cump_cloture_tnd?: true
+    valeur_cloture_tnd?: true
+    cloture_at?: true
+    cloture_by?: true
+  }
+
+  export type StockFiscalYearClosureMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    exercice?: true
+    date_cloture?: true
+    depot_id?: true
+    article_id?: true
+    qte_cloture?: true
+    cump_cloture_tnd?: true
+    valeur_cloture_tnd?: true
+    cloture_at?: true
+    cloture_by?: true
+  }
+
+  export type StockFiscalYearClosureCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    exercice?: true
+    date_cloture?: true
+    depot_id?: true
+    article_id?: true
+    qte_cloture?: true
+    cump_cloture_tnd?: true
+    valeur_cloture_tnd?: true
+    cloture_at?: true
+    cloture_by?: true
+    _all?: true
+  }
+
+  export type StockFiscalYearClosureAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockFiscalYearClosure to aggregate.
+     */
+    where?: StockFiscalYearClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockFiscalYearClosures to fetch.
+     */
+    orderBy?: StockFiscalYearClosureOrderByWithRelationInput | StockFiscalYearClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StockFiscalYearClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockFiscalYearClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockFiscalYearClosures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StockFiscalYearClosures
+    **/
+    _count?: true | StockFiscalYearClosureCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: StockFiscalYearClosureAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StockFiscalYearClosureSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StockFiscalYearClosureMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StockFiscalYearClosureMaxAggregateInputType
+  }
+
+  export type GetStockFiscalYearClosureAggregateType<T extends StockFiscalYearClosureAggregateArgs> = {
+        [P in keyof T & keyof AggregateStockFiscalYearClosure]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStockFiscalYearClosure[P]>
+      : GetScalarType<T[P], AggregateStockFiscalYearClosure[P]>
+  }
+
+
+
+
+  export type StockFiscalYearClosureGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockFiscalYearClosureWhereInput
+    orderBy?: StockFiscalYearClosureOrderByWithAggregationInput | StockFiscalYearClosureOrderByWithAggregationInput[]
+    by: StockFiscalYearClosureScalarFieldEnum[] | StockFiscalYearClosureScalarFieldEnum
+    having?: StockFiscalYearClosureScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StockFiscalYearClosureCountAggregateInputType | true
+    _avg?: StockFiscalYearClosureAvgAggregateInputType
+    _sum?: StockFiscalYearClosureSumAggregateInputType
+    _min?: StockFiscalYearClosureMinAggregateInputType
+    _max?: StockFiscalYearClosureMaxAggregateInputType
+  }
+
+  export type StockFiscalYearClosureGroupByOutputType = {
+    id: string
+    tenant_id: string
+    exercice: number
+    date_cloture: Date
+    depot_id: string
+    article_id: string
+    qte_cloture: Decimal
+    cump_cloture_tnd: Decimal
+    valeur_cloture_tnd: Decimal
+    cloture_at: Date
+    cloture_by: string
+    _count: StockFiscalYearClosureCountAggregateOutputType | null
+    _avg: StockFiscalYearClosureAvgAggregateOutputType | null
+    _sum: StockFiscalYearClosureSumAggregateOutputType | null
+    _min: StockFiscalYearClosureMinAggregateOutputType | null
+    _max: StockFiscalYearClosureMaxAggregateOutputType | null
+  }
+
+  type GetStockFiscalYearClosureGroupByPayload<T extends StockFiscalYearClosureGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StockFiscalYearClosureGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StockFiscalYearClosureGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StockFiscalYearClosureGroupByOutputType[P]>
+            : GetScalarType<T[P], StockFiscalYearClosureGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StockFiscalYearClosureSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    exercice?: boolean
+    date_cloture?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    qte_cloture?: boolean
+    cump_cloture_tnd?: boolean
+    valeur_cloture_tnd?: boolean
+    cloture_at?: boolean
+    cloture_by?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockFiscalYearClosure"]>
+
+  export type StockFiscalYearClosureSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    exercice?: boolean
+    date_cloture?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    qte_cloture?: boolean
+    cump_cloture_tnd?: boolean
+    valeur_cloture_tnd?: boolean
+    cloture_at?: boolean
+    cloture_by?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockFiscalYearClosure"]>
+
+  export type StockFiscalYearClosureSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    exercice?: boolean
+    date_cloture?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    qte_cloture?: boolean
+    cump_cloture_tnd?: boolean
+    valeur_cloture_tnd?: boolean
+    cloture_at?: boolean
+    cloture_by?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockFiscalYearClosure"]>
+
+  export type StockFiscalYearClosureSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    exercice?: boolean
+    date_cloture?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    qte_cloture?: boolean
+    cump_cloture_tnd?: boolean
+    valeur_cloture_tnd?: boolean
+    cloture_at?: boolean
+    cloture_by?: boolean
+  }
+
+  export type StockFiscalYearClosureOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "exercice" | "date_cloture" | "depot_id" | "article_id" | "qte_cloture" | "cump_cloture_tnd" | "valeur_cloture_tnd" | "cloture_at" | "cloture_by", ExtArgs["result"]["stockFiscalYearClosure"]>
+  export type StockFiscalYearClosureInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type StockFiscalYearClosureIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type StockFiscalYearClosureIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+
+  export type $StockFiscalYearClosurePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StockFiscalYearClosure"
+    objects: {
+      depot: Prisma.$WarehousePayload<ExtArgs>
+      article: Prisma.$ArticleServicePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      exercice: number
+      date_cloture: Date
+      depot_id: string
+      article_id: string
+      qte_cloture: Prisma.Decimal
+      cump_cloture_tnd: Prisma.Decimal
+      valeur_cloture_tnd: Prisma.Decimal
+      cloture_at: Date
+      cloture_by: string
+    }, ExtArgs["result"]["stockFiscalYearClosure"]>
+    composites: {}
+  }
+
+  type StockFiscalYearClosureGetPayload<S extends boolean | null | undefined | StockFiscalYearClosureDefaultArgs> = $Result.GetResult<Prisma.$StockFiscalYearClosurePayload, S>
+
+  type StockFiscalYearClosureCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StockFiscalYearClosureFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StockFiscalYearClosureCountAggregateInputType | true
+    }
+
+  export interface StockFiscalYearClosureDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StockFiscalYearClosure'], meta: { name: 'StockFiscalYearClosure' } }
+    /**
+     * Find zero or one StockFiscalYearClosure that matches the filter.
+     * @param {StockFiscalYearClosureFindUniqueArgs} args - Arguments to find a StockFiscalYearClosure
+     * @example
+     * // Get one StockFiscalYearClosure
+     * const stockFiscalYearClosure = await prisma.stockFiscalYearClosure.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StockFiscalYearClosureFindUniqueArgs>(args: SelectSubset<T, StockFiscalYearClosureFindUniqueArgs<ExtArgs>>): Prisma__StockFiscalYearClosureClient<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StockFiscalYearClosure that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StockFiscalYearClosureFindUniqueOrThrowArgs} args - Arguments to find a StockFiscalYearClosure
+     * @example
+     * // Get one StockFiscalYearClosure
+     * const stockFiscalYearClosure = await prisma.stockFiscalYearClosure.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StockFiscalYearClosureFindUniqueOrThrowArgs>(args: SelectSubset<T, StockFiscalYearClosureFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StockFiscalYearClosureClient<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockFiscalYearClosure that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockFiscalYearClosureFindFirstArgs} args - Arguments to find a StockFiscalYearClosure
+     * @example
+     * // Get one StockFiscalYearClosure
+     * const stockFiscalYearClosure = await prisma.stockFiscalYearClosure.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StockFiscalYearClosureFindFirstArgs>(args?: SelectSubset<T, StockFiscalYearClosureFindFirstArgs<ExtArgs>>): Prisma__StockFiscalYearClosureClient<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockFiscalYearClosure that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockFiscalYearClosureFindFirstOrThrowArgs} args - Arguments to find a StockFiscalYearClosure
+     * @example
+     * // Get one StockFiscalYearClosure
+     * const stockFiscalYearClosure = await prisma.stockFiscalYearClosure.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StockFiscalYearClosureFindFirstOrThrowArgs>(args?: SelectSubset<T, StockFiscalYearClosureFindFirstOrThrowArgs<ExtArgs>>): Prisma__StockFiscalYearClosureClient<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StockFiscalYearClosures that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockFiscalYearClosureFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StockFiscalYearClosures
+     * const stockFiscalYearClosures = await prisma.stockFiscalYearClosure.findMany()
+     * 
+     * // Get first 10 StockFiscalYearClosures
+     * const stockFiscalYearClosures = await prisma.stockFiscalYearClosure.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const stockFiscalYearClosureWithIdOnly = await prisma.stockFiscalYearClosure.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StockFiscalYearClosureFindManyArgs>(args?: SelectSubset<T, StockFiscalYearClosureFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StockFiscalYearClosure.
+     * @param {StockFiscalYearClosureCreateArgs} args - Arguments to create a StockFiscalYearClosure.
+     * @example
+     * // Create one StockFiscalYearClosure
+     * const StockFiscalYearClosure = await prisma.stockFiscalYearClosure.create({
+     *   data: {
+     *     // ... data to create a StockFiscalYearClosure
+     *   }
+     * })
+     * 
+     */
+    create<T extends StockFiscalYearClosureCreateArgs>(args: SelectSubset<T, StockFiscalYearClosureCreateArgs<ExtArgs>>): Prisma__StockFiscalYearClosureClient<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StockFiscalYearClosures.
+     * @param {StockFiscalYearClosureCreateManyArgs} args - Arguments to create many StockFiscalYearClosures.
+     * @example
+     * // Create many StockFiscalYearClosures
+     * const stockFiscalYearClosure = await prisma.stockFiscalYearClosure.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StockFiscalYearClosureCreateManyArgs>(args?: SelectSubset<T, StockFiscalYearClosureCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StockFiscalYearClosures and returns the data saved in the database.
+     * @param {StockFiscalYearClosureCreateManyAndReturnArgs} args - Arguments to create many StockFiscalYearClosures.
+     * @example
+     * // Create many StockFiscalYearClosures
+     * const stockFiscalYearClosure = await prisma.stockFiscalYearClosure.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StockFiscalYearClosures and only return the `id`
+     * const stockFiscalYearClosureWithIdOnly = await prisma.stockFiscalYearClosure.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StockFiscalYearClosureCreateManyAndReturnArgs>(args?: SelectSubset<T, StockFiscalYearClosureCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StockFiscalYearClosure.
+     * @param {StockFiscalYearClosureDeleteArgs} args - Arguments to delete one StockFiscalYearClosure.
+     * @example
+     * // Delete one StockFiscalYearClosure
+     * const StockFiscalYearClosure = await prisma.stockFiscalYearClosure.delete({
+     *   where: {
+     *     // ... filter to delete one StockFiscalYearClosure
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StockFiscalYearClosureDeleteArgs>(args: SelectSubset<T, StockFiscalYearClosureDeleteArgs<ExtArgs>>): Prisma__StockFiscalYearClosureClient<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StockFiscalYearClosure.
+     * @param {StockFiscalYearClosureUpdateArgs} args - Arguments to update one StockFiscalYearClosure.
+     * @example
+     * // Update one StockFiscalYearClosure
+     * const stockFiscalYearClosure = await prisma.stockFiscalYearClosure.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StockFiscalYearClosureUpdateArgs>(args: SelectSubset<T, StockFiscalYearClosureUpdateArgs<ExtArgs>>): Prisma__StockFiscalYearClosureClient<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StockFiscalYearClosures.
+     * @param {StockFiscalYearClosureDeleteManyArgs} args - Arguments to filter StockFiscalYearClosures to delete.
+     * @example
+     * // Delete a few StockFiscalYearClosures
+     * const { count } = await prisma.stockFiscalYearClosure.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StockFiscalYearClosureDeleteManyArgs>(args?: SelectSubset<T, StockFiscalYearClosureDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockFiscalYearClosures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockFiscalYearClosureUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StockFiscalYearClosures
+     * const stockFiscalYearClosure = await prisma.stockFiscalYearClosure.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StockFiscalYearClosureUpdateManyArgs>(args: SelectSubset<T, StockFiscalYearClosureUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockFiscalYearClosures and returns the data updated in the database.
+     * @param {StockFiscalYearClosureUpdateManyAndReturnArgs} args - Arguments to update many StockFiscalYearClosures.
+     * @example
+     * // Update many StockFiscalYearClosures
+     * const stockFiscalYearClosure = await prisma.stockFiscalYearClosure.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StockFiscalYearClosures and only return the `id`
+     * const stockFiscalYearClosureWithIdOnly = await prisma.stockFiscalYearClosure.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StockFiscalYearClosureUpdateManyAndReturnArgs>(args: SelectSubset<T, StockFiscalYearClosureUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StockFiscalYearClosure.
+     * @param {StockFiscalYearClosureUpsertArgs} args - Arguments to update or create a StockFiscalYearClosure.
+     * @example
+     * // Update or create a StockFiscalYearClosure
+     * const stockFiscalYearClosure = await prisma.stockFiscalYearClosure.upsert({
+     *   create: {
+     *     // ... data to create a StockFiscalYearClosure
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StockFiscalYearClosure we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StockFiscalYearClosureUpsertArgs>(args: SelectSubset<T, StockFiscalYearClosureUpsertArgs<ExtArgs>>): Prisma__StockFiscalYearClosureClient<$Result.GetResult<Prisma.$StockFiscalYearClosurePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StockFiscalYearClosures.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockFiscalYearClosureCountArgs} args - Arguments to filter StockFiscalYearClosures to count.
+     * @example
+     * // Count the number of StockFiscalYearClosures
+     * const count = await prisma.stockFiscalYearClosure.count({
+     *   where: {
+     *     // ... the filter for the StockFiscalYearClosures we want to count
+     *   }
+     * })
+    **/
+    count<T extends StockFiscalYearClosureCountArgs>(
+      args?: Subset<T, StockFiscalYearClosureCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StockFiscalYearClosureCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StockFiscalYearClosure.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockFiscalYearClosureAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StockFiscalYearClosureAggregateArgs>(args: Subset<T, StockFiscalYearClosureAggregateArgs>): Prisma.PrismaPromise<GetStockFiscalYearClosureAggregateType<T>>
+
+    /**
+     * Group by StockFiscalYearClosure.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockFiscalYearClosureGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StockFiscalYearClosureGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StockFiscalYearClosureGroupByArgs['orderBy'] }
+        : { orderBy?: StockFiscalYearClosureGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StockFiscalYearClosureGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStockFiscalYearClosureGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StockFiscalYearClosure model
+   */
+  readonly fields: StockFiscalYearClosureFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StockFiscalYearClosure.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StockFiscalYearClosureClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    depot<T extends WarehouseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WarehouseDefaultArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    article<T extends ArticleServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleServiceDefaultArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StockFiscalYearClosure model
+   */
+  interface StockFiscalYearClosureFieldRefs {
+    readonly id: FieldRef<"StockFiscalYearClosure", 'String'>
+    readonly tenant_id: FieldRef<"StockFiscalYearClosure", 'String'>
+    readonly exercice: FieldRef<"StockFiscalYearClosure", 'Int'>
+    readonly date_cloture: FieldRef<"StockFiscalYearClosure", 'DateTime'>
+    readonly depot_id: FieldRef<"StockFiscalYearClosure", 'String'>
+    readonly article_id: FieldRef<"StockFiscalYearClosure", 'String'>
+    readonly qte_cloture: FieldRef<"StockFiscalYearClosure", 'Decimal'>
+    readonly cump_cloture_tnd: FieldRef<"StockFiscalYearClosure", 'Decimal'>
+    readonly valeur_cloture_tnd: FieldRef<"StockFiscalYearClosure", 'Decimal'>
+    readonly cloture_at: FieldRef<"StockFiscalYearClosure", 'DateTime'>
+    readonly cloture_by: FieldRef<"StockFiscalYearClosure", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StockFiscalYearClosure findUnique
+   */
+  export type StockFiscalYearClosureFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which StockFiscalYearClosure to fetch.
+     */
+    where: StockFiscalYearClosureWhereUniqueInput
+  }
+
+  /**
+   * StockFiscalYearClosure findUniqueOrThrow
+   */
+  export type StockFiscalYearClosureFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which StockFiscalYearClosure to fetch.
+     */
+    where: StockFiscalYearClosureWhereUniqueInput
+  }
+
+  /**
+   * StockFiscalYearClosure findFirst
+   */
+  export type StockFiscalYearClosureFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which StockFiscalYearClosure to fetch.
+     */
+    where?: StockFiscalYearClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockFiscalYearClosures to fetch.
+     */
+    orderBy?: StockFiscalYearClosureOrderByWithRelationInput | StockFiscalYearClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockFiscalYearClosures.
+     */
+    cursor?: StockFiscalYearClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockFiscalYearClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockFiscalYearClosures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockFiscalYearClosures.
+     */
+    distinct?: StockFiscalYearClosureScalarFieldEnum | StockFiscalYearClosureScalarFieldEnum[]
+  }
+
+  /**
+   * StockFiscalYearClosure findFirstOrThrow
+   */
+  export type StockFiscalYearClosureFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which StockFiscalYearClosure to fetch.
+     */
+    where?: StockFiscalYearClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockFiscalYearClosures to fetch.
+     */
+    orderBy?: StockFiscalYearClosureOrderByWithRelationInput | StockFiscalYearClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockFiscalYearClosures.
+     */
+    cursor?: StockFiscalYearClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockFiscalYearClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockFiscalYearClosures.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockFiscalYearClosures.
+     */
+    distinct?: StockFiscalYearClosureScalarFieldEnum | StockFiscalYearClosureScalarFieldEnum[]
+  }
+
+  /**
+   * StockFiscalYearClosure findMany
+   */
+  export type StockFiscalYearClosureFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+    /**
+     * Filter, which StockFiscalYearClosures to fetch.
+     */
+    where?: StockFiscalYearClosureWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockFiscalYearClosures to fetch.
+     */
+    orderBy?: StockFiscalYearClosureOrderByWithRelationInput | StockFiscalYearClosureOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StockFiscalYearClosures.
+     */
+    cursor?: StockFiscalYearClosureWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockFiscalYearClosures from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockFiscalYearClosures.
+     */
+    skip?: number
+    distinct?: StockFiscalYearClosureScalarFieldEnum | StockFiscalYearClosureScalarFieldEnum[]
+  }
+
+  /**
+   * StockFiscalYearClosure create
+   */
+  export type StockFiscalYearClosureCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StockFiscalYearClosure.
+     */
+    data: XOR<StockFiscalYearClosureCreateInput, StockFiscalYearClosureUncheckedCreateInput>
+  }
+
+  /**
+   * StockFiscalYearClosure createMany
+   */
+  export type StockFiscalYearClosureCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StockFiscalYearClosures.
+     */
+    data: StockFiscalYearClosureCreateManyInput | StockFiscalYearClosureCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StockFiscalYearClosure createManyAndReturn
+   */
+  export type StockFiscalYearClosureCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * The data used to create many StockFiscalYearClosures.
+     */
+    data: StockFiscalYearClosureCreateManyInput | StockFiscalYearClosureCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockFiscalYearClosure update
+   */
+  export type StockFiscalYearClosureUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StockFiscalYearClosure.
+     */
+    data: XOR<StockFiscalYearClosureUpdateInput, StockFiscalYearClosureUncheckedUpdateInput>
+    /**
+     * Choose, which StockFiscalYearClosure to update.
+     */
+    where: StockFiscalYearClosureWhereUniqueInput
+  }
+
+  /**
+   * StockFiscalYearClosure updateMany
+   */
+  export type StockFiscalYearClosureUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StockFiscalYearClosures.
+     */
+    data: XOR<StockFiscalYearClosureUpdateManyMutationInput, StockFiscalYearClosureUncheckedUpdateManyInput>
+    /**
+     * Filter which StockFiscalYearClosures to update
+     */
+    where?: StockFiscalYearClosureWhereInput
+    /**
+     * Limit how many StockFiscalYearClosures to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockFiscalYearClosure updateManyAndReturn
+   */
+  export type StockFiscalYearClosureUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * The data used to update StockFiscalYearClosures.
+     */
+    data: XOR<StockFiscalYearClosureUpdateManyMutationInput, StockFiscalYearClosureUncheckedUpdateManyInput>
+    /**
+     * Filter which StockFiscalYearClosures to update
+     */
+    where?: StockFiscalYearClosureWhereInput
+    /**
+     * Limit how many StockFiscalYearClosures to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockFiscalYearClosure upsert
+   */
+  export type StockFiscalYearClosureUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StockFiscalYearClosure to update in case it exists.
+     */
+    where: StockFiscalYearClosureWhereUniqueInput
+    /**
+     * In case the StockFiscalYearClosure found by the `where` argument doesn't exist, create a new StockFiscalYearClosure with this data.
+     */
+    create: XOR<StockFiscalYearClosureCreateInput, StockFiscalYearClosureUncheckedCreateInput>
+    /**
+     * In case the StockFiscalYearClosure was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StockFiscalYearClosureUpdateInput, StockFiscalYearClosureUncheckedUpdateInput>
+  }
+
+  /**
+   * StockFiscalYearClosure delete
+   */
+  export type StockFiscalYearClosureDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+    /**
+     * Filter which StockFiscalYearClosure to delete.
+     */
+    where: StockFiscalYearClosureWhereUniqueInput
+  }
+
+  /**
+   * StockFiscalYearClosure deleteMany
+   */
+  export type StockFiscalYearClosureDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockFiscalYearClosures to delete
+     */
+    where?: StockFiscalYearClosureWhereInput
+    /**
+     * Limit how many StockFiscalYearClosures to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockFiscalYearClosure without action
+   */
+  export type StockFiscalYearClosureDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockFiscalYearClosure
+     */
+    select?: StockFiscalYearClosureSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockFiscalYearClosure
+     */
+    omit?: StockFiscalYearClosureOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockFiscalYearClosureInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -73430,6 +80570,116 @@ export namespace Prisma {
   export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
 
 
+  export const StockTransferScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    numero_transfert: 'numero_transfert',
+    has_legal_number: 'has_legal_number',
+    exercice_comptable: 'exercice_comptable',
+    depot_source_id: 'depot_source_id',
+    depot_destination_id: 'depot_destination_id',
+    date_transfert: 'date_transfert',
+    statut: 'statut',
+    motif: 'motif',
+    notes: 'notes',
+    validated_at: 'validated_at',
+    validated_by: 'validated_by',
+    cancelled_at: 'cancelled_at',
+    cancelled_by: 'cancelled_by',
+    motif_annulation: 'motif_annulation',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type StockTransferScalarFieldEnum = (typeof StockTransferScalarFieldEnum)[keyof typeof StockTransferScalarFieldEnum]
+
+
+  export const StockTransferLineScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    transfert_id: 'transfert_id',
+    ordre: 'ordre',
+    article_id: 'article_id',
+    code_article_snapshot: 'code_article_snapshot',
+    designation_snapshot_fr: 'designation_snapshot_fr',
+    designation_snapshot_ar: 'designation_snapshot_ar',
+    unite_code_snapshot: 'unite_code_snapshot',
+    quantite: 'quantite',
+    cout_unitaire_tnd: 'cout_unitaire_tnd',
+    valeur_totale_tnd: 'valeur_totale_tnd'
+  };
+
+  export type StockTransferLineScalarFieldEnum = (typeof StockTransferLineScalarFieldEnum)[keyof typeof StockTransferLineScalarFieldEnum]
+
+
+  export const StockInventoryScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    numero_inventaire: 'numero_inventaire',
+    has_legal_number: 'has_legal_number',
+    exercice_comptable: 'exercice_comptable',
+    depot_id: 'depot_id',
+    portee: 'portee',
+    date_inventaire: 'date_inventaire',
+    statut: 'statut',
+    notes: 'notes',
+    validated_at: 'validated_at',
+    validated_by: 'validated_by',
+    cancelled_at: 'cancelled_at',
+    cancelled_by: 'cancelled_by',
+    motif_annulation: 'motif_annulation',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type StockInventoryScalarFieldEnum = (typeof StockInventoryScalarFieldEnum)[keyof typeof StockInventoryScalarFieldEnum]
+
+
+  export const StockInventoryLineScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    inventaire_id: 'inventaire_id',
+    ordre: 'ordre',
+    article_id: 'article_id',
+    code_article_snapshot: 'code_article_snapshot',
+    designation_snapshot_fr: 'designation_snapshot_fr',
+    designation_snapshot_ar: 'designation_snapshot_ar',
+    unite_code_snapshot: 'unite_code_snapshot',
+    qte_theorique: 'qte_theorique',
+    qte_comptee: 'qte_comptee',
+    ecart: 'ecart',
+    cump_reference_tnd: 'cump_reference_tnd',
+    cout_unitaire_tnd: 'cout_unitaire_tnd',
+    valeur_ecart_tnd: 'valeur_ecart_tnd',
+    motif_ecart: 'motif_ecart'
+  };
+
+  export type StockInventoryLineScalarFieldEnum = (typeof StockInventoryLineScalarFieldEnum)[keyof typeof StockInventoryLineScalarFieldEnum]
+
+
+  export const StockFiscalYearClosureScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    exercice: 'exercice',
+    date_cloture: 'date_cloture',
+    depot_id: 'depot_id',
+    article_id: 'article_id',
+    qte_cloture: 'qte_cloture',
+    cump_cloture_tnd: 'cump_cloture_tnd',
+    valeur_cloture_tnd: 'valeur_cloture_tnd',
+    cloture_at: 'cloture_at',
+    cloture_by: 'cloture_by'
+  };
+
+  export type StockFiscalYearClosureScalarFieldEnum = (typeof StockFiscalYearClosureScalarFieldEnum)[keyof typeof StockFiscalYearClosureScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -74173,6 +81423,48 @@ export namespace Prisma {
    * Reference to a field of type 'StockSourceDocType[]'
    */
   export type ListEnumStockSourceDocTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockSourceDocType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockTransferStatus'
+   */
+  export type EnumStockTransferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockTransferStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockTransferStatus[]'
+   */
+  export type ListEnumStockTransferStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockTransferStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockInventoryScope'
+   */
+  export type EnumStockInventoryScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockInventoryScope'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockInventoryScope[]'
+   */
+  export type ListEnumStockInventoryScopeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockInventoryScope[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockInventoryStatus'
+   */
+  export type EnumStockInventoryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockInventoryStatus'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockInventoryStatus[]'
+   */
+  export type ListEnumStockInventoryStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockInventoryStatus[]'>
     
 
 
@@ -75131,6 +82423,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineListRelationFilter
     stock_levels?: StockLevelListRelationFilter
     stock_movements?: StockMovementListRelationFilter
+    stock_transfer_lines?: StockTransferLineListRelationFilter
+    stock_inventory_lines?: StockInventoryLineListRelationFilter
+    stock_closures?: StockFiscalYearClosureListRelationFilter
   }
 
   export type ArticleServiceOrderByWithRelationInput = {
@@ -75176,6 +82471,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineOrderByRelationAggregateInput
     stock_levels?: StockLevelOrderByRelationAggregateInput
     stock_movements?: StockMovementOrderByRelationAggregateInput
+    stock_transfer_lines?: StockTransferLineOrderByRelationAggregateInput
+    stock_inventory_lines?: StockInventoryLineOrderByRelationAggregateInput
+    stock_closures?: StockFiscalYearClosureOrderByRelationAggregateInput
   }
 
   export type ArticleServiceWhereUniqueInput = Prisma.AtLeast<{
@@ -75225,6 +82523,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineListRelationFilter
     stock_levels?: StockLevelListRelationFilter
     stock_movements?: StockMovementListRelationFilter
+    stock_transfer_lines?: StockTransferLineListRelationFilter
+    stock_inventory_lines?: StockInventoryLineListRelationFilter
+    stock_closures?: StockFiscalYearClosureListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type ArticleServiceOrderByWithAggregationInput = {
@@ -80503,6 +87804,10 @@ export namespace Prisma {
     version_lock?: IntFilter<"Warehouse"> | number
     stock_levels?: StockLevelListRelationFilter
     stock_movements?: StockMovementListRelationFilter
+    transfers_as_source?: StockTransferListRelationFilter
+    transfers_as_dest?: StockTransferListRelationFilter
+    stock_inventories?: StockInventoryListRelationFilter
+    stock_closures?: StockFiscalYearClosureListRelationFilter
   }
 
   export type WarehouseOrderByWithRelationInput = {
@@ -80522,6 +87827,10 @@ export namespace Prisma {
     version_lock?: SortOrder
     stock_levels?: StockLevelOrderByRelationAggregateInput
     stock_movements?: StockMovementOrderByRelationAggregateInput
+    transfers_as_source?: StockTransferOrderByRelationAggregateInput
+    transfers_as_dest?: StockTransferOrderByRelationAggregateInput
+    stock_inventories?: StockInventoryOrderByRelationAggregateInput
+    stock_closures?: StockFiscalYearClosureOrderByRelationAggregateInput
   }
 
   export type WarehouseWhereUniqueInput = Prisma.AtLeast<{
@@ -80545,6 +87854,10 @@ export namespace Prisma {
     version_lock?: IntFilter<"Warehouse"> | number
     stock_levels?: StockLevelListRelationFilter
     stock_movements?: StockMovementListRelationFilter
+    transfers_as_source?: StockTransferListRelationFilter
+    transfers_as_dest?: StockTransferListRelationFilter
+    stock_inventories?: StockInventoryListRelationFilter
+    stock_closures?: StockFiscalYearClosureListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type WarehouseOrderByWithAggregationInput = {
@@ -80819,6 +88132,588 @@ export namespace Prisma {
     date_mouvement?: DateTimeWithAggregatesFilter<"StockMovement"> | Date | string
     created_at?: DateTimeWithAggregatesFilter<"StockMovement"> | Date | string
     created_by?: UuidWithAggregatesFilter<"StockMovement"> | string
+  }
+
+  export type StockTransferWhereInput = {
+    AND?: StockTransferWhereInput | StockTransferWhereInput[]
+    OR?: StockTransferWhereInput[]
+    NOT?: StockTransferWhereInput | StockTransferWhereInput[]
+    id?: UuidFilter<"StockTransfer"> | string
+    tenant_id?: UuidFilter<"StockTransfer"> | string
+    numero_transfert?: StringFilter<"StockTransfer"> | string
+    has_legal_number?: BoolFilter<"StockTransfer"> | boolean
+    exercice_comptable?: IntFilter<"StockTransfer"> | number
+    depot_source_id?: UuidFilter<"StockTransfer"> | string
+    depot_destination_id?: UuidFilter<"StockTransfer"> | string
+    date_transfert?: DateTimeFilter<"StockTransfer"> | Date | string
+    statut?: EnumStockTransferStatusFilter<"StockTransfer"> | $Enums.StockTransferStatus
+    motif?: StringNullableFilter<"StockTransfer"> | string | null
+    notes?: StringNullableFilter<"StockTransfer"> | string | null
+    validated_at?: DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+    validated_by?: UuidNullableFilter<"StockTransfer"> | string | null
+    cancelled_at?: DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+    cancelled_by?: UuidNullableFilter<"StockTransfer"> | string | null
+    motif_annulation?: StringNullableFilter<"StockTransfer"> | string | null
+    created_at?: DateTimeFilter<"StockTransfer"> | Date | string
+    created_by?: UuidFilter<"StockTransfer"> | string
+    updated_at?: DateTimeFilter<"StockTransfer"> | Date | string
+    updated_by?: UuidFilter<"StockTransfer"> | string
+    version_lock?: IntFilter<"StockTransfer"> | number
+    depot_source?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    depot_destination?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    lignes?: StockTransferLineListRelationFilter
+  }
+
+  export type StockTransferOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_transfert?: SortOrder
+    has_legal_number?: SortOrder
+    exercice_comptable?: SortOrder
+    depot_source_id?: SortOrder
+    depot_destination_id?: SortOrder
+    date_transfert?: SortOrder
+    statut?: SortOrder
+    motif?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    validated_at?: SortOrderInput | SortOrder
+    validated_by?: SortOrderInput | SortOrder
+    cancelled_at?: SortOrderInput | SortOrder
+    cancelled_by?: SortOrderInput | SortOrder
+    motif_annulation?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    depot_source?: WarehouseOrderByWithRelationInput
+    depot_destination?: WarehouseOrderByWithRelationInput
+    lignes?: StockTransferLineOrderByRelationAggregateInput
+  }
+
+  export type StockTransferWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_numero_transfert?: StockTransferTenant_idNumero_transfertCompoundUniqueInput
+    AND?: StockTransferWhereInput | StockTransferWhereInput[]
+    OR?: StockTransferWhereInput[]
+    NOT?: StockTransferWhereInput | StockTransferWhereInput[]
+    tenant_id?: UuidFilter<"StockTransfer"> | string
+    numero_transfert?: StringFilter<"StockTransfer"> | string
+    has_legal_number?: BoolFilter<"StockTransfer"> | boolean
+    exercice_comptable?: IntFilter<"StockTransfer"> | number
+    depot_source_id?: UuidFilter<"StockTransfer"> | string
+    depot_destination_id?: UuidFilter<"StockTransfer"> | string
+    date_transfert?: DateTimeFilter<"StockTransfer"> | Date | string
+    statut?: EnumStockTransferStatusFilter<"StockTransfer"> | $Enums.StockTransferStatus
+    motif?: StringNullableFilter<"StockTransfer"> | string | null
+    notes?: StringNullableFilter<"StockTransfer"> | string | null
+    validated_at?: DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+    validated_by?: UuidNullableFilter<"StockTransfer"> | string | null
+    cancelled_at?: DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+    cancelled_by?: UuidNullableFilter<"StockTransfer"> | string | null
+    motif_annulation?: StringNullableFilter<"StockTransfer"> | string | null
+    created_at?: DateTimeFilter<"StockTransfer"> | Date | string
+    created_by?: UuidFilter<"StockTransfer"> | string
+    updated_at?: DateTimeFilter<"StockTransfer"> | Date | string
+    updated_by?: UuidFilter<"StockTransfer"> | string
+    version_lock?: IntFilter<"StockTransfer"> | number
+    depot_source?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    depot_destination?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    lignes?: StockTransferLineListRelationFilter
+  }, "id" | "tenant_id_numero_transfert">
+
+  export type StockTransferOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_transfert?: SortOrder
+    has_legal_number?: SortOrder
+    exercice_comptable?: SortOrder
+    depot_source_id?: SortOrder
+    depot_destination_id?: SortOrder
+    date_transfert?: SortOrder
+    statut?: SortOrder
+    motif?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    validated_at?: SortOrderInput | SortOrder
+    validated_by?: SortOrderInput | SortOrder
+    cancelled_at?: SortOrderInput | SortOrder
+    cancelled_by?: SortOrderInput | SortOrder
+    motif_annulation?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: StockTransferCountOrderByAggregateInput
+    _avg?: StockTransferAvgOrderByAggregateInput
+    _max?: StockTransferMaxOrderByAggregateInput
+    _min?: StockTransferMinOrderByAggregateInput
+    _sum?: StockTransferSumOrderByAggregateInput
+  }
+
+  export type StockTransferScalarWhereWithAggregatesInput = {
+    AND?: StockTransferScalarWhereWithAggregatesInput | StockTransferScalarWhereWithAggregatesInput[]
+    OR?: StockTransferScalarWhereWithAggregatesInput[]
+    NOT?: StockTransferScalarWhereWithAggregatesInput | StockTransferScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"StockTransfer"> | string
+    tenant_id?: UuidWithAggregatesFilter<"StockTransfer"> | string
+    numero_transfert?: StringWithAggregatesFilter<"StockTransfer"> | string
+    has_legal_number?: BoolWithAggregatesFilter<"StockTransfer"> | boolean
+    exercice_comptable?: IntWithAggregatesFilter<"StockTransfer"> | number
+    depot_source_id?: UuidWithAggregatesFilter<"StockTransfer"> | string
+    depot_destination_id?: UuidWithAggregatesFilter<"StockTransfer"> | string
+    date_transfert?: DateTimeWithAggregatesFilter<"StockTransfer"> | Date | string
+    statut?: EnumStockTransferStatusWithAggregatesFilter<"StockTransfer"> | $Enums.StockTransferStatus
+    motif?: StringNullableWithAggregatesFilter<"StockTransfer"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"StockTransfer"> | string | null
+    validated_at?: DateTimeNullableWithAggregatesFilter<"StockTransfer"> | Date | string | null
+    validated_by?: UuidNullableWithAggregatesFilter<"StockTransfer"> | string | null
+    cancelled_at?: DateTimeNullableWithAggregatesFilter<"StockTransfer"> | Date | string | null
+    cancelled_by?: UuidNullableWithAggregatesFilter<"StockTransfer"> | string | null
+    motif_annulation?: StringNullableWithAggregatesFilter<"StockTransfer"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"StockTransfer"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"StockTransfer"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"StockTransfer"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"StockTransfer"> | string
+    version_lock?: IntWithAggregatesFilter<"StockTransfer"> | number
+  }
+
+  export type StockTransferLineWhereInput = {
+    AND?: StockTransferLineWhereInput | StockTransferLineWhereInput[]
+    OR?: StockTransferLineWhereInput[]
+    NOT?: StockTransferLineWhereInput | StockTransferLineWhereInput[]
+    id?: UuidFilter<"StockTransferLine"> | string
+    tenant_id?: UuidFilter<"StockTransferLine"> | string
+    transfert_id?: UuidFilter<"StockTransferLine"> | string
+    ordre?: IntFilter<"StockTransferLine"> | number
+    article_id?: UuidFilter<"StockTransferLine"> | string
+    code_article_snapshot?: StringFilter<"StockTransferLine"> | string
+    designation_snapshot_fr?: StringFilter<"StockTransferLine"> | string
+    designation_snapshot_ar?: StringNullableFilter<"StockTransferLine"> | string | null
+    unite_code_snapshot?: StringFilter<"StockTransferLine"> | string
+    quantite?: DecimalFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+    transfert?: XOR<StockTransferScalarRelationFilter, StockTransferWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }
+
+  export type StockTransferLineOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    transfert_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrderInput | SortOrder
+    unite_code_snapshot?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+    transfert?: StockTransferOrderByWithRelationInput
+    article?: ArticleServiceOrderByWithRelationInput
+  }
+
+  export type StockTransferLineWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: StockTransferLineWhereInput | StockTransferLineWhereInput[]
+    OR?: StockTransferLineWhereInput[]
+    NOT?: StockTransferLineWhereInput | StockTransferLineWhereInput[]
+    tenant_id?: UuidFilter<"StockTransferLine"> | string
+    transfert_id?: UuidFilter<"StockTransferLine"> | string
+    ordre?: IntFilter<"StockTransferLine"> | number
+    article_id?: UuidFilter<"StockTransferLine"> | string
+    code_article_snapshot?: StringFilter<"StockTransferLine"> | string
+    designation_snapshot_fr?: StringFilter<"StockTransferLine"> | string
+    designation_snapshot_ar?: StringNullableFilter<"StockTransferLine"> | string | null
+    unite_code_snapshot?: StringFilter<"StockTransferLine"> | string
+    quantite?: DecimalFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+    transfert?: XOR<StockTransferScalarRelationFilter, StockTransferWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }, "id">
+
+  export type StockTransferLineOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    transfert_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrderInput | SortOrder
+    unite_code_snapshot?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+    _count?: StockTransferLineCountOrderByAggregateInput
+    _avg?: StockTransferLineAvgOrderByAggregateInput
+    _max?: StockTransferLineMaxOrderByAggregateInput
+    _min?: StockTransferLineMinOrderByAggregateInput
+    _sum?: StockTransferLineSumOrderByAggregateInput
+  }
+
+  export type StockTransferLineScalarWhereWithAggregatesInput = {
+    AND?: StockTransferLineScalarWhereWithAggregatesInput | StockTransferLineScalarWhereWithAggregatesInput[]
+    OR?: StockTransferLineScalarWhereWithAggregatesInput[]
+    NOT?: StockTransferLineScalarWhereWithAggregatesInput | StockTransferLineScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"StockTransferLine"> | string
+    tenant_id?: UuidWithAggregatesFilter<"StockTransferLine"> | string
+    transfert_id?: UuidWithAggregatesFilter<"StockTransferLine"> | string
+    ordre?: IntWithAggregatesFilter<"StockTransferLine"> | number
+    article_id?: UuidWithAggregatesFilter<"StockTransferLine"> | string
+    code_article_snapshot?: StringWithAggregatesFilter<"StockTransferLine"> | string
+    designation_snapshot_fr?: StringWithAggregatesFilter<"StockTransferLine"> | string
+    designation_snapshot_ar?: StringNullableWithAggregatesFilter<"StockTransferLine"> | string | null
+    unite_code_snapshot?: StringWithAggregatesFilter<"StockTransferLine"> | string
+    quantite?: DecimalWithAggregatesFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalWithAggregatesFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalWithAggregatesFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockInventoryWhereInput = {
+    AND?: StockInventoryWhereInput | StockInventoryWhereInput[]
+    OR?: StockInventoryWhereInput[]
+    NOT?: StockInventoryWhereInput | StockInventoryWhereInput[]
+    id?: UuidFilter<"StockInventory"> | string
+    tenant_id?: UuidFilter<"StockInventory"> | string
+    numero_inventaire?: StringFilter<"StockInventory"> | string
+    has_legal_number?: BoolFilter<"StockInventory"> | boolean
+    exercice_comptable?: IntFilter<"StockInventory"> | number
+    depot_id?: UuidFilter<"StockInventory"> | string
+    portee?: EnumStockInventoryScopeFilter<"StockInventory"> | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFilter<"StockInventory"> | Date | string
+    statut?: EnumStockInventoryStatusFilter<"StockInventory"> | $Enums.StockInventoryStatus
+    notes?: StringNullableFilter<"StockInventory"> | string | null
+    validated_at?: DateTimeNullableFilter<"StockInventory"> | Date | string | null
+    validated_by?: UuidNullableFilter<"StockInventory"> | string | null
+    cancelled_at?: DateTimeNullableFilter<"StockInventory"> | Date | string | null
+    cancelled_by?: UuidNullableFilter<"StockInventory"> | string | null
+    motif_annulation?: StringNullableFilter<"StockInventory"> | string | null
+    created_at?: DateTimeFilter<"StockInventory"> | Date | string
+    created_by?: UuidFilter<"StockInventory"> | string
+    updated_at?: DateTimeFilter<"StockInventory"> | Date | string
+    updated_by?: UuidFilter<"StockInventory"> | string
+    version_lock?: IntFilter<"StockInventory"> | number
+    depot?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    lignes?: StockInventoryLineListRelationFilter
+  }
+
+  export type StockInventoryOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_inventaire?: SortOrder
+    has_legal_number?: SortOrder
+    exercice_comptable?: SortOrder
+    depot_id?: SortOrder
+    portee?: SortOrder
+    date_inventaire?: SortOrder
+    statut?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    validated_at?: SortOrderInput | SortOrder
+    validated_by?: SortOrderInput | SortOrder
+    cancelled_at?: SortOrderInput | SortOrder
+    cancelled_by?: SortOrderInput | SortOrder
+    motif_annulation?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    depot?: WarehouseOrderByWithRelationInput
+    lignes?: StockInventoryLineOrderByRelationAggregateInput
+  }
+
+  export type StockInventoryWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_numero_inventaire?: StockInventoryTenant_idNumero_inventaireCompoundUniqueInput
+    AND?: StockInventoryWhereInput | StockInventoryWhereInput[]
+    OR?: StockInventoryWhereInput[]
+    NOT?: StockInventoryWhereInput | StockInventoryWhereInput[]
+    tenant_id?: UuidFilter<"StockInventory"> | string
+    numero_inventaire?: StringFilter<"StockInventory"> | string
+    has_legal_number?: BoolFilter<"StockInventory"> | boolean
+    exercice_comptable?: IntFilter<"StockInventory"> | number
+    depot_id?: UuidFilter<"StockInventory"> | string
+    portee?: EnumStockInventoryScopeFilter<"StockInventory"> | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFilter<"StockInventory"> | Date | string
+    statut?: EnumStockInventoryStatusFilter<"StockInventory"> | $Enums.StockInventoryStatus
+    notes?: StringNullableFilter<"StockInventory"> | string | null
+    validated_at?: DateTimeNullableFilter<"StockInventory"> | Date | string | null
+    validated_by?: UuidNullableFilter<"StockInventory"> | string | null
+    cancelled_at?: DateTimeNullableFilter<"StockInventory"> | Date | string | null
+    cancelled_by?: UuidNullableFilter<"StockInventory"> | string | null
+    motif_annulation?: StringNullableFilter<"StockInventory"> | string | null
+    created_at?: DateTimeFilter<"StockInventory"> | Date | string
+    created_by?: UuidFilter<"StockInventory"> | string
+    updated_at?: DateTimeFilter<"StockInventory"> | Date | string
+    updated_by?: UuidFilter<"StockInventory"> | string
+    version_lock?: IntFilter<"StockInventory"> | number
+    depot?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    lignes?: StockInventoryLineListRelationFilter
+  }, "id" | "tenant_id_numero_inventaire">
+
+  export type StockInventoryOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_inventaire?: SortOrder
+    has_legal_number?: SortOrder
+    exercice_comptable?: SortOrder
+    depot_id?: SortOrder
+    portee?: SortOrder
+    date_inventaire?: SortOrder
+    statut?: SortOrder
+    notes?: SortOrderInput | SortOrder
+    validated_at?: SortOrderInput | SortOrder
+    validated_by?: SortOrderInput | SortOrder
+    cancelled_at?: SortOrderInput | SortOrder
+    cancelled_by?: SortOrderInput | SortOrder
+    motif_annulation?: SortOrderInput | SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: StockInventoryCountOrderByAggregateInput
+    _avg?: StockInventoryAvgOrderByAggregateInput
+    _max?: StockInventoryMaxOrderByAggregateInput
+    _min?: StockInventoryMinOrderByAggregateInput
+    _sum?: StockInventorySumOrderByAggregateInput
+  }
+
+  export type StockInventoryScalarWhereWithAggregatesInput = {
+    AND?: StockInventoryScalarWhereWithAggregatesInput | StockInventoryScalarWhereWithAggregatesInput[]
+    OR?: StockInventoryScalarWhereWithAggregatesInput[]
+    NOT?: StockInventoryScalarWhereWithAggregatesInput | StockInventoryScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"StockInventory"> | string
+    tenant_id?: UuidWithAggregatesFilter<"StockInventory"> | string
+    numero_inventaire?: StringWithAggregatesFilter<"StockInventory"> | string
+    has_legal_number?: BoolWithAggregatesFilter<"StockInventory"> | boolean
+    exercice_comptable?: IntWithAggregatesFilter<"StockInventory"> | number
+    depot_id?: UuidWithAggregatesFilter<"StockInventory"> | string
+    portee?: EnumStockInventoryScopeWithAggregatesFilter<"StockInventory"> | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeWithAggregatesFilter<"StockInventory"> | Date | string
+    statut?: EnumStockInventoryStatusWithAggregatesFilter<"StockInventory"> | $Enums.StockInventoryStatus
+    notes?: StringNullableWithAggregatesFilter<"StockInventory"> | string | null
+    validated_at?: DateTimeNullableWithAggregatesFilter<"StockInventory"> | Date | string | null
+    validated_by?: UuidNullableWithAggregatesFilter<"StockInventory"> | string | null
+    cancelled_at?: DateTimeNullableWithAggregatesFilter<"StockInventory"> | Date | string | null
+    cancelled_by?: UuidNullableWithAggregatesFilter<"StockInventory"> | string | null
+    motif_annulation?: StringNullableWithAggregatesFilter<"StockInventory"> | string | null
+    created_at?: DateTimeWithAggregatesFilter<"StockInventory"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"StockInventory"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"StockInventory"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"StockInventory"> | string
+    version_lock?: IntWithAggregatesFilter<"StockInventory"> | number
+  }
+
+  export type StockInventoryLineWhereInput = {
+    AND?: StockInventoryLineWhereInput | StockInventoryLineWhereInput[]
+    OR?: StockInventoryLineWhereInput[]
+    NOT?: StockInventoryLineWhereInput | StockInventoryLineWhereInput[]
+    id?: UuidFilter<"StockInventoryLine"> | string
+    tenant_id?: UuidFilter<"StockInventoryLine"> | string
+    inventaire_id?: UuidFilter<"StockInventoryLine"> | string
+    ordre?: IntFilter<"StockInventoryLine"> | number
+    article_id?: UuidFilter<"StockInventoryLine"> | string
+    code_article_snapshot?: StringFilter<"StockInventoryLine"> | string
+    designation_snapshot_fr?: StringFilter<"StockInventoryLine"> | string
+    designation_snapshot_ar?: StringNullableFilter<"StockInventoryLine"> | string | null
+    unite_code_snapshot?: StringFilter<"StockInventoryLine"> | string
+    qte_theorique?: DecimalFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string
+    qte_comptee?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    ecart?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: StringNullableFilter<"StockInventoryLine"> | string | null
+    inventaire?: XOR<StockInventoryScalarRelationFilter, StockInventoryWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }
+
+  export type StockInventoryLineOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    inventaire_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrderInput | SortOrder
+    unite_code_snapshot?: SortOrder
+    qte_theorique?: SortOrder
+    qte_comptee?: SortOrderInput | SortOrder
+    ecart?: SortOrderInput | SortOrder
+    cump_reference_tnd?: SortOrder
+    cout_unitaire_tnd?: SortOrderInput | SortOrder
+    valeur_ecart_tnd?: SortOrderInput | SortOrder
+    motif_ecart?: SortOrderInput | SortOrder
+    inventaire?: StockInventoryOrderByWithRelationInput
+    article?: ArticleServiceOrderByWithRelationInput
+  }
+
+  export type StockInventoryLineWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_inventaire_id_article_id?: StockInventoryLineTenant_idInventaire_idArticle_idCompoundUniqueInput
+    AND?: StockInventoryLineWhereInput | StockInventoryLineWhereInput[]
+    OR?: StockInventoryLineWhereInput[]
+    NOT?: StockInventoryLineWhereInput | StockInventoryLineWhereInput[]
+    tenant_id?: UuidFilter<"StockInventoryLine"> | string
+    inventaire_id?: UuidFilter<"StockInventoryLine"> | string
+    ordre?: IntFilter<"StockInventoryLine"> | number
+    article_id?: UuidFilter<"StockInventoryLine"> | string
+    code_article_snapshot?: StringFilter<"StockInventoryLine"> | string
+    designation_snapshot_fr?: StringFilter<"StockInventoryLine"> | string
+    designation_snapshot_ar?: StringNullableFilter<"StockInventoryLine"> | string | null
+    unite_code_snapshot?: StringFilter<"StockInventoryLine"> | string
+    qte_theorique?: DecimalFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string
+    qte_comptee?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    ecart?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: StringNullableFilter<"StockInventoryLine"> | string | null
+    inventaire?: XOR<StockInventoryScalarRelationFilter, StockInventoryWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }, "id" | "tenant_id_inventaire_id_article_id">
+
+  export type StockInventoryLineOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    inventaire_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrderInput | SortOrder
+    unite_code_snapshot?: SortOrder
+    qte_theorique?: SortOrder
+    qte_comptee?: SortOrderInput | SortOrder
+    ecart?: SortOrderInput | SortOrder
+    cump_reference_tnd?: SortOrder
+    cout_unitaire_tnd?: SortOrderInput | SortOrder
+    valeur_ecart_tnd?: SortOrderInput | SortOrder
+    motif_ecart?: SortOrderInput | SortOrder
+    _count?: StockInventoryLineCountOrderByAggregateInput
+    _avg?: StockInventoryLineAvgOrderByAggregateInput
+    _max?: StockInventoryLineMaxOrderByAggregateInput
+    _min?: StockInventoryLineMinOrderByAggregateInput
+    _sum?: StockInventoryLineSumOrderByAggregateInput
+  }
+
+  export type StockInventoryLineScalarWhereWithAggregatesInput = {
+    AND?: StockInventoryLineScalarWhereWithAggregatesInput | StockInventoryLineScalarWhereWithAggregatesInput[]
+    OR?: StockInventoryLineScalarWhereWithAggregatesInput[]
+    NOT?: StockInventoryLineScalarWhereWithAggregatesInput | StockInventoryLineScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"StockInventoryLine"> | string
+    tenant_id?: UuidWithAggregatesFilter<"StockInventoryLine"> | string
+    inventaire_id?: UuidWithAggregatesFilter<"StockInventoryLine"> | string
+    ordre?: IntWithAggregatesFilter<"StockInventoryLine"> | number
+    article_id?: UuidWithAggregatesFilter<"StockInventoryLine"> | string
+    code_article_snapshot?: StringWithAggregatesFilter<"StockInventoryLine"> | string
+    designation_snapshot_fr?: StringWithAggregatesFilter<"StockInventoryLine"> | string
+    designation_snapshot_ar?: StringNullableWithAggregatesFilter<"StockInventoryLine"> | string | null
+    unite_code_snapshot?: StringWithAggregatesFilter<"StockInventoryLine"> | string
+    qte_theorique?: DecimalWithAggregatesFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string
+    qte_comptee?: DecimalNullableWithAggregatesFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    ecart?: DecimalNullableWithAggregatesFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalWithAggregatesFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalNullableWithAggregatesFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: DecimalNullableWithAggregatesFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: StringNullableWithAggregatesFilter<"StockInventoryLine"> | string | null
+  }
+
+  export type StockFiscalYearClosureWhereInput = {
+    AND?: StockFiscalYearClosureWhereInput | StockFiscalYearClosureWhereInput[]
+    OR?: StockFiscalYearClosureWhereInput[]
+    NOT?: StockFiscalYearClosureWhereInput | StockFiscalYearClosureWhereInput[]
+    id?: UuidFilter<"StockFiscalYearClosure"> | string
+    tenant_id?: UuidFilter<"StockFiscalYearClosure"> | string
+    exercice?: IntFilter<"StockFiscalYearClosure"> | number
+    date_cloture?: DateTimeFilter<"StockFiscalYearClosure"> | Date | string
+    depot_id?: UuidFilter<"StockFiscalYearClosure"> | string
+    article_id?: UuidFilter<"StockFiscalYearClosure"> | string
+    qte_cloture?: DecimalFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFilter<"StockFiscalYearClosure"> | Date | string
+    cloture_by?: UuidFilter<"StockFiscalYearClosure"> | string
+    depot?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }
+
+  export type StockFiscalYearClosureOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    exercice?: SortOrder
+    date_cloture?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    qte_cloture?: SortOrder
+    cump_cloture_tnd?: SortOrder
+    valeur_cloture_tnd?: SortOrder
+    cloture_at?: SortOrder
+    cloture_by?: SortOrder
+    depot?: WarehouseOrderByWithRelationInput
+    article?: ArticleServiceOrderByWithRelationInput
+  }
+
+  export type StockFiscalYearClosureWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_exercice_depot_id_article_id?: StockFiscalYearClosureTenant_idExerciceDepot_idArticle_idCompoundUniqueInput
+    AND?: StockFiscalYearClosureWhereInput | StockFiscalYearClosureWhereInput[]
+    OR?: StockFiscalYearClosureWhereInput[]
+    NOT?: StockFiscalYearClosureWhereInput | StockFiscalYearClosureWhereInput[]
+    tenant_id?: UuidFilter<"StockFiscalYearClosure"> | string
+    exercice?: IntFilter<"StockFiscalYearClosure"> | number
+    date_cloture?: DateTimeFilter<"StockFiscalYearClosure"> | Date | string
+    depot_id?: UuidFilter<"StockFiscalYearClosure"> | string
+    article_id?: UuidFilter<"StockFiscalYearClosure"> | string
+    qte_cloture?: DecimalFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFilter<"StockFiscalYearClosure"> | Date | string
+    cloture_by?: UuidFilter<"StockFiscalYearClosure"> | string
+    depot?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }, "id" | "tenant_id_exercice_depot_id_article_id">
+
+  export type StockFiscalYearClosureOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    exercice?: SortOrder
+    date_cloture?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    qte_cloture?: SortOrder
+    cump_cloture_tnd?: SortOrder
+    valeur_cloture_tnd?: SortOrder
+    cloture_at?: SortOrder
+    cloture_by?: SortOrder
+    _count?: StockFiscalYearClosureCountOrderByAggregateInput
+    _avg?: StockFiscalYearClosureAvgOrderByAggregateInput
+    _max?: StockFiscalYearClosureMaxOrderByAggregateInput
+    _min?: StockFiscalYearClosureMinOrderByAggregateInput
+    _sum?: StockFiscalYearClosureSumOrderByAggregateInput
+  }
+
+  export type StockFiscalYearClosureScalarWhereWithAggregatesInput = {
+    AND?: StockFiscalYearClosureScalarWhereWithAggregatesInput | StockFiscalYearClosureScalarWhereWithAggregatesInput[]
+    OR?: StockFiscalYearClosureScalarWhereWithAggregatesInput[]
+    NOT?: StockFiscalYearClosureScalarWhereWithAggregatesInput | StockFiscalYearClosureScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"StockFiscalYearClosure"> | string
+    tenant_id?: UuidWithAggregatesFilter<"StockFiscalYearClosure"> | string
+    exercice?: IntWithAggregatesFilter<"StockFiscalYearClosure"> | number
+    date_cloture?: DateTimeWithAggregatesFilter<"StockFiscalYearClosure"> | Date | string
+    depot_id?: UuidWithAggregatesFilter<"StockFiscalYearClosure"> | string
+    article_id?: UuidWithAggregatesFilter<"StockFiscalYearClosure"> | string
+    qte_cloture?: DecimalWithAggregatesFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalWithAggregatesFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalWithAggregatesFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeWithAggregatesFilter<"StockFiscalYearClosure"> | Date | string
+    cloture_by?: UuidWithAggregatesFilter<"StockFiscalYearClosure"> | string
   }
 
   export type GeneralParameterCreateInput = {
@@ -81887,6 +89782,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateInput = {
@@ -81925,6 +89823,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUpdateInput = {
@@ -81963,6 +89864,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateInput = {
@@ -82001,6 +89905,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceCreateManyInput = {
@@ -88190,6 +96097,10 @@ export namespace Prisma {
     version_lock?: number
     stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
     stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateInput = {
@@ -88209,6 +96120,10 @@ export namespace Prisma {
     version_lock?: number
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferUncheckedCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferUncheckedCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryUncheckedCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUpdateInput = {
@@ -88228,6 +96143,10 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
     stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateInput = {
@@ -88247,6 +96166,10 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUncheckedUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUncheckedUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUncheckedUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseCreateManyInput = {
@@ -88556,6 +96479,670 @@ export namespace Prisma {
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockTransferCreateInput = {
+    id?: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    date_transfert: Date | string
+    statut?: $Enums.StockTransferStatus
+    motif?: string | null
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    depot_source: WarehouseCreateNestedOneWithoutTransfers_as_sourceInput
+    depot_destination: WarehouseCreateNestedOneWithoutTransfers_as_destInput
+    lignes?: StockTransferLineCreateNestedManyWithoutTransfertInput
+  }
+
+  export type StockTransferUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    depot_source_id: string
+    depot_destination_id: string
+    date_transfert: Date | string
+    statut?: $Enums.StockTransferStatus
+    motif?: string | null
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: StockTransferLineUncheckedCreateNestedManyWithoutTransfertInput
+  }
+
+  export type StockTransferUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    depot_source?: WarehouseUpdateOneRequiredWithoutTransfers_as_sourceNestedInput
+    depot_destination?: WarehouseUpdateOneRequiredWithoutTransfers_as_destNestedInput
+    lignes?: StockTransferLineUpdateManyWithoutTransfertNestedInput
+  }
+
+  export type StockTransferUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    depot_source_id?: StringFieldUpdateOperationsInput | string
+    depot_destination_id?: StringFieldUpdateOperationsInput | string
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: StockTransferLineUncheckedUpdateManyWithoutTransfertNestedInput
+  }
+
+  export type StockTransferCreateManyInput = {
+    id?: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    depot_source_id: string
+    depot_destination_id: string
+    date_transfert: Date | string
+    statut?: $Enums.StockTransferStatus
+    motif?: string | null
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type StockTransferUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type StockTransferUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    depot_source_id?: StringFieldUpdateOperationsInput | string
+    depot_destination_id?: StringFieldUpdateOperationsInput | string
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type StockTransferLineCreateInput = {
+    id?: string
+    tenant_id: string
+    ordre?: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: Decimal | DecimalJsLike | number | string
+    transfert: StockTransferCreateNestedOneWithoutLignesInput
+    article: ArticleServiceCreateNestedOneWithoutStock_transfer_linesInput
+  }
+
+  export type StockTransferLineUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    transfert_id: string
+    ordre?: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockTransferLineUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transfert?: StockTransferUpdateOneRequiredWithoutLignesNestedInput
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_transfer_linesNestedInput
+  }
+
+  export type StockTransferLineUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    transfert_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockTransferLineCreateManyInput = {
+    id?: string
+    tenant_id: string
+    transfert_id: string
+    ordre?: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockTransferLineUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockTransferLineUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    transfert_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockInventoryCreateInput = {
+    id?: string
+    tenant_id: string
+    numero_inventaire: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    portee?: $Enums.StockInventoryScope
+    date_inventaire: Date | string
+    statut?: $Enums.StockInventoryStatus
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    depot: WarehouseCreateNestedOneWithoutStock_inventoriesInput
+    lignes?: StockInventoryLineCreateNestedManyWithoutInventaireInput
+  }
+
+  export type StockInventoryUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    numero_inventaire: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    depot_id: string
+    portee?: $Enums.StockInventoryScope
+    date_inventaire: Date | string
+    statut?: $Enums.StockInventoryStatus
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: StockInventoryLineUncheckedCreateNestedManyWithoutInventaireInput
+  }
+
+  export type StockInventoryUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_inventaire?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    portee?: EnumStockInventoryScopeFieldUpdateOperationsInput | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockInventoryStatusFieldUpdateOperationsInput | $Enums.StockInventoryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    depot?: WarehouseUpdateOneRequiredWithoutStock_inventoriesNestedInput
+    lignes?: StockInventoryLineUpdateManyWithoutInventaireNestedInput
+  }
+
+  export type StockInventoryUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_inventaire?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    depot_id?: StringFieldUpdateOperationsInput | string
+    portee?: EnumStockInventoryScopeFieldUpdateOperationsInput | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockInventoryStatusFieldUpdateOperationsInput | $Enums.StockInventoryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: StockInventoryLineUncheckedUpdateManyWithoutInventaireNestedInput
+  }
+
+  export type StockInventoryCreateManyInput = {
+    id?: string
+    tenant_id: string
+    numero_inventaire: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    depot_id: string
+    portee?: $Enums.StockInventoryScope
+    date_inventaire: Date | string
+    statut?: $Enums.StockInventoryStatus
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type StockInventoryUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_inventaire?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    portee?: EnumStockInventoryScopeFieldUpdateOperationsInput | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockInventoryStatusFieldUpdateOperationsInput | $Enums.StockInventoryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type StockInventoryUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_inventaire?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    depot_id?: StringFieldUpdateOperationsInput | string
+    portee?: EnumStockInventoryScopeFieldUpdateOperationsInput | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockInventoryStatusFieldUpdateOperationsInput | $Enums.StockInventoryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type StockInventoryLineCreateInput = {
+    id?: string
+    tenant_id: string
+    ordre?: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    qte_theorique: Decimal | DecimalJsLike | number | string
+    qte_comptee?: Decimal | DecimalJsLike | number | string | null
+    ecart?: Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: string | null
+    inventaire: StockInventoryCreateNestedOneWithoutLignesInput
+    article: ArticleServiceCreateNestedOneWithoutStock_inventory_linesInput
+  }
+
+  export type StockInventoryLineUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    inventaire_id: string
+    ordre?: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    qte_theorique: Decimal | DecimalJsLike | number | string
+    qte_comptee?: Decimal | DecimalJsLike | number | string | null
+    ecart?: Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: string | null
+  }
+
+  export type StockInventoryLineUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_comptee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ecart?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: NullableStringFieldUpdateOperationsInput | string | null
+    inventaire?: StockInventoryUpdateOneRequiredWithoutLignesNestedInput
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_inventory_linesNestedInput
+  }
+
+  export type StockInventoryLineUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    inventaire_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_comptee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ecart?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StockInventoryLineCreateManyInput = {
+    id?: string
+    tenant_id: string
+    inventaire_id: string
+    ordre?: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    qte_theorique: Decimal | DecimalJsLike | number | string
+    qte_comptee?: Decimal | DecimalJsLike | number | string | null
+    ecart?: Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: string | null
+  }
+
+  export type StockInventoryLineUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_comptee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ecart?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StockInventoryLineUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    inventaire_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_comptee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ecart?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StockFiscalYearClosureCreateInput = {
+    id?: string
+    tenant_id: string
+    exercice: number
+    date_cloture: Date | string
+    qte_cloture: Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd: Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd: Decimal | DecimalJsLike | number | string
+    cloture_at?: Date | string
+    cloture_by: string
+    depot: WarehouseCreateNestedOneWithoutStock_closuresInput
+    article: ArticleServiceCreateNestedOneWithoutStock_closuresInput
+  }
+
+  export type StockFiscalYearClosureUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    exercice: number
+    date_cloture: Date | string
+    depot_id: string
+    article_id: string
+    qte_cloture: Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd: Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd: Decimal | DecimalJsLike | number | string
+    cloture_at?: Date | string
+    cloture_by: string
+  }
+
+  export type StockFiscalYearClosureUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    exercice?: IntFieldUpdateOperationsInput | number
+    date_cloture?: DateTimeFieldUpdateOperationsInput | Date | string
+    qte_cloture?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    cloture_by?: StringFieldUpdateOperationsInput | string
+    depot?: WarehouseUpdateOneRequiredWithoutStock_closuresNestedInput
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_closuresNestedInput
+  }
+
+  export type StockFiscalYearClosureUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    exercice?: IntFieldUpdateOperationsInput | number
+    date_cloture?: DateTimeFieldUpdateOperationsInput | Date | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_cloture?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    cloture_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockFiscalYearClosureCreateManyInput = {
+    id?: string
+    tenant_id: string
+    exercice: number
+    date_cloture: Date | string
+    depot_id: string
+    article_id: string
+    qte_cloture: Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd: Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd: Decimal | DecimalJsLike | number | string
+    cloture_at?: Date | string
+    cloture_by: string
+  }
+
+  export type StockFiscalYearClosureUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    exercice?: IntFieldUpdateOperationsInput | number
+    date_cloture?: DateTimeFieldUpdateOperationsInput | Date | string
+    qte_cloture?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    cloture_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockFiscalYearClosureUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    exercice?: IntFieldUpdateOperationsInput | number
+    date_cloture?: DateTimeFieldUpdateOperationsInput | Date | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_cloture?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    cloture_by?: StringFieldUpdateOperationsInput | string
   }
 
   export type UuidFilter<$PrismaModel = never> = {
@@ -89631,6 +98218,24 @@ export namespace Prisma {
     none?: StockMovementWhereInput
   }
 
+  export type StockTransferLineListRelationFilter = {
+    every?: StockTransferLineWhereInput
+    some?: StockTransferLineWhereInput
+    none?: StockTransferLineWhereInput
+  }
+
+  export type StockInventoryLineListRelationFilter = {
+    every?: StockInventoryLineWhereInput
+    some?: StockInventoryLineWhereInput
+    none?: StockInventoryLineWhereInput
+  }
+
+  export type StockFiscalYearClosureListRelationFilter = {
+    every?: StockFiscalYearClosureWhereInput
+    some?: StockFiscalYearClosureWhereInput
+    none?: StockFiscalYearClosureWhereInput
+  }
+
   export type PriceListLineOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
@@ -89640,6 +98245,18 @@ export namespace Prisma {
   }
 
   export type StockMovementOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StockTransferLineOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StockInventoryLineOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StockFiscalYearClosureOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -94079,6 +102696,26 @@ export namespace Prisma {
     not?: NestedEnumWarehouseTypeFilter<$PrismaModel> | $Enums.WarehouseType
   }
 
+  export type StockTransferListRelationFilter = {
+    every?: StockTransferWhereInput
+    some?: StockTransferWhereInput
+    none?: StockTransferWhereInput
+  }
+
+  export type StockInventoryListRelationFilter = {
+    every?: StockInventoryWhereInput
+    some?: StockInventoryWhereInput
+    none?: StockInventoryWhereInput
+  }
+
+  export type StockTransferOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StockInventoryOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
   export type WarehouseTenant_idCodeCompoundUniqueInput = {
     tenant_id: string
     code: string
@@ -94359,6 +102996,443 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedEnumStockSourceDocTypeFilter<$PrismaModel>
     _max?: NestedEnumStockSourceDocTypeFilter<$PrismaModel>
+  }
+
+  export type EnumStockTransferStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockTransferStatus | EnumStockTransferStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.StockTransferStatus[] | ListEnumStockTransferStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockTransferStatus[] | ListEnumStockTransferStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockTransferStatusFilter<$PrismaModel> | $Enums.StockTransferStatus
+  }
+
+  export type StockTransferTenant_idNumero_transfertCompoundUniqueInput = {
+    tenant_id: string
+    numero_transfert: string
+  }
+
+  export type StockTransferCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_transfert?: SortOrder
+    has_legal_number?: SortOrder
+    exercice_comptable?: SortOrder
+    depot_source_id?: SortOrder
+    depot_destination_id?: SortOrder
+    date_transfert?: SortOrder
+    statut?: SortOrder
+    motif?: SortOrder
+    notes?: SortOrder
+    validated_at?: SortOrder
+    validated_by?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type StockTransferAvgOrderByAggregateInput = {
+    exercice_comptable?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type StockTransferMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_transfert?: SortOrder
+    has_legal_number?: SortOrder
+    exercice_comptable?: SortOrder
+    depot_source_id?: SortOrder
+    depot_destination_id?: SortOrder
+    date_transfert?: SortOrder
+    statut?: SortOrder
+    motif?: SortOrder
+    notes?: SortOrder
+    validated_at?: SortOrder
+    validated_by?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type StockTransferMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_transfert?: SortOrder
+    has_legal_number?: SortOrder
+    exercice_comptable?: SortOrder
+    depot_source_id?: SortOrder
+    depot_destination_id?: SortOrder
+    date_transfert?: SortOrder
+    statut?: SortOrder
+    motif?: SortOrder
+    notes?: SortOrder
+    validated_at?: SortOrder
+    validated_by?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type StockTransferSumOrderByAggregateInput = {
+    exercice_comptable?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type EnumStockTransferStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockTransferStatus | EnumStockTransferStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.StockTransferStatus[] | ListEnumStockTransferStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockTransferStatus[] | ListEnumStockTransferStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockTransferStatusWithAggregatesFilter<$PrismaModel> | $Enums.StockTransferStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockTransferStatusFilter<$PrismaModel>
+    _max?: NestedEnumStockTransferStatusFilter<$PrismaModel>
+  }
+
+  export type StockTransferScalarRelationFilter = {
+    is?: StockTransferWhereInput
+    isNot?: StockTransferWhereInput
+  }
+
+  export type StockTransferLineCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    transfert_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrder
+    unite_code_snapshot?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+  }
+
+  export type StockTransferLineAvgOrderByAggregateInput = {
+    ordre?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+  }
+
+  export type StockTransferLineMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    transfert_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrder
+    unite_code_snapshot?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+  }
+
+  export type StockTransferLineMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    transfert_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrder
+    unite_code_snapshot?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+  }
+
+  export type StockTransferLineSumOrderByAggregateInput = {
+    ordre?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+  }
+
+  export type EnumStockInventoryScopeFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockInventoryScope | EnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockInventoryScope[] | ListEnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockInventoryScope[] | ListEnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockInventoryScopeFilter<$PrismaModel> | $Enums.StockInventoryScope
+  }
+
+  export type EnumStockInventoryStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockInventoryStatus | EnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.StockInventoryStatus[] | ListEnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockInventoryStatus[] | ListEnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockInventoryStatusFilter<$PrismaModel> | $Enums.StockInventoryStatus
+  }
+
+  export type StockInventoryTenant_idNumero_inventaireCompoundUniqueInput = {
+    tenant_id: string
+    numero_inventaire: string
+  }
+
+  export type StockInventoryCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_inventaire?: SortOrder
+    has_legal_number?: SortOrder
+    exercice_comptable?: SortOrder
+    depot_id?: SortOrder
+    portee?: SortOrder
+    date_inventaire?: SortOrder
+    statut?: SortOrder
+    notes?: SortOrder
+    validated_at?: SortOrder
+    validated_by?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type StockInventoryAvgOrderByAggregateInput = {
+    exercice_comptable?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type StockInventoryMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_inventaire?: SortOrder
+    has_legal_number?: SortOrder
+    exercice_comptable?: SortOrder
+    depot_id?: SortOrder
+    portee?: SortOrder
+    date_inventaire?: SortOrder
+    statut?: SortOrder
+    notes?: SortOrder
+    validated_at?: SortOrder
+    validated_by?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type StockInventoryMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    numero_inventaire?: SortOrder
+    has_legal_number?: SortOrder
+    exercice_comptable?: SortOrder
+    depot_id?: SortOrder
+    portee?: SortOrder
+    date_inventaire?: SortOrder
+    statut?: SortOrder
+    notes?: SortOrder
+    validated_at?: SortOrder
+    validated_by?: SortOrder
+    cancelled_at?: SortOrder
+    cancelled_by?: SortOrder
+    motif_annulation?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type StockInventorySumOrderByAggregateInput = {
+    exercice_comptable?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type EnumStockInventoryScopeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockInventoryScope | EnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockInventoryScope[] | ListEnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockInventoryScope[] | ListEnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockInventoryScopeWithAggregatesFilter<$PrismaModel> | $Enums.StockInventoryScope
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockInventoryScopeFilter<$PrismaModel>
+    _max?: NestedEnumStockInventoryScopeFilter<$PrismaModel>
+  }
+
+  export type EnumStockInventoryStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockInventoryStatus | EnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.StockInventoryStatus[] | ListEnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockInventoryStatus[] | ListEnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockInventoryStatusWithAggregatesFilter<$PrismaModel> | $Enums.StockInventoryStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockInventoryStatusFilter<$PrismaModel>
+    _max?: NestedEnumStockInventoryStatusFilter<$PrismaModel>
+  }
+
+  export type StockInventoryScalarRelationFilter = {
+    is?: StockInventoryWhereInput
+    isNot?: StockInventoryWhereInput
+  }
+
+  export type StockInventoryLineTenant_idInventaire_idArticle_idCompoundUniqueInput = {
+    tenant_id: string
+    inventaire_id: string
+    article_id: string
+  }
+
+  export type StockInventoryLineCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    inventaire_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrder
+    unite_code_snapshot?: SortOrder
+    qte_theorique?: SortOrder
+    qte_comptee?: SortOrder
+    ecart?: SortOrder
+    cump_reference_tnd?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_ecart_tnd?: SortOrder
+    motif_ecart?: SortOrder
+  }
+
+  export type StockInventoryLineAvgOrderByAggregateInput = {
+    ordre?: SortOrder
+    qte_theorique?: SortOrder
+    qte_comptee?: SortOrder
+    ecart?: SortOrder
+    cump_reference_tnd?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_ecart_tnd?: SortOrder
+  }
+
+  export type StockInventoryLineMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    inventaire_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrder
+    unite_code_snapshot?: SortOrder
+    qte_theorique?: SortOrder
+    qte_comptee?: SortOrder
+    ecart?: SortOrder
+    cump_reference_tnd?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_ecart_tnd?: SortOrder
+    motif_ecart?: SortOrder
+  }
+
+  export type StockInventoryLineMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    inventaire_id?: SortOrder
+    ordre?: SortOrder
+    article_id?: SortOrder
+    code_article_snapshot?: SortOrder
+    designation_snapshot_fr?: SortOrder
+    designation_snapshot_ar?: SortOrder
+    unite_code_snapshot?: SortOrder
+    qte_theorique?: SortOrder
+    qte_comptee?: SortOrder
+    ecart?: SortOrder
+    cump_reference_tnd?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_ecart_tnd?: SortOrder
+    motif_ecart?: SortOrder
+  }
+
+  export type StockInventoryLineSumOrderByAggregateInput = {
+    ordre?: SortOrder
+    qte_theorique?: SortOrder
+    qte_comptee?: SortOrder
+    ecart?: SortOrder
+    cump_reference_tnd?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_ecart_tnd?: SortOrder
+  }
+
+  export type StockFiscalYearClosureTenant_idExerciceDepot_idArticle_idCompoundUniqueInput = {
+    tenant_id: string
+    exercice: number
+    depot_id: string
+    article_id: string
+  }
+
+  export type StockFiscalYearClosureCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    exercice?: SortOrder
+    date_cloture?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    qte_cloture?: SortOrder
+    cump_cloture_tnd?: SortOrder
+    valeur_cloture_tnd?: SortOrder
+    cloture_at?: SortOrder
+    cloture_by?: SortOrder
+  }
+
+  export type StockFiscalYearClosureAvgOrderByAggregateInput = {
+    exercice?: SortOrder
+    qte_cloture?: SortOrder
+    cump_cloture_tnd?: SortOrder
+    valeur_cloture_tnd?: SortOrder
+  }
+
+  export type StockFiscalYearClosureMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    exercice?: SortOrder
+    date_cloture?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    qte_cloture?: SortOrder
+    cump_cloture_tnd?: SortOrder
+    valeur_cloture_tnd?: SortOrder
+    cloture_at?: SortOrder
+    cloture_by?: SortOrder
+  }
+
+  export type StockFiscalYearClosureMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    exercice?: SortOrder
+    date_cloture?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    qte_cloture?: SortOrder
+    cump_cloture_tnd?: SortOrder
+    valeur_cloture_tnd?: SortOrder
+    cloture_at?: SortOrder
+    cloture_by?: SortOrder
+  }
+
+  export type StockFiscalYearClosureSumOrderByAggregateInput = {
+    exercice?: SortOrder
+    qte_cloture?: SortOrder
+    cump_cloture_tnd?: SortOrder
+    valeur_cloture_tnd?: SortOrder
   }
 
   export type StringFieldUpdateOperationsInput = {
@@ -96079,6 +105153,27 @@ export namespace Prisma {
     connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
   }
 
+  export type StockTransferLineCreateNestedManyWithoutArticleInput = {
+    create?: XOR<StockTransferLineCreateWithoutArticleInput, StockTransferLineUncheckedCreateWithoutArticleInput> | StockTransferLineCreateWithoutArticleInput[] | StockTransferLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockTransferLineCreateOrConnectWithoutArticleInput | StockTransferLineCreateOrConnectWithoutArticleInput[]
+    createMany?: StockTransferLineCreateManyArticleInputEnvelope
+    connect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+  }
+
+  export type StockInventoryLineCreateNestedManyWithoutArticleInput = {
+    create?: XOR<StockInventoryLineCreateWithoutArticleInput, StockInventoryLineUncheckedCreateWithoutArticleInput> | StockInventoryLineCreateWithoutArticleInput[] | StockInventoryLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockInventoryLineCreateOrConnectWithoutArticleInput | StockInventoryLineCreateOrConnectWithoutArticleInput[]
+    createMany?: StockInventoryLineCreateManyArticleInputEnvelope
+    connect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+  }
+
+  export type StockFiscalYearClosureCreateNestedManyWithoutArticleInput = {
+    create?: XOR<StockFiscalYearClosureCreateWithoutArticleInput, StockFiscalYearClosureUncheckedCreateWithoutArticleInput> | StockFiscalYearClosureCreateWithoutArticleInput[] | StockFiscalYearClosureUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockFiscalYearClosureCreateOrConnectWithoutArticleInput | StockFiscalYearClosureCreateOrConnectWithoutArticleInput[]
+    createMany?: StockFiscalYearClosureCreateManyArticleInputEnvelope
+    connect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+  }
+
   export type ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput = {
     create?: XOR<ArticleCharacteristicCreateWithoutArticleInput, ArticleCharacteristicUncheckedCreateWithoutArticleInput> | ArticleCharacteristicCreateWithoutArticleInput[] | ArticleCharacteristicUncheckedCreateWithoutArticleInput[]
     connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutArticleInput | ArticleCharacteristicCreateOrConnectWithoutArticleInput[]
@@ -96147,6 +105242,27 @@ export namespace Prisma {
     connectOrCreate?: StockMovementCreateOrConnectWithoutArticleInput | StockMovementCreateOrConnectWithoutArticleInput[]
     createMany?: StockMovementCreateManyArticleInputEnvelope
     connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+  }
+
+  export type StockTransferLineUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<StockTransferLineCreateWithoutArticleInput, StockTransferLineUncheckedCreateWithoutArticleInput> | StockTransferLineCreateWithoutArticleInput[] | StockTransferLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockTransferLineCreateOrConnectWithoutArticleInput | StockTransferLineCreateOrConnectWithoutArticleInput[]
+    createMany?: StockTransferLineCreateManyArticleInputEnvelope
+    connect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+  }
+
+  export type StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<StockInventoryLineCreateWithoutArticleInput, StockInventoryLineUncheckedCreateWithoutArticleInput> | StockInventoryLineCreateWithoutArticleInput[] | StockInventoryLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockInventoryLineCreateOrConnectWithoutArticleInput | StockInventoryLineCreateOrConnectWithoutArticleInput[]
+    createMany?: StockInventoryLineCreateManyArticleInputEnvelope
+    connect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+  }
+
+  export type StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<StockFiscalYearClosureCreateWithoutArticleInput, StockFiscalYearClosureUncheckedCreateWithoutArticleInput> | StockFiscalYearClosureCreateWithoutArticleInput[] | StockFiscalYearClosureUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockFiscalYearClosureCreateOrConnectWithoutArticleInput | StockFiscalYearClosureCreateOrConnectWithoutArticleInput[]
+    createMany?: StockFiscalYearClosureCreateManyArticleInputEnvelope
+    connect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
   }
 
   export type EnumStockManagementModeFieldUpdateOperationsInput = {
@@ -96363,6 +105479,48 @@ export namespace Prisma {
     deleteMany?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
   }
 
+  export type StockTransferLineUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<StockTransferLineCreateWithoutArticleInput, StockTransferLineUncheckedCreateWithoutArticleInput> | StockTransferLineCreateWithoutArticleInput[] | StockTransferLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockTransferLineCreateOrConnectWithoutArticleInput | StockTransferLineCreateOrConnectWithoutArticleInput[]
+    upsert?: StockTransferLineUpsertWithWhereUniqueWithoutArticleInput | StockTransferLineUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: StockTransferLineCreateManyArticleInputEnvelope
+    set?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    disconnect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    delete?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    connect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    update?: StockTransferLineUpdateWithWhereUniqueWithoutArticleInput | StockTransferLineUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: StockTransferLineUpdateManyWithWhereWithoutArticleInput | StockTransferLineUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: StockTransferLineScalarWhereInput | StockTransferLineScalarWhereInput[]
+  }
+
+  export type StockInventoryLineUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<StockInventoryLineCreateWithoutArticleInput, StockInventoryLineUncheckedCreateWithoutArticleInput> | StockInventoryLineCreateWithoutArticleInput[] | StockInventoryLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockInventoryLineCreateOrConnectWithoutArticleInput | StockInventoryLineCreateOrConnectWithoutArticleInput[]
+    upsert?: StockInventoryLineUpsertWithWhereUniqueWithoutArticleInput | StockInventoryLineUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: StockInventoryLineCreateManyArticleInputEnvelope
+    set?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    disconnect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    delete?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    connect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    update?: StockInventoryLineUpdateWithWhereUniqueWithoutArticleInput | StockInventoryLineUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: StockInventoryLineUpdateManyWithWhereWithoutArticleInput | StockInventoryLineUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: StockInventoryLineScalarWhereInput | StockInventoryLineScalarWhereInput[]
+  }
+
+  export type StockFiscalYearClosureUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<StockFiscalYearClosureCreateWithoutArticleInput, StockFiscalYearClosureUncheckedCreateWithoutArticleInput> | StockFiscalYearClosureCreateWithoutArticleInput[] | StockFiscalYearClosureUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockFiscalYearClosureCreateOrConnectWithoutArticleInput | StockFiscalYearClosureCreateOrConnectWithoutArticleInput[]
+    upsert?: StockFiscalYearClosureUpsertWithWhereUniqueWithoutArticleInput | StockFiscalYearClosureUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: StockFiscalYearClosureCreateManyArticleInputEnvelope
+    set?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    disconnect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    delete?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    connect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    update?: StockFiscalYearClosureUpdateWithWhereUniqueWithoutArticleInput | StockFiscalYearClosureUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: StockFiscalYearClosureUpdateManyWithWhereWithoutArticleInput | StockFiscalYearClosureUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: StockFiscalYearClosureScalarWhereInput | StockFiscalYearClosureScalarWhereInput[]
+  }
+
   export type ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput = {
     create?: XOR<ArticleCharacteristicCreateWithoutArticleInput, ArticleCharacteristicUncheckedCreateWithoutArticleInput> | ArticleCharacteristicCreateWithoutArticleInput[] | ArticleCharacteristicUncheckedCreateWithoutArticleInput[]
     connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutArticleInput | ArticleCharacteristicCreateOrConnectWithoutArticleInput[]
@@ -96501,6 +105659,48 @@ export namespace Prisma {
     update?: StockMovementUpdateWithWhereUniqueWithoutArticleInput | StockMovementUpdateWithWhereUniqueWithoutArticleInput[]
     updateMany?: StockMovementUpdateManyWithWhereWithoutArticleInput | StockMovementUpdateManyWithWhereWithoutArticleInput[]
     deleteMany?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
+  }
+
+  export type StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<StockTransferLineCreateWithoutArticleInput, StockTransferLineUncheckedCreateWithoutArticleInput> | StockTransferLineCreateWithoutArticleInput[] | StockTransferLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockTransferLineCreateOrConnectWithoutArticleInput | StockTransferLineCreateOrConnectWithoutArticleInput[]
+    upsert?: StockTransferLineUpsertWithWhereUniqueWithoutArticleInput | StockTransferLineUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: StockTransferLineCreateManyArticleInputEnvelope
+    set?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    disconnect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    delete?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    connect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    update?: StockTransferLineUpdateWithWhereUniqueWithoutArticleInput | StockTransferLineUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: StockTransferLineUpdateManyWithWhereWithoutArticleInput | StockTransferLineUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: StockTransferLineScalarWhereInput | StockTransferLineScalarWhereInput[]
+  }
+
+  export type StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<StockInventoryLineCreateWithoutArticleInput, StockInventoryLineUncheckedCreateWithoutArticleInput> | StockInventoryLineCreateWithoutArticleInput[] | StockInventoryLineUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockInventoryLineCreateOrConnectWithoutArticleInput | StockInventoryLineCreateOrConnectWithoutArticleInput[]
+    upsert?: StockInventoryLineUpsertWithWhereUniqueWithoutArticleInput | StockInventoryLineUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: StockInventoryLineCreateManyArticleInputEnvelope
+    set?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    disconnect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    delete?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    connect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    update?: StockInventoryLineUpdateWithWhereUniqueWithoutArticleInput | StockInventoryLineUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: StockInventoryLineUpdateManyWithWhereWithoutArticleInput | StockInventoryLineUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: StockInventoryLineScalarWhereInput | StockInventoryLineScalarWhereInput[]
+  }
+
+  export type StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<StockFiscalYearClosureCreateWithoutArticleInput, StockFiscalYearClosureUncheckedCreateWithoutArticleInput> | StockFiscalYearClosureCreateWithoutArticleInput[] | StockFiscalYearClosureUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockFiscalYearClosureCreateOrConnectWithoutArticleInput | StockFiscalYearClosureCreateOrConnectWithoutArticleInput[]
+    upsert?: StockFiscalYearClosureUpsertWithWhereUniqueWithoutArticleInput | StockFiscalYearClosureUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: StockFiscalYearClosureCreateManyArticleInputEnvelope
+    set?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    disconnect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    delete?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    connect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    update?: StockFiscalYearClosureUpdateWithWhereUniqueWithoutArticleInput | StockFiscalYearClosureUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: StockFiscalYearClosureUpdateManyWithWhereWithoutArticleInput | StockFiscalYearClosureUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: StockFiscalYearClosureScalarWhereInput | StockFiscalYearClosureScalarWhereInput[]
   }
 
   export type VocabularyCreateNestedOneWithoutCharacteristic_profiles_typeInput = {
@@ -100511,6 +109711,34 @@ export namespace Prisma {
     connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
   }
 
+  export type StockTransferCreateNestedManyWithoutDepot_sourceInput = {
+    create?: XOR<StockTransferCreateWithoutDepot_sourceInput, StockTransferUncheckedCreateWithoutDepot_sourceInput> | StockTransferCreateWithoutDepot_sourceInput[] | StockTransferUncheckedCreateWithoutDepot_sourceInput[]
+    connectOrCreate?: StockTransferCreateOrConnectWithoutDepot_sourceInput | StockTransferCreateOrConnectWithoutDepot_sourceInput[]
+    createMany?: StockTransferCreateManyDepot_sourceInputEnvelope
+    connect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+  }
+
+  export type StockTransferCreateNestedManyWithoutDepot_destinationInput = {
+    create?: XOR<StockTransferCreateWithoutDepot_destinationInput, StockTransferUncheckedCreateWithoutDepot_destinationInput> | StockTransferCreateWithoutDepot_destinationInput[] | StockTransferUncheckedCreateWithoutDepot_destinationInput[]
+    connectOrCreate?: StockTransferCreateOrConnectWithoutDepot_destinationInput | StockTransferCreateOrConnectWithoutDepot_destinationInput[]
+    createMany?: StockTransferCreateManyDepot_destinationInputEnvelope
+    connect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+  }
+
+  export type StockInventoryCreateNestedManyWithoutDepotInput = {
+    create?: XOR<StockInventoryCreateWithoutDepotInput, StockInventoryUncheckedCreateWithoutDepotInput> | StockInventoryCreateWithoutDepotInput[] | StockInventoryUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockInventoryCreateOrConnectWithoutDepotInput | StockInventoryCreateOrConnectWithoutDepotInput[]
+    createMany?: StockInventoryCreateManyDepotInputEnvelope
+    connect?: StockInventoryWhereUniqueInput | StockInventoryWhereUniqueInput[]
+  }
+
+  export type StockFiscalYearClosureCreateNestedManyWithoutDepotInput = {
+    create?: XOR<StockFiscalYearClosureCreateWithoutDepotInput, StockFiscalYearClosureUncheckedCreateWithoutDepotInput> | StockFiscalYearClosureCreateWithoutDepotInput[] | StockFiscalYearClosureUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockFiscalYearClosureCreateOrConnectWithoutDepotInput | StockFiscalYearClosureCreateOrConnectWithoutDepotInput[]
+    createMany?: StockFiscalYearClosureCreateManyDepotInputEnvelope
+    connect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+  }
+
   export type StockLevelUncheckedCreateNestedManyWithoutDepotInput = {
     create?: XOR<StockLevelCreateWithoutDepotInput, StockLevelUncheckedCreateWithoutDepotInput> | StockLevelCreateWithoutDepotInput[] | StockLevelUncheckedCreateWithoutDepotInput[]
     connectOrCreate?: StockLevelCreateOrConnectWithoutDepotInput | StockLevelCreateOrConnectWithoutDepotInput[]
@@ -100523,6 +109751,34 @@ export namespace Prisma {
     connectOrCreate?: StockMovementCreateOrConnectWithoutDepotInput | StockMovementCreateOrConnectWithoutDepotInput[]
     createMany?: StockMovementCreateManyDepotInputEnvelope
     connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+  }
+
+  export type StockTransferUncheckedCreateNestedManyWithoutDepot_sourceInput = {
+    create?: XOR<StockTransferCreateWithoutDepot_sourceInput, StockTransferUncheckedCreateWithoutDepot_sourceInput> | StockTransferCreateWithoutDepot_sourceInput[] | StockTransferUncheckedCreateWithoutDepot_sourceInput[]
+    connectOrCreate?: StockTransferCreateOrConnectWithoutDepot_sourceInput | StockTransferCreateOrConnectWithoutDepot_sourceInput[]
+    createMany?: StockTransferCreateManyDepot_sourceInputEnvelope
+    connect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+  }
+
+  export type StockTransferUncheckedCreateNestedManyWithoutDepot_destinationInput = {
+    create?: XOR<StockTransferCreateWithoutDepot_destinationInput, StockTransferUncheckedCreateWithoutDepot_destinationInput> | StockTransferCreateWithoutDepot_destinationInput[] | StockTransferUncheckedCreateWithoutDepot_destinationInput[]
+    connectOrCreate?: StockTransferCreateOrConnectWithoutDepot_destinationInput | StockTransferCreateOrConnectWithoutDepot_destinationInput[]
+    createMany?: StockTransferCreateManyDepot_destinationInputEnvelope
+    connect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+  }
+
+  export type StockInventoryUncheckedCreateNestedManyWithoutDepotInput = {
+    create?: XOR<StockInventoryCreateWithoutDepotInput, StockInventoryUncheckedCreateWithoutDepotInput> | StockInventoryCreateWithoutDepotInput[] | StockInventoryUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockInventoryCreateOrConnectWithoutDepotInput | StockInventoryCreateOrConnectWithoutDepotInput[]
+    createMany?: StockInventoryCreateManyDepotInputEnvelope
+    connect?: StockInventoryWhereUniqueInput | StockInventoryWhereUniqueInput[]
+  }
+
+  export type StockFiscalYearClosureUncheckedCreateNestedManyWithoutDepotInput = {
+    create?: XOR<StockFiscalYearClosureCreateWithoutDepotInput, StockFiscalYearClosureUncheckedCreateWithoutDepotInput> | StockFiscalYearClosureCreateWithoutDepotInput[] | StockFiscalYearClosureUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockFiscalYearClosureCreateOrConnectWithoutDepotInput | StockFiscalYearClosureCreateOrConnectWithoutDepotInput[]
+    createMany?: StockFiscalYearClosureCreateManyDepotInputEnvelope
+    connect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
   }
 
   export type EnumWarehouseTypeFieldUpdateOperationsInput = {
@@ -100557,6 +109813,62 @@ export namespace Prisma {
     deleteMany?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
   }
 
+  export type StockTransferUpdateManyWithoutDepot_sourceNestedInput = {
+    create?: XOR<StockTransferCreateWithoutDepot_sourceInput, StockTransferUncheckedCreateWithoutDepot_sourceInput> | StockTransferCreateWithoutDepot_sourceInput[] | StockTransferUncheckedCreateWithoutDepot_sourceInput[]
+    connectOrCreate?: StockTransferCreateOrConnectWithoutDepot_sourceInput | StockTransferCreateOrConnectWithoutDepot_sourceInput[]
+    upsert?: StockTransferUpsertWithWhereUniqueWithoutDepot_sourceInput | StockTransferUpsertWithWhereUniqueWithoutDepot_sourceInput[]
+    createMany?: StockTransferCreateManyDepot_sourceInputEnvelope
+    set?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    disconnect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    delete?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    connect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    update?: StockTransferUpdateWithWhereUniqueWithoutDepot_sourceInput | StockTransferUpdateWithWhereUniqueWithoutDepot_sourceInput[]
+    updateMany?: StockTransferUpdateManyWithWhereWithoutDepot_sourceInput | StockTransferUpdateManyWithWhereWithoutDepot_sourceInput[]
+    deleteMany?: StockTransferScalarWhereInput | StockTransferScalarWhereInput[]
+  }
+
+  export type StockTransferUpdateManyWithoutDepot_destinationNestedInput = {
+    create?: XOR<StockTransferCreateWithoutDepot_destinationInput, StockTransferUncheckedCreateWithoutDepot_destinationInput> | StockTransferCreateWithoutDepot_destinationInput[] | StockTransferUncheckedCreateWithoutDepot_destinationInput[]
+    connectOrCreate?: StockTransferCreateOrConnectWithoutDepot_destinationInput | StockTransferCreateOrConnectWithoutDepot_destinationInput[]
+    upsert?: StockTransferUpsertWithWhereUniqueWithoutDepot_destinationInput | StockTransferUpsertWithWhereUniqueWithoutDepot_destinationInput[]
+    createMany?: StockTransferCreateManyDepot_destinationInputEnvelope
+    set?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    disconnect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    delete?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    connect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    update?: StockTransferUpdateWithWhereUniqueWithoutDepot_destinationInput | StockTransferUpdateWithWhereUniqueWithoutDepot_destinationInput[]
+    updateMany?: StockTransferUpdateManyWithWhereWithoutDepot_destinationInput | StockTransferUpdateManyWithWhereWithoutDepot_destinationInput[]
+    deleteMany?: StockTransferScalarWhereInput | StockTransferScalarWhereInput[]
+  }
+
+  export type StockInventoryUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<StockInventoryCreateWithoutDepotInput, StockInventoryUncheckedCreateWithoutDepotInput> | StockInventoryCreateWithoutDepotInput[] | StockInventoryUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockInventoryCreateOrConnectWithoutDepotInput | StockInventoryCreateOrConnectWithoutDepotInput[]
+    upsert?: StockInventoryUpsertWithWhereUniqueWithoutDepotInput | StockInventoryUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: StockInventoryCreateManyDepotInputEnvelope
+    set?: StockInventoryWhereUniqueInput | StockInventoryWhereUniqueInput[]
+    disconnect?: StockInventoryWhereUniqueInput | StockInventoryWhereUniqueInput[]
+    delete?: StockInventoryWhereUniqueInput | StockInventoryWhereUniqueInput[]
+    connect?: StockInventoryWhereUniqueInput | StockInventoryWhereUniqueInput[]
+    update?: StockInventoryUpdateWithWhereUniqueWithoutDepotInput | StockInventoryUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: StockInventoryUpdateManyWithWhereWithoutDepotInput | StockInventoryUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: StockInventoryScalarWhereInput | StockInventoryScalarWhereInput[]
+  }
+
+  export type StockFiscalYearClosureUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<StockFiscalYearClosureCreateWithoutDepotInput, StockFiscalYearClosureUncheckedCreateWithoutDepotInput> | StockFiscalYearClosureCreateWithoutDepotInput[] | StockFiscalYearClosureUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockFiscalYearClosureCreateOrConnectWithoutDepotInput | StockFiscalYearClosureCreateOrConnectWithoutDepotInput[]
+    upsert?: StockFiscalYearClosureUpsertWithWhereUniqueWithoutDepotInput | StockFiscalYearClosureUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: StockFiscalYearClosureCreateManyDepotInputEnvelope
+    set?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    disconnect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    delete?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    connect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    update?: StockFiscalYearClosureUpdateWithWhereUniqueWithoutDepotInput | StockFiscalYearClosureUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: StockFiscalYearClosureUpdateManyWithWhereWithoutDepotInput | StockFiscalYearClosureUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: StockFiscalYearClosureScalarWhereInput | StockFiscalYearClosureScalarWhereInput[]
+  }
+
   export type StockLevelUncheckedUpdateManyWithoutDepotNestedInput = {
     create?: XOR<StockLevelCreateWithoutDepotInput, StockLevelUncheckedCreateWithoutDepotInput> | StockLevelCreateWithoutDepotInput[] | StockLevelUncheckedCreateWithoutDepotInput[]
     connectOrCreate?: StockLevelCreateOrConnectWithoutDepotInput | StockLevelCreateOrConnectWithoutDepotInput[]
@@ -100583,6 +109895,62 @@ export namespace Prisma {
     update?: StockMovementUpdateWithWhereUniqueWithoutDepotInput | StockMovementUpdateWithWhereUniqueWithoutDepotInput[]
     updateMany?: StockMovementUpdateManyWithWhereWithoutDepotInput | StockMovementUpdateManyWithWhereWithoutDepotInput[]
     deleteMany?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
+  }
+
+  export type StockTransferUncheckedUpdateManyWithoutDepot_sourceNestedInput = {
+    create?: XOR<StockTransferCreateWithoutDepot_sourceInput, StockTransferUncheckedCreateWithoutDepot_sourceInput> | StockTransferCreateWithoutDepot_sourceInput[] | StockTransferUncheckedCreateWithoutDepot_sourceInput[]
+    connectOrCreate?: StockTransferCreateOrConnectWithoutDepot_sourceInput | StockTransferCreateOrConnectWithoutDepot_sourceInput[]
+    upsert?: StockTransferUpsertWithWhereUniqueWithoutDepot_sourceInput | StockTransferUpsertWithWhereUniqueWithoutDepot_sourceInput[]
+    createMany?: StockTransferCreateManyDepot_sourceInputEnvelope
+    set?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    disconnect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    delete?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    connect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    update?: StockTransferUpdateWithWhereUniqueWithoutDepot_sourceInput | StockTransferUpdateWithWhereUniqueWithoutDepot_sourceInput[]
+    updateMany?: StockTransferUpdateManyWithWhereWithoutDepot_sourceInput | StockTransferUpdateManyWithWhereWithoutDepot_sourceInput[]
+    deleteMany?: StockTransferScalarWhereInput | StockTransferScalarWhereInput[]
+  }
+
+  export type StockTransferUncheckedUpdateManyWithoutDepot_destinationNestedInput = {
+    create?: XOR<StockTransferCreateWithoutDepot_destinationInput, StockTransferUncheckedCreateWithoutDepot_destinationInput> | StockTransferCreateWithoutDepot_destinationInput[] | StockTransferUncheckedCreateWithoutDepot_destinationInput[]
+    connectOrCreate?: StockTransferCreateOrConnectWithoutDepot_destinationInput | StockTransferCreateOrConnectWithoutDepot_destinationInput[]
+    upsert?: StockTransferUpsertWithWhereUniqueWithoutDepot_destinationInput | StockTransferUpsertWithWhereUniqueWithoutDepot_destinationInput[]
+    createMany?: StockTransferCreateManyDepot_destinationInputEnvelope
+    set?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    disconnect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    delete?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    connect?: StockTransferWhereUniqueInput | StockTransferWhereUniqueInput[]
+    update?: StockTransferUpdateWithWhereUniqueWithoutDepot_destinationInput | StockTransferUpdateWithWhereUniqueWithoutDepot_destinationInput[]
+    updateMany?: StockTransferUpdateManyWithWhereWithoutDepot_destinationInput | StockTransferUpdateManyWithWhereWithoutDepot_destinationInput[]
+    deleteMany?: StockTransferScalarWhereInput | StockTransferScalarWhereInput[]
+  }
+
+  export type StockInventoryUncheckedUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<StockInventoryCreateWithoutDepotInput, StockInventoryUncheckedCreateWithoutDepotInput> | StockInventoryCreateWithoutDepotInput[] | StockInventoryUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockInventoryCreateOrConnectWithoutDepotInput | StockInventoryCreateOrConnectWithoutDepotInput[]
+    upsert?: StockInventoryUpsertWithWhereUniqueWithoutDepotInput | StockInventoryUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: StockInventoryCreateManyDepotInputEnvelope
+    set?: StockInventoryWhereUniqueInput | StockInventoryWhereUniqueInput[]
+    disconnect?: StockInventoryWhereUniqueInput | StockInventoryWhereUniqueInput[]
+    delete?: StockInventoryWhereUniqueInput | StockInventoryWhereUniqueInput[]
+    connect?: StockInventoryWhereUniqueInput | StockInventoryWhereUniqueInput[]
+    update?: StockInventoryUpdateWithWhereUniqueWithoutDepotInput | StockInventoryUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: StockInventoryUpdateManyWithWhereWithoutDepotInput | StockInventoryUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: StockInventoryScalarWhereInput | StockInventoryScalarWhereInput[]
+  }
+
+  export type StockFiscalYearClosureUncheckedUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<StockFiscalYearClosureCreateWithoutDepotInput, StockFiscalYearClosureUncheckedCreateWithoutDepotInput> | StockFiscalYearClosureCreateWithoutDepotInput[] | StockFiscalYearClosureUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockFiscalYearClosureCreateOrConnectWithoutDepotInput | StockFiscalYearClosureCreateOrConnectWithoutDepotInput[]
+    upsert?: StockFiscalYearClosureUpsertWithWhereUniqueWithoutDepotInput | StockFiscalYearClosureUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: StockFiscalYearClosureCreateManyDepotInputEnvelope
+    set?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    disconnect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    delete?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    connect?: StockFiscalYearClosureWhereUniqueInput | StockFiscalYearClosureWhereUniqueInput[]
+    update?: StockFiscalYearClosureUpdateWithWhereUniqueWithoutDepotInput | StockFiscalYearClosureUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: StockFiscalYearClosureUpdateManyWithWhereWithoutDepotInput | StockFiscalYearClosureUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: StockFiscalYearClosureScalarWhereInput | StockFiscalYearClosureScalarWhereInput[]
   }
 
   export type WarehouseCreateNestedOneWithoutStock_levelsInput = {
@@ -100709,6 +110077,228 @@ export namespace Prisma {
     update?: StockMovementUpdateWithWhereUniqueWithoutMouvement_origineInput | StockMovementUpdateWithWhereUniqueWithoutMouvement_origineInput[]
     updateMany?: StockMovementUpdateManyWithWhereWithoutMouvement_origineInput | StockMovementUpdateManyWithWhereWithoutMouvement_origineInput[]
     deleteMany?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
+  }
+
+  export type WarehouseCreateNestedOneWithoutTransfers_as_sourceInput = {
+    create?: XOR<WarehouseCreateWithoutTransfers_as_sourceInput, WarehouseUncheckedCreateWithoutTransfers_as_sourceInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutTransfers_as_sourceInput
+    connect?: WarehouseWhereUniqueInput
+  }
+
+  export type WarehouseCreateNestedOneWithoutTransfers_as_destInput = {
+    create?: XOR<WarehouseCreateWithoutTransfers_as_destInput, WarehouseUncheckedCreateWithoutTransfers_as_destInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutTransfers_as_destInput
+    connect?: WarehouseWhereUniqueInput
+  }
+
+  export type StockTransferLineCreateNestedManyWithoutTransfertInput = {
+    create?: XOR<StockTransferLineCreateWithoutTransfertInput, StockTransferLineUncheckedCreateWithoutTransfertInput> | StockTransferLineCreateWithoutTransfertInput[] | StockTransferLineUncheckedCreateWithoutTransfertInput[]
+    connectOrCreate?: StockTransferLineCreateOrConnectWithoutTransfertInput | StockTransferLineCreateOrConnectWithoutTransfertInput[]
+    createMany?: StockTransferLineCreateManyTransfertInputEnvelope
+    connect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+  }
+
+  export type StockTransferLineUncheckedCreateNestedManyWithoutTransfertInput = {
+    create?: XOR<StockTransferLineCreateWithoutTransfertInput, StockTransferLineUncheckedCreateWithoutTransfertInput> | StockTransferLineCreateWithoutTransfertInput[] | StockTransferLineUncheckedCreateWithoutTransfertInput[]
+    connectOrCreate?: StockTransferLineCreateOrConnectWithoutTransfertInput | StockTransferLineCreateOrConnectWithoutTransfertInput[]
+    createMany?: StockTransferLineCreateManyTransfertInputEnvelope
+    connect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+  }
+
+  export type EnumStockTransferStatusFieldUpdateOperationsInput = {
+    set?: $Enums.StockTransferStatus
+  }
+
+  export type WarehouseUpdateOneRequiredWithoutTransfers_as_sourceNestedInput = {
+    create?: XOR<WarehouseCreateWithoutTransfers_as_sourceInput, WarehouseUncheckedCreateWithoutTransfers_as_sourceInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutTransfers_as_sourceInput
+    upsert?: WarehouseUpsertWithoutTransfers_as_sourceInput
+    connect?: WarehouseWhereUniqueInput
+    update?: XOR<XOR<WarehouseUpdateToOneWithWhereWithoutTransfers_as_sourceInput, WarehouseUpdateWithoutTransfers_as_sourceInput>, WarehouseUncheckedUpdateWithoutTransfers_as_sourceInput>
+  }
+
+  export type WarehouseUpdateOneRequiredWithoutTransfers_as_destNestedInput = {
+    create?: XOR<WarehouseCreateWithoutTransfers_as_destInput, WarehouseUncheckedCreateWithoutTransfers_as_destInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutTransfers_as_destInput
+    upsert?: WarehouseUpsertWithoutTransfers_as_destInput
+    connect?: WarehouseWhereUniqueInput
+    update?: XOR<XOR<WarehouseUpdateToOneWithWhereWithoutTransfers_as_destInput, WarehouseUpdateWithoutTransfers_as_destInput>, WarehouseUncheckedUpdateWithoutTransfers_as_destInput>
+  }
+
+  export type StockTransferLineUpdateManyWithoutTransfertNestedInput = {
+    create?: XOR<StockTransferLineCreateWithoutTransfertInput, StockTransferLineUncheckedCreateWithoutTransfertInput> | StockTransferLineCreateWithoutTransfertInput[] | StockTransferLineUncheckedCreateWithoutTransfertInput[]
+    connectOrCreate?: StockTransferLineCreateOrConnectWithoutTransfertInput | StockTransferLineCreateOrConnectWithoutTransfertInput[]
+    upsert?: StockTransferLineUpsertWithWhereUniqueWithoutTransfertInput | StockTransferLineUpsertWithWhereUniqueWithoutTransfertInput[]
+    createMany?: StockTransferLineCreateManyTransfertInputEnvelope
+    set?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    disconnect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    delete?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    connect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    update?: StockTransferLineUpdateWithWhereUniqueWithoutTransfertInput | StockTransferLineUpdateWithWhereUniqueWithoutTransfertInput[]
+    updateMany?: StockTransferLineUpdateManyWithWhereWithoutTransfertInput | StockTransferLineUpdateManyWithWhereWithoutTransfertInput[]
+    deleteMany?: StockTransferLineScalarWhereInput | StockTransferLineScalarWhereInput[]
+  }
+
+  export type StockTransferLineUncheckedUpdateManyWithoutTransfertNestedInput = {
+    create?: XOR<StockTransferLineCreateWithoutTransfertInput, StockTransferLineUncheckedCreateWithoutTransfertInput> | StockTransferLineCreateWithoutTransfertInput[] | StockTransferLineUncheckedCreateWithoutTransfertInput[]
+    connectOrCreate?: StockTransferLineCreateOrConnectWithoutTransfertInput | StockTransferLineCreateOrConnectWithoutTransfertInput[]
+    upsert?: StockTransferLineUpsertWithWhereUniqueWithoutTransfertInput | StockTransferLineUpsertWithWhereUniqueWithoutTransfertInput[]
+    createMany?: StockTransferLineCreateManyTransfertInputEnvelope
+    set?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    disconnect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    delete?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    connect?: StockTransferLineWhereUniqueInput | StockTransferLineWhereUniqueInput[]
+    update?: StockTransferLineUpdateWithWhereUniqueWithoutTransfertInput | StockTransferLineUpdateWithWhereUniqueWithoutTransfertInput[]
+    updateMany?: StockTransferLineUpdateManyWithWhereWithoutTransfertInput | StockTransferLineUpdateManyWithWhereWithoutTransfertInput[]
+    deleteMany?: StockTransferLineScalarWhereInput | StockTransferLineScalarWhereInput[]
+  }
+
+  export type StockTransferCreateNestedOneWithoutLignesInput = {
+    create?: XOR<StockTransferCreateWithoutLignesInput, StockTransferUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: StockTransferCreateOrConnectWithoutLignesInput
+    connect?: StockTransferWhereUniqueInput
+  }
+
+  export type ArticleServiceCreateNestedOneWithoutStock_transfer_linesInput = {
+    create?: XOR<ArticleServiceCreateWithoutStock_transfer_linesInput, ArticleServiceUncheckedCreateWithoutStock_transfer_linesInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutStock_transfer_linesInput
+    connect?: ArticleServiceWhereUniqueInput
+  }
+
+  export type StockTransferUpdateOneRequiredWithoutLignesNestedInput = {
+    create?: XOR<StockTransferCreateWithoutLignesInput, StockTransferUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: StockTransferCreateOrConnectWithoutLignesInput
+    upsert?: StockTransferUpsertWithoutLignesInput
+    connect?: StockTransferWhereUniqueInput
+    update?: XOR<XOR<StockTransferUpdateToOneWithWhereWithoutLignesInput, StockTransferUpdateWithoutLignesInput>, StockTransferUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type ArticleServiceUpdateOneRequiredWithoutStock_transfer_linesNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutStock_transfer_linesInput, ArticleServiceUncheckedCreateWithoutStock_transfer_linesInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutStock_transfer_linesInput
+    upsert?: ArticleServiceUpsertWithoutStock_transfer_linesInput
+    connect?: ArticleServiceWhereUniqueInput
+    update?: XOR<XOR<ArticleServiceUpdateToOneWithWhereWithoutStock_transfer_linesInput, ArticleServiceUpdateWithoutStock_transfer_linesInput>, ArticleServiceUncheckedUpdateWithoutStock_transfer_linesInput>
+  }
+
+  export type WarehouseCreateNestedOneWithoutStock_inventoriesInput = {
+    create?: XOR<WarehouseCreateWithoutStock_inventoriesInput, WarehouseUncheckedCreateWithoutStock_inventoriesInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutStock_inventoriesInput
+    connect?: WarehouseWhereUniqueInput
+  }
+
+  export type StockInventoryLineCreateNestedManyWithoutInventaireInput = {
+    create?: XOR<StockInventoryLineCreateWithoutInventaireInput, StockInventoryLineUncheckedCreateWithoutInventaireInput> | StockInventoryLineCreateWithoutInventaireInput[] | StockInventoryLineUncheckedCreateWithoutInventaireInput[]
+    connectOrCreate?: StockInventoryLineCreateOrConnectWithoutInventaireInput | StockInventoryLineCreateOrConnectWithoutInventaireInput[]
+    createMany?: StockInventoryLineCreateManyInventaireInputEnvelope
+    connect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+  }
+
+  export type StockInventoryLineUncheckedCreateNestedManyWithoutInventaireInput = {
+    create?: XOR<StockInventoryLineCreateWithoutInventaireInput, StockInventoryLineUncheckedCreateWithoutInventaireInput> | StockInventoryLineCreateWithoutInventaireInput[] | StockInventoryLineUncheckedCreateWithoutInventaireInput[]
+    connectOrCreate?: StockInventoryLineCreateOrConnectWithoutInventaireInput | StockInventoryLineCreateOrConnectWithoutInventaireInput[]
+    createMany?: StockInventoryLineCreateManyInventaireInputEnvelope
+    connect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+  }
+
+  export type EnumStockInventoryScopeFieldUpdateOperationsInput = {
+    set?: $Enums.StockInventoryScope
+  }
+
+  export type EnumStockInventoryStatusFieldUpdateOperationsInput = {
+    set?: $Enums.StockInventoryStatus
+  }
+
+  export type WarehouseUpdateOneRequiredWithoutStock_inventoriesNestedInput = {
+    create?: XOR<WarehouseCreateWithoutStock_inventoriesInput, WarehouseUncheckedCreateWithoutStock_inventoriesInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutStock_inventoriesInput
+    upsert?: WarehouseUpsertWithoutStock_inventoriesInput
+    connect?: WarehouseWhereUniqueInput
+    update?: XOR<XOR<WarehouseUpdateToOneWithWhereWithoutStock_inventoriesInput, WarehouseUpdateWithoutStock_inventoriesInput>, WarehouseUncheckedUpdateWithoutStock_inventoriesInput>
+  }
+
+  export type StockInventoryLineUpdateManyWithoutInventaireNestedInput = {
+    create?: XOR<StockInventoryLineCreateWithoutInventaireInput, StockInventoryLineUncheckedCreateWithoutInventaireInput> | StockInventoryLineCreateWithoutInventaireInput[] | StockInventoryLineUncheckedCreateWithoutInventaireInput[]
+    connectOrCreate?: StockInventoryLineCreateOrConnectWithoutInventaireInput | StockInventoryLineCreateOrConnectWithoutInventaireInput[]
+    upsert?: StockInventoryLineUpsertWithWhereUniqueWithoutInventaireInput | StockInventoryLineUpsertWithWhereUniqueWithoutInventaireInput[]
+    createMany?: StockInventoryLineCreateManyInventaireInputEnvelope
+    set?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    disconnect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    delete?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    connect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    update?: StockInventoryLineUpdateWithWhereUniqueWithoutInventaireInput | StockInventoryLineUpdateWithWhereUniqueWithoutInventaireInput[]
+    updateMany?: StockInventoryLineUpdateManyWithWhereWithoutInventaireInput | StockInventoryLineUpdateManyWithWhereWithoutInventaireInput[]
+    deleteMany?: StockInventoryLineScalarWhereInput | StockInventoryLineScalarWhereInput[]
+  }
+
+  export type StockInventoryLineUncheckedUpdateManyWithoutInventaireNestedInput = {
+    create?: XOR<StockInventoryLineCreateWithoutInventaireInput, StockInventoryLineUncheckedCreateWithoutInventaireInput> | StockInventoryLineCreateWithoutInventaireInput[] | StockInventoryLineUncheckedCreateWithoutInventaireInput[]
+    connectOrCreate?: StockInventoryLineCreateOrConnectWithoutInventaireInput | StockInventoryLineCreateOrConnectWithoutInventaireInput[]
+    upsert?: StockInventoryLineUpsertWithWhereUniqueWithoutInventaireInput | StockInventoryLineUpsertWithWhereUniqueWithoutInventaireInput[]
+    createMany?: StockInventoryLineCreateManyInventaireInputEnvelope
+    set?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    disconnect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    delete?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    connect?: StockInventoryLineWhereUniqueInput | StockInventoryLineWhereUniqueInput[]
+    update?: StockInventoryLineUpdateWithWhereUniqueWithoutInventaireInput | StockInventoryLineUpdateWithWhereUniqueWithoutInventaireInput[]
+    updateMany?: StockInventoryLineUpdateManyWithWhereWithoutInventaireInput | StockInventoryLineUpdateManyWithWhereWithoutInventaireInput[]
+    deleteMany?: StockInventoryLineScalarWhereInput | StockInventoryLineScalarWhereInput[]
+  }
+
+  export type StockInventoryCreateNestedOneWithoutLignesInput = {
+    create?: XOR<StockInventoryCreateWithoutLignesInput, StockInventoryUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: StockInventoryCreateOrConnectWithoutLignesInput
+    connect?: StockInventoryWhereUniqueInput
+  }
+
+  export type ArticleServiceCreateNestedOneWithoutStock_inventory_linesInput = {
+    create?: XOR<ArticleServiceCreateWithoutStock_inventory_linesInput, ArticleServiceUncheckedCreateWithoutStock_inventory_linesInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutStock_inventory_linesInput
+    connect?: ArticleServiceWhereUniqueInput
+  }
+
+  export type StockInventoryUpdateOneRequiredWithoutLignesNestedInput = {
+    create?: XOR<StockInventoryCreateWithoutLignesInput, StockInventoryUncheckedCreateWithoutLignesInput>
+    connectOrCreate?: StockInventoryCreateOrConnectWithoutLignesInput
+    upsert?: StockInventoryUpsertWithoutLignesInput
+    connect?: StockInventoryWhereUniqueInput
+    update?: XOR<XOR<StockInventoryUpdateToOneWithWhereWithoutLignesInput, StockInventoryUpdateWithoutLignesInput>, StockInventoryUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type ArticleServiceUpdateOneRequiredWithoutStock_inventory_linesNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutStock_inventory_linesInput, ArticleServiceUncheckedCreateWithoutStock_inventory_linesInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutStock_inventory_linesInput
+    upsert?: ArticleServiceUpsertWithoutStock_inventory_linesInput
+    connect?: ArticleServiceWhereUniqueInput
+    update?: XOR<XOR<ArticleServiceUpdateToOneWithWhereWithoutStock_inventory_linesInput, ArticleServiceUpdateWithoutStock_inventory_linesInput>, ArticleServiceUncheckedUpdateWithoutStock_inventory_linesInput>
+  }
+
+  export type WarehouseCreateNestedOneWithoutStock_closuresInput = {
+    create?: XOR<WarehouseCreateWithoutStock_closuresInput, WarehouseUncheckedCreateWithoutStock_closuresInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutStock_closuresInput
+    connect?: WarehouseWhereUniqueInput
+  }
+
+  export type ArticleServiceCreateNestedOneWithoutStock_closuresInput = {
+    create?: XOR<ArticleServiceCreateWithoutStock_closuresInput, ArticleServiceUncheckedCreateWithoutStock_closuresInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutStock_closuresInput
+    connect?: ArticleServiceWhereUniqueInput
+  }
+
+  export type WarehouseUpdateOneRequiredWithoutStock_closuresNestedInput = {
+    create?: XOR<WarehouseCreateWithoutStock_closuresInput, WarehouseUncheckedCreateWithoutStock_closuresInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutStock_closuresInput
+    upsert?: WarehouseUpsertWithoutStock_closuresInput
+    connect?: WarehouseWhereUniqueInput
+    update?: XOR<XOR<WarehouseUpdateToOneWithWhereWithoutStock_closuresInput, WarehouseUpdateWithoutStock_closuresInput>, WarehouseUncheckedUpdateWithoutStock_closuresInput>
+  }
+
+  export type ArticleServiceUpdateOneRequiredWithoutStock_closuresNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutStock_closuresInput, ArticleServiceUncheckedCreateWithoutStock_closuresInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutStock_closuresInput
+    upsert?: ArticleServiceUpsertWithoutStock_closuresInput
+    connect?: ArticleServiceWhereUniqueInput
+    update?: XOR<XOR<ArticleServiceUpdateToOneWithWhereWithoutStock_closuresInput, ArticleServiceUpdateWithoutStock_closuresInput>, ArticleServiceUncheckedUpdateWithoutStock_closuresInput>
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -101827,6 +111417,57 @@ export namespace Prisma {
     _max?: NestedEnumStockSourceDocTypeFilter<$PrismaModel>
   }
 
+  export type NestedEnumStockTransferStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockTransferStatus | EnumStockTransferStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.StockTransferStatus[] | ListEnumStockTransferStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockTransferStatus[] | ListEnumStockTransferStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockTransferStatusFilter<$PrismaModel> | $Enums.StockTransferStatus
+  }
+
+  export type NestedEnumStockTransferStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockTransferStatus | EnumStockTransferStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.StockTransferStatus[] | ListEnumStockTransferStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockTransferStatus[] | ListEnumStockTransferStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockTransferStatusWithAggregatesFilter<$PrismaModel> | $Enums.StockTransferStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockTransferStatusFilter<$PrismaModel>
+    _max?: NestedEnumStockTransferStatusFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStockInventoryScopeFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockInventoryScope | EnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockInventoryScope[] | ListEnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockInventoryScope[] | ListEnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockInventoryScopeFilter<$PrismaModel> | $Enums.StockInventoryScope
+  }
+
+  export type NestedEnumStockInventoryStatusFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockInventoryStatus | EnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.StockInventoryStatus[] | ListEnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockInventoryStatus[] | ListEnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockInventoryStatusFilter<$PrismaModel> | $Enums.StockInventoryStatus
+  }
+
+  export type NestedEnumStockInventoryScopeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockInventoryScope | EnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockInventoryScope[] | ListEnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockInventoryScope[] | ListEnumStockInventoryScopeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockInventoryScopeWithAggregatesFilter<$PrismaModel> | $Enums.StockInventoryScope
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockInventoryScopeFilter<$PrismaModel>
+    _max?: NestedEnumStockInventoryScopeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStockInventoryStatusWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockInventoryStatus | EnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    in?: $Enums.StockInventoryStatus[] | ListEnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockInventoryStatus[] | ListEnumStockInventoryStatusFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockInventoryStatusWithAggregatesFilter<$PrismaModel> | $Enums.StockInventoryStatus
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockInventoryStatusFilter<$PrismaModel>
+    _max?: NestedEnumStockInventoryStatusFilter<$PrismaModel>
+  }
+
   export type VocabularyCreateWithoutVocabulary_typeInput = {
     id?: string
     tenant_id: string
@@ -102228,6 +111869,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutType_articleInput = {
@@ -102265,6 +111909,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutType_articleInput = {
@@ -102312,6 +111959,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutMarqueInput = {
@@ -102349,6 +111999,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutMarqueInput = {
@@ -102396,6 +112049,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutModeleInput = {
@@ -102433,6 +112089,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutModeleInput = {
@@ -102480,6 +112139,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutUniteInput = {
@@ -102517,6 +112179,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutUniteInput = {
@@ -102564,6 +112229,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutType_entite_indexationInput = {
@@ -102601,6 +112269,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutType_entite_indexationInput = {
@@ -105551,6 +115222,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutFamilleInput = {
@@ -105588,6 +115262,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutFamilleInput = {
@@ -105951,6 +115628,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutSous_familleInput = {
@@ -105988,6 +115668,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutSous_familleInput = {
@@ -107135,6 +116818,126 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type StockTransferLineCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    ordre?: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: Decimal | DecimalJsLike | number | string
+    transfert: StockTransferCreateNestedOneWithoutLignesInput
+  }
+
+  export type StockTransferLineUncheckedCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    transfert_id: string
+    ordre?: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockTransferLineCreateOrConnectWithoutArticleInput = {
+    where: StockTransferLineWhereUniqueInput
+    create: XOR<StockTransferLineCreateWithoutArticleInput, StockTransferLineUncheckedCreateWithoutArticleInput>
+  }
+
+  export type StockTransferLineCreateManyArticleInputEnvelope = {
+    data: StockTransferLineCreateManyArticleInput | StockTransferLineCreateManyArticleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StockInventoryLineCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    ordre?: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    qte_theorique: Decimal | DecimalJsLike | number | string
+    qte_comptee?: Decimal | DecimalJsLike | number | string | null
+    ecart?: Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: string | null
+    inventaire: StockInventoryCreateNestedOneWithoutLignesInput
+  }
+
+  export type StockInventoryLineUncheckedCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    inventaire_id: string
+    ordre?: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    qte_theorique: Decimal | DecimalJsLike | number | string
+    qte_comptee?: Decimal | DecimalJsLike | number | string | null
+    ecart?: Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: string | null
+  }
+
+  export type StockInventoryLineCreateOrConnectWithoutArticleInput = {
+    where: StockInventoryLineWhereUniqueInput
+    create: XOR<StockInventoryLineCreateWithoutArticleInput, StockInventoryLineUncheckedCreateWithoutArticleInput>
+  }
+
+  export type StockInventoryLineCreateManyArticleInputEnvelope = {
+    data: StockInventoryLineCreateManyArticleInput | StockInventoryLineCreateManyArticleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StockFiscalYearClosureCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    exercice: number
+    date_cloture: Date | string
+    qte_cloture: Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd: Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd: Decimal | DecimalJsLike | number | string
+    cloture_at?: Date | string
+    cloture_by: string
+    depot: WarehouseCreateNestedOneWithoutStock_closuresInput
+  }
+
+  export type StockFiscalYearClosureUncheckedCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    exercice: number
+    date_cloture: Date | string
+    depot_id: string
+    qte_cloture: Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd: Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd: Decimal | DecimalJsLike | number | string
+    cloture_at?: Date | string
+    cloture_by: string
+  }
+
+  export type StockFiscalYearClosureCreateOrConnectWithoutArticleInput = {
+    where: StockFiscalYearClosureWhereUniqueInput
+    create: XOR<StockFiscalYearClosureCreateWithoutArticleInput, StockFiscalYearClosureUncheckedCreateWithoutArticleInput>
+  }
+
+  export type StockFiscalYearClosureCreateManyArticleInputEnvelope = {
+    data: StockFiscalYearClosureCreateManyArticleInput | StockFiscalYearClosureCreateManyArticleInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ArticleFamilyUpsertWithoutArticlesInput = {
     update: XOR<ArticleFamilyUpdateWithoutArticlesInput, ArticleFamilyUncheckedUpdateWithoutArticlesInput>
     create: XOR<ArticleFamilyCreateWithoutArticlesInput, ArticleFamilyUncheckedCreateWithoutArticlesInput>
@@ -107805,6 +117608,111 @@ export namespace Prisma {
     date_mouvement?: DateTimeFilter<"StockMovement"> | Date | string
     created_at?: DateTimeFilter<"StockMovement"> | Date | string
     created_by?: UuidFilter<"StockMovement"> | string
+  }
+
+  export type StockTransferLineUpsertWithWhereUniqueWithoutArticleInput = {
+    where: StockTransferLineWhereUniqueInput
+    update: XOR<StockTransferLineUpdateWithoutArticleInput, StockTransferLineUncheckedUpdateWithoutArticleInput>
+    create: XOR<StockTransferLineCreateWithoutArticleInput, StockTransferLineUncheckedCreateWithoutArticleInput>
+  }
+
+  export type StockTransferLineUpdateWithWhereUniqueWithoutArticleInput = {
+    where: StockTransferLineWhereUniqueInput
+    data: XOR<StockTransferLineUpdateWithoutArticleInput, StockTransferLineUncheckedUpdateWithoutArticleInput>
+  }
+
+  export type StockTransferLineUpdateManyWithWhereWithoutArticleInput = {
+    where: StockTransferLineScalarWhereInput
+    data: XOR<StockTransferLineUpdateManyMutationInput, StockTransferLineUncheckedUpdateManyWithoutArticleInput>
+  }
+
+  export type StockTransferLineScalarWhereInput = {
+    AND?: StockTransferLineScalarWhereInput | StockTransferLineScalarWhereInput[]
+    OR?: StockTransferLineScalarWhereInput[]
+    NOT?: StockTransferLineScalarWhereInput | StockTransferLineScalarWhereInput[]
+    id?: UuidFilter<"StockTransferLine"> | string
+    tenant_id?: UuidFilter<"StockTransferLine"> | string
+    transfert_id?: UuidFilter<"StockTransferLine"> | string
+    ordre?: IntFilter<"StockTransferLine"> | number
+    article_id?: UuidFilter<"StockTransferLine"> | string
+    code_article_snapshot?: StringFilter<"StockTransferLine"> | string
+    designation_snapshot_fr?: StringFilter<"StockTransferLine"> | string
+    designation_snapshot_ar?: StringNullableFilter<"StockTransferLine"> | string | null
+    unite_code_snapshot?: StringFilter<"StockTransferLine"> | string
+    quantite?: DecimalFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFilter<"StockTransferLine"> | Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockInventoryLineUpsertWithWhereUniqueWithoutArticleInput = {
+    where: StockInventoryLineWhereUniqueInput
+    update: XOR<StockInventoryLineUpdateWithoutArticleInput, StockInventoryLineUncheckedUpdateWithoutArticleInput>
+    create: XOR<StockInventoryLineCreateWithoutArticleInput, StockInventoryLineUncheckedCreateWithoutArticleInput>
+  }
+
+  export type StockInventoryLineUpdateWithWhereUniqueWithoutArticleInput = {
+    where: StockInventoryLineWhereUniqueInput
+    data: XOR<StockInventoryLineUpdateWithoutArticleInput, StockInventoryLineUncheckedUpdateWithoutArticleInput>
+  }
+
+  export type StockInventoryLineUpdateManyWithWhereWithoutArticleInput = {
+    where: StockInventoryLineScalarWhereInput
+    data: XOR<StockInventoryLineUpdateManyMutationInput, StockInventoryLineUncheckedUpdateManyWithoutArticleInput>
+  }
+
+  export type StockInventoryLineScalarWhereInput = {
+    AND?: StockInventoryLineScalarWhereInput | StockInventoryLineScalarWhereInput[]
+    OR?: StockInventoryLineScalarWhereInput[]
+    NOT?: StockInventoryLineScalarWhereInput | StockInventoryLineScalarWhereInput[]
+    id?: UuidFilter<"StockInventoryLine"> | string
+    tenant_id?: UuidFilter<"StockInventoryLine"> | string
+    inventaire_id?: UuidFilter<"StockInventoryLine"> | string
+    ordre?: IntFilter<"StockInventoryLine"> | number
+    article_id?: UuidFilter<"StockInventoryLine"> | string
+    code_article_snapshot?: StringFilter<"StockInventoryLine"> | string
+    designation_snapshot_fr?: StringFilter<"StockInventoryLine"> | string
+    designation_snapshot_ar?: StringNullableFilter<"StockInventoryLine"> | string | null
+    unite_code_snapshot?: StringFilter<"StockInventoryLine"> | string
+    qte_theorique?: DecimalFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string
+    qte_comptee?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    ecart?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: DecimalNullableFilter<"StockInventoryLine"> | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: StringNullableFilter<"StockInventoryLine"> | string | null
+  }
+
+  export type StockFiscalYearClosureUpsertWithWhereUniqueWithoutArticleInput = {
+    where: StockFiscalYearClosureWhereUniqueInput
+    update: XOR<StockFiscalYearClosureUpdateWithoutArticleInput, StockFiscalYearClosureUncheckedUpdateWithoutArticleInput>
+    create: XOR<StockFiscalYearClosureCreateWithoutArticleInput, StockFiscalYearClosureUncheckedCreateWithoutArticleInput>
+  }
+
+  export type StockFiscalYearClosureUpdateWithWhereUniqueWithoutArticleInput = {
+    where: StockFiscalYearClosureWhereUniqueInput
+    data: XOR<StockFiscalYearClosureUpdateWithoutArticleInput, StockFiscalYearClosureUncheckedUpdateWithoutArticleInput>
+  }
+
+  export type StockFiscalYearClosureUpdateManyWithWhereWithoutArticleInput = {
+    where: StockFiscalYearClosureScalarWhereInput
+    data: XOR<StockFiscalYearClosureUpdateManyMutationInput, StockFiscalYearClosureUncheckedUpdateManyWithoutArticleInput>
+  }
+
+  export type StockFiscalYearClosureScalarWhereInput = {
+    AND?: StockFiscalYearClosureScalarWhereInput | StockFiscalYearClosureScalarWhereInput[]
+    OR?: StockFiscalYearClosureScalarWhereInput[]
+    NOT?: StockFiscalYearClosureScalarWhereInput | StockFiscalYearClosureScalarWhereInput[]
+    id?: UuidFilter<"StockFiscalYearClosure"> | string
+    tenant_id?: UuidFilter<"StockFiscalYearClosure"> | string
+    exercice?: IntFilter<"StockFiscalYearClosure"> | number
+    date_cloture?: DateTimeFilter<"StockFiscalYearClosure"> | Date | string
+    depot_id?: UuidFilter<"StockFiscalYearClosure"> | string
+    article_id?: UuidFilter<"StockFiscalYearClosure"> | string
+    qte_cloture?: DecimalFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFilter<"StockFiscalYearClosure"> | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFilter<"StockFiscalYearClosure"> | Date | string
+    cloture_by?: UuidFilter<"StockFiscalYearClosure"> | string
   }
 
   export type VocabularyCreateWithoutCharacteristic_profiles_typeInput = {
@@ -108592,6 +118500,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutCaracteristiquesInput = {
@@ -108629,6 +118540,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutCaracteristiquesInput = {
@@ -108812,6 +118726,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutCaracteristiquesInput = {
@@ -108849,6 +118766,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VocabularyUpsertWithoutArticle_characteristics_typeInput = {
@@ -109028,6 +118948,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutPricingsInput = {
@@ -109065,6 +118988,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutPricingsInput = {
@@ -109258,6 +119184,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutPricingsInput = {
@@ -109295,6 +119224,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type SectorZoneUpsertWithoutPricingsInput = {
@@ -112914,6 +122846,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutPrice_list_linesInput = {
@@ -112951,6 +122886,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutPrice_list_linesInput = {
@@ -113057,6 +122995,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutPrice_list_linesInput = {
@@ -113094,6 +123035,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type SalesOrderCreateWithoutFormule_penaliteInput = {
@@ -114672,6 +124616,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutQuote_linesInput = {
@@ -114709,6 +124656,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutQuote_linesInput = {
@@ -115084,6 +125034,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutQuote_linesInput = {
@@ -115121,6 +125074,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VatRateUpsertWithoutQuote_linesInput = {
@@ -116577,6 +126533,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutOrder_linesInput = {
@@ -116614,6 +126573,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutOrder_linesInput = {
@@ -117062,6 +127024,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutOrder_linesInput = {
@@ -117099,6 +127064,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VatRateUpsertWithoutOrder_linesInput = {
@@ -118898,6 +128866,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutInvoice_linesInput = {
@@ -118935,6 +128906,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutInvoice_linesInput = {
@@ -119489,6 +129463,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutInvoice_linesInput = {
@@ -119526,6 +129503,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VatRateUpsertWithoutInvoice_linesInput = {
@@ -120657,6 +130637,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutCredit_note_linesInput = {
@@ -120694,6 +130677,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutCredit_note_linesInput = {
@@ -121117,6 +131103,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutCredit_note_linesInput = {
@@ -121154,6 +131143,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VatRateUpsertWithoutCredit_note_linesInput = {
@@ -122492,6 +132484,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutDelivery_note_linesInput = {
@@ -122529,6 +132524,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutDelivery_note_linesInput = {
@@ -122895,6 +132893,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutDelivery_note_linesInput = {
@@ -122932,6 +132933,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VatRateUpsertWithoutDelivery_note_linesInput = {
@@ -126816,6 +136820,214 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type StockTransferCreateWithoutDepot_sourceInput = {
+    id?: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    date_transfert: Date | string
+    statut?: $Enums.StockTransferStatus
+    motif?: string | null
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    depot_destination: WarehouseCreateNestedOneWithoutTransfers_as_destInput
+    lignes?: StockTransferLineCreateNestedManyWithoutTransfertInput
+  }
+
+  export type StockTransferUncheckedCreateWithoutDepot_sourceInput = {
+    id?: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    depot_destination_id: string
+    date_transfert: Date | string
+    statut?: $Enums.StockTransferStatus
+    motif?: string | null
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: StockTransferLineUncheckedCreateNestedManyWithoutTransfertInput
+  }
+
+  export type StockTransferCreateOrConnectWithoutDepot_sourceInput = {
+    where: StockTransferWhereUniqueInput
+    create: XOR<StockTransferCreateWithoutDepot_sourceInput, StockTransferUncheckedCreateWithoutDepot_sourceInput>
+  }
+
+  export type StockTransferCreateManyDepot_sourceInputEnvelope = {
+    data: StockTransferCreateManyDepot_sourceInput | StockTransferCreateManyDepot_sourceInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StockTransferCreateWithoutDepot_destinationInput = {
+    id?: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    date_transfert: Date | string
+    statut?: $Enums.StockTransferStatus
+    motif?: string | null
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    depot_source: WarehouseCreateNestedOneWithoutTransfers_as_sourceInput
+    lignes?: StockTransferLineCreateNestedManyWithoutTransfertInput
+  }
+
+  export type StockTransferUncheckedCreateWithoutDepot_destinationInput = {
+    id?: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    depot_source_id: string
+    date_transfert: Date | string
+    statut?: $Enums.StockTransferStatus
+    motif?: string | null
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: StockTransferLineUncheckedCreateNestedManyWithoutTransfertInput
+  }
+
+  export type StockTransferCreateOrConnectWithoutDepot_destinationInput = {
+    where: StockTransferWhereUniqueInput
+    create: XOR<StockTransferCreateWithoutDepot_destinationInput, StockTransferUncheckedCreateWithoutDepot_destinationInput>
+  }
+
+  export type StockTransferCreateManyDepot_destinationInputEnvelope = {
+    data: StockTransferCreateManyDepot_destinationInput | StockTransferCreateManyDepot_destinationInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StockInventoryCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    numero_inventaire: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    portee?: $Enums.StockInventoryScope
+    date_inventaire: Date | string
+    statut?: $Enums.StockInventoryStatus
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: StockInventoryLineCreateNestedManyWithoutInventaireInput
+  }
+
+  export type StockInventoryUncheckedCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    numero_inventaire: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    portee?: $Enums.StockInventoryScope
+    date_inventaire: Date | string
+    statut?: $Enums.StockInventoryStatus
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: StockInventoryLineUncheckedCreateNestedManyWithoutInventaireInput
+  }
+
+  export type StockInventoryCreateOrConnectWithoutDepotInput = {
+    where: StockInventoryWhereUniqueInput
+    create: XOR<StockInventoryCreateWithoutDepotInput, StockInventoryUncheckedCreateWithoutDepotInput>
+  }
+
+  export type StockInventoryCreateManyDepotInputEnvelope = {
+    data: StockInventoryCreateManyDepotInput | StockInventoryCreateManyDepotInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StockFiscalYearClosureCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    exercice: number
+    date_cloture: Date | string
+    qte_cloture: Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd: Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd: Decimal | DecimalJsLike | number | string
+    cloture_at?: Date | string
+    cloture_by: string
+    article: ArticleServiceCreateNestedOneWithoutStock_closuresInput
+  }
+
+  export type StockFiscalYearClosureUncheckedCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    exercice: number
+    date_cloture: Date | string
+    article_id: string
+    qte_cloture: Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd: Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd: Decimal | DecimalJsLike | number | string
+    cloture_at?: Date | string
+    cloture_by: string
+  }
+
+  export type StockFiscalYearClosureCreateOrConnectWithoutDepotInput = {
+    where: StockFiscalYearClosureWhereUniqueInput
+    create: XOR<StockFiscalYearClosureCreateWithoutDepotInput, StockFiscalYearClosureUncheckedCreateWithoutDepotInput>
+  }
+
+  export type StockFiscalYearClosureCreateManyDepotInputEnvelope = {
+    data: StockFiscalYearClosureCreateManyDepotInput | StockFiscalYearClosureCreateManyDepotInput[]
+    skipDuplicates?: boolean
+  }
+
   export type StockLevelUpsertWithWhereUniqueWithoutDepotInput = {
     where: StockLevelWhereUniqueInput
     update: XOR<StockLevelUpdateWithoutDepotInput, StockLevelUncheckedUpdateWithoutDepotInput>
@@ -126848,6 +137060,123 @@ export namespace Prisma {
     data: XOR<StockMovementUpdateManyMutationInput, StockMovementUncheckedUpdateManyWithoutDepotInput>
   }
 
+  export type StockTransferUpsertWithWhereUniqueWithoutDepot_sourceInput = {
+    where: StockTransferWhereUniqueInput
+    update: XOR<StockTransferUpdateWithoutDepot_sourceInput, StockTransferUncheckedUpdateWithoutDepot_sourceInput>
+    create: XOR<StockTransferCreateWithoutDepot_sourceInput, StockTransferUncheckedCreateWithoutDepot_sourceInput>
+  }
+
+  export type StockTransferUpdateWithWhereUniqueWithoutDepot_sourceInput = {
+    where: StockTransferWhereUniqueInput
+    data: XOR<StockTransferUpdateWithoutDepot_sourceInput, StockTransferUncheckedUpdateWithoutDepot_sourceInput>
+  }
+
+  export type StockTransferUpdateManyWithWhereWithoutDepot_sourceInput = {
+    where: StockTransferScalarWhereInput
+    data: XOR<StockTransferUpdateManyMutationInput, StockTransferUncheckedUpdateManyWithoutDepot_sourceInput>
+  }
+
+  export type StockTransferScalarWhereInput = {
+    AND?: StockTransferScalarWhereInput | StockTransferScalarWhereInput[]
+    OR?: StockTransferScalarWhereInput[]
+    NOT?: StockTransferScalarWhereInput | StockTransferScalarWhereInput[]
+    id?: UuidFilter<"StockTransfer"> | string
+    tenant_id?: UuidFilter<"StockTransfer"> | string
+    numero_transfert?: StringFilter<"StockTransfer"> | string
+    has_legal_number?: BoolFilter<"StockTransfer"> | boolean
+    exercice_comptable?: IntFilter<"StockTransfer"> | number
+    depot_source_id?: UuidFilter<"StockTransfer"> | string
+    depot_destination_id?: UuidFilter<"StockTransfer"> | string
+    date_transfert?: DateTimeFilter<"StockTransfer"> | Date | string
+    statut?: EnumStockTransferStatusFilter<"StockTransfer"> | $Enums.StockTransferStatus
+    motif?: StringNullableFilter<"StockTransfer"> | string | null
+    notes?: StringNullableFilter<"StockTransfer"> | string | null
+    validated_at?: DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+    validated_by?: UuidNullableFilter<"StockTransfer"> | string | null
+    cancelled_at?: DateTimeNullableFilter<"StockTransfer"> | Date | string | null
+    cancelled_by?: UuidNullableFilter<"StockTransfer"> | string | null
+    motif_annulation?: StringNullableFilter<"StockTransfer"> | string | null
+    created_at?: DateTimeFilter<"StockTransfer"> | Date | string
+    created_by?: UuidFilter<"StockTransfer"> | string
+    updated_at?: DateTimeFilter<"StockTransfer"> | Date | string
+    updated_by?: UuidFilter<"StockTransfer"> | string
+    version_lock?: IntFilter<"StockTransfer"> | number
+  }
+
+  export type StockTransferUpsertWithWhereUniqueWithoutDepot_destinationInput = {
+    where: StockTransferWhereUniqueInput
+    update: XOR<StockTransferUpdateWithoutDepot_destinationInput, StockTransferUncheckedUpdateWithoutDepot_destinationInput>
+    create: XOR<StockTransferCreateWithoutDepot_destinationInput, StockTransferUncheckedCreateWithoutDepot_destinationInput>
+  }
+
+  export type StockTransferUpdateWithWhereUniqueWithoutDepot_destinationInput = {
+    where: StockTransferWhereUniqueInput
+    data: XOR<StockTransferUpdateWithoutDepot_destinationInput, StockTransferUncheckedUpdateWithoutDepot_destinationInput>
+  }
+
+  export type StockTransferUpdateManyWithWhereWithoutDepot_destinationInput = {
+    where: StockTransferScalarWhereInput
+    data: XOR<StockTransferUpdateManyMutationInput, StockTransferUncheckedUpdateManyWithoutDepot_destinationInput>
+  }
+
+  export type StockInventoryUpsertWithWhereUniqueWithoutDepotInput = {
+    where: StockInventoryWhereUniqueInput
+    update: XOR<StockInventoryUpdateWithoutDepotInput, StockInventoryUncheckedUpdateWithoutDepotInput>
+    create: XOR<StockInventoryCreateWithoutDepotInput, StockInventoryUncheckedCreateWithoutDepotInput>
+  }
+
+  export type StockInventoryUpdateWithWhereUniqueWithoutDepotInput = {
+    where: StockInventoryWhereUniqueInput
+    data: XOR<StockInventoryUpdateWithoutDepotInput, StockInventoryUncheckedUpdateWithoutDepotInput>
+  }
+
+  export type StockInventoryUpdateManyWithWhereWithoutDepotInput = {
+    where: StockInventoryScalarWhereInput
+    data: XOR<StockInventoryUpdateManyMutationInput, StockInventoryUncheckedUpdateManyWithoutDepotInput>
+  }
+
+  export type StockInventoryScalarWhereInput = {
+    AND?: StockInventoryScalarWhereInput | StockInventoryScalarWhereInput[]
+    OR?: StockInventoryScalarWhereInput[]
+    NOT?: StockInventoryScalarWhereInput | StockInventoryScalarWhereInput[]
+    id?: UuidFilter<"StockInventory"> | string
+    tenant_id?: UuidFilter<"StockInventory"> | string
+    numero_inventaire?: StringFilter<"StockInventory"> | string
+    has_legal_number?: BoolFilter<"StockInventory"> | boolean
+    exercice_comptable?: IntFilter<"StockInventory"> | number
+    depot_id?: UuidFilter<"StockInventory"> | string
+    portee?: EnumStockInventoryScopeFilter<"StockInventory"> | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFilter<"StockInventory"> | Date | string
+    statut?: EnumStockInventoryStatusFilter<"StockInventory"> | $Enums.StockInventoryStatus
+    notes?: StringNullableFilter<"StockInventory"> | string | null
+    validated_at?: DateTimeNullableFilter<"StockInventory"> | Date | string | null
+    validated_by?: UuidNullableFilter<"StockInventory"> | string | null
+    cancelled_at?: DateTimeNullableFilter<"StockInventory"> | Date | string | null
+    cancelled_by?: UuidNullableFilter<"StockInventory"> | string | null
+    motif_annulation?: StringNullableFilter<"StockInventory"> | string | null
+    created_at?: DateTimeFilter<"StockInventory"> | Date | string
+    created_by?: UuidFilter<"StockInventory"> | string
+    updated_at?: DateTimeFilter<"StockInventory"> | Date | string
+    updated_by?: UuidFilter<"StockInventory"> | string
+    version_lock?: IntFilter<"StockInventory"> | number
+  }
+
+  export type StockFiscalYearClosureUpsertWithWhereUniqueWithoutDepotInput = {
+    where: StockFiscalYearClosureWhereUniqueInput
+    update: XOR<StockFiscalYearClosureUpdateWithoutDepotInput, StockFiscalYearClosureUncheckedUpdateWithoutDepotInput>
+    create: XOR<StockFiscalYearClosureCreateWithoutDepotInput, StockFiscalYearClosureUncheckedCreateWithoutDepotInput>
+  }
+
+  export type StockFiscalYearClosureUpdateWithWhereUniqueWithoutDepotInput = {
+    where: StockFiscalYearClosureWhereUniqueInput
+    data: XOR<StockFiscalYearClosureUpdateWithoutDepotInput, StockFiscalYearClosureUncheckedUpdateWithoutDepotInput>
+  }
+
+  export type StockFiscalYearClosureUpdateManyWithWhereWithoutDepotInput = {
+    where: StockFiscalYearClosureScalarWhereInput
+    data: XOR<StockFiscalYearClosureUpdateManyMutationInput, StockFiscalYearClosureUncheckedUpdateManyWithoutDepotInput>
+  }
+
   export type WarehouseCreateWithoutStock_levelsInput = {
     id?: string
     tenant_id: string
@@ -126864,6 +137193,10 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutStock_levelsInput = {
@@ -126882,6 +137215,10 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferUncheckedCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferUncheckedCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryUncheckedCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutStock_levelsInput = {
@@ -126924,6 +137261,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutStock_levelsInput = {
@@ -126961,6 +137301,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutStock_levelsInput = {
@@ -126995,6 +137338,10 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutStock_levelsInput = {
@@ -127013,6 +137360,10 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUncheckedUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUncheckedUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUncheckedUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type ArticleServiceUpsertWithoutStock_levelsInput = {
@@ -127061,6 +137412,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutStock_levelsInput = {
@@ -127098,6 +137452,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type WarehouseCreateWithoutStock_movementsInput = {
@@ -127116,6 +137473,10 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutStock_movementsInput = {
@@ -127134,6 +137495,10 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferUncheckedCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferUncheckedCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryUncheckedCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutStock_movementsInput = {
@@ -127176,6 +137541,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutStock_movementsInput = {
@@ -127213,6 +137581,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
     stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutStock_movementsInput = {
@@ -127354,6 +137725,10 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutStock_movementsInput = {
@@ -127372,6 +137747,10 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUncheckedUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUncheckedUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUncheckedUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type ArticleServiceUpsertWithoutStock_movementsInput = {
@@ -127420,6 +137799,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutStock_movementsInput = {
@@ -127457,6 +137839,9 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type StockMovementUpsertWithoutContre_passationsInput = {
@@ -127530,6 +137915,1286 @@ export namespace Prisma {
   export type StockMovementUpdateManyWithWhereWithoutMouvement_origineInput = {
     where: StockMovementScalarWhereInput
     data: XOR<StockMovementUpdateManyMutationInput, StockMovementUncheckedUpdateManyWithoutMouvement_origineInput>
+  }
+
+  export type WarehouseCreateWithoutTransfers_as_sourceInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+    transfers_as_dest?: StockTransferCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUncheckedCreateWithoutTransfers_as_sourceInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+    transfers_as_dest?: StockTransferUncheckedCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryUncheckedCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseCreateOrConnectWithoutTransfers_as_sourceInput = {
+    where: WarehouseWhereUniqueInput
+    create: XOR<WarehouseCreateWithoutTransfers_as_sourceInput, WarehouseUncheckedCreateWithoutTransfers_as_sourceInput>
+  }
+
+  export type WarehouseCreateWithoutTransfers_as_destInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferCreateNestedManyWithoutDepot_sourceInput
+    stock_inventories?: StockInventoryCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUncheckedCreateWithoutTransfers_as_destInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferUncheckedCreateNestedManyWithoutDepot_sourceInput
+    stock_inventories?: StockInventoryUncheckedCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseCreateOrConnectWithoutTransfers_as_destInput = {
+    where: WarehouseWhereUniqueInput
+    create: XOR<WarehouseCreateWithoutTransfers_as_destInput, WarehouseUncheckedCreateWithoutTransfers_as_destInput>
+  }
+
+  export type StockTransferLineCreateWithoutTransfertInput = {
+    id?: string
+    tenant_id: string
+    ordre?: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: Decimal | DecimalJsLike | number | string
+    article: ArticleServiceCreateNestedOneWithoutStock_transfer_linesInput
+  }
+
+  export type StockTransferLineUncheckedCreateWithoutTransfertInput = {
+    id?: string
+    tenant_id: string
+    ordre?: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockTransferLineCreateOrConnectWithoutTransfertInput = {
+    where: StockTransferLineWhereUniqueInput
+    create: XOR<StockTransferLineCreateWithoutTransfertInput, StockTransferLineUncheckedCreateWithoutTransfertInput>
+  }
+
+  export type StockTransferLineCreateManyTransfertInputEnvelope = {
+    data: StockTransferLineCreateManyTransfertInput | StockTransferLineCreateManyTransfertInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WarehouseUpsertWithoutTransfers_as_sourceInput = {
+    update: XOR<WarehouseUpdateWithoutTransfers_as_sourceInput, WarehouseUncheckedUpdateWithoutTransfers_as_sourceInput>
+    create: XOR<WarehouseCreateWithoutTransfers_as_sourceInput, WarehouseUncheckedCreateWithoutTransfers_as_sourceInput>
+    where?: WarehouseWhereInput
+  }
+
+  export type WarehouseUpdateToOneWithWhereWithoutTransfers_as_sourceInput = {
+    where?: WarehouseWhereInput
+    data: XOR<WarehouseUpdateWithoutTransfers_as_sourceInput, WarehouseUncheckedUpdateWithoutTransfers_as_sourceInput>
+  }
+
+  export type WarehouseUpdateWithoutTransfers_as_sourceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+    transfers_as_dest?: StockTransferUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUncheckedUpdateWithoutTransfers_as_sourceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+    transfers_as_dest?: StockTransferUncheckedUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUncheckedUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUpsertWithoutTransfers_as_destInput = {
+    update: XOR<WarehouseUpdateWithoutTransfers_as_destInput, WarehouseUncheckedUpdateWithoutTransfers_as_destInput>
+    create: XOR<WarehouseCreateWithoutTransfers_as_destInput, WarehouseUncheckedCreateWithoutTransfers_as_destInput>
+    where?: WarehouseWhereInput
+  }
+
+  export type WarehouseUpdateToOneWithWhereWithoutTransfers_as_destInput = {
+    where?: WarehouseWhereInput
+    data: XOR<WarehouseUpdateWithoutTransfers_as_destInput, WarehouseUncheckedUpdateWithoutTransfers_as_destInput>
+  }
+
+  export type WarehouseUpdateWithoutTransfers_as_destInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUpdateManyWithoutDepot_sourceNestedInput
+    stock_inventories?: StockInventoryUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUncheckedUpdateWithoutTransfers_as_destInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUncheckedUpdateManyWithoutDepot_sourceNestedInput
+    stock_inventories?: StockInventoryUncheckedUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutDepotNestedInput
+  }
+
+  export type StockTransferLineUpsertWithWhereUniqueWithoutTransfertInput = {
+    where: StockTransferLineWhereUniqueInput
+    update: XOR<StockTransferLineUpdateWithoutTransfertInput, StockTransferLineUncheckedUpdateWithoutTransfertInput>
+    create: XOR<StockTransferLineCreateWithoutTransfertInput, StockTransferLineUncheckedCreateWithoutTransfertInput>
+  }
+
+  export type StockTransferLineUpdateWithWhereUniqueWithoutTransfertInput = {
+    where: StockTransferLineWhereUniqueInput
+    data: XOR<StockTransferLineUpdateWithoutTransfertInput, StockTransferLineUncheckedUpdateWithoutTransfertInput>
+  }
+
+  export type StockTransferLineUpdateManyWithWhereWithoutTransfertInput = {
+    where: StockTransferLineScalarWhereInput
+    data: XOR<StockTransferLineUpdateManyMutationInput, StockTransferLineUncheckedUpdateManyWithoutTransfertInput>
+  }
+
+  export type StockTransferCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    date_transfert: Date | string
+    statut?: $Enums.StockTransferStatus
+    motif?: string | null
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    depot_source: WarehouseCreateNestedOneWithoutTransfers_as_sourceInput
+    depot_destination: WarehouseCreateNestedOneWithoutTransfers_as_destInput
+  }
+
+  export type StockTransferUncheckedCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    depot_source_id: string
+    depot_destination_id: string
+    date_transfert: Date | string
+    statut?: $Enums.StockTransferStatus
+    motif?: string | null
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type StockTransferCreateOrConnectWithoutLignesInput = {
+    where: StockTransferWhereUniqueInput
+    create: XOR<StockTransferCreateWithoutLignesInput, StockTransferUncheckedCreateWithoutLignesInput>
+  }
+
+  export type ArticleServiceCreateWithoutStock_transfer_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutStock_transfer_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutStock_transfer_linesInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutStock_transfer_linesInput, ArticleServiceUncheckedCreateWithoutStock_transfer_linesInput>
+  }
+
+  export type StockTransferUpsertWithoutLignesInput = {
+    update: XOR<StockTransferUpdateWithoutLignesInput, StockTransferUncheckedUpdateWithoutLignesInput>
+    create: XOR<StockTransferCreateWithoutLignesInput, StockTransferUncheckedCreateWithoutLignesInput>
+    where?: StockTransferWhereInput
+  }
+
+  export type StockTransferUpdateToOneWithWhereWithoutLignesInput = {
+    where?: StockTransferWhereInput
+    data: XOR<StockTransferUpdateWithoutLignesInput, StockTransferUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type StockTransferUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    depot_source?: WarehouseUpdateOneRequiredWithoutTransfers_as_sourceNestedInput
+    depot_destination?: WarehouseUpdateOneRequiredWithoutTransfers_as_destNestedInput
+  }
+
+  export type StockTransferUncheckedUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    depot_source_id?: StringFieldUpdateOperationsInput | string
+    depot_destination_id?: StringFieldUpdateOperationsInput | string
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUpsertWithoutStock_transfer_linesInput = {
+    update: XOR<ArticleServiceUpdateWithoutStock_transfer_linesInput, ArticleServiceUncheckedUpdateWithoutStock_transfer_linesInput>
+    create: XOR<ArticleServiceCreateWithoutStock_transfer_linesInput, ArticleServiceUncheckedCreateWithoutStock_transfer_linesInput>
+    where?: ArticleServiceWhereInput
+  }
+
+  export type ArticleServiceUpdateToOneWithWhereWithoutStock_transfer_linesInput = {
+    where?: ArticleServiceWhereInput
+    data: XOR<ArticleServiceUpdateWithoutStock_transfer_linesInput, ArticleServiceUncheckedUpdateWithoutStock_transfer_linesInput>
+  }
+
+  export type ArticleServiceUpdateWithoutStock_transfer_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutStock_transfer_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type WarehouseCreateWithoutStock_inventoriesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferCreateNestedManyWithoutDepot_destinationInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUncheckedCreateWithoutStock_inventoriesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferUncheckedCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferUncheckedCreateNestedManyWithoutDepot_destinationInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseCreateOrConnectWithoutStock_inventoriesInput = {
+    where: WarehouseWhereUniqueInput
+    create: XOR<WarehouseCreateWithoutStock_inventoriesInput, WarehouseUncheckedCreateWithoutStock_inventoriesInput>
+  }
+
+  export type StockInventoryLineCreateWithoutInventaireInput = {
+    id?: string
+    tenant_id: string
+    ordre?: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    qte_theorique: Decimal | DecimalJsLike | number | string
+    qte_comptee?: Decimal | DecimalJsLike | number | string | null
+    ecart?: Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: string | null
+    article: ArticleServiceCreateNestedOneWithoutStock_inventory_linesInput
+  }
+
+  export type StockInventoryLineUncheckedCreateWithoutInventaireInput = {
+    id?: string
+    tenant_id: string
+    ordre?: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    qte_theorique: Decimal | DecimalJsLike | number | string
+    qte_comptee?: Decimal | DecimalJsLike | number | string | null
+    ecart?: Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: string | null
+  }
+
+  export type StockInventoryLineCreateOrConnectWithoutInventaireInput = {
+    where: StockInventoryLineWhereUniqueInput
+    create: XOR<StockInventoryLineCreateWithoutInventaireInput, StockInventoryLineUncheckedCreateWithoutInventaireInput>
+  }
+
+  export type StockInventoryLineCreateManyInventaireInputEnvelope = {
+    data: StockInventoryLineCreateManyInventaireInput | StockInventoryLineCreateManyInventaireInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type WarehouseUpsertWithoutStock_inventoriesInput = {
+    update: XOR<WarehouseUpdateWithoutStock_inventoriesInput, WarehouseUncheckedUpdateWithoutStock_inventoriesInput>
+    create: XOR<WarehouseCreateWithoutStock_inventoriesInput, WarehouseUncheckedCreateWithoutStock_inventoriesInput>
+    where?: WarehouseWhereInput
+  }
+
+  export type WarehouseUpdateToOneWithWhereWithoutStock_inventoriesInput = {
+    where?: WarehouseWhereInput
+    data: XOR<WarehouseUpdateWithoutStock_inventoriesInput, WarehouseUncheckedUpdateWithoutStock_inventoriesInput>
+  }
+
+  export type WarehouseUpdateWithoutStock_inventoriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUpdateManyWithoutDepot_destinationNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUncheckedUpdateWithoutStock_inventoriesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUncheckedUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUncheckedUpdateManyWithoutDepot_destinationNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutDepotNestedInput
+  }
+
+  export type StockInventoryLineUpsertWithWhereUniqueWithoutInventaireInput = {
+    where: StockInventoryLineWhereUniqueInput
+    update: XOR<StockInventoryLineUpdateWithoutInventaireInput, StockInventoryLineUncheckedUpdateWithoutInventaireInput>
+    create: XOR<StockInventoryLineCreateWithoutInventaireInput, StockInventoryLineUncheckedCreateWithoutInventaireInput>
+  }
+
+  export type StockInventoryLineUpdateWithWhereUniqueWithoutInventaireInput = {
+    where: StockInventoryLineWhereUniqueInput
+    data: XOR<StockInventoryLineUpdateWithoutInventaireInput, StockInventoryLineUncheckedUpdateWithoutInventaireInput>
+  }
+
+  export type StockInventoryLineUpdateManyWithWhereWithoutInventaireInput = {
+    where: StockInventoryLineScalarWhereInput
+    data: XOR<StockInventoryLineUpdateManyMutationInput, StockInventoryLineUncheckedUpdateManyWithoutInventaireInput>
+  }
+
+  export type StockInventoryCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    numero_inventaire: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    portee?: $Enums.StockInventoryScope
+    date_inventaire: Date | string
+    statut?: $Enums.StockInventoryStatus
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    depot: WarehouseCreateNestedOneWithoutStock_inventoriesInput
+  }
+
+  export type StockInventoryUncheckedCreateWithoutLignesInput = {
+    id?: string
+    tenant_id: string
+    numero_inventaire: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    depot_id: string
+    portee?: $Enums.StockInventoryScope
+    date_inventaire: Date | string
+    statut?: $Enums.StockInventoryStatus
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type StockInventoryCreateOrConnectWithoutLignesInput = {
+    where: StockInventoryWhereUniqueInput
+    create: XOR<StockInventoryCreateWithoutLignesInput, StockInventoryUncheckedCreateWithoutLignesInput>
+  }
+
+  export type ArticleServiceCreateWithoutStock_inventory_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutStock_inventory_linesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutStock_inventory_linesInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutStock_inventory_linesInput, ArticleServiceUncheckedCreateWithoutStock_inventory_linesInput>
+  }
+
+  export type StockInventoryUpsertWithoutLignesInput = {
+    update: XOR<StockInventoryUpdateWithoutLignesInput, StockInventoryUncheckedUpdateWithoutLignesInput>
+    create: XOR<StockInventoryCreateWithoutLignesInput, StockInventoryUncheckedCreateWithoutLignesInput>
+    where?: StockInventoryWhereInput
+  }
+
+  export type StockInventoryUpdateToOneWithWhereWithoutLignesInput = {
+    where?: StockInventoryWhereInput
+    data: XOR<StockInventoryUpdateWithoutLignesInput, StockInventoryUncheckedUpdateWithoutLignesInput>
+  }
+
+  export type StockInventoryUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_inventaire?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    portee?: EnumStockInventoryScopeFieldUpdateOperationsInput | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockInventoryStatusFieldUpdateOperationsInput | $Enums.StockInventoryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    depot?: WarehouseUpdateOneRequiredWithoutStock_inventoriesNestedInput
+  }
+
+  export type StockInventoryUncheckedUpdateWithoutLignesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_inventaire?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    depot_id?: StringFieldUpdateOperationsInput | string
+    portee?: EnumStockInventoryScopeFieldUpdateOperationsInput | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockInventoryStatusFieldUpdateOperationsInput | $Enums.StockInventoryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type ArticleServiceUpsertWithoutStock_inventory_linesInput = {
+    update: XOR<ArticleServiceUpdateWithoutStock_inventory_linesInput, ArticleServiceUncheckedUpdateWithoutStock_inventory_linesInput>
+    create: XOR<ArticleServiceCreateWithoutStock_inventory_linesInput, ArticleServiceUncheckedCreateWithoutStock_inventory_linesInput>
+    where?: ArticleServiceWhereInput
+  }
+
+  export type ArticleServiceUpdateToOneWithWhereWithoutStock_inventory_linesInput = {
+    where?: ArticleServiceWhereInput
+    data: XOR<ArticleServiceUpdateWithoutStock_inventory_linesInput, ArticleServiceUncheckedUpdateWithoutStock_inventory_linesInput>
+  }
+
+  export type ArticleServiceUpdateWithoutStock_inventory_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutStock_inventory_linesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type WarehouseCreateWithoutStock_closuresInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUncheckedCreateWithoutStock_closuresInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferUncheckedCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferUncheckedCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryUncheckedCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseCreateOrConnectWithoutStock_closuresInput = {
+    where: WarehouseWhereUniqueInput
+    create: XOR<WarehouseCreateWithoutStock_closuresInput, WarehouseUncheckedCreateWithoutStock_closuresInput>
+  }
+
+  export type ArticleServiceCreateWithoutStock_closuresInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutStock_closuresInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+    stock_transfer_lines?: StockTransferLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_inventory_lines?: StockInventoryLineUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutStock_closuresInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutStock_closuresInput, ArticleServiceUncheckedCreateWithoutStock_closuresInput>
+  }
+
+  export type WarehouseUpsertWithoutStock_closuresInput = {
+    update: XOR<WarehouseUpdateWithoutStock_closuresInput, WarehouseUncheckedUpdateWithoutStock_closuresInput>
+    create: XOR<WarehouseCreateWithoutStock_closuresInput, WarehouseUncheckedCreateWithoutStock_closuresInput>
+    where?: WarehouseWhereInput
+  }
+
+  export type WarehouseUpdateToOneWithWhereWithoutStock_closuresInput = {
+    where?: WarehouseWhereInput
+    data: XOR<WarehouseUpdateWithoutStock_closuresInput, WarehouseUncheckedUpdateWithoutStock_closuresInput>
+  }
+
+  export type WarehouseUpdateWithoutStock_closuresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUncheckedUpdateWithoutStock_closuresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUncheckedUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUncheckedUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUncheckedUpdateManyWithoutDepotNestedInput
+  }
+
+  export type ArticleServiceUpsertWithoutStock_closuresInput = {
+    update: XOR<ArticleServiceUpdateWithoutStock_closuresInput, ArticleServiceUncheckedUpdateWithoutStock_closuresInput>
+    create: XOR<ArticleServiceCreateWithoutStock_closuresInput, ArticleServiceUncheckedCreateWithoutStock_closuresInput>
+    where?: ArticleServiceWhereInput
+  }
+
+  export type ArticleServiceUpdateToOneWithWhereWithoutStock_closuresInput = {
+    where?: ArticleServiceWhereInput
+    data: XOR<ArticleServiceUpdateWithoutStock_closuresInput, ArticleServiceUncheckedUpdateWithoutStock_closuresInput>
+  }
+
+  export type ArticleServiceUpdateWithoutStock_closuresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutStock_closuresInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VocabularyCreateManyVocabulary_typeInput = {
@@ -128130,6 +139795,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutType_articleInput = {
@@ -128167,6 +139835,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutType_articleInput = {
@@ -128231,6 +139902,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutMarqueInput = {
@@ -128268,6 +139942,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutMarqueInput = {
@@ -128332,6 +140009,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutModeleInput = {
@@ -128369,6 +140049,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutModeleInput = {
@@ -128433,6 +140116,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutUniteInput = {
@@ -128470,6 +140156,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutUniteInput = {
@@ -128534,6 +140223,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutType_entite_indexationInput = {
@@ -128571,6 +140263,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationInput = {
@@ -130624,6 +142319,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutFamilleInput = {
@@ -130661,6 +142359,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutFamilleInput = {
@@ -130828,6 +142529,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutSous_familleInput = {
@@ -130865,6 +142569,9 @@ export namespace Prisma {
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
     stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+    stock_transfer_lines?: StockTransferLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_inventory_lines?: StockInventoryLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutSous_familleInput = {
@@ -131129,6 +142836,51 @@ export namespace Prisma {
     date_mouvement?: Date | string
     created_at?: Date | string
     created_by: string
+  }
+
+  export type StockTransferLineCreateManyArticleInput = {
+    id?: string
+    tenant_id: string
+    transfert_id: string
+    ordre?: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockInventoryLineCreateManyArticleInput = {
+    id?: string
+    tenant_id: string
+    inventaire_id: string
+    ordre?: number
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    qte_theorique: Decimal | DecimalJsLike | number | string
+    qte_comptee?: Decimal | DecimalJsLike | number | string | null
+    ecart?: Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: string | null
+  }
+
+  export type StockFiscalYearClosureCreateManyArticleInput = {
+    id?: string
+    tenant_id: string
+    exercice: number
+    date_cloture: Date | string
+    depot_id: string
+    qte_cloture: Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd: Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd: Decimal | DecimalJsLike | number | string
+    cloture_at?: Date | string
+    cloture_by: string
   }
 
   export type ArticleCharacteristicUpdateWithoutArticleInput = {
@@ -131856,6 +143608,141 @@ export namespace Prisma {
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockTransferLineUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    transfert?: StockTransferUpdateOneRequiredWithoutLignesNestedInput
+  }
+
+  export type StockTransferLineUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    transfert_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockTransferLineUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    transfert_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockInventoryLineUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_comptee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ecart?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: NullableStringFieldUpdateOperationsInput | string | null
+    inventaire?: StockInventoryUpdateOneRequiredWithoutLignesNestedInput
+  }
+
+  export type StockInventoryLineUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    inventaire_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_comptee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ecart?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StockInventoryLineUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    inventaire_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_comptee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ecart?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StockFiscalYearClosureUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    exercice?: IntFieldUpdateOperationsInput | number
+    date_cloture?: DateTimeFieldUpdateOperationsInput | Date | string
+    qte_cloture?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    cloture_by?: StringFieldUpdateOperationsInput | string
+    depot?: WarehouseUpdateOneRequiredWithoutStock_closuresNestedInput
+  }
+
+  export type StockFiscalYearClosureUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    exercice?: IntFieldUpdateOperationsInput | number
+    date_cloture?: DateTimeFieldUpdateOperationsInput | Date | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    qte_cloture?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    cloture_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockFiscalYearClosureUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    exercice?: IntFieldUpdateOperationsInput | number
+    date_cloture?: DateTimeFieldUpdateOperationsInput | Date | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    qte_cloture?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    cloture_by?: StringFieldUpdateOperationsInput | string
   }
 
   export type CharacteristicProfileLineCreateManyProfilInput = {
@@ -139361,6 +151248,87 @@ export namespace Prisma {
     created_by: string
   }
 
+  export type StockTransferCreateManyDepot_sourceInput = {
+    id?: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    depot_destination_id: string
+    date_transfert: Date | string
+    statut?: $Enums.StockTransferStatus
+    motif?: string | null
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type StockTransferCreateManyDepot_destinationInput = {
+    id?: string
+    tenant_id: string
+    numero_transfert: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    depot_source_id: string
+    date_transfert: Date | string
+    statut?: $Enums.StockTransferStatus
+    motif?: string | null
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type StockInventoryCreateManyDepotInput = {
+    id?: string
+    tenant_id: string
+    numero_inventaire: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    portee?: $Enums.StockInventoryScope
+    date_inventaire: Date | string
+    statut?: $Enums.StockInventoryStatus
+    notes?: string | null
+    validated_at?: Date | string | null
+    validated_by?: string | null
+    cancelled_at?: Date | string | null
+    cancelled_by?: string | null
+    motif_annulation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type StockFiscalYearClosureCreateManyDepotInput = {
+    id?: string
+    tenant_id: string
+    exercice: number
+    date_cloture: Date | string
+    article_id: string
+    qte_cloture: Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd: Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd: Decimal | DecimalJsLike | number | string
+    cloture_at?: Date | string
+    cloture_by: string
+  }
+
   export type StockLevelUpdateWithoutDepotInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
@@ -139468,6 +151436,255 @@ export namespace Prisma {
     created_by?: StringFieldUpdateOperationsInput | string
   }
 
+  export type StockTransferUpdateWithoutDepot_sourceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    depot_destination?: WarehouseUpdateOneRequiredWithoutTransfers_as_destNestedInput
+    lignes?: StockTransferLineUpdateManyWithoutTransfertNestedInput
+  }
+
+  export type StockTransferUncheckedUpdateWithoutDepot_sourceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    depot_destination_id?: StringFieldUpdateOperationsInput | string
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: StockTransferLineUncheckedUpdateManyWithoutTransfertNestedInput
+  }
+
+  export type StockTransferUncheckedUpdateManyWithoutDepot_sourceInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    depot_destination_id?: StringFieldUpdateOperationsInput | string
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type StockTransferUpdateWithoutDepot_destinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    depot_source?: WarehouseUpdateOneRequiredWithoutTransfers_as_sourceNestedInput
+    lignes?: StockTransferLineUpdateManyWithoutTransfertNestedInput
+  }
+
+  export type StockTransferUncheckedUpdateWithoutDepot_destinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    depot_source_id?: StringFieldUpdateOperationsInput | string
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: StockTransferLineUncheckedUpdateManyWithoutTransfertNestedInput
+  }
+
+  export type StockTransferUncheckedUpdateManyWithoutDepot_destinationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_transfert?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    depot_source_id?: StringFieldUpdateOperationsInput | string
+    date_transfert?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockTransferStatusFieldUpdateOperationsInput | $Enums.StockTransferStatus
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type StockInventoryUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_inventaire?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    portee?: EnumStockInventoryScopeFieldUpdateOperationsInput | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockInventoryStatusFieldUpdateOperationsInput | $Enums.StockInventoryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: StockInventoryLineUpdateManyWithoutInventaireNestedInput
+  }
+
+  export type StockInventoryUncheckedUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_inventaire?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    portee?: EnumStockInventoryScopeFieldUpdateOperationsInput | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockInventoryStatusFieldUpdateOperationsInput | $Enums.StockInventoryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: StockInventoryLineUncheckedUpdateManyWithoutInventaireNestedInput
+  }
+
+  export type StockInventoryUncheckedUpdateManyWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_inventaire?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    portee?: EnumStockInventoryScopeFieldUpdateOperationsInput | $Enums.StockInventoryScope
+    date_inventaire?: DateTimeFieldUpdateOperationsInput | Date | string
+    statut?: EnumStockInventoryStatusFieldUpdateOperationsInput | $Enums.StockInventoryStatus
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type StockFiscalYearClosureUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    exercice?: IntFieldUpdateOperationsInput | number
+    date_cloture?: DateTimeFieldUpdateOperationsInput | Date | string
+    qte_cloture?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    cloture_by?: StringFieldUpdateOperationsInput | string
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_closuresNestedInput
+  }
+
+  export type StockFiscalYearClosureUncheckedUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    exercice?: IntFieldUpdateOperationsInput | number
+    date_cloture?: DateTimeFieldUpdateOperationsInput | Date | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_cloture?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    cloture_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockFiscalYearClosureUncheckedUpdateManyWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    exercice?: IntFieldUpdateOperationsInput | number
+    date_cloture?: DateTimeFieldUpdateOperationsInput | Date | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_cloture?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_cloture_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cloture_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    cloture_by?: StringFieldUpdateOperationsInput | string
+  }
+
   export type StockMovementCreateManyMouvement_origineInput = {
     id?: string
     tenant_id: string
@@ -139556,6 +151773,134 @@ export namespace Prisma {
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockTransferLineCreateManyTransfertInput = {
+    id?: string
+    tenant_id: string
+    ordre?: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockTransferLineUpdateWithoutTransfertInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_transfer_linesNestedInput
+  }
+
+  export type StockTransferLineUncheckedUpdateWithoutTransfertInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockTransferLineUncheckedUpdateManyWithoutTransfertInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockInventoryLineCreateManyInventaireInput = {
+    id?: string
+    tenant_id: string
+    ordre?: number
+    article_id: string
+    code_article_snapshot: string
+    designation_snapshot_fr: string
+    designation_snapshot_ar?: string | null
+    unite_code_snapshot: string
+    qte_theorique: Decimal | DecimalJsLike | number | string
+    qte_comptee?: Decimal | DecimalJsLike | number | string | null
+    ecart?: Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: string | null
+  }
+
+  export type StockInventoryLineUpdateWithoutInventaireInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_comptee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ecart?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: NullableStringFieldUpdateOperationsInput | string | null
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_inventory_linesNestedInput
+  }
+
+  export type StockInventoryLineUncheckedUpdateWithoutInventaireInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_comptee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ecart?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: NullableStringFieldUpdateOperationsInput | string | null
+  }
+
+  export type StockInventoryLineUncheckedUpdateManyWithoutInventaireInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    ordre?: IntFieldUpdateOperationsInput | number
+    article_id?: StringFieldUpdateOperationsInput | string
+    code_article_snapshot?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_fr?: StringFieldUpdateOperationsInput | string
+    designation_snapshot_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    unite_code_snapshot?: StringFieldUpdateOperationsInput | string
+    qte_theorique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_comptee?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    ecart?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    cump_reference_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    valeur_ecart_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    motif_ecart?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
 
