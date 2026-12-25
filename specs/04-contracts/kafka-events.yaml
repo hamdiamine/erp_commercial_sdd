@@ -150,6 +150,20 @@ channels:
         $ref: '#/components/messages/CommercialCashSessionMovementRecorded'
       cashSessionClosed:
         $ref: '#/components/messages/CommercialCashSessionClosed'
+      stockMovementRecorded:
+        $ref: '#/components/messages/CommercialStockMovementRecorded'
+      stockTransferValidated:
+        $ref: '#/components/messages/CommercialStockTransferValidated'
+      stockInventoryValidated:
+        $ref: '#/components/messages/CommercialStockInventoryValidated'
+      purchaseOrderValidated:
+        $ref: '#/components/messages/CommercialPurchaseOrderValidated'
+      purchaseReceiptValidated:
+        $ref: '#/components/messages/CommercialPurchaseReceiptValidated'
+      purchaseInvoiceValidated:
+        $ref: '#/components/messages/CommercialPurchaseInvoiceValidated'
+      purchaseCreditNoteValidated:
+        $ref: '#/components/messages/CommercialPurchaseCreditNoteValidated'
 
 operations:
   publishAuthEvents:
@@ -1626,3 +1640,150 @@ components:
                   ecart_tnd: { $ref: '#/components/schemas/TndAmountString' }
                   justification_ecart: { type: string, nullable: true }
                   date_cloture: { type: string, format: date-time }
+
+    CommercialStockMovementRecorded:
+      name: commercial.stock.movement.recorded
+      title: Enregistrement d'un mouvement immuable dans le Grand Livre de stock (stk_mouvement)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.stock.movement.recorded
+              payload:
+                type: object
+                required: [movement_id, depot_id, article_id, type_mouvement, sens, quantite, cout_unitaire_tnd, cump_apres_tnd, stock_apres, source_doc_type]
+                properties:
+                  movement_id: { type: string, format: uuid }
+                  depot_id: { type: string, format: uuid }
+                  article_id: { type: string, format: uuid }
+                  type_mouvement: { type: string }
+                  sens: { type: string, enum: [ENTREE, SORTIE] }
+                  quantite: { type: string }
+                  cout_unitaire_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  cump_apres_tnd: { $ref: '#/components/schemas/TndAmountString' }
+                  stock_apres: { type: string }
+                  source_doc_type: { type: string }
+                  source_doc_id: { type: string, format: uuid, nullable: true }
+                  alerte_stock_negatif: { type: boolean }
+
+    CommercialStockTransferValidated:
+      name: commercial.stock.transfer.validated
+      title: Validation d'un transfert inter-dépôts atomique
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.stock.transfer.validated
+              payload:
+                type: object
+                required: [transfer_id, numero_transfert, depot_source_id, depot_destination_id, nb_lignes]
+                properties:
+                  transfer_id: { type: string, format: uuid }
+                  numero_transfert: { type: string }
+                  depot_source_id: { type: string, format: uuid }
+                  depot_destination_id: { type: string, format: uuid }
+                  nb_lignes: { type: integer }
+
+    CommercialStockInventoryValidated:
+      name: commercial.stock.inventory.validated
+      title: Validation d'un inventaire physique avec génération des mouvements d'écart
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.stock.inventory.validated
+              payload:
+                type: object
+                required: [inventory_id, numero_inventaire, depot_id, nb_lignes_ecart]
+                properties:
+                  inventory_id: { type: string, format: uuid }
+                  numero_inventaire: { type: string }
+                  depot_id: { type: string, format: uuid }
+                  nb_lignes_ecart: { type: integer }
+
+    CommercialPurchaseOrderValidated:
+      name: commercial.purchase.order.validated
+      title: Validation d'un Bon de Commande Fournisseur
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.purchase.order.validated
+              payload:
+                type: object
+                required: [purchase_order_id, numero_commande, fournisseur_id, total_ttc]
+                properties:
+                  purchase_order_id: { type: string, format: uuid }
+                  numero_commande: { type: string }
+                  fournisseur_id: { type: string, format: uuid }
+                  total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+
+    CommercialPurchaseReceiptValidated:
+      name: commercial.purchase.receipt.validated
+      title: Validation d'un Bon de Réception (génère ENTREE_ACHAT et CUMP)
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.purchase.receipt.validated
+              payload:
+                type: object
+                required: [receipt_id, numero_br, fournisseur_id, depot_id, total_ttc]
+                properties:
+                  receipt_id: { type: string, format: uuid }
+                  numero_br: { type: string }
+                  fournisseur_id: { type: string, format: uuid }
+                  depot_id: { type: string, format: uuid }
+                  total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+
+    CommercialPurchaseInvoiceValidated:
+      name: commercial.purchase.invoice.validated
+      title: Validation définitive et immuable d'une Facture Fournisseur
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.purchase.invoice.validated
+              payload:
+                type: object
+                required: [invoice_id, numero_interne, numero_facture_fournisseur, fournisseur_id, net_a_payer_ttc, stock_mouvement_genere]
+                properties:
+                  invoice_id: { type: string, format: uuid }
+                  numero_interne: { type: string }
+                  numero_facture_fournisseur: { type: string }
+                  fournisseur_id: { type: string, format: uuid }
+                  net_a_payer_ttc: { $ref: '#/components/schemas/TndAmountString' }
+                  stock_mouvement_genere: { type: boolean }
+
+    CommercialPurchaseCreditNoteValidated:
+      name: commercial.purchase.credit_note.validated
+      title: Validation définitive d'un Avoir Fournisseur
+      payload:
+        allOf:
+          - $ref: '#/components/schemas/EventEnvelope'
+          - type: object
+            properties:
+              event_type:
+                const: commercial.purchase.credit_note.validated
+              payload:
+                type: object
+                required: [credit_note_id, numero_interne, numero_avoir_fournisseur, fournisseur_id, montant_ttc, retour_stock]
+                properties:
+                  credit_note_id: { type: string, format: uuid }
+                  numero_interne: { type: string }
+                  numero_avoir_fournisseur: { type: string }
+                  fournisseur_id: { type: string, format: uuid }
+                  montant_ttc: { $ref: '#/components/schemas/TndAmountString' }
+                  retour_stock: { type: boolean }

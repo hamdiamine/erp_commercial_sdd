@@ -69,6 +69,24 @@ tags:
     description: Portefeuille chèques/traites et bordereaux de remise en banque (avec PDF guichet)
   - name: Treasury - Sessions
     description: Sessions de caisse optionnelles (ouverture unique, appoint/retrait, Clôture Z et Rapport Z PDF)
+  - name: Referentials - Suppliers
+    description: CRUD Master Data Fournisseurs (ref_fournisseur — Phase 2 Lot 1)
+  - name: Inventory - Warehouses
+    description: Gestion multi-dépôts par tenant et dépôt principal par défaut (stk_depot)
+  - name: Inventory - Stock
+    description: États de stock par dépôt, CUMP, Grand Livre immuable (stk_mouvement) et ajustements manuels
+  - name: Inventory - Transfers
+    description: Transferts inter-dépôts atomiques (stk_transfert)
+  - name: Inventory - Inventories
+    description: Inventaires physiques, comptages et régularisations d'écarts (stk_inventaire)
+  - name: Purchasing - Orders
+    description: Bons de Commande Fournisseur (ach_commande)
+  - name: Purchasing - GoodsReceipts
+    description: Bons de Réception (ach_bon_reception) depuis BC ou directs avec impact stock & CUMP
+  - name: Purchasing - Invoices
+    description: Factures Fournisseurs (ach_facture) depuis 1..N BR ou directes, fiscalité TN et unicité numéro fournisseur
+  - name: Purchasing - CreditNotes
+    description: Avoirs Fournisseurs (ach_avoir) financiers ou avec retour en stock (RETOUR_FOURNISSEUR)
 
 security:
   - bearerAuth: []
@@ -4921,6 +4939,1140 @@ paths:
         '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
 
+  # ============================================================================
+  # REFERENTIALS — SUPPLIERS (Phase 2 Lot 1)
+  # ============================================================================
+  /api/referentials/suppliers:
+    get:
+      tags: [Referentials - Suppliers]
+      summary: Lister les fournisseurs du tenant courant
+      x-required-permissions-any: [referentials:read, suppliers:manage, purchasing:read]
+      parameters:
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: categorie_fournisseur
+          in: query
+          schema: { $ref: '#/components/schemas/SupplierCategory' }
+        - name: statut
+          in: query
+          schema: { type: string, enum: [ACTIF, INACTIF] }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Liste paginée des fournisseurs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Supplier' }
+                  meta: { $ref: '#/components/schemas/PaginationMeta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Referentials - Suppliers]
+      summary: Créer un fournisseur
+      x-required-permissions: [suppliers:manage]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateSupplierRequest' }
+      responses:
+        '201':
+          description: Fournisseur créé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Supplier' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/referentials/suppliers/{id}:
+    get:
+      tags: [Referentials - Suppliers]
+      summary: Consulter le détail d'un fournisseur
+      x-required-permissions-any: [referentials:read, suppliers:manage, purchasing:read]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du fournisseur
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Supplier' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Referentials - Suppliers]
+      summary: Modifier un fournisseur (avec contrôle version_lock)
+      x-required-permissions: [suppliers:manage]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateSupplierRequest' }
+      responses:
+        '200':
+          description: Fournisseur mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Supplier' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/referentials/suppliers/{id}/status:
+    patch:
+      tags: [Referentials - Suppliers]
+      summary: Activer ou désactiver logiquement un fournisseur
+      x-required-permissions: [suppliers:manage]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateActiveStatusRequest' }
+      responses:
+        '200':
+          description: Statut du fournisseur mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Supplier' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ============================================================================
+  # INVENTORY — WAREHOUSES, STOCK, TRANSFERS & INVENTORIES (Phase 2 Lot 1)
+  # ============================================================================
+  /api/inventory/warehouses:
+    get:
+      tags: [Inventory - Warehouses]
+      summary: Lister les dépôts du tenant courant
+      x-required-permissions-any: [inventory:read, warehouse:manage, sales:read, purchasing:read]
+      parameters:
+        - name: statut
+          in: query
+          schema: { type: string, enum: [ACTIF, INACTIF] }
+        - name: type_depot
+          in: query
+          schema: { $ref: '#/components/schemas/WarehouseType' }
+      responses:
+        '200':
+          description: Liste des dépôts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/Warehouse' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+    post:
+      tags: [Inventory - Warehouses]
+      summary: Créer un dépôt
+      x-required-permissions: [warehouse:manage]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateWarehouseRequest' }
+      responses:
+        '201':
+          description: Dépôt créé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Warehouse' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/warehouses/{id}:
+    get:
+      tags: [Inventory - Warehouses]
+      summary: Consulter le détail d'un dépôt
+      x-required-permissions-any: [inventory:read, warehouse:manage]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du dépôt
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Warehouse' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Inventory - Warehouses]
+      summary: Modifier un dépôt
+      x-required-permissions: [warehouse:manage]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateWarehouseRequest' }
+      responses:
+        '200':
+          description: Dépôt mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Warehouse' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/warehouses/{id}/status:
+    patch:
+      tags: [Inventory - Warehouses]
+      summary: Activer ou désactiver un dépôt (interdit sur le dépôt par défaut courant)
+      x-required-permissions: [warehouse:manage]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateActiveStatusRequest' }
+      responses:
+        '200':
+          description: Statut du dépôt mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Warehouse' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/warehouses/{id}/set-default:
+    patch:
+      tags: [Inventory - Warehouses]
+      summary: Définir atomiquement ce dépôt actif comme dépôt par défaut du tenant
+      x-required-permissions: [warehouse:manage]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Nouveau dépôt par défaut
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/Warehouse' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/stock:
+    get:
+      tags: [Inventory - Stock]
+      summary: Consulter les soldes de stock et CUMP par dépôt et article
+      x-required-permissions-any: [inventory:read, sales:read, purchasing:read]
+      parameters:
+        - name: depot_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: article_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: search
+          in: query
+          schema: { type: string }
+        - name: alert_only
+          in: query
+          description: Filtre uniquement les articles en stock bas (qte_disponible <= seuil_alerte_stock) ou négatif
+          schema: { type: boolean }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+      responses:
+        '200':
+          description: Soldes de stock matérialisés et valorisation CUMP
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta, total_valeur_stock_tnd]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/StockLevel' }
+                  meta: { $ref: '#/components/schemas/PaginationMeta' }
+                  total_valeur_stock_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/inventory/movements:
+    get:
+      tags: [Inventory - Stock]
+      summary: Consulter le Grand Livre immuable des mouvements de stock (stk_mouvement)
+      x-required-permissions: [inventory:read]
+      parameters:
+        - name: depot_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: article_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: type_mouvement
+          in: query
+          schema: { $ref: '#/components/schemas/StockMovementType' }
+        - name: date_from
+          in: query
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          schema: { type: string, format: date }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 25 }
+      responses:
+        '200':
+          description: Liste paginée des mouvements de stock
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/StockMovement' }
+                  meta: { $ref: '#/components/schemas/PaginationMeta' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+
+  /api/inventory/adjustments:
+    post:
+      tags: [Inventory - Stock]
+      summary: Enregistrer un ajustement manuel de stock (AJUSTEMENT_MANUEL)
+      x-required-permissions: [stock:adjust]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateStockAdjustmentRequest' }
+      responses:
+        '201':
+          description: Mouvement d'ajustement enregistré
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [movement, warnings]
+                properties:
+                  movement: { $ref: '#/components/schemas/StockMovement' }
+                  warnings:
+                    type: array
+                    items: { $ref: '#/components/schemas/StockWarning' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/transfers:
+    get:
+      tags: [Inventory - Transfers]
+      summary: Lister les transferts inter-dépôts
+      x-required-permissions: [inventory:read]
+      parameters:
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/StockTransferStatus' }
+        - name: depot_source_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: depot_destination_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Liste paginée des transferts
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/StockTransfer' }
+                  meta: { $ref: '#/components/schemas/PaginationMeta' }
+    post:
+      tags: [Inventory - Transfers]
+      summary: Créer un brouillon de transfert inter-dépôts
+      x-required-permissions: [stock_transfer:create]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateStockTransferRequest' }
+      responses:
+        '201':
+          description: Transfert créé en brouillon
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockTransfer' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/inventory/transfers/{id}:
+    get:
+      tags: [Inventory - Transfers]
+      summary: Consulter le détail d'un transfert inter-dépôts
+      x-required-permissions: [inventory:read]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du transfert
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockTransfer' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Inventory - Transfers]
+      summary: Modifier un transfert en statut BROUILLON
+      x-required-permissions: [stock_transfer:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateStockTransferRequest' }
+      responses:
+        '200':
+          description: Transfert mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockTransfer' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/transfers/{id}/validate:
+    post:
+      tags: [Inventory - Transfers]
+      summary: Valider un transfert (génère atomiquement TRANSFERT_SORTIE + TRANSFERT_ENTREE)
+      x-required-permissions: [stock_transfer:validate]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Transfert validé
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [transfer, warnings]
+                properties:
+                  transfer: { $ref: '#/components/schemas/StockTransfer' }
+                  warnings:
+                    type: array
+                    items: { $ref: '#/components/schemas/StockWarning' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/transfers/{id}/cancel:
+    post:
+      tags: [Inventory - Transfers]
+      summary: Annuler un transfert en statut BROUILLON
+      x-required-permissions: [stock_transfer:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [motif]
+              properties:
+                motif: { type: string, minLength: 3 }
+      responses:
+        '200':
+          description: Transfert annulé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockTransfer' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/inventories:
+    get:
+      tags: [Inventory - Inventories]
+      summary: Lister les inventaires physiques
+      x-required-permissions: [inventory:read]
+      parameters:
+        - name: depot_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/StockInventoryStatus' }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Liste paginée des inventaires
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/StockInventory' }
+                  meta: { $ref: '#/components/schemas/PaginationMeta' }
+    post:
+      tags: [Inventory - Inventories]
+      summary: Créer un inventaire physique (gèle le snapshot qte_theorique du dépôt)
+      x-required-permissions: [stock_inventory:create]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateStockInventoryRequest' }
+      responses:
+        '201':
+          description: Inventaire créé en brouillon avec lignes snapshotées
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockInventory' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/inventories/{id}:
+    get:
+      tags: [Inventory - Inventories]
+      summary: Consulter le détail et les lignes d'un inventaire physique
+      x-required-permissions: [inventory:read]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail de l'inventaire
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockInventory' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/inventory/inventories/{id}/counts:
+    patch:
+      tags: [Inventory - Inventories]
+      summary: Saisir les quantités comptées (calcule les écarts et bascule en EN_COURS)
+      x-required-permissions: [stock_inventory:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/UpdateInventoryCountsRequest' }
+      responses:
+        '200':
+          description: Comptages enregistrés
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockInventory' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/inventories/{id}/validate:
+    post:
+      tags: [Inventory - Inventories]
+      summary: Valider un inventaire (génère INVENTAIRE_PLUS / INVENTAIRE_MOINS pour chaque écart non nul)
+      x-required-permissions: [stock_inventory:validate]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Inventaire validé et mouvements générés
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockInventory' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/inventory/inventories/{id}/cancel:
+    post:
+      tags: [Inventory - Inventories]
+      summary: Annuler un inventaire en statut BROUILLON ou EN_COURS
+      x-required-permissions: [stock_inventory:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [motif]
+              properties:
+                motif: { type: string, minLength: 3 }
+      responses:
+        '200':
+          description: Inventaire annulé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/StockInventory' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  # ============================================================================
+  # PURCHASING — ORDERS, RECEIPTS, INVOICES & CREDIT NOTES (Phase 2 Lot 1)
+  # ============================================================================
+  /api/purchasing/orders:
+    get:
+      tags: [Purchasing - Orders]
+      summary: Lister les Bons de Commande Fournisseur
+      x-required-permissions: [purchasing:read]
+      parameters:
+        - name: fournisseur_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/PurchaseOrderStatus' }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Liste paginée des BC Fournisseur
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/PurchaseOrder' }
+                  meta: { $ref: '#/components/schemas/PaginationMeta' }
+    post:
+      tags: [Purchasing - Orders]
+      summary: Créer un Bon de Commande Fournisseur
+      x-required-permissions: [purchase_order:create]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreatePurchaseOrderRequest' }
+      responses:
+        '201':
+          description: BC Fournisseur créé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PurchaseOrder' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/purchasing/orders/{id}:
+    get:
+      tags: [Purchasing - Orders]
+      summary: Consulter un Bon de Commande Fournisseur
+      x-required-permissions: [purchasing:read]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du BC Fournisseur
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PurchaseOrder' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Purchasing - Orders]
+      summary: Modifier un BC Fournisseur en statut BROUILLON
+      x-required-permissions: [purchase_order:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreatePurchaseOrderRequest' }
+      responses:
+        '200':
+          description: BC Fournisseur mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PurchaseOrder' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/orders/{id}/validate:
+    post:
+      tags: [Purchasing - Orders]
+      summary: Valider un Bon de Commande Fournisseur
+      x-required-permissions: [purchase_order:validate]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: BC Fournisseur validé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PurchaseOrder' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/orders/{id}/close:
+    post:
+      tags: [Purchasing - Orders]
+      summary: Solder un BC Fournisseur (clôture du reliquat non reçu)
+      x-required-permissions: [purchase_order:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [motif]
+              properties:
+                motif: { type: string, minLength: 3 }
+      responses:
+        '200':
+          description: BC Fournisseur soldé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PurchaseOrder' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/orders/{id}/cancel:
+    post:
+      tags: [Purchasing - Orders]
+      summary: Annuler un BC Fournisseur sans réception ni facture associée
+      x-required-permissions: [purchase_order:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              type: object
+              required: [motif]
+              properties:
+                motif: { type: string, minLength: 3 }
+      responses:
+        '200':
+          description: BC Fournisseur annulé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/PurchaseOrder' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/receipts:
+    get:
+      tags: [Purchasing - GoodsReceipts]
+      summary: Lister les Bons de Réception
+      x-required-permissions: [purchasing:read]
+      parameters:
+        - name: fournisseur_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: commande_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: depot_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/GoodsReceiptStatus' }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Liste paginée des Bons de Réception
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/GoodsReceipt' }
+                  meta: { $ref: '#/components/schemas/PaginationMeta' }
+    post:
+      tags: [Purchasing - GoodsReceipts]
+      summary: Créer un Bon de Réception (depuis BC ou BR direct sans BC)
+      x-required-permissions: [goods_receipt:create]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateGoodsReceiptRequest' }
+      responses:
+        '201':
+          description: Bon de Réception créé en brouillon
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GoodsReceipt' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+
+  /api/purchasing/receipts/{id}:
+    get:
+      tags: [Purchasing - GoodsReceipts]
+      summary: Consulter le détail d'un Bon de Réception
+      x-required-permissions: [purchasing:read]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail du BR
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GoodsReceipt' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Purchasing - GoodsReceipts]
+      summary: Modifier un Bon de Réception en statut BROUILLON
+      x-required-permissions: [goods_receipt:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateGoodsReceiptRequest' }
+      responses:
+        '200':
+          description: BR mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GoodsReceipt' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/receipts/{id}/validate:
+    post:
+      tags: [Purchasing - GoodsReceipts]
+      summary: Valider un Bon de Réception (génère ENTREE_ACHAT et recalcule le CUMP)
+      x-required-permissions: [goods_receipt:validate]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: BR validé et entrées de stock générées
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GoodsReceipt' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/receipts/{id}/cancel:
+    post:
+      tags: [Purchasing - GoodsReceipts]
+      summary: Annuler un Bon de Réception en statut BROUILLON
+      x-required-permissions: [goods_receipt:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: BR annulé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/GoodsReceipt' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/invoices:
+    get:
+      tags: [Purchasing - Invoices]
+      summary: Lister les Factures Fournisseurs
+      x-required-permissions: [purchasing:read]
+      parameters:
+        - name: fournisseur_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/SupplierInvoiceStatus' }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Liste paginée des Factures Fournisseurs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/SupplierInvoice' }
+                  meta: { $ref: '#/components/schemas/PaginationMeta' }
+    post:
+      tags: [Purchasing - Invoices]
+      summary: Créer une Facture Fournisseur (consolidée multi-BR, depuis BC ou directe)
+      x-required-permissions: [supplier_invoice:create]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateSupplierInvoiceRequest' }
+      responses:
+        '201':
+          description: Facture Fournisseur créée en brouillon
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SupplierInvoice' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/invoices/{id}:
+    get:
+      tags: [Purchasing - Invoices]
+      summary: Consulter le détail d'une Facture Fournisseur
+      x-required-permissions: [purchasing:read]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail de la Facture Fournisseur
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SupplierInvoice' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Purchasing - Invoices]
+      summary: Modifier une Facture Fournisseur en statut BROUILLON (strictement interdit si VALIDEE)
+      x-required-permissions: [supplier_invoice:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateSupplierInvoiceRequest' }
+      responses:
+        '200':
+          description: Facture Fournisseur mise à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SupplierInvoice' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/invoices/{id}/validate:
+    post:
+      tags: [Purchasing - Invoices]
+      summary: Valider une Facture Fournisseur (immuable ; génère ENTREE_ACHAT uniquement sur lignes directes sans BR)
+      x-required-permissions: [supplier_invoice:validate]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Facture Fournisseur validée
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SupplierInvoice' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/invoices/{id}/cancel:
+    post:
+      tags: [Purchasing - Invoices]
+      summary: Annuler une Facture Fournisseur en statut BROUILLON
+      x-required-permissions: [supplier_invoice:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Facture Fournisseur annulée
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SupplierInvoice' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/credit-notes:
+    get:
+      tags: [Purchasing - CreditNotes]
+      summary: Lister les Avoirs Fournisseurs
+      x-required-permissions: [purchasing:read]
+      parameters:
+        - name: fournisseur_id
+          in: query
+          schema: { type: string, format: uuid }
+        - name: statut
+          in: query
+          schema: { $ref: '#/components/schemas/SupplierCreditNoteStatus' }
+        - name: page
+          in: query
+          schema: { type: integer, minimum: 1, default: 1 }
+        - name: limit
+          in: query
+          schema: { type: integer, minimum: 1, maximum: 100, default: 20 }
+      responses:
+        '200':
+          description: Liste paginée des Avoirs Fournisseurs
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [data, meta]
+                properties:
+                  data:
+                    type: array
+                    items: { $ref: '#/components/schemas/SupplierCreditNote' }
+                  meta: { $ref: '#/components/schemas/PaginationMeta' }
+    post:
+      tags: [Purchasing - CreditNotes]
+      summary: Créer un Avoir Fournisseur (financier ou avec retour_stock)
+      x-required-permissions: [supplier_credit_note:create]
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateSupplierCreditNoteRequest' }
+      responses:
+        '201':
+          description: Avoir Fournisseur créé en brouillon
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SupplierCreditNote' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/credit-notes/{id}:
+    get:
+      tags: [Purchasing - CreditNotes]
+      summary: Consulter le détail d'un Avoir Fournisseur
+      x-required-permissions: [purchasing:read]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Détail de l'Avoir Fournisseur
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SupplierCreditNote' }
+        '404': { $ref: '#/components/responses/NotFound' }
+    patch:
+      tags: [Purchasing - CreditNotes]
+      summary: Modifier un Avoir Fournisseur en statut BROUILLON
+      x-required-permissions: [supplier_credit_note:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema: { $ref: '#/components/schemas/CreateSupplierCreditNoteRequest' }
+      responses:
+        '200':
+          description: Avoir Fournisseur mis à jour
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SupplierCreditNote' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/credit-notes/{id}/validate:
+    post:
+      tags: [Purchasing - CreditNotes]
+      summary: Valider un Avoir Fournisseur (génère RETOUR_FOURNISSEUR si retour_stock = true)
+      x-required-permissions: [supplier_credit_note:validate]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Avoir Fournisseur validé
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [credit_note, warnings]
+                properties:
+                  credit_note: { $ref: '#/components/schemas/SupplierCreditNote' }
+                  warnings:
+                    type: array
+                    items: { $ref: '#/components/schemas/StockWarning' }
+        '400': { $ref: '#/components/responses/BadRequest' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
+  /api/purchasing/credit-notes/{id}/cancel:
+    post:
+      tags: [Purchasing - CreditNotes]
+      summary: Annuler un Avoir Fournisseur en statut BROUILLON
+      x-required-permissions: [supplier_credit_note:create]
+      parameters:
+        - $ref: '#/components/parameters/ResourceId'
+      responses:
+        '200':
+          description: Avoir Fournisseur annulé
+          content:
+            application/json:
+              schema: { $ref: '#/components/schemas/SupplierCreditNote' }
+        '404': { $ref: '#/components/responses/NotFound' }
+        '409': { $ref: '#/components/responses/Conflict' }
+
 components:
   securitySchemes:
     bearerAuth:
@@ -6061,6 +7213,16 @@ components:
         statut:
           type: string
           enum: [ACTIF, INACTIF, OBSOLETE]
+        mode_gestion_stock:
+          $ref: '#/components/schemas/StockManagementMode'
+        politique_stock_negatif:
+          $ref: '#/components/schemas/NegativeStockPolicy'
+        seuil_alerte_stock:
+          type: [string, 'null']
+          example: '5.000'
+        stock_securite:
+          type: [string, 'null']
+          example: '2.000'
         version_lock:
           type: integer
 
@@ -9402,3 +10564,496 @@ components:
             nbFacturesAnalysees: { type: integer, minimum: 0 }
             nbIncidentsImpayes12m: { type: integer, minimum: 0 }
             montantIncidentsImpayes12mTnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    # ==========================================================================
+    # SCHEMAS — INVENTORY, STOCK & PURCHASING (Phase 2 Lot 1)
+    # ==========================================================================
+    StockManagementMode:
+      type: string
+      enum: [NON_STOCKE, QUANTITE, SERIE]
+
+    NegativeStockPolicy:
+      type: string
+      enum: [HERITE_TENANT, BLOQUE, ALERTE, AUTORISE]
+
+    WarehouseType:
+      type: string
+      enum: [PRINCIPAL, SAV, DEMO, TRANSIT, AUTRE]
+
+    StockMovementType:
+      type: string
+      enum:
+        - ENTREE_ACHAT
+        - SORTIE_VENTE
+        - RETOUR_CLIENT
+        - RETOUR_FOURNISSEUR
+        - TRANSFERT_SORTIE
+        - TRANSFERT_ENTREE
+        - INVENTAIRE_PLUS
+        - INVENTAIRE_MOINS
+        - AJUSTEMENT_MANUEL
+
+    StockMovementDirection:
+      type: string
+      enum: [ENTREE, SORTIE]
+
+    StockTransferStatus:
+      type: string
+      enum: [BROUILLON, VALIDE, ANNULE]
+
+    StockInventoryScope:
+      type: string
+      enum: [COMPLET, PARTIEL]
+
+    StockInventoryStatus:
+      type: string
+      enum: [BROUILLON, EN_COURS, VALIDE, ANNULE]
+
+    SupplierCategory:
+      type: string
+      enum: [LOCAL, ETRANGER, ETAT, AUTRE]
+
+    SupplierVatRegime:
+      type: string
+      enum: [ASSUJETTI, NON_ASSUJETTI, SUSPENSION]
+
+    PurchaseOrderStatus:
+      type: string
+      enum: [BROUILLON, VALIDE, RECUE_PARTIELLEMENT, RECUE, SOLDEE, ANNULEE]
+
+    GoodsReceiptStatus:
+      type: string
+      enum: [BROUILLON, VALIDE, FACTURE_PARTIELLEMENT, FACTURE, ANNULE]
+
+    SupplierInvoiceStatus:
+      type: string
+      enum: [BROUILLON, VALIDEE, ANNULEE]
+
+    SupplierCreditNoteStatus:
+      type: string
+      enum: [BROUILLON, VALIDEE, ANNULEE]
+
+    StockWarning:
+      type: object
+      required: [code, article_id, depot_id, stock_apres]
+      properties:
+        code: { type: string, example: WARN-STK-NEGATIVE-STOCK }
+        article_id: { type: string, format: uuid }
+        depot_id: { type: string, format: uuid }
+        stock_apres: { type: string, example: '-2.000' }
+
+    Supplier:
+      type: object
+      required: [id, tenant_id, code, raison_sociale, categorie_fournisseur, regime_tva, delai_paiement_jours, devise_defaut, statut, version_lock]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        code: { type: string }
+        raison_sociale: { type: string }
+        matricule_fiscal: { type: [string, 'null'] }
+        registre_rne: { type: [string, 'null'] }
+        categorie_fournisseur: { $ref: '#/components/schemas/SupplierCategory' }
+        regime_tva: { $ref: '#/components/schemas/SupplierVatRegime' }
+        delai_paiement_jours: { type: integer, minimum: 0 }
+        devise_defaut: { type: string, example: TND }
+        modalite_paiement_id: { type: [string, 'null'], format: uuid }
+        email: { type: [string, 'null'] }
+        telephone: { type: [string, 'null'] }
+        adresse: { type: [string, 'null'] }
+        contacts_json:
+          type: array
+          items: { type: object }
+        statut: { type: string, enum: [ACTIF, INACTIF] }
+        version_lock: { type: integer }
+
+    CreateSupplierRequest:
+      type: object
+      required: [code, raison_sociale, categorie_fournisseur, regime_tva]
+      properties:
+        code: { type: string, minLength: 2, maxLength: 30 }
+        raison_sociale: { type: string, minLength: 2, maxLength: 200 }
+        matricule_fiscal: { type: [string, 'null'], maxLength: 30 }
+        registre_rne: { type: [string, 'null'], maxLength: 40 }
+        categorie_fournisseur: { $ref: '#/components/schemas/SupplierCategory' }
+        regime_tva: { $ref: '#/components/schemas/SupplierVatRegime' }
+        delai_paiement_jours: { type: integer, minimum: 0, default: 30 }
+        devise_defaut: { type: string, default: TND }
+        modalite_paiement_id: { type: [string, 'null'], format: uuid }
+        email: { type: [string, 'null'], format: email }
+        telephone: { type: [string, 'null'] }
+        adresse: { type: [string, 'null'] }
+        contacts_json:
+          type: array
+          items: { type: object }
+
+    UpdateSupplierRequest:
+      allOf:
+        - $ref: '#/components/schemas/CreateSupplierRequest'
+        - type: object
+          properties:
+            version_lock: { type: integer }
+
+    Warehouse:
+      type: object
+      required: [id, tenant_id, code, libelle_fr, type_depot, est_defaut, statut, version_lock]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        code: { type: string }
+        libelle_fr: { type: string }
+        libelle_ar: { type: [string, 'null'] }
+        adresse: { type: [string, 'null'] }
+        type_depot: { $ref: '#/components/schemas/WarehouseType' }
+        est_defaut: { type: boolean }
+        statut: { type: string, enum: [ACTIF, INACTIF] }
+        version_lock: { type: integer }
+
+    CreateWarehouseRequest:
+      type: object
+      required: [code, libelle_fr, type_depot]
+      properties:
+        code: { type: string, minLength: 2, maxLength: 30 }
+        libelle_fr: { type: string, minLength: 2, maxLength: 150 }
+        libelle_ar: { type: [string, 'null'], maxLength: 150 }
+        adresse: { type: [string, 'null'] }
+        type_depot: { $ref: '#/components/schemas/WarehouseType' }
+        est_defaut: { type: boolean, default: false }
+
+    UpdateWarehouseRequest:
+      allOf:
+        - $ref: '#/components/schemas/CreateWarehouseRequest'
+        - type: object
+          properties:
+            version_lock: { type: integer }
+
+    StockLevel:
+      type: object
+      required: [id, tenant_id, depot_id, article_id, qte_physique, qte_reservee, qte_disponible, cump_tnd, valeur_stock_tnd]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        depot_id: { type: string, format: uuid }
+        article_id: { type: string, format: uuid }
+        qte_physique: { type: string, example: '25.000' }
+        qte_reservee: { type: string, example: '5.000' }
+        qte_disponible: { type: string, example: '20.000' }
+        cump_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        valeur_stock_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        derniere_entree_at: { type: [string, 'null'], format: date-time }
+        derniere_sortie_at: { type: [string, 'null'], format: date-time }
+
+    StockMovement:
+      type: object
+      required: [id, tenant_id, depot_id, article_id, type_mouvement, sens, quantite, cout_unitaire_tnd, valeur_totale_tnd, cump_apres_tnd, stock_apres, source_doc_type, date_mouvement]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        depot_id: { type: string, format: uuid }
+        article_id: { type: string, format: uuid }
+        type_mouvement: { $ref: '#/components/schemas/StockMovementType' }
+        sens: { $ref: '#/components/schemas/StockMovementDirection' }
+        quantite: { type: string, example: '10.000' }
+        cout_unitaire_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        valeur_totale_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        cump_apres_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        stock_apres: { type: string, example: '30.000' }
+        source_doc_type: { type: string }
+        source_doc_id: { type: [string, 'null'], format: uuid }
+        source_doc_numero: { type: [string, 'null'] }
+        motif: { type: [string, 'null'] }
+        date_mouvement: { type: string, format: date-time }
+        created_by: { type: string, format: uuid }
+
+    CreateStockAdjustmentRequest:
+      type: object
+      required: [depot_id, article_id, sens, quantite, motif]
+      properties:
+        depot_id: { type: string, format: uuid }
+        article_id: { type: string, format: uuid }
+        sens: { $ref: '#/components/schemas/StockMovementDirection' }
+        quantite: { type: string, example: '5.000' }
+        cout_unitaire_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        motif: { type: string, minLength: 5 }
+
+    StockTransferLineInput:
+      type: object
+      required: [article_id, quantite]
+      properties:
+        article_id: { type: string, format: uuid }
+        quantite: { type: string, example: '10.000' }
+
+    CreateStockTransferRequest:
+      type: object
+      required: [depot_source_id, depot_destination_id, date_transfert, lignes]
+      properties:
+        depot_source_id: { type: string, format: uuid }
+        depot_destination_id: { type: string, format: uuid }
+        date_transfert: { type: string, format: date }
+        notes: { type: [string, 'null'] }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/StockTransferLineInput' }
+
+    StockTransfer:
+      type: object
+      required: [id, tenant_id, numero_transfert, depot_source_id, depot_destination_id, date_transfert, statut, version_lock]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_transfert: { type: string }
+        depot_source_id: { type: string, format: uuid }
+        depot_destination_id: { type: string, format: uuid }
+        date_transfert: { type: string, format: date }
+        statut: { $ref: '#/components/schemas/StockTransferStatus' }
+        notes: { type: [string, 'null'] }
+        lignes:
+          type: array
+          items:
+            type: object
+            required: [id, article_id, quantite, cout_unitaire_tnd, valeur_totale_tnd]
+            properties:
+              id: { type: string, format: uuid }
+              article_id: { type: string, format: uuid }
+              code_article_snapshot: { type: string }
+              designation_snapshot_fr: { type: string }
+              quantite: { type: string }
+              cout_unitaire_tnd: { $ref: '#/components/schemas/TndAmountString' }
+              valeur_totale_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        version_lock: { type: integer }
+
+    CreateStockInventoryRequest:
+      type: object
+      required: [depot_id, date_inventaire, portee]
+      properties:
+        depot_id: { type: string, format: uuid }
+        date_inventaire: { type: string, format: date }
+        portee: { $ref: '#/components/schemas/StockInventoryScope' }
+        article_ids:
+          type: array
+          items: { type: string, format: uuid }
+        notes: { type: [string, 'null'] }
+
+    UpdateInventoryCountsRequest:
+      type: object
+      required: [lignes]
+      properties:
+        lignes:
+          type: array
+          minItems: 1
+          items:
+            type: object
+            required: [ligne_id, qte_comptee]
+            properties:
+              ligne_id: { type: string, format: uuid }
+              qte_comptee: { type: string, example: '12.000' }
+              cout_unitaire_tnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    StockInventory:
+      type: object
+      required: [id, tenant_id, numero_inventaire, depot_id, portee, date_inventaire, statut, version_lock]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_inventaire: { type: string }
+        depot_id: { type: string, format: uuid }
+        portee: { $ref: '#/components/schemas/StockInventoryScope' }
+        date_inventaire: { type: string, format: date }
+        statut: { $ref: '#/components/schemas/StockInventoryStatus' }
+        notes: { type: [string, 'null'] }
+        lignes:
+          type: array
+          items:
+            type: object
+            required: [id, article_id, qte_theorique, cump_reference_tnd]
+            properties:
+              id: { type: string, format: uuid }
+              article_id: { type: string, format: uuid }
+              code_article_snapshot: { type: string }
+              designation_snapshot_fr: { type: string }
+              qte_theorique: { type: string }
+              qte_comptee: { type: [string, 'null'] }
+              ecart: { type: [string, 'null'] }
+              cump_reference_tnd: { $ref: '#/components/schemas/TndAmountString' }
+              valeur_ecart_tnd: { type: [string, 'null'] }
+        version_lock: { type: integer }
+
+    PurchaseLineInput:
+      type: object
+      required: [designation_snapshot_fr, quantite, prix_unitaire_ht, tva_id]
+      properties:
+        article_id: { type: [string, 'null'], format: uuid }
+        commande_ligne_id: { type: [string, 'null'], format: uuid }
+        br_ligne_id: { type: [string, 'null'], format: uuid }
+        facture_ligne_id: { type: [string, 'null'], format: uuid }
+        designation_snapshot_fr: { type: string }
+        designation_snapshot_ar: { type: [string, 'null'] }
+        unite_code_snapshot: { type: string, default: U }
+        quantite: { type: string, example: '10.000' }
+        prix_unitaire_ht: { $ref: '#/components/schemas/TndAmountString' }
+        discount_type: { type: string, enum: [NONE, PERCENT, FIXED], default: PERCENT }
+        taux_remise_pct: { type: string, default: '0.00' }
+        remise_fixe_tnd: { $ref: '#/components/schemas/TndAmountString' }
+        soumis_fodec: { type: boolean, default: false }
+        tva_id: { type: string, format: uuid }
+
+    CreatePurchaseOrderRequest:
+      type: object
+      required: [fournisseur_id, date_commande, lignes]
+      properties:
+        fournisseur_id: { type: string, format: uuid }
+        depot_id: { type: [string, 'null'], format: uuid }
+        date_commande: { type: string, format: date }
+        date_livraison_prevue: { type: [string, 'null'], format: date }
+        reference_devis_fournisseur: { type: [string, 'null'] }
+        vat_suspension_applied: { type: boolean, default: false }
+        vat_suspension_cert_number: { type: [string, 'null'] }
+        vat_suspension_po_ref: { type: [string, 'null'] }
+        notes: { type: [string, 'null'] }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/PurchaseLineInput' }
+
+    PurchaseOrder:
+      type: object
+      required: [id, tenant_id, numero_commande, fournisseur_id, date_commande, statut, total_net_ht, total_tva, total_ttc, version_lock]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_commande: { type: string }
+        fournisseur_id: { type: string, format: uuid }
+        depot_id: { type: [string, 'null'], format: uuid }
+        date_commande: { type: string, format: date }
+        statut: { $ref: '#/components/schemas/PurchaseOrderStatus' }
+        total_net_ht: { $ref: '#/components/schemas/TndAmountString' }
+        total_fodec: { $ref: '#/components/schemas/TndAmountString' }
+        total_tva: { $ref: '#/components/schemas/TndAmountString' }
+        total_tva_suspendue: { $ref: '#/components/schemas/TndAmountString' }
+        total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+        version_lock: { type: integer }
+
+    CreateGoodsReceiptRequest:
+      type: object
+      required: [fournisseur_id, depot_id, date_reception, lignes]
+      properties:
+        commande_id: { type: [string, 'null'], format: uuid }
+        fournisseur_id: { type: string, format: uuid }
+        depot_id: { type: string, format: uuid }
+        date_reception: { type: string, format: date }
+        reference_bl_fournisseur: { type: [string, 'null'] }
+        notes: { type: [string, 'null'] }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/PurchaseLineInput' }
+
+    GoodsReceipt:
+      type: object
+      required: [id, tenant_id, numero_br, fournisseur_id, depot_id, date_reception, statut, stock_mouvement_genere, total_net_ht, total_ttc, version_lock]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_br: { type: string }
+        commande_id: { type: [string, 'null'], format: uuid }
+        fournisseur_id: { type: string, format: uuid }
+        depot_id: { type: string, format: uuid }
+        date_reception: { type: string, format: date }
+        reference_bl_fournisseur: { type: [string, 'null'] }
+        statut: { $ref: '#/components/schemas/GoodsReceiptStatus' }
+        stock_mouvement_genere: { type: boolean }
+        total_net_ht: { $ref: '#/components/schemas/TndAmountString' }
+        total_ttc: { $ref: '#/components/schemas/TndAmountString' }
+        version_lock: { type: integer }
+
+    CreateSupplierInvoiceRequest:
+      type: object
+      required: [fournisseur_id, numero_facture_fournisseur, date_facture, lignes]
+      properties:
+        commande_id: { type: [string, 'null'], format: uuid }
+        bon_reception_ids:
+          type: array
+          items: { type: string, format: uuid }
+        fournisseur_id: { type: string, format: uuid }
+        depot_id: { type: [string, 'null'], format: uuid }
+        numero_facture_fournisseur: { type: string, minLength: 1, maxLength: 60 }
+        date_facture: { type: string, format: date }
+        date_echeance: { type: [string, 'null'], format: date }
+        timbre_fiscal_applique: { type: boolean, default: true }
+        vat_suspension_applied: { type: boolean, default: false }
+        vat_suspension_cert_number: { type: [string, 'null'] }
+        vat_suspension_po_ref: { type: [string, 'null'] }
+        notes: { type: [string, 'null'] }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/PurchaseLineInput' }
+
+    SupplierInvoice:
+      type: object
+      required: [id, tenant_id, numero_interne, numero_facture_fournisseur, fournisseur_id, date_facture, date_echeance, statut, stock_mouvement_genere, montant_ht, montant_tva, timbre_fiscal, net_a_payer_ttc, version_lock]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_interne: { type: string }
+        numero_facture_fournisseur: { type: string }
+        fournisseur_id: { type: string, format: uuid }
+        depot_id: { type: [string, 'null'], format: uuid }
+        date_facture: { type: string, format: date }
+        date_echeance: { type: string, format: date }
+        statut: { $ref: '#/components/schemas/SupplierInvoiceStatus' }
+        stock_mouvement_genere: { type: boolean }
+        timbre_fiscal_applique: { type: boolean }
+        timbre_fiscal: { $ref: '#/components/schemas/TndAmountString' }
+        vat_suspension_applied: { type: boolean }
+        montant_ht: { $ref: '#/components/schemas/TndAmountString' }
+        montant_fodec: { $ref: '#/components/schemas/TndAmountString' }
+        montant_tva: { $ref: '#/components/schemas/TndAmountString' }
+        total_tva_suspendue: { $ref: '#/components/schemas/TndAmountString' }
+        montant_ttc: { $ref: '#/components/schemas/TndAmountString' }
+        net_a_payer_ttc: { $ref: '#/components/schemas/TndAmountString' }
+        version_lock: { type: integer }
+
+    CreateSupplierCreditNoteRequest:
+      type: object
+      required: [fournisseur_id, numero_avoir_fournisseur, date_avoir, motif, lignes]
+      properties:
+        fournisseur_id: { type: string, format: uuid }
+        facture_origine_id: { type: [string, 'null'], format: uuid }
+        numero_avoir_fournisseur: { type: string, minLength: 1, maxLength: 60 }
+        date_avoir: { type: string, format: date }
+        motif: { type: string, minLength: 3 }
+        retour_stock: { type: boolean, default: false }
+        depot_id: { type: [string, 'null'], format: uuid }
+        rembourser_timbre: { type: boolean, default: false }
+        vat_suspension_applied: { type: boolean, default: false }
+        vat_suspension_cert_number: { type: [string, 'null'] }
+        vat_suspension_po_ref: { type: [string, 'null'] }
+        lignes:
+          type: array
+          minItems: 1
+          items: { $ref: '#/components/schemas/PurchaseLineInput' }
+
+    SupplierCreditNote:
+      type: object
+      required: [id, tenant_id, numero_interne, numero_avoir_fournisseur, fournisseur_id, date_avoir, motif, retour_stock, accounting_sign, statut, montant_ht, montant_tva, montant_ttc, version_lock]
+      properties:
+        id: { type: string, format: uuid }
+        tenant_id: { type: string, format: uuid }
+        numero_interne: { type: string }
+        numero_avoir_fournisseur: { type: string }
+        fournisseur_id: { type: string, format: uuid }
+        facture_origine_id: { type: [string, 'null'], format: uuid }
+        date_avoir: { type: string, format: date }
+        motif: { type: string }
+        retour_stock: { type: boolean }
+        depot_id: { type: [string, 'null'], format: uuid }
+        stock_mouvement_genere: { type: boolean }
+        accounting_sign: { type: integer, enum: [-1] }
+        statut: { $ref: '#/components/schemas/SupplierCreditNoteStatus' }
+        montant_ht: { $ref: '#/components/schemas/TndAmountString' }
+        montant_fodec: { $ref: '#/components/schemas/TndAmountString' }
+        montant_tva: { $ref: '#/components/schemas/TndAmountString' }
+        timbre_fiscal: { $ref: '#/components/schemas/TndAmountString' }
+        montant_ttc: { $ref: '#/components/schemas/TndAmountString' }
+        version_lock: { type: integer }
