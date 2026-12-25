@@ -155,15 +155,26 @@ export interface StockLevelsResponse {
 }
 
 export type StockMovementType =
+  | "INITIALISATION"
   | "ENTREE_ACHAT"
-  | "SORTIE_VENTE"
   | "RETOUR_CLIENT"
-  | "RETOUR_FOURNISSEUR"
-  | "TRANSFERT_SORTIE"
   | "TRANSFERT_ENTREE"
   | "INVENTAIRE_PLUS"
+  | "ANNULATION_SORTIE"
+  | "AJUSTEMENT_ENTREE"
+  | "LIVRAISON"
+  | "CONSOMMATION"
+  | "RETOUR_FOURNISSEUR"
+  | "TRANSFERT_SORTIE"
   | "INVENTAIRE_MOINS"
-  | "AJUSTEMENT_MANUEL";
+  | "ANNULATION_ENTREE"
+  | "AJUSTEMENT_SORTIE";
+
+export type ManualStockMovementType =
+  | "INITIALISATION"
+  | "CONSOMMATION"
+  | "AJUSTEMENT_ENTREE"
+  | "AJUSTEMENT_SORTIE";
 
 export type StockMovementDirection = "ENTREE" | "SORTIE";
 
@@ -194,6 +205,9 @@ export interface StockMovementItem {
   source_doc_type: string;
   source_doc_id: string | null;
   source_doc_numero: string | null;
+  mouvement_origine_id: string | null;
+  beneficiaire_ref: string | null;
+  reversed_by_movement_id: string | null;
   motif: string | null;
   date_mouvement: string;
   created_at: string;
@@ -217,16 +231,23 @@ export interface StockWarning {
   stock_apres: string;
 }
 
-export interface CreateStockAdjustmentInput {
+export interface CreateManualStockMovementInput {
   depot_id: string;
   article_id: string;
-  sens: StockMovementDirection;
+  type_mouvement: ManualStockMovementType;
   quantite: string;
   cout_unitaire_tnd?: string;
-  motif: string;
+  motif?: string | null;
+  beneficiaire_ref?: string | null;
+  date_mouvement?: string | null;
 }
 
-export interface CreateStockAdjustmentResponse {
+export interface ReverseStockMovementInput {
+  motif: string;
+  date_mouvement?: string | null;
+}
+
+export interface StockMovementMutationResponse {
   movement: StockMovementItem;
   warnings: StockWarning[];
 }

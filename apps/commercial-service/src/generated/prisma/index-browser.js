@@ -1172,6 +1172,8 @@ exports.Prisma.StockMovementScalarFieldEnum = {
   source_doc_type: 'source_doc_type',
   source_doc_id: 'source_doc_id',
   source_doc_numero: 'source_doc_numero',
+  mouvement_origine_id: 'mouvement_origine_id',
+  beneficiaire_ref: 'beneficiaire_ref',
   motif: 'motif',
   date_mouvement: 'date_mouvement',
   created_at: 'created_at',
@@ -1489,15 +1491,20 @@ exports.WarehouseType = exports.$Enums.WarehouseType = {
 };
 
 exports.StockMovementType = exports.$Enums.StockMovementType = {
+  INITIALISATION: 'INITIALISATION',
   ENTREE_ACHAT: 'ENTREE_ACHAT',
-  SORTIE_VENTE: 'SORTIE_VENTE',
   RETOUR_CLIENT: 'RETOUR_CLIENT',
-  RETOUR_FOURNISSEUR: 'RETOUR_FOURNISSEUR',
-  TRANSFERT_SORTIE: 'TRANSFERT_SORTIE',
   TRANSFERT_ENTREE: 'TRANSFERT_ENTREE',
   INVENTAIRE_PLUS: 'INVENTAIRE_PLUS',
+  ANNULATION_SORTIE: 'ANNULATION_SORTIE',
+  AJUSTEMENT_ENTREE: 'AJUSTEMENT_ENTREE',
+  LIVRAISON: 'LIVRAISON',
+  CONSOMMATION: 'CONSOMMATION',
+  RETOUR_FOURNISSEUR: 'RETOUR_FOURNISSEUR',
+  TRANSFERT_SORTIE: 'TRANSFERT_SORTIE',
   INVENTAIRE_MOINS: 'INVENTAIRE_MOINS',
-  AJUSTEMENT_MANUEL: 'AJUSTEMENT_MANUEL'
+  ANNULATION_ENTREE: 'ANNULATION_ENTREE',
+  AJUSTEMENT_SORTIE: 'AJUSTEMENT_SORTIE'
 };
 
 exports.StockMovementDirection = exports.$Enums.StockMovementDirection = {
@@ -1506,6 +1513,7 @@ exports.StockMovementDirection = exports.$Enums.StockMovementDirection = {
 };
 
 exports.StockSourceDocType = exports.$Enums.StockSourceDocType = {
+  INITIALIZATION: 'INITIALIZATION',
   GOODS_RECEIPT: 'GOODS_RECEIPT',
   SUPPLIER_INVOICE: 'SUPPLIER_INVOICE',
   SUPPLIER_CREDIT_NOTE: 'SUPPLIER_CREDIT_NOTE',
@@ -1514,7 +1522,9 @@ exports.StockSourceDocType = exports.$Enums.StockSourceDocType = {
   CREDIT_NOTE: 'CREDIT_NOTE',
   STOCK_TRANSFER: 'STOCK_TRANSFER',
   STOCK_INVENTORY: 'STOCK_INVENTORY',
-  MANUAL_ADJUSTMENT: 'MANUAL_ADJUSTMENT'
+  CONSUMPTION: 'CONSUMPTION',
+  MANUAL_ADJUSTMENT: 'MANUAL_ADJUSTMENT',
+  REVERSAL: 'REVERSAL'
 };
 
 exports.Prisma.ModelName = {

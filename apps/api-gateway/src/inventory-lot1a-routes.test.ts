@@ -53,7 +53,11 @@ describe("api-gateway Lot 1A route policy (Suppliers, Warehouses, Stock)", () =>
       target: "commercial",
       access: { kind: "permissions", anyOf: ["inventory:read", "stock:adjust"] }
     });
-    expect(resolveRoute("POST", "/api/inventory/adjustments")).toEqual({
+    expect(resolveRoute("POST", "/api/inventory/movements/manual")).toEqual({
+      target: "commercial",
+      access: { kind: "permissions", anyOf: ["stock:adjust"] }
+    });
+    expect(resolveRoute("POST", `/api/inventory/movements/${SAMPLE_ID}/reverse`)).toEqual({
       target: "commercial",
       access: { kind: "permissions", anyOf: ["stock:adjust"] }
     });

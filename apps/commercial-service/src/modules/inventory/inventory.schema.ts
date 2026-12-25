@@ -1,21 +1,36 @@
 import { z } from "zod";
 import { normalizeDecimal3, parseScaled3 } from "../../lib/stock-cump.js";
 
+export const MANUAL_STOCK_MOVEMENT_TYPES = [
+  "INITIALISATION",
+  "CONSOMMATION",
+  "AJUSTEMENT_ENTREE",
+  "AJUSTEMENT_SORTIE"
+] as const;
+
 export const stockMovementTypeSchema = z.enum([
+  "INITIALISATION",
   "ENTREE_ACHAT",
-  "SORTIE_VENTE",
   "RETOUR_CLIENT",
-  "RETOUR_FOURNISSEUR",
-  "TRANSFERT_SORTIE",
   "TRANSFERT_ENTREE",
   "INVENTAIRE_PLUS",
+  "ANNULATION_SORTIE",
+  "AJUSTEMENT_ENTREE",
+  "LIVRAISON",
+  "CONSOMMATION",
+  "RETOUR_FOURNISSEUR",
+  "TRANSFERT_SORTIE",
   "INVENTAIRE_MOINS",
-  "AJUSTEMENT_MANUEL"
+  "ANNULATION_ENTREE",
+  "AJUSTEMENT_SORTIE"
 ]);
+
+export const manualStockMovementTypeSchema = z.enum(MANUAL_STOCK_MOVEMENT_TYPES);
 
 export const stockMovementDirectionSchema = z.enum(["ENTREE", "SORTIE"]);
 
 export const stockSourceDocTypeSchema = z.enum([
+  "INITIALIZATION",
   "GOODS_RECEIPT",
   "SUPPLIER_INVOICE",
   "SUPPLIER_CREDIT_NOTE",
@@ -24,7 +39,9 @@ export const stockSourceDocTypeSchema = z.enum([
   "CREDIT_NOTE",
   "STOCK_TRANSFER",
   "STOCK_INVENTORY",
-  "MANUAL_ADJUSTMENT"
+  "CONSUMPTION",
+  "MANUAL_ADJUSTMENT",
+  "REVERSAL"
 ]);
 
 const DECIMAL_3_PATTERN = /^\d+(\.\d{1,3})?$/;
@@ -87,16 +104,33 @@ export const listStockMovementsQuerySchema = z.object({
   limit: z.coerce.number().int().min(1).max(100).default(25)
 });
 
-export const createStockAdjustmentBodySchema = z.object({
+/**
+ * Accepts any valid StockMovementType at the schema level so that automatic types
+ * are explicitly rejected by the domain guard with 400 ERR-STK-AUTO-MOVEMENT-FORBIDDEN.
+ */
+export const createManualStockMovementBodySchema = z.object({
   depot_id: z.string().uuid(),
   article_id: z.string().uuid(),
-  sens: stockMovementDirectionSchema,
+  type_mouvement: stockMovementTypeSchema,
   quantite: positiveQtySchema,
   cout_unitaire_tnd: nonNegativeCostSchema.optional(),
-  motif: z.string().trim().min(5, "Motif must be at least 5 characters").max(500),
-  date_mouvement: z.string().datetime().optional()
+  motif: z.string().trim().max(500).nullable().optional(),
+  beneficiaire_ref: z.string().trim().max(150).nullable().optional(),
+  date_mouvement: z.string().datetime().nullable().optional()
 });
 
+export const reverseStockMovementParamsSchema = z.object({
+  id: z.string().uuid()
+});
+
+export const reverseStockMovementBodySchema = z.object({
+  motif: z.string().trim().min(5, "Motif must be at least 5 characters").max(500),
+  date_mouvement: z.string().datetime().nullable().optional()
+});
+
+export type ManualStockMovementType = (typeof MANUAL_STOCK_MOVEMENT_TYPES)[number];
 export type ListStockLevelsQuery = z.infer<typeof listStockLevelsQuerySchema>;
 export type ListStockMovementsQuery = z.infer<typeof listStockMovementsQuerySchema>;
-export type CreateStockAdjustmentBody = z.infer<typeof createStockAdjustmentBodySchema>;
+export type CreateManualStockMovementBody = z.infer<typeof createManualStockMovementBodySchema>;
+export type ReverseStockMovementParams = z.infer<typeof reverseStockMovementParamsSchema>;
+export type ReverseStockMovementBody = z.infer<typeof reverseStockMovementBodySchema>;

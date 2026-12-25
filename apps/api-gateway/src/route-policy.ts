@@ -1720,7 +1720,13 @@ const ROUTE_RULES: readonly RouteRule[] = [
   },
   {
     method: "POST",
-    pattern: /^\/api\/inventory\/adjustments$/,
+    pattern: /^\/api\/inventory\/movements\/manual$/,
+    access: { kind: "permissions", anyOf: ["stock:adjust"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/inventory/movements/${UUID_SEG}/reverse$`),
     access: { kind: "permissions", anyOf: ["stock:adjust"] },
     target: "commercial"
   }

@@ -2,13 +2,14 @@ import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "../../lib/api-client.js";
 import type { ActiveStatus } from "../referentials/types.js";
 import type {
-  CreateStockAdjustmentInput,
-  CreateStockAdjustmentResponse,
+  CreateManualStockMovementInput,
   CreateSupplierInput,
   CreateWarehouseInput,
   PaginatedSuppliersResponse,
+  ReverseStockMovementInput,
   StockLevelsResponse,
   StockMovementDirection,
+  StockMovementMutationResponse,
   StockMovementsResponse,
   StockMovementType,
   Supplier,
@@ -259,11 +260,26 @@ export function useStockMovementsQuery(filters: StockMovementsFilterParams = {})
   });
 }
 
-export function useCreateStockAdjustmentMutation() {
+export function useCreateManualStockMovementMutation() {
   const queryClient = useQueryClient();
   return useMutation({
-    mutationFn: (input: CreateStockAdjustmentInput) =>
-      apiRequest<CreateStockAdjustmentResponse>("/api/inventory/adjustments", {
+    mutationFn: (input: CreateManualStockMovementInput) =>
+      apiRequest<StockMovementMutationResponse>("/api/inventory/movements/manual", {
+        method: "POST",
+        body: input
+      }),
+    onSuccess: () => {
+      void queryClient.invalidateQueries({ queryKey: STOCK_LEVELS_QUERY_KEY });
+      void queryClient.invalidateQueries({ queryKey: STOCK_MOVEMENTS_QUERY_KEY });
+    }
+  });
+}
+
+export function useReverseStockMovementMutation() {
+  const queryClient = useQueryClient();
+  return useMutation({
+    mutationFn: ({ id, input }: { id: string; input: ReverseStockMovementInput }) =>
+      apiRequest<StockMovementMutationResponse>(`/api/inventory/movements/${id}/reverse`, {
         method: "POST",
         body: input
       }),

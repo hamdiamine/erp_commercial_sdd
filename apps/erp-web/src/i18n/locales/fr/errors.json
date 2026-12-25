@@ -151,6 +151,11 @@
     "ERR-STK-ARTICLE-NOT-STOCKED": "Cet article est configuré en mode non stocké.",
     "ERR-STK-UNIT-COST-REQUIRED": "Le coût unitaire HT est obligatoire pour une entrée lorsque le CUMP courant est nul.",
     "ERR-STK-INVALID-QUANTITY": "La quantité doit être strictement supérieure à zéro.",
+    "ERR-STK-AUTO-MOVEMENT-FORBIDDEN": "Ce type de mouvement est automatique et ne peut pas être saisi manuellement.",
+    "ERR-STK-INIT-COST-REQUIRED": "Le coût unitaire HT est obligatoire pour un mouvement d'initialisation.",
+    "ERR-STK-MOVEMENT-NOT-FOUND": "Mouvement de stock introuvable.",
+    "ERR-STK-MOVEMENT-ALREADY-REVERSED": "Ce mouvement a déjà été contre-passé ou constitue lui-même une contre-passation.",
+    "ERR-STK-PERIOD-LOCKED": "La période de stock est clôturée et verrouillée : aucune écriture n'est autorisée à cette date.",
     "NETWORK": "Impossible de joindre le serveur. Vérifiez votre connexion.",
     "UNKNOWN": "Une erreur inattendue s'est produite."
   }

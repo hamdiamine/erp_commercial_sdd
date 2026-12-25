@@ -639,15 +639,20 @@ export type WarehouseType = (typeof WarehouseType)[keyof typeof WarehouseType]
 
 
 export const StockMovementType: {
+  INITIALISATION: 'INITIALISATION',
   ENTREE_ACHAT: 'ENTREE_ACHAT',
-  SORTIE_VENTE: 'SORTIE_VENTE',
   RETOUR_CLIENT: 'RETOUR_CLIENT',
-  RETOUR_FOURNISSEUR: 'RETOUR_FOURNISSEUR',
-  TRANSFERT_SORTIE: 'TRANSFERT_SORTIE',
   TRANSFERT_ENTREE: 'TRANSFERT_ENTREE',
   INVENTAIRE_PLUS: 'INVENTAIRE_PLUS',
+  ANNULATION_SORTIE: 'ANNULATION_SORTIE',
+  AJUSTEMENT_ENTREE: 'AJUSTEMENT_ENTREE',
+  LIVRAISON: 'LIVRAISON',
+  CONSOMMATION: 'CONSOMMATION',
+  RETOUR_FOURNISSEUR: 'RETOUR_FOURNISSEUR',
+  TRANSFERT_SORTIE: 'TRANSFERT_SORTIE',
   INVENTAIRE_MOINS: 'INVENTAIRE_MOINS',
-  AJUSTEMENT_MANUEL: 'AJUSTEMENT_MANUEL'
+  ANNULATION_ENTREE: 'ANNULATION_ENTREE',
+  AJUSTEMENT_SORTIE: 'AJUSTEMENT_SORTIE'
 };
 
 export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
@@ -662,6 +667,7 @@ export type StockMovementDirection = (typeof StockMovementDirection)[keyof typeo
 
 
 export const StockSourceDocType: {
+  INITIALIZATION: 'INITIALIZATION',
   GOODS_RECEIPT: 'GOODS_RECEIPT',
   SUPPLIER_INVOICE: 'SUPPLIER_INVOICE',
   SUPPLIER_CREDIT_NOTE: 'SUPPLIER_CREDIT_NOTE',
@@ -670,7 +676,9 @@ export const StockSourceDocType: {
   CREDIT_NOTE: 'CREDIT_NOTE',
   STOCK_TRANSFER: 'STOCK_TRANSFER',
   STOCK_INVENTORY: 'STOCK_INVENTORY',
-  MANUAL_ADJUSTMENT: 'MANUAL_ADJUSTMENT'
+  CONSUMPTION: 'CONSUMPTION',
+  MANUAL_ADJUSTMENT: 'MANUAL_ADJUSTMENT',
+  REVERSAL: 'REVERSAL'
 };
 
 export type StockSourceDocType = (typeof StockSourceDocType)[keyof typeof StockSourceDocType]
@@ -7253,6 +7261,37 @@ export namespace Prisma {
    * WarehouseCountOutputType without action
    */
   export type WarehouseCountOutputTypeCountStock_movementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockMovementWhereInput
+  }
+
+
+  /**
+   * Count Type StockMovementCountOutputType
+   */
+
+  export type StockMovementCountOutputType = {
+    contre_passations: number
+  }
+
+  export type StockMovementCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    contre_passations?: boolean | StockMovementCountOutputTypeCountContre_passationsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * StockMovementCountOutputType without action
+   */
+  export type StockMovementCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovementCountOutputType
+     */
+    select?: StockMovementCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * StockMovementCountOutputType without action
+   */
+  export type StockMovementCountOutputTypeCountContre_passationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: StockMovementWhereInput
   }
 
@@ -70852,6 +70891,8 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType | null
     source_doc_id: string | null
     source_doc_numero: string | null
+    mouvement_origine_id: string | null
+    beneficiaire_ref: string | null
     motif: string | null
     date_mouvement: Date | null
     created_at: Date | null
@@ -70873,6 +70914,8 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType | null
     source_doc_id: string | null
     source_doc_numero: string | null
+    mouvement_origine_id: string | null
+    beneficiaire_ref: string | null
     motif: string | null
     date_mouvement: Date | null
     created_at: Date | null
@@ -70894,6 +70937,8 @@ export namespace Prisma {
     source_doc_type: number
     source_doc_id: number
     source_doc_numero: number
+    mouvement_origine_id: number
+    beneficiaire_ref: number
     motif: number
     date_mouvement: number
     created_at: number
@@ -70933,6 +70978,8 @@ export namespace Prisma {
     source_doc_type?: true
     source_doc_id?: true
     source_doc_numero?: true
+    mouvement_origine_id?: true
+    beneficiaire_ref?: true
     motif?: true
     date_mouvement?: true
     created_at?: true
@@ -70954,6 +71001,8 @@ export namespace Prisma {
     source_doc_type?: true
     source_doc_id?: true
     source_doc_numero?: true
+    mouvement_origine_id?: true
+    beneficiaire_ref?: true
     motif?: true
     date_mouvement?: true
     created_at?: true
@@ -70975,6 +71024,8 @@ export namespace Prisma {
     source_doc_type?: true
     source_doc_id?: true
     source_doc_numero?: true
+    mouvement_origine_id?: true
+    beneficiaire_ref?: true
     motif?: true
     date_mouvement?: true
     created_at?: true
@@ -71083,6 +71134,8 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType
     source_doc_id: string | null
     source_doc_numero: string | null
+    mouvement_origine_id: string | null
+    beneficiaire_ref: string | null
     motif: string | null
     date_mouvement: Date
     created_at: Date
@@ -71123,12 +71176,17 @@ export namespace Prisma {
     source_doc_type?: boolean
     source_doc_id?: boolean
     source_doc_numero?: boolean
+    mouvement_origine_id?: boolean
+    beneficiaire_ref?: boolean
     motif?: boolean
     date_mouvement?: boolean
     created_at?: boolean
     created_by?: boolean
     depot?: boolean | WarehouseDefaultArgs<ExtArgs>
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    mouvement_origine?: boolean | StockMovement$mouvement_origineArgs<ExtArgs>
+    contre_passations?: boolean | StockMovement$contre_passationsArgs<ExtArgs>
+    _count?: boolean | StockMovementCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["stockMovement"]>
 
   export type StockMovementSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -71146,12 +71204,15 @@ export namespace Prisma {
     source_doc_type?: boolean
     source_doc_id?: boolean
     source_doc_numero?: boolean
+    mouvement_origine_id?: boolean
+    beneficiaire_ref?: boolean
     motif?: boolean
     date_mouvement?: boolean
     created_at?: boolean
     created_by?: boolean
     depot?: boolean | WarehouseDefaultArgs<ExtArgs>
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    mouvement_origine?: boolean | StockMovement$mouvement_origineArgs<ExtArgs>
   }, ExtArgs["result"]["stockMovement"]>
 
   export type StockMovementSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
@@ -71169,12 +71230,15 @@ export namespace Prisma {
     source_doc_type?: boolean
     source_doc_id?: boolean
     source_doc_numero?: boolean
+    mouvement_origine_id?: boolean
+    beneficiaire_ref?: boolean
     motif?: boolean
     date_mouvement?: boolean
     created_at?: boolean
     created_by?: boolean
     depot?: boolean | WarehouseDefaultArgs<ExtArgs>
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    mouvement_origine?: boolean | StockMovement$mouvement_origineArgs<ExtArgs>
   }, ExtArgs["result"]["stockMovement"]>
 
   export type StockMovementSelectScalar = {
@@ -71192,24 +71256,31 @@ export namespace Prisma {
     source_doc_type?: boolean
     source_doc_id?: boolean
     source_doc_numero?: boolean
+    mouvement_origine_id?: boolean
+    beneficiaire_ref?: boolean
     motif?: boolean
     date_mouvement?: boolean
     created_at?: boolean
     created_by?: boolean
   }
 
-  export type StockMovementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "depot_id" | "article_id" | "type_mouvement" | "sens" | "quantite" | "cout_unitaire_tnd" | "valeur_totale_tnd" | "cump_apres_tnd" | "stock_apres" | "source_doc_type" | "source_doc_id" | "source_doc_numero" | "motif" | "date_mouvement" | "created_at" | "created_by", ExtArgs["result"]["stockMovement"]>
+  export type StockMovementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "depot_id" | "article_id" | "type_mouvement" | "sens" | "quantite" | "cout_unitaire_tnd" | "valeur_totale_tnd" | "cump_apres_tnd" | "stock_apres" | "source_doc_type" | "source_doc_id" | "source_doc_numero" | "mouvement_origine_id" | "beneficiaire_ref" | "motif" | "date_mouvement" | "created_at" | "created_by", ExtArgs["result"]["stockMovement"]>
   export type StockMovementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     depot?: boolean | WarehouseDefaultArgs<ExtArgs>
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    mouvement_origine?: boolean | StockMovement$mouvement_origineArgs<ExtArgs>
+    contre_passations?: boolean | StockMovement$contre_passationsArgs<ExtArgs>
+    _count?: boolean | StockMovementCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type StockMovementIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     depot?: boolean | WarehouseDefaultArgs<ExtArgs>
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    mouvement_origine?: boolean | StockMovement$mouvement_origineArgs<ExtArgs>
   }
   export type StockMovementIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     depot?: boolean | WarehouseDefaultArgs<ExtArgs>
     article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+    mouvement_origine?: boolean | StockMovement$mouvement_origineArgs<ExtArgs>
   }
 
   export type $StockMovementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -71217,6 +71288,8 @@ export namespace Prisma {
     objects: {
       depot: Prisma.$WarehousePayload<ExtArgs>
       article: Prisma.$ArticleServicePayload<ExtArgs>
+      mouvement_origine: Prisma.$StockMovementPayload<ExtArgs> | null
+      contre_passations: Prisma.$StockMovementPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -71233,6 +71306,8 @@ export namespace Prisma {
       source_doc_type: $Enums.StockSourceDocType
       source_doc_id: string | null
       source_doc_numero: string | null
+      mouvement_origine_id: string | null
+      beneficiaire_ref: string | null
       motif: string | null
       date_mouvement: Date
       created_at: Date
@@ -71633,6 +71708,8 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     depot<T extends WarehouseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WarehouseDefaultArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     article<T extends ArticleServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleServiceDefaultArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    mouvement_origine<T extends StockMovement$mouvement_origineArgs<ExtArgs> = {}>(args?: Subset<T, StockMovement$mouvement_origineArgs<ExtArgs>>): Prisma__StockMovementClient<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    contre_passations<T extends StockMovement$contre_passationsArgs<ExtArgs> = {}>(args?: Subset<T, StockMovement$contre_passationsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -71676,6 +71753,8 @@ export namespace Prisma {
     readonly source_doc_type: FieldRef<"StockMovement", 'StockSourceDocType'>
     readonly source_doc_id: FieldRef<"StockMovement", 'String'>
     readonly source_doc_numero: FieldRef<"StockMovement", 'String'>
+    readonly mouvement_origine_id: FieldRef<"StockMovement", 'String'>
+    readonly beneficiaire_ref: FieldRef<"StockMovement", 'String'>
     readonly motif: FieldRef<"StockMovement", 'String'>
     readonly date_mouvement: FieldRef<"StockMovement", 'DateTime'>
     readonly created_at: FieldRef<"StockMovement", 'DateTime'>
@@ -72073,6 +72152,49 @@ export namespace Prisma {
      * Limit how many StockMovements to delete.
      */
     limit?: number
+  }
+
+  /**
+   * StockMovement.mouvement_origine
+   */
+  export type StockMovement$mouvement_origineArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    where?: StockMovementWhereInput
+  }
+
+  /**
+   * StockMovement.contre_passations
+   */
+  export type StockMovement$contre_passationsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    where?: StockMovementWhereInput
+    orderBy?: StockMovementOrderByWithRelationInput | StockMovementOrderByWithRelationInput[]
+    cursor?: StockMovementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockMovementScalarFieldEnum | StockMovementScalarFieldEnum[]
   }
 
   /**
@@ -73297,6 +73419,8 @@ export namespace Prisma {
     source_doc_type: 'source_doc_type',
     source_doc_id: 'source_doc_id',
     source_doc_numero: 'source_doc_numero',
+    mouvement_origine_id: 'mouvement_origine_id',
+    beneficiaire_ref: 'beneficiaire_ref',
     motif: 'motif',
     date_mouvement: 'date_mouvement',
     created_at: 'created_at',
@@ -80574,12 +80698,16 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFilter<"StockMovement"> | $Enums.StockSourceDocType
     source_doc_id?: UuidNullableFilter<"StockMovement"> | string | null
     source_doc_numero?: StringNullableFilter<"StockMovement"> | string | null
+    mouvement_origine_id?: UuidNullableFilter<"StockMovement"> | string | null
+    beneficiaire_ref?: StringNullableFilter<"StockMovement"> | string | null
     motif?: StringNullableFilter<"StockMovement"> | string | null
     date_mouvement?: DateTimeFilter<"StockMovement"> | Date | string
     created_at?: DateTimeFilter<"StockMovement"> | Date | string
     created_by?: UuidFilter<"StockMovement"> | string
     depot?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
     article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+    mouvement_origine?: XOR<StockMovementNullableScalarRelationFilter, StockMovementWhereInput> | null
+    contre_passations?: StockMovementListRelationFilter
   }
 
   export type StockMovementOrderByWithRelationInput = {
@@ -80597,12 +80725,16 @@ export namespace Prisma {
     source_doc_type?: SortOrder
     source_doc_id?: SortOrderInput | SortOrder
     source_doc_numero?: SortOrderInput | SortOrder
+    mouvement_origine_id?: SortOrderInput | SortOrder
+    beneficiaire_ref?: SortOrderInput | SortOrder
     motif?: SortOrderInput | SortOrder
     date_mouvement?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
     depot?: WarehouseOrderByWithRelationInput
     article?: ArticleServiceOrderByWithRelationInput
+    mouvement_origine?: StockMovementOrderByWithRelationInput
+    contre_passations?: StockMovementOrderByRelationAggregateInput
   }
 
   export type StockMovementWhereUniqueInput = Prisma.AtLeast<{
@@ -80623,12 +80755,16 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFilter<"StockMovement"> | $Enums.StockSourceDocType
     source_doc_id?: UuidNullableFilter<"StockMovement"> | string | null
     source_doc_numero?: StringNullableFilter<"StockMovement"> | string | null
+    mouvement_origine_id?: UuidNullableFilter<"StockMovement"> | string | null
+    beneficiaire_ref?: StringNullableFilter<"StockMovement"> | string | null
     motif?: StringNullableFilter<"StockMovement"> | string | null
     date_mouvement?: DateTimeFilter<"StockMovement"> | Date | string
     created_at?: DateTimeFilter<"StockMovement"> | Date | string
     created_by?: UuidFilter<"StockMovement"> | string
     depot?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
     article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+    mouvement_origine?: XOR<StockMovementNullableScalarRelationFilter, StockMovementWhereInput> | null
+    contre_passations?: StockMovementListRelationFilter
   }, "id">
 
   export type StockMovementOrderByWithAggregationInput = {
@@ -80646,6 +80782,8 @@ export namespace Prisma {
     source_doc_type?: SortOrder
     source_doc_id?: SortOrderInput | SortOrder
     source_doc_numero?: SortOrderInput | SortOrder
+    mouvement_origine_id?: SortOrderInput | SortOrder
+    beneficiaire_ref?: SortOrderInput | SortOrder
     motif?: SortOrderInput | SortOrder
     date_mouvement?: SortOrder
     created_at?: SortOrder
@@ -80675,6 +80813,8 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeWithAggregatesFilter<"StockMovement"> | $Enums.StockSourceDocType
     source_doc_id?: UuidNullableWithAggregatesFilter<"StockMovement"> | string | null
     source_doc_numero?: StringNullableWithAggregatesFilter<"StockMovement"> | string | null
+    mouvement_origine_id?: UuidNullableWithAggregatesFilter<"StockMovement"> | string | null
+    beneficiaire_ref?: StringNullableWithAggregatesFilter<"StockMovement"> | string | null
     motif?: StringNullableWithAggregatesFilter<"StockMovement"> | string | null
     date_mouvement?: DateTimeWithAggregatesFilter<"StockMovement"> | Date | string
     created_at?: DateTimeWithAggregatesFilter<"StockMovement"> | Date | string
@@ -88269,12 +88409,15 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType
     source_doc_id?: string | null
     source_doc_numero?: string | null
+    beneficiaire_ref?: string | null
     motif?: string | null
     date_mouvement?: Date | string
     created_at?: Date | string
     created_by: string
     depot: WarehouseCreateNestedOneWithoutStock_movementsInput
     article: ArticleServiceCreateNestedOneWithoutStock_movementsInput
+    mouvement_origine?: StockMovementCreateNestedOneWithoutContre_passationsInput
+    contre_passations?: StockMovementCreateNestedManyWithoutMouvement_origineInput
   }
 
   export type StockMovementUncheckedCreateInput = {
@@ -88292,10 +88435,13 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType
     source_doc_id?: string | null
     source_doc_numero?: string | null
+    mouvement_origine_id?: string | null
+    beneficiaire_ref?: string | null
     motif?: string | null
     date_mouvement?: Date | string
     created_at?: Date | string
     created_by: string
+    contre_passations?: StockMovementUncheckedCreateNestedManyWithoutMouvement_origineInput
   }
 
   export type StockMovementUpdateInput = {
@@ -88311,12 +88457,15 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
     source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
     source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
     motif?: NullableStringFieldUpdateOperationsInput | string | null
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     depot?: WarehouseUpdateOneRequiredWithoutStock_movementsNestedInput
     article?: ArticleServiceUpdateOneRequiredWithoutStock_movementsNestedInput
+    mouvement_origine?: StockMovementUpdateOneWithoutContre_passationsNestedInput
+    contre_passations?: StockMovementUpdateManyWithoutMouvement_origineNestedInput
   }
 
   export type StockMovementUncheckedUpdateInput = {
@@ -88334,10 +88483,13 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
     source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
     source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    mouvement_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
     motif?: NullableStringFieldUpdateOperationsInput | string | null
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
+    contre_passations?: StockMovementUncheckedUpdateManyWithoutMouvement_origineNestedInput
   }
 
   export type StockMovementCreateManyInput = {
@@ -88355,6 +88507,8 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType
     source_doc_id?: string | null
     source_doc_numero?: string | null
+    mouvement_origine_id?: string | null
+    beneficiaire_ref?: string | null
     motif?: string | null
     date_mouvement?: Date | string
     created_at?: Date | string
@@ -88374,6 +88528,7 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
     source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
     source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
     motif?: NullableStringFieldUpdateOperationsInput | string | null
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -88395,6 +88550,8 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
     source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
     source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    mouvement_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
     motif?: NullableStringFieldUpdateOperationsInput | string | null
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -94084,6 +94241,11 @@ export namespace Prisma {
     not?: NestedEnumStockSourceDocTypeFilter<$PrismaModel> | $Enums.StockSourceDocType
   }
 
+  export type StockMovementNullableScalarRelationFilter = {
+    is?: StockMovementWhereInput | null
+    isNot?: StockMovementWhereInput | null
+  }
+
   export type StockMovementCountOrderByAggregateInput = {
     id?: SortOrder
     tenant_id?: SortOrder
@@ -94099,6 +94261,8 @@ export namespace Prisma {
     source_doc_type?: SortOrder
     source_doc_id?: SortOrder
     source_doc_numero?: SortOrder
+    mouvement_origine_id?: SortOrder
+    beneficiaire_ref?: SortOrder
     motif?: SortOrder
     date_mouvement?: SortOrder
     created_at?: SortOrder
@@ -94128,6 +94292,8 @@ export namespace Prisma {
     source_doc_type?: SortOrder
     source_doc_id?: SortOrder
     source_doc_numero?: SortOrder
+    mouvement_origine_id?: SortOrder
+    beneficiaire_ref?: SortOrder
     motif?: SortOrder
     date_mouvement?: SortOrder
     created_at?: SortOrder
@@ -94149,6 +94315,8 @@ export namespace Prisma {
     source_doc_type?: SortOrder
     source_doc_id?: SortOrder
     source_doc_numero?: SortOrder
+    mouvement_origine_id?: SortOrder
+    beneficiaire_ref?: SortOrder
     motif?: SortOrder
     date_mouvement?: SortOrder
     created_at?: SortOrder
@@ -100457,6 +100625,26 @@ export namespace Prisma {
     connect?: ArticleServiceWhereUniqueInput
   }
 
+  export type StockMovementCreateNestedOneWithoutContre_passationsInput = {
+    create?: XOR<StockMovementCreateWithoutContre_passationsInput, StockMovementUncheckedCreateWithoutContre_passationsInput>
+    connectOrCreate?: StockMovementCreateOrConnectWithoutContre_passationsInput
+    connect?: StockMovementWhereUniqueInput
+  }
+
+  export type StockMovementCreateNestedManyWithoutMouvement_origineInput = {
+    create?: XOR<StockMovementCreateWithoutMouvement_origineInput, StockMovementUncheckedCreateWithoutMouvement_origineInput> | StockMovementCreateWithoutMouvement_origineInput[] | StockMovementUncheckedCreateWithoutMouvement_origineInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutMouvement_origineInput | StockMovementCreateOrConnectWithoutMouvement_origineInput[]
+    createMany?: StockMovementCreateManyMouvement_origineInputEnvelope
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+  }
+
+  export type StockMovementUncheckedCreateNestedManyWithoutMouvement_origineInput = {
+    create?: XOR<StockMovementCreateWithoutMouvement_origineInput, StockMovementUncheckedCreateWithoutMouvement_origineInput> | StockMovementCreateWithoutMouvement_origineInput[] | StockMovementUncheckedCreateWithoutMouvement_origineInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutMouvement_origineInput | StockMovementCreateOrConnectWithoutMouvement_origineInput[]
+    createMany?: StockMovementCreateManyMouvement_origineInputEnvelope
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+  }
+
   export type EnumStockMovementTypeFieldUpdateOperationsInput = {
     set?: $Enums.StockMovementType
   }
@@ -100483,6 +100671,44 @@ export namespace Prisma {
     upsert?: ArticleServiceUpsertWithoutStock_movementsInput
     connect?: ArticleServiceWhereUniqueInput
     update?: XOR<XOR<ArticleServiceUpdateToOneWithWhereWithoutStock_movementsInput, ArticleServiceUpdateWithoutStock_movementsInput>, ArticleServiceUncheckedUpdateWithoutStock_movementsInput>
+  }
+
+  export type StockMovementUpdateOneWithoutContre_passationsNestedInput = {
+    create?: XOR<StockMovementCreateWithoutContre_passationsInput, StockMovementUncheckedCreateWithoutContre_passationsInput>
+    connectOrCreate?: StockMovementCreateOrConnectWithoutContre_passationsInput
+    upsert?: StockMovementUpsertWithoutContre_passationsInput
+    disconnect?: StockMovementWhereInput | boolean
+    delete?: StockMovementWhereInput | boolean
+    connect?: StockMovementWhereUniqueInput
+    update?: XOR<XOR<StockMovementUpdateToOneWithWhereWithoutContre_passationsInput, StockMovementUpdateWithoutContre_passationsInput>, StockMovementUncheckedUpdateWithoutContre_passationsInput>
+  }
+
+  export type StockMovementUpdateManyWithoutMouvement_origineNestedInput = {
+    create?: XOR<StockMovementCreateWithoutMouvement_origineInput, StockMovementUncheckedCreateWithoutMouvement_origineInput> | StockMovementCreateWithoutMouvement_origineInput[] | StockMovementUncheckedCreateWithoutMouvement_origineInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutMouvement_origineInput | StockMovementCreateOrConnectWithoutMouvement_origineInput[]
+    upsert?: StockMovementUpsertWithWhereUniqueWithoutMouvement_origineInput | StockMovementUpsertWithWhereUniqueWithoutMouvement_origineInput[]
+    createMany?: StockMovementCreateManyMouvement_origineInputEnvelope
+    set?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    disconnect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    delete?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    update?: StockMovementUpdateWithWhereUniqueWithoutMouvement_origineInput | StockMovementUpdateWithWhereUniqueWithoutMouvement_origineInput[]
+    updateMany?: StockMovementUpdateManyWithWhereWithoutMouvement_origineInput | StockMovementUpdateManyWithWhereWithoutMouvement_origineInput[]
+    deleteMany?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
+  }
+
+  export type StockMovementUncheckedUpdateManyWithoutMouvement_origineNestedInput = {
+    create?: XOR<StockMovementCreateWithoutMouvement_origineInput, StockMovementUncheckedCreateWithoutMouvement_origineInput> | StockMovementCreateWithoutMouvement_origineInput[] | StockMovementUncheckedCreateWithoutMouvement_origineInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutMouvement_origineInput | StockMovementCreateOrConnectWithoutMouvement_origineInput[]
+    upsert?: StockMovementUpsertWithWhereUniqueWithoutMouvement_origineInput | StockMovementUpsertWithWhereUniqueWithoutMouvement_origineInput[]
+    createMany?: StockMovementCreateManyMouvement_origineInputEnvelope
+    set?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    disconnect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    delete?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    update?: StockMovementUpdateWithWhereUniqueWithoutMouvement_origineInput | StockMovementUpdateWithWhereUniqueWithoutMouvement_origineInput[]
+    updateMany?: StockMovementUpdateManyWithWhereWithoutMouvement_origineInput | StockMovementUpdateManyWithWhereWithoutMouvement_origineInput[]
+    deleteMany?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
   }
 
   export type NestedUuidFilter<$PrismaModel = never> = {
@@ -106866,11 +107092,14 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType
     source_doc_id?: string | null
     source_doc_numero?: string | null
+    beneficiaire_ref?: string | null
     motif?: string | null
     date_mouvement?: Date | string
     created_at?: Date | string
     created_by: string
     depot: WarehouseCreateNestedOneWithoutStock_movementsInput
+    mouvement_origine?: StockMovementCreateNestedOneWithoutContre_passationsInput
+    contre_passations?: StockMovementCreateNestedManyWithoutMouvement_origineInput
   }
 
   export type StockMovementUncheckedCreateWithoutArticleInput = {
@@ -106887,10 +107116,13 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType
     source_doc_id?: string | null
     source_doc_numero?: string | null
+    mouvement_origine_id?: string | null
+    beneficiaire_ref?: string | null
     motif?: string | null
     date_mouvement?: Date | string
     created_at?: Date | string
     created_by: string
+    contre_passations?: StockMovementUncheckedCreateNestedManyWithoutMouvement_origineInput
   }
 
   export type StockMovementCreateOrConnectWithoutArticleInput = {
@@ -107567,6 +107799,8 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFilter<"StockMovement"> | $Enums.StockSourceDocType
     source_doc_id?: UuidNullableFilter<"StockMovement"> | string | null
     source_doc_numero?: StringNullableFilter<"StockMovement"> | string | null
+    mouvement_origine_id?: UuidNullableFilter<"StockMovement"> | string | null
+    beneficiaire_ref?: StringNullableFilter<"StockMovement"> | string | null
     motif?: StringNullableFilter<"StockMovement"> | string | null
     date_mouvement?: DateTimeFilter<"StockMovement"> | Date | string
     created_at?: DateTimeFilter<"StockMovement"> | Date | string
@@ -126539,11 +126773,14 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType
     source_doc_id?: string | null
     source_doc_numero?: string | null
+    beneficiaire_ref?: string | null
     motif?: string | null
     date_mouvement?: Date | string
     created_at?: Date | string
     created_by: string
     article: ArticleServiceCreateNestedOneWithoutStock_movementsInput
+    mouvement_origine?: StockMovementCreateNestedOneWithoutContre_passationsInput
+    contre_passations?: StockMovementCreateNestedManyWithoutMouvement_origineInput
   }
 
   export type StockMovementUncheckedCreateWithoutDepotInput = {
@@ -126560,10 +126797,13 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType
     source_doc_id?: string | null
     source_doc_numero?: string | null
+    mouvement_origine_id?: string | null
+    beneficiaire_ref?: string | null
     motif?: string | null
     date_mouvement?: Date | string
     created_at?: Date | string
     created_by: string
+    contre_passations?: StockMovementUncheckedCreateNestedManyWithoutMouvement_origineInput
   }
 
   export type StockMovementCreateOrConnectWithoutDepotInput = {
@@ -126980,6 +127220,113 @@ export namespace Prisma {
     create: XOR<ArticleServiceCreateWithoutStock_movementsInput, ArticleServiceUncheckedCreateWithoutStock_movementsInput>
   }
 
+  export type StockMovementCreateWithoutContre_passationsInput = {
+    id?: string
+    tenant_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    beneficiaire_ref?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+    depot: WarehouseCreateNestedOneWithoutStock_movementsInput
+    article: ArticleServiceCreateNestedOneWithoutStock_movementsInput
+    mouvement_origine?: StockMovementCreateNestedOneWithoutContre_passationsInput
+  }
+
+  export type StockMovementUncheckedCreateWithoutContre_passationsInput = {
+    id?: string
+    tenant_id: string
+    depot_id: string
+    article_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    mouvement_origine_id?: string | null
+    beneficiaire_ref?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type StockMovementCreateOrConnectWithoutContre_passationsInput = {
+    where: StockMovementWhereUniqueInput
+    create: XOR<StockMovementCreateWithoutContre_passationsInput, StockMovementUncheckedCreateWithoutContre_passationsInput>
+  }
+
+  export type StockMovementCreateWithoutMouvement_origineInput = {
+    id?: string
+    tenant_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    beneficiaire_ref?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+    depot: WarehouseCreateNestedOneWithoutStock_movementsInput
+    article: ArticleServiceCreateNestedOneWithoutStock_movementsInput
+    contre_passations?: StockMovementCreateNestedManyWithoutMouvement_origineInput
+  }
+
+  export type StockMovementUncheckedCreateWithoutMouvement_origineInput = {
+    id?: string
+    tenant_id: string
+    depot_id: string
+    article_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    beneficiaire_ref?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+    contre_passations?: StockMovementUncheckedCreateNestedManyWithoutMouvement_origineInput
+  }
+
+  export type StockMovementCreateOrConnectWithoutMouvement_origineInput = {
+    where: StockMovementWhereUniqueInput
+    create: XOR<StockMovementCreateWithoutMouvement_origineInput, StockMovementUncheckedCreateWithoutMouvement_origineInput>
+  }
+
+  export type StockMovementCreateManyMouvement_origineInputEnvelope = {
+    data: StockMovementCreateManyMouvement_origineInput | StockMovementCreateManyMouvement_origineInput[]
+    skipDuplicates?: boolean
+  }
+
   export type WarehouseUpsertWithoutStock_movementsInput = {
     update: XOR<WarehouseUpdateWithoutStock_movementsInput, WarehouseUncheckedUpdateWithoutStock_movementsInput>
     create: XOR<WarehouseCreateWithoutStock_movementsInput, WarehouseUncheckedCreateWithoutStock_movementsInput>
@@ -127110,6 +127457,79 @@ export namespace Prisma {
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type StockMovementUpsertWithoutContre_passationsInput = {
+    update: XOR<StockMovementUpdateWithoutContre_passationsInput, StockMovementUncheckedUpdateWithoutContre_passationsInput>
+    create: XOR<StockMovementCreateWithoutContre_passationsInput, StockMovementUncheckedCreateWithoutContre_passationsInput>
+    where?: StockMovementWhereInput
+  }
+
+  export type StockMovementUpdateToOneWithWhereWithoutContre_passationsInput = {
+    where?: StockMovementWhereInput
+    data: XOR<StockMovementUpdateWithoutContre_passationsInput, StockMovementUncheckedUpdateWithoutContre_passationsInput>
+  }
+
+  export type StockMovementUpdateWithoutContre_passationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    depot?: WarehouseUpdateOneRequiredWithoutStock_movementsNestedInput
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_movementsNestedInput
+    mouvement_origine?: StockMovementUpdateOneWithoutContre_passationsNestedInput
+  }
+
+  export type StockMovementUncheckedUpdateWithoutContre_passationsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    mouvement_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockMovementUpsertWithWhereUniqueWithoutMouvement_origineInput = {
+    where: StockMovementWhereUniqueInput
+    update: XOR<StockMovementUpdateWithoutMouvement_origineInput, StockMovementUncheckedUpdateWithoutMouvement_origineInput>
+    create: XOR<StockMovementCreateWithoutMouvement_origineInput, StockMovementUncheckedCreateWithoutMouvement_origineInput>
+  }
+
+  export type StockMovementUpdateWithWhereUniqueWithoutMouvement_origineInput = {
+    where: StockMovementWhereUniqueInput
+    data: XOR<StockMovementUpdateWithoutMouvement_origineInput, StockMovementUncheckedUpdateWithoutMouvement_origineInput>
+  }
+
+  export type StockMovementUpdateManyWithWhereWithoutMouvement_origineInput = {
+    where: StockMovementScalarWhereInput
+    data: XOR<StockMovementUpdateManyMutationInput, StockMovementUncheckedUpdateManyWithoutMouvement_origineInput>
   }
 
   export type VocabularyCreateManyVocabulary_typeInput = {
@@ -130703,6 +131123,8 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType
     source_doc_id?: string | null
     source_doc_numero?: string | null
+    mouvement_origine_id?: string | null
+    beneficiaire_ref?: string | null
     motif?: string | null
     date_mouvement?: Date | string
     created_at?: Date | string
@@ -131381,11 +131803,14 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
     source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
     source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
     motif?: NullableStringFieldUpdateOperationsInput | string | null
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     depot?: WarehouseUpdateOneRequiredWithoutStock_movementsNestedInput
+    mouvement_origine?: StockMovementUpdateOneWithoutContre_passationsNestedInput
+    contre_passations?: StockMovementUpdateManyWithoutMouvement_origineNestedInput
   }
 
   export type StockMovementUncheckedUpdateWithoutArticleInput = {
@@ -131402,10 +131827,13 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
     source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
     source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    mouvement_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
     motif?: NullableStringFieldUpdateOperationsInput | string | null
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
+    contre_passations?: StockMovementUncheckedUpdateManyWithoutMouvement_origineNestedInput
   }
 
   export type StockMovementUncheckedUpdateManyWithoutArticleInput = {
@@ -131422,6 +131850,8 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
     source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
     source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    mouvement_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
     motif?: NullableStringFieldUpdateOperationsInput | string | null
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -138923,6 +139353,8 @@ export namespace Prisma {
     source_doc_type: $Enums.StockSourceDocType
     source_doc_id?: string | null
     source_doc_numero?: string | null
+    mouvement_origine_id?: string | null
+    beneficiaire_ref?: string | null
     motif?: string | null
     date_mouvement?: Date | string
     created_at?: Date | string
@@ -138981,11 +139413,14 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
     source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
     source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
     motif?: NullableStringFieldUpdateOperationsInput | string | null
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     article?: ArticleServiceUpdateOneRequiredWithoutStock_movementsNestedInput
+    mouvement_origine?: StockMovementUpdateOneWithoutContre_passationsNestedInput
+    contre_passations?: StockMovementUpdateManyWithoutMouvement_origineNestedInput
   }
 
   export type StockMovementUncheckedUpdateWithoutDepotInput = {
@@ -139002,10 +139437,13 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
     source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
     source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    mouvement_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
     motif?: NullableStringFieldUpdateOperationsInput | string | null
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
+    contre_passations?: StockMovementUncheckedUpdateManyWithoutMouvement_origineNestedInput
   }
 
   export type StockMovementUncheckedUpdateManyWithoutDepotInput = {
@@ -139022,6 +139460,98 @@ export namespace Prisma {
     source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
     source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
     source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    mouvement_origine_id?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockMovementCreateManyMouvement_origineInput = {
+    id?: string
+    tenant_id: string
+    depot_id: string
+    article_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    beneficiaire_ref?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type StockMovementUpdateWithoutMouvement_origineInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    depot?: WarehouseUpdateOneRequiredWithoutStock_movementsNestedInput
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_movementsNestedInput
+    contre_passations?: StockMovementUpdateManyWithoutMouvement_origineNestedInput
+  }
+
+  export type StockMovementUncheckedUpdateWithoutMouvement_origineInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    contre_passations?: StockMovementUncheckedUpdateManyWithoutMouvement_origineNestedInput
+  }
+
+  export type StockMovementUncheckedUpdateManyWithoutMouvement_origineInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    beneficiaire_ref?: NullableStringFieldUpdateOperationsInput | string | null
     motif?: NullableStringFieldUpdateOperationsInput | string | null
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string

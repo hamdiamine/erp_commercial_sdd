@@ -330,6 +330,7 @@ class InMemoryInventoryRepository implements InventoryRepository {
   public readonly articles = new Map<string, StockArticleInfo & { tenant_id: string }>();
   public readonly warehouses = new Map<string, StockWarehouseInfo & { tenant_id: string }>();
   public readonly tenantPolicies = new Map<string, "BLOQUE" | "ALERTE" | "AUTORISE">();
+  public readonly tenantLockDates = new Map<string, string>();
   public readonly levels = new Map<string, LockedStockLevelRow>();
   public readonly movements: StockMovementRecord[] = [];
 
@@ -358,6 +359,32 @@ class InMemoryInventoryRepository implements InventoryRepository {
     tenantId: string
   ): Promise<"BLOQUE" | "ALERTE" | "AUTORISE"> {
     return this.tenantPolicies.get(tenantId) ?? "BLOQUE";
+  }
+
+  async findTenantStockLockDate(tenantId: string): Promise<string | null> {
+    return this.tenantLockDates.get(tenantId) ?? null;
+  }
+
+  async findStockMovementById(
+    tenantId: string,
+    id: string
+  ): Promise<StockMovementRecord | null> {
+    const found = this.movements.find((m) => m.tenant_id === tenantId && m.id === id);
+    if (!found) return null;
+    const rev = this.movements.find(
+      (m) => m.tenant_id === tenantId && m.mouvement_origine_id === found.id
+    );
+    return { ...found, reversed_by_movement_id: rev?.id ?? null };
+  }
+
+  async findReversalByOriginId(
+    tenantId: string,
+    originMovementId: string
+  ): Promise<StockMovementRecord | null> {
+    const found = this.movements.find(
+      (m) => m.tenant_id === tenantId && m.mouvement_origine_id === originMovementId
+    );
+    return found ? { ...found } : null;
   }
 
   async ensureAndLockStockLevel(
@@ -449,6 +476,9 @@ class InMemoryInventoryRepository implements InventoryRepository {
       source_doc_type: input.source_doc_type,
       source_doc_id: input.source_doc_id,
       source_doc_numero: input.source_doc_numero,
+      mouvement_origine_id: input.mouvement_origine_id ?? null,
+      beneficiaire_ref: input.beneficiaire_ref ?? null,
+      reversed_by_movement_id: null,
       motif: input.motif,
       date_mouvement: input.date_mouvement,
       created_at: new Date(),
@@ -698,7 +728,7 @@ describe("Lot 1A — StockEngine CUMP, negative stock policy override, ledger in
       userId: USER_A,
       depotId,
       articleId: artInherit,
-      typeMouvement: "SORTIE_VENTE",
+      typeMouvement: "LIVRAISON",
       quantite: "4.000",
       sourceDocType: "DELIVERY_NOTE"
     });
@@ -747,7 +777,7 @@ describe("Lot 1A — StockEngine CUMP, negative stock policy override, ledger in
         userId: USER_A,
         depotId,
         articleId: artInherit,
-        typeMouvement: "SORTIE_VENTE",
+        typeMouvement: "LIVRAISON",
         quantite: "2.000",
         sourceDocType: "DELIVERY_NOTE"
       })
@@ -759,7 +789,7 @@ describe("Lot 1A — StockEngine CUMP, negative stock policy override, ledger in
       userId: USER_A,
       depotId,
       articleId: artAllow,
-      typeMouvement: "SORTIE_VENTE",
+      typeMouvement: "LIVRAISON",
       quantite: "2.000",
       sourceDocType: "DELIVERY_NOTE"
     });
@@ -787,7 +817,7 @@ describe("Lot 1A — StockEngine CUMP, negative stock policy override, ledger in
         userId: USER_A,
         depotId,
         articleId: artBlock,
-        typeMouvement: "SORTIE_VENTE",
+        typeMouvement: "LIVRAISON",
         quantite: "1.000",
         sourceDocType: "DELIVERY_NOTE"
       })
@@ -799,7 +829,7 @@ describe("Lot 1A — StockEngine CUMP, negative stock policy override, ledger in
       userId: USER_A,
       depotId,
       articleId: artAlert,
-      typeMouvement: "AJUSTEMENT_MANUEL",
+      typeMouvement: "AJUSTEMENT_SORTIE",
       quantite: "3.000",
       sourceDocType: "MANUAL_ADJUSTMENT",
       motif: "Casse entrepôt"
@@ -978,5 +1008,374 @@ describe("Lot 1A — HTTP API: Suppliers, Warehouses & Multi-Tenant Isolation", 
       headers: headersFor(TENANT_B, USER_B)
     });
     expect(crossWh.statusCode).toBe(404);
+  });
+});
+
+describe("Lot 1A Delta — Auto vs Manual, INITIALISATION, CONSOMMATION, Reversal & Period Lock (Model A)", () => {
+  function setupHttpInventory() {
+    const inventoryRepo = new InMemoryInventoryRepository();
+    const publisher = new InMemoryCommercialEventPublisher();
+    const depotId = crypto.randomUUID();
+    const artStocked = crypto.randomUUID();
+    const artAlert = crypto.randomUUID();
+
+    inventoryRepo.warehouses.set(depotId, {
+      id: depotId,
+      tenant_id: TENANT_A,
+      code: "DEP-PRINCIPAL",
+      libelle_fr: "Dépôt Principal",
+      libelle_ar: null,
+      statut: "ACTIF"
+    });
+    inventoryRepo.articles.set(artStocked, {
+      id: artStocked,
+      tenant_id: TENANT_A,
+      code: "ART-DELTA",
+      designation_fr: "Article Delta",
+      designation_ar: null,
+      mode_gestion_stock: "QUANTITE",
+      politique_stock_negatif: "HERITE_TENANT",
+      seuil_alerte_stock: "5.000",
+      stock_securite: "2.000",
+      statut: "ACTIF"
+    });
+    inventoryRepo.articles.set(artAlert, {
+      id: artAlert,
+      tenant_id: TENANT_A,
+      code: "ART-DELTA-ALERT",
+      designation_fr: "Article Delta Alerte",
+      designation_ar: null,
+      mode_gestion_stock: "QUANTITE",
+      politique_stock_negatif: "ALERTE",
+      seuil_alerte_stock: null,
+      stock_securite: null,
+      statut: "ACTIF"
+    });
+    inventoryRepo.tenantPolicies.set(TENANT_A, "BLOQUE");
+
+    const app = buildApp({
+      inventoryRepository: inventoryRepo,
+      eventPublisher: publisher
+    });
+
+    return { app, inventoryRepo, publisher, depotId, artStocked, artAlert };
+  }
+
+  it("AC-STK-13: rejects automatic movement types on manual endpoint with ERR-STK-AUTO-MOVEMENT-FORBIDDEN", async () => {
+    const { app, inventoryRepo, depotId, artStocked } = setupHttpInventory();
+
+    for (const autoType of ["LIVRAISON", "ENTREE_ACHAT", "RETOUR_CLIENT", "ANNULATION_SORTIE"]) {
+      const res = await app.inject({
+        method: "POST",
+        url: "/api/inventory/movements/manual",
+        headers: headersFor(TENANT_A, USER_A),
+        payload: {
+          depot_id: depotId,
+          article_id: artStocked,
+          type_mouvement: autoType,
+          quantite: "5.000",
+          cout_unitaire_tnd: "10.000",
+          motif: "Tentative manuelle interdite"
+        }
+      });
+      expect(res.statusCode).toBe(400);
+      expect(res.json().code).toBe("ERR-STK-AUTO-MOVEMENT-FORBIDDEN");
+    }
+
+    expect(inventoryRepo.movements).toHaveLength(0);
+  });
+
+  it("AC-STK-14: INITIALISATION requires cout_unitaire_tnd, sets initial CUMP and updates stk_stock_depot", async () => {
+    const { app, inventoryRepo, depotId, artStocked } = setupHttpInventory();
+
+    // Missing unit cost -> 400 ERR-STK-INIT-COST-REQUIRED
+    const missingCost = await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artStocked,
+        type_mouvement: "INITIALISATION",
+        quantite: "25.000"
+      }
+    });
+    expect(missingCost.statusCode).toBe(400);
+    expect(missingCost.json().code).toBe("ERR-STK-INIT-COST-REQUIRED");
+
+    // Valid INITIALISATION -> 201
+    const okRes = await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artStocked,
+        type_mouvement: "INITIALISATION",
+        quantite: "25.000",
+        cout_unitaire_tnd: "18.500"
+      }
+    });
+    expect(okRes.statusCode).toBe(201);
+    const body = okRes.json();
+    expect(body.movement.type_mouvement).toBe("INITIALISATION");
+    expect(body.movement.sens).toBe("ENTREE");
+    expect(body.movement.source_doc_type).toBe("INITIALIZATION");
+    expect(body.movement.cout_unitaire_tnd).toBe("18.500");
+    expect(body.movement.valeur_totale_tnd).toBe("462.500");
+    expect(body.movement.cump_apres_tnd).toBe("18.500");
+    expect(body.movement.stock_apres).toBe("25.000");
+
+    const level = inventoryRepo.levels.get(`${TENANT_A}:${depotId}:${artStocked}`);
+    expect(level?.qte_physique).toBe("25.000");
+    expect(level?.cump_tnd).toBe("18.500");
+  });
+
+  it("AC-STK-15: CONSOMMATION requires motif, exits at current CUMP without altering CUMP, and enforces negative stock policy", async () => {
+    const { app, depotId, artStocked, artAlert } = setupHttpInventory();
+
+    // Initialize 10 @ 24.000
+    await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artStocked,
+        type_mouvement: "INITIALISATION",
+        quantite: "10.000",
+        cout_unitaire_tnd: "24.000"
+      }
+    });
+
+    // Missing motif -> 400
+    const noMotif = await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artStocked,
+        type_mouvement: "CONSOMMATION",
+        quantite: "2.000"
+      }
+    });
+    expect(noMotif.statusCode).toBe(400);
+
+    // Valid consumption with beneficiaire_ref -> 201
+    const okRes = await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artStocked,
+        type_mouvement: "CONSOMMATION",
+        quantite: "2.000",
+        motif: "Démo client salon informatique",
+        beneficiaire_ref: "SALON-2026-STAND-4"
+      }
+    });
+    expect(okRes.statusCode).toBe(201);
+    const m = okRes.json().movement;
+    expect(m.type_mouvement).toBe("CONSOMMATION");
+    expect(m.sens).toBe("SORTIE");
+    expect(m.source_doc_type).toBe("CONSUMPTION");
+    expect(m.cout_unitaire_tnd).toBe("24.000");
+    expect(m.valeur_totale_tnd).toBe("48.000");
+    expect(m.cump_apres_tnd).toBe("24.000");
+    expect(m.stock_apres).toBe("8.000");
+    expect(m.beneficiaire_ref).toBe("SALON-2026-STAND-4");
+
+    // Exceeds stock on BLOQUE -> 409 ERR-STK-INSUFFICIENT-STOCK
+    const blocked = await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artStocked,
+        type_mouvement: "CONSOMMATION",
+        quantite: "20.000",
+        motif: "Consommation excessive"
+      }
+    });
+    expect(blocked.statusCode).toBe(409);
+    expect(blocked.json().code).toBe("ERR-STK-INSUFFICIENT-STOCK");
+
+    // Exceeds stock on ALERTE -> 201 with WARN-STK-NEGATIVE-STOCK
+    const warned = await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artAlert,
+        type_mouvement: "CONSOMMATION",
+        quantite: "3.000",
+        motif: "Consommation SAV urgente"
+      }
+    });
+    expect(warned.statusCode).toBe(201);
+    expect(warned.json().warnings).toEqual([
+      {
+        code: "WARN-STK-NEGATIVE-STOCK",
+        article_id: artAlert,
+        depot_id: depotId,
+        stock_apres: "-3.000"
+      }
+    ]);
+  });
+
+  it("AC-STK-16: reverses SORTIE at exact original unit cost, reverses ENTREE at current CUMP with RG-STK-01, and blocks double reversal", async () => {
+    const { app, depotId, artStocked } = setupHttpInventory();
+
+    // 1. Initialize 10 @ 15.000
+    const initRes = await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artStocked,
+        type_mouvement: "INITIALISATION",
+        quantite: "10.000",
+        cout_unitaire_tnd: "15.000"
+      }
+    });
+    expect(initRes.statusCode).toBe(201);
+
+    // 2. Exit 4 @ 15.000 (stock -> 6)
+    const exitRes = await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artStocked,
+        type_mouvement: "CONSOMMATION",
+        quantite: "4.000",
+        motif: "Sortie interne à annuler"
+      }
+    });
+    expect(exitRes.statusCode).toBe(201);
+    const exitMvtId = exitRes.json().movement.id as string;
+
+    // 3. Adjustment entry 4 @ 27.500 -> CUMP becomes (6*15 + 4*27.5)/10 = 200/10 = 20.000, stock -> 10
+    const entry2Res = await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artStocked,
+        type_mouvement: "AJUSTEMENT_ENTREE",
+        quantite: "4.000",
+        cout_unitaire_tnd: "27.500",
+        motif: "Correction entrée stock"
+      }
+    });
+    expect(entry2Res.statusCode).toBe(201);
+    const entry2Id = entry2Res.json().movement.id as string;
+    expect(entry2Res.json().movement.cump_apres_tnd).toBe("20.000");
+
+    // 4. Reverse exitMvtId -> ANNULATION_SORTIE (ENTREE) at exact 15.000 (NOT 20.000)
+    const revExitRes = await app.inject({
+      method: "POST",
+      url: `/api/inventory/movements/${exitMvtId}/reverse`,
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        motif: "Annulation erreur saisie sortie"
+      }
+    });
+    expect(revExitRes.statusCode).toBe(201);
+    const revExit = revExitRes.json().movement;
+    expect(revExit.type_mouvement).toBe("ANNULATION_SORTIE");
+    expect(revExit.sens).toBe("ENTREE");
+    expect(revExit.mouvement_origine_id).toBe(exitMvtId);
+    expect(revExit.cout_unitaire_tnd).toBe("15.000");
+    expect(revExit.stock_apres).toBe("14.000");
+
+    // 5. Second reversal on exitMvtId -> 409 ERR-STK-MOVEMENT-ALREADY-REVERSED
+    const dupRevRes = await app.inject({
+      method: "POST",
+      url: `/api/inventory/movements/${exitMvtId}/reverse`,
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        motif: "Tentative double annulation"
+      }
+    });
+    expect(dupRevRes.statusCode).toBe(409);
+    expect(dupRevRes.json().code).toBe("ERR-STK-MOVEMENT-ALREADY-REVERSED");
+
+    // 6. Reverse entry2Id -> ANNULATION_ENTREE (SORTIE) at current CUMP
+    const revEntryRes = await app.inject({
+      method: "POST",
+      url: `/api/inventory/movements/${entry2Id}/reverse`,
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        motif: "Annulation ajustement entrée"
+      }
+    });
+    expect(revEntryRes.statusCode).toBe(201);
+    const revEntry = revEntryRes.json().movement;
+    expect(revEntry.type_mouvement).toBe("ANNULATION_ENTREE");
+    expect(revEntry.sens).toBe("SORTIE");
+    expect(revEntry.mouvement_origine_id).toBe(entry2Id);
+    expect(revEntry.cout_unitaire_tnd).toBe(revExit.cump_apres_tnd);
+    expect(revEntry.stock_apres).toBe("10.000");
+  });
+
+  it("AC-STK-17: rejects movements and reversals dated on or before DATE_VERROUILLAGE_STOCK with ERR-STK-PERIOD-LOCKED", async () => {
+    const { app, inventoryRepo, depotId, artStocked } = setupHttpInventory();
+
+    inventoryRepo.tenantLockDates.set(TENANT_A, "2025-12-31");
+
+    // Manual movement on locked date -> 409 ERR-STK-PERIOD-LOCKED
+    const lockedCreate = await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artStocked,
+        type_mouvement: "INITIALISATION",
+        quantite: "10.000",
+        cout_unitaire_tnd: "10.000",
+        date_mouvement: "2025-12-31T18:00:00.000Z"
+      }
+    });
+    expect(lockedCreate.statusCode).toBe(409);
+    expect(lockedCreate.json().code).toBe("ERR-STK-PERIOD-LOCKED");
+
+    // Manual movement after lock date -> 201
+    const openCreate = await app.inject({
+      method: "POST",
+      url: "/api/inventory/movements/manual",
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        depot_id: depotId,
+        article_id: artStocked,
+        type_mouvement: "INITIALISATION",
+        quantite: "10.000",
+        cout_unitaire_tnd: "10.000",
+        date_mouvement: "2026-01-02T09:00:00.000Z"
+      }
+    });
+    expect(openCreate.statusCode).toBe(201);
+    const createdId = openCreate.json().movement.id as string;
+
+    // Reversal dated on locked period -> 409 ERR-STK-PERIOD-LOCKED
+    const lockedReverse = await app.inject({
+      method: "POST",
+      url: `/api/inventory/movements/${createdId}/reverse`,
+      headers: headersFor(TENANT_A, USER_A),
+      payload: {
+        motif: "Tentative annulation antidatée",
+        date_mouvement: "2025-12-30T10:00:00.000Z"
+      }
+    });
+    expect(lockedReverse.statusCode).toBe(409);
+    expect(lockedReverse.json().code).toBe("ERR-STK-PERIOD-LOCKED");
   });
 });

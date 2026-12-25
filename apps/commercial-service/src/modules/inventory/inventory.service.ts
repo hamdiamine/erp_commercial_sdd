@@ -19,10 +19,13 @@ import type {
   StockMovementRecord,
   StockTx
 } from "./inventory.repository.js";
-import type {
-  CreateStockAdjustmentBody,
-  ListStockLevelsQuery,
-  ListStockMovementsQuery
+import {
+  MANUAL_STOCK_MOVEMENT_TYPES,
+  type CreateManualStockMovementBody,
+  type ListStockLevelsQuery,
+  type ListStockMovementsQuery,
+  type ManualStockMovementType,
+  type ReverseStockMovementBody
 } from "./inventory.schema.js";
 
 export interface InventoryActorContext {
@@ -51,6 +54,8 @@ export interface RecordEntryParams {
   sourceDocType: StockSourceDocType;
   sourceDocId?: string | null;
   sourceDocNumero?: string | null;
+  mouvementOrigineId?: string | null;
+  beneficiaireRef?: string | null;
   motif?: string | null;
   dateMouvement?: Date;
 }
@@ -65,7 +70,20 @@ export interface RecordExitParams {
   sourceDocType: StockSourceDocType;
   sourceDocId?: string | null;
   sourceDocNumero?: string | null;
+  mouvementOrigineId?: string | null;
+  beneficiaireRef?: string | null;
   motif?: string | null;
+  dateMouvement?: Date;
+}
+
+export interface ReverseMovementParams {
+  tenantId: string;
+  userId: string;
+  movementId: string;
+  motif: string;
+  sourceDocType?: StockSourceDocType;
+  sourceDocId?: string | null;
+  sourceDocNumero?: string | null;
   dateMouvement?: Date;
 }
 
@@ -109,6 +127,30 @@ export interface StockMovementsListResponseDto {
   };
 }
 
+const MANUAL_TYPE_SET: ReadonlySet<StockMovementType> = new Set<StockMovementType>(
+  MANUAL_STOCK_MOVEMENT_TYPES
+);
+
+const REVERSAL_TYPE_SET: ReadonlySet<StockMovementType> = new Set<StockMovementType>([
+  "ANNULATION_SORTIE",
+  "ANNULATION_ENTREE"
+]);
+
+function isManualMovementType(
+  type: StockMovementType
+): type is ManualStockMovementType {
+  return MANUAL_TYPE_SET.has(type);
+}
+
+function isPrismaUniqueError(err: unknown): boolean {
+  return (
+    typeof err === "object" &&
+    err !== null &&
+    "code" in err &&
+    (err as { code?: unknown }).code === "P2002"
+  );
+}
+
 /**
  * Reusable transactional StockEngine + Inventory REST service.
  * All write engine primitives accept `tx: StockTx` so Lots 1B, 1C, and 1D can compose
@@ -131,10 +173,40 @@ export class InventoryService {
     return this.repository.findTenantNegativeStockPolicy(tenantId, tx);
   }
 
+  /**
+   * Model A continuous ledger guardrail: rejects any movement or reversal dated
+   * on or before the tenant's `DATE_VERROUILLAGE_STOCK`.
+   */
+  async assertPeriodNotLocked(
+    tx: StockTx,
+    tenantId: string,
+    movementDate: Date
+  ): Promise<void> {
+    const lockDate = await this.repository.findTenantStockLockDate(tenantId, tx);
+    if (!lockDate) {
+      return;
+    }
+    const movementIsoDate = movementDate.toISOString().slice(0, 10);
+    if (movementIsoDate <= lockDate) {
+      throw new AppError(
+        409,
+        "ERR-STK-PERIOD-LOCKED",
+        `Stock period is locked up to ${lockDate}; movement date ${movementIsoDate} is not allowed`,
+        [
+          { field: "date_mouvement", reason: movementIsoDate },
+          { field: "date_verrouillage_stock", reason: lockDate }
+        ]
+      );
+    }
+  }
+
   async recordEntry(
     tx: StockTx,
     params: RecordEntryParams
   ): Promise<StockMovementExecutionResult> {
+    const movementDate = params.dateMouvement ?? new Date();
+    await this.assertPeriodNotLocked(tx, params.tenantId, movementDate);
+
     const article = await this.repository.findArticleForStock(
       params.tenantId,
       params.articleId,
@@ -198,7 +270,6 @@ export class InventoryService {
     const newPhysicalScaled = stockBeforeScaled + qtyScaled;
     const newAvailableScaled = newPhysicalScaled - reservedScaled;
     const totalValueMillimes = calculateValueMillimes(qtyScaled, unitCostMillimes);
-    const movementDate = params.dateMouvement ?? new Date();
 
     const movement = await this.repository.createStockMovement(
       params.tenantId,
@@ -215,6 +286,8 @@ export class InventoryService {
         source_doc_type: params.sourceDocType,
         source_doc_id: params.sourceDocId ?? null,
         source_doc_numero: params.sourceDocNumero ?? null,
+        mouvement_origine_id: params.mouvementOrigineId ?? null,
+        beneficiaire_ref: params.beneficiaireRef ?? null,
         motif: params.motif ?? null,
         date_mouvement: movementDate,
         created_by: params.userId
@@ -247,6 +320,9 @@ export class InventoryService {
     tx: StockTx,
     params: RecordExitParams
   ): Promise<StockMovementExecutionResult> {
+    const movementDate = params.dateMouvement ?? new Date();
+    await this.assertPeriodNotLocked(tx, params.tenantId, movementDate);
+
     const article = await this.repository.findArticleForStock(
       params.tenantId,
       params.articleId,
@@ -295,9 +371,10 @@ export class InventoryService {
     if (projectedAvailableScaled < 0n || projectedPhysicalScaled < 0n) {
       const policy = await this.resolveNegativeStockPolicy(tx, params.tenantId, article);
       if (policy === "BLOQUE") {
-        const deficit = -projectedAvailableScaled > 0n
-          ? -projectedAvailableScaled
-          : -projectedPhysicalScaled;
+        const deficit =
+          -projectedAvailableScaled > 0n
+            ? -projectedAvailableScaled
+            : -projectedPhysicalScaled;
         throw new AppError(
           409,
           "ERR-STK-INSUFFICIENT-STOCK",
@@ -322,7 +399,6 @@ export class InventoryService {
     }
 
     const totalValueMillimes = calculateValueMillimes(qtyScaled, cumpBeforeMillimes);
-    const movementDate = params.dateMouvement ?? new Date();
 
     const movement = await this.repository.createStockMovement(
       params.tenantId,
@@ -339,6 +415,8 @@ export class InventoryService {
         source_doc_type: params.sourceDocType,
         source_doc_id: params.sourceDocId ?? null,
         source_doc_numero: params.sourceDocNumero ?? null,
+        mouvement_origine_id: params.mouvementOrigineId ?? null,
+        beneficiaire_ref: params.beneficiaireRef ?? null,
         motif: params.motif ?? null,
         date_mouvement: movementDate,
         created_by: params.userId
@@ -365,6 +443,96 @@ export class InventoryService {
       stockLevel: updatedLevel,
       warnings
     };
+  }
+
+  /**
+   * Immutable reversal (RG-STK-04): writes a mirror movement linked via `mouvement_origine_id`.
+   * - Reversing a SORTIE writes `ANNULATION_SORTIE` (ENTREE) at the exact original `cout_unitaire_tnd`.
+   * - Reversing an ENTREE writes `ANNULATION_ENTREE` (SORTIE) at current CUMP with strict RG-STK-01.
+   */
+  async reverseMovement(
+    tx: StockTx,
+    params: ReverseMovementParams
+  ): Promise<StockMovementExecutionResult> {
+    const original = await this.repository.findStockMovementById(
+      params.tenantId,
+      params.movementId,
+      tx
+    );
+    if (!original) {
+      throw new AppError(404, "ERR-STK-MOVEMENT-NOT-FOUND", "Stock movement not found");
+    }
+
+    if (
+      REVERSAL_TYPE_SET.has(original.type_mouvement) ||
+      original.reversed_by_movement_id !== null
+    ) {
+      throw new AppError(
+        409,
+        "ERR-STK-MOVEMENT-ALREADY-REVERSED",
+        "This stock movement has already been reversed or is itself a reversal"
+      );
+    }
+
+    const existingReversal = await this.repository.findReversalByOriginId(
+      params.tenantId,
+      original.id,
+      tx
+    );
+    if (existingReversal) {
+      throw new AppError(
+        409,
+        "ERR-STK-MOVEMENT-ALREADY-REVERSED",
+        "This stock movement has already been reversed"
+      );
+    }
+
+    const movementDate = params.dateMouvement ?? new Date();
+    await this.assertPeriodNotLocked(tx, params.tenantId, movementDate);
+
+    try {
+      if (original.sens === "SORTIE") {
+        return await this.recordEntry(tx, {
+          tenantId: params.tenantId,
+          userId: params.userId,
+          depotId: original.depot_id,
+          articleId: original.article_id,
+          typeMouvement: "ANNULATION_SORTIE",
+          quantite: original.quantite,
+          coutUnitaireTnd: original.cout_unitaire_tnd,
+          sourceDocType: params.sourceDocType ?? "REVERSAL",
+          sourceDocId: params.sourceDocId ?? original.source_doc_id,
+          sourceDocNumero: params.sourceDocNumero ?? original.source_doc_numero,
+          mouvementOrigineId: original.id,
+          motif: params.motif.trim(),
+          dateMouvement: movementDate
+        });
+      }
+
+      return await this.recordExit(tx, {
+        tenantId: params.tenantId,
+        userId: params.userId,
+        depotId: original.depot_id,
+        articleId: original.article_id,
+        typeMouvement: "ANNULATION_ENTREE",
+        quantite: original.quantite,
+        sourceDocType: params.sourceDocType ?? "REVERSAL",
+        sourceDocId: params.sourceDocId ?? original.source_doc_id,
+        sourceDocNumero: params.sourceDocNumero ?? original.source_doc_numero,
+        mouvementOrigineId: original.id,
+        motif: params.motif.trim(),
+        dateMouvement: movementDate
+      });
+    } catch (err) {
+      if (isPrismaUniqueError(err)) {
+        throw new AppError(
+          409,
+          "ERR-STK-MOVEMENT-ALREADY-REVERSED",
+          "This stock movement has already been reversed"
+        );
+      }
+      throw err;
+    }
   }
 
   async reserveStock(
@@ -515,10 +683,39 @@ export class InventoryService {
     };
   }
 
-  async createManualAdjustment(
+  async createManualMovement(
     ctx: InventoryActorContext,
-    body: CreateStockAdjustmentBody
+    body: CreateManualStockMovementBody
   ): Promise<{ movement: StockMovementRecord; warnings: StockWarningDto[] }> {
+    // RG-STK-00: Strict separation between Automatic and Manual movement types
+    if (!isManualMovementType(body.type_mouvement)) {
+      throw new AppError(
+        400,
+        "ERR-STK-AUTO-MOVEMENT-FORBIDDEN",
+        `Movement type "${body.type_mouvement}" is automatic and cannot be created manually`
+      );
+    }
+
+    const trimmedMotif = body.motif?.trim() ?? "";
+
+    if (body.type_mouvement === "INITIALISATION") {
+      if (body.cout_unitaire_tnd === undefined) {
+        throw new AppError(
+          400,
+          "ERR-STK-INIT-COST-REQUIRED",
+          "Unit cost (cout_unitaire_tnd) is required for INITIALISATION movements"
+        );
+      }
+    } else if (trimmedMotif.length < 5) {
+      throw new AppError(
+        400,
+        "ERR-VALIDATION",
+        "Motif is required (minimum 5 characters) for this manual movement type",
+        [{ field: "motif", reason: "Motif must be at least 5 characters" }]
+      );
+    }
+
+    const manualType = body.type_mouvement;
     const execution = await this.repository.runInTransaction(async (tx) => {
       const article = await this.repository.findArticleForStock(
         ctx.tenantId,
@@ -532,37 +729,71 @@ export class InventoryService {
         throw new AppError(
           400,
           "ERR-STK-ARTICLE-NOT-STOCKED",
-          "Manual stock adjustments are only allowed on stock-managed articles"
+          "Manual stock movements are only allowed on stock-managed articles"
         );
       }
 
       const movementDate = body.date_mouvement ? new Date(body.date_mouvement) : new Date();
-      if (body.sens === "ENTREE") {
+
+      if (manualType === "INITIALISATION") {
         return this.recordEntry(tx, {
           tenantId: ctx.tenantId,
           userId: ctx.userId,
           depotId: body.depot_id,
           articleId: body.article_id,
-          typeMouvement: "AJUSTEMENT_MANUEL",
+          typeMouvement: "INITIALISATION",
+          quantite: body.quantite,
+          ...(body.cout_unitaire_tnd !== undefined
+            ? { coutUnitaireTnd: body.cout_unitaire_tnd }
+            : {}),
+          sourceDocType: "INITIALIZATION",
+          motif: trimmedMotif.length > 0 ? trimmedMotif : "Initialisation stock",
+          dateMouvement: movementDate
+        });
+      }
+
+      if (manualType === "AJUSTEMENT_ENTREE") {
+        return this.recordEntry(tx, {
+          tenantId: ctx.tenantId,
+          userId: ctx.userId,
+          depotId: body.depot_id,
+          articleId: body.article_id,
+          typeMouvement: "AJUSTEMENT_ENTREE",
           quantite: body.quantite,
           ...(body.cout_unitaire_tnd !== undefined
             ? { coutUnitaireTnd: body.cout_unitaire_tnd }
             : {}),
           sourceDocType: "MANUAL_ADJUSTMENT",
-          motif: body.motif.trim(),
+          motif: trimmedMotif,
           dateMouvement: movementDate
         });
       }
 
+      if (manualType === "CONSOMMATION") {
+        return this.recordExit(tx, {
+          tenantId: ctx.tenantId,
+          userId: ctx.userId,
+          depotId: body.depot_id,
+          articleId: body.article_id,
+          typeMouvement: "CONSOMMATION",
+          quantite: body.quantite,
+          sourceDocType: "CONSUMPTION",
+          beneficiaireRef: body.beneficiaire_ref?.trim() || null,
+          motif: trimmedMotif,
+          dateMouvement: movementDate
+        });
+      }
+
+      // AJUSTEMENT_SORTIE
       return this.recordExit(tx, {
         tenantId: ctx.tenantId,
         userId: ctx.userId,
         depotId: body.depot_id,
         articleId: body.article_id,
-        typeMouvement: "AJUSTEMENT_MANUEL",
+        typeMouvement: "AJUSTEMENT_SORTIE",
         quantite: body.quantite,
         sourceDocType: "MANUAL_ADJUSTMENT",
-        motif: body.motif.trim(),
+        motif: trimmedMotif,
         dateMouvement: movementDate
       });
     });
@@ -571,10 +802,54 @@ export class InventoryService {
       throw new AppError(
         400,
         "ERR-STK-ARTICLE-NOT-STOCKED",
-        "Manual stock adjustments are only allowed on stock-managed articles"
+        "Manual stock movements are only allowed on stock-managed articles"
       );
     }
 
+    await this.publishMovementRecordedEvent(ctx, execution.movement, execution.warnings);
+
+    return {
+      movement: execution.movement,
+      warnings: execution.warnings
+    };
+  }
+
+  async reverseStockMovement(
+    ctx: InventoryActorContext,
+    movementId: string,
+    body: ReverseStockMovementBody
+  ): Promise<{ movement: StockMovementRecord; warnings: StockWarningDto[] }> {
+    const execution = await this.repository.runInTransaction(async (tx) => {
+      return this.reverseMovement(tx, {
+        tenantId: ctx.tenantId,
+        userId: ctx.userId,
+        movementId,
+        motif: body.motif,
+        ...(body.date_mouvement ? { dateMouvement: new Date(body.date_mouvement) } : {})
+      });
+    });
+
+    if (!execution.movement) {
+      throw new AppError(
+        400,
+        "ERR-STK-ARTICLE-NOT-STOCKED",
+        "Stock movement reversal is only allowed on stock-managed articles"
+      );
+    }
+
+    await this.publishMovementRecordedEvent(ctx, execution.movement, execution.warnings);
+
+    return {
+      movement: execution.movement,
+      warnings: execution.warnings
+    };
+  }
+
+  private async publishMovementRecordedEvent(
+    ctx: InventoryActorContext,
+    movement: StockMovementRecord,
+    warnings: StockWarningDto[]
+  ): Promise<void> {
     await this.eventPublisher.publish({
       event_id: crypto.randomUUID(),
       event_type: "commercial.stock.movement.recorded",
@@ -584,24 +859,20 @@ export class InventoryService {
       user_id: ctx.userId,
       correlation_id: ctx.correlationId,
       payload: {
-        movement_id: execution.movement.id,
-        depot_id: execution.movement.depot_id,
-        article_id: execution.movement.article_id,
-        type_mouvement: execution.movement.type_mouvement,
-        sens: execution.movement.sens,
-        quantite: execution.movement.quantite,
-        cout_unitaire_tnd: execution.movement.cout_unitaire_tnd,
-        cump_apres_tnd: execution.movement.cump_apres_tnd,
-        stock_apres: execution.movement.stock_apres,
-        source_doc_type: execution.movement.source_doc_type,
-        source_doc_id: execution.movement.source_doc_id,
-        alerte_stock_negatif: execution.warnings.length > 0
+        movement_id: movement.id,
+        depot_id: movement.depot_id,
+        article_id: movement.article_id,
+        type_mouvement: movement.type_mouvement,
+        sens: movement.sens,
+        quantite: movement.quantite,
+        cout_unitaire_tnd: movement.cout_unitaire_tnd,
+        cump_apres_tnd: movement.cump_apres_tnd,
+        stock_apres: movement.stock_apres,
+        source_doc_type: movement.source_doc_type,
+        source_doc_id: movement.source_doc_id,
+        mouvement_origine_id: movement.mouvement_origine_id,
+        alerte_stock_negatif: warnings.length > 0
       }
     });
-
-    return {
-      movement: execution.movement,
-      warnings: execution.warnings
-    };
   }
 }

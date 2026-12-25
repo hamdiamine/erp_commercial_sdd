@@ -1,9 +1,5 @@
 import * as React from "react";
-import { useForm } from "react-hook-form";
-import { zodResolver } from "@hookform/resolvers/zod";
-import { z } from "zod";
 import { useTranslation } from "react-i18next";
-import { toast } from "sonner";
 import { AlertTriangle, Coins, PackageCheck, Search, SlidersHorizontal } from "lucide-react";
 import {
   Badge,
@@ -13,14 +9,7 @@ import {
   CardHeader,
   CardTitle,
   Checkbox,
-  Dialog,
-  DialogContent,
-  DialogDescription,
-  DialogFooter,
-  DialogHeader,
-  DialogTitle,
   Input,
-  Label,
   Skeleton,
   Table,
   TableBody,
@@ -30,16 +19,11 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
-import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
-import {
-  useCreateStockAdjustmentMutation,
-  useStockLevelsQuery,
-  useWarehousesQuery
-} from "../../features/inventory/hooks.js";
+import { useStockLevelsQuery, useWarehousesQuery } from "../../features/inventory/hooks.js";
 import type { StockAlertStatus } from "../../features/inventory/types.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
-import { ApiError } from "../../lib/api-client.js";
+import { ManualStockMovementDialog } from "./manual-stock-movement-dialog.js";
 
 const alertBadgeVariant: Record<StockAlertStatus, "success" | "warning" | "danger"> = {
   OK: "success",
@@ -47,19 +31,6 @@ const alertBadgeVariant: Record<StockAlertStatus, "success" | "warning" | "dange
   RUPTURE: "danger",
   NEGATIF: "danger"
 };
-
-const adjustmentFormSchema = z.object({
-  depot_id: z.string().uuid(),
-  article_id: z.string().uuid(),
-  sens: z.enum(["ENTREE", "SORTIE"]),
-  quantite: z.string().trim().regex(/^\d+(\.\d{1,3})?$/),
-  cout_unitaire_tnd: z
-    .union([z.string().trim().regex(/^\d+(\.\d{1,3})?$/), z.literal("")])
-    .optional(),
-  motif: z.string().trim().min(5).max(500)
-});
-
-type AdjustmentFormValues = z.infer<typeof adjustmentFormSchema>;
 
 export function StockLevelsPage() {
   const { t, i18n } = useTranslation(["inventory", "common", "errors"]);
@@ -69,7 +40,7 @@ export function StockLevelsPage() {
   const [search, setSearch] = React.useState("");
   const [alertOnly, setAlertOnly] = React.useState(false);
   const [page, setPage] = React.useState(1);
-  const [adjustOpen, setAdjustOpen] = React.useState(false);
+  const [manualOpen, setManualOpen] = React.useState(false);
 
   const warehousesQuery = useWarehousesQuery({ statut: "ACTIF" });
   const articlesQuery = useCatalogItemsListQuery("ACTIF");
@@ -81,13 +52,7 @@ export function StockLevelsPage() {
     limit: 25
   });
 
-  const adjustMut = useCreateStockAdjustmentMutation();
-
   const warehouses = React.useMemo(() => warehousesQuery.data ?? [], [warehousesQuery.data]);
-  const defaultWarehouse = React.useMemo(
-    () => warehouses.find((w) => w.est_defaut) ?? warehouses[0] ?? null,
-    [warehouses]
-  );
   const stockedArticles = React.useMemo(
     () =>
       (articlesQuery.data ?? []).filter(
@@ -95,70 +60,6 @@ export function StockLevelsPage() {
       ),
     [articlesQuery.data]
   );
-
-  const form = useForm<AdjustmentFormValues>({
-    resolver: zodResolver(adjustmentFormSchema),
-    defaultValues: {
-      depot_id: "",
-      article_id: "",
-      sens: "ENTREE",
-      quantite: "",
-      cout_unitaire_tnd: "",
-      motif: ""
-    }
-  });
-
-  const watchedSens = form.watch("sens");
-
-  const openAdjustDialog = () => {
-    form.reset({
-      depot_id: depotId || defaultWarehouse?.id || "",
-      article_id: stockedArticles[0]?.id ?? "",
-      sens: "ENTREE",
-      quantite: "",
-      cout_unitaire_tnd: "",
-      motif: ""
-    });
-    setAdjustOpen(true);
-  };
-
-  const resolveApiError = (err: unknown): string => {
-    if (err instanceof ApiError) {
-      const key = `errors:api.${err.code}`;
-      const translated = t(key);
-      return translated !== key ? translated : err.message;
-    }
-    return t("errors:api.UNKNOWN");
-  };
-
-  const onSubmitAdjustment = async (values: AdjustmentFormValues) => {
-    try {
-      const res = await adjustMut.mutateAsync({
-        depot_id: values.depot_id,
-        article_id: values.article_id,
-        sens: values.sens,
-        quantite: values.quantite,
-        ...(values.sens === "ENTREE" && values.cout_unitaire_tnd?.trim()
-          ? { cout_unitaire_tnd: values.cout_unitaire_tnd.trim() }
-          : {}),
-        motif: values.motif.trim()
-      });
-
-      if (res.warnings.length > 0) {
-        const first = res.warnings[0];
-        toast.warning(t("inventory:stock.adjustment.negativeWarningTitle"), {
-          description: t("inventory:stock.adjustment.negativeWarningDescription", {
-            stock: first?.stock_apres ?? ""
-          })
-        });
-      } else {
-        toast.success(t("inventory:stock.adjustment.createdToast"));
-      }
-      setAdjustOpen(false);
-    } catch (err) {
-      toast.error(resolveApiError(err));
-    }
-  };
 
   const rows = stockQuery.data?.data ?? [];
   const meta = stockQuery.data?.meta;
@@ -176,7 +77,7 @@ export function StockLevelsPage() {
         </div>
 
         <Can permission="stock:adjust">
-          <Button type="button" onClick={openAdjustDialog} className="gap-2">
+          <Button type="button" onClick={() => setManualOpen(true)} className="gap-2">
             <SlidersHorizontal className="h-4 w-4" />
             <span>{t("inventory:stock.levels.manualAdjustment")}</span>
           </Button>
@@ -422,148 +323,13 @@ export function StockLevelsPage() {
         </CardContent>
       </Card>
 
-      {/* Manual Stock Adjustment Dialog */}
-      <Dialog open={adjustOpen} onOpenChange={setAdjustOpen}>
-        <DialogContent closeLabel={t("common:actions.close")}>
-          <DialogHeader>
-            <DialogTitle>{t("inventory:stock.adjustment.title")}</DialogTitle>
-            <DialogDescription>{t("inventory:stock.adjustment.description")}</DialogDescription>
-          </DialogHeader>
-
-          {stockedArticles.length === 0 ? (
-            <p className="rounded-md border border-border bg-muted/40 p-3 text-sm text-muted-foreground">
-              {t("inventory:stock.adjustment.noStockedArticles")}
-            </p>
-          ) : (
-            <form onSubmit={form.handleSubmit(onSubmitAdjustment)} className="space-y-4">
-              <div className="space-y-1.5">
-                <Label htmlFor="adj-depot" required>
-                  {t("inventory:stock.adjustment.warehouse")}
-                </Label>
-                <select
-                  id="adj-depot"
-                  aria-required="true"
-                  disabled={adjustMut.isPending}
-                  {...form.register("depot_id")}
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <option value="">{t("inventory:stock.adjustment.selectWarehouse")}</option>
-                  {warehouses.map((w) => (
-                    <option key={w.id} value={w.id}>
-                      {w.code} — {isAr && w.libelle_ar ? w.libelle_ar : w.libelle_fr}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="space-y-1.5">
-                <Label htmlFor="adj-article" required>
-                  {t("inventory:stock.adjustment.article")}
-                </Label>
-                <select
-                  id="adj-article"
-                  aria-required="true"
-                  disabled={adjustMut.isPending}
-                  {...form.register("article_id")}
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                >
-                  <option value="">{t("inventory:stock.adjustment.selectArticle")}</option>
-                  {stockedArticles.map((a) => (
-                    <option key={a.id} value={a.id}>
-                      {a.code} — {isAr && a.designation_ar ? a.designation_ar : a.designation_fr}
-                    </option>
-                  ))}
-                </select>
-              </div>
-
-              <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
-                <div className="space-y-1.5">
-                  <Label htmlFor="adj-sens" required>
-                    {t("inventory:stock.adjustment.direction")}
-                  </Label>
-                  <select
-                    id="adj-sens"
-                    aria-required="true"
-                    disabled={adjustMut.isPending}
-                    {...form.register("sens")}
-                    className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <option value="ENTREE">{t("inventory:stock.movements.directions.ENTREE")}</option>
-                    <option value="SORTIE">{t("inventory:stock.movements.directions.SORTIE")}</option>
-                  </select>
-                </div>
-
-                <div className="space-y-1.5">
-                  <Label htmlFor="adj-qty" required>
-                    {t("inventory:stock.adjustment.quantity")}
-                  </Label>
-                  <Input
-                    id="adj-qty"
-                    type="number"
-                    step="0.001"
-                    min="0.001"
-                    dir="ltr"
-                    className="tabular-nums"
-                    aria-required="true"
-                    disabled={adjustMut.isPending}
-                    {...form.register("quantite")}
-                  />
-                </div>
-              </div>
-
-              {watchedSens === "ENTREE" && (
-                <div className="space-y-1.5">
-                  <Label htmlFor="adj-cost">{t("inventory:stock.adjustment.unitCost")}</Label>
-                  <Input
-                    id="adj-cost"
-                    type="number"
-                    step="0.001"
-                    min="0"
-                    dir="ltr"
-                    className="tabular-nums"
-                    disabled={adjustMut.isPending}
-                    {...form.register("cout_unitaire_tnd")}
-                  />
-                  <p className="text-xs text-muted-foreground">
-                    {t("inventory:stock.adjustment.unitCostHint")}
-                  </p>
-                </div>
-              )}
-
-              <div className="space-y-1.5">
-                <Label htmlFor="adj-motif" required>
-                  {t("inventory:stock.adjustment.motif")}
-                </Label>
-                <Input
-                  id="adj-motif"
-                  aria-required="true"
-                  placeholder={t("inventory:stock.adjustment.motifPlaceholder")}
-                  disabled={adjustMut.isPending}
-                  {...form.register("motif")}
-                />
-              </div>
-
-              <RequiredFieldsLegend />
-
-              <DialogFooter>
-                <Button
-                  type="button"
-                  variant="outline"
-                  onClick={() => setAdjustOpen(false)}
-                  disabled={adjustMut.isPending}
-                >
-                  {t("common:actions.cancel")}
-                </Button>
-                <Button type="submit" disabled={adjustMut.isPending}>
-                  {adjustMut.isPending
-                    ? t("common:actions.saving")
-                    : t("inventory:stock.adjustment.submit")}
-                </Button>
-              </DialogFooter>
-            </form>
-          )}
-        </DialogContent>
-      </Dialog>
+      <ManualStockMovementDialog
+        open={manualOpen}
+        onOpenChange={setManualOpen}
+        warehouses={warehouses}
+        stockedArticles={stockedArticles}
+        defaultDepotId={depotId}
+      />
     </div>
   );
 }

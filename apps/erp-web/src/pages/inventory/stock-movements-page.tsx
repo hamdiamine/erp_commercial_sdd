@@ -1,12 +1,22 @@
 import * as React from "react";
+import { useForm } from "react-hook-form";
+import { zodResolver } from "@hookform/resolvers/zod";
+import { z } from "zod";
 import { useTranslation } from "react-i18next";
-import { ArrowDownLeft, ArrowUpRight } from "lucide-react";
+import { toast } from "sonner";
+import { ArrowDownLeft, ArrowUpRight, RotateCcw, SlidersHorizontal } from "lucide-react";
 import {
   Badge,
   Button,
   Card,
   CardContent,
   CardHeader,
+  Dialog,
+  DialogContent,
+  DialogDescription,
+  DialogFooter,
+  DialogHeader,
+  DialogTitle,
   Input,
   Label,
   Skeleton,
@@ -19,28 +29,71 @@ import {
 } from "@repo/ui";
 import { DocumentReferenceLink } from "../../components/document-links/document-reference-link.js";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
-import { useStockMovementsQuery, useWarehousesQuery } from "../../features/inventory/hooks.js";
+import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { Can } from "../../features/auth/can.js";
+import {
+  useReverseStockMovementMutation,
+  useStockMovementsQuery,
+  useWarehousesQuery
+} from "../../features/inventory/hooks.js";
 import type {
   StockMovementDirection,
+  StockMovementItem,
   StockMovementType
 } from "../../features/inventory/types.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
+import { ApiError } from "../../lib/api-client.js";
 import { DOCUMENT_LINK_REGISTRY, type DocumentLinkType } from "../../lib/document-links.js";
+import { ManualStockMovementDialog } from "./manual-stock-movement-dialog.js";
 
 const MOVEMENT_TYPES: readonly StockMovementType[] = [
+  "INITIALISATION",
   "ENTREE_ACHAT",
-  "SORTIE_VENTE",
   "RETOUR_CLIENT",
-  "RETOUR_FOURNISSEUR",
-  "TRANSFERT_SORTIE",
   "TRANSFERT_ENTREE",
   "INVENTAIRE_PLUS",
+  "ANNULATION_SORTIE",
+  "AJUSTEMENT_ENTREE",
+  "LIVRAISON",
+  "CONSOMMATION",
+  "RETOUR_FOURNISSEUR",
+  "TRANSFERT_SORTIE",
   "INVENTAIRE_MOINS",
-  "AJUSTEMENT_MANUEL"
+  "ANNULATION_ENTREE",
+  "AJUSTEMENT_SORTIE"
 ];
+
+const MANUAL_MOVEMENT_TYPE_SET: ReadonlySet<StockMovementType> = new Set<StockMovementType>([
+  "INITIALISATION",
+  "CONSOMMATION",
+  "AJUSTEMENT_ENTREE",
+  "AJUSTEMENT_SORTIE"
+]);
+
+const REVERSAL_MOVEMENT_TYPE_SET: ReadonlySet<StockMovementType> = new Set<StockMovementType>([
+  "ANNULATION_SORTIE",
+  "ANNULATION_ENTREE"
+]);
+
+const reverseFormSchema = z.object({
+  motif: z.string().trim().min(5).max(500),
+  date_mouvement: z.string().optional()
+});
+
+type ReverseFormValues = z.infer<typeof reverseFormSchema>;
 
 function isLinkableDocType(docType: string): docType is DocumentLinkType {
   return docType in DOCUMENT_LINK_REGISTRY;
+}
+
+function getMovementBadgeVariant(
+  type: StockMovementType,
+  sens: StockMovementDirection
+): "success" | "warning" | "secondary" {
+  if (REVERSAL_MOVEMENT_TYPE_SET.has(type)) {
+    return "secondary";
+  }
+  return sens === "ENTREE" ? "success" : "warning";
 }
 
 export function StockMovementsPage() {
@@ -55,8 +108,13 @@ export function StockMovementsPage() {
   const [dateTo, setDateTo] = React.useState("");
   const [page, setPage] = React.useState(1);
 
+  const [manualOpen, setManualOpen] = React.useState(false);
+  const [reverseTarget, setReverseTarget] = React.useState<StockMovementItem | null>(null);
+
   const warehousesQuery = useWarehousesQuery({});
+  const activeWarehousesQuery = useWarehousesQuery({ statut: "ACTIF" });
   const articlesQuery = useCatalogItemsListQuery();
+  const activeArticlesQuery = useCatalogItemsListQuery("ACTIF");
   const movementsQuery = useStockMovementsQuery({
     ...(depotId ? { depot_id: depotId } : {}),
     ...(articleId ? { article_id: articleId } : {}),
@@ -67,6 +125,70 @@ export function StockMovementsPage() {
     page,
     limit: 25
   });
+
+  const reverseMut = useReverseStockMovementMutation();
+
+  const reverseForm = useForm<ReverseFormValues>({
+    resolver: zodResolver(reverseFormSchema),
+    defaultValues: {
+      motif: "",
+      date_mouvement: ""
+    }
+  });
+
+  const stockedArticles = React.useMemo(
+    () =>
+      (activeArticlesQuery.data ?? []).filter(
+        (a) => (a.mode_gestion_stock ?? "NON_STOCKE") !== "NON_STOCKE"
+      ),
+    [activeArticlesQuery.data]
+  );
+
+  const openReverseDialog = (movement: StockMovementItem) => {
+    reverseForm.reset({ motif: "", date_mouvement: "" });
+    setReverseTarget(movement);
+  };
+
+  const resolveApiError = (err: unknown): string => {
+    if (err instanceof ApiError) {
+      const key = `errors:api.${err.code}`;
+      const translated = t(key);
+      return translated !== key ? translated : err.message;
+    }
+    return t("errors:api.UNKNOWN");
+  };
+
+  const onSubmitReverse = async (values: ReverseFormValues) => {
+    if (!reverseTarget) return;
+    try {
+      const dateIso =
+        values.date_mouvement && /^\d{4}-\d{2}-\d{2}$/.test(values.date_mouvement)
+          ? `${values.date_mouvement}T12:00:00.000Z`
+          : undefined;
+
+      const res = await reverseMut.mutateAsync({
+        id: reverseTarget.id,
+        input: {
+          motif: values.motif.trim(),
+          ...(dateIso ? { date_mouvement: dateIso } : {})
+        }
+      });
+
+      if (res.warnings.length > 0) {
+        const first = res.warnings[0];
+        toast.warning(t("inventory:stock.adjustment.negativeWarningTitle"), {
+          description: t("inventory:stock.adjustment.negativeWarningDescription", {
+            stock: first?.stock_apres ?? ""
+          })
+        });
+      } else {
+        toast.success(t("inventory:stock.movements.reversal.createdToast"));
+      }
+      setReverseTarget(null);
+    } catch (err) {
+      toast.error(resolveApiError(err));
+    }
+  };
 
   const rows = movementsQuery.data?.data ?? [];
   const meta = movementsQuery.data?.meta;
@@ -85,11 +207,20 @@ export function StockMovementsPage() {
 
   return (
     <div className="space-y-6">
-      <div className="space-y-1 text-start">
-        <h1 className="text-2xl font-semibold tracking-tight text-foreground">
-          {t("inventory:stock.movements.title")}
-        </h1>
-        <p className="text-sm text-muted-foreground">{t("inventory:stock.movements.subtitle")}</p>
+      <div className="flex flex-col gap-3 sm:flex-row sm:items-center sm:justify-between">
+        <div className="space-y-1 text-start">
+          <h1 className="text-2xl font-semibold tracking-tight text-foreground">
+            {t("inventory:stock.movements.title")}
+          </h1>
+          <p className="text-sm text-muted-foreground">{t("inventory:stock.movements.subtitle")}</p>
+        </div>
+
+        <Can permission="stock:adjust">
+          <Button type="button" onClick={() => setManualOpen(true)} className="gap-2">
+            <SlidersHorizontal className="h-4 w-4" />
+            <span>{t("inventory:stock.movements.manualMovementAction")}</span>
+          </Button>
+        </Can>
       </div>
 
       <Card>
@@ -247,11 +378,18 @@ export function StockMovementsPage() {
                       <TableHead className="text-start">
                         {t("inventory:stock.movements.columns.motif")}
                       </TableHead>
+                      <TableHead className="text-end">
+                        {t("inventory:stock.movements.columns.actions")}
+                      </TableHead>
                     </TableRow>
                   </TableHeader>
                   <TableBody>
                     {rows.map((m) => {
                       const isEntry = m.sens === "ENTREE";
+                      const canManuallyReverse =
+                        MANUAL_MOVEMENT_TYPE_SET.has(m.type_mouvement) &&
+                        !m.reversed_by_movement_id;
+
                       return (
                         <TableRow key={m.id}>
                           <TableCell className="whitespace-nowrap text-xs text-muted-foreground">
@@ -260,9 +398,26 @@ export function StockMovementsPage() {
                             </span>
                           </TableCell>
                           <TableCell>
-                            <Badge variant={isEntry ? "success" : "warning"}>
-                              {t(`inventory:stock.movements.types.${m.type_mouvement}`)}
-                            </Badge>
+                            <div className="flex flex-col items-start gap-1">
+                              <Badge variant={getMovementBadgeVariant(m.type_mouvement, m.sens)}>
+                                {t(`inventory:stock.movements.types.${m.type_mouvement}`)}
+                              </Badge>
+                              {m.mouvement_origine_id && (
+                                <span
+                                  dir="ltr"
+                                  className="font-mono text-[11px] text-muted-foreground tabular-nums"
+                                >
+                                  {t("inventory:stock.movements.reversal.reversesOrigin", {
+                                    ref: m.mouvement_origine_id.slice(0, 8)
+                                  })}
+                                </span>
+                              )}
+                              {m.reversed_by_movement_id && (
+                                <Badge variant="outline" className="text-[11px]">
+                                  {t("inventory:stock.movements.reversal.reversedBadge")}
+                                </Badge>
+                              )}
+                            </div>
                           </TableCell>
                           <TableCell className="text-sm text-foreground">
                             {isAr && m.depot.libelle_ar ? m.depot.libelle_ar : m.depot.libelle_fr}
@@ -334,8 +489,32 @@ export function StockMovementsPage() {
                               </span>
                             )}
                           </TableCell>
-                          <TableCell className="max-w-[220px] truncate text-xs text-muted-foreground">
-                            {m.motif ?? "—"}
+                          <TableCell className="max-w-[220px] text-xs text-muted-foreground">
+                            <p className="truncate">{m.motif ?? "—"}</p>
+                            {m.beneficiaire_ref && (
+                              <p
+                                dir="ltr"
+                                className="truncate font-mono text-[11px] text-foreground/80"
+                              >
+                                {m.beneficiaire_ref}
+                              </p>
+                            )}
+                          </TableCell>
+                          <TableCell className="text-end">
+                            {canManuallyReverse && (
+                              <Can permission="stock:adjust">
+                                <Button
+                                  type="button"
+                                  variant="ghost"
+                                  size="sm"
+                                  onClick={() => openReverseDialog(m)}
+                                  className="gap-1.5"
+                                >
+                                  <RotateCcw className="h-3.5 w-3.5 rtl:rotate-180" />
+                                  <span>{t("inventory:stock.movements.reversal.actionButton")}</span>
+                                </Button>
+                              </Can>
+                            )}
                           </TableCell>
                         </TableRow>
                       );
@@ -379,6 +558,87 @@ export function StockMovementsPage() {
           )}
         </CardContent>
       </Card>
+
+      <ManualStockMovementDialog
+        open={manualOpen}
+        onOpenChange={setManualOpen}
+        warehouses={activeWarehousesQuery.data ?? []}
+        stockedArticles={stockedArticles}
+        defaultDepotId={depotId}
+      />
+
+      <Dialog
+        open={reverseTarget !== null}
+        onOpenChange={(open) => {
+          if (!open) setReverseTarget(null);
+        }}
+      >
+        <DialogContent closeLabel={t("common:actions.close")}>
+          <DialogHeader>
+            <DialogTitle>{t("inventory:stock.movements.reversal.dialogTitle")}</DialogTitle>
+            <DialogDescription>
+              {t("inventory:stock.movements.reversal.dialogDescription")}
+            </DialogDescription>
+          </DialogHeader>
+
+          {reverseTarget && (
+            <form onSubmit={reverseForm.handleSubmit(onSubmitReverse)} className="space-y-4">
+              <div className="rounded-md border border-border bg-muted/40 p-3 text-sm text-foreground">
+                {t("inventory:stock.movements.reversal.originSummary", {
+                  type: t(`inventory:stock.movements.types.${reverseTarget.type_mouvement}`),
+                  article: reverseTarget.article.code,
+                  qty: reverseTarget.quantite
+                })}
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="rev-motif" required>
+                  {t("inventory:stock.movements.reversal.motifLabel")}
+                </Label>
+                <Input
+                  id="rev-motif"
+                  aria-required="true"
+                  placeholder={t("inventory:stock.movements.reversal.motifPlaceholder")}
+                  disabled={reverseMut.isPending}
+                  {...reverseForm.register("motif")}
+                />
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="rev-date">
+                  {t("inventory:stock.movements.reversal.dateLabel")}
+                </Label>
+                <Input
+                  id="rev-date"
+                  type="date"
+                  dir="ltr"
+                  className="tabular-nums"
+                  disabled={reverseMut.isPending}
+                  {...reverseForm.register("date_mouvement")}
+                />
+              </div>
+
+              <RequiredFieldsLegend />
+
+              <DialogFooter>
+                <Button
+                  type="button"
+                  variant="outline"
+                  onClick={() => setReverseTarget(null)}
+                  disabled={reverseMut.isPending}
+                >
+                  {t("common:actions.cancel")}
+                </Button>
+                <Button type="submit" disabled={reverseMut.isPending}>
+                  {reverseMut.isPending
+                    ? t("common:actions.saving")
+                    : t("inventory:stock.movements.reversal.submit")}
+                </Button>
+              </DialogFooter>
+            </form>
+          )}
+        </DialogContent>
+      </Dialog>
     </div>
   );
 }

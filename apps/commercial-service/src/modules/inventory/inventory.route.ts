@@ -3,9 +3,11 @@ import { requireTenantContext } from "../../middlewares/tenantContext.js";
 import { validateRequest } from "../../middlewares/validateRequest.js";
 import type { InventoryController } from "./inventory.controller.js";
 import {
-  createStockAdjustmentBodySchema,
+  createManualStockMovementBodySchema,
   listStockLevelsQuerySchema,
-  listStockMovementsQuerySchema
+  listStockMovementsQuerySchema,
+  reverseStockMovementBodySchema,
+  reverseStockMovementParamsSchema
 } from "./inventory.schema.js";
 
 export function registerInventoryRoutes(
@@ -35,13 +37,27 @@ export function registerInventoryRoutes(
   );
 
   app.post(
-    "/api/inventory/adjustments",
+    "/api/inventory/movements/manual",
     {
       preHandler: [
         requireTenantContext,
-        validateRequest({ body: createStockAdjustmentBodySchema })
+        validateRequest({ body: createManualStockMovementBodySchema })
       ]
     },
-    controller.createManualAdjustment
+    controller.createManualMovement
+  );
+
+  app.post(
+    "/api/inventory/movements/:id/reverse",
+    {
+      preHandler: [
+        requireTenantContext,
+        validateRequest({
+          params: reverseStockMovementParamsSchema,
+          body: reverseStockMovementBodySchema
+        })
+      ]
+    },
+    controller.reverseMovement
   );
 }

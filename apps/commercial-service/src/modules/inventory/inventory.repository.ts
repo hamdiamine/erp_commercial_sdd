@@ -114,6 +114,9 @@ export interface StockMovementRecord {
   source_doc_type: StockSourceDocType;
   source_doc_id: string | null;
   source_doc_numero: string | null;
+  mouvement_origine_id: string | null;
+  beneficiaire_ref: string | null;
+  reversed_by_movement_id: string | null;
   motif: string | null;
   date_mouvement: Date;
   created_at: Date;
@@ -155,6 +158,8 @@ export interface CreateStockMovementRepoInput {
   source_doc_type: StockSourceDocType;
   source_doc_id: string | null;
   source_doc_numero: string | null;
+  mouvement_origine_id?: string | null;
+  beneficiaire_ref?: string | null;
   motif: string | null;
   date_mouvement: Date;
   created_by: string;
@@ -196,6 +201,17 @@ export interface InventoryRepository {
     tenantId: string,
     tx?: StockTx
   ): Promise<"BLOQUE" | "ALERTE" | "AUTORISE">;
+  findTenantStockLockDate(tenantId: string, tx?: StockTx): Promise<string | null>;
+  findStockMovementById(
+    tenantId: string,
+    id: string,
+    tx?: StockTx
+  ): Promise<StockMovementRecord | null>;
+  findReversalByOriginId(
+    tenantId: string,
+    originMovementId: string,
+    tx?: StockTx
+  ): Promise<StockMovementRecord | null>;
   ensureAndLockStockLevel(
     tenantId: string,
     depotId: string,
@@ -259,6 +275,12 @@ const MOVEMENT_INCLUDE = {
       designation_fr: true,
       designation_ar: true
     }
+  },
+  contre_passations: {
+    select: {
+      id: true
+    },
+    take: 1
   }
 } as const;
 
@@ -284,6 +306,9 @@ function mapMovement(row: PrismaMovementRow): StockMovementRecord {
     source_doc_type: row.source_doc_type,
     source_doc_id: row.source_doc_id,
     source_doc_numero: row.source_doc_numero,
+    mouvement_origine_id: row.mouvement_origine_id,
+    beneficiaire_ref: row.beneficiaire_ref,
+    reversed_by_movement_id: row.contre_passations[0]?.id ?? null,
     motif: row.motif,
     date_mouvement: row.date_mouvement,
     created_at: row.created_at,
@@ -367,6 +392,51 @@ export class PrismaInventoryRepository implements InventoryRepository {
       return raw;
     }
     return "BLOQUE";
+  }
+
+  async findTenantStockLockDate(tenantId: string, tx?: StockTx): Promise<string | null> {
+    const db = tx ?? this.prisma;
+    const param = await db.generalParameter.findFirst({
+      where: {
+        tenant_id: tenantId,
+        code: "DATE_VERROUILLAGE_STOCK"
+      },
+      select: { valeur_string: true }
+    });
+    const raw = param?.valeur_string?.trim();
+    if (!raw || !/^\d{4}-\d{2}-\d{2}$/.test(raw)) {
+      return null;
+    }
+    return raw;
+  }
+
+  async findStockMovementById(
+    tenantId: string,
+    id: string,
+    tx?: StockTx
+  ): Promise<StockMovementRecord | null> {
+    const db = tx ?? this.prisma;
+    const row = await db.stockMovement.findFirst({
+      where: { tenant_id: tenantId, id },
+      include: MOVEMENT_INCLUDE
+    });
+    return row ? mapMovement(row) : null;
+  }
+
+  async findReversalByOriginId(
+    tenantId: string,
+    originMovementId: string,
+    tx?: StockTx
+  ): Promise<StockMovementRecord | null> {
+    const db = tx ?? this.prisma;
+    const row = await db.stockMovement.findFirst({
+      where: {
+        tenant_id: tenantId,
+        mouvement_origine_id: originMovementId
+      },
+      include: MOVEMENT_INCLUDE
+    });
+    return row ? mapMovement(row) : null;
   }
 
   async ensureAndLockStockLevel(
@@ -495,6 +565,8 @@ export class PrismaInventoryRepository implements InventoryRepository {
         source_doc_type: input.source_doc_type,
         source_doc_id: input.source_doc_id,
         source_doc_numero: input.source_doc_numero,
+        mouvement_origine_id: input.mouvement_origine_id ?? null,
+        beneficiaire_ref: input.beneficiaire_ref ?? null,
         motif: input.motif,
         date_mouvement: input.date_mouvement,
         created_by: input.created_by

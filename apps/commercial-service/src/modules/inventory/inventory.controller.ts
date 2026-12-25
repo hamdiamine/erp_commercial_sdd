@@ -1,9 +1,11 @@
 import type { FastifyReply, FastifyRequest } from "fastify";
 import { extractTenantContext } from "../../middlewares/tenantContext.js";
 import type {
-  CreateStockAdjustmentBody,
+  CreateManualStockMovementBody,
   ListStockLevelsQuery,
-  ListStockMovementsQuery
+  ListStockMovementsQuery,
+  ReverseStockMovementBody,
+  ReverseStockMovementParams
 } from "./inventory.schema.js";
 import type { InventoryService } from "./inventory.service.js";
 
@@ -30,13 +32,24 @@ export class InventoryController {
     return reply.status(200).send(result);
   };
 
-  createManualAdjustment = async (
+  createManualMovement = async (
     request: FastifyRequest,
     reply: FastifyReply
   ): Promise<FastifyReply> => {
     const ctx = extractTenantContext(request);
-    const body = request.body as CreateStockAdjustmentBody;
-    const created = await this.service.createManualAdjustment(ctx, body);
+    const body = request.body as CreateManualStockMovementBody;
+    const created = await this.service.createManualMovement(ctx, body);
+    return reply.status(201).send(created);
+  };
+
+  reverseMovement = async (
+    request: FastifyRequest,
+    reply: FastifyReply
+  ): Promise<FastifyReply> => {
+    const ctx = extractTenantContext(request);
+    const params = request.params as ReverseStockMovementParams;
+    const body = request.body as ReverseStockMovementBody;
+    const created = await this.service.reverseStockMovement(ctx, params.id, body);
     return reply.status(201).send(created);
   };
 }

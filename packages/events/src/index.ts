@@ -687,15 +687,20 @@ export const commercialStockMovementRecordedEventSchema = baseEventEnvelopeSchem
     depot_id: z.string().uuid(),
     article_id: z.string().uuid(),
     type_mouvement: z.enum([
+      "INITIALISATION",
       "ENTREE_ACHAT",
-      "SORTIE_VENTE",
       "RETOUR_CLIENT",
-      "RETOUR_FOURNISSEUR",
-      "TRANSFERT_SORTIE",
       "TRANSFERT_ENTREE",
       "INVENTAIRE_PLUS",
+      "ANNULATION_SORTIE",
+      "AJUSTEMENT_ENTREE",
+      "LIVRAISON",
+      "CONSOMMATION",
+      "RETOUR_FOURNISSEUR",
+      "TRANSFERT_SORTIE",
       "INVENTAIRE_MOINS",
-      "AJUSTEMENT_MANUEL"
+      "ANNULATION_ENTREE",
+      "AJUSTEMENT_SORTIE"
     ]),
     sens: z.enum(["ENTREE", "SORTIE"]),
     quantite: z.string().regex(/^-?\d+\.\d{3}$/),
@@ -704,6 +709,7 @@ export const commercialStockMovementRecordedEventSchema = baseEventEnvelopeSchem
     stock_apres: z.string().regex(/^-?\d+\.\d{3}$/),
     source_doc_type: z.string().min(1),
     source_doc_id: z.string().uuid().nullable().optional(),
+    mouvement_origine_id: z.string().uuid().nullable().optional(),
     alerte_stock_negatif: z.boolean().optional()
   })
 });
