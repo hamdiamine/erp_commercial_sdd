@@ -21,11 +21,14 @@ import {
   Lock,
   MapPin,
   Package,
+  PackageCheck,
   Percent,
+  Receipt,
   Settings2,
   Shield,
   ShieldCheck,
   ShoppingBag,
+  ShoppingCart,
   SlidersHorizontal,
   Tags,
   Truck,
@@ -165,6 +168,51 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
           "sales.credit_notes.validate"
         ],
         badgeKey: "creditNotesPending"
+      }
+    ]
+  },
+  {
+    kind: "group",
+    id: "purchasing",
+    labelKey: "nav.groups.purchasing",
+    icon: ShoppingCart,
+    requiredPermission: "menu:purchasing",
+    children: [
+      {
+        kind: "item",
+        to: "/purchases/orders",
+        matchPrefixes: ["/purchasing/orders"],
+        labelKey: "nav.purchaseOrders",
+        icon: ClipboardList,
+        anyOf: ["purchasing:read", "purchase_order:create", "purchase_order:validate"]
+      },
+      {
+        kind: "item",
+        to: "/purchases/receipts",
+        matchPrefixes: ["/purchasing/receipts"],
+        labelKey: "nav.goodsReceipts",
+        icon: PackageCheck,
+        anyOf: ["purchasing:read", "goods_receipt:create", "goods_receipt:validate"]
+      },
+      {
+        kind: "item",
+        to: "/purchases/invoices",
+        matchPrefixes: ["/purchasing/invoices"],
+        labelKey: "nav.supplierInvoices",
+        icon: Receipt,
+        anyOf: ["purchasing:read", "supplier_invoice:create", "supplier_invoice:validate"]
+      },
+      {
+        kind: "item",
+        to: "/purchases/credit-notes",
+        matchPrefixes: ["/purchasing/credit-notes"],
+        labelKey: "nav.supplierCreditNotes",
+        icon: FileMinus2,
+        anyOf: [
+          "purchasing:read",
+          "supplier_credit_note:create",
+          "supplier_credit_note:validate"
+        ]
       }
     ]
   },

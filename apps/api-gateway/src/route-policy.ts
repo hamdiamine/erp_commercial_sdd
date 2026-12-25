@@ -137,7 +137,12 @@ const ROUTE_RULES: readonly RouteRule[] = [
         "sales.credit_notes.write",
         "credit_note:create",
         "treasury:read",
-        "payment:create"
+        "payment:create",
+        "purchasing:read",
+        "purchase_order:create",
+        "goods_receipt:create",
+        "supplier_invoice:create",
+        "supplier_credit_note:create"
       ]
     },
     target: "commercial"
@@ -302,7 +307,12 @@ const ROUTE_RULES: readonly RouteRule[] = [
         "sales.invoices.write",
         "sales.credit_notes.read",
         "sales.credit_notes.write",
-        "credit_note:create"
+        "credit_note:create",
+        "purchasing:read",
+        "purchase_order:create",
+        "goods_receipt:create",
+        "supplier_invoice:create",
+        "supplier_credit_note:create"
       ]
     },
     target: "commercial"
@@ -417,7 +427,12 @@ const ROUTE_RULES: readonly RouteRule[] = [
         "sales.invoices.read",
         "sales.invoices.write",
         "inventory:read",
-        "stock:adjust"
+        "stock:adjust",
+        "purchasing:read",
+        "purchase_order:create",
+        "goods_receipt:create",
+        "supplier_invoice:create",
+        "supplier_credit_note:create"
       ]
     },
     target: "commercial"
@@ -1834,6 +1849,191 @@ const ROUTE_RULES: readonly RouteRule[] = [
     method: "POST",
     pattern: /^\/api\/inventory\/closings$/,
     access: { kind: "permissions", anyOf: ["stock:close_period"] },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Phase 2 Lot 1C (Purchasing: BC, BR, Invoices, Credit Notes)
+  // ==========================================================================
+  // Purchase Orders (BC Fournisseur)
+  {
+    method: "GET",
+    pattern: /^\/api\/purchasing\/orders$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["purchasing:read", "purchase_order:create", "purchase_order:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/purchasing\/orders$/,
+    access: { kind: "permissions", anyOf: ["purchase_order:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/purchasing/orders/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["purchasing:read", "purchase_order:create", "purchase_order:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/purchasing/orders/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["purchase_order:create"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/purchasing/orders/${UUID_SEG}/validate$`),
+    access: { kind: "permissions", anyOf: ["purchase_order:validate"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/purchasing/orders/${UUID_SEG}/close$`),
+    access: { kind: "permissions", anyOf: ["purchase_order:create"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/purchasing/orders/${UUID_SEG}/cancel$`),
+    access: { kind: "permissions", anyOf: ["purchase_order:create"] },
+    target: "commercial"
+  },
+
+  // Goods Receipts (Bon de Réception — BR)
+  {
+    method: "GET",
+    pattern: /^\/api\/purchasing\/receipts$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["purchasing:read", "goods_receipt:create", "goods_receipt:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/purchasing\/receipts$/,
+    access: { kind: "permissions", anyOf: ["goods_receipt:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/purchasing/receipts/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["purchasing:read", "goods_receipt:create", "goods_receipt:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/purchasing/receipts/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["goods_receipt:create"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/purchasing/receipts/${UUID_SEG}/validate$`),
+    access: { kind: "permissions", anyOf: ["goods_receipt:validate"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/purchasing/receipts/${UUID_SEG}/cancel$`),
+    access: { kind: "permissions", anyOf: ["goods_receipt:create"] },
+    target: "commercial"
+  },
+
+  // Supplier Invoices (Facture Fournisseur)
+  {
+    method: "GET",
+    pattern: /^\/api\/purchasing\/invoices$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["purchasing:read", "supplier_invoice:create", "supplier_invoice:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/purchasing\/invoices$/,
+    access: { kind: "permissions", anyOf: ["supplier_invoice:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/purchasing/invoices/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["purchasing:read", "supplier_invoice:create", "supplier_invoice:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/purchasing/invoices/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["supplier_invoice:create"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/purchasing/invoices/${UUID_SEG}/validate$`),
+    access: { kind: "permissions", anyOf: ["supplier_invoice:validate"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/purchasing/invoices/${UUID_SEG}/cancel$`),
+    access: { kind: "permissions", anyOf: ["supplier_invoice:create"] },
+    target: "commercial"
+  },
+
+  // Supplier Credit Notes (Avoir Fournisseur)
+  {
+    method: "GET",
+    pattern: /^\/api\/purchasing\/credit-notes$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["purchasing:read", "supplier_credit_note:create", "supplier_credit_note:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/purchasing\/credit-notes$/,
+    access: { kind: "permissions", anyOf: ["supplier_credit_note:create"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/purchasing/credit-notes/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["purchasing:read", "supplier_credit_note:create", "supplier_credit_note:validate"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/purchasing/credit-notes/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["supplier_credit_note:create"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/purchasing/credit-notes/${UUID_SEG}/validate$`),
+    access: { kind: "permissions", anyOf: ["supplier_credit_note:validate"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: new RegExp(`^/api/purchasing/credit-notes/${UUID_SEG}/cancel$`),
+    access: { kind: "permissions", anyOf: ["supplier_credit_note:create"] },
     target: "commercial"
   }
 ];

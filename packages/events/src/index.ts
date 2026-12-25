@@ -745,6 +745,54 @@ export const commercialStockFiscalYearClosedEventSchema = baseEventEnvelopeSchem
   })
 });
 
+export const commercialPurchaseOrderValidatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.purchase.order.validated"),
+  payload: z.object({
+    purchase_order_id: z.string().uuid(),
+    numero_commande: z.string().min(1),
+    fournisseur_id: z.string().uuid(),
+    total_ttc: tndAmountStringSchema
+  })
+});
+
+export const commercialPurchaseReceiptValidatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.purchase.receipt.validated"),
+  payload: z.object({
+    goods_receipt_id: z.string().uuid(),
+    numero_br: z.string().min(1),
+    fournisseur_id: z.string().uuid(),
+    depot_id: z.string().uuid(),
+    commande_id: z.string().uuid().nullable().optional(),
+    total_net_ht: tndAmountStringSchema,
+    total_ttc: tndAmountStringSchema,
+    stock_mouvement_genere: z.boolean()
+  })
+});
+
+export const commercialPurchaseInvoiceValidatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.purchase.invoice.validated"),
+  payload: z.object({
+    supplier_invoice_id: z.string().uuid(),
+    numero_interne: z.string().min(1),
+    numero_facture_fournisseur: z.string().min(1),
+    fournisseur_id: z.string().uuid(),
+    net_a_payer_ttc: tndAmountStringSchema,
+    stock_mouvement_genere: z.boolean()
+  })
+});
+
+export const commercialPurchaseCreditNoteValidatedEventSchema = baseEventEnvelopeSchema.extend({
+  event_type: z.literal("commercial.purchase.credit_note.validated"),
+  payload: z.object({
+    supplier_credit_note_id: z.string().uuid(),
+    numero_interne: z.string().min(1),
+    fournisseur_id: z.string().uuid(),
+    facture_origine_id: z.string().uuid().nullable().optional(),
+    retour_stock: z.boolean(),
+    montant_ttc: tndAmountStringSchema
+  })
+});
+
 export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialReferentialCreatedEventSchema,
   commercialReferentialUpdatedEventSchema,
@@ -791,7 +839,11 @@ export const commercialEventSchema = z.discriminatedUnion("event_type", [
   commercialStockMovementRecordedEventSchema,
   commercialStockTransferValidatedEventSchema,
   commercialStockInventoryValidatedEventSchema,
-  commercialStockFiscalYearClosedEventSchema
+  commercialStockFiscalYearClosedEventSchema,
+  commercialPurchaseOrderValidatedEventSchema,
+  commercialPurchaseReceiptValidatedEventSchema,
+  commercialPurchaseInvoiceValidatedEventSchema,
+  commercialPurchaseCreditNoteValidatedEventSchema
 ]);
 
 export type CommercialReferentialCreatedEvent = z.infer<
@@ -898,6 +950,18 @@ export type CommercialStockInventoryValidatedEvent = z.infer<
 export type CommercialStockFiscalYearClosedEvent = z.infer<
   typeof commercialStockFiscalYearClosedEventSchema
 >;
+export type CommercialPurchaseOrderValidatedEvent = z.infer<
+  typeof commercialPurchaseOrderValidatedEventSchema
+>;
+export type CommercialPurchaseReceiptValidatedEvent = z.infer<
+  typeof commercialPurchaseReceiptValidatedEventSchema
+>;
+export type CommercialPurchaseInvoiceValidatedEvent = z.infer<
+  typeof commercialPurchaseInvoiceValidatedEventSchema
+>;
+export type CommercialPurchaseCreditNoteValidatedEvent = z.infer<
+  typeof commercialPurchaseCreditNoteValidatedEventSchema
+>;
 export type CommercialEvent = z.infer<typeof commercialEventSchema>;
 
 export const kafkaEventSchema = z.discriminatedUnion("event_type", [
@@ -950,7 +1014,11 @@ export const kafkaEventSchema = z.discriminatedUnion("event_type", [
   commercialStockMovementRecordedEventSchema,
   commercialStockTransferValidatedEventSchema,
   commercialStockInventoryValidatedEventSchema,
-  commercialStockFiscalYearClosedEventSchema
+  commercialStockFiscalYearClosedEventSchema,
+  commercialPurchaseOrderValidatedEventSchema,
+  commercialPurchaseReceiptValidatedEventSchema,
+  commercialPurchaseInvoiceValidatedEventSchema,
+  commercialPurchaseCreditNoteValidatedEventSchema
 ]);
 
 export type KafkaEvent = z.infer<typeof kafkaEventSchema>;

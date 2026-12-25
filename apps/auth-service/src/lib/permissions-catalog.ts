@@ -97,5 +97,17 @@ export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
   { code: "stock_transfer:validate", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockTransferValidate" },
   { code: "stock_inventory:create", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockInventoryCreate" },
   { code: "stock_inventory:validate", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockInventoryValidate" },
-  { code: "stock:close_period", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockClosePeriod" }
+  { code: "stock:close_period", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockClosePeriod" },
+
+  // Module PURCHASING (08-purchasing — Phase 2 Lot 1C)
+  { code: "menu:purchasing", type: "MENU", module: "PURCHASING", label_key: "permissions.purchasing.menuPurchasing" },
+  { code: "purchasing:read", type: "ACTION", module: "PURCHASING", label_key: "permissions.purchasing.read" },
+  { code: "purchase_order:create", type: "ACTION", module: "PURCHASING", label_key: "permissions.purchasing.purchaseOrderCreate" },
+  { code: "purchase_order:validate", type: "ACTION", module: "PURCHASING", label_key: "permissions.purchasing.purchaseOrderValidate" },
+  { code: "goods_receipt:create", type: "ACTION", module: "PURCHASING", label_key: "permissions.purchasing.goodsReceiptCreate" },
+  { code: "goods_receipt:validate", type: "ACTION", module: "PURCHASING", label_key: "permissions.purchasing.goodsReceiptValidate" },
+  { code: "supplier_invoice:create", type: "ACTION", module: "PURCHASING", label_key: "permissions.purchasing.supplierInvoiceCreate" },
+  { code: "supplier_invoice:validate", type: "ACTION", module: "PURCHASING", label_key: "permissions.purchasing.supplierInvoiceValidate" },
+  { code: "supplier_credit_note:create", type: "ACTION", module: "PURCHASING", label_key: "permissions.purchasing.supplierCreditNoteCreate" },
+  { code: "supplier_credit_note:validate", type: "ACTION", module: "PURCHASING", label_key: "permissions.purchasing.supplierCreditNoteValidate" }
 ] as const;

@@ -14,6 +14,8 @@ import frPayments from "./locales/fr/payments.json";
 import arPayments from "./locales/ar/payments.json";
 import frInventory from "./locales/fr/inventory.json";
 import arInventory from "./locales/ar/inventory.json";
+import frPurchasing from "./locales/fr/purchasing.json";
+import arPurchasing from "./locales/ar/purchasing.json";
 import frErrors from "./locales/fr/errors.json";
 import arErrors from "./locales/ar/errors.json";
 
@@ -58,6 +60,7 @@ void i18n.use(initReactI18next).init({
       treasury: frTreasury,
       payments: frPayments,
       inventory: frInventory,
+      purchasing: frPurchasing,
       errors: frErrors
     },
     ar: {
@@ -68,13 +71,14 @@ void i18n.use(initReactI18next).init({
       treasury: arTreasury,
       payments: arPayments,
       inventory: arInventory,
+      purchasing: arPurchasing,
       errors: arErrors
     }
   },
   lng: initialLanguage,
   fallbackLng: "fr",
   defaultNS: "common",
-  ns: ["common", "auth", "referentials", "sales", "treasury", "payments", "inventory", "errors"],
+  ns: ["common", "auth", "referentials", "sales", "treasury", "payments", "inventory", "purchasing", "errors"],
   interpolation: {
     escapeValue: false
   }

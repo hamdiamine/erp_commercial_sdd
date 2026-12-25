@@ -7,6 +7,7 @@
     "home": "لوحة القيادة",
     "groups": {
       "sales": "المبيعات",
+      "purchasing": "المشتريات",
       "inventory": "المخزون",
       "treasury": "الخزينة والتحصيلات",
       "security": "الأمان",
@@ -18,6 +19,10 @@
     "stockInventories": "الجرد الفعلي",
     "stockClosings": "إقفال السنة المالية",
     "suppliers": "المزوّدون",
+    "purchaseOrders": "طلبات الشراء (BC)",
+    "goodsReceipts": "وصولات الاستلام (BR)",
+    "supplierInvoices": "فواتير المزوّدين",
+    "supplierCreditNotes": "إشعارات دائنة للمزوّدين",
     "warehouses": "المستودعات",
     "client360": "بطاقة الحريف 360°",
     "quotes": "عروض الأسعار للحرفاء",
@@ -81,6 +86,17 @@
   "forms": {
     "requiredFieldsLegend": "حقول إلزامية"
   },
+  "articleCombobox": {
+    "selectPlaceholder": "اختر مادة...",
+    "searchPlaceholder": "البحث بالرمز، التعيين، العلامة...",
+    "noResults": "لم يتم العثور على أي مادة",
+    "clearSelection": "مسح الاختيار",
+    "stockModes": {
+      "QUANTITE": "كمية",
+      "NON_STOCKE": "غير مخزن",
+      "SERIE": "تسلسلي"
+    }
+  },
   "pagination": {
     "pageOf": "الصفحة {{page}} من {{totalPages}}",
     "previous": "السابق",
@@ -129,6 +145,10 @@
       "REMITTANCE": "كشف إيداع",
       "CLIENT": "حريف",
       "SUPPLIER": "مزوّد",
+      "PURCHASE_ORDER": "طلب شراء",
+      "GOODS_RECEIPT": "وصل استلام",
+      "SUPPLIER_INVOICE": "فاتورة مزوّد",
+      "SUPPLIER_CREDIT_NOTE": "إشعار دائن لمزوّد",
       "STOCK_TRANSFER": "تحويل مخزون",
       "STOCK_INVENTORY": "جرد مخزون",
       "BANK_ACCOUNT": "حساب بنكي"
@@ -145,6 +165,10 @@
       "BLOQUEE_ENCOURS": "موقوفة للسقف",
       "LIVREE_PARTIELLEMENT": "مسلّمة جزئياً",
       "LIVREE": "مسلّمة",
+      "RECUE_PARTIELLEMENT": "مستلمة جزئياً",
+      "RECUE": "مستلمة",
+      "PARTIELLEMENT_REGLEE": "مسدّدة جزئياً",
+      "REGLEE": "مسدّدة",
       "SOLDEE": "مسوّاة",
       "EN_ANNULATION": "قيد الإلغاء",
       "ANNULEE": "ملغاة",

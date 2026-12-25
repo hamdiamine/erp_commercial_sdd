@@ -15,6 +15,7 @@ import {
   Input,
   Label
 } from "@repo/ui";
+import { ArticleCombobox } from "../../components/article-combobox.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { useCreateManualStockMovementMutation } from "../../features/inventory/hooks.js";
 import type { ManualStockMovementType, Warehouse } from "../../features/inventory/types.js";
@@ -25,6 +26,7 @@ export interface StockedArticleOption {
   code: string;
   designation_fr: string;
   designation_ar?: string | null;
+  mode_gestion_stock?: string;
 }
 
 const MANUAL_MOVEMENT_TYPES: readonly ManualStockMovementType[] = [
@@ -126,6 +128,7 @@ export function ManualStockMovementDialog({
   }, [open, defaultDepotId, defaultWarehouse?.id, stockedArticles, form]);
 
   const watchedType = form.watch("type_mouvement");
+  const watchedArticleId = form.watch("article_id");
   const isInit = watchedType === "INITIALISATION";
   const isConsumption = watchedType === "CONSOMMATION";
   const isEntryType = watchedType === "INITIALISATION" || watchedType === "AJUSTEMENT_ENTREE";
@@ -235,20 +238,21 @@ export function ManualStockMovementDialog({
               <Label htmlFor="man-mvt-article" required>
                 {t("inventory:stock.adjustment.article")}
               </Label>
-              <select
+              <ArticleCombobox
                 id="man-mvt-article"
-                aria-required="true"
+                articles={stockedArticles}
+                value={watchedArticleId}
                 disabled={createMut.isPending}
-                {...form.register("article_id")}
-                className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <option value="">{t("inventory:stock.adjustment.selectArticle")}</option>
-                {stockedArticles.map((a) => (
-                  <option key={a.id} value={a.id}>
-                    {a.code} — {isAr && a.designation_ar ? a.designation_ar : a.designation_fr}
-                  </option>
-                ))}
-              </select>
+                ariaRequired
+                showStockModeBadge
+                placeholder={t("inventory:stock.adjustment.selectArticle")}
+                onSelect={(art) =>
+                  form.setValue("article_id", art.id, {
+                    shouldValidate: true,
+                    shouldDirty: true
+                  })
+                }
+              />
             </div>
 
             <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">

@@ -57,8 +57,25 @@ describe("sidebar-nav RBAC filtering & active group resolution", () => {
       "/referentials/reasons-dunning",
       "/referentials/customer-categories",
       "/referentials/clients",
+      "/referentials/suppliers",
       "/referentials/price-lists",
       "/referentials/penalty-formulas"
+    ]);
+  });
+
+  it("shows Purchasing parent group and its 4 workspaces when user has menu:purchasing and purchasing:read", () => {
+    const visible = filterNavEntriesByPermissions(
+      SIDEBAR_NAV_ENTRIES,
+      new Set(["menu:purchasing", "purchasing:read"])
+    );
+    const purchasingGroup = visible.find(
+      (entry): entry is NavGroupItem => entry.kind === "group" && entry.id === "purchasing"
+    );
+    expect(purchasingGroup?.children.map((c) => c.to)).toEqual([
+      "/purchases/orders",
+      "/purchases/receipts",
+      "/purchases/invoices",
+      "/purchases/credit-notes"
     ]);
   });
 

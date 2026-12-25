@@ -7,6 +7,13 @@ export type DocumentLinkType =
   | "PAYMENT"
   | "REMITTANCE"
   | "CLIENT"
+  | "SUPPLIER"
+  | "PURCHASE_ORDER"
+  | "GOODS_RECEIPT"
+  | "SUPPLIER_INVOICE"
+  | "SUPPLIER_CREDIT_NOTE"
+  | "STOCK_TRANSFER"
+  | "STOCK_INVENTORY"
   | "BANK_ACCOUNT";
 
 export interface DocumentLinkExtra {

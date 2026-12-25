@@ -97,6 +97,10 @@ enum SalesDocumentType {
   REMITTANCE
   STOCK_TRANSFER
   STOCK_INVENTORY
+  PURCHASE_ORDER
+  GOODS_RECEIPT
+  SUPPLIER_INVOICE
+  SUPPLIER_CREDIT_NOTE
 }
 
 enum TreasuryAccountType {
@@ -346,6 +350,37 @@ enum SupplierVatRegime {
   SUSPENSION
 }
 
+enum PurchaseOrderStatus {
+  BROUILLON
+  VALIDE
+  RECUE_PARTIELLEMENT
+  RECUE
+  SOLDEE
+  ANNULEE
+}
+
+enum GoodsReceiptStatus {
+  BROUILLON
+  VALIDE
+  FACTURE_PARTIELLEMENT
+  FACTURE
+  ANNULE
+}
+
+enum SupplierInvoiceStatus {
+  BROUILLON
+  VALIDEE
+  PARTIELLEMENT_REGLEE
+  REGLEE
+  ANNULEE
+}
+
+enum SupplierCreditNoteStatus {
+  BROUILLON
+  VALIDEE
+  ANNULEE
+}
+
 model GeneralParameter {
   id               String                    @id @default(uuid()) @db.Uuid
   tenant_id        String                    @db.Uuid
@@ -493,13 +528,17 @@ model VatRate {
   updated_by   String       @db.Uuid
   version_lock Int          @default(1)
 
-  families            ArticleFamily[]
-  pricing_periods     PricingPeriod[]
-  quote_lines         SalesQuoteLine[]
-  order_lines         SalesOrderLine[]
-  delivery_note_lines DeliveryNoteLine[]
-  invoice_lines       SalesInvoiceLine[]
-  credit_note_lines   SalesCreditNoteLine[]
+  families                   ArticleFamily[]
+  pricing_periods            PricingPeriod[]
+  quote_lines                SalesQuoteLine[]
+  order_lines                SalesOrderLine[]
+  delivery_note_lines        DeliveryNoteLine[]
+  invoice_lines              SalesInvoiceLine[]
+  credit_note_lines          SalesCreditNoteLine[]
+  purchase_order_lines       PurchaseOrderLine[]
+  goods_receipt_lines        GoodsReceiptLine[]
+  supplier_invoice_lines     SupplierInvoiceLine[]
+  supplier_credit_note_lines SupplierCreditNoteLine[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -593,26 +632,30 @@ model ArticleService {
   updated_by                String              @db.Uuid
   version_lock              Int                 @default(1)
 
-  famille                ArticleFamily            @relation(fields: [famille_id], references: [id], onDelete: Restrict)
-  sous_famille           ArticleSubFamily         @relation(fields: [sous_famille_id], references: [id], onDelete: Restrict)
-  type_article           Vocabulary               @relation("ArticleTypeVocabulary", fields: [type_article_id], references: [id], onDelete: Restrict)
-  marque                 Vocabulary?              @relation("ArticleBrandVocabulary", fields: [marque_id], references: [id], onDelete: Restrict)
-  modele                 Vocabulary?              @relation("ArticleModelVocabulary", fields: [modele_id], references: [id], onDelete: Restrict)
-  unite                  Vocabulary               @relation("ArticleUnitVocabulary", fields: [unite_id], references: [id], onDelete: Restrict)
-  type_entite_indexation Vocabulary?              @relation("ArticleIndexEntityTypeVocabulary", fields: [type_entite_indexation_id], references: [id], onDelete: Restrict)
-  caracteristiques       ArticleCharacteristic[]
-  pricings               Pricing[]
-  price_list_lines       PriceListLine[]
-  quote_lines            SalesQuoteLine[]
-  order_lines            SalesOrderLine[]
-  delivery_note_lines    DeliveryNoteLine[]
-  invoice_lines          SalesInvoiceLine[]
-  credit_note_lines      SalesCreditNoteLine[]
-  stock_levels           StockLevel[]
-  stock_movements        StockMovement[]
-  stock_transfer_lines   StockTransferLine[]
-  stock_inventory_lines  StockInventoryLine[]
-  stock_closures         StockFiscalYearClosure[]
+  famille                    ArticleFamily            @relation(fields: [famille_id], references: [id], onDelete: Restrict)
+  sous_famille               ArticleSubFamily         @relation(fields: [sous_famille_id], references: [id], onDelete: Restrict)
+  type_article               Vocabulary               @relation("ArticleTypeVocabulary", fields: [type_article_id], references: [id], onDelete: Restrict)
+  marque                     Vocabulary?              @relation("ArticleBrandVocabulary", fields: [marque_id], references: [id], onDelete: Restrict)
+  modele                     Vocabulary?              @relation("ArticleModelVocabulary", fields: [modele_id], references: [id], onDelete: Restrict)
+  unite                      Vocabulary               @relation("ArticleUnitVocabulary", fields: [unite_id], references: [id], onDelete: Restrict)
+  type_entite_indexation     Vocabulary?              @relation("ArticleIndexEntityTypeVocabulary", fields: [type_entite_indexation_id], references: [id], onDelete: Restrict)
+  caracteristiques           ArticleCharacteristic[]
+  pricings                   Pricing[]
+  price_list_lines           PriceListLine[]
+  quote_lines                SalesQuoteLine[]
+  order_lines                SalesOrderLine[]
+  delivery_note_lines        DeliveryNoteLine[]
+  invoice_lines              SalesInvoiceLine[]
+  credit_note_lines          SalesCreditNoteLine[]
+  stock_levels               StockLevel[]
+  stock_movements            StockMovement[]
+  stock_transfer_lines       StockTransferLine[]
+  stock_inventory_lines      StockInventoryLine[]
+  stock_closures             StockFiscalYearClosure[]
+  purchase_order_lines       PurchaseOrderLine[]
+  goods_receipt_lines        GoodsReceiptLine[]
+  supplier_invoice_lines     SupplierInvoiceLine[]
+  supplier_credit_note_lines SupplierCreditNoteLine[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -1862,7 +1905,11 @@ model Supplier {
   updated_by            String            @db.Uuid
   version_lock          Int               @default(1)
 
-  modalite_paiement PaymentTerm? @relation(fields: [modalite_paiement_id], references: [id], onDelete: Restrict)
+  modalite_paiement     PaymentTerm?         @relation(fields: [modalite_paiement_id], references: [id], onDelete: Restrict)
+  purchase_orders       PurchaseOrder[]
+  goods_receipts        GoodsReceipt[]
+  supplier_invoices     SupplierInvoice[]
+  supplier_credit_notes SupplierCreditNote[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -1888,12 +1935,16 @@ model Warehouse {
   updated_by   String        @db.Uuid
   version_lock Int           @default(1)
 
-  stock_levels        StockLevel[]
-  stock_movements     StockMovement[]
-  transfers_as_source StockTransfer[]          @relation("StockTransferSourceWarehouse")
-  transfers_as_dest   StockTransfer[]          @relation("StockTransferDestinationWarehouse")
-  stock_inventories   StockInventory[]
-  stock_closures      StockFiscalYearClosure[]
+  stock_levels          StockLevel[]
+  stock_movements       StockMovement[]
+  transfers_as_source   StockTransfer[]          @relation("StockTransferSourceWarehouse")
+  transfers_as_dest     StockTransfer[]          @relation("StockTransferDestinationWarehouse")
+  stock_inventories     StockInventory[]
+  stock_closures        StockFiscalYearClosure[]
+  purchase_orders       PurchaseOrder[]
+  goods_receipts        GoodsReceipt[]
+  supplier_invoices     SupplierInvoice[]
+  supplier_credit_notes SupplierCreditNote[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -2101,4 +2152,402 @@ model StockFiscalYearClosure {
   @@index([tenant_id, depot_id])
   @@index([tenant_id, article_id])
   @@map("stk_cloture_exercice")
+}
+
+// ============================================================================
+// PHASE 2 — LOT 1C : CHAÎNE ACHATS LOCAUX (BC → BR → FACTURE → AVOIR)
+// ============================================================================
+
+model PurchaseOrder {
+  id                          String              @id @default(uuid()) @db.Uuid
+  tenant_id                   String              @db.Uuid
+  numero_commande             String              @db.VarChar(40)
+  exercice_comptable          Int
+  fournisseur_id              String              @db.Uuid
+  depot_id                    String?             @db.Uuid
+  date_commande               DateTime            @db.Date
+  date_livraison_prevue       DateTime?           @db.Date
+  reference_devis_fournisseur String?             @db.VarChar(80)
+  vat_suspension_applied      Boolean             @default(false)
+  vat_suspension_cert_number  String?             @db.VarChar(80)
+  vat_suspension_po_ref       String?             @db.VarChar(80)
+  statut                      PurchaseOrderStatus @default(BROUILLON)
+  total_brut_ht               Decimal             @default(0.000) @db.Decimal(15, 3)
+  total_remise                Decimal             @default(0.000) @db.Decimal(15, 3)
+  total_net_ht                Decimal             @default(0.000) @db.Decimal(15, 3)
+  total_fodec                 Decimal             @default(0.000) @db.Decimal(15, 3)
+  total_base_tva              Decimal             @default(0.000) @db.Decimal(15, 3)
+  total_tva                   Decimal             @default(0.000) @db.Decimal(15, 3)
+  total_tva_suspendue         Decimal             @default(0.000) @db.Decimal(15, 3)
+  total_ttc                   Decimal             @default(0.000) @db.Decimal(15, 3)
+  vat_breakdown_json          Json                @default("[]")
+  fournisseur_snapshot_json   Json                @default("{}")
+  notes                       String?             @db.Text
+  validated_by                String?             @db.Uuid
+  validated_at                DateTime?           @db.Timestamptz(6)
+  motif_cloture_annul         String?             @db.Text
+  created_at                  DateTime            @default(now()) @db.Timestamptz(6)
+  created_by                  String              @db.Uuid
+  updated_at                  DateTime            @updatedAt @db.Timestamptz(6)
+  updated_by                  String              @db.Uuid
+  version_lock                Int                 @default(1)
+
+  fournisseur       Supplier            @relation(fields: [fournisseur_id], references: [id], onDelete: Restrict)
+  depot             Warehouse?          @relation(fields: [depot_id], references: [id], onDelete: Restrict)
+  lignes            PurchaseOrderLine[]
+  goods_receipts    GoodsReceipt[]
+  supplier_invoices SupplierInvoice[]
+
+  @@unique([tenant_id, numero_commande])
+  @@index([tenant_id])
+  @@index([tenant_id, fournisseur_id])
+  @@index([tenant_id, statut])
+  @@index([tenant_id, date_commande])
+  @@map("ach_commande")
+}
+
+model PurchaseOrderLine {
+  id                      String           @id @default(uuid()) @db.Uuid
+  tenant_id               String           @db.Uuid
+  commande_id             String           @db.Uuid
+  ordre                   Int              @default(0)
+  article_id              String?          @db.Uuid
+  code_article_snapshot   String           @db.VarChar(30)
+  designation_snapshot_fr String           @db.VarChar(200)
+  designation_snapshot_ar String?          @db.VarChar(200)
+  unite_code_snapshot     String           @db.VarChar(40)
+  qte_commandee           Decimal          @db.Decimal(12, 3)
+  qte_recue               Decimal          @default(0.000) @db.Decimal(12, 3)
+  qte_facturee            Decimal          @default(0.000) @db.Decimal(12, 3)
+  prix_unitaire_ht        Decimal          @db.Decimal(15, 3)
+  discount_type           LineDiscountType @default(PERCENT)
+  taux_remise_pct         Decimal          @default(0.00) @db.Decimal(5, 2)
+  remise_fixe_tnd         Decimal          @default(0.000) @db.Decimal(15, 3)
+  soumis_fodec            Boolean          @default(false)
+  tva_id                  String           @db.Uuid
+  tva_code_snapshot       String           @db.VarChar(20)
+  taux_tva_theorique      Decimal          @db.Decimal(5, 2)
+  taux_tva_effectif       Decimal          @db.Decimal(5, 2)
+  brut_ht                 Decimal          @db.Decimal(15, 3)
+  montant_remise          Decimal          @db.Decimal(15, 3)
+  net_ht                  Decimal          @db.Decimal(15, 3)
+  montant_fodec           Decimal          @db.Decimal(15, 3)
+  base_tva                Decimal          @db.Decimal(15, 3)
+  montant_tva             Decimal          @db.Decimal(15, 3)
+  montant_ttc             Decimal          @db.Decimal(15, 3)
+
+  commande               PurchaseOrder         @relation(fields: [commande_id], references: [id], onDelete: Cascade)
+  article                ArticleService?       @relation(fields: [article_id], references: [id], onDelete: Restrict)
+  tva                    VatRate               @relation(fields: [tva_id], references: [id], onDelete: Restrict)
+  goods_receipt_lines    GoodsReceiptLine[]
+  supplier_invoice_lines SupplierInvoiceLine[]
+
+  @@index([tenant_id, commande_id])
+  @@index([tenant_id, article_id])
+  @@map("ach_commande_ligne")
+}
+
+model GoodsReceipt {
+  id                         String             @id @default(uuid()) @db.Uuid
+  tenant_id                  String             @db.Uuid
+  numero_br                  String             @db.VarChar(40)
+  has_legal_number           Boolean            @default(false)
+  exercice_comptable         Int
+  commande_id                String?            @db.Uuid
+  fournisseur_id             String             @db.Uuid
+  depot_id                   String             @db.Uuid
+  date_reception             DateTime           @db.Date
+  reference_bl_fournisseur   String?            @db.VarChar(80)
+  vat_suspension_applied     Boolean            @default(false)
+  vat_suspension_cert_number String?            @db.VarChar(80)
+  vat_suspension_po_ref      String?            @db.VarChar(80)
+  statut                     GoodsReceiptStatus @default(BROUILLON)
+  stock_mouvement_genere     Boolean            @default(false)
+  total_brut_ht              Decimal            @default(0.000) @db.Decimal(15, 3)
+  total_remise               Decimal            @default(0.000) @db.Decimal(15, 3)
+  total_net_ht               Decimal            @default(0.000) @db.Decimal(15, 3)
+  total_fodec                Decimal            @default(0.000) @db.Decimal(15, 3)
+  total_base_tva             Decimal            @default(0.000) @db.Decimal(15, 3)
+  total_tva                  Decimal            @default(0.000) @db.Decimal(15, 3)
+  total_tva_suspendue        Decimal            @default(0.000) @db.Decimal(15, 3)
+  total_ttc                  Decimal            @default(0.000) @db.Decimal(15, 3)
+  vat_breakdown_json         Json               @default("[]")
+  fournisseur_snapshot_json  Json               @default("{}")
+  notes                      String?            @db.Text
+  validated_by               String?            @db.Uuid
+  validated_at               DateTime?          @db.Timestamptz(6)
+  created_at                 DateTime           @default(now()) @db.Timestamptz(6)
+  created_by                 String             @db.Uuid
+  updated_at                 DateTime           @updatedAt @db.Timestamptz(6)
+  updated_by                 String             @db.Uuid
+  version_lock               Int                @default(1)
+
+  commande      PurchaseOrder?               @relation(fields: [commande_id], references: [id], onDelete: Restrict)
+  fournisseur   Supplier                     @relation(fields: [fournisseur_id], references: [id], onDelete: Restrict)
+  depot         Warehouse                    @relation(fields: [depot_id], references: [id], onDelete: Restrict)
+  lignes        GoodsReceiptLine[]
+  invoice_links SupplierInvoiceReceiptLink[]
+
+  @@unique([tenant_id, numero_br])
+  @@index([tenant_id])
+  @@index([tenant_id, fournisseur_id])
+  @@index([tenant_id, commande_id])
+  @@index([tenant_id, depot_id])
+  @@index([tenant_id, statut])
+  @@index([tenant_id, date_reception])
+  @@map("ach_bon_reception")
+}
+
+model GoodsReceiptLine {
+  id                       String           @id @default(uuid()) @db.Uuid
+  tenant_id                String           @db.Uuid
+  bon_reception_id         String           @db.Uuid
+  commande_ligne_id        String?          @db.Uuid
+  ordre                    Int              @default(0)
+  article_id               String?          @db.Uuid
+  code_article_snapshot    String           @db.VarChar(30)
+  designation_snapshot_fr  String           @db.VarChar(200)
+  designation_snapshot_ar  String?          @db.VarChar(200)
+  unite_code_snapshot      String           @db.VarChar(40)
+  qte_recue                Decimal          @db.Decimal(12, 3)
+  qte_facturee             Decimal          @default(0.000) @db.Decimal(12, 3)
+  prix_unitaire_ht         Decimal          @db.Decimal(15, 3)
+  discount_type            LineDiscountType @default(PERCENT)
+  taux_remise_pct          Decimal          @default(0.00) @db.Decimal(5, 2)
+  remise_fixe_tnd          Decimal          @default(0.000) @db.Decimal(15, 3)
+  cout_unitaire_net_ht_tnd Decimal          @default(0.000) @db.Decimal(15, 3)
+  soumis_fodec             Boolean          @default(false)
+  tva_id                   String           @db.Uuid
+  tva_code_snapshot        String           @db.VarChar(20)
+  taux_tva_theorique       Decimal          @db.Decimal(5, 2)
+  taux_tva_effectif        Decimal          @db.Decimal(5, 2)
+  brut_ht                  Decimal          @db.Decimal(15, 3)
+  montant_remise           Decimal          @db.Decimal(15, 3)
+  net_ht                   Decimal          @db.Decimal(15, 3)
+  montant_fodec            Decimal          @db.Decimal(15, 3)
+  base_tva                 Decimal          @db.Decimal(15, 3)
+  montant_tva              Decimal          @db.Decimal(15, 3)
+  montant_ttc              Decimal          @db.Decimal(15, 3)
+
+  bon_reception          GoodsReceipt          @relation(fields: [bon_reception_id], references: [id], onDelete: Cascade)
+  commande_ligne         PurchaseOrderLine?    @relation(fields: [commande_ligne_id], references: [id], onDelete: Restrict)
+  article                ArticleService?       @relation(fields: [article_id], references: [id], onDelete: Restrict)
+  tva                    VatRate               @relation(fields: [tva_id], references: [id], onDelete: Restrict)
+  supplier_invoice_lines SupplierInvoiceLine[]
+
+  @@index([tenant_id, bon_reception_id])
+  @@index([tenant_id, commande_ligne_id])
+  @@index([tenant_id, article_id])
+  @@map("ach_bon_reception_ligne")
+}
+
+model SupplierInvoice {
+  id                         String                @id @default(uuid()) @db.Uuid
+  tenant_id                  String                @db.Uuid
+  numero_interne             String                @db.VarChar(40)
+  has_legal_number           Boolean               @default(false)
+  numero_facture_fournisseur String                @db.VarChar(60)
+  exercice_comptable         Int
+  commande_id                String?               @db.Uuid
+  fournisseur_id             String                @db.Uuid
+  depot_id                   String?               @db.Uuid
+  date_facture               DateTime              @db.Date
+  date_echeance              DateTime              @db.Date
+  statut                     SupplierInvoiceStatus @default(BROUILLON)
+  stock_mouvement_genere     Boolean               @default(false)
+  vat_suspension_applied     Boolean               @default(false)
+  vat_suspension_cert_number String?               @db.VarChar(80)
+  vat_suspension_po_ref      String?               @db.VarChar(80)
+  timbre_fiscal_applique     Boolean               @default(true)
+  timbre_fiscal              Decimal               @default(0.000) @db.Decimal(15, 3)
+  montant_brut_ht            Decimal               @default(0.000) @db.Decimal(15, 3)
+  total_remise               Decimal               @default(0.000) @db.Decimal(15, 3)
+  montant_ht                 Decimal               @default(0.000) @db.Decimal(15, 3)
+  montant_fodec              Decimal               @default(0.000) @db.Decimal(15, 3)
+  total_base_tva             Decimal               @default(0.000) @db.Decimal(15, 3)
+  montant_tva                Decimal               @default(0.000) @db.Decimal(15, 3)
+  total_tva_suspendue        Decimal               @default(0.000) @db.Decimal(15, 3)
+  montant_ttc                Decimal               @default(0.000) @db.Decimal(15, 3)
+  net_a_payer_ttc            Decimal               @default(0.000) @db.Decimal(15, 3)
+  reliquat_tnd               Decimal               @default(0.000) @db.Decimal(15, 3)
+  devise                     String                @default("TND") @db.Char(3)
+  ventilation_tva_json       Json                  @default("[]")
+  fournisseur_snapshot_json  Json                  @default("{}")
+  notes                      String?               @db.Text
+  validated_by               String?               @db.Uuid
+  validated_at               DateTime?             @db.Timestamptz(6)
+  created_at                 DateTime              @default(now()) @db.Timestamptz(6)
+  created_by                 String                @db.Uuid
+  updated_at                 DateTime              @updatedAt @db.Timestamptz(6)
+  updated_by                 String                @db.Uuid
+  version_lock               Int                   @default(1)
+
+  commande      PurchaseOrder?               @relation(fields: [commande_id], references: [id], onDelete: Restrict)
+  fournisseur   Supplier                     @relation(fields: [fournisseur_id], references: [id], onDelete: Restrict)
+  depot         Warehouse?                   @relation(fields: [depot_id], references: [id], onDelete: Restrict)
+  lignes        SupplierInvoiceLine[]
+  receipt_links SupplierInvoiceReceiptLink[]
+  credit_notes  SupplierCreditNote[]
+
+  @@unique([tenant_id, numero_interne])
+  @@index([tenant_id])
+  @@index([tenant_id, fournisseur_id])
+  @@index([tenant_id, fournisseur_id, numero_facture_fournisseur])
+  @@index([tenant_id, commande_id])
+  @@index([tenant_id, statut])
+  @@index([tenant_id, date_facture])
+  @@map("ach_facture")
+}
+
+model SupplierInvoiceLine {
+  id                       String           @id @default(uuid()) @db.Uuid
+  tenant_id                String           @db.Uuid
+  facture_id               String           @db.Uuid
+  commande_ligne_id        String?          @db.Uuid
+  br_ligne_id              String?          @db.Uuid
+  ordre                    Int              @default(0)
+  article_id               String?          @db.Uuid
+  code_article_snapshot    String           @db.VarChar(30)
+  designation_snapshot_fr  String           @db.VarChar(200)
+  designation_snapshot_ar  String?          @db.VarChar(200)
+  unite_code_snapshot      String           @db.VarChar(40)
+  quantite                 Decimal          @db.Decimal(12, 3)
+  prix_unitaire_ht         Decimal          @db.Decimal(15, 3)
+  discount_type            LineDiscountType @default(PERCENT)
+  taux_remise_pct          Decimal          @default(0.00) @db.Decimal(5, 2)
+  remise_fixe_tnd          Decimal          @default(0.000) @db.Decimal(15, 3)
+  cout_unitaire_net_ht_tnd Decimal          @default(0.000) @db.Decimal(15, 3)
+  soumis_fodec             Boolean          @default(false)
+  tva_id                   String           @db.Uuid
+  tva_code_snapshot        String           @db.VarChar(20)
+  taux_tva_theorique       Decimal          @db.Decimal(5, 2)
+  taux_tva_effectif        Decimal          @db.Decimal(5, 2)
+  brut_ht                  Decimal          @db.Decimal(15, 3)
+  montant_remise           Decimal          @db.Decimal(15, 3)
+  net_ht                   Decimal          @db.Decimal(15, 3)
+  montant_fodec            Decimal          @db.Decimal(15, 3)
+  base_tva                 Decimal          @db.Decimal(15, 3)
+  montant_tva              Decimal          @db.Decimal(15, 3)
+  montant_ttc              Decimal          @db.Decimal(15, 3)
+
+  facture           SupplierInvoice          @relation(fields: [facture_id], references: [id], onDelete: Cascade)
+  commande_ligne    PurchaseOrderLine?       @relation(fields: [commande_ligne_id], references: [id], onDelete: Restrict)
+  br_ligne          GoodsReceiptLine?        @relation(fields: [br_ligne_id], references: [id], onDelete: Restrict)
+  article           ArticleService?          @relation(fields: [article_id], references: [id], onDelete: Restrict)
+  tva               VatRate                  @relation(fields: [tva_id], references: [id], onDelete: Restrict)
+  credit_note_lines SupplierCreditNoteLine[]
+
+  @@index([tenant_id, facture_id])
+  @@index([tenant_id, commande_ligne_id])
+  @@index([tenant_id, br_ligne_id])
+  @@index([tenant_id, article_id])
+  @@map("ach_facture_ligne")
+}
+
+model SupplierInvoiceReceiptLink {
+  id               String @id @default(uuid()) @db.Uuid
+  tenant_id        String @db.Uuid
+  facture_id       String @db.Uuid
+  bon_reception_id String @db.Uuid
+
+  facture       SupplierInvoice @relation(fields: [facture_id], references: [id], onDelete: Cascade)
+  bon_reception GoodsReceipt    @relation(fields: [bon_reception_id], references: [id], onDelete: Restrict)
+
+  @@unique([tenant_id, facture_id, bon_reception_id])
+  @@index([tenant_id, facture_id])
+  @@index([tenant_id, bon_reception_id])
+  @@map("ach_facture_br")
+}
+
+model SupplierCreditNote {
+  id                         String                   @id @default(uuid()) @db.Uuid
+  tenant_id                  String                   @db.Uuid
+  numero_interne             String                   @db.VarChar(40)
+  has_legal_number           Boolean                  @default(false)
+  numero_avoir_fournisseur   String?                  @db.VarChar(60)
+  exercice_comptable         Int
+  fournisseur_id             String                   @db.Uuid
+  facture_origine_id         String?                  @db.Uuid
+  date_avoir                 DateTime                 @db.Date
+  motif                      String                   @db.Text
+  retour_stock               Boolean                  @default(false)
+  depot_id                   String?                  @db.Uuid
+  stock_mouvement_genere     Boolean                  @default(false)
+  rembourser_timbre          Boolean                  @default(false)
+  accounting_sign            Int                      @default(-1)
+  vat_suspension_applied     Boolean                  @default(false)
+  vat_suspension_cert_number String?                  @db.VarChar(80)
+  vat_suspension_po_ref      String?                  @db.VarChar(80)
+  montant_brut_ht            Decimal                  @default(0.000) @db.Decimal(15, 3)
+  total_remise               Decimal                  @default(0.000) @db.Decimal(15, 3)
+  montant_ht                 Decimal                  @default(0.000) @db.Decimal(15, 3)
+  montant_fodec              Decimal                  @default(0.000) @db.Decimal(15, 3)
+  total_base_tva             Decimal                  @default(0.000) @db.Decimal(15, 3)
+  montant_tva                Decimal                  @default(0.000) @db.Decimal(15, 3)
+  total_tva_suspendue        Decimal                  @default(0.000) @db.Decimal(15, 3)
+  timbre_fiscal              Decimal                  @default(0.000) @db.Decimal(15, 3)
+  montant_ttc                Decimal                  @default(0.000) @db.Decimal(15, 3)
+  ventilation_tva_json       Json                     @default("[]")
+  fournisseur_snapshot_json  Json                     @default("{}")
+  statut                     SupplierCreditNoteStatus @default(BROUILLON)
+  validated_by               String?                  @db.Uuid
+  validated_at               DateTime?                @db.Timestamptz(6)
+  created_at                 DateTime                 @default(now()) @db.Timestamptz(6)
+  created_by                 String                   @db.Uuid
+  updated_at                 DateTime                 @updatedAt @db.Timestamptz(6)
+  updated_by                 String                   @db.Uuid
+  version_lock               Int                      @default(1)
+
+  fournisseur     Supplier                 @relation(fields: [fournisseur_id], references: [id], onDelete: Restrict)
+  facture_origine SupplierInvoice?         @relation(fields: [facture_origine_id], references: [id], onDelete: Restrict)
+  depot           Warehouse?               @relation(fields: [depot_id], references: [id], onDelete: Restrict)
+  lignes          SupplierCreditNoteLine[]
+
+  @@unique([tenant_id, numero_interne])
+  @@index([tenant_id])
+  @@index([tenant_id, fournisseur_id])
+  @@index([tenant_id, facture_origine_id])
+  @@index([tenant_id, statut])
+  @@index([tenant_id, date_avoir])
+  @@map("ach_avoir")
+}
+
+model SupplierCreditNoteLine {
+  id                      String           @id @default(uuid()) @db.Uuid
+  tenant_id               String           @db.Uuid
+  avoir_id                String           @db.Uuid
+  facture_ligne_id        String?          @db.Uuid
+  ordre                   Int              @default(0)
+  article_id              String?          @db.Uuid
+  code_article_snapshot   String           @db.VarChar(30)
+  designation_snapshot_fr String           @db.VarChar(200)
+  designation_snapshot_ar String?          @db.VarChar(200)
+  unite_code_snapshot     String           @db.VarChar(40)
+  quantite                Decimal          @db.Decimal(12, 3)
+  prix_unitaire_ht        Decimal          @db.Decimal(15, 3)
+  discount_type           LineDiscountType @default(PERCENT)
+  taux_remise_pct         Decimal          @default(0.00) @db.Decimal(5, 2)
+  remise_fixe_tnd         Decimal          @default(0.000) @db.Decimal(15, 3)
+  soumis_fodec            Boolean          @default(false)
+  tva_id                  String           @db.Uuid
+  tva_code_snapshot       String           @db.VarChar(20)
+  taux_tva_theorique      Decimal          @db.Decimal(5, 2)
+  taux_tva_effectif       Decimal          @db.Decimal(5, 2)
+  brut_ht                 Decimal          @db.Decimal(15, 3)
+  montant_remise          Decimal          @db.Decimal(15, 3)
+  net_ht                  Decimal          @db.Decimal(15, 3)
+  montant_fodec           Decimal          @db.Decimal(15, 3)
+  base_tva                Decimal          @db.Decimal(15, 3)
+  montant_tva             Decimal          @db.Decimal(15, 3)
+  montant_ttc             Decimal          @db.Decimal(15, 3)
+
+  avoir         SupplierCreditNote   @relation(fields: [avoir_id], references: [id], onDelete: Cascade)
+  facture_ligne SupplierInvoiceLine? @relation(fields: [facture_ligne_id], references: [id], onDelete: Restrict)
+  article       ArticleService?      @relation(fields: [article_id], references: [id], onDelete: Restrict)
+  tva           VatRate              @relation(fields: [tva_id], references: [id], onDelete: Restrict)
+
+  @@index([tenant_id, avoir_id])
+  @@index([tenant_id, facture_ligne_id])
+  @@index([tenant_id, article_id])
+  @@map("ach_avoir_ligne")
 }

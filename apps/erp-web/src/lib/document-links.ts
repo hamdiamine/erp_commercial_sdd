@@ -10,6 +10,9 @@ import {
   FileSpreadsheet,
   FileText,
   Landmark,
+  PackageCheck,
+  Receipt,
+  ShoppingCart,
   Truck,
   Users
 } from "lucide-react";
@@ -24,6 +27,10 @@ export type DocumentLinkType =
   | "REMITTANCE"
   | "CLIENT"
   | "SUPPLIER"
+  | "PURCHASE_ORDER"
+  | "GOODS_RECEIPT"
+  | "SUPPLIER_INVOICE"
+  | "SUPPLIER_CREDIT_NOTE"
   | "STOCK_TRANSFER"
   | "STOCK_INVENTORY"
   | "BANK_ACCOUNT";
@@ -181,6 +188,50 @@ export const DOCUMENT_LINK_REGISTRY: Record<DocumentLinkType, DocumentLinkConfig
     readPermissionsAnyOf: ["referentials:read", "suppliers:manage", "purchasing:read"],
     buildUrl: (id) => `/referentials/suppliers/${encodeURIComponent(id)}/edit`
   },
+  PURCHASE_ORDER: {
+    docType: "PURCHASE_ORDER",
+    labelKey: "common:linkedDocuments.types.PURCHASE_ORDER",
+    icon: ShoppingCart,
+    readPermissionsAnyOf: [
+      "purchasing:read",
+      "purchase_order:create",
+      "purchase_order:validate"
+    ],
+    buildUrl: (id) => `/purchases/orders/${encodeURIComponent(id)}`
+  },
+  GOODS_RECEIPT: {
+    docType: "GOODS_RECEIPT",
+    labelKey: "common:linkedDocuments.types.GOODS_RECEIPT",
+    icon: PackageCheck,
+    readPermissionsAnyOf: [
+      "purchasing:read",
+      "goods_receipt:create",
+      "goods_receipt:validate"
+    ],
+    buildUrl: (id) => `/purchases/receipts/${encodeURIComponent(id)}`
+  },
+  SUPPLIER_INVOICE: {
+    docType: "SUPPLIER_INVOICE",
+    labelKey: "common:linkedDocuments.types.SUPPLIER_INVOICE",
+    icon: Receipt,
+    readPermissionsAnyOf: [
+      "purchasing:read",
+      "supplier_invoice:create",
+      "supplier_invoice:validate"
+    ],
+    buildUrl: (id) => `/purchases/invoices/${encodeURIComponent(id)}`
+  },
+  SUPPLIER_CREDIT_NOTE: {
+    docType: "SUPPLIER_CREDIT_NOTE",
+    labelKey: "common:linkedDocuments.types.SUPPLIER_CREDIT_NOTE",
+    icon: FileMinus2,
+    readPermissionsAnyOf: [
+      "purchasing:read",
+      "supplier_credit_note:create",
+      "supplier_credit_note:validate"
+    ],
+    buildUrl: (id) => `/purchases/credit-notes/${encodeURIComponent(id)}`
+  },
   STOCK_TRANSFER: {
     docType: "STOCK_TRANSFER",
     labelKey: "common:linkedDocuments.types.STOCK_TRANSFER",
@@ -235,6 +286,8 @@ export function getDocumentStatusBadgeVariant(
     case "CLOTURE":
     case "FACTURE":
     case "LIVREE":
+    case "RECUE":
+    case "REGLEE":
     case "SOLDEE":
     case "CONVERTI":
     case "ACTIF":
@@ -244,7 +297,9 @@ export function getDocumentStatusBadgeVariant(
     case "REMIS":
     case "CONVERTI_PARTIELLEMENT":
     case "LIVREE_PARTIELLEMENT":
+    case "RECUE_PARTIELLEMENT":
     case "FACTURE_PARTIELLEMENT":
+    case "PARTIELLEMENT_REGLEE":
     case "EN_PORTEFEUILLE":
     case "REOUVERTE":
     case "REGULARISE_PAR":

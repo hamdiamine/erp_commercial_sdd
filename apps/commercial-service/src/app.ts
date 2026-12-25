@@ -201,6 +201,34 @@ import {
 } from "./modules/stock-inventories/stock-inventories.repository.js";
 import { registerStockInventoriesRoutes } from "./modules/stock-inventories/stock-inventories.route.js";
 import { StockInventoriesService } from "./modules/stock-inventories/stock-inventories.service.js";
+import { PurchaseOrdersController } from "./modules/purchase-orders/purchase-orders.controller.js";
+import {
+  PrismaPurchaseOrdersRepository,
+  type PurchaseOrdersRepository
+} from "./modules/purchase-orders/purchase-orders.repository.js";
+import { registerPurchaseOrdersRoutes } from "./modules/purchase-orders/purchase-orders.route.js";
+import { PurchaseOrdersService } from "./modules/purchase-orders/purchase-orders.service.js";
+import { GoodsReceiptsController } from "./modules/goods-receipts/goods-receipts.controller.js";
+import {
+  PrismaGoodsReceiptsRepository,
+  type GoodsReceiptsRepository
+} from "./modules/goods-receipts/goods-receipts.repository.js";
+import { registerGoodsReceiptsRoutes } from "./modules/goods-receipts/goods-receipts.route.js";
+import { GoodsReceiptsService } from "./modules/goods-receipts/goods-receipts.service.js";
+import { SupplierInvoicesController } from "./modules/supplier-invoices/supplier-invoices.controller.js";
+import {
+  PrismaSupplierInvoicesRepository,
+  type SupplierInvoicesRepository
+} from "./modules/supplier-invoices/supplier-invoices.repository.js";
+import { registerSupplierInvoicesRoutes } from "./modules/supplier-invoices/supplier-invoices.route.js";
+import { SupplierInvoicesService } from "./modules/supplier-invoices/supplier-invoices.service.js";
+import { SupplierCreditNotesController } from "./modules/supplier-credit-notes/supplier-credit-notes.controller.js";
+import {
+  PrismaSupplierCreditNotesRepository,
+  type SupplierCreditNotesRepository
+} from "./modules/supplier-credit-notes/supplier-credit-notes.repository.js";
+import { registerSupplierCreditNotesRoutes } from "./modules/supplier-credit-notes/supplier-credit-notes.route.js";
+import { SupplierCreditNotesService } from "./modules/supplier-credit-notes/supplier-credit-notes.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -235,6 +263,10 @@ export interface CommercialAppDeps {
   inventoryRepository?: InventoryRepository;
   stockTransfersRepository?: StockTransfersRepository;
   stockInventoriesRepository?: StockInventoriesRepository;
+  purchaseOrdersRepository?: PurchaseOrdersRepository;
+  goodsReceiptsRepository?: GoodsReceiptsRepository;
+  supplierInvoicesRepository?: SupplierInvoicesRepository;
+  supplierCreditNotesRepository?: SupplierCreditNotesRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -301,6 +333,14 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.stockTransfersRepository ?? new PrismaStockTransfersRepository(prisma);
   const stockInventoriesRepository =
     deps.stockInventoriesRepository ?? new PrismaStockInventoriesRepository(prisma);
+  const purchaseOrdersRepository =
+    deps.purchaseOrdersRepository ?? new PrismaPurchaseOrdersRepository(prisma);
+  const goodsReceiptsRepository =
+    deps.goodsReceiptsRepository ?? new PrismaGoodsReceiptsRepository(prisma);
+  const supplierInvoicesRepository =
+    deps.supplierInvoicesRepository ?? new PrismaSupplierInvoicesRepository(prisma);
+  const supplierCreditNotesRepository =
+    deps.supplierCreditNotesRepository ?? new PrismaSupplierCreditNotesRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -445,6 +485,35 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   );
   const stockInventoriesController = new StockInventoriesController(stockInventoriesService);
 
+  const purchaseOrdersService = new PurchaseOrdersService(
+    purchaseOrdersRepository,
+    eventPublisher
+  );
+  const purchaseOrdersController = new PurchaseOrdersController(purchaseOrdersService);
+
+  const goodsReceiptsService = new GoodsReceiptsService(
+    goodsReceiptsRepository,
+    inventoryService,
+    eventPublisher
+  );
+  const goodsReceiptsController = new GoodsReceiptsController(goodsReceiptsService);
+
+  const supplierInvoicesService = new SupplierInvoicesService(
+    supplierInvoicesRepository,
+    inventoryService,
+    eventPublisher
+  );
+  const supplierInvoicesController = new SupplierInvoicesController(supplierInvoicesService);
+
+  const supplierCreditNotesService = new SupplierCreditNotesService(
+    supplierCreditNotesRepository,
+    inventoryService,
+    eventPublisher
+  );
+  const supplierCreditNotesController = new SupplierCreditNotesController(
+    supplierCreditNotesService
+  );
+
   const app = Fastify({
     logger: false
   });
@@ -487,6 +556,10 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerInventoryRoutes(app, inventoryController);
   registerStockTransfersRoutes(app, stockTransfersController);
   registerStockInventoriesRoutes(app, stockInventoriesController);
+  registerPurchaseOrdersRoutes(app, purchaseOrdersController);
+  registerGoodsReceiptsRoutes(app, goodsReceiptsController);
+  registerSupplierInvoicesRoutes(app, supplierInvoicesController);
+  registerSupplierCreditNotesRoutes(app, supplierCreditNotesController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();

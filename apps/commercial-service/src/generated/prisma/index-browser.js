@@ -1275,6 +1275,291 @@ exports.Prisma.StockFiscalYearClosureScalarFieldEnum = {
   cloture_by: 'cloture_by'
 };
 
+exports.Prisma.PurchaseOrderScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  numero_commande: 'numero_commande',
+  exercice_comptable: 'exercice_comptable',
+  fournisseur_id: 'fournisseur_id',
+  depot_id: 'depot_id',
+  date_commande: 'date_commande',
+  date_livraison_prevue: 'date_livraison_prevue',
+  reference_devis_fournisseur: 'reference_devis_fournisseur',
+  vat_suspension_applied: 'vat_suspension_applied',
+  vat_suspension_cert_number: 'vat_suspension_cert_number',
+  vat_suspension_po_ref: 'vat_suspension_po_ref',
+  statut: 'statut',
+  total_brut_ht: 'total_brut_ht',
+  total_remise: 'total_remise',
+  total_net_ht: 'total_net_ht',
+  total_fodec: 'total_fodec',
+  total_base_tva: 'total_base_tva',
+  total_tva: 'total_tva',
+  total_tva_suspendue: 'total_tva_suspendue',
+  total_ttc: 'total_ttc',
+  vat_breakdown_json: 'vat_breakdown_json',
+  fournisseur_snapshot_json: 'fournisseur_snapshot_json',
+  notes: 'notes',
+  validated_by: 'validated_by',
+  validated_at: 'validated_at',
+  motif_cloture_annul: 'motif_cloture_annul',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.PurchaseOrderLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  commande_id: 'commande_id',
+  ordre: 'ordre',
+  article_id: 'article_id',
+  code_article_snapshot: 'code_article_snapshot',
+  designation_snapshot_fr: 'designation_snapshot_fr',
+  designation_snapshot_ar: 'designation_snapshot_ar',
+  unite_code_snapshot: 'unite_code_snapshot',
+  qte_commandee: 'qte_commandee',
+  qte_recue: 'qte_recue',
+  qte_facturee: 'qte_facturee',
+  prix_unitaire_ht: 'prix_unitaire_ht',
+  discount_type: 'discount_type',
+  taux_remise_pct: 'taux_remise_pct',
+  remise_fixe_tnd: 'remise_fixe_tnd',
+  soumis_fodec: 'soumis_fodec',
+  tva_id: 'tva_id',
+  tva_code_snapshot: 'tva_code_snapshot',
+  taux_tva_theorique: 'taux_tva_theorique',
+  taux_tva_effectif: 'taux_tva_effectif',
+  brut_ht: 'brut_ht',
+  montant_remise: 'montant_remise',
+  net_ht: 'net_ht',
+  montant_fodec: 'montant_fodec',
+  base_tva: 'base_tva',
+  montant_tva: 'montant_tva',
+  montant_ttc: 'montant_ttc'
+};
+
+exports.Prisma.GoodsReceiptScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  numero_br: 'numero_br',
+  has_legal_number: 'has_legal_number',
+  exercice_comptable: 'exercice_comptable',
+  commande_id: 'commande_id',
+  fournisseur_id: 'fournisseur_id',
+  depot_id: 'depot_id',
+  date_reception: 'date_reception',
+  reference_bl_fournisseur: 'reference_bl_fournisseur',
+  vat_suspension_applied: 'vat_suspension_applied',
+  vat_suspension_cert_number: 'vat_suspension_cert_number',
+  vat_suspension_po_ref: 'vat_suspension_po_ref',
+  statut: 'statut',
+  stock_mouvement_genere: 'stock_mouvement_genere',
+  total_brut_ht: 'total_brut_ht',
+  total_remise: 'total_remise',
+  total_net_ht: 'total_net_ht',
+  total_fodec: 'total_fodec',
+  total_base_tva: 'total_base_tva',
+  total_tva: 'total_tva',
+  total_tva_suspendue: 'total_tva_suspendue',
+  total_ttc: 'total_ttc',
+  vat_breakdown_json: 'vat_breakdown_json',
+  fournisseur_snapshot_json: 'fournisseur_snapshot_json',
+  notes: 'notes',
+  validated_by: 'validated_by',
+  validated_at: 'validated_at',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.GoodsReceiptLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  bon_reception_id: 'bon_reception_id',
+  commande_ligne_id: 'commande_ligne_id',
+  ordre: 'ordre',
+  article_id: 'article_id',
+  code_article_snapshot: 'code_article_snapshot',
+  designation_snapshot_fr: 'designation_snapshot_fr',
+  designation_snapshot_ar: 'designation_snapshot_ar',
+  unite_code_snapshot: 'unite_code_snapshot',
+  qte_recue: 'qte_recue',
+  qte_facturee: 'qte_facturee',
+  prix_unitaire_ht: 'prix_unitaire_ht',
+  discount_type: 'discount_type',
+  taux_remise_pct: 'taux_remise_pct',
+  remise_fixe_tnd: 'remise_fixe_tnd',
+  cout_unitaire_net_ht_tnd: 'cout_unitaire_net_ht_tnd',
+  soumis_fodec: 'soumis_fodec',
+  tva_id: 'tva_id',
+  tva_code_snapshot: 'tva_code_snapshot',
+  taux_tva_theorique: 'taux_tva_theorique',
+  taux_tva_effectif: 'taux_tva_effectif',
+  brut_ht: 'brut_ht',
+  montant_remise: 'montant_remise',
+  net_ht: 'net_ht',
+  montant_fodec: 'montant_fodec',
+  base_tva: 'base_tva',
+  montant_tva: 'montant_tva',
+  montant_ttc: 'montant_ttc'
+};
+
+exports.Prisma.SupplierInvoiceScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  numero_interne: 'numero_interne',
+  has_legal_number: 'has_legal_number',
+  numero_facture_fournisseur: 'numero_facture_fournisseur',
+  exercice_comptable: 'exercice_comptable',
+  commande_id: 'commande_id',
+  fournisseur_id: 'fournisseur_id',
+  depot_id: 'depot_id',
+  date_facture: 'date_facture',
+  date_echeance: 'date_echeance',
+  statut: 'statut',
+  stock_mouvement_genere: 'stock_mouvement_genere',
+  vat_suspension_applied: 'vat_suspension_applied',
+  vat_suspension_cert_number: 'vat_suspension_cert_number',
+  vat_suspension_po_ref: 'vat_suspension_po_ref',
+  timbre_fiscal_applique: 'timbre_fiscal_applique',
+  timbre_fiscal: 'timbre_fiscal',
+  montant_brut_ht: 'montant_brut_ht',
+  total_remise: 'total_remise',
+  montant_ht: 'montant_ht',
+  montant_fodec: 'montant_fodec',
+  total_base_tva: 'total_base_tva',
+  montant_tva: 'montant_tva',
+  total_tva_suspendue: 'total_tva_suspendue',
+  montant_ttc: 'montant_ttc',
+  net_a_payer_ttc: 'net_a_payer_ttc',
+  reliquat_tnd: 'reliquat_tnd',
+  devise: 'devise',
+  ventilation_tva_json: 'ventilation_tva_json',
+  fournisseur_snapshot_json: 'fournisseur_snapshot_json',
+  notes: 'notes',
+  validated_by: 'validated_by',
+  validated_at: 'validated_at',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.SupplierInvoiceLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  facture_id: 'facture_id',
+  commande_ligne_id: 'commande_ligne_id',
+  br_ligne_id: 'br_ligne_id',
+  ordre: 'ordre',
+  article_id: 'article_id',
+  code_article_snapshot: 'code_article_snapshot',
+  designation_snapshot_fr: 'designation_snapshot_fr',
+  designation_snapshot_ar: 'designation_snapshot_ar',
+  unite_code_snapshot: 'unite_code_snapshot',
+  quantite: 'quantite',
+  prix_unitaire_ht: 'prix_unitaire_ht',
+  discount_type: 'discount_type',
+  taux_remise_pct: 'taux_remise_pct',
+  remise_fixe_tnd: 'remise_fixe_tnd',
+  cout_unitaire_net_ht_tnd: 'cout_unitaire_net_ht_tnd',
+  soumis_fodec: 'soumis_fodec',
+  tva_id: 'tva_id',
+  tva_code_snapshot: 'tva_code_snapshot',
+  taux_tva_theorique: 'taux_tva_theorique',
+  taux_tva_effectif: 'taux_tva_effectif',
+  brut_ht: 'brut_ht',
+  montant_remise: 'montant_remise',
+  net_ht: 'net_ht',
+  montant_fodec: 'montant_fodec',
+  base_tva: 'base_tva',
+  montant_tva: 'montant_tva',
+  montant_ttc: 'montant_ttc'
+};
+
+exports.Prisma.SupplierInvoiceReceiptLinkScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  facture_id: 'facture_id',
+  bon_reception_id: 'bon_reception_id'
+};
+
+exports.Prisma.SupplierCreditNoteScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  numero_interne: 'numero_interne',
+  has_legal_number: 'has_legal_number',
+  numero_avoir_fournisseur: 'numero_avoir_fournisseur',
+  exercice_comptable: 'exercice_comptable',
+  fournisseur_id: 'fournisseur_id',
+  facture_origine_id: 'facture_origine_id',
+  date_avoir: 'date_avoir',
+  motif: 'motif',
+  retour_stock: 'retour_stock',
+  depot_id: 'depot_id',
+  stock_mouvement_genere: 'stock_mouvement_genere',
+  rembourser_timbre: 'rembourser_timbre',
+  accounting_sign: 'accounting_sign',
+  vat_suspension_applied: 'vat_suspension_applied',
+  vat_suspension_cert_number: 'vat_suspension_cert_number',
+  vat_suspension_po_ref: 'vat_suspension_po_ref',
+  montant_brut_ht: 'montant_brut_ht',
+  total_remise: 'total_remise',
+  montant_ht: 'montant_ht',
+  montant_fodec: 'montant_fodec',
+  total_base_tva: 'total_base_tva',
+  montant_tva: 'montant_tva',
+  total_tva_suspendue: 'total_tva_suspendue',
+  timbre_fiscal: 'timbre_fiscal',
+  montant_ttc: 'montant_ttc',
+  ventilation_tva_json: 'ventilation_tva_json',
+  fournisseur_snapshot_json: 'fournisseur_snapshot_json',
+  statut: 'statut',
+  validated_by: 'validated_by',
+  validated_at: 'validated_at',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.SupplierCreditNoteLineScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  avoir_id: 'avoir_id',
+  facture_ligne_id: 'facture_ligne_id',
+  ordre: 'ordre',
+  article_id: 'article_id',
+  code_article_snapshot: 'code_article_snapshot',
+  designation_snapshot_fr: 'designation_snapshot_fr',
+  designation_snapshot_ar: 'designation_snapshot_ar',
+  unite_code_snapshot: 'unite_code_snapshot',
+  quantite: 'quantite',
+  prix_unitaire_ht: 'prix_unitaire_ht',
+  discount_type: 'discount_type',
+  taux_remise_pct: 'taux_remise_pct',
+  remise_fixe_tnd: 'remise_fixe_tnd',
+  soumis_fodec: 'soumis_fodec',
+  tva_id: 'tva_id',
+  tva_code_snapshot: 'tva_code_snapshot',
+  taux_tva_theorique: 'taux_tva_theorique',
+  taux_tva_effectif: 'taux_tva_effectif',
+  brut_ht: 'brut_ht',
+  montant_remise: 'montant_remise',
+  net_ht: 'net_ht',
+  montant_fodec: 'montant_fodec',
+  base_tva: 'base_tva',
+  montant_tva: 'montant_tva',
+  montant_ttc: 'montant_ttc'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1405,7 +1690,11 @@ exports.SalesDocumentType = exports.$Enums.SalesDocumentType = {
   PAYMENT: 'PAYMENT',
   REMITTANCE: 'REMITTANCE',
   STOCK_TRANSFER: 'STOCK_TRANSFER',
-  STOCK_INVENTORY: 'STOCK_INVENTORY'
+  STOCK_INVENTORY: 'STOCK_INVENTORY',
+  PURCHASE_ORDER: 'PURCHASE_ORDER',
+  GOODS_RECEIPT: 'GOODS_RECEIPT',
+  SUPPLIER_INVOICE: 'SUPPLIER_INVOICE',
+  SUPPLIER_CREDIT_NOTE: 'SUPPLIER_CREDIT_NOTE'
 };
 
 exports.QuoteStatus = exports.$Enums.QuoteStatus = {
@@ -1642,6 +1931,37 @@ exports.StockInventoryStatus = exports.$Enums.StockInventoryStatus = {
   ANNULE: 'ANNULE'
 };
 
+exports.PurchaseOrderStatus = exports.$Enums.PurchaseOrderStatus = {
+  BROUILLON: 'BROUILLON',
+  VALIDE: 'VALIDE',
+  RECUE_PARTIELLEMENT: 'RECUE_PARTIELLEMENT',
+  RECUE: 'RECUE',
+  SOLDEE: 'SOLDEE',
+  ANNULEE: 'ANNULEE'
+};
+
+exports.GoodsReceiptStatus = exports.$Enums.GoodsReceiptStatus = {
+  BROUILLON: 'BROUILLON',
+  VALIDE: 'VALIDE',
+  FACTURE_PARTIELLEMENT: 'FACTURE_PARTIELLEMENT',
+  FACTURE: 'FACTURE',
+  ANNULE: 'ANNULE'
+};
+
+exports.SupplierInvoiceStatus = exports.$Enums.SupplierInvoiceStatus = {
+  BROUILLON: 'BROUILLON',
+  VALIDEE: 'VALIDEE',
+  PARTIELLEMENT_REGLEE: 'PARTIELLEMENT_REGLEE',
+  REGLEE: 'REGLEE',
+  ANNULEE: 'ANNULEE'
+};
+
+exports.SupplierCreditNoteStatus = exports.$Enums.SupplierCreditNoteStatus = {
+  BROUILLON: 'BROUILLON',
+  VALIDEE: 'VALIDEE',
+  ANNULEE: 'ANNULEE'
+};
+
 exports.Prisma.ModelName = {
   GeneralParameter: 'GeneralParameter',
   VocabularyType: 'VocabularyType',
@@ -1694,7 +2014,16 @@ exports.Prisma.ModelName = {
   StockTransferLine: 'StockTransferLine',
   StockInventory: 'StockInventory',
   StockInventoryLine: 'StockInventoryLine',
-  StockFiscalYearClosure: 'StockFiscalYearClosure'
+  StockFiscalYearClosure: 'StockFiscalYearClosure',
+  PurchaseOrder: 'PurchaseOrder',
+  PurchaseOrderLine: 'PurchaseOrderLine',
+  GoodsReceipt: 'GoodsReceipt',
+  GoodsReceiptLine: 'GoodsReceiptLine',
+  SupplierInvoice: 'SupplierInvoice',
+  SupplierInvoiceLine: 'SupplierInvoiceLine',
+  SupplierInvoiceReceiptLink: 'SupplierInvoiceReceiptLink',
+  SupplierCreditNote: 'SupplierCreditNote',
+  SupplierCreditNoteLine: 'SupplierCreditNoteLine'
 };
 
 /**

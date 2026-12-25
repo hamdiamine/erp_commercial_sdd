@@ -41,6 +41,14 @@ import { StockTransferWorkspacePage } from "./pages/inventory/stock-transfer-wor
 import { StockInventoriesListPage } from "./pages/inventory/stock-inventories-list-page.js";
 import { StockInventoryWorkspacePage } from "./pages/inventory/stock-inventory-workspace-page.js";
 import { StockClosingsPage } from "./pages/inventory/stock-closings-page.js";
+import { PurchaseOrdersListPage } from "./pages/purchasing/purchase-orders-list-page.js";
+import { PurchaseOrderWorkspacePage } from "./pages/purchasing/purchase-order-workspace-page.js";
+import { GoodsReceiptsListPage } from "./pages/purchasing/goods-receipts-list-page.js";
+import { GoodsReceiptWorkspacePage } from "./pages/purchasing/goods-receipt-workspace-page.js";
+import { SupplierInvoicesListPage } from "./pages/purchasing/supplier-invoices-list-page.js";
+import { SupplierInvoiceWorkspacePage } from "./pages/purchasing/supplier-invoice-workspace-page.js";
+import { SupplierCreditNotesListPage } from "./pages/purchasing/supplier-credit-notes-list-page.js";
+import { SupplierCreditNoteWorkspacePage } from "./pages/purchasing/supplier-credit-note-workspace-page.js";
 import { Customer360Page } from "./pages/referentials/customer-360-page.js";
 import { Clients360DirectoryPage } from "./pages/sales/clients-360-directory-page.js";
 import { PriceListsPage } from "./pages/referentials/price-lists-page.js";
@@ -728,6 +736,159 @@ export function App() {
                 <Route
                   path="inventory/closings"
                   element={<Navigate to="/stock/closings" replace />}
+                />
+                {/* Phase 2 Lot 1C — Purchasing (BC, BR, Supplier Invoices, Supplier Credit Notes) */}
+                <Route
+                  path="purchases/orders"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "purchasing:read",
+                        "purchase_order:create",
+                        "purchase_order:validate"
+                      ]}
+                    >
+                      <PurchaseOrdersListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchases/orders/new"
+                  element={
+                    <ProtectedRoute permission="purchase_order:create">
+                      <PurchaseOrderWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchases/orders/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "purchasing:read",
+                        "purchase_order:create",
+                        "purchase_order:validate"
+                      ]}
+                    >
+                      <PurchaseOrderWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchases/receipts"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["purchasing:read", "goods_receipt:create", "goods_receipt:validate"]}
+                    >
+                      <GoodsReceiptsListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchases/receipts/new"
+                  element={
+                    <ProtectedRoute permission="goods_receipt:create">
+                      <GoodsReceiptWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchases/receipts/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["purchasing:read", "goods_receipt:create", "goods_receipt:validate"]}
+                    >
+                      <GoodsReceiptWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchases/invoices"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "purchasing:read",
+                        "supplier_invoice:create",
+                        "supplier_invoice:validate"
+                      ]}
+                    >
+                      <SupplierInvoicesListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchases/invoices/new"
+                  element={
+                    <ProtectedRoute permission="supplier_invoice:create">
+                      <SupplierInvoiceWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchases/invoices/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "purchasing:read",
+                        "supplier_invoice:create",
+                        "supplier_invoice:validate"
+                      ]}
+                    >
+                      <SupplierInvoiceWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchases/credit-notes"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "purchasing:read",
+                        "supplier_credit_note:create",
+                        "supplier_credit_note:validate"
+                      ]}
+                    >
+                      <SupplierCreditNotesListPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchases/credit-notes/new"
+                  element={
+                    <ProtectedRoute permission="supplier_credit_note:create">
+                      <SupplierCreditNoteWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchases/credit-notes/:id"
+                  element={
+                    <ProtectedRoute
+                      anyOf={[
+                        "purchasing:read",
+                        "supplier_credit_note:create",
+                        "supplier_credit_note:validate"
+                      ]}
+                    >
+                      <SupplierCreditNoteWorkspacePage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="purchasing/orders"
+                  element={<Navigate to="/purchases/orders" replace />}
+                />
+                <Route
+                  path="purchasing/receipts"
+                  element={<Navigate to="/purchases/receipts" replace />}
+                />
+                <Route
+                  path="purchasing/invoices"
+                  element={<Navigate to="/purchases/invoices" replace />}
+                />
+                <Route
+                  path="purchasing/credit-notes"
+                  element={<Navigate to="/purchases/credit-notes" replace />}
                 />
                 {/* Backwards-compatible redirects from /referentials/customers* */}
                 <Route path="referentials/customers" element={<LegacyCustomersListRedirect />} />

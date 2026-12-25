@@ -34,6 +34,7 @@ import {
   TableHeader,
   TableRow
 } from "@repo/ui";
+import { ArticleCombobox } from "../../components/article-combobox.js";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
@@ -426,7 +427,7 @@ export function StockTransferWorkspacePage() {
               <Table>
                 <TableHeader>
                   <TableRow>
-                    <TableHead className="text-start">
+                    <TableHead className="min-w-[240px] text-start">
                       <Label required={isEditable}>
                         {t("inventory:stock.transfers.columns.article")}
                       </Label>
@@ -459,30 +460,21 @@ export function StockTransferWorkspacePage() {
                     ? lines.map((line, index) => (
                         <TableRow key={line.key}>
                           <TableCell>
-                            <select
+                            <ArticleCombobox
+                              articles={stockedArticles}
                               value={line.article_id}
-                              required
-                              aria-required="true"
-                              onChange={(e) => {
-                                const val = e.target.value;
+                              ariaRequired
+                              showStockModeBadge
+                              ariaLabel={t("inventory:stock.transfers.columns.article")}
+                              placeholder={t("inventory:stock.transfers.fields.selectArticle")}
+                              onSelect={(art) => {
                                 setLines((prev) =>
                                   prev.map((l, i) =>
-                                    i === index ? { ...l, article_id: val } : l
+                                    i === index ? { ...l, article_id: art.id } : l
                                   )
                                 );
                               }}
-                              className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                            >
-                              <option value="">
-                                {t("inventory:stock.transfers.fields.selectArticle")}
-                              </option>
-                              {stockedArticles.map((a) => (
-                                <option key={a.id} value={a.id}>
-                                  {a.code} —{" "}
-                                  {isAr && a.designation_ar ? a.designation_ar : a.designation_fr}
-                                </option>
-                              ))}
-                            </select>
+                            />
                           </TableCell>
                           <TableCell className="text-end">
                             <span dir="ltr" className="font-mono text-sm tabular-nums text-muted-foreground">
