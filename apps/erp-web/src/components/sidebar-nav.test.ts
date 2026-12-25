@@ -51,11 +51,12 @@ describe("sidebar-nav RBAC filtering & active group resolution", () => {
       "/referentials/sectors",
       "/referentials/vat",
       "/referentials/catalog",
+      "/referentials/characteristic-profiles",
       "/referentials/pricing",
       "/referentials/payment-terms",
       "/referentials/reasons-dunning",
       "/referentials/customer-categories",
-      "/referentials/customers",
+      "/referentials/clients",
       "/referentials/price-lists",
       "/referentials/penalty-formulas"
     ]);
@@ -102,10 +103,28 @@ describe("sidebar-nav RBAC filtering & active group resolution", () => {
 
     const customersContext = findActiveNavContext(
       SIDEBAR_NAV_ENTRIES,
-      "/referentials/customers"
+      "/referentials/clients"
     );
     expect(customersContext?.group?.id).toBe("settings");
-    expect(customersContext?.item.to).toBe("/referentials/customers");
+    expect(customersContext?.item.to).toBe("/referentials/clients");
+
+    const client360DirectoryContext = findActiveNavContext(SIDEBAR_NAV_ENTRIES, "/clients");
+    expect(client360DirectoryContext?.group?.id).toBe("sales");
+    expect(client360DirectoryContext?.item.to).toBe("/clients");
+
+    const client360Context = findActiveNavContext(
+      SIDEBAR_NAV_ENTRIES,
+      "/clients/11111111-1111-4111-8111-111111111111"
+    );
+    expect(client360Context?.group?.id).toBe("sales");
+    expect(client360Context?.item.to).toBe("/clients");
+
+    const clientEditContext = findActiveNavContext(
+      SIDEBAR_NAV_ENTRIES,
+      "/referentials/clients/11111111-1111-4111-8111-111111111111/edit"
+    );
+    expect(clientEditContext?.group?.id).toBe("settings");
+    expect(clientEditContext?.item.to).toBe("/referentials/clients");
 
     const homeContext = findActiveNavContext(SIDEBAR_NAV_ENTRIES, "/");
     expect(homeContext?.group).toBeNull();

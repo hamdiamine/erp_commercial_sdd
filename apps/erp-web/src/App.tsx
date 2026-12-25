@@ -1,5 +1,13 @@
 import * as React from "react";
-import { BrowserRouter, Navigate, Route, Routes } from "react-router-dom";
+import {
+  BrowserRouter,
+  Navigate,
+  Route,
+  Routes,
+  useLocation,
+  useParams,
+  useSearchParams
+} from "react-router-dom";
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query";
 import { useTranslation } from "react-i18next";
 import { Toaster } from "sonner";
@@ -22,7 +30,9 @@ import { PaymentTermsPage } from "./pages/referentials/payment-terms-page.js";
 import { ReasonsDunningPage } from "./pages/referentials/reasons-dunning-page.js";
 import { CustomerCategoriesPage } from "./pages/referentials/customer-categories-page.js";
 import { CustomersPage } from "./pages/referentials/customers-page.js";
+import { CustomerFormPage } from "./pages/referentials/customer-form-page.js";
 import { Customer360Page } from "./pages/referentials/customer-360-page.js";
+import { Clients360DirectoryPage } from "./pages/sales/clients-360-directory-page.js";
 import { PriceListsPage } from "./pages/referentials/price-lists-page.js";
 import { PenaltyFormulasPage } from "./pages/referentials/penalty-formulas-page.js";
 import { VocabulariesPage } from "./pages/referentials/vocabularies-page.js";
@@ -54,6 +64,38 @@ const queryClient = new QueryClient({
     }
   }
 });
+
+function LegacyCustomersListRedirect() {
+  const [searchParams] = useSearchParams();
+  const selectedId = searchParams.get("selectedId");
+  if (selectedId) {
+    return <Navigate to={`/clients/${encodeURIComponent(selectedId)}`} replace />;
+  }
+  return <Navigate to="/referentials/clients" replace />;
+}
+
+function LegacyCustomerEditRedirect() {
+  const { id } = useParams<{ id: string }>();
+  const location = useLocation();
+  if (!id) {
+    return <Navigate to="/referentials/clients" replace />;
+  }
+  return (
+    <Navigate
+      to={`/referentials/clients/${encodeURIComponent(id)}/edit${location.search}`}
+      state={location.state}
+      replace
+    />
+  );
+}
+
+function LegacyCustomer360Redirect() {
+  const { id } = useParams<{ id: string }>();
+  if (!id) {
+    return <Navigate to="/clients" replace />;
+  }
+  return <Navigate to={`/clients/${encodeURIComponent(id)}`} replace />;
+}
 
 export function App() {
   const { i18n } = useTranslation("common");
@@ -480,15 +522,23 @@ export function App() {
                   }
                 />
                 <Route
-                  path="referentials/customers"
+                  path="clients"
                   element={
-                    <ProtectedRoute anyOf={["referentials:read", "customers:manage"]}>
-                      <CustomersPage />
+                    <ProtectedRoute
+                      anyOf={[
+                        "referentials:read",
+                        "customers:manage",
+                        "sales:read",
+                        "sales.invoices.read",
+                        "treasury:read"
+                      ]}
+                    >
+                      <Clients360DirectoryPage />
                     </ProtectedRoute>
                   }
                 />
                 <Route
-                  path="referentials/customers/:id"
+                  path="clients/:id"
                   element={
                     <ProtectedRoute
                       anyOf={[
@@ -502,6 +552,44 @@ export function App() {
                       <Customer360Page />
                     </ProtectedRoute>
                   }
+                />
+                <Route
+                  path="referentials/clients"
+                  element={
+                    <ProtectedRoute anyOf={["referentials:read", "customers:manage"]}>
+                      <CustomersPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/clients/new"
+                  element={
+                    <ProtectedRoute permission="customers:manage">
+                      <CustomerFormPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/clients/:id/edit"
+                  element={
+                    <ProtectedRoute permission="customers:manage">
+                      <CustomerFormPage />
+                    </ProtectedRoute>
+                  }
+                />
+                {/* Backwards-compatible redirects from /referentials/customers* */}
+                <Route path="referentials/customers" element={<LegacyCustomersListRedirect />} />
+                <Route
+                  path="referentials/customers/new"
+                  element={<Navigate to="/referentials/clients/new" replace />}
+                />
+                <Route
+                  path="referentials/customers/:id/edit"
+                  element={<LegacyCustomerEditRedirect />}
+                />
+                <Route
+                  path="referentials/customers/:id"
+                  element={<LegacyCustomer360Redirect />}
                 />
                 <Route
                   path="referentials/price-lists"

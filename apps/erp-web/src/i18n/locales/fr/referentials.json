@@ -916,7 +916,14 @@
       "activateDescription": "Le client redeviendra actif pour les devis, bons de livraison et factures.",
       "deactivateDescription": "Le client sera désactivé sans suppression physique afin de préserver son historique commercial."
     },
+    "form": {
+      "subtitle": "Renseignez les données maîtres du client (identité fiscale, encours, coordonnées).",
+      "backTo360": "Retour à la Vue 360°"
+    },
     "actions": {
+      "view360": "Voir 360°",
+      "editProfile": "Modifier la fiche",
+      "open360": "Ouvrir la Vue 360°",
       "edit": "Modifier",
       "activate": "Activer",
       "deactivate": "Désactiver"
@@ -1092,9 +1099,22 @@
     }
   },
   "client360": {
-    "backToList": "Retour à la liste des clients",
+    "backToList": "Retour à l'annuaire Clients 360°",
     "errorTitle": "Impossible de charger la fiche client 360°",
     "tabsAria": "Sections de la fiche client",
+    "directory": {
+      "title": "Fiche Client 360°",
+      "subtitle": "Recherchez un client par raison sociale, code ou matricule fiscal pour ouvrir son cockpit 360°.",
+      "searchPlaceholder": "Rechercher un client (raison sociale, code, matricule fiscal)...",
+      "emptyTitle": "Aucun client trouvé",
+      "emptyDescription": "Aucun client ne correspond à votre recherche."
+    },
+    "switcher": {
+      "triggerLabel": "Changer de client",
+      "triggerAria": "Basculer vers un autre client 360°",
+      "searchPlaceholder": "Rechercher par nom, code ou MF...",
+      "empty": "Aucun client trouvé"
+    },
     "riskBadge": {
       "SAIN": "Sain",
       "SURVEILLANCE": "Surveillance",
@@ -1155,7 +1175,22 @@
       "sales": "Cycle Ventes",
       "billing": "Facturation",
       "treasury": "Trésorerie & Portefeuille",
-      "profile": "Fiche & Paramètres"
+      "profile": "Infos & Coordonnées"
+    },
+    "profile": {
+      "readOnlyHint": "Consultation en lecture seule de la fiche client.",
+      "legalIdentityTitle": "Identité légale & Fiscalité",
+      "commercialCreditTitle": "Classification tarifaire & Crédit",
+      "contactsAddressTitle": "Coordonnées & Adresse",
+      "taxId": "Matricule Fiscal",
+      "rne": "Registre RNE",
+      "standardFiscalRegime": "Régime fiscal standard",
+      "pricingCategory": "Catégorie tarifaire (Entité, Catégorie)",
+      "creditLimit": "Plafond de crédit",
+      "creditConsumed": "Encours consommé",
+      "paymentTerms": "Conditions de paiement",
+      "copyValue": "Copier",
+      "copied": "Copié dans le presse-papiers."
     },
     "recentActivity": {
       "title": "Activité récente (10 derniers documents)",

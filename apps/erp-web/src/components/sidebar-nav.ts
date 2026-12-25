@@ -23,6 +23,7 @@ import {
   SlidersHorizontal,
   Tags,
   Truck,
+  UserCheck,
   Users,
   Wallet
 } from "lucide-react";
@@ -32,6 +33,7 @@ export type NavIcon = React.ComponentType<{ className?: string }>;
 export interface NavLeafItem {
   readonly kind: "item";
   readonly to: string;
+  readonly matchPrefixes?: readonly string[];
   readonly labelKey: string;
   readonly icon: NavIcon;
   readonly permission?: string;
@@ -74,6 +76,19 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
     icon: ShoppingBag,
     requiredPermission: "menu:sales",
     children: [
+      {
+        kind: "item",
+        to: "/clients",
+        labelKey: "nav.client360",
+        icon: UserCheck,
+        anyOf: [
+          "referentials:read",
+          "customers:manage",
+          "sales:read",
+          "sales.invoices.read",
+          "treasury:read"
+        ]
+      },
       {
         kind: "item",
         to: "/sales/quotes",
@@ -295,7 +310,7 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
       },
       {
         kind: "item",
-        to: "/referentials/customers",
+        to: "/referentials/clients",
         labelKey: "nav.customers",
         icon: Users,
         anyOf: ["referentials:read", "customers:manage"]
@@ -318,11 +333,25 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
   }
 ];
 
-export function isNavItemActive(to: string, pathname: string): boolean {
-  if (to === "/") {
+function matchesPathPrefix(prefix: string, pathname: string): boolean {
+  if (prefix === "/") {
     return pathname === "/";
   }
-  return pathname === to || pathname.startsWith(`${to}/`);
+  return pathname === prefix || pathname.startsWith(`${prefix}/`);
+}
+
+export function isNavItemActive(
+  to: string,
+  pathname: string,
+  matchPrefixes?: readonly string[]
+): boolean {
+  if (matchesPathPrefix(to, pathname)) {
+    return true;
+  }
+  if (matchPrefixes && matchPrefixes.length > 0) {
+    return matchPrefixes.some((prefix) => matchesPathPrefix(prefix, pathname));
+  }
+  return false;
 }
 
 export function isNavItemAuthorized(
@@ -376,13 +405,15 @@ export function findActiveNavContext(
 ): ActiveNavContext | null {
   for (const entry of entries) {
     if (entry.kind === "item") {
-      if (isNavItemActive(entry.to, pathname)) {
+      if (isNavItemActive(entry.to, pathname, entry.matchPrefixes)) {
         return { group: null, item: entry };
       }
       continue;
     }
 
-    const activeChild = entry.children.find((child) => isNavItemActive(child.to, pathname));
+    const activeChild = entry.children.find((child) =>
+      isNavItemActive(child.to, pathname, child.matchPrefixes)
+    );
     if (activeChild) {
       return { group: entry, item: activeChild };
     }

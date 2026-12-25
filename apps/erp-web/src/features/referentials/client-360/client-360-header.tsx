@@ -9,6 +9,7 @@ import {
   FileSpreadsheet,
   FileText,
   Mail,
+  Pencil,
   Phone,
   Plus,
   RefreshCw,
@@ -16,6 +17,7 @@ import {
 } from "lucide-react";
 import { Badge, Button, cn } from "@repo/ui";
 import { Can } from "../../auth/can.js";
+import { Client360Switcher } from "./client-360-switcher.js";
 import type { Client360DashboardResponse, CustomerRiskBadgeStatus } from "./types.js";
 
 const riskBadgeVariant: Record<
@@ -57,6 +59,7 @@ export function Client360Header({
     isAr && profil.entite.libelleAr ? profil.entite.libelleAr : profil.entite.libelleFr;
 
   const clientQuery = `?clientId=${encodeURIComponent(profil.id)}`;
+  const editProfileUrl = `/referentials/clients/${encodeURIComponent(profil.id)}/edit?from=360`;
 
   return (
     <header className="sticky top-0 z-20 -mx-4 border-b border-border bg-background/95 px-4 py-3 backdrop-blur supports-[backdrop-filter]:bg-background/85 sm:-mx-6 sm:px-6">
@@ -69,7 +72,7 @@ export function Client360Header({
             className="mt-0.5 shrink-0"
             aria-label={t("referentials:client360.backToList")}
           >
-            <Link to="/referentials/customers">
+            <Link to="/clients">
               <ArrowLeft className="h-4 w-4 rtl:rotate-180" aria-hidden="true" />
             </Link>
           </Button>
@@ -96,7 +99,7 @@ export function Client360Header({
             </div>
             <div className="flex flex-wrap items-center gap-x-4 gap-y-1 text-xs text-muted-foreground">
               <span className="inline-flex items-center gap-1">
-                <span>{t("referentials:customers.fields.matriculeFiscal")}:</span>
+                <span>{t("referentials:client360.profile.taxId")}:</span>
                 <span dir="ltr" className="font-mono font-medium text-foreground tabular-nums">
                   {profil.matriculeFiscal}
                 </span>
@@ -128,6 +131,8 @@ export function Client360Header({
         </div>
 
         <div className="flex flex-wrap items-center gap-2">
+          <Client360Switcher currentClientId={profil.id} />
+
           <Button
             type="button"
             variant="outline"
@@ -141,6 +146,15 @@ export function Client360Header({
               aria-hidden="true"
             />
           </Button>
+
+          <Can permission="customers:manage">
+            <Button asChild size="sm" variant="ghost" className="text-muted-foreground hover:text-foreground">
+              <Link to={editProfileUrl} state={{ from: "360" }}>
+                <Pencil className="me-1.5 h-3.5 w-3.5" aria-hidden="true" />
+                {t("referentials:customers.actions.editProfile")}
+              </Link>
+            </Button>
+          </Can>
 
           <Can permission="quote:create">
             <Button asChild size="sm" variant="outline">

@@ -111,7 +111,9 @@ function SidebarCollapsedGroup({
   const navigate = useNavigate();
   const Icon = group.icon;
   const groupLabel = t(group.labelKey);
-  const hasActiveChild = group.children.some((child) => isNavItemActive(child.to, pathname));
+  const hasActiveChild = group.children.some((child) =>
+    isNavItemActive(child.to, pathname, child.matchPrefixes)
+  );
 
   return (
     <DropdownMenu>
@@ -137,7 +139,7 @@ function SidebarCollapsedGroup({
         <DropdownMenuSeparator />
         {group.children.map((child) => {
           const ChildIcon = child.icon;
-          const active = isNavItemActive(child.to, pathname);
+          const active = isNavItemActive(child.to, pathname, child.matchPrefixes);
           return (
             <DropdownMenuItem
               key={child.to}
@@ -216,7 +218,7 @@ function SidebarNav({
             <SidebarLeafLink
               key={entry.to}
               item={entry}
-              active={isNavItemActive(entry.to, location.pathname)}
+              active={isNavItemActive(entry.to, location.pathname, entry.matchPrefixes)}
               collapsed={collapsed}
               {...(onNavigate ? { onNavigate } : {})}
             />
@@ -237,7 +239,7 @@ function SidebarNav({
         const GroupIcon = entry.icon;
         const isOpen = Boolean(openGroups[entry.id]);
         const hasActiveChild = entry.children.some((child) =>
-          isNavItemActive(child.to, location.pathname)
+          isNavItemActive(child.to, location.pathname, child.matchPrefixes)
         );
         const panelId = `${idPrefix}-nav-group-${entry.id}`;
 
@@ -277,7 +279,7 @@ function SidebarNav({
                   <SidebarLeafLink
                     key={child.to}
                     item={child}
-                    active={isNavItemActive(child.to, location.pathname)}
+                    active={isNavItemActive(child.to, location.pathname, child.matchPrefixes)}
                     collapsed={false}
                     isChild
                     {...(child.badgeKey && badges?.[child.badgeKey]

@@ -4,9 +4,9 @@ import { useTranslation } from "react-i18next";
 import {
   BookOpen,
   FileSpreadsheet,
+  Info,
   LayoutDashboard,
   ShoppingCart,
-  SlidersHorizontal,
   Wallet
 } from "lucide-react";
 import { Badge, Button, Skeleton, cn } from "@repo/ui";
@@ -217,7 +217,7 @@ export function Customer360Page() {
     {
       id: "profile",
       label: t("referentials:client360.tabs.profile"),
-      icon: SlidersHorizontal,
+      icon: Info,
       visible: canSeeProfile
     }
   ];
@@ -340,11 +340,7 @@ export function Customer360Page() {
         ) : null}
 
         {activeTab === "profile" && canSeeProfile && id ? (
-          <ProfileTab
-            clientId={id}
-            enabled={activeTab === "profile"}
-            onUpdated={() => void dashboardQuery.refetch()}
-          />
+          <ProfileTab clientId={id} enabled={activeTab === "profile"} />
         ) : null}
       </div>
     </div>

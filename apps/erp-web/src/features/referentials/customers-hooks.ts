@@ -1,5 +1,6 @@
 import { useMutation, useQuery, useQueryClient } from "@tanstack/react-query";
 import { apiRequest } from "../../lib/api-client.js";
+import { CLIENT_360_QUERY_KEY } from "./client-360/hooks.js";
 import type {
   CreateCustomerInput,
   Customer,
@@ -78,6 +79,7 @@ export function useCreateCustomerMutation() {
       }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: CUSTOMERS_QUERY_KEY });
+      void queryClient.invalidateQueries({ queryKey: CLIENT_360_QUERY_KEY });
     }
   });
 }
@@ -92,6 +94,7 @@ export function useUpdateCustomerMutation() {
       }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: CUSTOMERS_QUERY_KEY });
+      void queryClient.invalidateQueries({ queryKey: CLIENT_360_QUERY_KEY });
     }
   });
 }
@@ -106,6 +109,7 @@ export function useUpdateCustomerStatusMutation() {
       }),
     onSuccess: () => {
       void queryClient.invalidateQueries({ queryKey: CUSTOMERS_QUERY_KEY });
+      void queryClient.invalidateQueries({ queryKey: CLIENT_360_QUERY_KEY });
     }
   });
 }
