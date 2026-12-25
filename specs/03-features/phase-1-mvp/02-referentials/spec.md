@@ -11,7 +11,7 @@
 
 Fournir l'ensemble du socle de **Paramétrage Métier et Référentiels** multi-tenant nécessaire au cycle commercial tunisien (`Devis → BL → Facture → Avoir`, tarification, échéanciers, recouvrement et pénalités de retard).
 
-Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01-stack-conventions.md), `apps/commercial-service` implémente strictement **13 modules métier** dans `src/modules/<module>/`, chacun découpé en **5 fichiers aux responsabilités inviolables** (`<module>.schema.ts`, `<module>.route.ts`, `<module>.controller.ts`, `<module>.service.ts`, `<module>.repository.ts`) :
+Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01-stack-conventions.md), `apps/commercial-service` implémente strictement **14 modules métier** côté Référentiels & Cockpit Client dans `src/modules/<module>/`, chacun découpé en **5 fichiers aux responsabilités inviolables** (`<module>.schema.ts`, `<module>.route.ts`, `<module>.controller.ts`, `<module>.service.ts`, `<module>.repository.ts`), complétés par les helpers purs `src/lib/customer-receivables.ts` (mutualisable) et `src/lib/client-statement-pdf.ts` :
 
 | # | Module (`apps/commercial-service/src/modules/`) | Tables `commercial_db` |
 | :-: | :--- | :--- |
@@ -28,6 +28,7 @@ Conformément à la règle [01-stack-conventions.md](../../../../.agent/rules/01
 | 11 | `reasons-dunning` | `ref_motif_action` |
 | 12 | `penalty-formulas` | `ref_formule_penalite` |
 | 13 | `characteristic-profiles` | `ref_profil_caracteristique`, `ref_profil_caracteristique_ligne` |
+| 14 | `client-360` | Agrégation lecture seule multi-tables (`ref_client`, `com_devis`, `com_commande`, `com_bon_livraison`, `com_facture`, `com_facture_echeancier`, `com_avoir`, `com_reglement`, `com_lettrage`, `com_regularisation_impaye`, `com_certificat_rs`, `com_bordereau_remise`) |
 
 ---
 
@@ -713,7 +714,8 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
 - **Rattachement Sidebar — Menu parent « Paramétrage »** (FR : *Paramétrage* / AR : *الإعدادات*, conformément à [design-system.md](../../../01-architecture/design-system.md#41-arborescence-de-navigation-de-la-sidebar-appserp-web)) :
   - Tous les écrans référentiels ci-dessous sont regroupés dans le menu parent accordéon dépliable **« Paramétrage »** :
     - **Actifs dès le premier lot :** **Paramètres Généraux** (`/referentials/parameters`) et **Vocabulaires** (`/referentials/vocabularies`).
-    - **Prêts à accueillir les lots suivants :** Secteurs/Zones (`/referentials/sectors`), TVA (`/referentials/vat-rates`), Catalogue Articles (`/referentials/catalog`), **Profils de Caractéristiques (`/referentials/characteristic-profiles`)**, Tarification (`/referentials/pricing`), Catégories Clients (`/referentials/customer-categories`), Clients (`/referentials/customers`), Fiches Tarifs (`/referentials/price-lists`), Modalités de paiement (`/referentials/payment-terms`), Motifs/Relances (`/referentials/reasons-dunning`), Formules de pénalité (`/referentials/penalty-formulas`).
+    - **Prêts à accueillir les lots suivants :** Secteurs/Zones (`/referentials/sectors`), TVA (`/referentials/vat`), Catalogue Articles (`/referentials/catalog`), **Profils de Caractéristiques (`/referentials/characteristic-profiles`)**, Tarification (`/referentials/pricing`), Catégories Clients (`/referentials/customer-categories`), **Clients (`/referentials/clients`, `/referentials/clients/new`, `/referentials/clients/:id/edit` — CRUD Master Data)**, Fiches Tarifs (`/referentials/price-lists`), Modalités de paiement (`/referentials/payment-terms`), Motifs/Relances (`/referentials/reasons-dunning`), Formules de pénalité (`/referentials/penalty-formulas`).
+  - **Rattachement distinct du Cockpit Client 360° sous le menu parent « Ventes » :** l'entrée **Fiche Client 360°** (`/clients` pour l'annuaire orienté pilotage, `/clients/:id` pour le cockpit décisionnel) est rattachée au groupe **Ventes** (`nav.groups.sales`, protégé par `menu:sales`), strictement séparée de l'administration Master Data **Paramétrage → Clients** (`/referentials/clients`). Les anciennes URL `/referentials/customers*` redirigent de façon rétrocompatible (`/referentials/customers` → `/referentials/clients`, `/referentials/customers?selectedId=:id` et `/referentials/customers/:id` → `/clients/:id`, `/referentials/customers/new` → `/referentials/clients/new`, `/referentials/customers/:id/edit` → `/referentials/clients/:id/edit`).
   - **Visibilité RBAC :** Le menu parent « Paramétrage » n'est affiché dans la sidebar que si l'utilisateur dispose d'au moins une permission donnant accès à l'un de ses sous-éléments actifs (`referentials:read` ou une permission `*:manage` correspondante).
   - **Ouverture automatique (Deep-link) :** Une navigation directe vers une URL enfant (ex. `/referentials/vocabularies`, `/referentials/parameters`, ...) déplie automatiquement le menu parent « Paramétrage » et met en surbrillance l'entrée active (`aria-current="page"`).
   - **RTL & Thème :** Chevrons directionnels conformes RTL, indentation logique (`ps-*`/`ms-*`/`border-s`) et tokens sémantiques Clair/Sombre.
@@ -793,8 +795,171 @@ Tous les écrans respectent strictement [06-ui-i18n-theming.md](../../../../.age
 
 ### 7.8 Écrans Complémentaires (CRUD 07 à 12)
 - **Catégories Clients (`/referentials/customer-categories`) :** Table + `Sheet` avec badges de risque sémantiques (`SOLVABLE` Emerald, `MOYENNEMENT_SOLVABLE` Sky, `A_RISQUE` Amber, `PONCTUEL` Secondary).
-- **Clients (`/referentials/customers`) :** DataTable multicritères + fiche détaillée structurée en onglets (*Identité & Fiscalité / Suspension TVA*, *Paramètres Financiers & Encours*, *Contacts*). `encours_consomme_tnd` affiché en lecture seule (`dir="ltr" tabular-nums`) ; badge verrouillé si `BLOQUE_RECOUVREMENT` ou `CONTENTIEUX`.
+- **Clients — CRUD Master Data (`/referentials/clients`, `/referentials/clients/new`, `/referentials/clients/:id/edit`) :**
+  - **Responsabilité exclusive :** gestion pure des données de référence client (*Master Data*) : identité fiscale (MF/CIN, RNE, exonération / suspension TVA, exonération FODEC / Timbre), catégorie tarifaire & rattachement `(Entité / Secteur, Catégorie Client)`, plafond crédit (`encours_autorise_tnd`), conditions de paiement (`modalite_paiement_id`), niveau de risque, contacts (`email_facturation`, `telephone`), adresse et activation/désactivation (`ACTIF` ↔ `INACTIF`).
+  - **Permissions RBAC :** liste consultable avec `anyOf: ["referentials:read", "customers:manage"]` ; routes `/new`, `/:id/edit` et mutations `POST` / `PATCH` protégées exclusivement par `customers:manage`.
+  - **Formulaire structuré en 3 onglets** (*Identité & Fiscalité / Suspension TVA*, *Paramètres Financiers & Encours*, *Contacts*) respectant strictement la règle `<Label required />` (astérisque rouge centralisé, `aria-required="true"`, évaluation dynamique pour la suspension TVA, légende `* Champs obligatoires` / `* حقول إلزامية`). `encours_consomme_tnd` est affiché en lecture seule (`dir="ltr" tabular-nums`) ; badge verrouillé si `BLOQUE_RECOUVREMENT` ou `CONTENTIEUX`.
+  - **Pont bidirectionnel avec la Vue 360° :** en mode édition (`/referentials/clients/:id/edit`), un bouton **« Ouvrir la Vue 360° »** pointe vers `/clients/:id`. Lorsque la page d'édition est ouverte depuis le cockpit 360° avec `?from=360` (ou `location.state.from === "360"`), la sauvegarde ou le retour ramène automatiquement l'utilisateur vers `/clients/:id` (sinon retour vers `/referentials/clients`).
 - **Fiches Tarifs (`/referentials/price-lists`) :** Vue maître-détail (En-tête + grille éditable de paliers `[qte_min, qte_max]`, prix HT, remise %), validation instantanée anti-chevauchement, actions *Activer*, *Archiver* et *Dupliquer (avec révision %)*.
 - **Modalités de Paiement (`/referentials/payment-terms`) :** Table + éditeur de tranches affichant la somme dynamique en temps réel (vert si `= 100,00 %`, rose bloquant sinon).
 - **Motifs & Scénarios de Relance (`/referentials/reasons-dunning`) :** Filtre par `categorie_usage` en tête + tableau CRUD avec affichage conditionnel des champs d'escalade (`mode_declenchement`, `delai_apres_echeance_j`, `ordre_escalade`, `modele_message_code`) pour `ACTION_RECOUVREMENT`.
 - **Formules de Pénalité (`/referentials/penalty-formulas`) :** Table + éditeur d'expression affichant la whitelist cliquable des variables/fonctions + **panneau Simulateur temps réel** appelant `POST /api/referentials/penalty-formulas/simulate` avec affichage du résultat en TND (`dir="ltr" tabular-nums`).
+
+---
+
+## 8. Cockpit Client 360° (V1 + V2) & Séparation Architecturale CRUD vs Pilotage
+
+### 8.1 Règle d'Architecture Produit — Séparation CRUD Client vs Cockpit Client 360°
+
+L'architecture produit sépare strictement l'administration des données de référence client de la consultation/pilotage commercial et financier :
+
+| Axe | Paramétrage → `Clients` (CRUD Master Data) | Ventes → `Fiche Client 360°` (Pilotage opérationnel) |
+| :--- | :--- | :--- |
+| **Routes canoniques** | `/referentials/clients`, `/referentials/clients/new`, `/referentials/clients/:id/edit` | `/clients` (annuaire de recherche orienté pilotage, champ de recherche auto-focus), `/clients/:id` (cockpit décisionnel) |
+| **Menu Sidebar** | Groupe **Paramétrage** (`nav.groups.settings`) → `Clients` | Groupe **Ventes** (`nav.groups.sales`, `menu:sales`) → `Fiche Client 360°` |
+| **Permissions RBAC (code livré)** | Liste : `anyOf: ["referentials:read", "customers:manage"]` ; Création/Édition/Statut : `customers:manage` | Accès `/clients`, `/clients/:id`, `/dashboard`, `/analytics` : `anyOf: ["referentials:read", "customers:manage", "sales:read", "sales.invoices.read", "treasury:read"]` ; Relevé & PDF (`/statement`, `/statement/pdf`) : idem + `payment:create`, `payment:allocate` |
+| **Édition de données** | Formulaire complet Master Data avec `<Label required />` et légende obligatoire | **Aucun formulaire d'édition embarqué** — onglet *Infos & Coordonnées* strictement en **lecture seule** (avec boutons de copie rapide MF/Email/Téléphone) |
+
+- **Pont bidirectionnel & navigation croisée :**
+  - **Cible par défaut de `DocumentReferenceLink` (`CLIENT`) :** sur toute la chaîne documentaire (`Devis`, `BC`, `BL`, `Factures`, `Avoirs`, `Règlements`, `Portefeuille`, `Bordereaux`), `DOCUMENT_LINK_REGISTRY.CLIENT.buildUrl(id)` (dans `apps/erp-web/src/lib/document-links.ts`, protégé par `readPermissionsAnyOf: ["referentials:read", "customers:manage"]`) pointe vers **`/clients/:id`**.
+  - **Depuis le Cockpit 360° → Édition CRUD :** l'en-tête persistant (`Client360Header`) et l'onglet *Infos & Coordonnées* affichent un bouton **« Modifier la fiche »** conditionné par `<Can permission="customers:manage">` pointant vers `/referentials/clients/:id/edit?from=360` (avec `state={{ from: "360" }}`) pour un retour automatique vers `/clients/:id` après sauvegarde.
+  - **Depuis l'Édition CRUD → Cockpit 360° :** le formulaire d'édition (`/referentials/clients/:id/edit`) propose le bouton **« Ouvrir la Vue 360° »** → `/clients/:id`.
+  - **Sélecteur rapide de client (`Client360Switcher`) :** intégré dans l'en-tête sticky de `/clients/:id` pour basculer instantanément vers un autre client sans repasser par l'annuaire.
+  - **Actions rapides pré-remplies :** boutons conditionnés par RBAC dans l'en-tête sticky (`+ Devis` `quote:create`, `+ Commande` `order:create`/`sales.orders.write`, `+ Facture` `invoice:create`/`sales.invoices.write`, `+ Règlement` `payment:create`, `PDF Relevé`) pré-remplissant `?clientId=:id`.
+  - **Dégradation RBAC propre (zéro `403` visuel) :** côté UI, chaque bouton, KPI, alerte et onglet non autorisé est masqué proprement sans déclencher d'appel API interdit ; côté backend (`client-360.service.ts`), `GET /api/clients/:id/dashboard` applique en plus un filtrage *defense-in-depth* à partir du header `x-user-permissions` (`permissionsScope: { sales, treasury }`) en renvoyant `null` sur les KPIs/compteurs hors périmètre et en filtrant `activiteRecente` et `alertes`.
+
+---
+
+### 8.2 Helper Métier Mutualisable (`apps/commercial-service/src/lib/customer-receivables.ts`)
+
+Module pur sans dépendance Prisma ni HTTP, utilisant exclusivement des entiers `BigInt` en **millimes** (`TND`, `Decimal(15,3)`), conçu pour être partagé sans duplication entre **`client-360`** et les tranches ultérieures **`05-dunning-recovery`** (Recouvrement & Relances) et **`06-dashboard-reporting`** (Pilotage & BI).
+
+#### 8.2.1 Invariant Unique de Créance Ouverte Client (Anti-Double Comptage)
+$$\text{Créance ouverte} = \sum \text{com\_facture.reliquat\_tnd} + \sum \text{com\_reglement.reliquat\_impaye\_tnd}$$
+
+- **En mode `SUIVI_PIECE` (défaut recommandé) :** lors d'un rejet bancaire, la facture d'origine reste soldée (`com_facture.reliquat_tnd = 0.000`) et la pièce rejetée porte sa propre créance dans `com_reglement.reliquat_impaye_tnd`. L'invariant évite tout double comptage.
+- **En mode `REOUVERTURE_FACTURE` :** lors d'un rejet bancaire, le lettrage est contre-passé, `com_facture.reliquat_tnd` est réouvert à hauteur du montant impayé et `com_reglement.reliquat_impaye_tnd = 0.000`. La formule reste identique et exacte.
+
+#### 8.2.2 Distinction Stricte : Créance Ouverte vs Portefeuille en Cours
+- **Créance ouverte exigible (`creanceOuverteTnd`) :** exclusivement les factures ouvertes (`reliquat_tnd > 0`) et impayés ouverts (`reliquat_impaye_tnd > 0`).
+- **Portefeuille en cours (`portefeuilleEnCoursTnd`, `nbPiecesPortefeuille`) :** somme des pièces (`CHEQUE`, `EFFET_TRAITE`) aux statuts `EN_PORTEFEUILLE` ou `REMIS_EN_BANQUE`. Ces montants ne sont **jamais** additionnés à `creanceOuverteTnd`.
+- **Lien avec `ENCOURS_LIBERATION_CHEQUE_TRAITE` :** le dashboard expose `encoursLiberationMode` (`A_LA_RECEPTION` | `A_L_ENCAISSEMENT`) issu de `ref_parametre_general` afin d'expliciter dans le KPI Plafond/Encours si les chèques/traites en portefeuille libèrent l'encours consommé dès réception ou uniquement après encaissement bancaire effectif.
+
+#### 8.2.3 Balance Âgée en 5 Tranches Réconciliée (`computeCustomerReceivablesAndAging`)
+Répartition déterministe par date d'échéance (`joursRetard = referenceDateUtc - dueDateUtc`) :
+1. **`Non échu` (`nonEchu`) :** `joursRetard <= 0`
+2. **`0–30j` (`j0_30`) :** `1 <= joursRetard <= 30`
+3. **`31–60j` (`j31_60`) :** `31 <= joursRetard <= 60`
+4. **`61–90j` (`j61_90`) :** `61 <= joursRetard <= 90`
+5. **`> 90j` (`plus90`) :** `joursRetard > 90`
+
+- **Règles d'allocation :**
+  - Pour une facture ayant des lignes d'échéancier actives non soldées (`com_facture_echeancier` avec `statut !== 'ANNULEE'`), `reliquat_tnd` est alloué sur les tranches ouvertes par ordre chronologique de `date_echeance` (la dernière tranche absorbant l'éventuel reliquat) afin de garantir une réconciliation au millime près ; en l'absence d'échéancier, la date de référence est `date_echeance || date_facture`.
+  - Pour un impayé ouvert (`SUIVI_PIECE`), la date de référence est `date_rejet ?? date_echeance_piece ?? date_reglement`.
+- **Invariant absolu :**
+  `nonEchu + j0_30 + j31_60 + j61_90 + plus90 === creanceOuverteTnd` et `echuEnRetardTnd === j0_30 + j31_60 + j61_90 + plus90`.
+
+---
+
+### 8.3 Cockpit V1 — Dashboard Léger (`GET /api/clients/:id/dashboard`)
+
+- **Paramètres de période :** `dateFrom` / `dateTo` (alias `date_from` / `date_to`, format `YYYY-MM-DD`, défaut exercice en cours `YYYY-01-01` à `YYYY-12-31`, rejet `400` si `dateFrom > dateTo`). Calcul automatique de la période précédente `N-1` (`previousDateFrom` / `previousDateTo`, gestion exacte du 29 février → 28 février).
+- **Profil synthétique & `statutRisque` (`computeCustomerRiskStatus`) :**
+  - `tauxUtilisationPlafond` = `(encoursConsommeMillimes * 1000n) / plafondCreditMillimes` arrondi à 1 décimale (`0` si plafond `<= 0`).
+  - `alertePlafondNiveau` : `CRITICAL` si `encoursConsomme > plafondCredit` (`plafond > 0`), `WARNING` si `ratioPct >= 85`, sinon `NONE`.
+  - Priorité de `statutRisque` :
+    1. `IMPAYES_ACTIFS` si `impayesOuverts > 0` ou `customer.statut IN ('CONTENTIEUX', 'BLOQUE_RECOUVREMENT')`
+    2. `PLAFOND_ATTEINT` si `alertePlafondNiveau === 'CRITICAL'`
+    3. `SURVEILLANCE` si `alertePlafondNiveau === 'WARNING'` ou `echuEnRetard > 0`
+    4. `SAIN` sinon.
+- **6 KPIs synthétiques :**
+  1. **CA Net période** (`caNetPeriodeTnd` = Factures validées HT − Avoirs validés HT sur la période, `caNetPeriodePrecedenteTnd`, `caVariationPct` ; `null` si hors scope `sales`).
+  2. **Créance ouverte exigible** (`creanceOuverteTnd`).
+  3. **Échu / En retard** (`echuEnRetardTnd` + sous-indicateur `dontImpayesTnd`).
+  4. **Portefeuille en cours** (`portefeuilleEnCoursTnd`, `nbPiecesPortefeuille` ; `null` si hors scope `treasury`).
+  5. **Plafond & Encours disponible** (`plafondCreditTnd`, `encoursConsommeTnd`, `encoursDisponibleTnd = max(0, plafond - consommé)`, `tauxUtilisationPlafond`, `encoursLiberationMode`).
+  6. **Certificats RS en attente** (`rsEnAttenteTnd`, `nbCertificatsRsEnAttente` ; `null` si hors scope `treasury`).
+- **5 Alertes actionnables (`alertes`) :**
+  - `impayesOuverts` (`nb`, `montantTnd`) → clic ouvre *Trésorerie & Portefeuille → Portefeuille* filtré `IMPAYE`.
+  - `blNonFactures` (`nb`, `montantEstimeTnd`) → clic ouvre *Cycle Ventes → Bons de Livraison* filtré `non facturés`.
+  - `devisExpirantBientot` (`nb`, `montantTnd`, échéance dans les 7 prochains jours) → clic ouvre *Cycle Ventes → Devis*.
+  - `certificatsRsEnAttente` (`nb`, `montantTnd`) → clic ouvre *Trésorerie & Portefeuille → Certificats RS* filtré `EN_ATTENTE`.
+  - `alertePlafond` (`active`, `ratioPct`, `niveau: NONE | WARNING | CRITICAL`).
+- **Activité récente (`activiteRecente`) & Compteurs d'onglets (`compteurs`) :**
+  - Les **10 derniers événements** triés chronologiquement décroissant (`sortDate DESC, sortCreatedAt DESC`), formatés en `DocumentLinkItem` et filtrés selon `permissionsScope` (`sales` / `treasury`).
+  - `compteurs` retourne le nombre exact d'éléments par onglet (`devis`, `commandes`, `bonsLivraison`, `factures`, `avoirs`, `reglements`, `portefeuille`, `certificatsRs`, ou `null` hors périmètre RBAC).
+
+---
+
+### 8.4 Organisation des Onglets en Lazy Loading Paginé (`/clients/:id`)
+
+Chaque onglet ne déclenche ses requêtes paginées qu'à son activation (`enabled={activeTab === "..."}`) et respecte les filtres RBAC :
+
+1. **Synthèse (`overview`) :** Balance Âgée en 5 tranches (cliquable vers les factures ouvertes / en retard) + fil d'activité récente (`DocumentReferenceLink`).
+2. **Analyse & Performance (`analytics`, scope `sales`) :** graphiques et indicateurs issus de `GET /api/clients/:id/analytics`.
+3. **Relevé de compte (`statement`, scope relevé) :** extrait chronologique paginé issu de `GET /api/clients/:id/statement` + filtres `dateFrom`/`dateTo` + bouton d'export PDF (`lang=fr|ar`).
+4. **Cycle Ventes (`sales`, scope `sales`) :** sous-onglets *Devis*, *Commandes (BC)*, *Bons de Livraison (BL)* + filtre rapide *BL non facturés*.
+5. **Facturation (`billing`, scope `billing`/`sales`) :** sous-onglets *Factures* (avec filtres rapides *Ouvertes* et *En retard*) et *Avoirs*.
+6. **Trésorerie & Portefeuille (`treasury`, scope `treasury`) :** sous-onglets *Règlements*, *Portefeuille Chèques/Traites* (filtrable par statut) et *Certificats RS* (filtrable `ALL` / `EN_ATTENTE` / `RECU` / `ANNULE`).
+   - **Règle métier actée (pas d'onglet principal « Bordereaux ») :** un bordereau de remise bancaire est un objet **multi-clients**. Il n'existe donc **aucun onglet principal « Bordereaux »** sur la Fiche Client 360° ; l'accès à un bordereau depuis la fiche client s'effectue exclusivement via un lien contextuel `DocumentReferenceLink` (`docType: "REMITTANCE"`) porté par les pièces du sous-onglet *Portefeuille*.
+7. **Infos & Coordonnées (`profile`, `referentials:read` ou `customers:manage`) :** synthèse **strictement en lecture seule** (identité fiscale, attestation suspension TVA, paramètres financiers, coordonnées avec copie rapide et lien « Modifier la fiche » conditionné par `customers:manage`).
+
+---
+
+### 8.5 Relevé de Compte (`GET /api/clients/:id/statement`)
+
+Construit par le helper pur `buildCustomerStatement` (`customer-receivables.ts`), trié chronologiquement croissant (`date ASC`, `sortOrder ASC`, `createdAt ASC`, `id ASC`) et paginé (`page >= 1`, `limit ∈ [1..500]`, défaut `50`) :
+
+- **Règles de comptabilisation Débit / Crédit (6 types de mouvements `StatementMovementType`) :**
+  - `FACTURE` → **Débit** = `net_a_payer_tnd` (factures validées uniquement).
+  - `AVOIR` → **Crédit** = montant imputé de l'avoir validé.
+  - `REGLEMENT` → **Crédit** = montant lettré sur factures (hors brouillons et annulés ; les avances non lettrées `solde_non_lettre_tnd > 0` hors statut `IMPAYE` sont isolées dans `avancesNonLettreesTnd`).
+  - `REGULARISATION_IMPAYE` → **Crédit** = montant des régularisations actives sortantes (sans double comptage avec le règlement initial).
+  - `REJET_IMPAYE` → **Débit** dépendant de `politique_impaye_appliquee` et du statut RS (`withholdingCertStatus`) :
+    - En **`SUIVI_PIECE`** : Débit = `montant_encaisse_tnd` (la facture reste soldée, la pièce porte `reliquat_impaye_tnd`). Si la pièce est ensuite représentée et encaissée (`statut === 'ENCAISSE'`), une ligne **`ENCAISSEMENT_REPRESENTATION`** est inscrite au **Crédit** pour `montant_encaisse_tnd - regularisations_entrantes`.
+    - En **`REOUVERTURE_FACTURE`** : si le certificat RS a le statut `RECU`, la part RS reste acquise au Crédit et seul `montant_encaisse_tnd` est contre-passé au Débit ; si la RS est absente ou `EN_ATTENTE` (annulée automatiquement → `ANNULE`), la totalité du lettrage annulé (`cancelledInvoiceAllocatedMillimes`) est contre-passée au Débit.
+- **Report à nouveau (`dateFrom`) & Invariant de réconciliation :**
+  - Lorsque `dateFrom` est fourni, tous les mouvements strictement antérieurs (`date < dateFrom`) sont cumulés algébriquement dans `soldeInitialTnd`, qui sert de point de départ au `soldeProgressifTnd` de chaque ligne.
+  - Sans coupure `dateTo`, l'invariant algébrique garantit strictement :
+    **`soldeFinalTnd === creanceOuverteActuelleTnd`** (`isReconciled === true`).
+
+---
+
+### 8.6 Cockpit V2 — Export PDF du Relevé de Compte (`GET /api/clients/:id/statement/pdf`)
+
+Implémenté dans `apps/commercial-service/src/lib/client-statement-pdf.ts` (`PDFDocument` / `pdfkit`) :
+- **Source unique de vérité :** consomme directement la sortie de `buildCustomerStatement` (aucun recalcul divergent par rapport à `GET /api/clients/:id/statement`).
+- **Support bilingue (`lang=fr|ar`, défaut `fr`) :** libellés d'en-tête, types de mouvements, report à nouveau, totaux et mention *S.E.O.* adaptés à la langue demandée (avec mentions FR/AR lorsque `lang=ar`), et en-tête HTTP `Content-Disposition: inline; filename="releve-compte-{code}-{YYYY-MM-DD}.pdf"`.
+- **Montant final en toutes lettres :** formaté via `amountToWordsTnd(absSoldeMillimes, lang)` (`@repo/domain` / `@repo/fiscal-tn`), avec mention explicite en cas de solde créditeur en faveur du client (`soldeFinal < 0`).
+- **Encadré informatif « Pointage & Trésorerie » :** affiché dès que le portefeuille en cours, les certificats RS en attente ou les avances non lettrées sont `> 0`, en précisant explicitement que ces montants ne sont **pas additionnés au solde exigible**.
+- **Pied de page légal :** mention *Sauf erreur ou omission (S.E.O.)* (AR : *ما عدا السهو أو الخطأ*) et pagination `Page X / Y` sur chaque page générée.
+
+---
+
+### 8.7 Cockpit V2 — Analytics & Comportement de Paiement (`GET /api/clients/:id/analytics`)
+
+Paramètres : `period` (`12m` par défaut | `current_year` | `all`), `topLimit` (`1..20`, défaut `10`).
+
+1. **Évolution mensuelle du CA Net (`evolutionCaMensuel`) :**
+   - Fenêtre de **12 mois** (`12m` / `all` : 12 mois glissants se terminant au mois courant ; `current_year` : janvier à décembre de l'année en cours).
+   - Pour chaque mois `YYYY-MM` : `caNetNTnd = SUM(factures validées HT) - SUM(avoirs validés HT)` comparé au même mois `N-1` (`caNetN1Tnd`), avec `nbFacturesN`, `nbAvoirsN`, totaux `totalCaNetNTnd`, `totalCaNetN1Tnd` et `variationPourcent` (`null` si `totalCaNetN1 <= 0`).
+2. **Top Articles (`topArticles`) :**
+   - Agrégation sur la période demandée (`12m`, `current_year` ou `all`) des lignes de factures validées **nettes des lignes d'avoirs validés** (`quantiteNette`, `caNetHtTnd`, `caNetTtcTnd`).
+   - Seuls les articles ayant `caNetHt > 0` ou `quantiteNette > 0` sont retenus, triés par `caNetHt DESC` (puis `code ASC`), limités à `topLimit`, enrichis de `partCaPourcent` (arrondi à 1 décimale sur le total CA Net HT positif) et `derniereDateAchat`.
+3. **Comportement de paiement & DSO réel (`comportementPaiement`) :**
+   - Analyse des factures soldées (`reliquat = 0`) sur la période, disposant d'au moins un lettrage actif **sans pièce impayée non régularisée** (`paymentStatut === 'IMPAYE'` exclut la facture tant qu'elle n'est pas encaissée/régularisée).
+   - **Date d'encaissement effectif d'une facture :** maximum des dates effectives de ses lettrages actifs (`max(regularizationDates)` si `REGULARISE`, sinon `dateEncaissement ?? dateReglement`).
+   - **Formule exacte du DSO réel pondéré (`dsoReelJours`) :**
+     $$\text{dsoReelJours} = \text{round}_{0.1}\!\left(\frac{\sum_{i} \max(0,\, \text{dateEffective}_i - \text{dateFacture}_i) \times \text{montantPayeMillimes}_i}{\sum_{i} \text{montantPayeMillimes}_i}\right)$$
+   - **Comparaison au délai contractuel :** `delaiContractuelJours` issu de la modalité de paiement du client (`ref_modalite_paiement.nb_jours`, ou `null` si aucune modalité), `ecartDsoJours = round_0.1(dsoReelJours - delaiContractuelJours)`.
+   - **Ponctualité & retard moyen :**
+     - Facture à temps si `dateEffective - dateEcheance <= 0` → `tauxPaiementATempsPourcent = round_0.1((onTimeCount / nbFacturesAnalysees) * 100)`.
+     - `retardMoyenJours` = moyenne des jours de retard (`> 0`) sur les seules factures payées en retard (`0` si toutes payées à temps).
+   - **Seuil `nbFacturesAnalysees === 0` :** `dsoReelJours`, `ecartDsoJours`, `tauxPaiementATempsPourcent` et `retardMoyenJours` valent tous **`null`** (aucune division par zéro ni faux `0`).
+   - **Incidents impayés 12 mois glissants :** `nbIncidentsImpayes12m = SUM(nb_rejets)` et `montantIncidentsImpayes12mTnd = SUM(montant_encaisse_tnd)` sur les 12 derniers mois.
+
+---
+
+### 8.8 Hors Périmètre V1/V2 Acté Explicitement
+
+- Le **journal des relances**, les **promesses de paiement** et les **notes de recouvrement** sont explicitement hors périmètre du Cockpit Client 360° V1/V2 et restent rattachés à la tranche fonctionnelle dédiée **`05-dunning-recovery`** (qui réutilisera directement le helper mutualisé `customer-receivables.ts`).

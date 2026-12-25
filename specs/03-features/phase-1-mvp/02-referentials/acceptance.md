@@ -376,8 +376,105 @@ Feature: Paramétrage Métier & Référentiels Multi-Tenant (commercial-service 
     When "admin-a@alpha.tn" navigue directement vers "/referentials/vocabularies" dans "apps/erp-web"
     Then le menu parent "Paramétrage" s'ouvre automatiquement dans la sidebar et l'élément "Vocabulaires" est actif ("aria-current='page'")
     And pour un utilisateur sans aucune permission de référentiel ("referentials:read" ni aucune permission "*:manage" du module "REFERENTIALS"), le menu parent "Paramétrage" (AR : "الإعدادات") est totalement absent du DOM
-    When "admin-a@alpha.tn" bascule "apps/erp-web" en langue "Arabe (ar)" sur l'écran "/referentials/customers"
+    When "admin-a@alpha.tn" bascule "apps/erp-web" en langue "Arabe (ar)" sur l'écran "/referentials/clients"
     Then la balise "<html>" porte 'lang="ar"' et 'dir="rtl"'
     And le menu parent "Paramétrage" affiche le libellé "الإعدادات" avec un chevron et une indentation logique conformes au RTL
     And les codes clients, Matricules Fiscaux, RNE, montants en TND, emails et téléphones restent encapsulés en 'dir="ltr"' avec "tabular-nums"
+
+  # --------------------------------------------------------------------------
+  # 13. Séparation CRUD Client vs Cockpit Client 360°, Pont Bidirectionnel & Dégradation RBAC
+  # --------------------------------------------------------------------------
+  Scenario: Séparation stricte Paramétrage -> Clients (CRUD) vs Ventes -> Fiche Client 360°, pont bidirectionnel et dégradation RBAC
+    Given un client actif "CL-360-1" (id "{id_cli_360}") existe dans "Tenant A"
+    And "sales-readonly@alpha.tn" possède uniquement les permissions "menu:sales", "referentials:read" et "sales:read" (sans "customers:manage" ni "treasury:read")
+    And "manager-a@alpha.tn" possède "menu:sales", "referentials:read", "customers:manage", "sales:read" et "treasury:read"
+    When "sales-readonly@alpha.tn" ouvre la sidebar de "apps/erp-web"
+    Then l'entrée "Fiche Client 360°" ("/clients") apparaît sous le menu "Ventes"
+    And l'entrée "Clients" ("/referentials/clients") apparaît sous le menu "Paramétrage"
+    When "sales-readonly@alpha.tn" clique sur un lien "DocumentReferenceLink" de type "CLIENT" depuis une facture ou un devis
+    Then la navigation ouvre directement "/clients/{id_cli_360}"
+    And l'onglet "Infos & Coordonnées" affiche la fiche client strictement en lecture seule sans aucun formulaire d'édition embarqué
+    And aucun bouton "Modifier la fiche" n'est rendu dans l'en-tête 360° ni dans l'onglet "Infos & Coordonnées"
+    And les KPIs et onglets Trésorerie ("Portefeuille en cours", "Certificats RS en attente", onglet "Trésorerie & Portefeuille") sont masqués proprement sans erreur HTTP 403
+    And GET "/api/clients/{id_cli_360}/dashboard" retourne HTTP 200 avec "permissionsScope.sales = true", "permissionsScope.treasury = false" et "kpis.portefeuilleEnCoursTnd = null"
+    When "manager-a@alpha.tn" ouvre "/clients/{id_cli_360}"
+    Then l'en-tête 360° affiche le sélecteur rapide de client et le bouton "Modifier la fiche" pointant vers "/referentials/clients/{id_cli_360}/edit?from=360"
+    When "manager-a@alpha.tn" clique sur "Modifier la fiche", modifie le téléphone sur "/referentials/clients/{id_cli_360}/edit?from=360" et enregistre
+    Then l'application redirige automatiquement vers "/clients/{id_cli_360}"
+    And l'écran "/referentials/clients/{id_cli_360}/edit" propose également un bouton "Ouvrir la Vue 360°" pointant vers "/clients/{id_cli_360}"
+    And l'onglet principal "Bordereaux" est absent du Cockpit Client 360° (accès contextuel uniquement via "DocumentReferenceLink" de type "REMITTANCE" sur les pièces du portefeuille)
+
+  # --------------------------------------------------------------------------
+  # 14. Invariant Créance Ouverte & Séparation Portefeuille (SUIVI_PIECE vs REOUVERTURE_FACTURE)
+  # --------------------------------------------------------------------------
+  Scenario: Invariant unique de créance ouverte (anti-double comptage) et distinction stricte du Portefeuille en cours
+    Given un client "CL-INV-1" dans "Tenant A" dispose :
+      | élément                                                       | statut          | montant_tnd | impact_attendu                   |
+      | Facture FAC-1 (non réglée)                                    | VALIDEE         | 1000.000    | com_facture.reliquat_tnd 1000.000 |
+      | Chèque CHQ-1 (en portefeuille, lettré sur FAC-2 de 500.000)   | EN_PORTEFEUILLE | 500.000     | portefeuilleEnCoursTnd 500.000   |
+      | Chèque CHQ-2 rejeté en mode SUIVI_PIECE (FAC-3 soldée 300.000)| IMPAYE          | 300.000     | reliquat_impaye_tnd 300.000      |
+    When "admin-a@alpha.tn" appelle GET "/api/clients/{id_cl_inv_1}/dashboard"
+    Then la réponse a le statut HTTP 200
+    And "kpis.creanceOuverteTnd" vaut exactement "1300.000" (1000.000 facture ouverte + 300.000 impayé SUIVI_PIECE, sans double comptage de FAC-3)
+    And "kpis.dontImpayesTnd" vaut "300.000"
+    And "kpis.portefeuilleEnCoursTnd" vaut "500.000" avec "kpis.nbPiecesPortefeuille = 1" et n'est pas additionné à "creanceOuverteTnd"
+    And "profil.statutRisque" vaut "IMPAYES_ACTIFS"
+    Given un second client "CL-INV-2" dont un chèque de "400.000" TND sur FAC-4 a été rejeté en mode "REOUVERTURE_FACTURE" (FAC-4 réouverte à 400.000, reliquat_impaye_tnd = 0.000)
+    When "admin-a@alpha.tn" appelle GET "/api/clients/{id_cl_inv_2}/dashboard"
+    Then "kpis.creanceOuverteTnd" vaut exactement "400.000" (sans double comptage entre FAC-4 et le règlement rejeté)
+
+  # --------------------------------------------------------------------------
+  # 15. Réconciliation Exacte Balance Âgée === Créance Ouverte === Solde Final Relevé
+  # --------------------------------------------------------------------------
+  Scenario: Réconciliation algébrique exacte entre Balance Âgée 5 tranches, Dashboard et Relevé de compte
+    Given un client "CL-REC-1" dans "Tenant A" possède des factures ouvertes réparties sur plusieurs échéances (non échue, 15j, 45j, 75j, 120j), un avoir partiel validé, un règlement partiel et un impayé SUIVI_PIECE partiellement régularisé
+    When "admin-a@alpha.tn" appelle GET "/api/clients/{id_cl_rec_1}/dashboard" et GET "/api/clients/{id_cl_rec_1}/statement"
+    Then la somme exacte en millimes de "balanceAgee.nonEchuTnd + j0_30Tnd + j31_60Tnd + j61_90Tnd + plus90Tnd" égale strictement "balanceAgee.totalTnd" et "kpis.creanceOuverteTnd"
+    And "kpis.echuEnRetardTnd" égale strictement "j0_30Tnd + j31_60Tnd + j61_90Tnd + plus90Tnd"
+    And "statement.soldeFinalTnd" égale strictement "statement.creanceOuverteActuelleTnd" et "kpis.creanceOuverteTnd"
+    And "statement.isReconciled" vaut true
+    When "admin-a@alpha.tn" appelle GET "/api/clients/{id_cl_rec_1}/statement?dateFrom=2026-06-01"
+    Then "statement.soldeInitialTnd" cumule exactement les mouvements antérieurs au "2026-06-01" et "statement.soldeFinalTnd" reste égal à "kpis.creanceOuverteTnd"
+
+  # --------------------------------------------------------------------------
+  # 16. Export PDF du Relevé de Compte (FR / AR) — Source Unique de Vérité
+  # --------------------------------------------------------------------------
+  Scenario: Export PDF du relevé de compte conforme à l'écran en FR et en AR avec montant en lettres et pointage trésorerie
+    Given le client "CL-INV-1" dispose de mouvements, d'une pièce en portefeuille (500.000 TND) et d'un certificat RS en attente
+    When "admin-a@alpha.tn" appelle GET "/api/clients/{id_cl_inv_1}/statement/pdf?lang=fr"
+    Then la réponse a le statut HTTP 200 avec Content-Type "application/pdf" et Content-Disposition contenant "releve-compte-CL-INV-1-"
+    And le PDF débute par "%PDF-" et inclut les mouvements identiques à GET "/statement", le montant final en toutes lettres via "@repo/fiscal-tn", l'encadré informatif "POINTAGE & TRESORERIE", la mention "S.E.O." et la pagination "Page X / Y"
+    When "admin-a@alpha.tn" appelle GET "/api/clients/{id_cl_inv_1}/statement/pdf?lang=ar"
+    Then la réponse a le statut HTTP 200 avec Content-Type "application/pdf" et génère le relevé bilingue arabe avec montant en toutes lettres en arabe
+
+  # --------------------------------------------------------------------------
+  # 17. Analytics Client 360° — CA Net N vs N-1, Top Articles nets d'avoirs & DSO Réel
+  # --------------------------------------------------------------------------
+  Scenario: Calcul analytique du CA Net 12 mois, Top Articles nets d'avoirs, DSO réel pondéré et cas 0 facture réglée
+    Given un client "CL-ANA-1" dans "Tenant A" dispose d'une modalité de paiement à 30 jours, de factures validées et d'un avoir partiel validé sur l'article "SRV-001", ainsi que de 2 factures soldées payées respectivement à 20 jours (1000.000 TND) et 50 jours (3000.000 TND)
+    When "admin-a@alpha.tn" appelle GET "/api/clients/{id_cl_ana_1}/analytics?period=12m&topLimit=10"
+    Then la réponse a le statut HTTP 200
+    And "evolutionCaMensuel" contient 12 points mensuels avec "caNetNTnd" (factures HT - avoirs HT) et "caNetN1Tnd"
+    And "topArticles" reflète la quantité nette et le CA net HT/TTC de "SRV-001" après déduction de l'avoir, avec "partCaPourcent" et "derniereDateAchat"
+    And "comportementPaiement.nbFacturesAnalysees" vaut 2
+    And "comportementPaiement.dsoReelJours" vaut "42.5" ((20 * 1000 + 50 * 3000) / 4000)
+    And "comportementPaiement.delaiContractuelJours" vaut 30 et "ecartDsoJours" vaut "12.5"
+    And "comportementPaiement.tauxPaiementATempsPourcent" vaut "50" et "retardMoyenJours" vaut "20"
+    Given un client "CL-NEW-0" sans aucune facture soldée dans "Tenant A"
+    When "admin-a@alpha.tn" appelle GET "/api/clients/{id_cl_new_0}/analytics?period=12m"
+    Then "comportementPaiement.nbFacturesAnalysees" vaut 0
+    And "dsoReelJours", "ecartDsoJours", "tauxPaiementATempsPourcent" et "retardMoyenJours" valent tous null
+
+  # --------------------------------------------------------------------------
+  # 18. Isolation Multi-Tenant Stricte sur les 4 Endpoints Client 360°
+  # --------------------------------------------------------------------------
+  Scenario: Isolation stricte tenant_id sur /dashboard, /statement, /statement/pdf et /analytics
+    Given un client "cli-b-360" appartient exclusivement à "Tenant B"
+    When "admin-a@alpha.tn" appelle successivement :
+      | method | path                                          |
+      | GET    | /api/clients/cli-b-360/dashboard              |
+      | GET    | /api/clients/cli-b-360/statement              |
+      | GET    | /api/clients/cli-b-360/statement/pdf?lang=fr  |
+      | GET    | /api/clients/cli-b-360/analytics?period=12m   |
+    Then chaque requête retourne HTTP 404 Not Found sans aucune fuite d'existence ni de données financières de "Tenant B"
 ```

@@ -4755,14 +4755,33 @@ paths:
     get:
       tags: [Referentials - Customers]
       summary: Tableau de bord décisionnel Fiche Client 360° (KPIs, alertes, balance âgée 5 tranches, activité récente)
-      x-required-permission: referentials:read
+      description: >
+        Retourne les indicateurs agrégés du Cockpit Client 360°.
+        Applique en complément du contrôle passerelle un filtrage defense-in-depth basé sur `x-user-permissions`
+        (`permissionsScope.sales` et `permissionsScope.treasury`) : les KPIs et compteurs hors périmètre RBAC sont renvoyés à `null`.
+      x-required-permission:
+        - referentials:read
+        - customers:manage
+        - sales:read
+        - sales.invoices.read
+        - treasury:read
       parameters:
         - $ref: '#/components/parameters/ResourceId'
         - name: dateFrom
           in: query
+          description: Date de début de période CA Net (défaut 1er janvier de l'exercice courant)
           schema: { type: string, format: date }
         - name: dateTo
           in: query
+          description: Date de fin de période CA Net (défaut 31 décembre de l'exercice courant)
+          schema: { type: string, format: date }
+        - name: date_from
+          in: query
+          description: Alias snake_case optionnel de `dateFrom`
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          description: Alias snake_case optionnel de `dateTo`
           schema: { type: string, format: date }
       responses:
         '200':
@@ -4770,22 +4789,41 @@ paths:
           content:
             application/json:
               schema:
-                type: object
+                $ref: '#/components/schemas/Client360DashboardResponse'
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
 
   /api/clients/{id}/statement:
     get:
       tags: [Referentials - Customers]
       summary: Relevé de compte / Extrait client chronologique réconcilié avec la créance ouverte
-      x-required-permission: referentials:read
+      x-required-permission:
+        - referentials:read
+        - customers:manage
+        - sales:read
+        - sales.invoices.read
+        - treasury:read
+        - payment:create
+        - payment:allocate
       parameters:
         - $ref: '#/components/parameters/ResourceId'
         - name: dateFrom
           in: query
+          description: Date de début (les mouvements antérieurs sont cumulés dans `soldeInitialTnd`)
           schema: { type: string, format: date }
         - name: dateTo
           in: query
+          description: Date de fin incluse
+          schema: { type: string, format: date }
+        - name: date_from
+          in: query
+          description: Alias snake_case optionnel de `dateFrom`
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          description: Alias snake_case optionnel de `dateTo`
           schema: { type: string, format: date }
         - name: page
           in: query
@@ -4799,15 +4837,24 @@ paths:
           content:
             application/json:
               schema:
-                type: object
+                $ref: '#/components/schemas/Client360StatementResponse'
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
 
   /api/clients/{id}/statement/pdf:
     get:
       tags: [Referentials - Customers]
       summary: Export PDF du relevé / extrait de compte client (FR/AR, montant en lettres TND, pointage portefeuille & RS)
-      x-required-permission: referentials:read
+      x-required-permission:
+        - referentials:read
+        - customers:manage
+        - sales:read
+        - sales.invoices.read
+        - treasury:read
+        - payment:create
+        - payment:allocate
       parameters:
         - $ref: '#/components/parameters/ResourceId'
         - name: dateFrom
@@ -4816,25 +4863,44 @@ paths:
         - name: dateTo
           in: query
           schema: { type: string, format: date }
+        - name: date_from
+          in: query
+          description: Alias snake_case optionnel de `dateFrom`
+          schema: { type: string, format: date }
+        - name: date_to
+          in: query
+          description: Alias snake_case optionnel de `dateTo`
+          schema: { type: string, format: date }
         - name: lang
           in: query
           schema: { type: string, enum: [fr, ar], default: fr }
       responses:
         '200':
           description: Document PDF du relevé de compte client
+          headers:
+            Content-Disposition:
+              description: Nom du fichier PDF généré (`inline; filename="releve-compte-{code}-{YYYY-MM-DD}.pdf"`)
+              schema: { type: string }
           content:
             application/pdf:
               schema:
                 type: string
                 format: binary
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
 
   /api/clients/{id}/analytics:
     get:
       tags: [Referentials - Customers]
       summary: Analytics Client 360° (Évolution CA Net 12m N vs N-1, Top Articles, DSO réel & comportement de paiement)
-      x-required-permission: referentials:read
+      x-required-permission:
+        - referentials:read
+        - customers:manage
+        - sales:read
+        - sales.invoices.read
+        - treasury:read
       parameters:
         - $ref: '#/components/parameters/ResourceId'
         - name: period
@@ -4849,8 +4915,10 @@ paths:
           content:
             application/json:
               schema:
-                type: object
+                $ref: '#/components/schemas/Client360AnalyticsResponse'
         '400': { $ref: '#/components/responses/BadRequest' }
+        '401': { $ref: '#/components/responses/Unauthorized' }
+        '403': { $ref: '#/components/responses/Forbidden' }
         '404': { $ref: '#/components/responses/NotFound' }
 
 components:
@@ -9037,3 +9105,300 @@ components:
         montantImputeTnd: { $ref: '#/components/schemas/TndAmountString' }
         montantRsTnd: { $ref: '#/components/schemas/TndAmountString' }
         motifAnnulation: { type: string, nullable: true }
+
+    CustomerRiskBadgeStatus:
+      type: string
+      enum: [SAIN, SURVEILLANCE, PLAFOND_ATTEINT, IMPAYES_ACTIFS]
+
+    StatementMovementType:
+      type: string
+      enum:
+        - FACTURE
+        - AVOIR
+        - REGLEMENT
+        - REGULARISATION_IMPAYE
+        - REJET_IMPAYE
+        - ENCAISSEMENT_REPRESENTATION
+
+    Client360AgingBucket:
+      type: object
+      required: [montantTnd, count]
+      properties:
+        montantTnd: { $ref: '#/components/schemas/TndAmountString' }
+        count: { type: integer, minimum: 0 }
+
+    Client360DashboardResponse:
+      type: object
+      required: [profil, periode, kpis, compteurs, alertes, balanceAgee, activiteRecente, permissionsScope]
+      properties:
+        profil:
+          type: object
+          required: [id, code, raisonSociale, matriculeFiscal, emailFacturation, telephone, statut, actif, niveauRisque, statutRisque, categorieClient, entite]
+          properties:
+            id: { type: string, format: uuid }
+            code: { type: string }
+            raisonSociale: { type: string }
+            matriculeFiscal: { type: string }
+            emailFacturation: { type: string, format: email }
+            telephone: { type: string }
+            statut: { type: string }
+            actif: { type: boolean }
+            niveauRisque: { type: string }
+            statutRisque: { $ref: '#/components/schemas/CustomerRiskBadgeStatus' }
+            categorieClient:
+              type: object
+              required: [id, code, libelleFr, libelleAr]
+              properties:
+                id: { type: string, format: uuid }
+                code: { type: string }
+                libelleFr: { type: string }
+                libelleAr: { type: string, nullable: true }
+            entite:
+              type: object
+              required: [id, code, libelleFr, libelleAr]
+              properties:
+                id: { type: string, format: uuid }
+                code: { type: string }
+                libelleFr: { type: string }
+                libelleAr: { type: string, nullable: true }
+        periode:
+          type: object
+          required: [dateFrom, dateTo, previousDateFrom, previousDateTo]
+          properties:
+            dateFrom: { type: string, format: date }
+            dateTo: { type: string, format: date }
+            previousDateFrom: { type: string, format: date }
+            previousDateTo: { type: string, format: date }
+        kpis:
+          type: object
+          required:
+            - caNetPeriodeTnd
+            - caNetPeriodePrecedenteTnd
+            - caVariationPct
+            - creanceOuverteTnd
+            - echuEnRetardTnd
+            - dontImpayesTnd
+            - portefeuilleEnCoursTnd
+            - nbPiecesPortefeuille
+            - plafondCreditTnd
+            - encoursConsommeTnd
+            - encoursDisponibleTnd
+            - tauxUtilisationPlafond
+            - encoursLiberationMode
+            - rsEnAttenteTnd
+            - nbCertificatsRsEnAttente
+          properties:
+            caNetPeriodeTnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+            caNetPeriodePrecedenteTnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+            caVariationPct: { type: string, nullable: true, example: '+12.50' }
+            creanceOuverteTnd: { $ref: '#/components/schemas/TndAmountString' }
+            echuEnRetardTnd: { $ref: '#/components/schemas/TndAmountString' }
+            dontImpayesTnd: { $ref: '#/components/schemas/TndAmountString' }
+            portefeuilleEnCoursTnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+            nbPiecesPortefeuille: { type: integer, minimum: 0, nullable: true }
+            plafondCreditTnd: { $ref: '#/components/schemas/TndAmountString' }
+            encoursConsommeTnd: { $ref: '#/components/schemas/TndAmountString' }
+            encoursDisponibleTnd: { $ref: '#/components/schemas/TndAmountString' }
+            tauxUtilisationPlafond: { type: number, minimum: 0 }
+            encoursLiberationMode: { type: string, enum: [A_LA_RECEPTION, A_L_ENCAISSEMENT] }
+            rsEnAttenteTnd: { $ref: '#/components/schemas/TndAmountString', nullable: true }
+            nbCertificatsRsEnAttente: { type: integer, minimum: 0, nullable: true }
+        compteurs:
+          type: object
+          required: [devis, commandes, bonsLivraison, factures, avoirs, reglements, portefeuille, certificatsRs]
+          properties:
+            devis: { type: integer, minimum: 0, nullable: true }
+            commandes: { type: integer, minimum: 0, nullable: true }
+            bonsLivraison: { type: integer, minimum: 0, nullable: true }
+            factures: { type: integer, minimum: 0, nullable: true }
+            avoirs: { type: integer, minimum: 0, nullable: true }
+            reglements: { type: integer, minimum: 0, nullable: true }
+            portefeuille: { type: integer, minimum: 0, nullable: true }
+            certificatsRs: { type: integer, minimum: 0, nullable: true }
+        alertes:
+          type: object
+          required: [impayesOuverts, blNonFactures, devisExpirantBientot, certificatsRsEnAttente, alertePlafond]
+          properties:
+            impayesOuverts:
+              type: object
+              required: [nb, montantTnd]
+              properties:
+                nb: { type: integer, minimum: 0 }
+                montantTnd: { $ref: '#/components/schemas/TndAmountString' }
+            blNonFactures:
+              type: object
+              required: [nb, montantEstimeTnd]
+              properties:
+                nb: { type: integer, minimum: 0 }
+                montantEstimeTnd: { $ref: '#/components/schemas/TndAmountString' }
+            devisExpirantBientot:
+              type: object
+              required: [nb, montantTnd]
+              properties:
+                nb: { type: integer, minimum: 0 }
+                montantTnd: { $ref: '#/components/schemas/TndAmountString' }
+            certificatsRsEnAttente:
+              type: object
+              required: [nb, montantTnd]
+              properties:
+                nb: { type: integer, minimum: 0 }
+                montantTnd: { $ref: '#/components/schemas/TndAmountString' }
+            alertePlafond:
+              type: object
+              required: [active, ratioPct, niveau]
+              properties:
+                active: { type: boolean }
+                ratioPct: { type: number, minimum: 0 }
+                niveau: { type: string, enum: [NONE, WARNING, CRITICAL] }
+        balanceAgee:
+          type: object
+          required: [nonEchuTnd, j0_30Tnd, j31_60Tnd, j61_90Tnd, plus90Tnd, totalTnd, tranches]
+          properties:
+            nonEchuTnd: { $ref: '#/components/schemas/TndAmountString' }
+            j0_30Tnd: { $ref: '#/components/schemas/TndAmountString' }
+            j31_60Tnd: { $ref: '#/components/schemas/TndAmountString' }
+            j61_90Tnd: { $ref: '#/components/schemas/TndAmountString' }
+            plus90Tnd: { $ref: '#/components/schemas/TndAmountString' }
+            totalTnd: { $ref: '#/components/schemas/TndAmountString' }
+            tranches:
+              type: object
+              required: [nonEchu, j0_30, j31_60, j61_90, plus90]
+              properties:
+                nonEchu: { $ref: '#/components/schemas/Client360AgingBucket' }
+                j0_30: { $ref: '#/components/schemas/Client360AgingBucket' }
+                j31_60: { $ref: '#/components/schemas/Client360AgingBucket' }
+                j61_90: { $ref: '#/components/schemas/Client360AgingBucket' }
+                plus90: { $ref: '#/components/schemas/Client360AgingBucket' }
+        activiteRecente:
+          type: array
+          maxItems: 10
+          items: { $ref: '#/components/schemas/DocumentLinkItem' }
+        permissionsScope:
+          type: object
+          required: [sales, treasury]
+          properties:
+            sales: { type: boolean }
+            treasury: { type: boolean }
+
+    Client360StatementLine:
+      type: object
+      required: [id, docType, docId, numero, date, typeMouvement, libelle, statut, note, debitTnd, creditTnd, soldeProgressifTnd]
+      properties:
+        id: { type: string }
+        docType: { $ref: '#/components/schemas/DocumentLinkType' }
+        docId: { type: string, format: uuid }
+        numero: { type: string }
+        date: { type: string, format: date }
+        typeMouvement: { $ref: '#/components/schemas/StatementMovementType' }
+        libelle: { type: string }
+        statut: { type: string }
+        note: { type: string, nullable: true }
+        debitTnd: { $ref: '#/components/schemas/TndAmountString' }
+        creditTnd: { $ref: '#/components/schemas/TndAmountString' }
+        soldeProgressifTnd: { $ref: '#/components/schemas/TndAmountString' }
+
+    Client360StatementResponse:
+      type: object
+      required:
+        - clientId
+        - dateFrom
+        - dateTo
+        - soldeInitialTnd
+        - totalDebitTnd
+        - totalCreditTnd
+        - soldeFinalTnd
+        - creanceOuverteActuelleTnd
+        - avancesNonLettreesTnd
+        - isReconciled
+        - lignes
+        - pagination
+      properties:
+        clientId: { type: string, format: uuid }
+        dateFrom: { type: string, format: date, nullable: true }
+        dateTo: { type: string, format: date, nullable: true }
+        soldeInitialTnd: { $ref: '#/components/schemas/TndAmountString' }
+        totalDebitTnd: { $ref: '#/components/schemas/TndAmountString' }
+        totalCreditTnd: { $ref: '#/components/schemas/TndAmountString' }
+        soldeFinalTnd: { $ref: '#/components/schemas/TndAmountString' }
+        creanceOuverteActuelleTnd: { $ref: '#/components/schemas/TndAmountString' }
+        avancesNonLettreesTnd: { $ref: '#/components/schemas/TndAmountString' }
+        isReconciled: { type: boolean }
+        lignes:
+          type: array
+          items: { $ref: '#/components/schemas/Client360StatementLine' }
+        pagination:
+          type: object
+          required: [page, limit, total, totalPages]
+          properties:
+            page: { type: integer, minimum: 1 }
+            limit: { type: integer, minimum: 1 }
+            total: { type: integer, minimum: 0 }
+            totalPages: { type: integer, minimum: 1 }
+
+    Client360MonthlyCaPoint:
+      type: object
+      required: [mois, caNetNTnd, caNetN1Tnd, nbFacturesN, nbAvoirsN]
+      properties:
+        mois: { type: string, pattern: '^\d{4}-\d{2}$', example: '2026-03' }
+        caNetNTnd: { $ref: '#/components/schemas/TndAmountString' }
+        caNetN1Tnd: { $ref: '#/components/schemas/TndAmountString' }
+        nbFacturesN: { type: integer, minimum: 0 }
+        nbAvoirsN: { type: integer, minimum: 0 }
+
+    Client360TopArticleItem:
+      type: object
+      required: [articleId, code, designation, designationAr, quantiteNette, caNetHtTnd, caNetTtcTnd, partCaPourcent, derniereDateAchat]
+      properties:
+        articleId: { type: string, format: uuid }
+        code: { type: string }
+        designation: { type: string }
+        designationAr: { type: string, nullable: true }
+        quantiteNette: { type: string, example: '12.000' }
+        caNetHtTnd: { $ref: '#/components/schemas/TndAmountString' }
+        caNetTtcTnd: { $ref: '#/components/schemas/TndAmountString' }
+        partCaPourcent: { type: number, minimum: 0, maximum: 100 }
+        derniereDateAchat: { type: string, format: date }
+
+    Client360AnalyticsResponse:
+      type: object
+      required:
+        - clientId
+        - period
+        - evolutionCaMensuel
+        - totalCaNetNTnd
+        - totalCaNetN1Tnd
+        - variationPourcent
+        - topArticles
+        - comportementPaiement
+      properties:
+        clientId: { type: string, format: uuid }
+        period: { type: string, enum: [12m, current_year, all] }
+        evolutionCaMensuel:
+          type: array
+          items: { $ref: '#/components/schemas/Client360MonthlyCaPoint' }
+        totalCaNetNTnd: { $ref: '#/components/schemas/TndAmountString' }
+        totalCaNetN1Tnd: { $ref: '#/components/schemas/TndAmountString' }
+        variationPourcent: { type: string, nullable: true, example: '+14.20' }
+        topArticles:
+          type: array
+          items: { $ref: '#/components/schemas/Client360TopArticleItem' }
+        comportementPaiement:
+          type: object
+          required:
+            - dsoReelJours
+            - delaiContractuelJours
+            - ecartDsoJours
+            - tauxPaiementATempsPourcent
+            - retardMoyenJours
+            - nbFacturesAnalysees
+            - nbIncidentsImpayes12m
+            - montantIncidentsImpayes12mTnd
+          properties:
+            dsoReelJours: { type: number, nullable: true }
+            delaiContractuelJours: { type: integer, nullable: true }
+            ecartDsoJours: { type: number, nullable: true }
+            tauxPaiementATempsPourcent: { type: number, minimum: 0, maximum: 100, nullable: true }
+            retardMoyenJours: { type: number, minimum: 0, nullable: true }
+            nbFacturesAnalysees: { type: integer, minimum: 0 }
+            nbIncidentsImpayes12m: { type: integer, minimum: 0 }
+            montantIncidentsImpayes12mTnd: { $ref: '#/components/schemas/TndAmountString' }
