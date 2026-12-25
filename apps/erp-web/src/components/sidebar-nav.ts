@@ -2,14 +2,17 @@ import type * as React from "react";
 import {
   BadgePercent,
   BellRing,
+  Boxes,
   Building2,
   Calculator,
   ClipboardList,
   CreditCard,
+  Factory,
   FileMinus2,
   FileSpreadsheet,
   FileText,
   FolderTree,
+  History,
   Home,
   Layers,
   ListChecks,
@@ -25,7 +28,8 @@ import {
   Truck,
   UserCheck,
   Users,
-  Wallet
+  Wallet,
+  Warehouse
 } from "lucide-react";
 
 export type NavIcon = React.ComponentType<{ className?: string }>;
@@ -158,6 +162,31 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
           "sales.credit_notes.validate"
         ],
         badgeKey: "creditNotesPending"
+      }
+    ]
+  },
+  {
+    kind: "group",
+    id: "inventory",
+    labelKey: "nav.groups.inventory",
+    icon: Boxes,
+    requiredPermission: "menu:inventory",
+    children: [
+      {
+        kind: "item",
+        to: "/stock/levels",
+        matchPrefixes: ["/inventory/stock"],
+        labelKey: "nav.stockLevels",
+        icon: Boxes,
+        anyOf: ["inventory:read", "stock:adjust", "sales:read", "purchasing:read"]
+      },
+      {
+        kind: "item",
+        to: "/stock/movements",
+        matchPrefixes: ["/inventory/movements"],
+        labelKey: "nav.stockMovements",
+        icon: History,
+        anyOf: ["inventory:read", "stock:adjust"]
       }
     ]
   },
@@ -314,6 +343,21 @@ export const SIDEBAR_NAV_ENTRIES: readonly NavEntry[] = [
         labelKey: "nav.customers",
         icon: Users,
         anyOf: ["referentials:read", "customers:manage"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/suppliers",
+        labelKey: "nav.suppliers",
+        icon: Factory,
+        anyOf: ["referentials:read", "suppliers:manage", "purchasing:read"]
+      },
+      {
+        kind: "item",
+        to: "/referentials/warehouses",
+        matchPrefixes: ["/inventory/warehouses"],
+        labelKey: "nav.warehouses",
+        icon: Warehouse,
+        anyOf: ["inventory:read", "warehouse:manage", "stock:adjust"]
       },
       {
         kind: "item",

@@ -139,6 +139,18 @@
     "ERR-REM-CANNOT-REVERT-HAS-OUTCOME": "Impossible de retourner le bordereau en brouillon : au moins une pièce a déjà été encaissée ou rejetée.",
     "ERR-PARAM-INVALID-ENUM-VALUE": "La valeur saisie n'est pas autorisée pour ce paramètre.",
     "ERR-CASH-NO-OPEN-SESSION": "Aucune session de caisse ouverte sur ce compte.",
+    "ERR-FRN-NOT-FOUND": "Fournisseur introuvable.",
+    "ERR-FRN-DUPLICATE-CODE": "Ce code fournisseur existe déjà pour votre société.",
+    "ERR-FRN-TAX-ID-REQUIRED": "Le matricule fiscal est obligatoire pour un fournisseur local ou une administration.",
+    "ERR-STK-WAREHOUSE-NOT-FOUND": "Dépôt introuvable.",
+    "ERR-STK-DUPLICATE-WAREHOUSE-CODE": "Ce code dépôt existe déjà pour votre société.",
+    "ERR-STK-CANNOT-DEACTIVATE-DEFAULT-WAREHOUSE": "Impossible de désactiver le dépôt par défaut. Désignez d'abord un autre dépôt par défaut.",
+    "ERR-STK-WAREHOUSE-HAS-STOCK": "Impossible de désactiver un dépôt détenant un stock physique ou réservé non nul.",
+    "ERR-STK-WAREHOUSE-INACTIVE": "Ce dépôt est inactif.",
+    "ERR-STK-INSUFFICIENT-STOCK": "Stock insuffisant : la politique active interdit le passage en stock négatif.",
+    "ERR-STK-ARTICLE-NOT-STOCKED": "Cet article est configuré en mode non stocké.",
+    "ERR-STK-UNIT-COST-REQUIRED": "Le coût unitaire HT est obligatoire pour une entrée lorsque le CUMP courant est nul.",
+    "ERR-STK-INVALID-QUANTITY": "La quantité doit être strictement supérieure à zéro.",
     "NETWORK": "Impossible de joindre le serveur. Vérifiez votre connexion.",
     "UNKNOWN": "Une erreur inattendue s'est produite."
   }

@@ -409,7 +409,16 @@ const ROUTE_RULES: readonly RouteRule[] = [
     pattern: /^\/api\/referentials\/catalog\/items$/,
     access: {
       kind: "permissions",
-      anyOf: ["referentials:read", "products:manage", "price_lists:manage", "sales:read", "sales.invoices.read", "sales.invoices.write"]
+      anyOf: [
+        "referentials:read",
+        "products:manage",
+        "price_lists:manage",
+        "sales:read",
+        "sales.invoices.read",
+        "sales.invoices.write",
+        "inventory:read",
+        "stock:adjust"
+      ]
     },
     target: "commercial"
   },
@@ -1610,6 +1619,109 @@ const ROUTE_RULES: readonly RouteRule[] = [
       kind: "permissions",
       anyOf: ["treasury:read", "remittance:manage", "payment:clear_bounce"]
     },
+    target: "commercial"
+  },
+
+  // ==========================================================================
+  // Commercial Service — Phase 2 Lot 1A (Suppliers, Warehouses, Stock Ledger)
+  // ==========================================================================
+  {
+    method: "GET",
+    pattern: /^\/api\/referentials\/suppliers$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "suppliers:manage", "purchasing:read"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/referentials\/suppliers$/,
+    access: { kind: "permissions", anyOf: ["suppliers:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/referentials/suppliers/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["referentials:read", "suppliers:manage", "purchasing:read"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/suppliers/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["suppliers:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/referentials/suppliers/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["suppliers:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/inventory\/warehouses$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["inventory:read", "warehouse:manage", "sales:read", "purchasing:read", "stock:adjust"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/inventory\/warehouses$/,
+    access: { kind: "permissions", anyOf: ["warehouse:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: new RegExp(`^/api/inventory\/warehouses/${UUID_SEG}$`),
+    access: {
+      kind: "permissions",
+      anyOf: ["inventory:read", "warehouse:manage"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/inventory\/warehouses/${UUID_SEG}$`),
+    access: { kind: "permissions", anyOf: ["warehouse:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/inventory\/warehouses/${UUID_SEG}/status$`),
+    access: { kind: "permissions", anyOf: ["warehouse:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "PATCH",
+    pattern: new RegExp(`^/api/inventory\/warehouses/${UUID_SEG}/set-default$`),
+    access: { kind: "permissions", anyOf: ["warehouse:manage"] },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/inventory\/stock$/,
+    access: {
+      kind: "permissions",
+      anyOf: ["inventory:read", "sales:read", "purchasing:read", "stock:adjust"]
+    },
+    target: "commercial"
+  },
+  {
+    method: "GET",
+    pattern: /^\/api\/inventory\/movements$/,
+    access: { kind: "permissions", anyOf: ["inventory:read", "stock:adjust"] },
+    target: "commercial"
+  },
+  {
+    method: "POST",
+    pattern: /^\/api\/inventory\/adjustments$/,
+    access: { kind: "permissions", anyOf: ["stock:adjust"] },
     target: "commercial"
   }
 ];

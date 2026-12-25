@@ -31,6 +31,11 @@ import { ReasonsDunningPage } from "./pages/referentials/reasons-dunning-page.js
 import { CustomerCategoriesPage } from "./pages/referentials/customer-categories-page.js";
 import { CustomersPage } from "./pages/referentials/customers-page.js";
 import { CustomerFormPage } from "./pages/referentials/customer-form-page.js";
+import { SuppliersPage } from "./pages/referentials/suppliers-page.js";
+import { SupplierFormPage } from "./pages/referentials/supplier-form-page.js";
+import { WarehousesPage } from "./pages/inventory/warehouses-page.js";
+import { StockLevelsPage } from "./pages/inventory/stock-levels-page.js";
+import { StockMovementsPage } from "./pages/inventory/stock-movements-page.js";
 import { Customer360Page } from "./pages/referentials/customer-360-page.js";
 import { Clients360DirectoryPage } from "./pages/sales/clients-360-directory-page.js";
 import { PriceListsPage } from "./pages/referentials/price-lists-page.js";
@@ -576,6 +581,72 @@ export function App() {
                       <CustomerFormPage />
                     </ProtectedRoute>
                   }
+                />
+                <Route
+                  path="referentials/suppliers"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["referentials:read", "suppliers:manage", "purchasing:read"]}
+                    >
+                      <SuppliersPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/suppliers/new"
+                  element={
+                    <ProtectedRoute permission="suppliers:manage">
+                      <SupplierFormPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/suppliers/:id/edit"
+                  element={
+                    <ProtectedRoute permission="suppliers:manage">
+                      <SupplierFormPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="referentials/warehouses"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["inventory:read", "warehouse:manage", "stock:adjust"]}
+                    >
+                      <WarehousesPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="inventory/warehouses"
+                  element={<Navigate to="/referentials/warehouses" replace />}
+                />
+                <Route
+                  path="stock/levels"
+                  element={
+                    <ProtectedRoute
+                      anyOf={["inventory:read", "stock:adjust", "sales:read", "purchasing:read"]}
+                    >
+                      <StockLevelsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="inventory/stock"
+                  element={<Navigate to="/stock/levels" replace />}
+                />
+                <Route
+                  path="stock/movements"
+                  element={
+                    <ProtectedRoute anyOf={["inventory:read", "stock:adjust"]}>
+                      <StockMovementsPage />
+                    </ProtectedRoute>
+                  }
+                />
+                <Route
+                  path="inventory/movements"
+                  element={<Navigate to="/stock/movements" replace />}
                 />
                 {/* Backwards-compatible redirects from /referentials/customers* */}
                 <Route path="referentials/customers" element={<LegacyCustomersListRedirect />} />

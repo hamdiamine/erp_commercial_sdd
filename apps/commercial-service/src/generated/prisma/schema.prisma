@@ -255,6 +255,69 @@ enum CreditNoteStatus {
   ANNULEE
 }
 
+enum StockManagementMode {
+  NON_STOCKE
+  QUANTITE
+  SERIE
+}
+
+enum NegativeStockPolicy {
+  HERITE_TENANT
+  BLOQUE
+  ALERTE
+  AUTORISE
+}
+
+enum WarehouseType {
+  PRINCIPAL
+  SAV
+  DEMO
+  TRANSIT
+  AUTRE
+}
+
+enum StockMovementType {
+  ENTREE_ACHAT
+  SORTIE_VENTE
+  RETOUR_CLIENT
+  RETOUR_FOURNISSEUR
+  TRANSFERT_SORTIE
+  TRANSFERT_ENTREE
+  INVENTAIRE_PLUS
+  INVENTAIRE_MOINS
+  AJUSTEMENT_MANUEL
+}
+
+enum StockMovementDirection {
+  ENTREE
+  SORTIE
+}
+
+enum StockSourceDocType {
+  GOODS_RECEIPT
+  SUPPLIER_INVOICE
+  SUPPLIER_CREDIT_NOTE
+  DELIVERY_NOTE
+  INVOICE
+  CREDIT_NOTE
+  STOCK_TRANSFER
+  STOCK_INVENTORY
+  MANUAL_ADJUSTMENT
+}
+
+enum SupplierCategory {
+  LOCAL
+  ETRANGER
+  ETAT
+  AUTRE
+}
+
+enum SupplierVatRegime {
+  ASSUJETTI
+  NON_ASSUJETTI
+  SUSPENSION
+}
+
 model GeneralParameter {
   id               String                    @id @default(uuid()) @db.Uuid
   tenant_id        String                    @db.Uuid
@@ -476,27 +539,31 @@ model ArticleSubFamily {
 }
 
 model ArticleService {
-  id                        String        @id @default(uuid()) @db.Uuid
-  tenant_id                 String        @db.Uuid
-  code                      String        @db.VarChar(30)
-  type_article_id           String        @db.Uuid
-  marque_id                 String?       @db.Uuid
-  modele_id                 String?       @db.Uuid
-  designation_fr            String        @db.VarChar(200)
-  designation_ar            String?       @db.VarChar(200)
-  famille_id                String        @db.Uuid
-  sous_famille_id           String        @db.Uuid
-  unite_id                  String        @db.Uuid
-  type_entite_indexation_id String?       @db.Uuid
-  soumis_fodec              Boolean       @default(false)
-  prix_verrouille_facture   Boolean       @default(true)
-  elements_lies_ids         Json          @default("[]")
-  statut                    ArticleStatus @default(ACTIF)
-  created_at                DateTime      @default(now()) @db.Timestamptz(6)
-  created_by                String        @db.Uuid
-  updated_at                DateTime      @updatedAt @db.Timestamptz(6)
-  updated_by                String        @db.Uuid
-  version_lock              Int           @default(1)
+  id                        String              @id @default(uuid()) @db.Uuid
+  tenant_id                 String              @db.Uuid
+  code                      String              @db.VarChar(30)
+  type_article_id           String              @db.Uuid
+  marque_id                 String?             @db.Uuid
+  modele_id                 String?             @db.Uuid
+  designation_fr            String              @db.VarChar(200)
+  designation_ar            String?             @db.VarChar(200)
+  famille_id                String              @db.Uuid
+  sous_famille_id           String              @db.Uuid
+  unite_id                  String              @db.Uuid
+  type_entite_indexation_id String?             @db.Uuid
+  soumis_fodec              Boolean             @default(false)
+  prix_verrouille_facture   Boolean             @default(true)
+  elements_lies_ids         Json                @default("[]")
+  mode_gestion_stock        StockManagementMode @default(NON_STOCKE)
+  politique_stock_negatif   NegativeStockPolicy @default(HERITE_TENANT)
+  seuil_alerte_stock        Decimal?            @db.Decimal(12, 3)
+  stock_securite            Decimal?            @db.Decimal(12, 3)
+  statut                    ArticleStatus       @default(ACTIF)
+  created_at                DateTime            @default(now()) @db.Timestamptz(6)
+  created_by                String              @db.Uuid
+  updated_at                DateTime            @updatedAt @db.Timestamptz(6)
+  updated_by                String              @db.Uuid
+  version_lock              Int                 @default(1)
 
   famille                ArticleFamily           @relation(fields: [famille_id], references: [id], onDelete: Restrict)
   sous_famille           ArticleSubFamily        @relation(fields: [sous_famille_id], references: [id], onDelete: Restrict)
@@ -513,6 +580,8 @@ model ArticleService {
   delivery_note_lines    DeliveryNoteLine[]
   invoice_lines          SalesInvoiceLine[]
   credit_note_lines      SalesCreditNoteLine[]
+  stock_levels           StockLevel[]
+  stock_movements        StockMovement[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])
@@ -660,6 +729,7 @@ model PaymentTerm {
   version_lock         Int           @default(1)
 
   customers Customer[]
+  suppliers Supplier[]
   quotes    SalesQuote[]
   orders    SalesOrder[]
   invoices  SalesInvoice[]
@@ -1728,4 +1798,123 @@ model PaymentRegularization {
   @@index([tenant_id, reglement_impaye_id])
   @@index([tenant_id, statut])
   @@map("com_reglement_regularisation")
+}
+
+// ============================================================================
+// PHASE 2 — LOT 1A : FOURNISSEURS, DÉPÔTS & MOTEUR DE STOCK CUMP
+// ============================================================================
+
+model Supplier {
+  id                    String            @id @default(uuid()) @db.Uuid
+  tenant_id             String            @db.Uuid
+  code                  String            @db.VarChar(30)
+  raison_sociale        String            @db.VarChar(200)
+  matricule_fiscal      String?           @db.VarChar(30)
+  registre_rne          String?           @db.VarChar(40)
+  categorie_fournisseur SupplierCategory  @default(LOCAL)
+  regime_tva            SupplierVatRegime @default(ASSUJETTI)
+  delai_paiement_jours  Int               @default(30)
+  devise_defaut         String            @default("TND") @db.Char(3)
+  modalite_paiement_id  String?           @db.Uuid
+  email                 String?           @db.VarChar(150)
+  telephone             String?           @db.VarChar(30)
+  adresse               String?           @db.Text
+  ville                 String?           @db.VarChar(100)
+  code_postal           String?           @db.VarChar(20)
+  pays                  String?           @default("Tunisie") @db.VarChar(80)
+  notes                 String?           @db.Text
+  contacts_json         Json              @default("[]")
+  statut                ActiveStatus      @default(ACTIF)
+  created_at            DateTime          @default(now()) @db.Timestamptz(6)
+  created_by            String            @db.Uuid
+  updated_at            DateTime          @updatedAt @db.Timestamptz(6)
+  updated_by            String            @db.Uuid
+  version_lock          Int               @default(1)
+
+  modalite_paiement PaymentTerm? @relation(fields: [modalite_paiement_id], references: [id], onDelete: Restrict)
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, matricule_fiscal])
+  @@index([tenant_id, categorie_fournisseur])
+  @@index([tenant_id, statut])
+  @@map("ref_fournisseur")
+}
+
+model Warehouse {
+  id           String        @id @default(uuid()) @db.Uuid
+  tenant_id    String        @db.Uuid
+  code         String        @db.VarChar(30)
+  libelle_fr   String        @db.VarChar(150)
+  libelle_ar   String?       @db.VarChar(150)
+  adresse      String?       @db.Text
+  type_depot   WarehouseType @default(PRINCIPAL)
+  est_defaut   Boolean       @default(false)
+  statut       ActiveStatus  @default(ACTIF)
+  created_at   DateTime      @default(now()) @db.Timestamptz(6)
+  created_by   String        @db.Uuid
+  updated_at   DateTime      @updatedAt @db.Timestamptz(6)
+  updated_by   String        @db.Uuid
+  version_lock Int           @default(1)
+
+  stock_levels    StockLevel[]
+  stock_movements StockMovement[]
+
+  @@unique([tenant_id, code])
+  @@index([tenant_id])
+  @@index([tenant_id, statut])
+  @@index([tenant_id, type_depot])
+  @@map("stk_depot")
+}
+
+model StockLevel {
+  id                 String    @id @default(uuid()) @db.Uuid
+  tenant_id          String    @db.Uuid
+  depot_id           String    @db.Uuid
+  article_id         String    @db.Uuid
+  qte_physique       Decimal   @default(0.000) @db.Decimal(12, 3)
+  qte_reservee       Decimal   @default(0.000) @db.Decimal(12, 3)
+  qte_disponible     Decimal   @default(0.000) @db.Decimal(12, 3)
+  cump_tnd           Decimal   @default(0.000) @db.Decimal(15, 3)
+  derniere_entree_at DateTime? @db.Timestamptz(6)
+  derniere_sortie_at DateTime? @db.Timestamptz(6)
+  updated_at         DateTime  @updatedAt @db.Timestamptz(6)
+
+  depot   Warehouse      @relation(fields: [depot_id], references: [id], onDelete: Restrict)
+  article ArticleService @relation(fields: [article_id], references: [id], onDelete: Restrict)
+
+  @@unique([tenant_id, depot_id, article_id])
+  @@index([tenant_id, depot_id])
+  @@index([tenant_id, article_id])
+  @@map("stk_stock_depot")
+}
+
+model StockMovement {
+  id                String                 @id @default(uuid()) @db.Uuid
+  tenant_id         String                 @db.Uuid
+  depot_id          String                 @db.Uuid
+  article_id        String                 @db.Uuid
+  type_mouvement    StockMovementType
+  sens              StockMovementDirection
+  quantite          Decimal                @db.Decimal(12, 3)
+  cout_unitaire_tnd Decimal                @db.Decimal(15, 3)
+  valeur_totale_tnd Decimal                @db.Decimal(15, 3)
+  cump_apres_tnd    Decimal                @db.Decimal(15, 3)
+  stock_apres       Decimal                @db.Decimal(12, 3)
+  source_doc_type   StockSourceDocType
+  source_doc_id     String?                @db.Uuid
+  source_doc_numero String?                @db.VarChar(40)
+  motif             String?                @db.Text
+  date_mouvement    DateTime               @default(now()) @db.Timestamptz(6)
+  created_at        DateTime               @default(now()) @db.Timestamptz(6)
+  created_by        String                 @db.Uuid
+
+  depot   Warehouse      @relation(fields: [depot_id], references: [id], onDelete: Restrict)
+  article ArticleService @relation(fields: [article_id], references: [id], onDelete: Restrict)
+
+  @@index([tenant_id, depot_id, article_id, date_mouvement])
+  @@index([tenant_id, article_id, date_mouvement])
+  @@index([tenant_id, source_doc_type, source_doc_id])
+  @@index([tenant_id, date_mouvement])
+  @@map("stk_mouvement")
 }

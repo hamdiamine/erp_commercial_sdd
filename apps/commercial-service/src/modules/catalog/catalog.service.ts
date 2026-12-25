@@ -97,6 +97,10 @@ export interface ArticleServiceDto {
   soumis_fodec: boolean;
   prix_verrouille_facture: boolean;
   elements_lies_ids: string[];
+  mode_gestion_stock: "NON_STOCKE" | "QUANTITE" | "SERIE";
+  politique_stock_negatif: "HERITE_TENANT" | "BLOQUE" | "ALERTE" | "AUTORISE";
+  seuil_alerte_stock: string | null;
+  stock_securite: string | null;
   caracteristiques: ArticleCharacteristicDto[];
   statut: ArticleServiceRecord["statut"];
   version_lock: number;
@@ -197,6 +201,10 @@ function toItemDto(record: ArticleServiceRecord): ArticleServiceDto {
     soumis_fodec: record.soumis_fodec,
     prix_verrouille_facture: record.prix_verrouille_facture,
     elements_lies_ids: record.elements_lies_ids,
+    mode_gestion_stock: record.mode_gestion_stock ?? "NON_STOCKE",
+    politique_stock_negatif: record.politique_stock_negatif ?? "HERITE_TENANT",
+    seuil_alerte_stock: record.seuil_alerte_stock ?? null,
+    stock_securite: record.stock_securite ?? null,
     caracteristiques: (record.caracteristiques ?? []).map(toCharacteristicDto),
     statut: record.statut,
     version_lock: record.version_lock
@@ -1309,6 +1317,10 @@ export class CatalogService {
       soumis_fodec: body.soumis_fodec,
       prix_verrouille_facture: body.prix_verrouille_facture,
       elements_lies_ids: linkedIds,
+      mode_gestion_stock: body.mode_gestion_stock ?? "NON_STOCKE",
+      politique_stock_negatif: body.politique_stock_negatif ?? "HERITE_TENANT",
+      seuil_alerte_stock: body.seuil_alerte_stock ?? null,
+      stock_securite: body.stock_securite ?? null,
       caracteristiques: validatedCharacteristics,
       created_by: ctx.userId
     });
@@ -1504,6 +1516,30 @@ export class CatalogService {
     ) {
       changedFields.push("prix_verrouille_facture");
     }
+    if (
+      body.mode_gestion_stock !== undefined &&
+      body.mode_gestion_stock !== (existing.mode_gestion_stock ?? "NON_STOCKE")
+    ) {
+      changedFields.push("mode_gestion_stock");
+    }
+    if (
+      body.politique_stock_negatif !== undefined &&
+      body.politique_stock_negatif !== (existing.politique_stock_negatif ?? "HERITE_TENANT")
+    ) {
+      changedFields.push("politique_stock_negatif");
+    }
+    if (
+      body.seuil_alerte_stock !== undefined &&
+      body.seuil_alerte_stock !== (existing.seuil_alerte_stock ?? null)
+    ) {
+      changedFields.push("seuil_alerte_stock");
+    }
+    if (
+      body.stock_securite !== undefined &&
+      body.stock_securite !== (existing.stock_securite ?? null)
+    ) {
+      changedFields.push("stock_securite");
+    }
 
     const updated = await this.repository.updateItem(ctx.tenantId, id, {
       ...(normalizedCode !== undefined ? { code: normalizedCode } : {}),
@@ -1518,6 +1554,16 @@ export class CatalogService {
         : {}),
       ...(body.famille_id !== undefined ? { famille_id: body.famille_id } : {}),
       ...(body.sous_famille_id !== undefined ? { sous_famille_id: body.sous_famille_id } : {}),
+      ...(body.mode_gestion_stock !== undefined
+        ? { mode_gestion_stock: body.mode_gestion_stock }
+        : {}),
+      ...(body.politique_stock_negatif !== undefined
+        ? { politique_stock_negatif: body.politique_stock_negatif }
+        : {}),
+      ...(body.seuil_alerte_stock !== undefined
+        ? { seuil_alerte_stock: body.seuil_alerte_stock }
+        : {}),
+      ...(body.stock_securite !== undefined ? { stock_securite: body.stock_securite } : {}),
       ...(body.unite_id !== undefined ? { unite_id: body.unite_id } : {}),
       ...(body.type_entite_indexation_id !== undefined
         ? { type_entite_indexation_id: body.type_entite_indexation_id }

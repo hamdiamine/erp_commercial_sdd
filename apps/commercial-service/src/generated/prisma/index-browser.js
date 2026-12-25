@@ -266,6 +266,10 @@ exports.Prisma.ArticleServiceScalarFieldEnum = {
   soumis_fodec: 'soumis_fodec',
   prix_verrouille_facture: 'prix_verrouille_facture',
   elements_lies_ids: 'elements_lies_ids',
+  mode_gestion_stock: 'mode_gestion_stock',
+  politique_stock_negatif: 'politique_stock_negatif',
+  seuil_alerte_stock: 'seuil_alerte_stock',
+  stock_securite: 'stock_securite',
   statut: 'statut',
   created_at: 'created_at',
   created_by: 'created_by',
@@ -1094,6 +1098,86 @@ exports.Prisma.PaymentRegularizationScalarFieldEnum = {
   created_by: 'created_by'
 };
 
+exports.Prisma.SupplierScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  raison_sociale: 'raison_sociale',
+  matricule_fiscal: 'matricule_fiscal',
+  registre_rne: 'registre_rne',
+  categorie_fournisseur: 'categorie_fournisseur',
+  regime_tva: 'regime_tva',
+  delai_paiement_jours: 'delai_paiement_jours',
+  devise_defaut: 'devise_defaut',
+  modalite_paiement_id: 'modalite_paiement_id',
+  email: 'email',
+  telephone: 'telephone',
+  adresse: 'adresse',
+  ville: 'ville',
+  code_postal: 'code_postal',
+  pays: 'pays',
+  notes: 'notes',
+  contacts_json: 'contacts_json',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.WarehouseScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  code: 'code',
+  libelle_fr: 'libelle_fr',
+  libelle_ar: 'libelle_ar',
+  adresse: 'adresse',
+  type_depot: 'type_depot',
+  est_defaut: 'est_defaut',
+  statut: 'statut',
+  created_at: 'created_at',
+  created_by: 'created_by',
+  updated_at: 'updated_at',
+  updated_by: 'updated_by',
+  version_lock: 'version_lock'
+};
+
+exports.Prisma.StockLevelScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  depot_id: 'depot_id',
+  article_id: 'article_id',
+  qte_physique: 'qte_physique',
+  qte_reservee: 'qte_reservee',
+  qte_disponible: 'qte_disponible',
+  cump_tnd: 'cump_tnd',
+  derniere_entree_at: 'derniere_entree_at',
+  derniere_sortie_at: 'derniere_sortie_at',
+  updated_at: 'updated_at'
+};
+
+exports.Prisma.StockMovementScalarFieldEnum = {
+  id: 'id',
+  tenant_id: 'tenant_id',
+  depot_id: 'depot_id',
+  article_id: 'article_id',
+  type_mouvement: 'type_mouvement',
+  sens: 'sens',
+  quantite: 'quantite',
+  cout_unitaire_tnd: 'cout_unitaire_tnd',
+  valeur_totale_tnd: 'valeur_totale_tnd',
+  cump_apres_tnd: 'cump_apres_tnd',
+  stock_apres: 'stock_apres',
+  source_doc_type: 'source_doc_type',
+  source_doc_id: 'source_doc_id',
+  source_doc_numero: 'source_doc_numero',
+  motif: 'motif',
+  date_mouvement: 'date_mouvement',
+  created_at: 'created_at',
+  created_by: 'created_by'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -1134,6 +1218,19 @@ exports.GeneralParameterValueType = exports.$Enums.GeneralParameterValueType = {
 exports.ActiveStatus = exports.$Enums.ActiveStatus = {
   ACTIF: 'ACTIF',
   INACTIF: 'INACTIF'
+};
+
+exports.StockManagementMode = exports.$Enums.StockManagementMode = {
+  NON_STOCKE: 'NON_STOCKE',
+  QUANTITE: 'QUANTITE',
+  SERIE: 'SERIE'
+};
+
+exports.NegativeStockPolicy = exports.$Enums.NegativeStockPolicy = {
+  HERITE_TENANT: 'HERITE_TENANT',
+  BLOQUE: 'BLOQUE',
+  ALERTE: 'ALERTE',
+  AUTORISE: 'AUTORISE'
 };
 
 exports.ArticleStatus = exports.$Enums.ArticleStatus = {
@@ -1370,6 +1467,56 @@ exports.RemittanceLineStatus = exports.$Enums.RemittanceLineStatus = {
   IMPAYE: 'IMPAYE'
 };
 
+exports.SupplierCategory = exports.$Enums.SupplierCategory = {
+  LOCAL: 'LOCAL',
+  ETRANGER: 'ETRANGER',
+  ETAT: 'ETAT',
+  AUTRE: 'AUTRE'
+};
+
+exports.SupplierVatRegime = exports.$Enums.SupplierVatRegime = {
+  ASSUJETTI: 'ASSUJETTI',
+  NON_ASSUJETTI: 'NON_ASSUJETTI',
+  SUSPENSION: 'SUSPENSION'
+};
+
+exports.WarehouseType = exports.$Enums.WarehouseType = {
+  PRINCIPAL: 'PRINCIPAL',
+  SAV: 'SAV',
+  DEMO: 'DEMO',
+  TRANSIT: 'TRANSIT',
+  AUTRE: 'AUTRE'
+};
+
+exports.StockMovementType = exports.$Enums.StockMovementType = {
+  ENTREE_ACHAT: 'ENTREE_ACHAT',
+  SORTIE_VENTE: 'SORTIE_VENTE',
+  RETOUR_CLIENT: 'RETOUR_CLIENT',
+  RETOUR_FOURNISSEUR: 'RETOUR_FOURNISSEUR',
+  TRANSFERT_SORTIE: 'TRANSFERT_SORTIE',
+  TRANSFERT_ENTREE: 'TRANSFERT_ENTREE',
+  INVENTAIRE_PLUS: 'INVENTAIRE_PLUS',
+  INVENTAIRE_MOINS: 'INVENTAIRE_MOINS',
+  AJUSTEMENT_MANUEL: 'AJUSTEMENT_MANUEL'
+};
+
+exports.StockMovementDirection = exports.$Enums.StockMovementDirection = {
+  ENTREE: 'ENTREE',
+  SORTIE: 'SORTIE'
+};
+
+exports.StockSourceDocType = exports.$Enums.StockSourceDocType = {
+  GOODS_RECEIPT: 'GOODS_RECEIPT',
+  SUPPLIER_INVOICE: 'SUPPLIER_INVOICE',
+  SUPPLIER_CREDIT_NOTE: 'SUPPLIER_CREDIT_NOTE',
+  DELIVERY_NOTE: 'DELIVERY_NOTE',
+  INVOICE: 'INVOICE',
+  CREDIT_NOTE: 'CREDIT_NOTE',
+  STOCK_TRANSFER: 'STOCK_TRANSFER',
+  STOCK_INVENTORY: 'STOCK_INVENTORY',
+  MANUAL_ADJUSTMENT: 'MANUAL_ADJUSTMENT'
+};
+
 exports.Prisma.ModelName = {
   GeneralParameter: 'GeneralParameter',
   VocabularyType: 'VocabularyType',
@@ -1413,7 +1560,11 @@ exports.Prisma.ModelName = {
   PaymentAllocation: 'PaymentAllocation',
   BankRemittance: 'BankRemittance',
   BankRemittanceLine: 'BankRemittanceLine',
-  PaymentRegularization: 'PaymentRegularization'
+  PaymentRegularization: 'PaymentRegularization',
+  Supplier: 'Supplier',
+  Warehouse: 'Warehouse',
+  StockLevel: 'StockLevel',
+  StockMovement: 'StockMovement'
 };
 
 /**

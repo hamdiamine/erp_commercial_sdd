@@ -1,8 +1,10 @@
 import type {
   ActiveStatus,
   ArticleStatus,
+  NegativeStockPolicy,
   Prisma,
-  PrismaClient
+  PrismaClient,
+  StockManagementMode
 } from "../../generated/prisma/index.js";
 
 export interface CatalogVocabularySummary {
@@ -103,6 +105,10 @@ export interface ArticleServiceRecord {
   soumis_fodec: boolean;
   prix_verrouille_facture: boolean;
   elements_lies_ids: string[];
+  mode_gestion_stock?: StockManagementMode;
+  politique_stock_negatif?: NegativeStockPolicy;
+  seuil_alerte_stock?: string | null;
+  stock_securite?: string | null;
   caracteristiques?: ArticleCharacteristicRecord[];
   statut: ArticleStatus;
   version_lock: number;
@@ -178,6 +184,10 @@ export interface CreateItemRepoInput {
   soumis_fodec: boolean;
   prix_verrouille_facture: boolean;
   elements_lies_ids: string[];
+  mode_gestion_stock?: StockManagementMode;
+  politique_stock_negatif?: NegativeStockPolicy;
+  seuil_alerte_stock?: string | null;
+  stock_securite?: string | null;
   caracteristiques?: ArticleCharacteristicWriteInput[];
   created_by: string;
 }
@@ -196,6 +206,10 @@ export interface UpdateItemRepoInput {
   soumis_fodec?: boolean;
   prix_verrouille_facture?: boolean;
   elements_lies_ids?: string[];
+  mode_gestion_stock?: StockManagementMode;
+  politique_stock_negatif?: NegativeStockPolicy;
+  seuil_alerte_stock?: string | null;
+  stock_securite?: string | null;
   caracteristiques?: ArticleCharacteristicWriteInput[];
   updated_by: string;
   expected_version_lock?: number;
@@ -392,6 +406,10 @@ const ITEM_SELECT = {
   soumis_fodec: true,
   prix_verrouille_facture: true,
   elements_lies_ids: true,
+  mode_gestion_stock: true,
+  politique_stock_negatif: true,
+  seuil_alerte_stock: true,
+  stock_securite: true,
   caracteristiques: {
     select: {
       id: true,
@@ -439,6 +457,10 @@ function mapItem(row: RawItemRow): ArticleServiceRecord {
     soumis_fodec: row.soumis_fodec,
     prix_verrouille_facture: row.prix_verrouille_facture,
     elements_lies_ids: parseUuidArray(row.elements_lies_ids),
+    mode_gestion_stock: row.mode_gestion_stock,
+    politique_stock_negatif: row.politique_stock_negatif,
+    seuil_alerte_stock: row.seuil_alerte_stock ? row.seuil_alerte_stock.toFixed(3) : null,
+    stock_securite: row.stock_securite ? row.stock_securite.toFixed(3) : null,
     caracteristiques: row.caracteristiques,
     statut: row.statut,
     version_lock: row.version_lock,
@@ -908,6 +930,10 @@ export class PrismaCatalogRepository implements CatalogRepository {
         soumis_fodec: input.soumis_fodec,
         prix_verrouille_facture: input.prix_verrouille_facture,
         elements_lies_ids: input.elements_lies_ids,
+        mode_gestion_stock: input.mode_gestion_stock ?? "NON_STOCKE",
+        politique_stock_negatif: input.politique_stock_negatif ?? "HERITE_TENANT",
+        seuil_alerte_stock: input.seuil_alerte_stock ?? null,
+        stock_securite: input.stock_securite ?? null,
         statut: "ACTIF",
         created_by: input.created_by,
         updated_by: input.created_by,
@@ -966,6 +992,18 @@ export class PrismaCatalogRepository implements CatalogRepository {
             : {}),
           ...(input.elements_lies_ids !== undefined
             ? { elements_lies_ids: input.elements_lies_ids }
+            : {}),
+          ...(input.mode_gestion_stock !== undefined
+            ? { mode_gestion_stock: input.mode_gestion_stock }
+            : {}),
+          ...(input.politique_stock_negatif !== undefined
+            ? { politique_stock_negatif: input.politique_stock_negatif }
+            : {}),
+          ...(input.seuil_alerte_stock !== undefined
+            ? { seuil_alerte_stock: input.seuil_alerte_stock }
+            : {}),
+          ...(input.stock_securite !== undefined
+            ? { stock_securite: input.stock_securite }
             : {}),
           updated_by: input.updated_by,
           version_lock: { increment: 1 }

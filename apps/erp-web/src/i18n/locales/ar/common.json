@@ -7,10 +7,15 @@
     "home": "لوحة القيادة",
     "groups": {
       "sales": "المبيعات",
+      "inventory": "المخزون",
       "treasury": "الخزينة والتحصيلات",
       "security": "الأمان",
       "settings": "الإعدادات"
     },
+    "stockLevels": "وضعية المخزون",
+    "stockMovements": "دفتر الحركات",
+    "suppliers": "المزوّدون",
+    "warehouses": "المستودعات",
     "client360": "بطاقة الحريف 360°",
     "quotes": "عروض الأسعار للحرفاء",
     "orders": "طلبات الحرفاء",
@@ -120,6 +125,9 @@
       "PAYMENT": "دفع",
       "REMITTANCE": "كشف إيداع",
       "CLIENT": "حريف",
+      "SUPPLIER": "مزوّد",
+      "STOCK_TRANSFER": "تحويل مخزون",
+      "STOCK_INVENTORY": "جرد مخزون",
       "BANK_ACCOUNT": "حساب بنكي"
     },
     "statuses": {

@@ -138,5 +138,25 @@
     "valeur_string": "SUIVI_PIECE",
     "modifiable": true,
     "description": "Comportement lors d'un rejet bancaire : SUIVI_PIECE (factures intactes, suivi du reliquat sur la pièce rejetée, recommandée PME TN) ou REOUVERTURE_FACTURE (contre-passation du lettrage et réouverture des factures). Non rétroactif sur les pièces déjà rejetées."
+  },
+  {
+    "code": "STOCK_NEGATIF_AUTORISE",
+    "libelle_fr": "Politique de stock négatif par défaut",
+    "libelle_ar": "سياسة المخزون السالب الافتراضية",
+    "type_valeur": "STRING",
+    "valeur_numerique": null,
+    "valeur_string": "BLOQUE",
+    "modifiable": true,
+    "description": "Politique par défaut du tenant lorsqu'une sortie ferait passer le stock physique sous zéro : BLOQUE, ALERTE ou AUTORISE (surchargeable par article)."
+  },
+  {
+    "code": "STOCK_RESERVATION_SUR_COMMANDE",
+    "libelle_fr": "Réservation de stock automatique sur Commande Client",
+    "libelle_ar": "حجز المخزون تلقائياً عند طلب الحريف",
+    "type_valeur": "BOOLEAN",
+    "valeur_numerique": null,
+    "valeur_string": "true",
+    "modifiable": true,
+    "description": "Active la réservation automatique des quantités commandées sur les articles suivis en stock."
   }
 ]

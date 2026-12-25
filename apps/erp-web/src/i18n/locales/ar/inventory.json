@@ -1,0 +1,254 @@
+{
+  "suppliers": {
+    "title": "المزوّدون",
+    "subtitle": "دليل المزوّدين المحليين والأجانب والإدارات العمومية.",
+    "newSupplier": "مزوّد جديد",
+    "createTitle": "مزوّد جديد",
+    "createSubtitle": "أنشئ بطاقة مزوّد جديدة في دليل الشركة.",
+    "editTitle": "تعديل المزوّد",
+    "editSubtitle": "حدّث بيانات الاتصال والنظام الجبائي وشروط الدفع.",
+    "searchPlaceholder": "ابحث بالرمز أو الاسم الاجتماعي أو المعرّف الجبائي...",
+    "emptyTitle": "لا يوجد مزوّدون",
+    "emptyDescription": "لم يتم العثور على أي مزوّد مطابق لمعايير البحث.",
+    "filters": {
+      "allCategories": "كل الفئات",
+      "allStatuses": "كل الحالات"
+    },
+    "categories": {
+      "LOCAL": "محلي",
+      "ETRANGER": "أجنبي",
+      "ETAT": "الدولة / إدارة عمومية",
+      "AUTRE": "أخرى"
+    },
+    "vatRegimes": {
+      "ASSUJETTI": "خاضع للأداء (TVA)",
+      "NON_ASSUJETTI": "غير خاضع للأداء",
+      "SUSPENSION": "توقيف العمل بالأداء"
+    },
+    "statuses": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط"
+    },
+    "sections": {
+      "identity": "الهوية والنظام الجبائي",
+      "payment": "شروط الدفع",
+      "contact": "العنوان وبيانات الاتصال",
+      "notes": "ملاحظات داخلية"
+    },
+    "columns": {
+      "code": "الرمز",
+      "name": "الاسم الاجتماعي",
+      "taxId": "المعرّف الجبائي",
+      "category": "الفئة",
+      "vatRegime": "نظام الأداء",
+      "paymentDelay": "الأجل",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "fields": {
+      "code": "رمز المزوّد",
+      "codePlaceholder": "FRN-001",
+      "raisonSociale": "الاسم الاجتماعي",
+      "raisonSocialePlaceholder": "مثال: شركة المغرب للتوزيع",
+      "categorie": "فئة المزوّد",
+      "matriculeFiscal": "المعرّف الجبائي",
+      "matriculeFiscalPlaceholder": "1234567/A/M/000",
+      "registreRne": "السجل الوطني للمؤسسات (RNE)",
+      "regimeTva": "نظام الأداء على القيمة المضافة",
+      "delaiPaiementJours": "أجل الدفع (أيام)",
+      "deviseDefaut": "العملة الافتراضية",
+      "modalitePaiement": "طريقة الدفع",
+      "noPaymentTerm": "بدون طريقة دفع افتراضية",
+      "email": "البريد الإلكتروني",
+      "telephone": "الهاتف",
+      "adresse": "العنوان",
+      "ville": "المدينة",
+      "codePostal": "الترقيم البريدي",
+      "pays": "البلد",
+      "notes": "ملاحظات"
+    },
+    "daysSuffix": "{{count}} يوم",
+    "actions": {
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "statusDialog": {
+      "activateTitle": "تفعيل المزوّد؟",
+      "deactivateTitle": "تعطيل المزوّد؟",
+      "activateDescription": "سيصبح المزوّد {{code}} متاحاً من جديد في مستندات المشتريات.",
+      "deactivateDescription": "لن يكون بالإمكان اختيار المزوّد {{code}} في المستندات الجديدة.",
+      "confirm": "تأكيد"
+    },
+    "toasts": {
+      "created": "تم إنشاء المزوّد بنجاح.",
+      "updated": "تم تحديث بيانات المزوّد بنجاح.",
+      "activated": "تم تفعيل المزوّد.",
+      "deactivated": "تم تعطيل المزوّد."
+    }
+  },
+  "warehouses": {
+    "title": "المستودعات",
+    "subtitle": "إدارة مستودعات الشركة وتعيين المستودع الرئيسي الافتراضي.",
+    "newWarehouse": "مستودع جديد",
+    "createTitle": "مستودع جديد",
+    "editTitle": "تعديل المستودع",
+    "dialogDescription": "أدخل بيانات مستودع التخزين.",
+    "searchPlaceholder": "ابحث بالرمز أو التسمية...",
+    "emptyTitle": "لا توجد مستودعات",
+    "emptyDescription": "أنشئ أول مستودع لمتابعة حركات المخزون.",
+    "defaultBadge": "المستودع الافتراضي",
+    "types": {
+      "PRINCIPAL": "رئيسي",
+      "SAV": "خدمة ما بعد البيع",
+      "DEMO": "عرض / نموذج",
+      "TRANSIT": "عبور",
+      "AUTRE": "أخرى"
+    },
+    "statuses": {
+      "ACTIF": "نشط",
+      "INACTIF": "غير نشط"
+    },
+    "columns": {
+      "code": "الرمز",
+      "label": "التسمية",
+      "type": "النوع",
+      "address": "العنوان",
+      "status": "الحالة",
+      "actions": "الإجراءات"
+    },
+    "fields": {
+      "code": "رمز المستودع",
+      "codePlaceholder": "DEP-SFAX",
+      "libelleFr": "التسمية (بالفرنسية)",
+      "libelleAr": "التسمية (بالعربية)",
+      "typeDepot": "نوع المستودع",
+      "adresse": "العنوان",
+      "estDefaut": "تعيين كمستودع افتراضي"
+    },
+    "actions": {
+      "setDefault": "تعيين كافتراضي",
+      "activate": "تفعيل",
+      "deactivate": "تعطيل"
+    },
+    "toasts": {
+      "created": "تم إنشاء المستودع بنجاح.",
+      "updated": "تم تحديث المستودع بنجاح.",
+      "setDefault": "تم تحديث المستودع الافتراضي.",
+      "activated": "تم تفعيل المستودع.",
+      "deactivated": "تم تعطيل المستودع."
+    }
+  },
+  "stock": {
+    "levels": {
+      "title": "وضعية المخزون",
+      "subtitle": "الأرصدة حسب المستودع، الكميات المتاحة، التنبيهات والتقييم حسب التكلفة المتوسطة المرجحة (CUMP).",
+      "searchPlaceholder": "ابحث عن مادة بالرمز أو التسمية...",
+      "allWarehouses": "كل المستودعات",
+      "alertOnly": "تحت عتبة التنبيه فقط",
+      "nonZeroOnly": "المخزون غير الصفري فقط",
+      "manualAdjustment": "تسوية يدوية",
+      "emptyTitle": "لا يوجد مخزون مسجل",
+      "emptyDescription": "قم بتسجيل إدخال أو تسوية يدوية لبدء متابعة أرصدة المخزون.",
+      "kpis": {
+        "stockedLines": "المواد المتابعة في المخزون",
+        "alertLines": "في حالة تنبيه أو نفاد",
+        "totalValuation": "إجمالي قيمة المخزون (CUMP)"
+      },
+      "columns": {
+        "article": "المادة",
+        "warehouse": "المستودع",
+        "physical": "الفعلي",
+        "reserved": "المحجوز",
+        "available": "المتاح",
+        "alertThreshold": "عتبة التنبيه",
+        "cump": "التكلفة المتوسطة (د.ت)",
+        "valuation": "قيمة المخزون (د.ت)",
+        "status": "الحالة"
+      },
+      "statuses": {
+        "OK": "متوفر",
+        "SOUS_SEUIL": "تحت العتبة",
+        "RUPTURE": "نفاد",
+        "NEGATIF": "سالب"
+      }
+    },
+    "movements": {
+      "title": "دفتر حركات المخزون",
+      "subtitle": "سجل زمني غير قابل للتعديل لجميع حركات الإدخال والإخراج.",
+      "allWarehouses": "كل المستودعات",
+      "allArticles": "كل المواد",
+      "allTypes": "كل الأنواع",
+      "allDirections": "كل الاتجاهات",
+      "dateFrom": "من",
+      "dateTo": "إلى",
+      "emptyTitle": "لا توجد حركات مخزون",
+      "emptyDescription": "لم يتم العثور على أي حركة مطابقة للفلاتر المختارة.",
+      "directions": {
+        "ENTREE": "إدخال",
+        "SORTIE": "إخراج"
+      },
+      "types": {
+        "ENTREE_ACHAT": "إدخال شراء",
+        "SORTIE_VENTE": "إخراج بيع",
+        "RETOUR_CLIENT": "إرجاع حريف",
+        "RETOUR_FOURNISSEUR": "إرجاع مزوّد",
+        "TRANSFERT_SORTIE": "تحويل (إخراج)",
+        "TRANSFERT_ENTREE": "تحويل (إدخال)",
+        "INVENTAIRE_PLUS": "جرد (+)",
+        "INVENTAIRE_MOINS": "جرد (-)",
+        "AJUSTEMENT_MANUEL": "تسوية يدوية"
+      },
+      "columns": {
+        "date": "التاريخ",
+        "type": "النوع",
+        "warehouse": "المستودع",
+        "article": "المادة",
+        "directionQty": "الاتجاه والكمية",
+        "unitCost": "تكلفة الوحدة",
+        "totalValue": "القيمة الإجمالية",
+        "cumpAfter": "التكلفة المتوسطة بعد",
+        "stockAfter": "المخزون بعد",
+        "sourceDoc": "المستند المصدر",
+        "motif": "السبب"
+      }
+    },
+    "adjustment": {
+      "title": "تسوية يدوية للمخزون",
+      "description": "سجّل حركة إدخال أو إخراج استثنائية في الدفتر الدائم للمخزون.",
+      "warehouse": "المستودع",
+      "selectWarehouse": "اختر مستودعاً",
+      "article": "المادة المتابعة في المخزون",
+      "selectArticle": "اختر مادة متابعة في المخزون",
+      "noStockedArticles": "لا توجد مواد نشطة متابعة في المخزون. فعّل إدارة المخزون من بطاقة المادة في الدليل.",
+      "direction": "اتجاه الحركة",
+      "quantity": "الكمية",
+      "unitCost": "تكلفة الوحدة دون أداء (د.ت)",
+      "unitCostHint": "مطلوبة عند الإدخال إذا كانت التكلفة المتوسطة الحالية 0.000 د.ت.",
+      "motif": "سبب التسوية",
+      "motifPlaceholder": "مثال: رصيد افتتاحي أو تلف مسجل في المستودع",
+      "submit": "تأكيد التسوية",
+      "createdToast": "تم تسجيل تسوية المخزون بنجاح.",
+      "negativeWarningTitle": "تنبيه مخزون سالب",
+      "negativeWarningDescription": "تمت الموافقة على الحركة (سياسة التنبيه) مع رصيد مخزون سالب قدره {{stock}}."
+    },
+    "articleSection": {
+      "title": "إدارة المخزون",
+      "subtitle": "اضبط طريقة متابعة المخزون وعتبات التنبيه وسياسة المخزون السالب لهذه المادة.",
+      "managementMode": "نمط إدارة المخزون",
+      "modes": {
+        "NON_STOCKE": "غير مخزّن (خدمة / مصاريف)",
+        "QUANTITE": "متابعة بالكمية (CUMP)",
+        "SERIE": "الرقم التسلسلي (الدفعة 2)"
+      },
+      "negativePolicy": "سياسة المخزون السالب",
+      "policies": {
+        "HERITE_TENANT": "وراثة إعداد الشركة",
+        "BLOQUE": "منع الإخراج",
+        "ALERTE": "السماح مع تنبيه",
+        "AUTORISE": "السماح دون تقييد"
+      },
+      "alertThreshold": "عتبة التنبيه للمخزون",
+      "safetyStock": "مخزون الأمان"
+    }
+  }
+}

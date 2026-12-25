@@ -54,7 +54,11 @@ const articleFormSchema = z.object({
   type_entite_indexation_id: z.string().optional(),
   soumis_fodec: z.boolean(),
   prix_verrouille_facture: z.boolean(),
-  elements_lies_ids: z.array(z.string().uuid())
+  elements_lies_ids: z.array(z.string().uuid()),
+  mode_gestion_stock: z.enum(["NON_STOCKE", "QUANTITE", "SERIE"]),
+  politique_stock_negatif: z.enum(["HERITE_TENANT", "BLOQUE", "ALERTE", "AUTORISE"]),
+  seuil_alerte_stock: z.string().trim().optional(),
+  stock_securite: z.string().trim().optional()
 });
 
 type ArticleFormValues = z.infer<typeof articleFormSchema>;
@@ -98,7 +102,7 @@ export function ArticleDetailsForm({
   onChangeStatus,
   onCancel
 }: ArticleDetailsFormProps) {
-  const { t, i18n } = useTranslation(["referentials", "common", "errors"]);
+  const { t, i18n } = useTranslation(["referentials", "inventory", "common", "errors"]);
   const isArabic = i18n.language === "ar";
   const [pendingStatus, setPendingStatus] = React.useState<ArticleStatus | null>(null);
 
@@ -121,6 +125,12 @@ export function ArticleDetailsForm({
   );
 
   const initialFamilyId = article?.famille_id ?? defaultFamily?.id ?? families[0]?.id ?? "";
+  const initialFamilyObj = families.find((f) => f.id === initialFamilyId);
+  const initialNatureCode = initialFamilyObj?.nature.code.toUpperCase() ?? "";
+  const defaultCreateStockMode: "NON_STOCKE" | "QUANTITE" =
+    ["BIEN", "MARCHANDISE", "PRODUIT_FINI", "MATERIEL"].includes(initialNatureCode)
+      ? "QUANTITE"
+      : "NON_STOCKE";
   const initialSubFamilyId =
     article?.sous_famille_id ??
     defaultSubFamily?.id ??
@@ -142,7 +152,11 @@ export function ArticleDetailsForm({
       type_entite_indexation_id: article?.type_entite_indexation_id ?? "",
       soumis_fodec: article?.soumis_fodec ?? false,
       prix_verrouille_facture: article?.prix_verrouille_facture ?? true,
-      elements_lies_ids: article?.elements_lies_ids ?? []
+      elements_lies_ids: article?.elements_lies_ids ?? [],
+      mode_gestion_stock: article?.mode_gestion_stock ?? (mode === "create" ? defaultCreateStockMode : "NON_STOCKE"),
+      politique_stock_negatif: article?.politique_stock_negatif ?? "HERITE_TENANT",
+      seuil_alerte_stock: article?.seuil_alerte_stock ?? "",
+      stock_securite: article?.stock_securite ?? ""
     }
   });
 
@@ -180,7 +194,12 @@ export function ArticleDetailsForm({
       type_entite_indexation_id: article?.type_entite_indexation_id ?? "",
       soumis_fodec: article?.soumis_fodec ?? false,
       prix_verrouille_facture: article?.prix_verrouille_facture ?? true,
-      elements_lies_ids: article?.elements_lies_ids ?? []
+      elements_lies_ids: article?.elements_lies_ids ?? [],
+      mode_gestion_stock:
+        article?.mode_gestion_stock ?? (mode === "create" ? defaultCreateStockMode : "NON_STOCKE"),
+      politique_stock_negatif: article?.politique_stock_negatif ?? "HERITE_TENANT",
+      seuil_alerte_stock: article?.seuil_alerte_stock ?? "",
+      stock_securite: article?.stock_securite ?? ""
     });
     const nextCharMap: Record<string, { valeur_texte: string; valeur_vocabulaire_id: string }> = {};
     for (const c of article?.caracteristiques ?? []) {
@@ -206,6 +225,7 @@ export function ArticleDetailsForm({
   const watchedTypeArticleId = form.watch("type_article_id");
   const watchedMarqueId = form.watch("marque_id") ?? "";
   const watchedModeleId = form.watch("modele_id") ?? "";
+  const watchedStockMode = form.watch("mode_gestion_stock");
 
   // Cascade TYPE_ARTICLE -> MARQUE -> MODELE
   const allBrandsQuery = useVocabulariesByTypeCodeQuery("MARQUE");
@@ -344,6 +364,15 @@ export function ArticleDetailsForm({
       })
       .filter((c): c is NonNullable<typeof c> => c !== null);
 
+    const seuilAlerte =
+      values.mode_gestion_stock !== "NON_STOCKE" && values.seuil_alerte_stock?.trim()
+        ? values.seuil_alerte_stock.trim()
+        : null;
+    const stockSecurite =
+      values.mode_gestion_stock !== "NON_STOCKE" && values.stock_securite?.trim()
+        ? values.stock_securite.trim()
+        : null;
+
     if (mode === "create") {
       await onCreate({
         code: values.code.trim().toUpperCase(),
@@ -359,6 +388,10 @@ export function ArticleDetailsForm({
         soumis_fodec: values.soumis_fodec,
         prix_verrouille_facture: values.prix_verrouille_facture,
         elements_lies_ids: values.elements_lies_ids,
+        mode_gestion_stock: values.mode_gestion_stock,
+        politique_stock_negatif: values.politique_stock_negatif,
+        seuil_alerte_stock: seuilAlerte,
+        stock_securite: stockSecurite,
         caracteristiques
       });
     } else if (article) {
@@ -377,6 +410,10 @@ export function ArticleDetailsForm({
         soumis_fodec: values.soumis_fodec,
         prix_verrouille_facture: values.prix_verrouille_facture,
         elements_lies_ids: values.elements_lies_ids,
+        mode_gestion_stock: values.mode_gestion_stock,
+        politique_stock_negatif: values.politique_stock_negatif,
+        seuil_alerte_stock: seuilAlerte,
+        stock_securite: stockSecurite,
         caracteristiques,
         version_lock: article.version_lock
       });
@@ -770,6 +807,104 @@ export function ArticleDetailsForm({
               </div>
             )}
           />
+
+          <Separator />
+
+          {/* Stock Management Section */}
+          <div className="space-y-3 rounded-md border border-border bg-muted/20 p-4">
+            <div className="space-y-0.5">
+              <h3 className="text-sm font-semibold text-foreground">
+                {t("inventory:stock.articleSection.title")}
+              </h3>
+              <p className="text-xs text-muted-foreground">
+                {t("inventory:stock.articleSection.subtitle")}
+              </p>
+            </div>
+
+            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="art-mode-gestion-stock">
+                  {t("inventory:stock.articleSection.managementMode")}
+                </Label>
+                <select
+                  id="art-mode-gestion-stock"
+                  disabled={!canManage || isSubmitting}
+                  {...form.register("mode_gestion_stock")}
+                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                >
+                  <option value="NON_STOCKE">
+                    {t("inventory:stock.articleSection.modes.NON_STOCKE")}
+                  </option>
+                  <option value="QUANTITE">
+                    {t("inventory:stock.articleSection.modes.QUANTITE")}
+                  </option>
+                  <option value="SERIE">
+                    {t("inventory:stock.articleSection.modes.SERIE")}
+                  </option>
+                </select>
+              </div>
+
+              <div className="space-y-1.5">
+                <Label htmlFor="art-politique-stock-negatif">
+                  {t("inventory:stock.articleSection.negativePolicy")}
+                </Label>
+                <select
+                  id="art-politique-stock-negatif"
+                  disabled={!canManage || isSubmitting || watchedStockMode === "NON_STOCKE"}
+                  {...form.register("politique_stock_negatif")}
+                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-50"
+                >
+                  <option value="HERITE_TENANT">
+                    {t("inventory:stock.articleSection.policies.HERITE_TENANT")}
+                  </option>
+                  <option value="BLOQUE">
+                    {t("inventory:stock.articleSection.policies.BLOQUE")}
+                  </option>
+                  <option value="ALERTE">
+                    {t("inventory:stock.articleSection.policies.ALERTE")}
+                  </option>
+                  <option value="AUTORISE">
+                    {t("inventory:stock.articleSection.policies.AUTORISE")}
+                  </option>
+                </select>
+              </div>
+
+              {watchedStockMode !== "NON_STOCKE" && (
+                <>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="art-seuil-alerte-stock">
+                      {t("inventory:stock.articleSection.alertThreshold")}
+                    </Label>
+                    <Input
+                      id="art-seuil-alerte-stock"
+                      type="number"
+                      step="0.001"
+                      min="0"
+                      dir="ltr"
+                      className="tabular-nums"
+                      disabled={!canManage || isSubmitting}
+                      {...form.register("seuil_alerte_stock")}
+                    />
+                  </div>
+                  <div className="space-y-1.5">
+                    <Label htmlFor="art-stock-securite">
+                      {t("inventory:stock.articleSection.safetyStock")}
+                    </Label>
+                    <Input
+                      id="art-stock-securite"
+                      type="number"
+                      step="0.001"
+                      min="0"
+                      dir="ltr"
+                      className="tabular-nums"
+                      disabled={!canManage || isSubmitting}
+                      {...form.register("stock_securite")}
+                    />
+                  </div>
+                </>
+              )}
+            </div>
+          </div>
 
           <Separator />
 

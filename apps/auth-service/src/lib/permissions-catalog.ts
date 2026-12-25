@@ -29,6 +29,7 @@ export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
   { code: "vocabularies:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.vocabulariesManage" },
   { code: "sectors:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.sectorsManage" },
   { code: "customers:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.customersManage" },
+  { code: "suppliers:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.suppliersManage" },
   { code: "products:manage", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.productsManage" },
   { code: "referentials.characteristic_profiles.read", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.characteristicProfilesRead" },
   { code: "referentials.characteristic_profiles.write", type: "ACTION", module: "REFERENTIALS", label_key: "permissions.referentials.characteristicProfilesWrite" },
@@ -85,5 +86,15 @@ export const V1_PERMISSIONS_CATALOG: readonly PermissionSeedDefinition[] = [
   { code: "remittance:manage", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.remittanceManage" },
   { code: "withholding_tax:cancel", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.withholdingTaxCancel" },
   { code: "cash_session:operate", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.cashSessionOperate" },
-  { code: "cash_session:close", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.cashSessionClose" }
+  { code: "cash_session:close", type: "ACTION", module: "TREASURY", label_key: "permissions.treasury.cashSessionClose" },
+
+  // Module INVENTORY (07-inventory-stock — Phase 2 Lot 1)
+  { code: "menu:inventory", type: "MENU", module: "INVENTORY", label_key: "permissions.inventory.menuInventory" },
+  { code: "inventory:read", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.read" },
+  { code: "warehouse:manage", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.warehouseManage" },
+  { code: "stock:adjust", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockAdjust" },
+  { code: "stock_transfer:create", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockTransferCreate" },
+  { code: "stock_transfer:validate", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockTransferValidate" },
+  { code: "stock_inventory:create", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockInventoryCreate" },
+  { code: "stock_inventory:validate", type: "ACTION", module: "INVENTORY", label_key: "permissions.inventory.stockInventoryValidate" }
 ] as const;

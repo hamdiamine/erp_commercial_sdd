@@ -193,6 +193,8 @@ export interface UpdateVatRateStatusInput {
 // Catalog (Lot 3A — Families, Recursive Sub-Families, Articles without price)
 // ============================================================================
 export type ArticleStatus = "ACTIF" | "INACTIF" | "OBSOLETE";
+export type StockManagementMode = "NON_STOCKE" | "QUANTITE" | "SERIE";
+export type NegativeStockPolicy = "HERITE_TENANT" | "BLOQUE" | "ALERTE" | "AUTORISE";
 
 export interface CatalogVocabularySummary {
   id: string;
@@ -278,6 +280,10 @@ export interface ArticleService {
   soumis_fodec: boolean;
   prix_verrouille_facture: boolean;
   elements_lies_ids: string[];
+  mode_gestion_stock?: StockManagementMode;
+  politique_stock_negatif?: NegativeStockPolicy;
+  seuil_alerte_stock?: string | null;
+  stock_securite?: string | null;
   caracteristiques: ArticleCharacteristic[];
   statut: ArticleStatus;
   version_lock: number;
@@ -350,6 +356,10 @@ export interface CreateArticleServiceInput {
   soumis_fodec: boolean;
   prix_verrouille_facture: boolean;
   elements_lies_ids: string[];
+  mode_gestion_stock?: StockManagementMode;
+  politique_stock_negatif?: NegativeStockPolicy;
+  seuil_alerte_stock?: string | null;
+  stock_securite?: string | null;
   caracteristiques?: ArticleCharacteristicInput[];
 }
 
@@ -368,6 +378,10 @@ export interface UpdateArticleServiceInput {
   soumis_fodec?: boolean;
   prix_verrouille_facture?: boolean;
   elements_lies_ids?: string[];
+  mode_gestion_stock?: StockManagementMode;
+  politique_stock_negatif?: NegativeStockPolicy;
+  seuil_alerte_stock?: string | null;
+  stock_securite?: string | null;
   caracteristiques?: ArticleCharacteristicInput[];
   version_lock?: number;
 }

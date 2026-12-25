@@ -139,6 +139,18 @@
     "ERR-REM-CANNOT-REVERT-HAS-OUTCOME": "لا يمكن إرجاع الكشف إلى مسودة بعد تسجيل تحصيل أو رفض لإحدى وثائقه.",
     "ERR-PARAM-INVALID-ENUM-VALUE": "القيمة المدخلة غير مسموح بها لهذا الإعداد.",
     "ERR-CASH-NO-OPEN-SESSION": "لا توجد جلسة صندوق مفتوحة لهذا الحساب.",
+    "ERR-FRN-NOT-FOUND": "المزوّد غير موجود.",
+    "ERR-FRN-DUPLICATE-CODE": "رمز المزوّد مستخدم مسبقاً في شركتك.",
+    "ERR-FRN-TAX-ID-REQUIRED": "المعرّف الجبائي إجباري للمزوّد المحلي أو الإدارة العمومية.",
+    "ERR-STK-WAREHOUSE-NOT-FOUND": "المستودع غير موجود.",
+    "ERR-STK-DUPLICATE-WAREHOUSE-CODE": "رمز المستودع مستخدم مسبقاً في شركتك.",
+    "ERR-STK-CANNOT-DEACTIVATE-DEFAULT-WAREHOUSE": "لا يمكن تعطيل المستودع الافتراضي. يرجى تعيين مستودع افتراضي آخر أولاً.",
+    "ERR-STK-WAREHOUSE-HAS-STOCK": "لا يمكن تعطيل مستودع يحتوي على مخزون فعلي أو محجوز غير صفري.",
+    "ERR-STK-WAREHOUSE-INACTIVE": "هذا المستودع غير نشط.",
+    "ERR-STK-INSUFFICIENT-STOCK": "المخزون غير كافٍ: السياسة النشطة تمنع المخزون السالب.",
+    "ERR-STK-ARTICLE-NOT-STOCKED": "هذه المادة مهيأة كغير مخزّنة.",
+    "ERR-STK-UNIT-COST-REQUIRED": "تكلفة الوحدة إجبارية عند الإدخال عندما تكون التكلفة المتوسطة الحالية صفراً.",
+    "ERR-STK-INVALID-QUANTITY": "يجب أن تكون الكمية أكبر قطعا من الصفر.",
     "NETWORK": "تعذر الاتصال بالخادم. تحقق من اتصالك بالإنترنت.",
     "UNKNOWN": "حدث خطأ غير متوقع."
   }

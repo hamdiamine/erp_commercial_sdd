@@ -7,10 +7,15 @@
     "home": "Tableau de bord",
     "groups": {
       "sales": "Ventes",
+      "inventory": "Stock",
       "treasury": "Trésorerie & Règlements",
       "security": "Sécurité",
       "settings": "Paramétrage"
     },
+    "stockLevels": "État de stock",
+    "stockMovements": "Grand Livre (Mouvements)",
+    "suppliers": "Fournisseurs",
+    "warehouses": "Dépôts",
     "client360": "Fiche Client 360°",
     "quotes": "Devis Clients",
     "orders": "Commandes Clients",
@@ -120,6 +125,9 @@
       "PAYMENT": "Règlement",
       "REMITTANCE": "Bordereau",
       "CLIENT": "Client",
+      "SUPPLIER": "Fournisseur",
+      "STOCK_TRANSFER": "Transfert stock",
+      "STOCK_INVENTORY": "Inventaire",
       "BANK_ACCOUNT": "Compte bancaire"
     },
     "statuses": {

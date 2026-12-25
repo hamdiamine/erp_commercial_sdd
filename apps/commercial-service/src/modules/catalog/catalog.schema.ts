@@ -2,8 +2,32 @@ import { z } from "zod";
 
 export const activeStatusSchema = z.enum(["ACTIF", "INACTIF"]);
 export const articleStatusSchema = z.enum(["ACTIF", "INACTIF", "OBSOLETE"]);
+export const stockManagementModeSchema = z.enum(["NON_STOCKE", "QUANTITE", "SERIE"]);
+export const negativeStockPolicySchema = z.enum(["HERITE_TENANT", "BLOQUE", "ALERTE", "AUTORISE"]);
 
 const DECIMAL_2_REGEX = /^\d{1,3}(\.\d{1,2})?$/;
+const DECIMAL_3_NON_NEG_REGEX = /^\d{1,9}(\.\d{1,3})?$/;
+
+function normalizeFixedDecimal3(raw: string): string {
+  const trimmed = raw.trim();
+  const [intPart = "0", fracPart = ""] = trimmed.split(".");
+  const normalizedInt = intPart.replace(/^0+(?=\d)/, "") || "0";
+  return `${normalizedInt}.${fracPart.padEnd(3, "0")}`;
+}
+
+const nonNegativeQty3Schema = z.preprocess(
+  (val: unknown) => {
+    if (val === "" || val === null || val === undefined) return null;
+    if (typeof val === "number" && Number.isFinite(val)) return String(val);
+    if (typeof val === "string") return val.trim();
+    return val;
+  },
+  z
+    .string()
+    .regex(DECIMAL_3_NON_NEG_REGEX, "Quantity threshold must be >= 0 with at most 3 decimals")
+    .transform((v) => normalizeFixedDecimal3(v))
+    .nullable()
+);
 
 function toDecimalString(val: unknown): unknown {
   if (typeof val === "number" && Number.isFinite(val)) {
@@ -165,7 +189,11 @@ export const createItemBodySchema = z.object({
   soumis_fodec: z.boolean().default(false),
   prix_verrouille_facture: z.boolean().default(true),
   elements_lies_ids: z.array(z.string().uuid()).default([]),
-  caracteristiques: z.array(articleCharacteristicInputSchema).default([])
+  caracteristiques: z.array(articleCharacteristicInputSchema).default([]),
+  mode_gestion_stock: stockManagementModeSchema.default("NON_STOCKE"),
+  politique_stock_negatif: negativeStockPolicySchema.default("HERITE_TENANT"),
+  seuil_alerte_stock: nonNegativeQty3Schema.optional(),
+  stock_securite: nonNegativeQty3Schema.optional()
 });
 
 export const updateItemBodySchema = z.object({
@@ -187,6 +215,10 @@ export const updateItemBodySchema = z.object({
   prix_verrouille_facture: z.boolean().optional(),
   elements_lies_ids: z.array(z.string().uuid()).optional(),
   caracteristiques: z.array(articleCharacteristicInputSchema).optional(),
+  mode_gestion_stock: stockManagementModeSchema.optional(),
+  politique_stock_negatif: negativeStockPolicySchema.optional(),
+  seuil_alerte_stock: nonNegativeQty3Schema.optional(),
+  stock_securite: nonNegativeQty3Schema.optional(),
   version_lock: z.number().int().min(1).optional()
 });
 

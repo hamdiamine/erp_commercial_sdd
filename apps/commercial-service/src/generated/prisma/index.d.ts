@@ -228,6 +228,26 @@ export type BankRemittanceLine = $Result.DefaultSelection<Prisma.$BankRemittance
  * 
  */
 export type PaymentRegularization = $Result.DefaultSelection<Prisma.$PaymentRegularizationPayload>
+/**
+ * Model Supplier
+ * 
+ */
+export type Supplier = $Result.DefaultSelection<Prisma.$SupplierPayload>
+/**
+ * Model Warehouse
+ * 
+ */
+export type Warehouse = $Result.DefaultSelection<Prisma.$WarehousePayload>
+/**
+ * Model StockLevel
+ * 
+ */
+export type StockLevel = $Result.DefaultSelection<Prisma.$StockLevelPayload>
+/**
+ * Model StockMovement
+ * 
+ */
+export type StockMovement = $Result.DefaultSelection<Prisma.$StockMovementPayload>
 
 /**
  * Enums
@@ -587,6 +607,93 @@ export const CreditNoteStatus: {
 
 export type CreditNoteStatus = (typeof CreditNoteStatus)[keyof typeof CreditNoteStatus]
 
+
+export const StockManagementMode: {
+  NON_STOCKE: 'NON_STOCKE',
+  QUANTITE: 'QUANTITE',
+  SERIE: 'SERIE'
+};
+
+export type StockManagementMode = (typeof StockManagementMode)[keyof typeof StockManagementMode]
+
+
+export const NegativeStockPolicy: {
+  HERITE_TENANT: 'HERITE_TENANT',
+  BLOQUE: 'BLOQUE',
+  ALERTE: 'ALERTE',
+  AUTORISE: 'AUTORISE'
+};
+
+export type NegativeStockPolicy = (typeof NegativeStockPolicy)[keyof typeof NegativeStockPolicy]
+
+
+export const WarehouseType: {
+  PRINCIPAL: 'PRINCIPAL',
+  SAV: 'SAV',
+  DEMO: 'DEMO',
+  TRANSIT: 'TRANSIT',
+  AUTRE: 'AUTRE'
+};
+
+export type WarehouseType = (typeof WarehouseType)[keyof typeof WarehouseType]
+
+
+export const StockMovementType: {
+  ENTREE_ACHAT: 'ENTREE_ACHAT',
+  SORTIE_VENTE: 'SORTIE_VENTE',
+  RETOUR_CLIENT: 'RETOUR_CLIENT',
+  RETOUR_FOURNISSEUR: 'RETOUR_FOURNISSEUR',
+  TRANSFERT_SORTIE: 'TRANSFERT_SORTIE',
+  TRANSFERT_ENTREE: 'TRANSFERT_ENTREE',
+  INVENTAIRE_PLUS: 'INVENTAIRE_PLUS',
+  INVENTAIRE_MOINS: 'INVENTAIRE_MOINS',
+  AJUSTEMENT_MANUEL: 'AJUSTEMENT_MANUEL'
+};
+
+export type StockMovementType = (typeof StockMovementType)[keyof typeof StockMovementType]
+
+
+export const StockMovementDirection: {
+  ENTREE: 'ENTREE',
+  SORTIE: 'SORTIE'
+};
+
+export type StockMovementDirection = (typeof StockMovementDirection)[keyof typeof StockMovementDirection]
+
+
+export const StockSourceDocType: {
+  GOODS_RECEIPT: 'GOODS_RECEIPT',
+  SUPPLIER_INVOICE: 'SUPPLIER_INVOICE',
+  SUPPLIER_CREDIT_NOTE: 'SUPPLIER_CREDIT_NOTE',
+  DELIVERY_NOTE: 'DELIVERY_NOTE',
+  INVOICE: 'INVOICE',
+  CREDIT_NOTE: 'CREDIT_NOTE',
+  STOCK_TRANSFER: 'STOCK_TRANSFER',
+  STOCK_INVENTORY: 'STOCK_INVENTORY',
+  MANUAL_ADJUSTMENT: 'MANUAL_ADJUSTMENT'
+};
+
+export type StockSourceDocType = (typeof StockSourceDocType)[keyof typeof StockSourceDocType]
+
+
+export const SupplierCategory: {
+  LOCAL: 'LOCAL',
+  ETRANGER: 'ETRANGER',
+  ETAT: 'ETAT',
+  AUTRE: 'AUTRE'
+};
+
+export type SupplierCategory = (typeof SupplierCategory)[keyof typeof SupplierCategory]
+
+
+export const SupplierVatRegime: {
+  ASSUJETTI: 'ASSUJETTI',
+  NON_ASSUJETTI: 'NON_ASSUJETTI',
+  SUSPENSION: 'SUSPENSION'
+};
+
+export type SupplierVatRegime = (typeof SupplierVatRegime)[keyof typeof SupplierVatRegime]
+
 }
 
 export type ActiveStatus = $Enums.ActiveStatus
@@ -732,6 +839,38 @@ export const CreditNoteNature: typeof $Enums.CreditNoteNature
 export type CreditNoteStatus = $Enums.CreditNoteStatus
 
 export const CreditNoteStatus: typeof $Enums.CreditNoteStatus
+
+export type StockManagementMode = $Enums.StockManagementMode
+
+export const StockManagementMode: typeof $Enums.StockManagementMode
+
+export type NegativeStockPolicy = $Enums.NegativeStockPolicy
+
+export const NegativeStockPolicy: typeof $Enums.NegativeStockPolicy
+
+export type WarehouseType = $Enums.WarehouseType
+
+export const WarehouseType: typeof $Enums.WarehouseType
+
+export type StockMovementType = $Enums.StockMovementType
+
+export const StockMovementType: typeof $Enums.StockMovementType
+
+export type StockMovementDirection = $Enums.StockMovementDirection
+
+export const StockMovementDirection: typeof $Enums.StockMovementDirection
+
+export type StockSourceDocType = $Enums.StockSourceDocType
+
+export const StockSourceDocType: typeof $Enums.StockSourceDocType
+
+export type SupplierCategory = $Enums.SupplierCategory
+
+export const SupplierCategory: typeof $Enums.SupplierCategory
+
+export type SupplierVatRegime = $Enums.SupplierVatRegime
+
+export const SupplierVatRegime: typeof $Enums.SupplierVatRegime
 
 /**
  * ##  Prisma Client ʲˢ
@@ -1280,6 +1419,46 @@ export class PrismaClient<
     * ```
     */
   get paymentRegularization(): Prisma.PaymentRegularizationDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.supplier`: Exposes CRUD operations for the **Supplier** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Suppliers
+    * const suppliers = await prisma.supplier.findMany()
+    * ```
+    */
+  get supplier(): Prisma.SupplierDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.warehouse`: Exposes CRUD operations for the **Warehouse** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more Warehouses
+    * const warehouses = await prisma.warehouse.findMany()
+    * ```
+    */
+  get warehouse(): Prisma.WarehouseDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.stockLevel`: Exposes CRUD operations for the **StockLevel** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StockLevels
+    * const stockLevels = await prisma.stockLevel.findMany()
+    * ```
+    */
+  get stockLevel(): Prisma.StockLevelDelegate<ExtArgs, ClientOptions>;
+
+  /**
+   * `prisma.stockMovement`: Exposes CRUD operations for the **StockMovement** model.
+    * Example usage:
+    * ```ts
+    * // Fetch zero or more StockMovements
+    * const stockMovements = await prisma.stockMovement.findMany()
+    * ```
+    */
+  get stockMovement(): Prisma.StockMovementDelegate<ExtArgs, ClientOptions>;
 }
 
 export namespace Prisma {
@@ -1763,7 +1942,11 @@ export namespace Prisma {
     PaymentAllocation: 'PaymentAllocation',
     BankRemittance: 'BankRemittance',
     BankRemittanceLine: 'BankRemittanceLine',
-    PaymentRegularization: 'PaymentRegularization'
+    PaymentRegularization: 'PaymentRegularization',
+    Supplier: 'Supplier',
+    Warehouse: 'Warehouse',
+    StockLevel: 'StockLevel',
+    StockMovement: 'StockMovement'
   };
 
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
@@ -1782,7 +1965,7 @@ export namespace Prisma {
       omit: GlobalOmitOptions
     }
     meta: {
-      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "characteristicProfile" | "characteristicProfileLine" | "articleCharacteristic" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction" | "customerCategory" | "customer" | "priceList" | "priceListLine" | "penaltyFormula" | "documentSequence" | "salesQuote" | "salesQuoteLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "paymentSchedule" | "salesCreditNote" | "salesCreditNoteLine" | "creditNoteInvoiceLink" | "deliveryNote" | "deliveryNoteLine" | "invoiceDeliveryNoteLink" | "treasuryAccount" | "treasuryMovement" | "customerPayment" | "withholdingTax" | "paymentAllocation" | "bankRemittance" | "bankRemittanceLine" | "paymentRegularization"
+      modelProps: "generalParameter" | "vocabularyType" | "vocabulary" | "vocabularyHierarchy" | "sectorZone" | "vatRate" | "articleFamily" | "articleSubFamily" | "articleService" | "characteristicProfile" | "characteristicProfileLine" | "articleCharacteristic" | "pricing" | "pricingPeriod" | "paymentTerm" | "reasonAction" | "customerCategory" | "customer" | "priceList" | "priceListLine" | "penaltyFormula" | "documentSequence" | "salesQuote" | "salesQuoteLine" | "salesOrder" | "salesOrderLine" | "salesInvoice" | "salesInvoiceLine" | "paymentSchedule" | "salesCreditNote" | "salesCreditNoteLine" | "creditNoteInvoiceLink" | "deliveryNote" | "deliveryNoteLine" | "invoiceDeliveryNoteLink" | "treasuryAccount" | "treasuryMovement" | "customerPayment" | "withholdingTax" | "paymentAllocation" | "bankRemittance" | "bankRemittanceLine" | "paymentRegularization" | "supplier" | "warehouse" | "stockLevel" | "stockMovement"
       txIsolationLevel: Prisma.TransactionIsolationLevel
     }
     model: {
@@ -4968,6 +5151,302 @@ export namespace Prisma {
           }
         }
       }
+      Supplier: {
+        payload: Prisma.$SupplierPayload<ExtArgs>
+        fields: Prisma.SupplierFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.SupplierFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.SupplierFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
+          }
+          findFirst: {
+            args: Prisma.SupplierFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.SupplierFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
+          }
+          findMany: {
+            args: Prisma.SupplierFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>[]
+          }
+          create: {
+            args: Prisma.SupplierCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
+          }
+          createMany: {
+            args: Prisma.SupplierCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.SupplierCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>[]
+          }
+          delete: {
+            args: Prisma.SupplierDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
+          }
+          update: {
+            args: Prisma.SupplierUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
+          }
+          deleteMany: {
+            args: Prisma.SupplierDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.SupplierUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.SupplierUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>[]
+          }
+          upsert: {
+            args: Prisma.SupplierUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$SupplierPayload>
+          }
+          aggregate: {
+            args: Prisma.SupplierAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateSupplier>
+          }
+          groupBy: {
+            args: Prisma.SupplierGroupByArgs<ExtArgs>
+            result: $Utils.Optional<SupplierGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.SupplierCountArgs<ExtArgs>
+            result: $Utils.Optional<SupplierCountAggregateOutputType> | number
+          }
+        }
+      }
+      Warehouse: {
+        payload: Prisma.$WarehousePayload<ExtArgs>
+        fields: Prisma.WarehouseFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.WarehouseFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WarehousePayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.WarehouseFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WarehousePayload>
+          }
+          findFirst: {
+            args: Prisma.WarehouseFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WarehousePayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.WarehouseFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WarehousePayload>
+          }
+          findMany: {
+            args: Prisma.WarehouseFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WarehousePayload>[]
+          }
+          create: {
+            args: Prisma.WarehouseCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WarehousePayload>
+          }
+          createMany: {
+            args: Prisma.WarehouseCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.WarehouseCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WarehousePayload>[]
+          }
+          delete: {
+            args: Prisma.WarehouseDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WarehousePayload>
+          }
+          update: {
+            args: Prisma.WarehouseUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WarehousePayload>
+          }
+          deleteMany: {
+            args: Prisma.WarehouseDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.WarehouseUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.WarehouseUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WarehousePayload>[]
+          }
+          upsert: {
+            args: Prisma.WarehouseUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$WarehousePayload>
+          }
+          aggregate: {
+            args: Prisma.WarehouseAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateWarehouse>
+          }
+          groupBy: {
+            args: Prisma.WarehouseGroupByArgs<ExtArgs>
+            result: $Utils.Optional<WarehouseGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.WarehouseCountArgs<ExtArgs>
+            result: $Utils.Optional<WarehouseCountAggregateOutputType> | number
+          }
+        }
+      }
+      StockLevel: {
+        payload: Prisma.$StockLevelPayload<ExtArgs>
+        fields: Prisma.StockLevelFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StockLevelFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockLevelPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StockLevelFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockLevelPayload>
+          }
+          findFirst: {
+            args: Prisma.StockLevelFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockLevelPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StockLevelFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockLevelPayload>
+          }
+          findMany: {
+            args: Prisma.StockLevelFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockLevelPayload>[]
+          }
+          create: {
+            args: Prisma.StockLevelCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockLevelPayload>
+          }
+          createMany: {
+            args: Prisma.StockLevelCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StockLevelCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockLevelPayload>[]
+          }
+          delete: {
+            args: Prisma.StockLevelDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockLevelPayload>
+          }
+          update: {
+            args: Prisma.StockLevelUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockLevelPayload>
+          }
+          deleteMany: {
+            args: Prisma.StockLevelDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StockLevelUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StockLevelUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockLevelPayload>[]
+          }
+          upsert: {
+            args: Prisma.StockLevelUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockLevelPayload>
+          }
+          aggregate: {
+            args: Prisma.StockLevelAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStockLevel>
+          }
+          groupBy: {
+            args: Prisma.StockLevelGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StockLevelGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StockLevelCountArgs<ExtArgs>
+            result: $Utils.Optional<StockLevelCountAggregateOutputType> | number
+          }
+        }
+      }
+      StockMovement: {
+        payload: Prisma.$StockMovementPayload<ExtArgs>
+        fields: Prisma.StockMovementFieldRefs
+        operations: {
+          findUnique: {
+            args: Prisma.StockMovementFindUniqueArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockMovementPayload> | null
+          }
+          findUniqueOrThrow: {
+            args: Prisma.StockMovementFindUniqueOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockMovementPayload>
+          }
+          findFirst: {
+            args: Prisma.StockMovementFindFirstArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockMovementPayload> | null
+          }
+          findFirstOrThrow: {
+            args: Prisma.StockMovementFindFirstOrThrowArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockMovementPayload>
+          }
+          findMany: {
+            args: Prisma.StockMovementFindManyArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockMovementPayload>[]
+          }
+          create: {
+            args: Prisma.StockMovementCreateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockMovementPayload>
+          }
+          createMany: {
+            args: Prisma.StockMovementCreateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          createManyAndReturn: {
+            args: Prisma.StockMovementCreateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockMovementPayload>[]
+          }
+          delete: {
+            args: Prisma.StockMovementDeleteArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockMovementPayload>
+          }
+          update: {
+            args: Prisma.StockMovementUpdateArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockMovementPayload>
+          }
+          deleteMany: {
+            args: Prisma.StockMovementDeleteManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateMany: {
+            args: Prisma.StockMovementUpdateManyArgs<ExtArgs>
+            result: BatchPayload
+          }
+          updateManyAndReturn: {
+            args: Prisma.StockMovementUpdateManyAndReturnArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockMovementPayload>[]
+          }
+          upsert: {
+            args: Prisma.StockMovementUpsertArgs<ExtArgs>
+            result: $Utils.PayloadToResult<Prisma.$StockMovementPayload>
+          }
+          aggregate: {
+            args: Prisma.StockMovementAggregateArgs<ExtArgs>
+            result: $Utils.Optional<AggregateStockMovement>
+          }
+          groupBy: {
+            args: Prisma.StockMovementGroupByArgs<ExtArgs>
+            result: $Utils.Optional<StockMovementGroupByOutputType>[]
+          }
+          count: {
+            args: Prisma.StockMovementCountArgs<ExtArgs>
+            result: $Utils.Optional<StockMovementCountAggregateOutputType> | number
+          }
+        }
+      }
     }
   } & {
     other: {
@@ -5107,6 +5586,10 @@ export namespace Prisma {
     bankRemittance?: BankRemittanceOmit
     bankRemittanceLine?: BankRemittanceLineOmit
     paymentRegularization?: PaymentRegularizationOmit
+    supplier?: SupplierOmit
+    warehouse?: WarehouseOmit
+    stockLevel?: StockLevelOmit
+    stockMovement?: StockMovementOmit
   }
 
   /* Types for Logging */
@@ -5633,6 +6116,8 @@ export namespace Prisma {
     delivery_note_lines: number
     invoice_lines: number
     credit_note_lines: number
+    stock_levels: number
+    stock_movements: number
   }
 
   export type ArticleServiceCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -5644,6 +6129,8 @@ export namespace Prisma {
     delivery_note_lines?: boolean | ArticleServiceCountOutputTypeCountDelivery_note_linesArgs
     invoice_lines?: boolean | ArticleServiceCountOutputTypeCountInvoice_linesArgs
     credit_note_lines?: boolean | ArticleServiceCountOutputTypeCountCredit_note_linesArgs
+    stock_levels?: boolean | ArticleServiceCountOutputTypeCountStock_levelsArgs
+    stock_movements?: boolean | ArticleServiceCountOutputTypeCountStock_movementsArgs
   }
 
   // Custom InputTypes
@@ -5711,6 +6198,20 @@ export namespace Prisma {
    */
   export type ArticleServiceCountOutputTypeCountCredit_note_linesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SalesCreditNoteLineWhereInput
+  }
+
+  /**
+   * ArticleServiceCountOutputType without action
+   */
+  export type ArticleServiceCountOutputTypeCountStock_levelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockLevelWhereInput
+  }
+
+  /**
+   * ArticleServiceCountOutputType without action
+   */
+  export type ArticleServiceCountOutputTypeCountStock_movementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockMovementWhereInput
   }
 
 
@@ -5782,6 +6283,7 @@ export namespace Prisma {
 
   export type PaymentTermCountOutputType = {
     customers: number
+    suppliers: number
     quotes: number
     orders: number
     invoices: number
@@ -5789,6 +6291,7 @@ export namespace Prisma {
 
   export type PaymentTermCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customers?: boolean | PaymentTermCountOutputTypeCountCustomersArgs
+    suppliers?: boolean | PaymentTermCountOutputTypeCountSuppliersArgs
     quotes?: boolean | PaymentTermCountOutputTypeCountQuotesArgs
     orders?: boolean | PaymentTermCountOutputTypeCountOrdersArgs
     invoices?: boolean | PaymentTermCountOutputTypeCountInvoicesArgs
@@ -5810,6 +6313,13 @@ export namespace Prisma {
    */
   export type PaymentTermCountOutputTypeCountCustomersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: CustomerWhereInput
+  }
+
+  /**
+   * PaymentTermCountOutputType without action
+   */
+  export type PaymentTermCountOutputTypeCountSuppliersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupplierWhereInput
   }
 
   /**
@@ -6704,6 +7214,46 @@ export namespace Prisma {
    */
   export type BankRemittanceCountOutputTypeCountMovementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: TreasuryMovementWhereInput
+  }
+
+
+  /**
+   * Count Type WarehouseCountOutputType
+   */
+
+  export type WarehouseCountOutputType = {
+    stock_levels: number
+    stock_movements: number
+  }
+
+  export type WarehouseCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    stock_levels?: boolean | WarehouseCountOutputTypeCountStock_levelsArgs
+    stock_movements?: boolean | WarehouseCountOutputTypeCountStock_movementsArgs
+  }
+
+  // Custom InputTypes
+  /**
+   * WarehouseCountOutputType without action
+   */
+  export type WarehouseCountOutputTypeDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the WarehouseCountOutputType
+     */
+    select?: WarehouseCountOutputTypeSelect<ExtArgs> | null
+  }
+
+  /**
+   * WarehouseCountOutputType without action
+   */
+  export type WarehouseCountOutputTypeCountStock_levelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockLevelWhereInput
+  }
+
+  /**
+   * WarehouseCountOutputType without action
+   */
+  export type WarehouseCountOutputTypeCountStock_movementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockMovementWhereInput
   }
 
 
@@ -17222,10 +17772,14 @@ export namespace Prisma {
   }
 
   export type ArticleServiceAvgAggregateOutputType = {
+    seuil_alerte_stock: Decimal | null
+    stock_securite: Decimal | null
     version_lock: number | null
   }
 
   export type ArticleServiceSumAggregateOutputType = {
+    seuil_alerte_stock: Decimal | null
+    stock_securite: Decimal | null
     version_lock: number | null
   }
 
@@ -17244,6 +17798,10 @@ export namespace Prisma {
     type_entite_indexation_id: string | null
     soumis_fodec: boolean | null
     prix_verrouille_facture: boolean | null
+    mode_gestion_stock: $Enums.StockManagementMode | null
+    politique_stock_negatif: $Enums.NegativeStockPolicy | null
+    seuil_alerte_stock: Decimal | null
+    stock_securite: Decimal | null
     statut: $Enums.ArticleStatus | null
     created_at: Date | null
     created_by: string | null
@@ -17267,6 +17825,10 @@ export namespace Prisma {
     type_entite_indexation_id: string | null
     soumis_fodec: boolean | null
     prix_verrouille_facture: boolean | null
+    mode_gestion_stock: $Enums.StockManagementMode | null
+    politique_stock_negatif: $Enums.NegativeStockPolicy | null
+    seuil_alerte_stock: Decimal | null
+    stock_securite: Decimal | null
     statut: $Enums.ArticleStatus | null
     created_at: Date | null
     created_by: string | null
@@ -17291,6 +17853,10 @@ export namespace Prisma {
     soumis_fodec: number
     prix_verrouille_facture: number
     elements_lies_ids: number
+    mode_gestion_stock: number
+    politique_stock_negatif: number
+    seuil_alerte_stock: number
+    stock_securite: number
     statut: number
     created_at: number
     created_by: number
@@ -17302,10 +17868,14 @@ export namespace Prisma {
 
 
   export type ArticleServiceAvgAggregateInputType = {
+    seuil_alerte_stock?: true
+    stock_securite?: true
     version_lock?: true
   }
 
   export type ArticleServiceSumAggregateInputType = {
+    seuil_alerte_stock?: true
+    stock_securite?: true
     version_lock?: true
   }
 
@@ -17324,6 +17894,10 @@ export namespace Prisma {
     type_entite_indexation_id?: true
     soumis_fodec?: true
     prix_verrouille_facture?: true
+    mode_gestion_stock?: true
+    politique_stock_negatif?: true
+    seuil_alerte_stock?: true
+    stock_securite?: true
     statut?: true
     created_at?: true
     created_by?: true
@@ -17347,6 +17921,10 @@ export namespace Prisma {
     type_entite_indexation_id?: true
     soumis_fodec?: true
     prix_verrouille_facture?: true
+    mode_gestion_stock?: true
+    politique_stock_negatif?: true
+    seuil_alerte_stock?: true
+    stock_securite?: true
     statut?: true
     created_at?: true
     created_by?: true
@@ -17371,6 +17949,10 @@ export namespace Prisma {
     soumis_fodec?: true
     prix_verrouille_facture?: true
     elements_lies_ids?: true
+    mode_gestion_stock?: true
+    politique_stock_negatif?: true
+    seuil_alerte_stock?: true
+    stock_securite?: true
     statut?: true
     created_at?: true
     created_by?: true
@@ -17482,6 +18064,10 @@ export namespace Prisma {
     soumis_fodec: boolean
     prix_verrouille_facture: boolean
     elements_lies_ids: JsonValue
+    mode_gestion_stock: $Enums.StockManagementMode
+    politique_stock_negatif: $Enums.NegativeStockPolicy
+    seuil_alerte_stock: Decimal | null
+    stock_securite: Decimal | null
     statut: $Enums.ArticleStatus
     created_at: Date
     created_by: string
@@ -17525,6 +18111,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: boolean
+    mode_gestion_stock?: boolean
+    politique_stock_negatif?: boolean
+    seuil_alerte_stock?: boolean
+    stock_securite?: boolean
     statut?: boolean
     created_at?: boolean
     created_by?: boolean
@@ -17546,6 +18136,8 @@ export namespace Prisma {
     delivery_note_lines?: boolean | ArticleService$delivery_note_linesArgs<ExtArgs>
     invoice_lines?: boolean | ArticleService$invoice_linesArgs<ExtArgs>
     credit_note_lines?: boolean | ArticleService$credit_note_linesArgs<ExtArgs>
+    stock_levels?: boolean | ArticleService$stock_levelsArgs<ExtArgs>
+    stock_movements?: boolean | ArticleService$stock_movementsArgs<ExtArgs>
     _count?: boolean | ArticleServiceCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["articleService"]>
 
@@ -17565,6 +18157,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: boolean
+    mode_gestion_stock?: boolean
+    politique_stock_negatif?: boolean
+    seuil_alerte_stock?: boolean
+    stock_securite?: boolean
     statut?: boolean
     created_at?: boolean
     created_by?: boolean
@@ -17596,6 +18192,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: boolean
+    mode_gestion_stock?: boolean
+    politique_stock_negatif?: boolean
+    seuil_alerte_stock?: boolean
+    stock_securite?: boolean
     statut?: boolean
     created_at?: boolean
     created_by?: boolean
@@ -17627,6 +18227,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: boolean
+    mode_gestion_stock?: boolean
+    politique_stock_negatif?: boolean
+    seuil_alerte_stock?: boolean
+    stock_securite?: boolean
     statut?: boolean
     created_at?: boolean
     created_by?: boolean
@@ -17635,7 +18239,7 @@ export namespace Prisma {
     version_lock?: boolean
   }
 
-  export type ArticleServiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "type_article_id" | "marque_id" | "modele_id" | "designation_fr" | "designation_ar" | "famille_id" | "sous_famille_id" | "unite_id" | "type_entite_indexation_id" | "soumis_fodec" | "prix_verrouille_facture" | "elements_lies_ids" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["articleService"]>
+  export type ArticleServiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "type_article_id" | "marque_id" | "modele_id" | "designation_fr" | "designation_ar" | "famille_id" | "sous_famille_id" | "unite_id" | "type_entite_indexation_id" | "soumis_fodec" | "prix_verrouille_facture" | "elements_lies_ids" | "mode_gestion_stock" | "politique_stock_negatif" | "seuil_alerte_stock" | "stock_securite" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["articleService"]>
   export type ArticleServiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     famille?: boolean | ArticleFamilyDefaultArgs<ExtArgs>
     sous_famille?: boolean | ArticleSubFamilyDefaultArgs<ExtArgs>
@@ -17652,6 +18256,8 @@ export namespace Prisma {
     delivery_note_lines?: boolean | ArticleService$delivery_note_linesArgs<ExtArgs>
     invoice_lines?: boolean | ArticleService$invoice_linesArgs<ExtArgs>
     credit_note_lines?: boolean | ArticleService$credit_note_linesArgs<ExtArgs>
+    stock_levels?: boolean | ArticleService$stock_levelsArgs<ExtArgs>
+    stock_movements?: boolean | ArticleService$stock_movementsArgs<ExtArgs>
     _count?: boolean | ArticleServiceCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type ArticleServiceIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -17691,6 +18297,8 @@ export namespace Prisma {
       delivery_note_lines: Prisma.$DeliveryNoteLinePayload<ExtArgs>[]
       invoice_lines: Prisma.$SalesInvoiceLinePayload<ExtArgs>[]
       credit_note_lines: Prisma.$SalesCreditNoteLinePayload<ExtArgs>[]
+      stock_levels: Prisma.$StockLevelPayload<ExtArgs>[]
+      stock_movements: Prisma.$StockMovementPayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -17708,6 +18316,10 @@ export namespace Prisma {
       soumis_fodec: boolean
       prix_verrouille_facture: boolean
       elements_lies_ids: Prisma.JsonValue
+      mode_gestion_stock: $Enums.StockManagementMode
+      politique_stock_negatif: $Enums.NegativeStockPolicy
+      seuil_alerte_stock: Prisma.Decimal | null
+      stock_securite: Prisma.Decimal | null
       statut: $Enums.ArticleStatus
       created_at: Date
       created_by: string
@@ -18123,6 +18735,8 @@ export namespace Prisma {
     delivery_note_lines<T extends ArticleService$delivery_note_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$delivery_note_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DeliveryNoteLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoice_lines<T extends ArticleService$invoice_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$invoice_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesInvoiceLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     credit_note_lines<T extends ArticleService$credit_note_linesArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$credit_note_linesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesCreditNoteLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    stock_levels<T extends ArticleService$stock_levelsArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$stock_levelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    stock_movements<T extends ArticleService$stock_movementsArgs<ExtArgs> = {}>(args?: Subset<T, ArticleService$stock_movementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -18167,6 +18781,10 @@ export namespace Prisma {
     readonly soumis_fodec: FieldRef<"ArticleService", 'Boolean'>
     readonly prix_verrouille_facture: FieldRef<"ArticleService", 'Boolean'>
     readonly elements_lies_ids: FieldRef<"ArticleService", 'Json'>
+    readonly mode_gestion_stock: FieldRef<"ArticleService", 'StockManagementMode'>
+    readonly politique_stock_negatif: FieldRef<"ArticleService", 'NegativeStockPolicy'>
+    readonly seuil_alerte_stock: FieldRef<"ArticleService", 'Decimal'>
+    readonly stock_securite: FieldRef<"ArticleService", 'Decimal'>
     readonly statut: FieldRef<"ArticleService", 'ArticleStatus'>
     readonly created_at: FieldRef<"ArticleService", 'DateTime'>
     readonly created_by: FieldRef<"ArticleService", 'String'>
@@ -18815,6 +19433,54 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SalesCreditNoteLineScalarFieldEnum | SalesCreditNoteLineScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleService.stock_levels
+   */
+  export type ArticleService$stock_levelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+    where?: StockLevelWhereInput
+    orderBy?: StockLevelOrderByWithRelationInput | StockLevelOrderByWithRelationInput[]
+    cursor?: StockLevelWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockLevelScalarFieldEnum | StockLevelScalarFieldEnum[]
+  }
+
+  /**
+   * ArticleService.stock_movements
+   */
+  export type ArticleService$stock_movementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    where?: StockMovementWhereInput
+    orderBy?: StockMovementOrderByWithRelationInput | StockMovementOrderByWithRelationInput[]
+    cursor?: StockMovementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockMovementScalarFieldEnum | StockMovementScalarFieldEnum[]
   }
 
   /**
@@ -25161,6 +25827,7 @@ export namespace Prisma {
     updated_by?: boolean
     version_lock?: boolean
     customers?: boolean | PaymentTerm$customersArgs<ExtArgs>
+    suppliers?: boolean | PaymentTerm$suppliersArgs<ExtArgs>
     quotes?: boolean | PaymentTerm$quotesArgs<ExtArgs>
     orders?: boolean | PaymentTerm$ordersArgs<ExtArgs>
     invoices?: boolean | PaymentTerm$invoicesArgs<ExtArgs>
@@ -25233,6 +25900,7 @@ export namespace Prisma {
   export type PaymentTermOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "libelle_fr" | "libelle_ar" | "mode_reglement" | "base_calcul_echeance" | "nb_jours" | "fin_de_mois" | "nb_echeances" | "tranches_json" | "taux_rs_defaut" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["paymentTerm"]>
   export type PaymentTermInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     customers?: boolean | PaymentTerm$customersArgs<ExtArgs>
+    suppliers?: boolean | PaymentTerm$suppliersArgs<ExtArgs>
     quotes?: boolean | PaymentTerm$quotesArgs<ExtArgs>
     orders?: boolean | PaymentTerm$ordersArgs<ExtArgs>
     invoices?: boolean | PaymentTerm$invoicesArgs<ExtArgs>
@@ -25245,6 +25913,7 @@ export namespace Prisma {
     name: "PaymentTerm"
     objects: {
       customers: Prisma.$CustomerPayload<ExtArgs>[]
+      suppliers: Prisma.$SupplierPayload<ExtArgs>[]
       quotes: Prisma.$SalesQuotePayload<ExtArgs>[]
       orders: Prisma.$SalesOrderPayload<ExtArgs>[]
       invoices: Prisma.$SalesInvoicePayload<ExtArgs>[]
@@ -25663,6 +26332,7 @@ export namespace Prisma {
   export interface Prisma__PaymentTermClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     customers<T extends PaymentTerm$customersArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTerm$customersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    suppliers<T extends PaymentTerm$suppliersArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTerm$suppliersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     quotes<T extends PaymentTerm$quotesArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTerm$quotesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesQuotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     orders<T extends PaymentTerm$ordersArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTerm$ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoices<T extends PaymentTerm$invoicesArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTerm$invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -26122,6 +26792,30 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: CustomerScalarFieldEnum | CustomerScalarFieldEnum[]
+  }
+
+  /**
+   * PaymentTerm.suppliers
+   */
+  export type PaymentTerm$suppliersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    where?: SupplierWhereInput
+    orderBy?: SupplierOrderByWithRelationInput | SupplierOrderByWithRelationInput[]
+    cursor?: SupplierWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SupplierScalarFieldEnum | SupplierScalarFieldEnum[]
   }
 
   /**
@@ -66306,6 +67000,5101 @@ export namespace Prisma {
 
 
   /**
+   * Model Supplier
+   */
+
+  export type AggregateSupplier = {
+    _count: SupplierCountAggregateOutputType | null
+    _avg: SupplierAvgAggregateOutputType | null
+    _sum: SupplierSumAggregateOutputType | null
+    _min: SupplierMinAggregateOutputType | null
+    _max: SupplierMaxAggregateOutputType | null
+  }
+
+  export type SupplierAvgAggregateOutputType = {
+    delai_paiement_jours: number | null
+    version_lock: number | null
+  }
+
+  export type SupplierSumAggregateOutputType = {
+    delai_paiement_jours: number | null
+    version_lock: number | null
+  }
+
+  export type SupplierMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    raison_sociale: string | null
+    matricule_fiscal: string | null
+    registre_rne: string | null
+    categorie_fournisseur: $Enums.SupplierCategory | null
+    regime_tva: $Enums.SupplierVatRegime | null
+    delai_paiement_jours: number | null
+    devise_defaut: string | null
+    modalite_paiement_id: string | null
+    email: string | null
+    telephone: string | null
+    adresse: string | null
+    ville: string | null
+    code_postal: string | null
+    pays: string | null
+    notes: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type SupplierMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    raison_sociale: string | null
+    matricule_fiscal: string | null
+    registre_rne: string | null
+    categorie_fournisseur: $Enums.SupplierCategory | null
+    regime_tva: $Enums.SupplierVatRegime | null
+    delai_paiement_jours: number | null
+    devise_defaut: string | null
+    modalite_paiement_id: string | null
+    email: string | null
+    telephone: string | null
+    adresse: string | null
+    ville: string | null
+    code_postal: string | null
+    pays: string | null
+    notes: string | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type SupplierCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    raison_sociale: number
+    matricule_fiscal: number
+    registre_rne: number
+    categorie_fournisseur: number
+    regime_tva: number
+    delai_paiement_jours: number
+    devise_defaut: number
+    modalite_paiement_id: number
+    email: number
+    telephone: number
+    adresse: number
+    ville: number
+    code_postal: number
+    pays: number
+    notes: number
+    contacts_json: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type SupplierAvgAggregateInputType = {
+    delai_paiement_jours?: true
+    version_lock?: true
+  }
+
+  export type SupplierSumAggregateInputType = {
+    delai_paiement_jours?: true
+    version_lock?: true
+  }
+
+  export type SupplierMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    raison_sociale?: true
+    matricule_fiscal?: true
+    registre_rne?: true
+    categorie_fournisseur?: true
+    regime_tva?: true
+    delai_paiement_jours?: true
+    devise_defaut?: true
+    modalite_paiement_id?: true
+    email?: true
+    telephone?: true
+    adresse?: true
+    ville?: true
+    code_postal?: true
+    pays?: true
+    notes?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type SupplierMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    raison_sociale?: true
+    matricule_fiscal?: true
+    registre_rne?: true
+    categorie_fournisseur?: true
+    regime_tva?: true
+    delai_paiement_jours?: true
+    devise_defaut?: true
+    modalite_paiement_id?: true
+    email?: true
+    telephone?: true
+    adresse?: true
+    ville?: true
+    code_postal?: true
+    pays?: true
+    notes?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type SupplierCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    raison_sociale?: true
+    matricule_fiscal?: true
+    registre_rne?: true
+    categorie_fournisseur?: true
+    regime_tva?: true
+    delai_paiement_jours?: true
+    devise_defaut?: true
+    modalite_paiement_id?: true
+    email?: true
+    telephone?: true
+    adresse?: true
+    ville?: true
+    code_postal?: true
+    pays?: true
+    notes?: true
+    contacts_json?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type SupplierAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Supplier to aggregate.
+     */
+    where?: SupplierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Suppliers to fetch.
+     */
+    orderBy?: SupplierOrderByWithRelationInput | SupplierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: SupplierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Suppliers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Suppliers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Suppliers
+    **/
+    _count?: true | SupplierCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: SupplierAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: SupplierSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: SupplierMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: SupplierMaxAggregateInputType
+  }
+
+  export type GetSupplierAggregateType<T extends SupplierAggregateArgs> = {
+        [P in keyof T & keyof AggregateSupplier]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateSupplier[P]>
+      : GetScalarType<T[P], AggregateSupplier[P]>
+  }
+
+
+
+
+  export type SupplierGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SupplierWhereInput
+    orderBy?: SupplierOrderByWithAggregationInput | SupplierOrderByWithAggregationInput[]
+    by: SupplierScalarFieldEnum[] | SupplierScalarFieldEnum
+    having?: SupplierScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: SupplierCountAggregateInputType | true
+    _avg?: SupplierAvgAggregateInputType
+    _sum?: SupplierSumAggregateInputType
+    _min?: SupplierMinAggregateInputType
+    _max?: SupplierMaxAggregateInputType
+  }
+
+  export type SupplierGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    raison_sociale: string
+    matricule_fiscal: string | null
+    registre_rne: string | null
+    categorie_fournisseur: $Enums.SupplierCategory
+    regime_tva: $Enums.SupplierVatRegime
+    delai_paiement_jours: number
+    devise_defaut: string
+    modalite_paiement_id: string | null
+    email: string | null
+    telephone: string | null
+    adresse: string | null
+    ville: string | null
+    code_postal: string | null
+    pays: string | null
+    notes: string | null
+    contacts_json: JsonValue
+    statut: $Enums.ActiveStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: SupplierCountAggregateOutputType | null
+    _avg: SupplierAvgAggregateOutputType | null
+    _sum: SupplierSumAggregateOutputType | null
+    _min: SupplierMinAggregateOutputType | null
+    _max: SupplierMaxAggregateOutputType | null
+  }
+
+  type GetSupplierGroupByPayload<T extends SupplierGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<SupplierGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof SupplierGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], SupplierGroupByOutputType[P]>
+            : GetScalarType<T[P], SupplierGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type SupplierSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    raison_sociale?: boolean
+    matricule_fiscal?: boolean
+    registre_rne?: boolean
+    categorie_fournisseur?: boolean
+    regime_tva?: boolean
+    delai_paiement_jours?: boolean
+    devise_defaut?: boolean
+    modalite_paiement_id?: boolean
+    email?: boolean
+    telephone?: boolean
+    adresse?: boolean
+    ville?: boolean
+    code_postal?: boolean
+    pays?: boolean
+    notes?: boolean
+    contacts_json?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    modalite_paiement?: boolean | Supplier$modalite_paiementArgs<ExtArgs>
+  }, ExtArgs["result"]["supplier"]>
+
+  export type SupplierSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    raison_sociale?: boolean
+    matricule_fiscal?: boolean
+    registre_rne?: boolean
+    categorie_fournisseur?: boolean
+    regime_tva?: boolean
+    delai_paiement_jours?: boolean
+    devise_defaut?: boolean
+    modalite_paiement_id?: boolean
+    email?: boolean
+    telephone?: boolean
+    adresse?: boolean
+    ville?: boolean
+    code_postal?: boolean
+    pays?: boolean
+    notes?: boolean
+    contacts_json?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    modalite_paiement?: boolean | Supplier$modalite_paiementArgs<ExtArgs>
+  }, ExtArgs["result"]["supplier"]>
+
+  export type SupplierSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    raison_sociale?: boolean
+    matricule_fiscal?: boolean
+    registre_rne?: boolean
+    categorie_fournisseur?: boolean
+    regime_tva?: boolean
+    delai_paiement_jours?: boolean
+    devise_defaut?: boolean
+    modalite_paiement_id?: boolean
+    email?: boolean
+    telephone?: boolean
+    adresse?: boolean
+    ville?: boolean
+    code_postal?: boolean
+    pays?: boolean
+    notes?: boolean
+    contacts_json?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    modalite_paiement?: boolean | Supplier$modalite_paiementArgs<ExtArgs>
+  }, ExtArgs["result"]["supplier"]>
+
+  export type SupplierSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    raison_sociale?: boolean
+    matricule_fiscal?: boolean
+    registre_rne?: boolean
+    categorie_fournisseur?: boolean
+    regime_tva?: boolean
+    delai_paiement_jours?: boolean
+    devise_defaut?: boolean
+    modalite_paiement_id?: boolean
+    email?: boolean
+    telephone?: boolean
+    adresse?: boolean
+    ville?: boolean
+    code_postal?: boolean
+    pays?: boolean
+    notes?: boolean
+    contacts_json?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type SupplierOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "raison_sociale" | "matricule_fiscal" | "registre_rne" | "categorie_fournisseur" | "regime_tva" | "delai_paiement_jours" | "devise_defaut" | "modalite_paiement_id" | "email" | "telephone" | "adresse" | "ville" | "code_postal" | "pays" | "notes" | "contacts_json" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["supplier"]>
+  export type SupplierInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    modalite_paiement?: boolean | Supplier$modalite_paiementArgs<ExtArgs>
+  }
+  export type SupplierIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    modalite_paiement?: boolean | Supplier$modalite_paiementArgs<ExtArgs>
+  }
+  export type SupplierIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    modalite_paiement?: boolean | Supplier$modalite_paiementArgs<ExtArgs>
+  }
+
+  export type $SupplierPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Supplier"
+    objects: {
+      modalite_paiement: Prisma.$PaymentTermPayload<ExtArgs> | null
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      raison_sociale: string
+      matricule_fiscal: string | null
+      registre_rne: string | null
+      categorie_fournisseur: $Enums.SupplierCategory
+      regime_tva: $Enums.SupplierVatRegime
+      delai_paiement_jours: number
+      devise_defaut: string
+      modalite_paiement_id: string | null
+      email: string | null
+      telephone: string | null
+      adresse: string | null
+      ville: string | null
+      code_postal: string | null
+      pays: string | null
+      notes: string | null
+      contacts_json: Prisma.JsonValue
+      statut: $Enums.ActiveStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["supplier"]>
+    composites: {}
+  }
+
+  type SupplierGetPayload<S extends boolean | null | undefined | SupplierDefaultArgs> = $Result.GetResult<Prisma.$SupplierPayload, S>
+
+  type SupplierCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<SupplierFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: SupplierCountAggregateInputType | true
+    }
+
+  export interface SupplierDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Supplier'], meta: { name: 'Supplier' } }
+    /**
+     * Find zero or one Supplier that matches the filter.
+     * @param {SupplierFindUniqueArgs} args - Arguments to find a Supplier
+     * @example
+     * // Get one Supplier
+     * const supplier = await prisma.supplier.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends SupplierFindUniqueArgs>(args: SelectSubset<T, SupplierFindUniqueArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Supplier that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {SupplierFindUniqueOrThrowArgs} args - Arguments to find a Supplier
+     * @example
+     * // Get one Supplier
+     * const supplier = await prisma.supplier.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends SupplierFindUniqueOrThrowArgs>(args: SelectSubset<T, SupplierFindUniqueOrThrowArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Supplier that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierFindFirstArgs} args - Arguments to find a Supplier
+     * @example
+     * // Get one Supplier
+     * const supplier = await prisma.supplier.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends SupplierFindFirstArgs>(args?: SelectSubset<T, SupplierFindFirstArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Supplier that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierFindFirstOrThrowArgs} args - Arguments to find a Supplier
+     * @example
+     * // Get one Supplier
+     * const supplier = await prisma.supplier.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends SupplierFindFirstOrThrowArgs>(args?: SelectSubset<T, SupplierFindFirstOrThrowArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Suppliers that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Suppliers
+     * const suppliers = await prisma.supplier.findMany()
+     * 
+     * // Get first 10 Suppliers
+     * const suppliers = await prisma.supplier.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const supplierWithIdOnly = await prisma.supplier.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends SupplierFindManyArgs>(args?: SelectSubset<T, SupplierFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Supplier.
+     * @param {SupplierCreateArgs} args - Arguments to create a Supplier.
+     * @example
+     * // Create one Supplier
+     * const Supplier = await prisma.supplier.create({
+     *   data: {
+     *     // ... data to create a Supplier
+     *   }
+     * })
+     * 
+     */
+    create<T extends SupplierCreateArgs>(args: SelectSubset<T, SupplierCreateArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Suppliers.
+     * @param {SupplierCreateManyArgs} args - Arguments to create many Suppliers.
+     * @example
+     * // Create many Suppliers
+     * const supplier = await prisma.supplier.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends SupplierCreateManyArgs>(args?: SelectSubset<T, SupplierCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Suppliers and returns the data saved in the database.
+     * @param {SupplierCreateManyAndReturnArgs} args - Arguments to create many Suppliers.
+     * @example
+     * // Create many Suppliers
+     * const supplier = await prisma.supplier.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Suppliers and only return the `id`
+     * const supplierWithIdOnly = await prisma.supplier.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends SupplierCreateManyAndReturnArgs>(args?: SelectSubset<T, SupplierCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Supplier.
+     * @param {SupplierDeleteArgs} args - Arguments to delete one Supplier.
+     * @example
+     * // Delete one Supplier
+     * const Supplier = await prisma.supplier.delete({
+     *   where: {
+     *     // ... filter to delete one Supplier
+     *   }
+     * })
+     * 
+     */
+    delete<T extends SupplierDeleteArgs>(args: SelectSubset<T, SupplierDeleteArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Supplier.
+     * @param {SupplierUpdateArgs} args - Arguments to update one Supplier.
+     * @example
+     * // Update one Supplier
+     * const supplier = await prisma.supplier.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends SupplierUpdateArgs>(args: SelectSubset<T, SupplierUpdateArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Suppliers.
+     * @param {SupplierDeleteManyArgs} args - Arguments to filter Suppliers to delete.
+     * @example
+     * // Delete a few Suppliers
+     * const { count } = await prisma.supplier.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends SupplierDeleteManyArgs>(args?: SelectSubset<T, SupplierDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Suppliers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Suppliers
+     * const supplier = await prisma.supplier.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends SupplierUpdateManyArgs>(args: SelectSubset<T, SupplierUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Suppliers and returns the data updated in the database.
+     * @param {SupplierUpdateManyAndReturnArgs} args - Arguments to update many Suppliers.
+     * @example
+     * // Update many Suppliers
+     * const supplier = await prisma.supplier.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Suppliers and only return the `id`
+     * const supplierWithIdOnly = await prisma.supplier.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends SupplierUpdateManyAndReturnArgs>(args: SelectSubset<T, SupplierUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Supplier.
+     * @param {SupplierUpsertArgs} args - Arguments to update or create a Supplier.
+     * @example
+     * // Update or create a Supplier
+     * const supplier = await prisma.supplier.upsert({
+     *   create: {
+     *     // ... data to create a Supplier
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Supplier we want to update
+     *   }
+     * })
+     */
+    upsert<T extends SupplierUpsertArgs>(args: SelectSubset<T, SupplierUpsertArgs<ExtArgs>>): Prisma__SupplierClient<$Result.GetResult<Prisma.$SupplierPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Suppliers.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierCountArgs} args - Arguments to filter Suppliers to count.
+     * @example
+     * // Count the number of Suppliers
+     * const count = await prisma.supplier.count({
+     *   where: {
+     *     // ... the filter for the Suppliers we want to count
+     *   }
+     * })
+    **/
+    count<T extends SupplierCountArgs>(
+      args?: Subset<T, SupplierCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], SupplierCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Supplier.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends SupplierAggregateArgs>(args: Subset<T, SupplierAggregateArgs>): Prisma.PrismaPromise<GetSupplierAggregateType<T>>
+
+    /**
+     * Group by Supplier.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {SupplierGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends SupplierGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: SupplierGroupByArgs['orderBy'] }
+        : { orderBy?: SupplierGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, SupplierGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetSupplierGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Supplier model
+   */
+  readonly fields: SupplierFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Supplier.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__SupplierClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    modalite_paiement<T extends Supplier$modalite_paiementArgs<ExtArgs> = {}>(args?: Subset<T, Supplier$modalite_paiementArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Supplier model
+   */
+  interface SupplierFieldRefs {
+    readonly id: FieldRef<"Supplier", 'String'>
+    readonly tenant_id: FieldRef<"Supplier", 'String'>
+    readonly code: FieldRef<"Supplier", 'String'>
+    readonly raison_sociale: FieldRef<"Supplier", 'String'>
+    readonly matricule_fiscal: FieldRef<"Supplier", 'String'>
+    readonly registre_rne: FieldRef<"Supplier", 'String'>
+    readonly categorie_fournisseur: FieldRef<"Supplier", 'SupplierCategory'>
+    readonly regime_tva: FieldRef<"Supplier", 'SupplierVatRegime'>
+    readonly delai_paiement_jours: FieldRef<"Supplier", 'Int'>
+    readonly devise_defaut: FieldRef<"Supplier", 'String'>
+    readonly modalite_paiement_id: FieldRef<"Supplier", 'String'>
+    readonly email: FieldRef<"Supplier", 'String'>
+    readonly telephone: FieldRef<"Supplier", 'String'>
+    readonly adresse: FieldRef<"Supplier", 'String'>
+    readonly ville: FieldRef<"Supplier", 'String'>
+    readonly code_postal: FieldRef<"Supplier", 'String'>
+    readonly pays: FieldRef<"Supplier", 'String'>
+    readonly notes: FieldRef<"Supplier", 'String'>
+    readonly contacts_json: FieldRef<"Supplier", 'Json'>
+    readonly statut: FieldRef<"Supplier", 'ActiveStatus'>
+    readonly created_at: FieldRef<"Supplier", 'DateTime'>
+    readonly created_by: FieldRef<"Supplier", 'String'>
+    readonly updated_at: FieldRef<"Supplier", 'DateTime'>
+    readonly updated_by: FieldRef<"Supplier", 'String'>
+    readonly version_lock: FieldRef<"Supplier", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Supplier findUnique
+   */
+  export type SupplierFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter, which Supplier to fetch.
+     */
+    where: SupplierWhereUniqueInput
+  }
+
+  /**
+   * Supplier findUniqueOrThrow
+   */
+  export type SupplierFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter, which Supplier to fetch.
+     */
+    where: SupplierWhereUniqueInput
+  }
+
+  /**
+   * Supplier findFirst
+   */
+  export type SupplierFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter, which Supplier to fetch.
+     */
+    where?: SupplierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Suppliers to fetch.
+     */
+    orderBy?: SupplierOrderByWithRelationInput | SupplierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Suppliers.
+     */
+    cursor?: SupplierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Suppliers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Suppliers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Suppliers.
+     */
+    distinct?: SupplierScalarFieldEnum | SupplierScalarFieldEnum[]
+  }
+
+  /**
+   * Supplier findFirstOrThrow
+   */
+  export type SupplierFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter, which Supplier to fetch.
+     */
+    where?: SupplierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Suppliers to fetch.
+     */
+    orderBy?: SupplierOrderByWithRelationInput | SupplierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Suppliers.
+     */
+    cursor?: SupplierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Suppliers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Suppliers.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Suppliers.
+     */
+    distinct?: SupplierScalarFieldEnum | SupplierScalarFieldEnum[]
+  }
+
+  /**
+   * Supplier findMany
+   */
+  export type SupplierFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter, which Suppliers to fetch.
+     */
+    where?: SupplierWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Suppliers to fetch.
+     */
+    orderBy?: SupplierOrderByWithRelationInput | SupplierOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Suppliers.
+     */
+    cursor?: SupplierWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Suppliers from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Suppliers.
+     */
+    skip?: number
+    distinct?: SupplierScalarFieldEnum | SupplierScalarFieldEnum[]
+  }
+
+  /**
+   * Supplier create
+   */
+  export type SupplierCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Supplier.
+     */
+    data: XOR<SupplierCreateInput, SupplierUncheckedCreateInput>
+  }
+
+  /**
+   * Supplier createMany
+   */
+  export type SupplierCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Suppliers.
+     */
+    data: SupplierCreateManyInput | SupplierCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Supplier createManyAndReturn
+   */
+  export type SupplierCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * The data used to create many Suppliers.
+     */
+    data: SupplierCreateManyInput | SupplierCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Supplier update
+   */
+  export type SupplierUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Supplier.
+     */
+    data: XOR<SupplierUpdateInput, SupplierUncheckedUpdateInput>
+    /**
+     * Choose, which Supplier to update.
+     */
+    where: SupplierWhereUniqueInput
+  }
+
+  /**
+   * Supplier updateMany
+   */
+  export type SupplierUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Suppliers.
+     */
+    data: XOR<SupplierUpdateManyMutationInput, SupplierUncheckedUpdateManyInput>
+    /**
+     * Filter which Suppliers to update
+     */
+    where?: SupplierWhereInput
+    /**
+     * Limit how many Suppliers to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Supplier updateManyAndReturn
+   */
+  export type SupplierUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * The data used to update Suppliers.
+     */
+    data: XOR<SupplierUpdateManyMutationInput, SupplierUncheckedUpdateManyInput>
+    /**
+     * Filter which Suppliers to update
+     */
+    where?: SupplierWhereInput
+    /**
+     * Limit how many Suppliers to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * Supplier upsert
+   */
+  export type SupplierUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Supplier to update in case it exists.
+     */
+    where: SupplierWhereUniqueInput
+    /**
+     * In case the Supplier found by the `where` argument doesn't exist, create a new Supplier with this data.
+     */
+    create: XOR<SupplierCreateInput, SupplierUncheckedCreateInput>
+    /**
+     * In case the Supplier was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<SupplierUpdateInput, SupplierUncheckedUpdateInput>
+  }
+
+  /**
+   * Supplier delete
+   */
+  export type SupplierDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+    /**
+     * Filter which Supplier to delete.
+     */
+    where: SupplierWhereUniqueInput
+  }
+
+  /**
+   * Supplier deleteMany
+   */
+  export type SupplierDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Suppliers to delete
+     */
+    where?: SupplierWhereInput
+    /**
+     * Limit how many Suppliers to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Supplier.modalite_paiement
+   */
+  export type Supplier$modalite_paiementArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the PaymentTerm
+     */
+    select?: PaymentTermSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the PaymentTerm
+     */
+    omit?: PaymentTermOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: PaymentTermInclude<ExtArgs> | null
+    where?: PaymentTermWhereInput
+  }
+
+  /**
+   * Supplier without action
+   */
+  export type SupplierDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Supplier
+     */
+    select?: SupplierSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Supplier
+     */
+    omit?: SupplierOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SupplierInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model Warehouse
+   */
+
+  export type AggregateWarehouse = {
+    _count: WarehouseCountAggregateOutputType | null
+    _avg: WarehouseAvgAggregateOutputType | null
+    _sum: WarehouseSumAggregateOutputType | null
+    _min: WarehouseMinAggregateOutputType | null
+    _max: WarehouseMaxAggregateOutputType | null
+  }
+
+  export type WarehouseAvgAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type WarehouseSumAggregateOutputType = {
+    version_lock: number | null
+  }
+
+  export type WarehouseMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    adresse: string | null
+    type_depot: $Enums.WarehouseType | null
+    est_defaut: boolean | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type WarehouseMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    code: string | null
+    libelle_fr: string | null
+    libelle_ar: string | null
+    adresse: string | null
+    type_depot: $Enums.WarehouseType | null
+    est_defaut: boolean | null
+    statut: $Enums.ActiveStatus | null
+    created_at: Date | null
+    created_by: string | null
+    updated_at: Date | null
+    updated_by: string | null
+    version_lock: number | null
+  }
+
+  export type WarehouseCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    code: number
+    libelle_fr: number
+    libelle_ar: number
+    adresse: number
+    type_depot: number
+    est_defaut: number
+    statut: number
+    created_at: number
+    created_by: number
+    updated_at: number
+    updated_by: number
+    version_lock: number
+    _all: number
+  }
+
+
+  export type WarehouseAvgAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type WarehouseSumAggregateInputType = {
+    version_lock?: true
+  }
+
+  export type WarehouseMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    adresse?: true
+    type_depot?: true
+    est_defaut?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type WarehouseMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    adresse?: true
+    type_depot?: true
+    est_defaut?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+  }
+
+  export type WarehouseCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    code?: true
+    libelle_fr?: true
+    libelle_ar?: true
+    adresse?: true
+    type_depot?: true
+    est_defaut?: true
+    statut?: true
+    created_at?: true
+    created_by?: true
+    updated_at?: true
+    updated_by?: true
+    version_lock?: true
+    _all?: true
+  }
+
+  export type WarehouseAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Warehouse to aggregate.
+     */
+    where?: WarehouseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Warehouses to fetch.
+     */
+    orderBy?: WarehouseOrderByWithRelationInput | WarehouseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: WarehouseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Warehouses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Warehouses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned Warehouses
+    **/
+    _count?: true | WarehouseCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: WarehouseAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: WarehouseSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: WarehouseMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: WarehouseMaxAggregateInputType
+  }
+
+  export type GetWarehouseAggregateType<T extends WarehouseAggregateArgs> = {
+        [P in keyof T & keyof AggregateWarehouse]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateWarehouse[P]>
+      : GetScalarType<T[P], AggregateWarehouse[P]>
+  }
+
+
+
+
+  export type WarehouseGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: WarehouseWhereInput
+    orderBy?: WarehouseOrderByWithAggregationInput | WarehouseOrderByWithAggregationInput[]
+    by: WarehouseScalarFieldEnum[] | WarehouseScalarFieldEnum
+    having?: WarehouseScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: WarehouseCountAggregateInputType | true
+    _avg?: WarehouseAvgAggregateInputType
+    _sum?: WarehouseSumAggregateInputType
+    _min?: WarehouseMinAggregateInputType
+    _max?: WarehouseMaxAggregateInputType
+  }
+
+  export type WarehouseGroupByOutputType = {
+    id: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar: string | null
+    adresse: string | null
+    type_depot: $Enums.WarehouseType
+    est_defaut: boolean
+    statut: $Enums.ActiveStatus
+    created_at: Date
+    created_by: string
+    updated_at: Date
+    updated_by: string
+    version_lock: number
+    _count: WarehouseCountAggregateOutputType | null
+    _avg: WarehouseAvgAggregateOutputType | null
+    _sum: WarehouseSumAggregateOutputType | null
+    _min: WarehouseMinAggregateOutputType | null
+    _max: WarehouseMaxAggregateOutputType | null
+  }
+
+  type GetWarehouseGroupByPayload<T extends WarehouseGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<WarehouseGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof WarehouseGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], WarehouseGroupByOutputType[P]>
+            : GetScalarType<T[P], WarehouseGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type WarehouseSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    adresse?: boolean
+    type_depot?: boolean
+    est_defaut?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+    stock_levels?: boolean | Warehouse$stock_levelsArgs<ExtArgs>
+    stock_movements?: boolean | Warehouse$stock_movementsArgs<ExtArgs>
+    _count?: boolean | WarehouseCountOutputTypeDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["warehouse"]>
+
+  export type WarehouseSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    adresse?: boolean
+    type_depot?: boolean
+    est_defaut?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["warehouse"]>
+
+  export type WarehouseSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    adresse?: boolean
+    type_depot?: boolean
+    est_defaut?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }, ExtArgs["result"]["warehouse"]>
+
+  export type WarehouseSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    code?: boolean
+    libelle_fr?: boolean
+    libelle_ar?: boolean
+    adresse?: boolean
+    type_depot?: boolean
+    est_defaut?: boolean
+    statut?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    updated_at?: boolean
+    updated_by?: boolean
+    version_lock?: boolean
+  }
+
+  export type WarehouseOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "code" | "libelle_fr" | "libelle_ar" | "adresse" | "type_depot" | "est_defaut" | "statut" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["warehouse"]>
+  export type WarehouseInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    stock_levels?: boolean | Warehouse$stock_levelsArgs<ExtArgs>
+    stock_movements?: boolean | Warehouse$stock_movementsArgs<ExtArgs>
+    _count?: boolean | WarehouseCountOutputTypeDefaultArgs<ExtArgs>
+  }
+  export type WarehouseIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+  export type WarehouseIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
+
+  export type $WarehousePayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "Warehouse"
+    objects: {
+      stock_levels: Prisma.$StockLevelPayload<ExtArgs>[]
+      stock_movements: Prisma.$StockMovementPayload<ExtArgs>[]
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      code: string
+      libelle_fr: string
+      libelle_ar: string | null
+      adresse: string | null
+      type_depot: $Enums.WarehouseType
+      est_defaut: boolean
+      statut: $Enums.ActiveStatus
+      created_at: Date
+      created_by: string
+      updated_at: Date
+      updated_by: string
+      version_lock: number
+    }, ExtArgs["result"]["warehouse"]>
+    composites: {}
+  }
+
+  type WarehouseGetPayload<S extends boolean | null | undefined | WarehouseDefaultArgs> = $Result.GetResult<Prisma.$WarehousePayload, S>
+
+  type WarehouseCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<WarehouseFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: WarehouseCountAggregateInputType | true
+    }
+
+  export interface WarehouseDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['Warehouse'], meta: { name: 'Warehouse' } }
+    /**
+     * Find zero or one Warehouse that matches the filter.
+     * @param {WarehouseFindUniqueArgs} args - Arguments to find a Warehouse
+     * @example
+     * // Get one Warehouse
+     * const warehouse = await prisma.warehouse.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends WarehouseFindUniqueArgs>(args: SelectSubset<T, WarehouseFindUniqueArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one Warehouse that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {WarehouseFindUniqueOrThrowArgs} args - Arguments to find a Warehouse
+     * @example
+     * // Get one Warehouse
+     * const warehouse = await prisma.warehouse.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends WarehouseFindUniqueOrThrowArgs>(args: SelectSubset<T, WarehouseFindUniqueOrThrowArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Warehouse that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WarehouseFindFirstArgs} args - Arguments to find a Warehouse
+     * @example
+     * // Get one Warehouse
+     * const warehouse = await prisma.warehouse.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends WarehouseFindFirstArgs>(args?: SelectSubset<T, WarehouseFindFirstArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first Warehouse that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WarehouseFindFirstOrThrowArgs} args - Arguments to find a Warehouse
+     * @example
+     * // Get one Warehouse
+     * const warehouse = await prisma.warehouse.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends WarehouseFindFirstOrThrowArgs>(args?: SelectSubset<T, WarehouseFindFirstOrThrowArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more Warehouses that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WarehouseFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all Warehouses
+     * const warehouses = await prisma.warehouse.findMany()
+     * 
+     * // Get first 10 Warehouses
+     * const warehouses = await prisma.warehouse.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const warehouseWithIdOnly = await prisma.warehouse.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends WarehouseFindManyArgs>(args?: SelectSubset<T, WarehouseFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a Warehouse.
+     * @param {WarehouseCreateArgs} args - Arguments to create a Warehouse.
+     * @example
+     * // Create one Warehouse
+     * const Warehouse = await prisma.warehouse.create({
+     *   data: {
+     *     // ... data to create a Warehouse
+     *   }
+     * })
+     * 
+     */
+    create<T extends WarehouseCreateArgs>(args: SelectSubset<T, WarehouseCreateArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many Warehouses.
+     * @param {WarehouseCreateManyArgs} args - Arguments to create many Warehouses.
+     * @example
+     * // Create many Warehouses
+     * const warehouse = await prisma.warehouse.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends WarehouseCreateManyArgs>(args?: SelectSubset<T, WarehouseCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many Warehouses and returns the data saved in the database.
+     * @param {WarehouseCreateManyAndReturnArgs} args - Arguments to create many Warehouses.
+     * @example
+     * // Create many Warehouses
+     * const warehouse = await prisma.warehouse.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many Warehouses and only return the `id`
+     * const warehouseWithIdOnly = await prisma.warehouse.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends WarehouseCreateManyAndReturnArgs>(args?: SelectSubset<T, WarehouseCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a Warehouse.
+     * @param {WarehouseDeleteArgs} args - Arguments to delete one Warehouse.
+     * @example
+     * // Delete one Warehouse
+     * const Warehouse = await prisma.warehouse.delete({
+     *   where: {
+     *     // ... filter to delete one Warehouse
+     *   }
+     * })
+     * 
+     */
+    delete<T extends WarehouseDeleteArgs>(args: SelectSubset<T, WarehouseDeleteArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one Warehouse.
+     * @param {WarehouseUpdateArgs} args - Arguments to update one Warehouse.
+     * @example
+     * // Update one Warehouse
+     * const warehouse = await prisma.warehouse.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends WarehouseUpdateArgs>(args: SelectSubset<T, WarehouseUpdateArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more Warehouses.
+     * @param {WarehouseDeleteManyArgs} args - Arguments to filter Warehouses to delete.
+     * @example
+     * // Delete a few Warehouses
+     * const { count } = await prisma.warehouse.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends WarehouseDeleteManyArgs>(args?: SelectSubset<T, WarehouseDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Warehouses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WarehouseUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many Warehouses
+     * const warehouse = await prisma.warehouse.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends WarehouseUpdateManyArgs>(args: SelectSubset<T, WarehouseUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more Warehouses and returns the data updated in the database.
+     * @param {WarehouseUpdateManyAndReturnArgs} args - Arguments to update many Warehouses.
+     * @example
+     * // Update many Warehouses
+     * const warehouse = await prisma.warehouse.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more Warehouses and only return the `id`
+     * const warehouseWithIdOnly = await prisma.warehouse.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends WarehouseUpdateManyAndReturnArgs>(args: SelectSubset<T, WarehouseUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one Warehouse.
+     * @param {WarehouseUpsertArgs} args - Arguments to update or create a Warehouse.
+     * @example
+     * // Update or create a Warehouse
+     * const warehouse = await prisma.warehouse.upsert({
+     *   create: {
+     *     // ... data to create a Warehouse
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the Warehouse we want to update
+     *   }
+     * })
+     */
+    upsert<T extends WarehouseUpsertArgs>(args: SelectSubset<T, WarehouseUpsertArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of Warehouses.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WarehouseCountArgs} args - Arguments to filter Warehouses to count.
+     * @example
+     * // Count the number of Warehouses
+     * const count = await prisma.warehouse.count({
+     *   where: {
+     *     // ... the filter for the Warehouses we want to count
+     *   }
+     * })
+    **/
+    count<T extends WarehouseCountArgs>(
+      args?: Subset<T, WarehouseCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], WarehouseCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a Warehouse.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WarehouseAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends WarehouseAggregateArgs>(args: Subset<T, WarehouseAggregateArgs>): Prisma.PrismaPromise<GetWarehouseAggregateType<T>>
+
+    /**
+     * Group by Warehouse.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {WarehouseGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends WarehouseGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: WarehouseGroupByArgs['orderBy'] }
+        : { orderBy?: WarehouseGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, WarehouseGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetWarehouseGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the Warehouse model
+   */
+  readonly fields: WarehouseFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for Warehouse.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__WarehouseClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    stock_levels<T extends Warehouse$stock_levelsArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$stock_levelsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    stock_movements<T extends Warehouse$stock_movementsArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$stock_movementsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the Warehouse model
+   */
+  interface WarehouseFieldRefs {
+    readonly id: FieldRef<"Warehouse", 'String'>
+    readonly tenant_id: FieldRef<"Warehouse", 'String'>
+    readonly code: FieldRef<"Warehouse", 'String'>
+    readonly libelle_fr: FieldRef<"Warehouse", 'String'>
+    readonly libelle_ar: FieldRef<"Warehouse", 'String'>
+    readonly adresse: FieldRef<"Warehouse", 'String'>
+    readonly type_depot: FieldRef<"Warehouse", 'WarehouseType'>
+    readonly est_defaut: FieldRef<"Warehouse", 'Boolean'>
+    readonly statut: FieldRef<"Warehouse", 'ActiveStatus'>
+    readonly created_at: FieldRef<"Warehouse", 'DateTime'>
+    readonly created_by: FieldRef<"Warehouse", 'String'>
+    readonly updated_at: FieldRef<"Warehouse", 'DateTime'>
+    readonly updated_by: FieldRef<"Warehouse", 'String'>
+    readonly version_lock: FieldRef<"Warehouse", 'Int'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * Warehouse findUnique
+   */
+  export type WarehouseFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    /**
+     * Filter, which Warehouse to fetch.
+     */
+    where: WarehouseWhereUniqueInput
+  }
+
+  /**
+   * Warehouse findUniqueOrThrow
+   */
+  export type WarehouseFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    /**
+     * Filter, which Warehouse to fetch.
+     */
+    where: WarehouseWhereUniqueInput
+  }
+
+  /**
+   * Warehouse findFirst
+   */
+  export type WarehouseFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    /**
+     * Filter, which Warehouse to fetch.
+     */
+    where?: WarehouseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Warehouses to fetch.
+     */
+    orderBy?: WarehouseOrderByWithRelationInput | WarehouseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Warehouses.
+     */
+    cursor?: WarehouseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Warehouses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Warehouses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Warehouses.
+     */
+    distinct?: WarehouseScalarFieldEnum | WarehouseScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse findFirstOrThrow
+   */
+  export type WarehouseFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    /**
+     * Filter, which Warehouse to fetch.
+     */
+    where?: WarehouseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Warehouses to fetch.
+     */
+    orderBy?: WarehouseOrderByWithRelationInput | WarehouseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for Warehouses.
+     */
+    cursor?: WarehouseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Warehouses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Warehouses.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of Warehouses.
+     */
+    distinct?: WarehouseScalarFieldEnum | WarehouseScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse findMany
+   */
+  export type WarehouseFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    /**
+     * Filter, which Warehouses to fetch.
+     */
+    where?: WarehouseWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of Warehouses to fetch.
+     */
+    orderBy?: WarehouseOrderByWithRelationInput | WarehouseOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing Warehouses.
+     */
+    cursor?: WarehouseWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` Warehouses from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` Warehouses.
+     */
+    skip?: number
+    distinct?: WarehouseScalarFieldEnum | WarehouseScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse create
+   */
+  export type WarehouseCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    /**
+     * The data needed to create a Warehouse.
+     */
+    data: XOR<WarehouseCreateInput, WarehouseUncheckedCreateInput>
+  }
+
+  /**
+   * Warehouse createMany
+   */
+  export type WarehouseCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many Warehouses.
+     */
+    data: WarehouseCreateManyInput | WarehouseCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Warehouse createManyAndReturn
+   */
+  export type WarehouseCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * The data used to create many Warehouses.
+     */
+    data: WarehouseCreateManyInput | WarehouseCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * Warehouse update
+   */
+  export type WarehouseUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    /**
+     * The data needed to update a Warehouse.
+     */
+    data: XOR<WarehouseUpdateInput, WarehouseUncheckedUpdateInput>
+    /**
+     * Choose, which Warehouse to update.
+     */
+    where: WarehouseWhereUniqueInput
+  }
+
+  /**
+   * Warehouse updateMany
+   */
+  export type WarehouseUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update Warehouses.
+     */
+    data: XOR<WarehouseUpdateManyMutationInput, WarehouseUncheckedUpdateManyInput>
+    /**
+     * Filter which Warehouses to update
+     */
+    where?: WarehouseWhereInput
+    /**
+     * Limit how many Warehouses to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Warehouse updateManyAndReturn
+   */
+  export type WarehouseUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * The data used to update Warehouses.
+     */
+    data: XOR<WarehouseUpdateManyMutationInput, WarehouseUncheckedUpdateManyInput>
+    /**
+     * Filter which Warehouses to update
+     */
+    where?: WarehouseWhereInput
+    /**
+     * Limit how many Warehouses to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * Warehouse upsert
+   */
+  export type WarehouseUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    /**
+     * The filter to search for the Warehouse to update in case it exists.
+     */
+    where: WarehouseWhereUniqueInput
+    /**
+     * In case the Warehouse found by the `where` argument doesn't exist, create a new Warehouse with this data.
+     */
+    create: XOR<WarehouseCreateInput, WarehouseUncheckedCreateInput>
+    /**
+     * In case the Warehouse was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<WarehouseUpdateInput, WarehouseUncheckedUpdateInput>
+  }
+
+  /**
+   * Warehouse delete
+   */
+  export type WarehouseDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    /**
+     * Filter which Warehouse to delete.
+     */
+    where: WarehouseWhereUniqueInput
+  }
+
+  /**
+   * Warehouse deleteMany
+   */
+  export type WarehouseDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which Warehouses to delete
+     */
+    where?: WarehouseWhereInput
+    /**
+     * Limit how many Warehouses to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * Warehouse.stock_levels
+   */
+  export type Warehouse$stock_levelsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+    where?: StockLevelWhereInput
+    orderBy?: StockLevelOrderByWithRelationInput | StockLevelOrderByWithRelationInput[]
+    cursor?: StockLevelWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockLevelScalarFieldEnum | StockLevelScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse.stock_movements
+   */
+  export type Warehouse$stock_movementsArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    where?: StockMovementWhereInput
+    orderBy?: StockMovementOrderByWithRelationInput | StockMovementOrderByWithRelationInput[]
+    cursor?: StockMovementWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: StockMovementScalarFieldEnum | StockMovementScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse without action
+   */
+  export type WarehouseDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model StockLevel
+   */
+
+  export type AggregateStockLevel = {
+    _count: StockLevelCountAggregateOutputType | null
+    _avg: StockLevelAvgAggregateOutputType | null
+    _sum: StockLevelSumAggregateOutputType | null
+    _min: StockLevelMinAggregateOutputType | null
+    _max: StockLevelMaxAggregateOutputType | null
+  }
+
+  export type StockLevelAvgAggregateOutputType = {
+    qte_physique: Decimal | null
+    qte_reservee: Decimal | null
+    qte_disponible: Decimal | null
+    cump_tnd: Decimal | null
+  }
+
+  export type StockLevelSumAggregateOutputType = {
+    qte_physique: Decimal | null
+    qte_reservee: Decimal | null
+    qte_disponible: Decimal | null
+    cump_tnd: Decimal | null
+  }
+
+  export type StockLevelMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    depot_id: string | null
+    article_id: string | null
+    qte_physique: Decimal | null
+    qte_reservee: Decimal | null
+    qte_disponible: Decimal | null
+    cump_tnd: Decimal | null
+    derniere_entree_at: Date | null
+    derniere_sortie_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type StockLevelMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    depot_id: string | null
+    article_id: string | null
+    qte_physique: Decimal | null
+    qte_reservee: Decimal | null
+    qte_disponible: Decimal | null
+    cump_tnd: Decimal | null
+    derniere_entree_at: Date | null
+    derniere_sortie_at: Date | null
+    updated_at: Date | null
+  }
+
+  export type StockLevelCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    depot_id: number
+    article_id: number
+    qte_physique: number
+    qte_reservee: number
+    qte_disponible: number
+    cump_tnd: number
+    derniere_entree_at: number
+    derniere_sortie_at: number
+    updated_at: number
+    _all: number
+  }
+
+
+  export type StockLevelAvgAggregateInputType = {
+    qte_physique?: true
+    qte_reservee?: true
+    qte_disponible?: true
+    cump_tnd?: true
+  }
+
+  export type StockLevelSumAggregateInputType = {
+    qte_physique?: true
+    qte_reservee?: true
+    qte_disponible?: true
+    cump_tnd?: true
+  }
+
+  export type StockLevelMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    depot_id?: true
+    article_id?: true
+    qte_physique?: true
+    qte_reservee?: true
+    qte_disponible?: true
+    cump_tnd?: true
+    derniere_entree_at?: true
+    derniere_sortie_at?: true
+    updated_at?: true
+  }
+
+  export type StockLevelMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    depot_id?: true
+    article_id?: true
+    qte_physique?: true
+    qte_reservee?: true
+    qte_disponible?: true
+    cump_tnd?: true
+    derniere_entree_at?: true
+    derniere_sortie_at?: true
+    updated_at?: true
+  }
+
+  export type StockLevelCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    depot_id?: true
+    article_id?: true
+    qte_physique?: true
+    qte_reservee?: true
+    qte_disponible?: true
+    cump_tnd?: true
+    derniere_entree_at?: true
+    derniere_sortie_at?: true
+    updated_at?: true
+    _all?: true
+  }
+
+  export type StockLevelAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockLevel to aggregate.
+     */
+    where?: StockLevelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockLevels to fetch.
+     */
+    orderBy?: StockLevelOrderByWithRelationInput | StockLevelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StockLevelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockLevels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockLevels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StockLevels
+    **/
+    _count?: true | StockLevelCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: StockLevelAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StockLevelSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StockLevelMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StockLevelMaxAggregateInputType
+  }
+
+  export type GetStockLevelAggregateType<T extends StockLevelAggregateArgs> = {
+        [P in keyof T & keyof AggregateStockLevel]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStockLevel[P]>
+      : GetScalarType<T[P], AggregateStockLevel[P]>
+  }
+
+
+
+
+  export type StockLevelGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockLevelWhereInput
+    orderBy?: StockLevelOrderByWithAggregationInput | StockLevelOrderByWithAggregationInput[]
+    by: StockLevelScalarFieldEnum[] | StockLevelScalarFieldEnum
+    having?: StockLevelScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StockLevelCountAggregateInputType | true
+    _avg?: StockLevelAvgAggregateInputType
+    _sum?: StockLevelSumAggregateInputType
+    _min?: StockLevelMinAggregateInputType
+    _max?: StockLevelMaxAggregateInputType
+  }
+
+  export type StockLevelGroupByOutputType = {
+    id: string
+    tenant_id: string
+    depot_id: string
+    article_id: string
+    qte_physique: Decimal
+    qte_reservee: Decimal
+    qte_disponible: Decimal
+    cump_tnd: Decimal
+    derniere_entree_at: Date | null
+    derniere_sortie_at: Date | null
+    updated_at: Date
+    _count: StockLevelCountAggregateOutputType | null
+    _avg: StockLevelAvgAggregateOutputType | null
+    _sum: StockLevelSumAggregateOutputType | null
+    _min: StockLevelMinAggregateOutputType | null
+    _max: StockLevelMaxAggregateOutputType | null
+  }
+
+  type GetStockLevelGroupByPayload<T extends StockLevelGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StockLevelGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StockLevelGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StockLevelGroupByOutputType[P]>
+            : GetScalarType<T[P], StockLevelGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StockLevelSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    qte_physique?: boolean
+    qte_reservee?: boolean
+    qte_disponible?: boolean
+    cump_tnd?: boolean
+    derniere_entree_at?: boolean
+    derniere_sortie_at?: boolean
+    updated_at?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockLevel"]>
+
+  export type StockLevelSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    qte_physique?: boolean
+    qte_reservee?: boolean
+    qte_disponible?: boolean
+    cump_tnd?: boolean
+    derniere_entree_at?: boolean
+    derniere_sortie_at?: boolean
+    updated_at?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockLevel"]>
+
+  export type StockLevelSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    qte_physique?: boolean
+    qte_reservee?: boolean
+    qte_disponible?: boolean
+    cump_tnd?: boolean
+    derniere_entree_at?: boolean
+    derniere_sortie_at?: boolean
+    updated_at?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockLevel"]>
+
+  export type StockLevelSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    qte_physique?: boolean
+    qte_reservee?: boolean
+    qte_disponible?: boolean
+    cump_tnd?: boolean
+    derniere_entree_at?: boolean
+    derniere_sortie_at?: boolean
+    updated_at?: boolean
+  }
+
+  export type StockLevelOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "depot_id" | "article_id" | "qte_physique" | "qte_reservee" | "qte_disponible" | "cump_tnd" | "derniere_entree_at" | "derniere_sortie_at" | "updated_at", ExtArgs["result"]["stockLevel"]>
+  export type StockLevelInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type StockLevelIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type StockLevelIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+
+  export type $StockLevelPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StockLevel"
+    objects: {
+      depot: Prisma.$WarehousePayload<ExtArgs>
+      article: Prisma.$ArticleServicePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      depot_id: string
+      article_id: string
+      qte_physique: Prisma.Decimal
+      qte_reservee: Prisma.Decimal
+      qte_disponible: Prisma.Decimal
+      cump_tnd: Prisma.Decimal
+      derniere_entree_at: Date | null
+      derniere_sortie_at: Date | null
+      updated_at: Date
+    }, ExtArgs["result"]["stockLevel"]>
+    composites: {}
+  }
+
+  type StockLevelGetPayload<S extends boolean | null | undefined | StockLevelDefaultArgs> = $Result.GetResult<Prisma.$StockLevelPayload, S>
+
+  type StockLevelCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StockLevelFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StockLevelCountAggregateInputType | true
+    }
+
+  export interface StockLevelDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StockLevel'], meta: { name: 'StockLevel' } }
+    /**
+     * Find zero or one StockLevel that matches the filter.
+     * @param {StockLevelFindUniqueArgs} args - Arguments to find a StockLevel
+     * @example
+     * // Get one StockLevel
+     * const stockLevel = await prisma.stockLevel.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StockLevelFindUniqueArgs>(args: SelectSubset<T, StockLevelFindUniqueArgs<ExtArgs>>): Prisma__StockLevelClient<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StockLevel that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StockLevelFindUniqueOrThrowArgs} args - Arguments to find a StockLevel
+     * @example
+     * // Get one StockLevel
+     * const stockLevel = await prisma.stockLevel.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StockLevelFindUniqueOrThrowArgs>(args: SelectSubset<T, StockLevelFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StockLevelClient<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockLevel that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockLevelFindFirstArgs} args - Arguments to find a StockLevel
+     * @example
+     * // Get one StockLevel
+     * const stockLevel = await prisma.stockLevel.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StockLevelFindFirstArgs>(args?: SelectSubset<T, StockLevelFindFirstArgs<ExtArgs>>): Prisma__StockLevelClient<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockLevel that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockLevelFindFirstOrThrowArgs} args - Arguments to find a StockLevel
+     * @example
+     * // Get one StockLevel
+     * const stockLevel = await prisma.stockLevel.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StockLevelFindFirstOrThrowArgs>(args?: SelectSubset<T, StockLevelFindFirstOrThrowArgs<ExtArgs>>): Prisma__StockLevelClient<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StockLevels that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockLevelFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StockLevels
+     * const stockLevels = await prisma.stockLevel.findMany()
+     * 
+     * // Get first 10 StockLevels
+     * const stockLevels = await prisma.stockLevel.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const stockLevelWithIdOnly = await prisma.stockLevel.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StockLevelFindManyArgs>(args?: SelectSubset<T, StockLevelFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StockLevel.
+     * @param {StockLevelCreateArgs} args - Arguments to create a StockLevel.
+     * @example
+     * // Create one StockLevel
+     * const StockLevel = await prisma.stockLevel.create({
+     *   data: {
+     *     // ... data to create a StockLevel
+     *   }
+     * })
+     * 
+     */
+    create<T extends StockLevelCreateArgs>(args: SelectSubset<T, StockLevelCreateArgs<ExtArgs>>): Prisma__StockLevelClient<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StockLevels.
+     * @param {StockLevelCreateManyArgs} args - Arguments to create many StockLevels.
+     * @example
+     * // Create many StockLevels
+     * const stockLevel = await prisma.stockLevel.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StockLevelCreateManyArgs>(args?: SelectSubset<T, StockLevelCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StockLevels and returns the data saved in the database.
+     * @param {StockLevelCreateManyAndReturnArgs} args - Arguments to create many StockLevels.
+     * @example
+     * // Create many StockLevels
+     * const stockLevel = await prisma.stockLevel.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StockLevels and only return the `id`
+     * const stockLevelWithIdOnly = await prisma.stockLevel.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StockLevelCreateManyAndReturnArgs>(args?: SelectSubset<T, StockLevelCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StockLevel.
+     * @param {StockLevelDeleteArgs} args - Arguments to delete one StockLevel.
+     * @example
+     * // Delete one StockLevel
+     * const StockLevel = await prisma.stockLevel.delete({
+     *   where: {
+     *     // ... filter to delete one StockLevel
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StockLevelDeleteArgs>(args: SelectSubset<T, StockLevelDeleteArgs<ExtArgs>>): Prisma__StockLevelClient<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StockLevel.
+     * @param {StockLevelUpdateArgs} args - Arguments to update one StockLevel.
+     * @example
+     * // Update one StockLevel
+     * const stockLevel = await prisma.stockLevel.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StockLevelUpdateArgs>(args: SelectSubset<T, StockLevelUpdateArgs<ExtArgs>>): Prisma__StockLevelClient<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StockLevels.
+     * @param {StockLevelDeleteManyArgs} args - Arguments to filter StockLevels to delete.
+     * @example
+     * // Delete a few StockLevels
+     * const { count } = await prisma.stockLevel.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StockLevelDeleteManyArgs>(args?: SelectSubset<T, StockLevelDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockLevels.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockLevelUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StockLevels
+     * const stockLevel = await prisma.stockLevel.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StockLevelUpdateManyArgs>(args: SelectSubset<T, StockLevelUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockLevels and returns the data updated in the database.
+     * @param {StockLevelUpdateManyAndReturnArgs} args - Arguments to update many StockLevels.
+     * @example
+     * // Update many StockLevels
+     * const stockLevel = await prisma.stockLevel.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StockLevels and only return the `id`
+     * const stockLevelWithIdOnly = await prisma.stockLevel.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StockLevelUpdateManyAndReturnArgs>(args: SelectSubset<T, StockLevelUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StockLevel.
+     * @param {StockLevelUpsertArgs} args - Arguments to update or create a StockLevel.
+     * @example
+     * // Update or create a StockLevel
+     * const stockLevel = await prisma.stockLevel.upsert({
+     *   create: {
+     *     // ... data to create a StockLevel
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StockLevel we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StockLevelUpsertArgs>(args: SelectSubset<T, StockLevelUpsertArgs<ExtArgs>>): Prisma__StockLevelClient<$Result.GetResult<Prisma.$StockLevelPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StockLevels.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockLevelCountArgs} args - Arguments to filter StockLevels to count.
+     * @example
+     * // Count the number of StockLevels
+     * const count = await prisma.stockLevel.count({
+     *   where: {
+     *     // ... the filter for the StockLevels we want to count
+     *   }
+     * })
+    **/
+    count<T extends StockLevelCountArgs>(
+      args?: Subset<T, StockLevelCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StockLevelCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StockLevel.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockLevelAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StockLevelAggregateArgs>(args: Subset<T, StockLevelAggregateArgs>): Prisma.PrismaPromise<GetStockLevelAggregateType<T>>
+
+    /**
+     * Group by StockLevel.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockLevelGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StockLevelGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StockLevelGroupByArgs['orderBy'] }
+        : { orderBy?: StockLevelGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StockLevelGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStockLevelGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StockLevel model
+   */
+  readonly fields: StockLevelFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StockLevel.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StockLevelClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    depot<T extends WarehouseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WarehouseDefaultArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    article<T extends ArticleServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleServiceDefaultArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StockLevel model
+   */
+  interface StockLevelFieldRefs {
+    readonly id: FieldRef<"StockLevel", 'String'>
+    readonly tenant_id: FieldRef<"StockLevel", 'String'>
+    readonly depot_id: FieldRef<"StockLevel", 'String'>
+    readonly article_id: FieldRef<"StockLevel", 'String'>
+    readonly qte_physique: FieldRef<"StockLevel", 'Decimal'>
+    readonly qte_reservee: FieldRef<"StockLevel", 'Decimal'>
+    readonly qte_disponible: FieldRef<"StockLevel", 'Decimal'>
+    readonly cump_tnd: FieldRef<"StockLevel", 'Decimal'>
+    readonly derniere_entree_at: FieldRef<"StockLevel", 'DateTime'>
+    readonly derniere_sortie_at: FieldRef<"StockLevel", 'DateTime'>
+    readonly updated_at: FieldRef<"StockLevel", 'DateTime'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StockLevel findUnique
+   */
+  export type StockLevelFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+    /**
+     * Filter, which StockLevel to fetch.
+     */
+    where: StockLevelWhereUniqueInput
+  }
+
+  /**
+   * StockLevel findUniqueOrThrow
+   */
+  export type StockLevelFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+    /**
+     * Filter, which StockLevel to fetch.
+     */
+    where: StockLevelWhereUniqueInput
+  }
+
+  /**
+   * StockLevel findFirst
+   */
+  export type StockLevelFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+    /**
+     * Filter, which StockLevel to fetch.
+     */
+    where?: StockLevelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockLevels to fetch.
+     */
+    orderBy?: StockLevelOrderByWithRelationInput | StockLevelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockLevels.
+     */
+    cursor?: StockLevelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockLevels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockLevels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockLevels.
+     */
+    distinct?: StockLevelScalarFieldEnum | StockLevelScalarFieldEnum[]
+  }
+
+  /**
+   * StockLevel findFirstOrThrow
+   */
+  export type StockLevelFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+    /**
+     * Filter, which StockLevel to fetch.
+     */
+    where?: StockLevelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockLevels to fetch.
+     */
+    orderBy?: StockLevelOrderByWithRelationInput | StockLevelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockLevels.
+     */
+    cursor?: StockLevelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockLevels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockLevels.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockLevels.
+     */
+    distinct?: StockLevelScalarFieldEnum | StockLevelScalarFieldEnum[]
+  }
+
+  /**
+   * StockLevel findMany
+   */
+  export type StockLevelFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+    /**
+     * Filter, which StockLevels to fetch.
+     */
+    where?: StockLevelWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockLevels to fetch.
+     */
+    orderBy?: StockLevelOrderByWithRelationInput | StockLevelOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StockLevels.
+     */
+    cursor?: StockLevelWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockLevels from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockLevels.
+     */
+    skip?: number
+    distinct?: StockLevelScalarFieldEnum | StockLevelScalarFieldEnum[]
+  }
+
+  /**
+   * StockLevel create
+   */
+  export type StockLevelCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StockLevel.
+     */
+    data: XOR<StockLevelCreateInput, StockLevelUncheckedCreateInput>
+  }
+
+  /**
+   * StockLevel createMany
+   */
+  export type StockLevelCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StockLevels.
+     */
+    data: StockLevelCreateManyInput | StockLevelCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StockLevel createManyAndReturn
+   */
+  export type StockLevelCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * The data used to create many StockLevels.
+     */
+    data: StockLevelCreateManyInput | StockLevelCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockLevel update
+   */
+  export type StockLevelUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StockLevel.
+     */
+    data: XOR<StockLevelUpdateInput, StockLevelUncheckedUpdateInput>
+    /**
+     * Choose, which StockLevel to update.
+     */
+    where: StockLevelWhereUniqueInput
+  }
+
+  /**
+   * StockLevel updateMany
+   */
+  export type StockLevelUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StockLevels.
+     */
+    data: XOR<StockLevelUpdateManyMutationInput, StockLevelUncheckedUpdateManyInput>
+    /**
+     * Filter which StockLevels to update
+     */
+    where?: StockLevelWhereInput
+    /**
+     * Limit how many StockLevels to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockLevel updateManyAndReturn
+   */
+  export type StockLevelUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * The data used to update StockLevels.
+     */
+    data: XOR<StockLevelUpdateManyMutationInput, StockLevelUncheckedUpdateManyInput>
+    /**
+     * Filter which StockLevels to update
+     */
+    where?: StockLevelWhereInput
+    /**
+     * Limit how many StockLevels to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockLevel upsert
+   */
+  export type StockLevelUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StockLevel to update in case it exists.
+     */
+    where: StockLevelWhereUniqueInput
+    /**
+     * In case the StockLevel found by the `where` argument doesn't exist, create a new StockLevel with this data.
+     */
+    create: XOR<StockLevelCreateInput, StockLevelUncheckedCreateInput>
+    /**
+     * In case the StockLevel was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StockLevelUpdateInput, StockLevelUncheckedUpdateInput>
+  }
+
+  /**
+   * StockLevel delete
+   */
+  export type StockLevelDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+    /**
+     * Filter which StockLevel to delete.
+     */
+    where: StockLevelWhereUniqueInput
+  }
+
+  /**
+   * StockLevel deleteMany
+   */
+  export type StockLevelDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockLevels to delete
+     */
+    where?: StockLevelWhereInput
+    /**
+     * Limit how many StockLevels to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockLevel without action
+   */
+  export type StockLevelDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockLevel
+     */
+    select?: StockLevelSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockLevel
+     */
+    omit?: StockLevelOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockLevelInclude<ExtArgs> | null
+  }
+
+
+  /**
+   * Model StockMovement
+   */
+
+  export type AggregateStockMovement = {
+    _count: StockMovementCountAggregateOutputType | null
+    _avg: StockMovementAvgAggregateOutputType | null
+    _sum: StockMovementSumAggregateOutputType | null
+    _min: StockMovementMinAggregateOutputType | null
+    _max: StockMovementMaxAggregateOutputType | null
+  }
+
+  export type StockMovementAvgAggregateOutputType = {
+    quantite: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_totale_tnd: Decimal | null
+    cump_apres_tnd: Decimal | null
+    stock_apres: Decimal | null
+  }
+
+  export type StockMovementSumAggregateOutputType = {
+    quantite: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_totale_tnd: Decimal | null
+    cump_apres_tnd: Decimal | null
+    stock_apres: Decimal | null
+  }
+
+  export type StockMovementMinAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    depot_id: string | null
+    article_id: string | null
+    type_mouvement: $Enums.StockMovementType | null
+    sens: $Enums.StockMovementDirection | null
+    quantite: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_totale_tnd: Decimal | null
+    cump_apres_tnd: Decimal | null
+    stock_apres: Decimal | null
+    source_doc_type: $Enums.StockSourceDocType | null
+    source_doc_id: string | null
+    source_doc_numero: string | null
+    motif: string | null
+    date_mouvement: Date | null
+    created_at: Date | null
+    created_by: string | null
+  }
+
+  export type StockMovementMaxAggregateOutputType = {
+    id: string | null
+    tenant_id: string | null
+    depot_id: string | null
+    article_id: string | null
+    type_mouvement: $Enums.StockMovementType | null
+    sens: $Enums.StockMovementDirection | null
+    quantite: Decimal | null
+    cout_unitaire_tnd: Decimal | null
+    valeur_totale_tnd: Decimal | null
+    cump_apres_tnd: Decimal | null
+    stock_apres: Decimal | null
+    source_doc_type: $Enums.StockSourceDocType | null
+    source_doc_id: string | null
+    source_doc_numero: string | null
+    motif: string | null
+    date_mouvement: Date | null
+    created_at: Date | null
+    created_by: string | null
+  }
+
+  export type StockMovementCountAggregateOutputType = {
+    id: number
+    tenant_id: number
+    depot_id: number
+    article_id: number
+    type_mouvement: number
+    sens: number
+    quantite: number
+    cout_unitaire_tnd: number
+    valeur_totale_tnd: number
+    cump_apres_tnd: number
+    stock_apres: number
+    source_doc_type: number
+    source_doc_id: number
+    source_doc_numero: number
+    motif: number
+    date_mouvement: number
+    created_at: number
+    created_by: number
+    _all: number
+  }
+
+
+  export type StockMovementAvgAggregateInputType = {
+    quantite?: true
+    cout_unitaire_tnd?: true
+    valeur_totale_tnd?: true
+    cump_apres_tnd?: true
+    stock_apres?: true
+  }
+
+  export type StockMovementSumAggregateInputType = {
+    quantite?: true
+    cout_unitaire_tnd?: true
+    valeur_totale_tnd?: true
+    cump_apres_tnd?: true
+    stock_apres?: true
+  }
+
+  export type StockMovementMinAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    depot_id?: true
+    article_id?: true
+    type_mouvement?: true
+    sens?: true
+    quantite?: true
+    cout_unitaire_tnd?: true
+    valeur_totale_tnd?: true
+    cump_apres_tnd?: true
+    stock_apres?: true
+    source_doc_type?: true
+    source_doc_id?: true
+    source_doc_numero?: true
+    motif?: true
+    date_mouvement?: true
+    created_at?: true
+    created_by?: true
+  }
+
+  export type StockMovementMaxAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    depot_id?: true
+    article_id?: true
+    type_mouvement?: true
+    sens?: true
+    quantite?: true
+    cout_unitaire_tnd?: true
+    valeur_totale_tnd?: true
+    cump_apres_tnd?: true
+    stock_apres?: true
+    source_doc_type?: true
+    source_doc_id?: true
+    source_doc_numero?: true
+    motif?: true
+    date_mouvement?: true
+    created_at?: true
+    created_by?: true
+  }
+
+  export type StockMovementCountAggregateInputType = {
+    id?: true
+    tenant_id?: true
+    depot_id?: true
+    article_id?: true
+    type_mouvement?: true
+    sens?: true
+    quantite?: true
+    cout_unitaire_tnd?: true
+    valeur_totale_tnd?: true
+    cump_apres_tnd?: true
+    stock_apres?: true
+    source_doc_type?: true
+    source_doc_id?: true
+    source_doc_numero?: true
+    motif?: true
+    date_mouvement?: true
+    created_at?: true
+    created_by?: true
+    _all?: true
+  }
+
+  export type StockMovementAggregateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockMovement to aggregate.
+     */
+    where?: StockMovementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockMovements to fetch.
+     */
+    orderBy?: StockMovementOrderByWithRelationInput | StockMovementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the start position
+     */
+    cursor?: StockMovementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockMovements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockMovements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Count returned StockMovements
+    **/
+    _count?: true | StockMovementCountAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to average
+    **/
+    _avg?: StockMovementAvgAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to sum
+    **/
+    _sum?: StockMovementSumAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the minimum value
+    **/
+    _min?: StockMovementMinAggregateInputType
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/aggregations Aggregation Docs}
+     * 
+     * Select which fields to find the maximum value
+    **/
+    _max?: StockMovementMaxAggregateInputType
+  }
+
+  export type GetStockMovementAggregateType<T extends StockMovementAggregateArgs> = {
+        [P in keyof T & keyof AggregateStockMovement]: P extends '_count' | 'count'
+      ? T[P] extends true
+        ? number
+        : GetScalarType<T[P], AggregateStockMovement[P]>
+      : GetScalarType<T[P], AggregateStockMovement[P]>
+  }
+
+
+
+
+  export type StockMovementGroupByArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: StockMovementWhereInput
+    orderBy?: StockMovementOrderByWithAggregationInput | StockMovementOrderByWithAggregationInput[]
+    by: StockMovementScalarFieldEnum[] | StockMovementScalarFieldEnum
+    having?: StockMovementScalarWhereWithAggregatesInput
+    take?: number
+    skip?: number
+    _count?: StockMovementCountAggregateInputType | true
+    _avg?: StockMovementAvgAggregateInputType
+    _sum?: StockMovementSumAggregateInputType
+    _min?: StockMovementMinAggregateInputType
+    _max?: StockMovementMaxAggregateInputType
+  }
+
+  export type StockMovementGroupByOutputType = {
+    id: string
+    tenant_id: string
+    depot_id: string
+    article_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal
+    cout_unitaire_tnd: Decimal
+    valeur_totale_tnd: Decimal
+    cump_apres_tnd: Decimal
+    stock_apres: Decimal
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id: string | null
+    source_doc_numero: string | null
+    motif: string | null
+    date_mouvement: Date
+    created_at: Date
+    created_by: string
+    _count: StockMovementCountAggregateOutputType | null
+    _avg: StockMovementAvgAggregateOutputType | null
+    _sum: StockMovementSumAggregateOutputType | null
+    _min: StockMovementMinAggregateOutputType | null
+    _max: StockMovementMaxAggregateOutputType | null
+  }
+
+  type GetStockMovementGroupByPayload<T extends StockMovementGroupByArgs> = Prisma.PrismaPromise<
+    Array<
+      PickEnumerable<StockMovementGroupByOutputType, T['by']> &
+        {
+          [P in ((keyof T) & (keyof StockMovementGroupByOutputType))]: P extends '_count'
+            ? T[P] extends boolean
+              ? number
+              : GetScalarType<T[P], StockMovementGroupByOutputType[P]>
+            : GetScalarType<T[P], StockMovementGroupByOutputType[P]>
+        }
+      >
+    >
+
+
+  export type StockMovementSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    type_mouvement?: boolean
+    sens?: boolean
+    quantite?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_totale_tnd?: boolean
+    cump_apres_tnd?: boolean
+    stock_apres?: boolean
+    source_doc_type?: boolean
+    source_doc_id?: boolean
+    source_doc_numero?: boolean
+    motif?: boolean
+    date_mouvement?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockMovement"]>
+
+  export type StockMovementSelectCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    type_mouvement?: boolean
+    sens?: boolean
+    quantite?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_totale_tnd?: boolean
+    cump_apres_tnd?: boolean
+    stock_apres?: boolean
+    source_doc_type?: boolean
+    source_doc_id?: boolean
+    source_doc_numero?: boolean
+    motif?: boolean
+    date_mouvement?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockMovement"]>
+
+  export type StockMovementSelectUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetSelect<{
+    id?: boolean
+    tenant_id?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    type_mouvement?: boolean
+    sens?: boolean
+    quantite?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_totale_tnd?: boolean
+    cump_apres_tnd?: boolean
+    stock_apres?: boolean
+    source_doc_type?: boolean
+    source_doc_id?: boolean
+    source_doc_numero?: boolean
+    motif?: boolean
+    date_mouvement?: boolean
+    created_at?: boolean
+    created_by?: boolean
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }, ExtArgs["result"]["stockMovement"]>
+
+  export type StockMovementSelectScalar = {
+    id?: boolean
+    tenant_id?: boolean
+    depot_id?: boolean
+    article_id?: boolean
+    type_mouvement?: boolean
+    sens?: boolean
+    quantite?: boolean
+    cout_unitaire_tnd?: boolean
+    valeur_totale_tnd?: boolean
+    cump_apres_tnd?: boolean
+    stock_apres?: boolean
+    source_doc_type?: boolean
+    source_doc_id?: boolean
+    source_doc_numero?: boolean
+    motif?: boolean
+    date_mouvement?: boolean
+    created_at?: boolean
+    created_by?: boolean
+  }
+
+  export type StockMovementOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "depot_id" | "article_id" | "type_mouvement" | "sens" | "quantite" | "cout_unitaire_tnd" | "valeur_totale_tnd" | "cump_apres_tnd" | "stock_apres" | "source_doc_type" | "source_doc_id" | "source_doc_numero" | "motif" | "date_mouvement" | "created_at" | "created_by", ExtArgs["result"]["stockMovement"]>
+  export type StockMovementInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type StockMovementIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+  export type StockMovementIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    depot?: boolean | WarehouseDefaultArgs<ExtArgs>
+    article?: boolean | ArticleServiceDefaultArgs<ExtArgs>
+  }
+
+  export type $StockMovementPayload<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    name: "StockMovement"
+    objects: {
+      depot: Prisma.$WarehousePayload<ExtArgs>
+      article: Prisma.$ArticleServicePayload<ExtArgs>
+    }
+    scalars: $Extensions.GetPayloadResult<{
+      id: string
+      tenant_id: string
+      depot_id: string
+      article_id: string
+      type_mouvement: $Enums.StockMovementType
+      sens: $Enums.StockMovementDirection
+      quantite: Prisma.Decimal
+      cout_unitaire_tnd: Prisma.Decimal
+      valeur_totale_tnd: Prisma.Decimal
+      cump_apres_tnd: Prisma.Decimal
+      stock_apres: Prisma.Decimal
+      source_doc_type: $Enums.StockSourceDocType
+      source_doc_id: string | null
+      source_doc_numero: string | null
+      motif: string | null
+      date_mouvement: Date
+      created_at: Date
+      created_by: string
+    }, ExtArgs["result"]["stockMovement"]>
+    composites: {}
+  }
+
+  type StockMovementGetPayload<S extends boolean | null | undefined | StockMovementDefaultArgs> = $Result.GetResult<Prisma.$StockMovementPayload, S>
+
+  type StockMovementCountArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> =
+    Omit<StockMovementFindManyArgs, 'select' | 'include' | 'distinct' | 'omit'> & {
+      select?: StockMovementCountAggregateInputType | true
+    }
+
+  export interface StockMovementDelegate<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> {
+    [K: symbol]: { types: Prisma.TypeMap<ExtArgs>['model']['StockMovement'], meta: { name: 'StockMovement' } }
+    /**
+     * Find zero or one StockMovement that matches the filter.
+     * @param {StockMovementFindUniqueArgs} args - Arguments to find a StockMovement
+     * @example
+     * // Get one StockMovement
+     * const stockMovement = await prisma.stockMovement.findUnique({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUnique<T extends StockMovementFindUniqueArgs>(args: SelectSubset<T, StockMovementFindUniqueArgs<ExtArgs>>): Prisma__StockMovementClient<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findUnique", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find one StockMovement that matches the filter or throw an error with `error.code='P2025'`
+     * if no matches were found.
+     * @param {StockMovementFindUniqueOrThrowArgs} args - Arguments to find a StockMovement
+     * @example
+     * // Get one StockMovement
+     * const stockMovement = await prisma.stockMovement.findUniqueOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findUniqueOrThrow<T extends StockMovementFindUniqueOrThrowArgs>(args: SelectSubset<T, StockMovementFindUniqueOrThrowArgs<ExtArgs>>): Prisma__StockMovementClient<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockMovement that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockMovementFindFirstArgs} args - Arguments to find a StockMovement
+     * @example
+     * // Get one StockMovement
+     * const stockMovement = await prisma.stockMovement.findFirst({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirst<T extends StockMovementFindFirstArgs>(args?: SelectSubset<T, StockMovementFindFirstArgs<ExtArgs>>): Prisma__StockMovementClient<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findFirst", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find the first StockMovement that matches the filter or
+     * throw `PrismaKnownClientError` with `P2025` code if no matches were found.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockMovementFindFirstOrThrowArgs} args - Arguments to find a StockMovement
+     * @example
+     * // Get one StockMovement
+     * const stockMovement = await prisma.stockMovement.findFirstOrThrow({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     */
+    findFirstOrThrow<T extends StockMovementFindFirstOrThrowArgs>(args?: SelectSubset<T, StockMovementFindFirstOrThrowArgs<ExtArgs>>): Prisma__StockMovementClient<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findFirstOrThrow", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Find zero or more StockMovements that matches the filter.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockMovementFindManyArgs} args - Arguments to filter and select certain fields only.
+     * @example
+     * // Get all StockMovements
+     * const stockMovements = await prisma.stockMovement.findMany()
+     * 
+     * // Get first 10 StockMovements
+     * const stockMovements = await prisma.stockMovement.findMany({ take: 10 })
+     * 
+     * // Only select the `id`
+     * const stockMovementWithIdOnly = await prisma.stockMovement.findMany({ select: { id: true } })
+     * 
+     */
+    findMany<T extends StockMovementFindManyArgs>(args?: SelectSubset<T, StockMovementFindManyArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "findMany", GlobalOmitOptions>>
+
+    /**
+     * Create a StockMovement.
+     * @param {StockMovementCreateArgs} args - Arguments to create a StockMovement.
+     * @example
+     * // Create one StockMovement
+     * const StockMovement = await prisma.stockMovement.create({
+     *   data: {
+     *     // ... data to create a StockMovement
+     *   }
+     * })
+     * 
+     */
+    create<T extends StockMovementCreateArgs>(args: SelectSubset<T, StockMovementCreateArgs<ExtArgs>>): Prisma__StockMovementClient<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "create", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Create many StockMovements.
+     * @param {StockMovementCreateManyArgs} args - Arguments to create many StockMovements.
+     * @example
+     * // Create many StockMovements
+     * const stockMovement = await prisma.stockMovement.createMany({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     *     
+     */
+    createMany<T extends StockMovementCreateManyArgs>(args?: SelectSubset<T, StockMovementCreateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Create many StockMovements and returns the data saved in the database.
+     * @param {StockMovementCreateManyAndReturnArgs} args - Arguments to create many StockMovements.
+     * @example
+     * // Create many StockMovements
+     * const stockMovement = await prisma.stockMovement.createManyAndReturn({
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Create many StockMovements and only return the `id`
+     * const stockMovementWithIdOnly = await prisma.stockMovement.createManyAndReturn({
+     *   select: { id: true },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    createManyAndReturn<T extends StockMovementCreateManyAndReturnArgs>(args?: SelectSubset<T, StockMovementCreateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "createManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Delete a StockMovement.
+     * @param {StockMovementDeleteArgs} args - Arguments to delete one StockMovement.
+     * @example
+     * // Delete one StockMovement
+     * const StockMovement = await prisma.stockMovement.delete({
+     *   where: {
+     *     // ... filter to delete one StockMovement
+     *   }
+     * })
+     * 
+     */
+    delete<T extends StockMovementDeleteArgs>(args: SelectSubset<T, StockMovementDeleteArgs<ExtArgs>>): Prisma__StockMovementClient<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "delete", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Update one StockMovement.
+     * @param {StockMovementUpdateArgs} args - Arguments to update one StockMovement.
+     * @example
+     * // Update one StockMovement
+     * const stockMovement = await prisma.stockMovement.update({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    update<T extends StockMovementUpdateArgs>(args: SelectSubset<T, StockMovementUpdateArgs<ExtArgs>>): Prisma__StockMovementClient<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "update", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+    /**
+     * Delete zero or more StockMovements.
+     * @param {StockMovementDeleteManyArgs} args - Arguments to filter StockMovements to delete.
+     * @example
+     * // Delete a few StockMovements
+     * const { count } = await prisma.stockMovement.deleteMany({
+     *   where: {
+     *     // ... provide filter here
+     *   }
+     * })
+     * 
+     */
+    deleteMany<T extends StockMovementDeleteManyArgs>(args?: SelectSubset<T, StockMovementDeleteManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockMovements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockMovementUpdateManyArgs} args - Arguments to update one or more rows.
+     * @example
+     * // Update many StockMovements
+     * const stockMovement = await prisma.stockMovement.updateMany({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: {
+     *     // ... provide data here
+     *   }
+     * })
+     * 
+     */
+    updateMany<T extends StockMovementUpdateManyArgs>(args: SelectSubset<T, StockMovementUpdateManyArgs<ExtArgs>>): Prisma.PrismaPromise<BatchPayload>
+
+    /**
+     * Update zero or more StockMovements and returns the data updated in the database.
+     * @param {StockMovementUpdateManyAndReturnArgs} args - Arguments to update many StockMovements.
+     * @example
+     * // Update many StockMovements
+     * const stockMovement = await prisma.stockMovement.updateManyAndReturn({
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * 
+     * // Update zero or more StockMovements and only return the `id`
+     * const stockMovementWithIdOnly = await prisma.stockMovement.updateManyAndReturn({
+     *   select: { id: true },
+     *   where: {
+     *     // ... provide filter here
+     *   },
+     *   data: [
+     *     // ... provide data here
+     *   ]
+     * })
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * 
+     */
+    updateManyAndReturn<T extends StockMovementUpdateManyAndReturnArgs>(args: SelectSubset<T, StockMovementUpdateManyAndReturnArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "updateManyAndReturn", GlobalOmitOptions>>
+
+    /**
+     * Create or update one StockMovement.
+     * @param {StockMovementUpsertArgs} args - Arguments to update or create a StockMovement.
+     * @example
+     * // Update or create a StockMovement
+     * const stockMovement = await prisma.stockMovement.upsert({
+     *   create: {
+     *     // ... data to create a StockMovement
+     *   },
+     *   update: {
+     *     // ... in case it already exists, update
+     *   },
+     *   where: {
+     *     // ... the filter for the StockMovement we want to update
+     *   }
+     * })
+     */
+    upsert<T extends StockMovementUpsertArgs>(args: SelectSubset<T, StockMovementUpsertArgs<ExtArgs>>): Prisma__StockMovementClient<$Result.GetResult<Prisma.$StockMovementPayload<ExtArgs>, T, "upsert", GlobalOmitOptions>, never, ExtArgs, GlobalOmitOptions>
+
+
+    /**
+     * Count the number of StockMovements.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockMovementCountArgs} args - Arguments to filter StockMovements to count.
+     * @example
+     * // Count the number of StockMovements
+     * const count = await prisma.stockMovement.count({
+     *   where: {
+     *     // ... the filter for the StockMovements we want to count
+     *   }
+     * })
+    **/
+    count<T extends StockMovementCountArgs>(
+      args?: Subset<T, StockMovementCountArgs>,
+    ): Prisma.PrismaPromise<
+      T extends $Utils.Record<'select', any>
+        ? T['select'] extends true
+          ? number
+          : GetScalarType<T['select'], StockMovementCountAggregateOutputType>
+        : number
+    >
+
+    /**
+     * Allows you to perform aggregations operations on a StockMovement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockMovementAggregateArgs} args - Select which aggregations you would like to apply and on what fields.
+     * @example
+     * // Ordered by age ascending
+     * // Where email contains prisma.io
+     * // Limited to the 10 users
+     * const aggregations = await prisma.user.aggregate({
+     *   _avg: {
+     *     age: true,
+     *   },
+     *   where: {
+     *     email: {
+     *       contains: "prisma.io",
+     *     },
+     *   },
+     *   orderBy: {
+     *     age: "asc",
+     *   },
+     *   take: 10,
+     * })
+    **/
+    aggregate<T extends StockMovementAggregateArgs>(args: Subset<T, StockMovementAggregateArgs>): Prisma.PrismaPromise<GetStockMovementAggregateType<T>>
+
+    /**
+     * Group by StockMovement.
+     * Note, that providing `undefined` is treated as the value not being there.
+     * Read more here: https://pris.ly/d/null-undefined
+     * @param {StockMovementGroupByArgs} args - Group by arguments.
+     * @example
+     * // Group by city, order by createdAt, get count
+     * const result = await prisma.user.groupBy({
+     *   by: ['city', 'createdAt'],
+     *   orderBy: {
+     *     createdAt: true
+     *   },
+     *   _count: {
+     *     _all: true
+     *   },
+     * })
+     * 
+    **/
+    groupBy<
+      T extends StockMovementGroupByArgs,
+      HasSelectOrTake extends Or<
+        Extends<'skip', Keys<T>>,
+        Extends<'take', Keys<T>>
+      >,
+      OrderByArg extends True extends HasSelectOrTake
+        ? { orderBy: StockMovementGroupByArgs['orderBy'] }
+        : { orderBy?: StockMovementGroupByArgs['orderBy'] },
+      OrderFields extends ExcludeUnderscoreKeys<Keys<MaybeTupleToUnion<T['orderBy']>>>,
+      ByFields extends MaybeTupleToUnion<T['by']>,
+      ByValid extends Has<ByFields, OrderFields>,
+      HavingFields extends GetHavingFields<T['having']>,
+      HavingValid extends Has<ByFields, HavingFields>,
+      ByEmpty extends T['by'] extends never[] ? True : False,
+      InputErrors extends ByEmpty extends True
+      ? `Error: "by" must not be empty.`
+      : HavingValid extends False
+      ? {
+          [P in HavingFields]: P extends ByFields
+            ? never
+            : P extends string
+            ? `Error: Field "${P}" used in "having" needs to be provided in "by".`
+            : [
+                Error,
+                'Field ',
+                P,
+                ` in "having" needs to be provided in "by"`,
+              ]
+        }[HavingFields]
+      : 'take' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "take", you also need to provide "orderBy"'
+      : 'skip' extends Keys<T>
+      ? 'orderBy' extends Keys<T>
+        ? ByValid extends True
+          ? {}
+          : {
+              [P in OrderFields]: P extends ByFields
+                ? never
+                : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+            }[OrderFields]
+        : 'Error: If you provide "skip", you also need to provide "orderBy"'
+      : ByValid extends True
+      ? {}
+      : {
+          [P in OrderFields]: P extends ByFields
+            ? never
+            : `Error: Field "${P}" in "orderBy" needs to be provided in "by"`
+        }[OrderFields]
+    >(args: SubsetIntersection<T, StockMovementGroupByArgs, OrderByArg> & InputErrors): {} extends InputErrors ? GetStockMovementGroupByPayload<T> : Prisma.PrismaPromise<InputErrors>
+  /**
+   * Fields of the StockMovement model
+   */
+  readonly fields: StockMovementFieldRefs;
+  }
+
+  /**
+   * The delegate class that acts as a "Promise-like" for StockMovement.
+   * Why is this prefixed with `Prisma__`?
+   * Because we want to prevent naming conflicts as mentioned in
+   * https://github.com/prisma/prisma-client-js/issues/707
+   */
+  export interface Prisma__StockMovementClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
+    readonly [Symbol.toStringTag]: "PrismaPromise"
+    depot<T extends WarehouseDefaultArgs<ExtArgs> = {}>(args?: Subset<T, WarehouseDefaultArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    article<T extends ArticleServiceDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ArticleServiceDefaultArgs<ExtArgs>>): Prisma__ArticleServiceClient<$Result.GetResult<Prisma.$ArticleServicePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    /**
+     * Attaches callbacks for the resolution and/or rejection of the Promise.
+     * @param onfulfilled The callback to execute when the Promise is resolved.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of which ever callback is executed.
+     */
+    then<TResult1 = T, TResult2 = never>(onfulfilled?: ((value: T) => TResult1 | PromiseLike<TResult1>) | undefined | null, onrejected?: ((reason: any) => TResult2 | PromiseLike<TResult2>) | undefined | null): $Utils.JsPromise<TResult1 | TResult2>
+    /**
+     * Attaches a callback for only the rejection of the Promise.
+     * @param onrejected The callback to execute when the Promise is rejected.
+     * @returns A Promise for the completion of the callback.
+     */
+    catch<TResult = never>(onrejected?: ((reason: any) => TResult | PromiseLike<TResult>) | undefined | null): $Utils.JsPromise<T | TResult>
+    /**
+     * Attaches a callback that is invoked when the Promise is settled (fulfilled or rejected). The
+     * resolved value cannot be modified from the callback.
+     * @param onfinally The callback to execute when the Promise is settled (fulfilled or rejected).
+     * @returns A Promise for the completion of the callback.
+     */
+    finally(onfinally?: (() => void) | undefined | null): $Utils.JsPromise<T>
+  }
+
+
+
+
+  /**
+   * Fields of the StockMovement model
+   */
+  interface StockMovementFieldRefs {
+    readonly id: FieldRef<"StockMovement", 'String'>
+    readonly tenant_id: FieldRef<"StockMovement", 'String'>
+    readonly depot_id: FieldRef<"StockMovement", 'String'>
+    readonly article_id: FieldRef<"StockMovement", 'String'>
+    readonly type_mouvement: FieldRef<"StockMovement", 'StockMovementType'>
+    readonly sens: FieldRef<"StockMovement", 'StockMovementDirection'>
+    readonly quantite: FieldRef<"StockMovement", 'Decimal'>
+    readonly cout_unitaire_tnd: FieldRef<"StockMovement", 'Decimal'>
+    readonly valeur_totale_tnd: FieldRef<"StockMovement", 'Decimal'>
+    readonly cump_apres_tnd: FieldRef<"StockMovement", 'Decimal'>
+    readonly stock_apres: FieldRef<"StockMovement", 'Decimal'>
+    readonly source_doc_type: FieldRef<"StockMovement", 'StockSourceDocType'>
+    readonly source_doc_id: FieldRef<"StockMovement", 'String'>
+    readonly source_doc_numero: FieldRef<"StockMovement", 'String'>
+    readonly motif: FieldRef<"StockMovement", 'String'>
+    readonly date_mouvement: FieldRef<"StockMovement", 'DateTime'>
+    readonly created_at: FieldRef<"StockMovement", 'DateTime'>
+    readonly created_by: FieldRef<"StockMovement", 'String'>
+  }
+    
+
+  // Custom InputTypes
+  /**
+   * StockMovement findUnique
+   */
+  export type StockMovementFindUniqueArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    /**
+     * Filter, which StockMovement to fetch.
+     */
+    where: StockMovementWhereUniqueInput
+  }
+
+  /**
+   * StockMovement findUniqueOrThrow
+   */
+  export type StockMovementFindUniqueOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    /**
+     * Filter, which StockMovement to fetch.
+     */
+    where: StockMovementWhereUniqueInput
+  }
+
+  /**
+   * StockMovement findFirst
+   */
+  export type StockMovementFindFirstArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    /**
+     * Filter, which StockMovement to fetch.
+     */
+    where?: StockMovementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockMovements to fetch.
+     */
+    orderBy?: StockMovementOrderByWithRelationInput | StockMovementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockMovements.
+     */
+    cursor?: StockMovementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockMovements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockMovements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockMovements.
+     */
+    distinct?: StockMovementScalarFieldEnum | StockMovementScalarFieldEnum[]
+  }
+
+  /**
+   * StockMovement findFirstOrThrow
+   */
+  export type StockMovementFindFirstOrThrowArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    /**
+     * Filter, which StockMovement to fetch.
+     */
+    where?: StockMovementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockMovements to fetch.
+     */
+    orderBy?: StockMovementOrderByWithRelationInput | StockMovementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for searching for StockMovements.
+     */
+    cursor?: StockMovementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockMovements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockMovements.
+     */
+    skip?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/distinct Distinct Docs}
+     * 
+     * Filter by unique combinations of StockMovements.
+     */
+    distinct?: StockMovementScalarFieldEnum | StockMovementScalarFieldEnum[]
+  }
+
+  /**
+   * StockMovement findMany
+   */
+  export type StockMovementFindManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    /**
+     * Filter, which StockMovements to fetch.
+     */
+    where?: StockMovementWhereInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/sorting Sorting Docs}
+     * 
+     * Determine the order of StockMovements to fetch.
+     */
+    orderBy?: StockMovementOrderByWithRelationInput | StockMovementOrderByWithRelationInput[]
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination#cursor-based-pagination Cursor Docs}
+     * 
+     * Sets the position for listing StockMovements.
+     */
+    cursor?: StockMovementWhereUniqueInput
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Take `±n` StockMovements from the position of the cursor.
+     */
+    take?: number
+    /**
+     * {@link https://www.prisma.io/docs/concepts/components/prisma-client/pagination Pagination Docs}
+     * 
+     * Skip the first `n` StockMovements.
+     */
+    skip?: number
+    distinct?: StockMovementScalarFieldEnum | StockMovementScalarFieldEnum[]
+  }
+
+  /**
+   * StockMovement create
+   */
+  export type StockMovementCreateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    /**
+     * The data needed to create a StockMovement.
+     */
+    data: XOR<StockMovementCreateInput, StockMovementUncheckedCreateInput>
+  }
+
+  /**
+   * StockMovement createMany
+   */
+  export type StockMovementCreateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to create many StockMovements.
+     */
+    data: StockMovementCreateManyInput | StockMovementCreateManyInput[]
+    skipDuplicates?: boolean
+  }
+
+  /**
+   * StockMovement createManyAndReturn
+   */
+  export type StockMovementCreateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelectCreateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * The data used to create many StockMovements.
+     */
+    data: StockMovementCreateManyInput | StockMovementCreateManyInput[]
+    skipDuplicates?: boolean
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementIncludeCreateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockMovement update
+   */
+  export type StockMovementUpdateArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    /**
+     * The data needed to update a StockMovement.
+     */
+    data: XOR<StockMovementUpdateInput, StockMovementUncheckedUpdateInput>
+    /**
+     * Choose, which StockMovement to update.
+     */
+    where: StockMovementWhereUniqueInput
+  }
+
+  /**
+   * StockMovement updateMany
+   */
+  export type StockMovementUpdateManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * The data used to update StockMovements.
+     */
+    data: XOR<StockMovementUpdateManyMutationInput, StockMovementUncheckedUpdateManyInput>
+    /**
+     * Filter which StockMovements to update
+     */
+    where?: StockMovementWhereInput
+    /**
+     * Limit how many StockMovements to update.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockMovement updateManyAndReturn
+   */
+  export type StockMovementUpdateManyAndReturnArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelectUpdateManyAndReturn<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * The data used to update StockMovements.
+     */
+    data: XOR<StockMovementUpdateManyMutationInput, StockMovementUncheckedUpdateManyInput>
+    /**
+     * Filter which StockMovements to update
+     */
+    where?: StockMovementWhereInput
+    /**
+     * Limit how many StockMovements to update.
+     */
+    limit?: number
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementIncludeUpdateManyAndReturn<ExtArgs> | null
+  }
+
+  /**
+   * StockMovement upsert
+   */
+  export type StockMovementUpsertArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    /**
+     * The filter to search for the StockMovement to update in case it exists.
+     */
+    where: StockMovementWhereUniqueInput
+    /**
+     * In case the StockMovement found by the `where` argument doesn't exist, create a new StockMovement with this data.
+     */
+    create: XOR<StockMovementCreateInput, StockMovementUncheckedCreateInput>
+    /**
+     * In case the StockMovement was found with the provided `where` argument, update it with this data.
+     */
+    update: XOR<StockMovementUpdateInput, StockMovementUncheckedUpdateInput>
+  }
+
+  /**
+   * StockMovement delete
+   */
+  export type StockMovementDeleteArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+    /**
+     * Filter which StockMovement to delete.
+     */
+    where: StockMovementWhereUniqueInput
+  }
+
+  /**
+   * StockMovement deleteMany
+   */
+  export type StockMovementDeleteManyArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Filter which StockMovements to delete
+     */
+    where?: StockMovementWhereInput
+    /**
+     * Limit how many StockMovements to delete.
+     */
+    limit?: number
+  }
+
+  /**
+   * StockMovement without action
+   */
+  export type StockMovementDefaultArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the StockMovement
+     */
+    select?: StockMovementSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the StockMovement
+     */
+    omit?: StockMovementOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: StockMovementInclude<ExtArgs> | null
+  }
+
+
+  /**
    * Enums
    */
 
@@ -66488,6 +72277,10 @@ export namespace Prisma {
     soumis_fodec: 'soumis_fodec',
     prix_verrouille_facture: 'prix_verrouille_facture',
     elements_lies_ids: 'elements_lies_ids',
+    mode_gestion_stock: 'mode_gestion_stock',
+    politique_stock_negatif: 'politique_stock_negatif',
+    seuil_alerte_stock: 'seuil_alerte_stock',
+    stock_securite: 'stock_securite',
     statut: 'statut',
     created_at: 'created_at',
     created_by: 'created_by',
@@ -67421,6 +73214,98 @@ export namespace Prisma {
   export type PaymentRegularizationScalarFieldEnum = (typeof PaymentRegularizationScalarFieldEnum)[keyof typeof PaymentRegularizationScalarFieldEnum]
 
 
+  export const SupplierScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    raison_sociale: 'raison_sociale',
+    matricule_fiscal: 'matricule_fiscal',
+    registre_rne: 'registre_rne',
+    categorie_fournisseur: 'categorie_fournisseur',
+    regime_tva: 'regime_tva',
+    delai_paiement_jours: 'delai_paiement_jours',
+    devise_defaut: 'devise_defaut',
+    modalite_paiement_id: 'modalite_paiement_id',
+    email: 'email',
+    telephone: 'telephone',
+    adresse: 'adresse',
+    ville: 'ville',
+    code_postal: 'code_postal',
+    pays: 'pays',
+    notes: 'notes',
+    contacts_json: 'contacts_json',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type SupplierScalarFieldEnum = (typeof SupplierScalarFieldEnum)[keyof typeof SupplierScalarFieldEnum]
+
+
+  export const WarehouseScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    code: 'code',
+    libelle_fr: 'libelle_fr',
+    libelle_ar: 'libelle_ar',
+    adresse: 'adresse',
+    type_depot: 'type_depot',
+    est_defaut: 'est_defaut',
+    statut: 'statut',
+    created_at: 'created_at',
+    created_by: 'created_by',
+    updated_at: 'updated_at',
+    updated_by: 'updated_by',
+    version_lock: 'version_lock'
+  };
+
+  export type WarehouseScalarFieldEnum = (typeof WarehouseScalarFieldEnum)[keyof typeof WarehouseScalarFieldEnum]
+
+
+  export const StockLevelScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    depot_id: 'depot_id',
+    article_id: 'article_id',
+    qte_physique: 'qte_physique',
+    qte_reservee: 'qte_reservee',
+    qte_disponible: 'qte_disponible',
+    cump_tnd: 'cump_tnd',
+    derniere_entree_at: 'derniere_entree_at',
+    derniere_sortie_at: 'derniere_sortie_at',
+    updated_at: 'updated_at'
+  };
+
+  export type StockLevelScalarFieldEnum = (typeof StockLevelScalarFieldEnum)[keyof typeof StockLevelScalarFieldEnum]
+
+
+  export const StockMovementScalarFieldEnum: {
+    id: 'id',
+    tenant_id: 'tenant_id',
+    depot_id: 'depot_id',
+    article_id: 'article_id',
+    type_mouvement: 'type_mouvement',
+    sens: 'sens',
+    quantite: 'quantite',
+    cout_unitaire_tnd: 'cout_unitaire_tnd',
+    valeur_totale_tnd: 'valeur_totale_tnd',
+    cump_apres_tnd: 'cump_apres_tnd',
+    stock_apres: 'stock_apres',
+    source_doc_type: 'source_doc_type',
+    source_doc_id: 'source_doc_id',
+    source_doc_numero: 'source_doc_numero',
+    motif: 'motif',
+    date_mouvement: 'date_mouvement',
+    created_at: 'created_at',
+    created_by: 'created_by'
+  };
+
+  export type StockMovementScalarFieldEnum = (typeof StockMovementScalarFieldEnum)[keyof typeof StockMovementScalarFieldEnum]
+
+
   export const SortOrder: {
     asc: 'asc',
     desc: 'desc'
@@ -67576,6 +73461,34 @@ export namespace Prisma {
    * Reference to a field of type 'QueryMode'
    */
   export type EnumQueryModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'QueryMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockManagementMode'
+   */
+  export type EnumStockManagementModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockManagementMode'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockManagementMode[]'
+   */
+  export type ListEnumStockManagementModeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockManagementMode[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'NegativeStockPolicy'
+   */
+  export type EnumNegativeStockPolicyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NegativeStockPolicy'>
+    
+
+
+  /**
+   * Reference to a field of type 'NegativeStockPolicy[]'
+   */
+  export type ListEnumNegativeStockPolicyFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'NegativeStockPolicy[]'>
     
 
 
@@ -68052,6 +73965,90 @@ export namespace Prisma {
    * Reference to a field of type 'RemittanceLineStatus[]'
    */
   export type ListEnumRemittanceLineStatusFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'RemittanceLineStatus[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'SupplierCategory'
+   */
+  export type EnumSupplierCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupplierCategory'>
+    
+
+
+  /**
+   * Reference to a field of type 'SupplierCategory[]'
+   */
+  export type ListEnumSupplierCategoryFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupplierCategory[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'SupplierVatRegime'
+   */
+  export type EnumSupplierVatRegimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupplierVatRegime'>
+    
+
+
+  /**
+   * Reference to a field of type 'SupplierVatRegime[]'
+   */
+  export type ListEnumSupplierVatRegimeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'SupplierVatRegime[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'WarehouseType'
+   */
+  export type EnumWarehouseTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WarehouseType'>
+    
+
+
+  /**
+   * Reference to a field of type 'WarehouseType[]'
+   */
+  export type ListEnumWarehouseTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'WarehouseType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockMovementType'
+   */
+  export type EnumStockMovementTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockMovementType'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockMovementType[]'
+   */
+  export type ListEnumStockMovementTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockMovementType[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockMovementDirection'
+   */
+  export type EnumStockMovementDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockMovementDirection'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockMovementDirection[]'
+   */
+  export type ListEnumStockMovementDirectionFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockMovementDirection[]'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockSourceDocType'
+   */
+  export type EnumStockSourceDocTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockSourceDocType'>
+    
+
+
+  /**
+   * Reference to a field of type 'StockSourceDocType[]'
+   */
+  export type ListEnumStockSourceDocTypeFieldRefInput<$PrismaModel> = FieldRefInputType<$PrismaModel, 'StockSourceDocType[]'>
     
 
 
@@ -68983,6 +74980,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFilter<"ArticleService"> | boolean
     prix_verrouille_facture?: BoolFilter<"ArticleService"> | boolean
     elements_lies_ids?: JsonFilter<"ArticleService">
+    mode_gestion_stock?: EnumStockManagementModeFilter<"ArticleService"> | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFilter<"ArticleService"> | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: DecimalNullableFilter<"ArticleService"> | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: DecimalNullableFilter<"ArticleService"> | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFilter<"ArticleService"> | $Enums.ArticleStatus
     created_at?: DateTimeFilter<"ArticleService"> | Date | string
     created_by?: UuidFilter<"ArticleService"> | string
@@ -69004,6 +75005,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineListRelationFilter
     invoice_lines?: SalesInvoiceLineListRelationFilter
     credit_note_lines?: SalesCreditNoteLineListRelationFilter
+    stock_levels?: StockLevelListRelationFilter
+    stock_movements?: StockMovementListRelationFilter
   }
 
   export type ArticleServiceOrderByWithRelationInput = {
@@ -69022,6 +75025,10 @@ export namespace Prisma {
     soumis_fodec?: SortOrder
     prix_verrouille_facture?: SortOrder
     elements_lies_ids?: SortOrder
+    mode_gestion_stock?: SortOrder
+    politique_stock_negatif?: SortOrder
+    seuil_alerte_stock?: SortOrderInput | SortOrder
+    stock_securite?: SortOrderInput | SortOrder
     statut?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
@@ -69043,6 +75050,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineOrderByRelationAggregateInput
     invoice_lines?: SalesInvoiceLineOrderByRelationAggregateInput
     credit_note_lines?: SalesCreditNoteLineOrderByRelationAggregateInput
+    stock_levels?: StockLevelOrderByRelationAggregateInput
+    stock_movements?: StockMovementOrderByRelationAggregateInput
   }
 
   export type ArticleServiceWhereUniqueInput = Prisma.AtLeast<{
@@ -69065,6 +75074,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFilter<"ArticleService"> | boolean
     prix_verrouille_facture?: BoolFilter<"ArticleService"> | boolean
     elements_lies_ids?: JsonFilter<"ArticleService">
+    mode_gestion_stock?: EnumStockManagementModeFilter<"ArticleService"> | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFilter<"ArticleService"> | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: DecimalNullableFilter<"ArticleService"> | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: DecimalNullableFilter<"ArticleService"> | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFilter<"ArticleService"> | $Enums.ArticleStatus
     created_at?: DateTimeFilter<"ArticleService"> | Date | string
     created_by?: UuidFilter<"ArticleService"> | string
@@ -69086,6 +75099,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineListRelationFilter
     invoice_lines?: SalesInvoiceLineListRelationFilter
     credit_note_lines?: SalesCreditNoteLineListRelationFilter
+    stock_levels?: StockLevelListRelationFilter
+    stock_movements?: StockMovementListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type ArticleServiceOrderByWithAggregationInput = {
@@ -69104,6 +75119,10 @@ export namespace Prisma {
     soumis_fodec?: SortOrder
     prix_verrouille_facture?: SortOrder
     elements_lies_ids?: SortOrder
+    mode_gestion_stock?: SortOrder
+    politique_stock_negatif?: SortOrder
+    seuil_alerte_stock?: SortOrderInput | SortOrder
+    stock_securite?: SortOrderInput | SortOrder
     statut?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
@@ -69136,6 +75155,10 @@ export namespace Prisma {
     soumis_fodec?: BoolWithAggregatesFilter<"ArticleService"> | boolean
     prix_verrouille_facture?: BoolWithAggregatesFilter<"ArticleService"> | boolean
     elements_lies_ids?: JsonWithAggregatesFilter<"ArticleService">
+    mode_gestion_stock?: EnumStockManagementModeWithAggregatesFilter<"ArticleService"> | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyWithAggregatesFilter<"ArticleService"> | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: DecimalNullableWithAggregatesFilter<"ArticleService"> | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: DecimalNullableWithAggregatesFilter<"ArticleService"> | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusWithAggregatesFilter<"ArticleService"> | $Enums.ArticleStatus
     created_at?: DateTimeWithAggregatesFilter<"ArticleService"> | Date | string
     created_by?: UuidWithAggregatesFilter<"ArticleService"> | string
@@ -69615,6 +75638,7 @@ export namespace Prisma {
     updated_by?: UuidFilter<"PaymentTerm"> | string
     version_lock?: IntFilter<"PaymentTerm"> | number
     customers?: CustomerListRelationFilter
+    suppliers?: SupplierListRelationFilter
     quotes?: SalesQuoteListRelationFilter
     orders?: SalesOrderListRelationFilter
     invoices?: SalesInvoiceListRelationFilter
@@ -69640,6 +75664,7 @@ export namespace Prisma {
     updated_by?: SortOrder
     version_lock?: SortOrder
     customers?: CustomerOrderByRelationAggregateInput
+    suppliers?: SupplierOrderByRelationAggregateInput
     quotes?: SalesQuoteOrderByRelationAggregateInput
     orders?: SalesOrderOrderByRelationAggregateInput
     invoices?: SalesInvoiceOrderByRelationAggregateInput
@@ -69669,6 +75694,7 @@ export namespace Prisma {
     updated_by?: UuidFilter<"PaymentTerm"> | string
     version_lock?: IntFilter<"PaymentTerm"> | number
     customers?: CustomerListRelationFilter
+    suppliers?: SupplierListRelationFilter
     quotes?: SalesQuoteListRelationFilter
     orders?: SalesOrderListRelationFilter
     invoices?: SalesInvoiceListRelationFilter
@@ -74175,6 +80201,486 @@ export namespace Prisma {
     created_by?: UuidWithAggregatesFilter<"PaymentRegularization"> | string
   }
 
+  export type SupplierWhereInput = {
+    AND?: SupplierWhereInput | SupplierWhereInput[]
+    OR?: SupplierWhereInput[]
+    NOT?: SupplierWhereInput | SupplierWhereInput[]
+    id?: UuidFilter<"Supplier"> | string
+    tenant_id?: UuidFilter<"Supplier"> | string
+    code?: StringFilter<"Supplier"> | string
+    raison_sociale?: StringFilter<"Supplier"> | string
+    matricule_fiscal?: StringNullableFilter<"Supplier"> | string | null
+    registre_rne?: StringNullableFilter<"Supplier"> | string | null
+    categorie_fournisseur?: EnumSupplierCategoryFilter<"Supplier"> | $Enums.SupplierCategory
+    regime_tva?: EnumSupplierVatRegimeFilter<"Supplier"> | $Enums.SupplierVatRegime
+    delai_paiement_jours?: IntFilter<"Supplier"> | number
+    devise_defaut?: StringFilter<"Supplier"> | string
+    modalite_paiement_id?: UuidNullableFilter<"Supplier"> | string | null
+    email?: StringNullableFilter<"Supplier"> | string | null
+    telephone?: StringNullableFilter<"Supplier"> | string | null
+    adresse?: StringNullableFilter<"Supplier"> | string | null
+    ville?: StringNullableFilter<"Supplier"> | string | null
+    code_postal?: StringNullableFilter<"Supplier"> | string | null
+    pays?: StringNullableFilter<"Supplier"> | string | null
+    notes?: StringNullableFilter<"Supplier"> | string | null
+    contacts_json?: JsonFilter<"Supplier">
+    statut?: EnumActiveStatusFilter<"Supplier"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"Supplier"> | Date | string
+    created_by?: UuidFilter<"Supplier"> | string
+    updated_at?: DateTimeFilter<"Supplier"> | Date | string
+    updated_by?: UuidFilter<"Supplier"> | string
+    version_lock?: IntFilter<"Supplier"> | number
+    modalite_paiement?: XOR<PaymentTermNullableScalarRelationFilter, PaymentTermWhereInput> | null
+  }
+
+  export type SupplierOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    raison_sociale?: SortOrder
+    matricule_fiscal?: SortOrderInput | SortOrder
+    registre_rne?: SortOrderInput | SortOrder
+    categorie_fournisseur?: SortOrder
+    regime_tva?: SortOrder
+    delai_paiement_jours?: SortOrder
+    devise_defaut?: SortOrder
+    modalite_paiement_id?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    telephone?: SortOrderInput | SortOrder
+    adresse?: SortOrderInput | SortOrder
+    ville?: SortOrderInput | SortOrder
+    code_postal?: SortOrderInput | SortOrder
+    pays?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    contacts_json?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    modalite_paiement?: PaymentTermOrderByWithRelationInput
+  }
+
+  export type SupplierWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: SupplierTenant_idCodeCompoundUniqueInput
+    AND?: SupplierWhereInput | SupplierWhereInput[]
+    OR?: SupplierWhereInput[]
+    NOT?: SupplierWhereInput | SupplierWhereInput[]
+    tenant_id?: UuidFilter<"Supplier"> | string
+    code?: StringFilter<"Supplier"> | string
+    raison_sociale?: StringFilter<"Supplier"> | string
+    matricule_fiscal?: StringNullableFilter<"Supplier"> | string | null
+    registre_rne?: StringNullableFilter<"Supplier"> | string | null
+    categorie_fournisseur?: EnumSupplierCategoryFilter<"Supplier"> | $Enums.SupplierCategory
+    regime_tva?: EnumSupplierVatRegimeFilter<"Supplier"> | $Enums.SupplierVatRegime
+    delai_paiement_jours?: IntFilter<"Supplier"> | number
+    devise_defaut?: StringFilter<"Supplier"> | string
+    modalite_paiement_id?: UuidNullableFilter<"Supplier"> | string | null
+    email?: StringNullableFilter<"Supplier"> | string | null
+    telephone?: StringNullableFilter<"Supplier"> | string | null
+    adresse?: StringNullableFilter<"Supplier"> | string | null
+    ville?: StringNullableFilter<"Supplier"> | string | null
+    code_postal?: StringNullableFilter<"Supplier"> | string | null
+    pays?: StringNullableFilter<"Supplier"> | string | null
+    notes?: StringNullableFilter<"Supplier"> | string | null
+    contacts_json?: JsonFilter<"Supplier">
+    statut?: EnumActiveStatusFilter<"Supplier"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"Supplier"> | Date | string
+    created_by?: UuidFilter<"Supplier"> | string
+    updated_at?: DateTimeFilter<"Supplier"> | Date | string
+    updated_by?: UuidFilter<"Supplier"> | string
+    version_lock?: IntFilter<"Supplier"> | number
+    modalite_paiement?: XOR<PaymentTermNullableScalarRelationFilter, PaymentTermWhereInput> | null
+  }, "id" | "tenant_id_code">
+
+  export type SupplierOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    raison_sociale?: SortOrder
+    matricule_fiscal?: SortOrderInput | SortOrder
+    registre_rne?: SortOrderInput | SortOrder
+    categorie_fournisseur?: SortOrder
+    regime_tva?: SortOrder
+    delai_paiement_jours?: SortOrder
+    devise_defaut?: SortOrder
+    modalite_paiement_id?: SortOrderInput | SortOrder
+    email?: SortOrderInput | SortOrder
+    telephone?: SortOrderInput | SortOrder
+    adresse?: SortOrderInput | SortOrder
+    ville?: SortOrderInput | SortOrder
+    code_postal?: SortOrderInput | SortOrder
+    pays?: SortOrderInput | SortOrder
+    notes?: SortOrderInput | SortOrder
+    contacts_json?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: SupplierCountOrderByAggregateInput
+    _avg?: SupplierAvgOrderByAggregateInput
+    _max?: SupplierMaxOrderByAggregateInput
+    _min?: SupplierMinOrderByAggregateInput
+    _sum?: SupplierSumOrderByAggregateInput
+  }
+
+  export type SupplierScalarWhereWithAggregatesInput = {
+    AND?: SupplierScalarWhereWithAggregatesInput | SupplierScalarWhereWithAggregatesInput[]
+    OR?: SupplierScalarWhereWithAggregatesInput[]
+    NOT?: SupplierScalarWhereWithAggregatesInput | SupplierScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"Supplier"> | string
+    tenant_id?: UuidWithAggregatesFilter<"Supplier"> | string
+    code?: StringWithAggregatesFilter<"Supplier"> | string
+    raison_sociale?: StringWithAggregatesFilter<"Supplier"> | string
+    matricule_fiscal?: StringNullableWithAggregatesFilter<"Supplier"> | string | null
+    registre_rne?: StringNullableWithAggregatesFilter<"Supplier"> | string | null
+    categorie_fournisseur?: EnumSupplierCategoryWithAggregatesFilter<"Supplier"> | $Enums.SupplierCategory
+    regime_tva?: EnumSupplierVatRegimeWithAggregatesFilter<"Supplier"> | $Enums.SupplierVatRegime
+    delai_paiement_jours?: IntWithAggregatesFilter<"Supplier"> | number
+    devise_defaut?: StringWithAggregatesFilter<"Supplier"> | string
+    modalite_paiement_id?: UuidNullableWithAggregatesFilter<"Supplier"> | string | null
+    email?: StringNullableWithAggregatesFilter<"Supplier"> | string | null
+    telephone?: StringNullableWithAggregatesFilter<"Supplier"> | string | null
+    adresse?: StringNullableWithAggregatesFilter<"Supplier"> | string | null
+    ville?: StringNullableWithAggregatesFilter<"Supplier"> | string | null
+    code_postal?: StringNullableWithAggregatesFilter<"Supplier"> | string | null
+    pays?: StringNullableWithAggregatesFilter<"Supplier"> | string | null
+    notes?: StringNullableWithAggregatesFilter<"Supplier"> | string | null
+    contacts_json?: JsonWithAggregatesFilter<"Supplier">
+    statut?: EnumActiveStatusWithAggregatesFilter<"Supplier"> | $Enums.ActiveStatus
+    created_at?: DateTimeWithAggregatesFilter<"Supplier"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"Supplier"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"Supplier"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"Supplier"> | string
+    version_lock?: IntWithAggregatesFilter<"Supplier"> | number
+  }
+
+  export type WarehouseWhereInput = {
+    AND?: WarehouseWhereInput | WarehouseWhereInput[]
+    OR?: WarehouseWhereInput[]
+    NOT?: WarehouseWhereInput | WarehouseWhereInput[]
+    id?: UuidFilter<"Warehouse"> | string
+    tenant_id?: UuidFilter<"Warehouse"> | string
+    code?: StringFilter<"Warehouse"> | string
+    libelle_fr?: StringFilter<"Warehouse"> | string
+    libelle_ar?: StringNullableFilter<"Warehouse"> | string | null
+    adresse?: StringNullableFilter<"Warehouse"> | string | null
+    type_depot?: EnumWarehouseTypeFilter<"Warehouse"> | $Enums.WarehouseType
+    est_defaut?: BoolFilter<"Warehouse"> | boolean
+    statut?: EnumActiveStatusFilter<"Warehouse"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"Warehouse"> | Date | string
+    created_by?: UuidFilter<"Warehouse"> | string
+    updated_at?: DateTimeFilter<"Warehouse"> | Date | string
+    updated_by?: UuidFilter<"Warehouse"> | string
+    version_lock?: IntFilter<"Warehouse"> | number
+    stock_levels?: StockLevelListRelationFilter
+    stock_movements?: StockMovementListRelationFilter
+  }
+
+  export type WarehouseOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    adresse?: SortOrderInput | SortOrder
+    type_depot?: SortOrder
+    est_defaut?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    stock_levels?: StockLevelOrderByRelationAggregateInput
+    stock_movements?: StockMovementOrderByRelationAggregateInput
+  }
+
+  export type WarehouseWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_code?: WarehouseTenant_idCodeCompoundUniqueInput
+    AND?: WarehouseWhereInput | WarehouseWhereInput[]
+    OR?: WarehouseWhereInput[]
+    NOT?: WarehouseWhereInput | WarehouseWhereInput[]
+    tenant_id?: UuidFilter<"Warehouse"> | string
+    code?: StringFilter<"Warehouse"> | string
+    libelle_fr?: StringFilter<"Warehouse"> | string
+    libelle_ar?: StringNullableFilter<"Warehouse"> | string | null
+    adresse?: StringNullableFilter<"Warehouse"> | string | null
+    type_depot?: EnumWarehouseTypeFilter<"Warehouse"> | $Enums.WarehouseType
+    est_defaut?: BoolFilter<"Warehouse"> | boolean
+    statut?: EnumActiveStatusFilter<"Warehouse"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"Warehouse"> | Date | string
+    created_by?: UuidFilter<"Warehouse"> | string
+    updated_at?: DateTimeFilter<"Warehouse"> | Date | string
+    updated_by?: UuidFilter<"Warehouse"> | string
+    version_lock?: IntFilter<"Warehouse"> | number
+    stock_levels?: StockLevelListRelationFilter
+    stock_movements?: StockMovementListRelationFilter
+  }, "id" | "tenant_id_code">
+
+  export type WarehouseOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrderInput | SortOrder
+    adresse?: SortOrderInput | SortOrder
+    type_depot?: SortOrder
+    est_defaut?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+    _count?: WarehouseCountOrderByAggregateInput
+    _avg?: WarehouseAvgOrderByAggregateInput
+    _max?: WarehouseMaxOrderByAggregateInput
+    _min?: WarehouseMinOrderByAggregateInput
+    _sum?: WarehouseSumOrderByAggregateInput
+  }
+
+  export type WarehouseScalarWhereWithAggregatesInput = {
+    AND?: WarehouseScalarWhereWithAggregatesInput | WarehouseScalarWhereWithAggregatesInput[]
+    OR?: WarehouseScalarWhereWithAggregatesInput[]
+    NOT?: WarehouseScalarWhereWithAggregatesInput | WarehouseScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"Warehouse"> | string
+    tenant_id?: UuidWithAggregatesFilter<"Warehouse"> | string
+    code?: StringWithAggregatesFilter<"Warehouse"> | string
+    libelle_fr?: StringWithAggregatesFilter<"Warehouse"> | string
+    libelle_ar?: StringNullableWithAggregatesFilter<"Warehouse"> | string | null
+    adresse?: StringNullableWithAggregatesFilter<"Warehouse"> | string | null
+    type_depot?: EnumWarehouseTypeWithAggregatesFilter<"Warehouse"> | $Enums.WarehouseType
+    est_defaut?: BoolWithAggregatesFilter<"Warehouse"> | boolean
+    statut?: EnumActiveStatusWithAggregatesFilter<"Warehouse"> | $Enums.ActiveStatus
+    created_at?: DateTimeWithAggregatesFilter<"Warehouse"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"Warehouse"> | string
+    updated_at?: DateTimeWithAggregatesFilter<"Warehouse"> | Date | string
+    updated_by?: UuidWithAggregatesFilter<"Warehouse"> | string
+    version_lock?: IntWithAggregatesFilter<"Warehouse"> | number
+  }
+
+  export type StockLevelWhereInput = {
+    AND?: StockLevelWhereInput | StockLevelWhereInput[]
+    OR?: StockLevelWhereInput[]
+    NOT?: StockLevelWhereInput | StockLevelWhereInput[]
+    id?: UuidFilter<"StockLevel"> | string
+    tenant_id?: UuidFilter<"StockLevel"> | string
+    depot_id?: UuidFilter<"StockLevel"> | string
+    article_id?: UuidFilter<"StockLevel"> | string
+    qte_physique?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: DateTimeNullableFilter<"StockLevel"> | Date | string | null
+    derniere_sortie_at?: DateTimeNullableFilter<"StockLevel"> | Date | string | null
+    updated_at?: DateTimeFilter<"StockLevel"> | Date | string
+    depot?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }
+
+  export type StockLevelOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    qte_physique?: SortOrder
+    qte_reservee?: SortOrder
+    qte_disponible?: SortOrder
+    cump_tnd?: SortOrder
+    derniere_entree_at?: SortOrderInput | SortOrder
+    derniere_sortie_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrder
+    depot?: WarehouseOrderByWithRelationInput
+    article?: ArticleServiceOrderByWithRelationInput
+  }
+
+  export type StockLevelWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    tenant_id_depot_id_article_id?: StockLevelTenant_idDepot_idArticle_idCompoundUniqueInput
+    AND?: StockLevelWhereInput | StockLevelWhereInput[]
+    OR?: StockLevelWhereInput[]
+    NOT?: StockLevelWhereInput | StockLevelWhereInput[]
+    tenant_id?: UuidFilter<"StockLevel"> | string
+    depot_id?: UuidFilter<"StockLevel"> | string
+    article_id?: UuidFilter<"StockLevel"> | string
+    qte_physique?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: DateTimeNullableFilter<"StockLevel"> | Date | string | null
+    derniere_sortie_at?: DateTimeNullableFilter<"StockLevel"> | Date | string | null
+    updated_at?: DateTimeFilter<"StockLevel"> | Date | string
+    depot?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }, "id" | "tenant_id_depot_id_article_id">
+
+  export type StockLevelOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    qte_physique?: SortOrder
+    qte_reservee?: SortOrder
+    qte_disponible?: SortOrder
+    cump_tnd?: SortOrder
+    derniere_entree_at?: SortOrderInput | SortOrder
+    derniere_sortie_at?: SortOrderInput | SortOrder
+    updated_at?: SortOrder
+    _count?: StockLevelCountOrderByAggregateInput
+    _avg?: StockLevelAvgOrderByAggregateInput
+    _max?: StockLevelMaxOrderByAggregateInput
+    _min?: StockLevelMinOrderByAggregateInput
+    _sum?: StockLevelSumOrderByAggregateInput
+  }
+
+  export type StockLevelScalarWhereWithAggregatesInput = {
+    AND?: StockLevelScalarWhereWithAggregatesInput | StockLevelScalarWhereWithAggregatesInput[]
+    OR?: StockLevelScalarWhereWithAggregatesInput[]
+    NOT?: StockLevelScalarWhereWithAggregatesInput | StockLevelScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"StockLevel"> | string
+    tenant_id?: UuidWithAggregatesFilter<"StockLevel"> | string
+    depot_id?: UuidWithAggregatesFilter<"StockLevel"> | string
+    article_id?: UuidWithAggregatesFilter<"StockLevel"> | string
+    qte_physique?: DecimalWithAggregatesFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalWithAggregatesFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalWithAggregatesFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalWithAggregatesFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: DateTimeNullableWithAggregatesFilter<"StockLevel"> | Date | string | null
+    derniere_sortie_at?: DateTimeNullableWithAggregatesFilter<"StockLevel"> | Date | string | null
+    updated_at?: DateTimeWithAggregatesFilter<"StockLevel"> | Date | string
+  }
+
+  export type StockMovementWhereInput = {
+    AND?: StockMovementWhereInput | StockMovementWhereInput[]
+    OR?: StockMovementWhereInput[]
+    NOT?: StockMovementWhereInput | StockMovementWhereInput[]
+    id?: UuidFilter<"StockMovement"> | string
+    tenant_id?: UuidFilter<"StockMovement"> | string
+    depot_id?: UuidFilter<"StockMovement"> | string
+    article_id?: UuidFilter<"StockMovement"> | string
+    type_mouvement?: EnumStockMovementTypeFilter<"StockMovement"> | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFilter<"StockMovement"> | $Enums.StockMovementDirection
+    quantite?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFilter<"StockMovement"> | $Enums.StockSourceDocType
+    source_doc_id?: UuidNullableFilter<"StockMovement"> | string | null
+    source_doc_numero?: StringNullableFilter<"StockMovement"> | string | null
+    motif?: StringNullableFilter<"StockMovement"> | string | null
+    date_mouvement?: DateTimeFilter<"StockMovement"> | Date | string
+    created_at?: DateTimeFilter<"StockMovement"> | Date | string
+    created_by?: UuidFilter<"StockMovement"> | string
+    depot?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }
+
+  export type StockMovementOrderByWithRelationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    type_mouvement?: SortOrder
+    sens?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+    cump_apres_tnd?: SortOrder
+    stock_apres?: SortOrder
+    source_doc_type?: SortOrder
+    source_doc_id?: SortOrderInput | SortOrder
+    source_doc_numero?: SortOrderInput | SortOrder
+    motif?: SortOrderInput | SortOrder
+    date_mouvement?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    depot?: WarehouseOrderByWithRelationInput
+    article?: ArticleServiceOrderByWithRelationInput
+  }
+
+  export type StockMovementWhereUniqueInput = Prisma.AtLeast<{
+    id?: string
+    AND?: StockMovementWhereInput | StockMovementWhereInput[]
+    OR?: StockMovementWhereInput[]
+    NOT?: StockMovementWhereInput | StockMovementWhereInput[]
+    tenant_id?: UuidFilter<"StockMovement"> | string
+    depot_id?: UuidFilter<"StockMovement"> | string
+    article_id?: UuidFilter<"StockMovement"> | string
+    type_mouvement?: EnumStockMovementTypeFilter<"StockMovement"> | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFilter<"StockMovement"> | $Enums.StockMovementDirection
+    quantite?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFilter<"StockMovement"> | $Enums.StockSourceDocType
+    source_doc_id?: UuidNullableFilter<"StockMovement"> | string | null
+    source_doc_numero?: StringNullableFilter<"StockMovement"> | string | null
+    motif?: StringNullableFilter<"StockMovement"> | string | null
+    date_mouvement?: DateTimeFilter<"StockMovement"> | Date | string
+    created_at?: DateTimeFilter<"StockMovement"> | Date | string
+    created_by?: UuidFilter<"StockMovement"> | string
+    depot?: XOR<WarehouseScalarRelationFilter, WarehouseWhereInput>
+    article?: XOR<ArticleServiceScalarRelationFilter, ArticleServiceWhereInput>
+  }, "id">
+
+  export type StockMovementOrderByWithAggregationInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    type_mouvement?: SortOrder
+    sens?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+    cump_apres_tnd?: SortOrder
+    stock_apres?: SortOrder
+    source_doc_type?: SortOrder
+    source_doc_id?: SortOrderInput | SortOrder
+    source_doc_numero?: SortOrderInput | SortOrder
+    motif?: SortOrderInput | SortOrder
+    date_mouvement?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    _count?: StockMovementCountOrderByAggregateInput
+    _avg?: StockMovementAvgOrderByAggregateInput
+    _max?: StockMovementMaxOrderByAggregateInput
+    _min?: StockMovementMinOrderByAggregateInput
+    _sum?: StockMovementSumOrderByAggregateInput
+  }
+
+  export type StockMovementScalarWhereWithAggregatesInput = {
+    AND?: StockMovementScalarWhereWithAggregatesInput | StockMovementScalarWhereWithAggregatesInput[]
+    OR?: StockMovementScalarWhereWithAggregatesInput[]
+    NOT?: StockMovementScalarWhereWithAggregatesInput | StockMovementScalarWhereWithAggregatesInput[]
+    id?: UuidWithAggregatesFilter<"StockMovement"> | string
+    tenant_id?: UuidWithAggregatesFilter<"StockMovement"> | string
+    depot_id?: UuidWithAggregatesFilter<"StockMovement"> | string
+    article_id?: UuidWithAggregatesFilter<"StockMovement"> | string
+    type_mouvement?: EnumStockMovementTypeWithAggregatesFilter<"StockMovement"> | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionWithAggregatesFilter<"StockMovement"> | $Enums.StockMovementDirection
+    quantite?: DecimalWithAggregatesFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalWithAggregatesFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalWithAggregatesFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalWithAggregatesFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalWithAggregatesFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeWithAggregatesFilter<"StockMovement"> | $Enums.StockSourceDocType
+    source_doc_id?: UuidNullableWithAggregatesFilter<"StockMovement"> | string | null
+    source_doc_numero?: StringNullableWithAggregatesFilter<"StockMovement"> | string | null
+    motif?: StringNullableWithAggregatesFilter<"StockMovement"> | string | null
+    date_mouvement?: DateTimeWithAggregatesFilter<"StockMovement"> | Date | string
+    created_at?: DateTimeWithAggregatesFilter<"StockMovement"> | Date | string
+    created_by?: UuidWithAggregatesFilter<"StockMovement"> | string
+  }
+
   export type GeneralParameterCreateInput = {
     id?: string
     tenant_id: string
@@ -75214,6 +81720,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -75235,6 +81745,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateInput = {
@@ -75253,6 +81765,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -75267,6 +81783,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUpdateInput = {
@@ -75278,6 +81796,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -75299,6 +81821,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateInput = {
@@ -75317,6 +81841,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -75331,6 +81859,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceCreateManyInput = {
@@ -75349,6 +81879,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -75366,6 +81900,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -75390,6 +81928,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -75874,6 +82416,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customers?: CustomerCreateNestedManyWithoutModalite_paiementInput
+    suppliers?: SupplierCreateNestedManyWithoutModalite_paiementInput
     quotes?: SalesQuoteCreateNestedManyWithoutModalite_paiementInput
     orders?: SalesOrderCreateNestedManyWithoutModalite_paiementInput
     invoices?: SalesInvoiceCreateNestedManyWithoutModalite_paiementInput
@@ -75899,6 +82442,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customers?: CustomerUncheckedCreateNestedManyWithoutModalite_paiementInput
+    suppliers?: SupplierUncheckedCreateNestedManyWithoutModalite_paiementInput
     quotes?: SalesQuoteUncheckedCreateNestedManyWithoutModalite_paiementInput
     orders?: SalesOrderUncheckedCreateNestedManyWithoutModalite_paiementInput
     invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutModalite_paiementInput
@@ -75924,6 +82468,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUpdateManyWithoutModalite_paiementNestedInput
+    suppliers?: SupplierUpdateManyWithoutModalite_paiementNestedInput
     quotes?: SalesQuoteUpdateManyWithoutModalite_paiementNestedInput
     orders?: SalesOrderUpdateManyWithoutModalite_paiementNestedInput
     invoices?: SalesInvoiceUpdateManyWithoutModalite_paiementNestedInput
@@ -75949,6 +82494,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUncheckedUpdateManyWithoutModalite_paiementNestedInput
+    suppliers?: SupplierUncheckedUpdateManyWithoutModalite_paiementNestedInput
     quotes?: SalesQuoteUncheckedUpdateManyWithoutModalite_paiementNestedInput
     orders?: SalesOrderUncheckedUpdateManyWithoutModalite_paiementNestedInput
     invoices?: SalesInvoiceUncheckedUpdateManyWithoutModalite_paiementNestedInput
@@ -81292,6 +87838,569 @@ export namespace Prisma {
     created_by?: StringFieldUpdateOperationsInput | string
   }
 
+  export type SupplierCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    raison_sociale: string
+    matricule_fiscal?: string | null
+    registre_rne?: string | null
+    categorie_fournisseur?: $Enums.SupplierCategory
+    regime_tva?: $Enums.SupplierVatRegime
+    delai_paiement_jours?: number
+    devise_defaut?: string
+    email?: string | null
+    telephone?: string | null
+    adresse?: string | null
+    ville?: string | null
+    code_postal?: string | null
+    pays?: string | null
+    notes?: string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    modalite_paiement?: PaymentTermCreateNestedOneWithoutSuppliersInput
+  }
+
+  export type SupplierUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    raison_sociale: string
+    matricule_fiscal?: string | null
+    registre_rne?: string | null
+    categorie_fournisseur?: $Enums.SupplierCategory
+    regime_tva?: $Enums.SupplierVatRegime
+    delai_paiement_jours?: number
+    devise_defaut?: string
+    modalite_paiement_id?: string | null
+    email?: string | null
+    telephone?: string | null
+    adresse?: string | null
+    ville?: string | null
+    code_postal?: string | null
+    pays?: string | null
+    notes?: string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SupplierUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    matricule_fiscal?: NullableStringFieldUpdateOperationsInput | string | null
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_fournisseur?: EnumSupplierCategoryFieldUpdateOperationsInput | $Enums.SupplierCategory
+    regime_tva?: EnumSupplierVatRegimeFieldUpdateOperationsInput | $Enums.SupplierVatRegime
+    delai_paiement_jours?: IntFieldUpdateOperationsInput | number
+    devise_defaut?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telephone?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    ville?: NullableStringFieldUpdateOperationsInput | string | null
+    code_postal?: NullableStringFieldUpdateOperationsInput | string | null
+    pays?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    modalite_paiement?: PaymentTermUpdateOneWithoutSuppliersNestedInput
+  }
+
+  export type SupplierUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    matricule_fiscal?: NullableStringFieldUpdateOperationsInput | string | null
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_fournisseur?: EnumSupplierCategoryFieldUpdateOperationsInput | $Enums.SupplierCategory
+    regime_tva?: EnumSupplierVatRegimeFieldUpdateOperationsInput | $Enums.SupplierVatRegime
+    delai_paiement_jours?: IntFieldUpdateOperationsInput | number
+    devise_defaut?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telephone?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    ville?: NullableStringFieldUpdateOperationsInput | string | null
+    code_postal?: NullableStringFieldUpdateOperationsInput | string | null
+    pays?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SupplierCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    raison_sociale: string
+    matricule_fiscal?: string | null
+    registre_rne?: string | null
+    categorie_fournisseur?: $Enums.SupplierCategory
+    regime_tva?: $Enums.SupplierVatRegime
+    delai_paiement_jours?: number
+    devise_defaut?: string
+    modalite_paiement_id?: string | null
+    email?: string | null
+    telephone?: string | null
+    adresse?: string | null
+    ville?: string | null
+    code_postal?: string | null
+    pays?: string | null
+    notes?: string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SupplierUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    matricule_fiscal?: NullableStringFieldUpdateOperationsInput | string | null
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_fournisseur?: EnumSupplierCategoryFieldUpdateOperationsInput | $Enums.SupplierCategory
+    regime_tva?: EnumSupplierVatRegimeFieldUpdateOperationsInput | $Enums.SupplierVatRegime
+    delai_paiement_jours?: IntFieldUpdateOperationsInput | number
+    devise_defaut?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telephone?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    ville?: NullableStringFieldUpdateOperationsInput | string | null
+    code_postal?: NullableStringFieldUpdateOperationsInput | string | null
+    pays?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SupplierUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    matricule_fiscal?: NullableStringFieldUpdateOperationsInput | string | null
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_fournisseur?: EnumSupplierCategoryFieldUpdateOperationsInput | $Enums.SupplierCategory
+    regime_tva?: EnumSupplierVatRegimeFieldUpdateOperationsInput | $Enums.SupplierVatRegime
+    delai_paiement_jours?: IntFieldUpdateOperationsInput | number
+    devise_defaut?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: NullableStringFieldUpdateOperationsInput | string | null
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telephone?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    ville?: NullableStringFieldUpdateOperationsInput | string | null
+    code_postal?: NullableStringFieldUpdateOperationsInput | string | null
+    pays?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type WarehouseCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseCreateManyInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type WarehouseUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type WarehouseUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type StockLevelCreateInput = {
+    id?: string
+    tenant_id: string
+    qte_physique?: Decimal | DecimalJsLike | number | string
+    qte_reservee?: Decimal | DecimalJsLike | number | string
+    qte_disponible?: Decimal | DecimalJsLike | number | string
+    cump_tnd?: Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: Date | string | null
+    derniere_sortie_at?: Date | string | null
+    updated_at?: Date | string
+    depot: WarehouseCreateNestedOneWithoutStock_levelsInput
+    article: ArticleServiceCreateNestedOneWithoutStock_levelsInput
+  }
+
+  export type StockLevelUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    depot_id: string
+    article_id: string
+    qte_physique?: Decimal | DecimalJsLike | number | string
+    qte_reservee?: Decimal | DecimalJsLike | number | string
+    qte_disponible?: Decimal | DecimalJsLike | number | string
+    cump_tnd?: Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: Date | string | null
+    derniere_sortie_at?: Date | string | null
+    updated_at?: Date | string
+  }
+
+  export type StockLevelUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    qte_physique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    derniere_sortie_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    depot?: WarehouseUpdateOneRequiredWithoutStock_levelsNestedInput
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_levelsNestedInput
+  }
+
+  export type StockLevelUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_physique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    derniere_sortie_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StockLevelCreateManyInput = {
+    id?: string
+    tenant_id: string
+    depot_id: string
+    article_id: string
+    qte_physique?: Decimal | DecimalJsLike | number | string
+    qte_reservee?: Decimal | DecimalJsLike | number | string
+    qte_disponible?: Decimal | DecimalJsLike | number | string
+    cump_tnd?: Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: Date | string | null
+    derniere_sortie_at?: Date | string | null
+    updated_at?: Date | string
+  }
+
+  export type StockLevelUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    qte_physique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    derniere_sortie_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StockLevelUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_physique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    derniere_sortie_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StockMovementCreateInput = {
+    id?: string
+    tenant_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+    depot: WarehouseCreateNestedOneWithoutStock_movementsInput
+    article: ArticleServiceCreateNestedOneWithoutStock_movementsInput
+  }
+
+  export type StockMovementUncheckedCreateInput = {
+    id?: string
+    tenant_id: string
+    depot_id: string
+    article_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type StockMovementUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    depot?: WarehouseUpdateOneRequiredWithoutStock_movementsNestedInput
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_movementsNestedInput
+  }
+
+  export type StockMovementUncheckedUpdateInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockMovementCreateManyInput = {
+    id?: string
+    tenant_id: string
+    depot_id: string
+    article_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type StockMovementUpdateManyMutationInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockMovementUncheckedUpdateManyInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
   export type UuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -82316,6 +89425,20 @@ export namespace Prisma {
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
   }
 
+  export type EnumStockManagementModeFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockManagementMode | EnumStockManagementModeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockManagementMode[] | ListEnumStockManagementModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockManagementMode[] | ListEnumStockManagementModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockManagementModeFilter<$PrismaModel> | $Enums.StockManagementMode
+  }
+
+  export type EnumNegativeStockPolicyFilter<$PrismaModel = never> = {
+    equals?: $Enums.NegativeStockPolicy | EnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    in?: $Enums.NegativeStockPolicy[] | ListEnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NegativeStockPolicy[] | ListEnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    not?: NestedEnumNegativeStockPolicyFilter<$PrismaModel> | $Enums.NegativeStockPolicy
+  }
+
   export type EnumArticleStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.ArticleStatus | EnumArticleStatusFieldRefInput<$PrismaModel>
     in?: $Enums.ArticleStatus[] | ListEnumArticleStatusFieldRefInput<$PrismaModel>
@@ -82339,7 +89462,27 @@ export namespace Prisma {
     none?: PriceListLineWhereInput
   }
 
+  export type StockLevelListRelationFilter = {
+    every?: StockLevelWhereInput
+    some?: StockLevelWhereInput
+    none?: StockLevelWhereInput
+  }
+
+  export type StockMovementListRelationFilter = {
+    every?: StockMovementWhereInput
+    some?: StockMovementWhereInput
+    none?: StockMovementWhereInput
+  }
+
   export type PriceListLineOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StockLevelOrderByRelationAggregateInput = {
+    _count?: SortOrder
+  }
+
+  export type StockMovementOrderByRelationAggregateInput = {
     _count?: SortOrder
   }
 
@@ -82364,6 +89507,10 @@ export namespace Prisma {
     soumis_fodec?: SortOrder
     prix_verrouille_facture?: SortOrder
     elements_lies_ids?: SortOrder
+    mode_gestion_stock?: SortOrder
+    politique_stock_negatif?: SortOrder
+    seuil_alerte_stock?: SortOrder
+    stock_securite?: SortOrder
     statut?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
@@ -82373,6 +89520,8 @@ export namespace Prisma {
   }
 
   export type ArticleServiceAvgOrderByAggregateInput = {
+    seuil_alerte_stock?: SortOrder
+    stock_securite?: SortOrder
     version_lock?: SortOrder
   }
 
@@ -82391,6 +89540,10 @@ export namespace Prisma {
     type_entite_indexation_id?: SortOrder
     soumis_fodec?: SortOrder
     prix_verrouille_facture?: SortOrder
+    mode_gestion_stock?: SortOrder
+    politique_stock_negatif?: SortOrder
+    seuil_alerte_stock?: SortOrder
+    stock_securite?: SortOrder
     statut?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
@@ -82414,6 +89567,10 @@ export namespace Prisma {
     type_entite_indexation_id?: SortOrder
     soumis_fodec?: SortOrder
     prix_verrouille_facture?: SortOrder
+    mode_gestion_stock?: SortOrder
+    politique_stock_negatif?: SortOrder
+    seuil_alerte_stock?: SortOrder
+    stock_securite?: SortOrder
     statut?: SortOrder
     created_at?: SortOrder
     created_by?: SortOrder
@@ -82423,6 +89580,8 @@ export namespace Prisma {
   }
 
   export type ArticleServiceSumOrderByAggregateInput = {
+    seuil_alerte_stock?: SortOrder
+    stock_securite?: SortOrder
     version_lock?: SortOrder
   }
   export type JsonWithAggregatesFilter<$PrismaModel = never> =
@@ -82450,6 +89609,26 @@ export namespace Prisma {
     _count?: NestedIntFilter<$PrismaModel>
     _min?: NestedJsonFilter<$PrismaModel>
     _max?: NestedJsonFilter<$PrismaModel>
+  }
+
+  export type EnumStockManagementModeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockManagementMode | EnumStockManagementModeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockManagementMode[] | ListEnumStockManagementModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockManagementMode[] | ListEnumStockManagementModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockManagementModeWithAggregatesFilter<$PrismaModel> | $Enums.StockManagementMode
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockManagementModeFilter<$PrismaModel>
+    _max?: NestedEnumStockManagementModeFilter<$PrismaModel>
+  }
+
+  export type EnumNegativeStockPolicyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.NegativeStockPolicy | EnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    in?: $Enums.NegativeStockPolicy[] | ListEnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NegativeStockPolicy[] | ListEnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    not?: NestedEnumNegativeStockPolicyWithAggregatesFilter<$PrismaModel> | $Enums.NegativeStockPolicy
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumNegativeStockPolicyFilter<$PrismaModel>
+    _max?: NestedEnumNegativeStockPolicyFilter<$PrismaModel>
   }
 
   export type EnumArticleStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -82770,10 +89949,20 @@ export namespace Prisma {
     not?: NestedEnumDueDateBaseFilter<$PrismaModel> | $Enums.DueDateBase
   }
 
+  export type SupplierListRelationFilter = {
+    every?: SupplierWhereInput
+    some?: SupplierWhereInput
+    none?: SupplierWhereInput
+  }
+
   export type SalesQuoteListRelationFilter = {
     every?: SalesQuoteWhereInput
     some?: SalesQuoteWhereInput
     none?: SalesQuoteWhereInput
+  }
+
+  export type SupplierOrderByRelationAggregateInput = {
+    _count?: SortOrder
   }
 
   export type SalesQuoteOrderByRelationAggregateInput = {
@@ -86595,6 +93784,415 @@ export namespace Prisma {
     montant_impute_tnd?: SortOrder
   }
 
+  export type EnumSupplierCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplierCategory | EnumSupplierCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplierCategory[] | ListEnumSupplierCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplierCategory[] | ListEnumSupplierCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplierCategoryFilter<$PrismaModel> | $Enums.SupplierCategory
+  }
+
+  export type EnumSupplierVatRegimeFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplierVatRegime | EnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplierVatRegime[] | ListEnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplierVatRegime[] | ListEnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplierVatRegimeFilter<$PrismaModel> | $Enums.SupplierVatRegime
+  }
+
+  export type SupplierTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type SupplierCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    raison_sociale?: SortOrder
+    matricule_fiscal?: SortOrder
+    registre_rne?: SortOrder
+    categorie_fournisseur?: SortOrder
+    regime_tva?: SortOrder
+    delai_paiement_jours?: SortOrder
+    devise_defaut?: SortOrder
+    modalite_paiement_id?: SortOrder
+    email?: SortOrder
+    telephone?: SortOrder
+    adresse?: SortOrder
+    ville?: SortOrder
+    code_postal?: SortOrder
+    pays?: SortOrder
+    notes?: SortOrder
+    contacts_json?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type SupplierAvgOrderByAggregateInput = {
+    delai_paiement_jours?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type SupplierMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    raison_sociale?: SortOrder
+    matricule_fiscal?: SortOrder
+    registre_rne?: SortOrder
+    categorie_fournisseur?: SortOrder
+    regime_tva?: SortOrder
+    delai_paiement_jours?: SortOrder
+    devise_defaut?: SortOrder
+    modalite_paiement_id?: SortOrder
+    email?: SortOrder
+    telephone?: SortOrder
+    adresse?: SortOrder
+    ville?: SortOrder
+    code_postal?: SortOrder
+    pays?: SortOrder
+    notes?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type SupplierMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    raison_sociale?: SortOrder
+    matricule_fiscal?: SortOrder
+    registre_rne?: SortOrder
+    categorie_fournisseur?: SortOrder
+    regime_tva?: SortOrder
+    delai_paiement_jours?: SortOrder
+    devise_defaut?: SortOrder
+    modalite_paiement_id?: SortOrder
+    email?: SortOrder
+    telephone?: SortOrder
+    adresse?: SortOrder
+    ville?: SortOrder
+    code_postal?: SortOrder
+    pays?: SortOrder
+    notes?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type SupplierSumOrderByAggregateInput = {
+    delai_paiement_jours?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type EnumSupplierCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplierCategory | EnumSupplierCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplierCategory[] | ListEnumSupplierCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplierCategory[] | ListEnumSupplierCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplierCategoryWithAggregatesFilter<$PrismaModel> | $Enums.SupplierCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSupplierCategoryFilter<$PrismaModel>
+    _max?: NestedEnumSupplierCategoryFilter<$PrismaModel>
+  }
+
+  export type EnumSupplierVatRegimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplierVatRegime | EnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplierVatRegime[] | ListEnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplierVatRegime[] | ListEnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplierVatRegimeWithAggregatesFilter<$PrismaModel> | $Enums.SupplierVatRegime
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSupplierVatRegimeFilter<$PrismaModel>
+    _max?: NestedEnumSupplierVatRegimeFilter<$PrismaModel>
+  }
+
+  export type EnumWarehouseTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.WarehouseType | EnumWarehouseTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WarehouseType[] | ListEnumWarehouseTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WarehouseType[] | ListEnumWarehouseTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWarehouseTypeFilter<$PrismaModel> | $Enums.WarehouseType
+  }
+
+  export type WarehouseTenant_idCodeCompoundUniqueInput = {
+    tenant_id: string
+    code: string
+  }
+
+  export type WarehouseCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    adresse?: SortOrder
+    type_depot?: SortOrder
+    est_defaut?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type WarehouseAvgOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type WarehouseMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    adresse?: SortOrder
+    type_depot?: SortOrder
+    est_defaut?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type WarehouseMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    code?: SortOrder
+    libelle_fr?: SortOrder
+    libelle_ar?: SortOrder
+    adresse?: SortOrder
+    type_depot?: SortOrder
+    est_defaut?: SortOrder
+    statut?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+    updated_at?: SortOrder
+    updated_by?: SortOrder
+    version_lock?: SortOrder
+  }
+
+  export type WarehouseSumOrderByAggregateInput = {
+    version_lock?: SortOrder
+  }
+
+  export type EnumWarehouseTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WarehouseType | EnumWarehouseTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WarehouseType[] | ListEnumWarehouseTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WarehouseType[] | ListEnumWarehouseTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWarehouseTypeWithAggregatesFilter<$PrismaModel> | $Enums.WarehouseType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWarehouseTypeFilter<$PrismaModel>
+    _max?: NestedEnumWarehouseTypeFilter<$PrismaModel>
+  }
+
+  export type WarehouseScalarRelationFilter = {
+    is?: WarehouseWhereInput
+    isNot?: WarehouseWhereInput
+  }
+
+  export type StockLevelTenant_idDepot_idArticle_idCompoundUniqueInput = {
+    tenant_id: string
+    depot_id: string
+    article_id: string
+  }
+
+  export type StockLevelCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    qte_physique?: SortOrder
+    qte_reservee?: SortOrder
+    qte_disponible?: SortOrder
+    cump_tnd?: SortOrder
+    derniere_entree_at?: SortOrder
+    derniere_sortie_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type StockLevelAvgOrderByAggregateInput = {
+    qte_physique?: SortOrder
+    qte_reservee?: SortOrder
+    qte_disponible?: SortOrder
+    cump_tnd?: SortOrder
+  }
+
+  export type StockLevelMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    qte_physique?: SortOrder
+    qte_reservee?: SortOrder
+    qte_disponible?: SortOrder
+    cump_tnd?: SortOrder
+    derniere_entree_at?: SortOrder
+    derniere_sortie_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type StockLevelMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    qte_physique?: SortOrder
+    qte_reservee?: SortOrder
+    qte_disponible?: SortOrder
+    cump_tnd?: SortOrder
+    derniere_entree_at?: SortOrder
+    derniere_sortie_at?: SortOrder
+    updated_at?: SortOrder
+  }
+
+  export type StockLevelSumOrderByAggregateInput = {
+    qte_physique?: SortOrder
+    qte_reservee?: SortOrder
+    qte_disponible?: SortOrder
+    cump_tnd?: SortOrder
+  }
+
+  export type EnumStockMovementTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockMovementType | EnumStockMovementTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockMovementType[] | ListEnumStockMovementTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockMovementType[] | ListEnumStockMovementTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockMovementTypeFilter<$PrismaModel> | $Enums.StockMovementType
+  }
+
+  export type EnumStockMovementDirectionFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockMovementDirection | EnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.StockMovementDirection[] | ListEnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockMovementDirection[] | ListEnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockMovementDirectionFilter<$PrismaModel> | $Enums.StockMovementDirection
+  }
+
+  export type EnumStockSourceDocTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockSourceDocType | EnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockSourceDocType[] | ListEnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockSourceDocType[] | ListEnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockSourceDocTypeFilter<$PrismaModel> | $Enums.StockSourceDocType
+  }
+
+  export type StockMovementCountOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    type_mouvement?: SortOrder
+    sens?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+    cump_apres_tnd?: SortOrder
+    stock_apres?: SortOrder
+    source_doc_type?: SortOrder
+    source_doc_id?: SortOrder
+    source_doc_numero?: SortOrder
+    motif?: SortOrder
+    date_mouvement?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+  }
+
+  export type StockMovementAvgOrderByAggregateInput = {
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+    cump_apres_tnd?: SortOrder
+    stock_apres?: SortOrder
+  }
+
+  export type StockMovementMaxOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    type_mouvement?: SortOrder
+    sens?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+    cump_apres_tnd?: SortOrder
+    stock_apres?: SortOrder
+    source_doc_type?: SortOrder
+    source_doc_id?: SortOrder
+    source_doc_numero?: SortOrder
+    motif?: SortOrder
+    date_mouvement?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+  }
+
+  export type StockMovementMinOrderByAggregateInput = {
+    id?: SortOrder
+    tenant_id?: SortOrder
+    depot_id?: SortOrder
+    article_id?: SortOrder
+    type_mouvement?: SortOrder
+    sens?: SortOrder
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+    cump_apres_tnd?: SortOrder
+    stock_apres?: SortOrder
+    source_doc_type?: SortOrder
+    source_doc_id?: SortOrder
+    source_doc_numero?: SortOrder
+    motif?: SortOrder
+    date_mouvement?: SortOrder
+    created_at?: SortOrder
+    created_by?: SortOrder
+  }
+
+  export type StockMovementSumOrderByAggregateInput = {
+    quantite?: SortOrder
+    cout_unitaire_tnd?: SortOrder
+    valeur_totale_tnd?: SortOrder
+    cump_apres_tnd?: SortOrder
+    stock_apres?: SortOrder
+  }
+
+  export type EnumStockMovementTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockMovementType | EnumStockMovementTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockMovementType[] | ListEnumStockMovementTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockMovementType[] | ListEnumStockMovementTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockMovementTypeWithAggregatesFilter<$PrismaModel> | $Enums.StockMovementType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockMovementTypeFilter<$PrismaModel>
+    _max?: NestedEnumStockMovementTypeFilter<$PrismaModel>
+  }
+
+  export type EnumStockMovementDirectionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockMovementDirection | EnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.StockMovementDirection[] | ListEnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockMovementDirection[] | ListEnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockMovementDirectionWithAggregatesFilter<$PrismaModel> | $Enums.StockMovementDirection
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockMovementDirectionFilter<$PrismaModel>
+    _max?: NestedEnumStockMovementDirectionFilter<$PrismaModel>
+  }
+
+  export type EnumStockSourceDocTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockSourceDocType | EnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockSourceDocType[] | ListEnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockSourceDocType[] | ListEnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockSourceDocTypeWithAggregatesFilter<$PrismaModel> | $Enums.StockSourceDocType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockSourceDocTypeFilter<$PrismaModel>
+    _max?: NestedEnumStockSourceDocTypeFilter<$PrismaModel>
+  }
+
   export type StringFieldUpdateOperationsInput = {
     set?: string
   }
@@ -88299,6 +95897,20 @@ export namespace Prisma {
     connect?: SalesCreditNoteLineWhereUniqueInput | SalesCreditNoteLineWhereUniqueInput[]
   }
 
+  export type StockLevelCreateNestedManyWithoutArticleInput = {
+    create?: XOR<StockLevelCreateWithoutArticleInput, StockLevelUncheckedCreateWithoutArticleInput> | StockLevelCreateWithoutArticleInput[] | StockLevelUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockLevelCreateOrConnectWithoutArticleInput | StockLevelCreateOrConnectWithoutArticleInput[]
+    createMany?: StockLevelCreateManyArticleInputEnvelope
+    connect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+  }
+
+  export type StockMovementCreateNestedManyWithoutArticleInput = {
+    create?: XOR<StockMovementCreateWithoutArticleInput, StockMovementUncheckedCreateWithoutArticleInput> | StockMovementCreateWithoutArticleInput[] | StockMovementUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutArticleInput | StockMovementCreateOrConnectWithoutArticleInput[]
+    createMany?: StockMovementCreateManyArticleInputEnvelope
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+  }
+
   export type ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput = {
     create?: XOR<ArticleCharacteristicCreateWithoutArticleInput, ArticleCharacteristicUncheckedCreateWithoutArticleInput> | ArticleCharacteristicCreateWithoutArticleInput[] | ArticleCharacteristicUncheckedCreateWithoutArticleInput[]
     connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutArticleInput | ArticleCharacteristicCreateOrConnectWithoutArticleInput[]
@@ -88353,6 +95965,28 @@ export namespace Prisma {
     connectOrCreate?: SalesCreditNoteLineCreateOrConnectWithoutArticleInput | SalesCreditNoteLineCreateOrConnectWithoutArticleInput[]
     createMany?: SalesCreditNoteLineCreateManyArticleInputEnvelope
     connect?: SalesCreditNoteLineWhereUniqueInput | SalesCreditNoteLineWhereUniqueInput[]
+  }
+
+  export type StockLevelUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<StockLevelCreateWithoutArticleInput, StockLevelUncheckedCreateWithoutArticleInput> | StockLevelCreateWithoutArticleInput[] | StockLevelUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockLevelCreateOrConnectWithoutArticleInput | StockLevelCreateOrConnectWithoutArticleInput[]
+    createMany?: StockLevelCreateManyArticleInputEnvelope
+    connect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+  }
+
+  export type StockMovementUncheckedCreateNestedManyWithoutArticleInput = {
+    create?: XOR<StockMovementCreateWithoutArticleInput, StockMovementUncheckedCreateWithoutArticleInput> | StockMovementCreateWithoutArticleInput[] | StockMovementUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutArticleInput | StockMovementCreateOrConnectWithoutArticleInput[]
+    createMany?: StockMovementCreateManyArticleInputEnvelope
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+  }
+
+  export type EnumStockManagementModeFieldUpdateOperationsInput = {
+    set?: $Enums.StockManagementMode
+  }
+
+  export type EnumNegativeStockPolicyFieldUpdateOperationsInput = {
+    set?: $Enums.NegativeStockPolicy
   }
 
   export type EnumArticleStatusFieldUpdateOperationsInput = {
@@ -88533,6 +96167,34 @@ export namespace Prisma {
     deleteMany?: SalesCreditNoteLineScalarWhereInput | SalesCreditNoteLineScalarWhereInput[]
   }
 
+  export type StockLevelUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<StockLevelCreateWithoutArticleInput, StockLevelUncheckedCreateWithoutArticleInput> | StockLevelCreateWithoutArticleInput[] | StockLevelUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockLevelCreateOrConnectWithoutArticleInput | StockLevelCreateOrConnectWithoutArticleInput[]
+    upsert?: StockLevelUpsertWithWhereUniqueWithoutArticleInput | StockLevelUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: StockLevelCreateManyArticleInputEnvelope
+    set?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    disconnect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    delete?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    connect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    update?: StockLevelUpdateWithWhereUniqueWithoutArticleInput | StockLevelUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: StockLevelUpdateManyWithWhereWithoutArticleInput | StockLevelUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: StockLevelScalarWhereInput | StockLevelScalarWhereInput[]
+  }
+
+  export type StockMovementUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<StockMovementCreateWithoutArticleInput, StockMovementUncheckedCreateWithoutArticleInput> | StockMovementCreateWithoutArticleInput[] | StockMovementUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutArticleInput | StockMovementCreateOrConnectWithoutArticleInput[]
+    upsert?: StockMovementUpsertWithWhereUniqueWithoutArticleInput | StockMovementUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: StockMovementCreateManyArticleInputEnvelope
+    set?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    disconnect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    delete?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    update?: StockMovementUpdateWithWhereUniqueWithoutArticleInput | StockMovementUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: StockMovementUpdateManyWithWhereWithoutArticleInput | StockMovementUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
+  }
+
   export type ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput = {
     create?: XOR<ArticleCharacteristicCreateWithoutArticleInput, ArticleCharacteristicUncheckedCreateWithoutArticleInput> | ArticleCharacteristicCreateWithoutArticleInput[] | ArticleCharacteristicUncheckedCreateWithoutArticleInput[]
     connectOrCreate?: ArticleCharacteristicCreateOrConnectWithoutArticleInput | ArticleCharacteristicCreateOrConnectWithoutArticleInput[]
@@ -88643,6 +96305,34 @@ export namespace Prisma {
     update?: SalesCreditNoteLineUpdateWithWhereUniqueWithoutArticleInput | SalesCreditNoteLineUpdateWithWhereUniqueWithoutArticleInput[]
     updateMany?: SalesCreditNoteLineUpdateManyWithWhereWithoutArticleInput | SalesCreditNoteLineUpdateManyWithWhereWithoutArticleInput[]
     deleteMany?: SalesCreditNoteLineScalarWhereInput | SalesCreditNoteLineScalarWhereInput[]
+  }
+
+  export type StockLevelUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<StockLevelCreateWithoutArticleInput, StockLevelUncheckedCreateWithoutArticleInput> | StockLevelCreateWithoutArticleInput[] | StockLevelUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockLevelCreateOrConnectWithoutArticleInput | StockLevelCreateOrConnectWithoutArticleInput[]
+    upsert?: StockLevelUpsertWithWhereUniqueWithoutArticleInput | StockLevelUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: StockLevelCreateManyArticleInputEnvelope
+    set?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    disconnect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    delete?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    connect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    update?: StockLevelUpdateWithWhereUniqueWithoutArticleInput | StockLevelUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: StockLevelUpdateManyWithWhereWithoutArticleInput | StockLevelUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: StockLevelScalarWhereInput | StockLevelScalarWhereInput[]
+  }
+
+  export type StockMovementUncheckedUpdateManyWithoutArticleNestedInput = {
+    create?: XOR<StockMovementCreateWithoutArticleInput, StockMovementUncheckedCreateWithoutArticleInput> | StockMovementCreateWithoutArticleInput[] | StockMovementUncheckedCreateWithoutArticleInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutArticleInput | StockMovementCreateOrConnectWithoutArticleInput[]
+    upsert?: StockMovementUpsertWithWhereUniqueWithoutArticleInput | StockMovementUpsertWithWhereUniqueWithoutArticleInput[]
+    createMany?: StockMovementCreateManyArticleInputEnvelope
+    set?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    disconnect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    delete?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    update?: StockMovementUpdateWithWhereUniqueWithoutArticleInput | StockMovementUpdateWithWhereUniqueWithoutArticleInput[]
+    updateMany?: StockMovementUpdateManyWithWhereWithoutArticleInput | StockMovementUpdateManyWithWhereWithoutArticleInput[]
+    deleteMany?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
   }
 
   export type VocabularyCreateNestedOneWithoutCharacteristic_profiles_typeInput = {
@@ -88948,6 +96638,13 @@ export namespace Prisma {
     connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
   }
 
+  export type SupplierCreateNestedManyWithoutModalite_paiementInput = {
+    create?: XOR<SupplierCreateWithoutModalite_paiementInput, SupplierUncheckedCreateWithoutModalite_paiementInput> | SupplierCreateWithoutModalite_paiementInput[] | SupplierUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: SupplierCreateOrConnectWithoutModalite_paiementInput | SupplierCreateOrConnectWithoutModalite_paiementInput[]
+    createMany?: SupplierCreateManyModalite_paiementInputEnvelope
+    connect?: SupplierWhereUniqueInput | SupplierWhereUniqueInput[]
+  }
+
   export type SalesQuoteCreateNestedManyWithoutModalite_paiementInput = {
     create?: XOR<SalesQuoteCreateWithoutModalite_paiementInput, SalesQuoteUncheckedCreateWithoutModalite_paiementInput> | SalesQuoteCreateWithoutModalite_paiementInput[] | SalesQuoteUncheckedCreateWithoutModalite_paiementInput[]
     connectOrCreate?: SalesQuoteCreateOrConnectWithoutModalite_paiementInput | SalesQuoteCreateOrConnectWithoutModalite_paiementInput[]
@@ -88974,6 +96671,13 @@ export namespace Prisma {
     connectOrCreate?: CustomerCreateOrConnectWithoutModalite_paiementInput | CustomerCreateOrConnectWithoutModalite_paiementInput[]
     createMany?: CustomerCreateManyModalite_paiementInputEnvelope
     connect?: CustomerWhereUniqueInput | CustomerWhereUniqueInput[]
+  }
+
+  export type SupplierUncheckedCreateNestedManyWithoutModalite_paiementInput = {
+    create?: XOR<SupplierCreateWithoutModalite_paiementInput, SupplierUncheckedCreateWithoutModalite_paiementInput> | SupplierCreateWithoutModalite_paiementInput[] | SupplierUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: SupplierCreateOrConnectWithoutModalite_paiementInput | SupplierCreateOrConnectWithoutModalite_paiementInput[]
+    createMany?: SupplierCreateManyModalite_paiementInputEnvelope
+    connect?: SupplierWhereUniqueInput | SupplierWhereUniqueInput[]
   }
 
   export type SalesQuoteUncheckedCreateNestedManyWithoutModalite_paiementInput = {
@@ -89017,6 +96721,20 @@ export namespace Prisma {
     update?: CustomerUpdateWithWhereUniqueWithoutModalite_paiementInput | CustomerUpdateWithWhereUniqueWithoutModalite_paiementInput[]
     updateMany?: CustomerUpdateManyWithWhereWithoutModalite_paiementInput | CustomerUpdateManyWithWhereWithoutModalite_paiementInput[]
     deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+  }
+
+  export type SupplierUpdateManyWithoutModalite_paiementNestedInput = {
+    create?: XOR<SupplierCreateWithoutModalite_paiementInput, SupplierUncheckedCreateWithoutModalite_paiementInput> | SupplierCreateWithoutModalite_paiementInput[] | SupplierUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: SupplierCreateOrConnectWithoutModalite_paiementInput | SupplierCreateOrConnectWithoutModalite_paiementInput[]
+    upsert?: SupplierUpsertWithWhereUniqueWithoutModalite_paiementInput | SupplierUpsertWithWhereUniqueWithoutModalite_paiementInput[]
+    createMany?: SupplierCreateManyModalite_paiementInputEnvelope
+    set?: SupplierWhereUniqueInput | SupplierWhereUniqueInput[]
+    disconnect?: SupplierWhereUniqueInput | SupplierWhereUniqueInput[]
+    delete?: SupplierWhereUniqueInput | SupplierWhereUniqueInput[]
+    connect?: SupplierWhereUniqueInput | SupplierWhereUniqueInput[]
+    update?: SupplierUpdateWithWhereUniqueWithoutModalite_paiementInput | SupplierUpdateWithWhereUniqueWithoutModalite_paiementInput[]
+    updateMany?: SupplierUpdateManyWithWhereWithoutModalite_paiementInput | SupplierUpdateManyWithWhereWithoutModalite_paiementInput[]
+    deleteMany?: SupplierScalarWhereInput | SupplierScalarWhereInput[]
   }
 
   export type SalesQuoteUpdateManyWithoutModalite_paiementNestedInput = {
@@ -89073,6 +96791,20 @@ export namespace Prisma {
     update?: CustomerUpdateWithWhereUniqueWithoutModalite_paiementInput | CustomerUpdateWithWhereUniqueWithoutModalite_paiementInput[]
     updateMany?: CustomerUpdateManyWithWhereWithoutModalite_paiementInput | CustomerUpdateManyWithWhereWithoutModalite_paiementInput[]
     deleteMany?: CustomerScalarWhereInput | CustomerScalarWhereInput[]
+  }
+
+  export type SupplierUncheckedUpdateManyWithoutModalite_paiementNestedInput = {
+    create?: XOR<SupplierCreateWithoutModalite_paiementInput, SupplierUncheckedCreateWithoutModalite_paiementInput> | SupplierCreateWithoutModalite_paiementInput[] | SupplierUncheckedCreateWithoutModalite_paiementInput[]
+    connectOrCreate?: SupplierCreateOrConnectWithoutModalite_paiementInput | SupplierCreateOrConnectWithoutModalite_paiementInput[]
+    upsert?: SupplierUpsertWithWhereUniqueWithoutModalite_paiementInput | SupplierUpsertWithWhereUniqueWithoutModalite_paiementInput[]
+    createMany?: SupplierCreateManyModalite_paiementInputEnvelope
+    set?: SupplierWhereUniqueInput | SupplierWhereUniqueInput[]
+    disconnect?: SupplierWhereUniqueInput | SupplierWhereUniqueInput[]
+    delete?: SupplierWhereUniqueInput | SupplierWhereUniqueInput[]
+    connect?: SupplierWhereUniqueInput | SupplierWhereUniqueInput[]
+    update?: SupplierUpdateWithWhereUniqueWithoutModalite_paiementInput | SupplierUpdateWithWhereUniqueWithoutModalite_paiementInput[]
+    updateMany?: SupplierUpdateManyWithWhereWithoutModalite_paiementInput | SupplierUpdateManyWithWhereWithoutModalite_paiementInput[]
+    deleteMany?: SupplierScalarWhereInput | SupplierScalarWhereInput[]
   }
 
   export type SalesQuoteUncheckedUpdateManyWithoutModalite_paiementNestedInput = {
@@ -92573,6 +100305,186 @@ export namespace Prisma {
     update?: XOR<XOR<CustomerPaymentUpdateToOneWithWhereWithoutRegularizations_inInput, CustomerPaymentUpdateWithoutRegularizations_inInput>, CustomerPaymentUncheckedUpdateWithoutRegularizations_inInput>
   }
 
+  export type PaymentTermCreateNestedOneWithoutSuppliersInput = {
+    create?: XOR<PaymentTermCreateWithoutSuppliersInput, PaymentTermUncheckedCreateWithoutSuppliersInput>
+    connectOrCreate?: PaymentTermCreateOrConnectWithoutSuppliersInput
+    connect?: PaymentTermWhereUniqueInput
+  }
+
+  export type EnumSupplierCategoryFieldUpdateOperationsInput = {
+    set?: $Enums.SupplierCategory
+  }
+
+  export type EnumSupplierVatRegimeFieldUpdateOperationsInput = {
+    set?: $Enums.SupplierVatRegime
+  }
+
+  export type PaymentTermUpdateOneWithoutSuppliersNestedInput = {
+    create?: XOR<PaymentTermCreateWithoutSuppliersInput, PaymentTermUncheckedCreateWithoutSuppliersInput>
+    connectOrCreate?: PaymentTermCreateOrConnectWithoutSuppliersInput
+    upsert?: PaymentTermUpsertWithoutSuppliersInput
+    disconnect?: PaymentTermWhereInput | boolean
+    delete?: PaymentTermWhereInput | boolean
+    connect?: PaymentTermWhereUniqueInput
+    update?: XOR<XOR<PaymentTermUpdateToOneWithWhereWithoutSuppliersInput, PaymentTermUpdateWithoutSuppliersInput>, PaymentTermUncheckedUpdateWithoutSuppliersInput>
+  }
+
+  export type StockLevelCreateNestedManyWithoutDepotInput = {
+    create?: XOR<StockLevelCreateWithoutDepotInput, StockLevelUncheckedCreateWithoutDepotInput> | StockLevelCreateWithoutDepotInput[] | StockLevelUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockLevelCreateOrConnectWithoutDepotInput | StockLevelCreateOrConnectWithoutDepotInput[]
+    createMany?: StockLevelCreateManyDepotInputEnvelope
+    connect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+  }
+
+  export type StockMovementCreateNestedManyWithoutDepotInput = {
+    create?: XOR<StockMovementCreateWithoutDepotInput, StockMovementUncheckedCreateWithoutDepotInput> | StockMovementCreateWithoutDepotInput[] | StockMovementUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutDepotInput | StockMovementCreateOrConnectWithoutDepotInput[]
+    createMany?: StockMovementCreateManyDepotInputEnvelope
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+  }
+
+  export type StockLevelUncheckedCreateNestedManyWithoutDepotInput = {
+    create?: XOR<StockLevelCreateWithoutDepotInput, StockLevelUncheckedCreateWithoutDepotInput> | StockLevelCreateWithoutDepotInput[] | StockLevelUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockLevelCreateOrConnectWithoutDepotInput | StockLevelCreateOrConnectWithoutDepotInput[]
+    createMany?: StockLevelCreateManyDepotInputEnvelope
+    connect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+  }
+
+  export type StockMovementUncheckedCreateNestedManyWithoutDepotInput = {
+    create?: XOR<StockMovementCreateWithoutDepotInput, StockMovementUncheckedCreateWithoutDepotInput> | StockMovementCreateWithoutDepotInput[] | StockMovementUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutDepotInput | StockMovementCreateOrConnectWithoutDepotInput[]
+    createMany?: StockMovementCreateManyDepotInputEnvelope
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+  }
+
+  export type EnumWarehouseTypeFieldUpdateOperationsInput = {
+    set?: $Enums.WarehouseType
+  }
+
+  export type StockLevelUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<StockLevelCreateWithoutDepotInput, StockLevelUncheckedCreateWithoutDepotInput> | StockLevelCreateWithoutDepotInput[] | StockLevelUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockLevelCreateOrConnectWithoutDepotInput | StockLevelCreateOrConnectWithoutDepotInput[]
+    upsert?: StockLevelUpsertWithWhereUniqueWithoutDepotInput | StockLevelUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: StockLevelCreateManyDepotInputEnvelope
+    set?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    disconnect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    delete?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    connect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    update?: StockLevelUpdateWithWhereUniqueWithoutDepotInput | StockLevelUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: StockLevelUpdateManyWithWhereWithoutDepotInput | StockLevelUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: StockLevelScalarWhereInput | StockLevelScalarWhereInput[]
+  }
+
+  export type StockMovementUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<StockMovementCreateWithoutDepotInput, StockMovementUncheckedCreateWithoutDepotInput> | StockMovementCreateWithoutDepotInput[] | StockMovementUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutDepotInput | StockMovementCreateOrConnectWithoutDepotInput[]
+    upsert?: StockMovementUpsertWithWhereUniqueWithoutDepotInput | StockMovementUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: StockMovementCreateManyDepotInputEnvelope
+    set?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    disconnect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    delete?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    update?: StockMovementUpdateWithWhereUniqueWithoutDepotInput | StockMovementUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: StockMovementUpdateManyWithWhereWithoutDepotInput | StockMovementUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
+  }
+
+  export type StockLevelUncheckedUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<StockLevelCreateWithoutDepotInput, StockLevelUncheckedCreateWithoutDepotInput> | StockLevelCreateWithoutDepotInput[] | StockLevelUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockLevelCreateOrConnectWithoutDepotInput | StockLevelCreateOrConnectWithoutDepotInput[]
+    upsert?: StockLevelUpsertWithWhereUniqueWithoutDepotInput | StockLevelUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: StockLevelCreateManyDepotInputEnvelope
+    set?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    disconnect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    delete?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    connect?: StockLevelWhereUniqueInput | StockLevelWhereUniqueInput[]
+    update?: StockLevelUpdateWithWhereUniqueWithoutDepotInput | StockLevelUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: StockLevelUpdateManyWithWhereWithoutDepotInput | StockLevelUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: StockLevelScalarWhereInput | StockLevelScalarWhereInput[]
+  }
+
+  export type StockMovementUncheckedUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<StockMovementCreateWithoutDepotInput, StockMovementUncheckedCreateWithoutDepotInput> | StockMovementCreateWithoutDepotInput[] | StockMovementUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: StockMovementCreateOrConnectWithoutDepotInput | StockMovementCreateOrConnectWithoutDepotInput[]
+    upsert?: StockMovementUpsertWithWhereUniqueWithoutDepotInput | StockMovementUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: StockMovementCreateManyDepotInputEnvelope
+    set?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    disconnect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    delete?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    connect?: StockMovementWhereUniqueInput | StockMovementWhereUniqueInput[]
+    update?: StockMovementUpdateWithWhereUniqueWithoutDepotInput | StockMovementUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: StockMovementUpdateManyWithWhereWithoutDepotInput | StockMovementUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
+  }
+
+  export type WarehouseCreateNestedOneWithoutStock_levelsInput = {
+    create?: XOR<WarehouseCreateWithoutStock_levelsInput, WarehouseUncheckedCreateWithoutStock_levelsInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutStock_levelsInput
+    connect?: WarehouseWhereUniqueInput
+  }
+
+  export type ArticleServiceCreateNestedOneWithoutStock_levelsInput = {
+    create?: XOR<ArticleServiceCreateWithoutStock_levelsInput, ArticleServiceUncheckedCreateWithoutStock_levelsInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutStock_levelsInput
+    connect?: ArticleServiceWhereUniqueInput
+  }
+
+  export type WarehouseUpdateOneRequiredWithoutStock_levelsNestedInput = {
+    create?: XOR<WarehouseCreateWithoutStock_levelsInput, WarehouseUncheckedCreateWithoutStock_levelsInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutStock_levelsInput
+    upsert?: WarehouseUpsertWithoutStock_levelsInput
+    connect?: WarehouseWhereUniqueInput
+    update?: XOR<XOR<WarehouseUpdateToOneWithWhereWithoutStock_levelsInput, WarehouseUpdateWithoutStock_levelsInput>, WarehouseUncheckedUpdateWithoutStock_levelsInput>
+  }
+
+  export type ArticleServiceUpdateOneRequiredWithoutStock_levelsNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutStock_levelsInput, ArticleServiceUncheckedCreateWithoutStock_levelsInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutStock_levelsInput
+    upsert?: ArticleServiceUpsertWithoutStock_levelsInput
+    connect?: ArticleServiceWhereUniqueInput
+    update?: XOR<XOR<ArticleServiceUpdateToOneWithWhereWithoutStock_levelsInput, ArticleServiceUpdateWithoutStock_levelsInput>, ArticleServiceUncheckedUpdateWithoutStock_levelsInput>
+  }
+
+  export type WarehouseCreateNestedOneWithoutStock_movementsInput = {
+    create?: XOR<WarehouseCreateWithoutStock_movementsInput, WarehouseUncheckedCreateWithoutStock_movementsInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutStock_movementsInput
+    connect?: WarehouseWhereUniqueInput
+  }
+
+  export type ArticleServiceCreateNestedOneWithoutStock_movementsInput = {
+    create?: XOR<ArticleServiceCreateWithoutStock_movementsInput, ArticleServiceUncheckedCreateWithoutStock_movementsInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutStock_movementsInput
+    connect?: ArticleServiceWhereUniqueInput
+  }
+
+  export type EnumStockMovementTypeFieldUpdateOperationsInput = {
+    set?: $Enums.StockMovementType
+  }
+
+  export type EnumStockMovementDirectionFieldUpdateOperationsInput = {
+    set?: $Enums.StockMovementDirection
+  }
+
+  export type EnumStockSourceDocTypeFieldUpdateOperationsInput = {
+    set?: $Enums.StockSourceDocType
+  }
+
+  export type WarehouseUpdateOneRequiredWithoutStock_movementsNestedInput = {
+    create?: XOR<WarehouseCreateWithoutStock_movementsInput, WarehouseUncheckedCreateWithoutStock_movementsInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutStock_movementsInput
+    upsert?: WarehouseUpsertWithoutStock_movementsInput
+    connect?: WarehouseWhereUniqueInput
+    update?: XOR<XOR<WarehouseUpdateToOneWithWhereWithoutStock_movementsInput, WarehouseUpdateWithoutStock_movementsInput>, WarehouseUncheckedUpdateWithoutStock_movementsInput>
+  }
+
+  export type ArticleServiceUpdateOneRequiredWithoutStock_movementsNestedInput = {
+    create?: XOR<ArticleServiceCreateWithoutStock_movementsInput, ArticleServiceUncheckedCreateWithoutStock_movementsInput>
+    connectOrCreate?: ArticleServiceCreateOrConnectWithoutStock_movementsInput
+    upsert?: ArticleServiceUpsertWithoutStock_movementsInput
+    connect?: ArticleServiceWhereUniqueInput
+    update?: XOR<XOR<ArticleServiceUpdateToOneWithWhereWithoutStock_movementsInput, ArticleServiceUpdateWithoutStock_movementsInput>, ArticleServiceUncheckedUpdateWithoutStock_movementsInput>
+  }
+
   export type NestedUuidFilter<$PrismaModel = never> = {
     equals?: string | StringFieldRefInput<$PrismaModel>
     in?: string[] | ListStringFieldRefInput<$PrismaModel>
@@ -92860,6 +100772,20 @@ export namespace Prisma {
     _max?: NestedDecimalFilter<$PrismaModel>
   }
 
+  export type NestedEnumStockManagementModeFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockManagementMode | EnumStockManagementModeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockManagementMode[] | ListEnumStockManagementModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockManagementMode[] | ListEnumStockManagementModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockManagementModeFilter<$PrismaModel> | $Enums.StockManagementMode
+  }
+
+  export type NestedEnumNegativeStockPolicyFilter<$PrismaModel = never> = {
+    equals?: $Enums.NegativeStockPolicy | EnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    in?: $Enums.NegativeStockPolicy[] | ListEnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NegativeStockPolicy[] | ListEnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    not?: NestedEnumNegativeStockPolicyFilter<$PrismaModel> | $Enums.NegativeStockPolicy
+  }
+
   export type NestedEnumArticleStatusFilter<$PrismaModel = never> = {
     equals?: $Enums.ArticleStatus | EnumArticleStatusFieldRefInput<$PrismaModel>
     in?: $Enums.ArticleStatus[] | ListEnumArticleStatusFieldRefInput<$PrismaModel>
@@ -92888,6 +100814,26 @@ export namespace Prisma {
     gt?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     gte?: InputJsonValue | JsonFieldRefInput<$PrismaModel>
     not?: InputJsonValue | JsonFieldRefInput<$PrismaModel> | JsonNullValueFilter
+  }
+
+  export type NestedEnumStockManagementModeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockManagementMode | EnumStockManagementModeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockManagementMode[] | ListEnumStockManagementModeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockManagementMode[] | ListEnumStockManagementModeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockManagementModeWithAggregatesFilter<$PrismaModel> | $Enums.StockManagementMode
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockManagementModeFilter<$PrismaModel>
+    _max?: NestedEnumStockManagementModeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumNegativeStockPolicyWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.NegativeStockPolicy | EnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    in?: $Enums.NegativeStockPolicy[] | ListEnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    notIn?: $Enums.NegativeStockPolicy[] | ListEnumNegativeStockPolicyFieldRefInput<$PrismaModel>
+    not?: NestedEnumNegativeStockPolicyWithAggregatesFilter<$PrismaModel> | $Enums.NegativeStockPolicy
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumNegativeStockPolicyFilter<$PrismaModel>
+    _max?: NestedEnumNegativeStockPolicyFilter<$PrismaModel>
   }
 
   export type NestedEnumArticleStatusWithAggregatesFilter<$PrismaModel = never> = {
@@ -93553,6 +101499,108 @@ export namespace Prisma {
     _max?: NestedEnumRemittanceLineStatusFilter<$PrismaModel>
   }
 
+  export type NestedEnumSupplierCategoryFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplierCategory | EnumSupplierCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplierCategory[] | ListEnumSupplierCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplierCategory[] | ListEnumSupplierCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplierCategoryFilter<$PrismaModel> | $Enums.SupplierCategory
+  }
+
+  export type NestedEnumSupplierVatRegimeFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplierVatRegime | EnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplierVatRegime[] | ListEnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplierVatRegime[] | ListEnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplierVatRegimeFilter<$PrismaModel> | $Enums.SupplierVatRegime
+  }
+
+  export type NestedEnumSupplierCategoryWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplierCategory | EnumSupplierCategoryFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplierCategory[] | ListEnumSupplierCategoryFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplierCategory[] | ListEnumSupplierCategoryFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplierCategoryWithAggregatesFilter<$PrismaModel> | $Enums.SupplierCategory
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSupplierCategoryFilter<$PrismaModel>
+    _max?: NestedEnumSupplierCategoryFilter<$PrismaModel>
+  }
+
+  export type NestedEnumSupplierVatRegimeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.SupplierVatRegime | EnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    in?: $Enums.SupplierVatRegime[] | ListEnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.SupplierVatRegime[] | ListEnumSupplierVatRegimeFieldRefInput<$PrismaModel>
+    not?: NestedEnumSupplierVatRegimeWithAggregatesFilter<$PrismaModel> | $Enums.SupplierVatRegime
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumSupplierVatRegimeFilter<$PrismaModel>
+    _max?: NestedEnumSupplierVatRegimeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumWarehouseTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.WarehouseType | EnumWarehouseTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WarehouseType[] | ListEnumWarehouseTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WarehouseType[] | ListEnumWarehouseTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWarehouseTypeFilter<$PrismaModel> | $Enums.WarehouseType
+  }
+
+  export type NestedEnumWarehouseTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.WarehouseType | EnumWarehouseTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.WarehouseType[] | ListEnumWarehouseTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.WarehouseType[] | ListEnumWarehouseTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumWarehouseTypeWithAggregatesFilter<$PrismaModel> | $Enums.WarehouseType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumWarehouseTypeFilter<$PrismaModel>
+    _max?: NestedEnumWarehouseTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStockMovementTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockMovementType | EnumStockMovementTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockMovementType[] | ListEnumStockMovementTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockMovementType[] | ListEnumStockMovementTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockMovementTypeFilter<$PrismaModel> | $Enums.StockMovementType
+  }
+
+  export type NestedEnumStockMovementDirectionFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockMovementDirection | EnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.StockMovementDirection[] | ListEnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockMovementDirection[] | ListEnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockMovementDirectionFilter<$PrismaModel> | $Enums.StockMovementDirection
+  }
+
+  export type NestedEnumStockSourceDocTypeFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockSourceDocType | EnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockSourceDocType[] | ListEnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockSourceDocType[] | ListEnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockSourceDocTypeFilter<$PrismaModel> | $Enums.StockSourceDocType
+  }
+
+  export type NestedEnumStockMovementTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockMovementType | EnumStockMovementTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockMovementType[] | ListEnumStockMovementTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockMovementType[] | ListEnumStockMovementTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockMovementTypeWithAggregatesFilter<$PrismaModel> | $Enums.StockMovementType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockMovementTypeFilter<$PrismaModel>
+    _max?: NestedEnumStockMovementTypeFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStockMovementDirectionWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockMovementDirection | EnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    in?: $Enums.StockMovementDirection[] | ListEnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockMovementDirection[] | ListEnumStockMovementDirectionFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockMovementDirectionWithAggregatesFilter<$PrismaModel> | $Enums.StockMovementDirection
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockMovementDirectionFilter<$PrismaModel>
+    _max?: NestedEnumStockMovementDirectionFilter<$PrismaModel>
+  }
+
+  export type NestedEnumStockSourceDocTypeWithAggregatesFilter<$PrismaModel = never> = {
+    equals?: $Enums.StockSourceDocType | EnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    in?: $Enums.StockSourceDocType[] | ListEnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    notIn?: $Enums.StockSourceDocType[] | ListEnumStockSourceDocTypeFieldRefInput<$PrismaModel>
+    not?: NestedEnumStockSourceDocTypeWithAggregatesFilter<$PrismaModel> | $Enums.StockSourceDocType
+    _count?: NestedIntFilter<$PrismaModel>
+    _min?: NestedEnumStockSourceDocTypeFilter<$PrismaModel>
+    _max?: NestedEnumStockSourceDocTypeFilter<$PrismaModel>
+  }
+
   export type VocabularyCreateWithoutVocabulary_typeInput = {
     id?: string
     tenant_id: string
@@ -93928,6 +101976,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -93948,6 +102000,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutType_articleInput = {
@@ -93965,6 +102019,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -93979,6 +102037,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutType_articleInput = {
@@ -94000,6 +102060,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -94020,6 +102084,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutMarqueInput = {
@@ -94037,6 +102103,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -94051,6 +102121,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutMarqueInput = {
@@ -94072,6 +102144,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -94092,6 +102168,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutModeleInput = {
@@ -94109,6 +102187,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -94123,6 +102205,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutModeleInput = {
@@ -94144,6 +102228,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -94164,6 +102252,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutUniteInput = {
@@ -94181,6 +102271,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -94195,6 +102289,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutUniteInput = {
@@ -94216,6 +102312,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -94236,6 +102336,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutType_entite_indexationInput = {
@@ -94253,6 +102355,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -94267,6 +102373,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutType_entite_indexationInput = {
@@ -94682,6 +102790,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFilter<"ArticleService"> | boolean
     prix_verrouille_facture?: BoolFilter<"ArticleService"> | boolean
     elements_lies_ids?: JsonFilter<"ArticleService">
+    mode_gestion_stock?: EnumStockManagementModeFilter<"ArticleService"> | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFilter<"ArticleService"> | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: DecimalNullableFilter<"ArticleService"> | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: DecimalNullableFilter<"ArticleService"> | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFilter<"ArticleService"> | $Enums.ArticleStatus
     created_at?: DateTimeFilter<"ArticleService"> | Date | string
     created_by?: UuidFilter<"ArticleService"> | string
@@ -97187,6 +105299,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -97207,6 +105323,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutFamilleInput = {
@@ -97224,6 +105342,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -97238,6 +105360,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutFamilleInput = {
@@ -97575,6 +105699,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -97595,6 +105723,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutSous_familleInput = {
@@ -97612,6 +105742,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -97626,6 +105760,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutSous_familleInput = {
@@ -98681,6 +106817,92 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type StockLevelCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    qte_physique?: Decimal | DecimalJsLike | number | string
+    qte_reservee?: Decimal | DecimalJsLike | number | string
+    qte_disponible?: Decimal | DecimalJsLike | number | string
+    cump_tnd?: Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: Date | string | null
+    derniere_sortie_at?: Date | string | null
+    updated_at?: Date | string
+    depot: WarehouseCreateNestedOneWithoutStock_levelsInput
+  }
+
+  export type StockLevelUncheckedCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    depot_id: string
+    qte_physique?: Decimal | DecimalJsLike | number | string
+    qte_reservee?: Decimal | DecimalJsLike | number | string
+    qte_disponible?: Decimal | DecimalJsLike | number | string
+    cump_tnd?: Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: Date | string | null
+    derniere_sortie_at?: Date | string | null
+    updated_at?: Date | string
+  }
+
+  export type StockLevelCreateOrConnectWithoutArticleInput = {
+    where: StockLevelWhereUniqueInput
+    create: XOR<StockLevelCreateWithoutArticleInput, StockLevelUncheckedCreateWithoutArticleInput>
+  }
+
+  export type StockLevelCreateManyArticleInputEnvelope = {
+    data: StockLevelCreateManyArticleInput | StockLevelCreateManyArticleInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StockMovementCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+    depot: WarehouseCreateNestedOneWithoutStock_movementsInput
+  }
+
+  export type StockMovementUncheckedCreateWithoutArticleInput = {
+    id?: string
+    tenant_id: string
+    depot_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type StockMovementCreateOrConnectWithoutArticleInput = {
+    where: StockMovementWhereUniqueInput
+    create: XOR<StockMovementCreateWithoutArticleInput, StockMovementUncheckedCreateWithoutArticleInput>
+  }
+
+  export type StockMovementCreateManyArticleInputEnvelope = {
+    data: StockMovementCreateManyArticleInput | StockMovementCreateManyArticleInput[]
+    skipDuplicates?: boolean
+  }
+
   export type ArticleFamilyUpsertWithoutArticlesInput = {
     update: XOR<ArticleFamilyUpdateWithoutArticlesInput, ArticleFamilyUncheckedUpdateWithoutArticlesInput>
     create: XOR<ArticleFamilyCreateWithoutArticlesInput, ArticleFamilyUncheckedCreateWithoutArticlesInput>
@@ -99276,6 +107498,79 @@ export namespace Prisma {
   export type SalesCreditNoteLineUpdateManyWithWhereWithoutArticleInput = {
     where: SalesCreditNoteLineScalarWhereInput
     data: XOR<SalesCreditNoteLineUpdateManyMutationInput, SalesCreditNoteLineUncheckedUpdateManyWithoutArticleInput>
+  }
+
+  export type StockLevelUpsertWithWhereUniqueWithoutArticleInput = {
+    where: StockLevelWhereUniqueInput
+    update: XOR<StockLevelUpdateWithoutArticleInput, StockLevelUncheckedUpdateWithoutArticleInput>
+    create: XOR<StockLevelCreateWithoutArticleInput, StockLevelUncheckedCreateWithoutArticleInput>
+  }
+
+  export type StockLevelUpdateWithWhereUniqueWithoutArticleInput = {
+    where: StockLevelWhereUniqueInput
+    data: XOR<StockLevelUpdateWithoutArticleInput, StockLevelUncheckedUpdateWithoutArticleInput>
+  }
+
+  export type StockLevelUpdateManyWithWhereWithoutArticleInput = {
+    where: StockLevelScalarWhereInput
+    data: XOR<StockLevelUpdateManyMutationInput, StockLevelUncheckedUpdateManyWithoutArticleInput>
+  }
+
+  export type StockLevelScalarWhereInput = {
+    AND?: StockLevelScalarWhereInput | StockLevelScalarWhereInput[]
+    OR?: StockLevelScalarWhereInput[]
+    NOT?: StockLevelScalarWhereInput | StockLevelScalarWhereInput[]
+    id?: UuidFilter<"StockLevel"> | string
+    tenant_id?: UuidFilter<"StockLevel"> | string
+    depot_id?: UuidFilter<"StockLevel"> | string
+    article_id?: UuidFilter<"StockLevel"> | string
+    qte_physique?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFilter<"StockLevel"> | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: DateTimeNullableFilter<"StockLevel"> | Date | string | null
+    derniere_sortie_at?: DateTimeNullableFilter<"StockLevel"> | Date | string | null
+    updated_at?: DateTimeFilter<"StockLevel"> | Date | string
+  }
+
+  export type StockMovementUpsertWithWhereUniqueWithoutArticleInput = {
+    where: StockMovementWhereUniqueInput
+    update: XOR<StockMovementUpdateWithoutArticleInput, StockMovementUncheckedUpdateWithoutArticleInput>
+    create: XOR<StockMovementCreateWithoutArticleInput, StockMovementUncheckedCreateWithoutArticleInput>
+  }
+
+  export type StockMovementUpdateWithWhereUniqueWithoutArticleInput = {
+    where: StockMovementWhereUniqueInput
+    data: XOR<StockMovementUpdateWithoutArticleInput, StockMovementUncheckedUpdateWithoutArticleInput>
+  }
+
+  export type StockMovementUpdateManyWithWhereWithoutArticleInput = {
+    where: StockMovementScalarWhereInput
+    data: XOR<StockMovementUpdateManyMutationInput, StockMovementUncheckedUpdateManyWithoutArticleInput>
+  }
+
+  export type StockMovementScalarWhereInput = {
+    AND?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
+    OR?: StockMovementScalarWhereInput[]
+    NOT?: StockMovementScalarWhereInput | StockMovementScalarWhereInput[]
+    id?: UuidFilter<"StockMovement"> | string
+    tenant_id?: UuidFilter<"StockMovement"> | string
+    depot_id?: UuidFilter<"StockMovement"> | string
+    article_id?: UuidFilter<"StockMovement"> | string
+    type_mouvement?: EnumStockMovementTypeFilter<"StockMovement"> | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFilter<"StockMovement"> | $Enums.StockMovementDirection
+    quantite?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFilter<"StockMovement"> | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFilter<"StockMovement"> | $Enums.StockSourceDocType
+    source_doc_id?: UuidNullableFilter<"StockMovement"> | string | null
+    source_doc_numero?: StringNullableFilter<"StockMovement"> | string | null
+    motif?: StringNullableFilter<"StockMovement"> | string | null
+    date_mouvement?: DateTimeFilter<"StockMovement"> | Date | string
+    created_at?: DateTimeFilter<"StockMovement"> | Date | string
+    created_by?: UuidFilter<"StockMovement"> | string
   }
 
   export type VocabularyCreateWithoutCharacteristic_profiles_typeInput = {
@@ -100037,6 +108332,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -100057,6 +108356,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutCaracteristiquesInput = {
@@ -100075,6 +108376,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -100088,6 +108393,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutCaracteristiquesInput = {
@@ -100245,6 +108552,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -100265,6 +108576,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutCaracteristiquesInput = {
@@ -100283,6 +108596,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -100296,6 +108613,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VocabularyUpsertWithoutArticle_characteristics_typeInput = {
@@ -100449,6 +108768,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -100469,6 +108792,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutPricingsInput = {
@@ -100487,6 +108812,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -100500,6 +108829,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutPricingsInput = {
@@ -100667,6 +108998,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -100687,6 +109022,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutPricingsInput = {
@@ -100705,6 +109042,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -100718,6 +109059,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type SectorZoneUpsertWithoutPricingsInput = {
@@ -101110,6 +109453,70 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SupplierCreateWithoutModalite_paiementInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    raison_sociale: string
+    matricule_fiscal?: string | null
+    registre_rne?: string | null
+    categorie_fournisseur?: $Enums.SupplierCategory
+    regime_tva?: $Enums.SupplierVatRegime
+    delai_paiement_jours?: number
+    devise_defaut?: string
+    email?: string | null
+    telephone?: string | null
+    adresse?: string | null
+    ville?: string | null
+    code_postal?: string | null
+    pays?: string | null
+    notes?: string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SupplierUncheckedCreateWithoutModalite_paiementInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    raison_sociale: string
+    matricule_fiscal?: string | null
+    registre_rne?: string | null
+    categorie_fournisseur?: $Enums.SupplierCategory
+    regime_tva?: $Enums.SupplierVatRegime
+    delai_paiement_jours?: number
+    devise_defaut?: string
+    email?: string | null
+    telephone?: string | null
+    adresse?: string | null
+    ville?: string | null
+    code_postal?: string | null
+    pays?: string | null
+    notes?: string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SupplierCreateOrConnectWithoutModalite_paiementInput = {
+    where: SupplierWhereUniqueInput
+    create: XOR<SupplierCreateWithoutModalite_paiementInput, SupplierUncheckedCreateWithoutModalite_paiementInput>
+  }
+
+  export type SupplierCreateManyModalite_paiementInputEnvelope = {
+    data: SupplierCreateManyModalite_paiementInput | SupplierCreateManyModalite_paiementInput[]
+    skipDuplicates?: boolean
+  }
+
   export type SalesQuoteCreateWithoutModalite_paiementInput = {
     id?: string
     tenant_id: string
@@ -101458,6 +109865,53 @@ export namespace Prisma {
   export type CustomerUpdateManyWithWhereWithoutModalite_paiementInput = {
     where: CustomerScalarWhereInput
     data: XOR<CustomerUpdateManyMutationInput, CustomerUncheckedUpdateManyWithoutModalite_paiementInput>
+  }
+
+  export type SupplierUpsertWithWhereUniqueWithoutModalite_paiementInput = {
+    where: SupplierWhereUniqueInput
+    update: XOR<SupplierUpdateWithoutModalite_paiementInput, SupplierUncheckedUpdateWithoutModalite_paiementInput>
+    create: XOR<SupplierCreateWithoutModalite_paiementInput, SupplierUncheckedCreateWithoutModalite_paiementInput>
+  }
+
+  export type SupplierUpdateWithWhereUniqueWithoutModalite_paiementInput = {
+    where: SupplierWhereUniqueInput
+    data: XOR<SupplierUpdateWithoutModalite_paiementInput, SupplierUncheckedUpdateWithoutModalite_paiementInput>
+  }
+
+  export type SupplierUpdateManyWithWhereWithoutModalite_paiementInput = {
+    where: SupplierScalarWhereInput
+    data: XOR<SupplierUpdateManyMutationInput, SupplierUncheckedUpdateManyWithoutModalite_paiementInput>
+  }
+
+  export type SupplierScalarWhereInput = {
+    AND?: SupplierScalarWhereInput | SupplierScalarWhereInput[]
+    OR?: SupplierScalarWhereInput[]
+    NOT?: SupplierScalarWhereInput | SupplierScalarWhereInput[]
+    id?: UuidFilter<"Supplier"> | string
+    tenant_id?: UuidFilter<"Supplier"> | string
+    code?: StringFilter<"Supplier"> | string
+    raison_sociale?: StringFilter<"Supplier"> | string
+    matricule_fiscal?: StringNullableFilter<"Supplier"> | string | null
+    registre_rne?: StringNullableFilter<"Supplier"> | string | null
+    categorie_fournisseur?: EnumSupplierCategoryFilter<"Supplier"> | $Enums.SupplierCategory
+    regime_tva?: EnumSupplierVatRegimeFilter<"Supplier"> | $Enums.SupplierVatRegime
+    delai_paiement_jours?: IntFilter<"Supplier"> | number
+    devise_defaut?: StringFilter<"Supplier"> | string
+    modalite_paiement_id?: UuidNullableFilter<"Supplier"> | string | null
+    email?: StringNullableFilter<"Supplier"> | string | null
+    telephone?: StringNullableFilter<"Supplier"> | string | null
+    adresse?: StringNullableFilter<"Supplier"> | string | null
+    ville?: StringNullableFilter<"Supplier"> | string | null
+    code_postal?: StringNullableFilter<"Supplier"> | string | null
+    pays?: StringNullableFilter<"Supplier"> | string | null
+    notes?: StringNullableFilter<"Supplier"> | string | null
+    contacts_json?: JsonFilter<"Supplier">
+    statut?: EnumActiveStatusFilter<"Supplier"> | $Enums.ActiveStatus
+    created_at?: DateTimeFilter<"Supplier"> | Date | string
+    created_by?: UuidFilter<"Supplier"> | string
+    updated_at?: DateTimeFilter<"Supplier"> | Date | string
+    updated_by?: UuidFilter<"Supplier"> | string
+    version_lock?: IntFilter<"Supplier"> | number
   }
 
   export type SalesQuoteUpsertWithWhereUniqueWithoutModalite_paiementInput = {
@@ -102693,6 +111147,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    suppliers?: SupplierCreateNestedManyWithoutModalite_paiementInput
     quotes?: SalesQuoteCreateNestedManyWithoutModalite_paiementInput
     orders?: SalesOrderCreateNestedManyWithoutModalite_paiementInput
     invoices?: SalesInvoiceCreateNestedManyWithoutModalite_paiementInput
@@ -102717,6 +111172,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    suppliers?: SupplierUncheckedCreateNestedManyWithoutModalite_paiementInput
     quotes?: SalesQuoteUncheckedCreateNestedManyWithoutModalite_paiementInput
     orders?: SalesOrderUncheckedCreateNestedManyWithoutModalite_paiementInput
     invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutModalite_paiementInput
@@ -103557,6 +112013,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    suppliers?: SupplierUpdateManyWithoutModalite_paiementNestedInput
     quotes?: SalesQuoteUpdateManyWithoutModalite_paiementNestedInput
     orders?: SalesOrderUpdateManyWithoutModalite_paiementNestedInput
     invoices?: SalesInvoiceUpdateManyWithoutModalite_paiementNestedInput
@@ -103581,6 +112038,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    suppliers?: SupplierUncheckedUpdateManyWithoutModalite_paiementNestedInput
     quotes?: SalesQuoteUncheckedUpdateManyWithoutModalite_paiementNestedInput
     orders?: SalesOrderUncheckedUpdateManyWithoutModalite_paiementNestedInput
     invoices?: SalesInvoiceUncheckedUpdateManyWithoutModalite_paiementNestedInput
@@ -104196,6 +112654,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -104216,6 +112678,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutPrice_list_linesInput = {
@@ -104234,6 +112698,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -104247,6 +112715,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutPrice_list_linesInput = {
@@ -104327,6 +112797,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -104347,6 +112821,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutPrice_list_linesInput = {
@@ -104365,6 +112841,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -104378,6 +112858,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type SalesOrderCreateWithoutFormule_penaliteInput = {
@@ -104948,6 +113430,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customers?: CustomerCreateNestedManyWithoutModalite_paiementInput
+    suppliers?: SupplierCreateNestedManyWithoutModalite_paiementInput
     orders?: SalesOrderCreateNestedManyWithoutModalite_paiementInput
     invoices?: SalesInvoiceCreateNestedManyWithoutModalite_paiementInput
   }
@@ -104972,6 +113455,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customers?: CustomerUncheckedCreateNestedManyWithoutModalite_paiementInput
+    suppliers?: SupplierUncheckedCreateNestedManyWithoutModalite_paiementInput
     orders?: SalesOrderUncheckedCreateNestedManyWithoutModalite_paiementInput
     invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutModalite_paiementInput
   }
@@ -105632,6 +114116,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUpdateManyWithoutModalite_paiementNestedInput
+    suppliers?: SupplierUpdateManyWithoutModalite_paiementNestedInput
     orders?: SalesOrderUpdateManyWithoutModalite_paiementNestedInput
     invoices?: SalesInvoiceUpdateManyWithoutModalite_paiementNestedInput
   }
@@ -105656,6 +114141,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUncheckedUpdateManyWithoutModalite_paiementNestedInput
+    suppliers?: SupplierUncheckedUpdateManyWithoutModalite_paiementNestedInput
     orders?: SalesOrderUncheckedUpdateManyWithoutModalite_paiementNestedInput
     invoices?: SalesInvoiceUncheckedUpdateManyWithoutModalite_paiementNestedInput
   }
@@ -105926,6 +114412,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -105946,6 +114436,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutQuote_linesInput = {
@@ -105964,6 +114456,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -105977,6 +114473,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutQuote_linesInput = {
@@ -106326,6 +114824,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -106346,6 +114848,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutQuote_linesInput = {
@@ -106364,6 +114868,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -106377,6 +114885,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VatRateUpsertWithoutQuote_linesInput = {
@@ -106719,6 +115229,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customers?: CustomerCreateNestedManyWithoutModalite_paiementInput
+    suppliers?: SupplierCreateNestedManyWithoutModalite_paiementInput
     quotes?: SalesQuoteCreateNestedManyWithoutModalite_paiementInput
     invoices?: SalesInvoiceCreateNestedManyWithoutModalite_paiementInput
   }
@@ -106743,6 +115254,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customers?: CustomerUncheckedCreateNestedManyWithoutModalite_paiementInput
+    suppliers?: SupplierUncheckedCreateNestedManyWithoutModalite_paiementInput
     quotes?: SalesQuoteUncheckedCreateNestedManyWithoutModalite_paiementInput
     invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutModalite_paiementInput
   }
@@ -107440,6 +115952,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUpdateManyWithoutModalite_paiementNestedInput
+    suppliers?: SupplierUpdateManyWithoutModalite_paiementNestedInput
     quotes?: SalesQuoteUpdateManyWithoutModalite_paiementNestedInput
     invoices?: SalesInvoiceUpdateManyWithoutModalite_paiementNestedInput
   }
@@ -107464,6 +115977,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUncheckedUpdateManyWithoutModalite_paiementNestedInput
+    suppliers?: SupplierUncheckedUpdateManyWithoutModalite_paiementNestedInput
     quotes?: SalesQuoteUncheckedUpdateManyWithoutModalite_paiementNestedInput
     invoices?: SalesInvoiceUncheckedUpdateManyWithoutModalite_paiementNestedInput
   }
@@ -107803,6 +116317,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -107823,6 +116341,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutOrder_linesInput = {
@@ -107841,6 +116361,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -107854,6 +116378,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutOrder_linesInput = {
@@ -108276,6 +116802,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -108296,6 +116826,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutOrder_linesInput = {
@@ -108314,6 +116846,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -108327,6 +116863,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VatRateUpsertWithoutOrder_linesInput = {
@@ -108764,6 +117302,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customers?: CustomerCreateNestedManyWithoutModalite_paiementInput
+    suppliers?: SupplierCreateNestedManyWithoutModalite_paiementInput
     quotes?: SalesQuoteCreateNestedManyWithoutModalite_paiementInput
     orders?: SalesOrderCreateNestedManyWithoutModalite_paiementInput
   }
@@ -108788,6 +117327,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     customers?: CustomerUncheckedCreateNestedManyWithoutModalite_paiementInput
+    suppliers?: SupplierUncheckedCreateNestedManyWithoutModalite_paiementInput
     quotes?: SalesQuoteUncheckedCreateNestedManyWithoutModalite_paiementInput
     orders?: SalesOrderUncheckedCreateNestedManyWithoutModalite_paiementInput
   }
@@ -109501,6 +118041,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUpdateManyWithoutModalite_paiementNestedInput
+    suppliers?: SupplierUpdateManyWithoutModalite_paiementNestedInput
     quotes?: SalesQuoteUpdateManyWithoutModalite_paiementNestedInput
     orders?: SalesOrderUpdateManyWithoutModalite_paiementNestedInput
   }
@@ -109525,6 +118066,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     customers?: CustomerUncheckedUpdateManyWithoutModalite_paiementNestedInput
+    suppliers?: SupplierUncheckedUpdateManyWithoutModalite_paiementNestedInput
     quotes?: SalesQuoteUncheckedUpdateManyWithoutModalite_paiementNestedInput
     orders?: SalesOrderUncheckedUpdateManyWithoutModalite_paiementNestedInput
   }
@@ -110096,6 +118638,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -110116,6 +118662,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutInvoice_linesInput = {
@@ -110134,6 +118682,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -110147,6 +118699,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutInvoice_linesInput = {
@@ -110675,6 +119229,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -110695,6 +119253,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutInvoice_linesInput = {
@@ -110713,6 +119273,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -110726,6 +119290,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VatRateUpsertWithoutInvoice_linesInput = {
@@ -111831,6 +120397,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -111851,6 +120421,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
     delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutCredit_note_linesInput = {
@@ -111869,6 +120441,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -111882,6 +120458,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
     delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutCredit_note_linesInput = {
@@ -112279,6 +120857,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -112299,6 +120881,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutCredit_note_linesInput = {
@@ -112317,6 +120901,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -112330,6 +120918,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VatRateUpsertWithoutCredit_note_linesInput = {
@@ -113642,6 +122232,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -113662,6 +122256,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceUncheckedCreateWithoutDelivery_note_linesInput = {
@@ -113680,6 +122276,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -113693,6 +122293,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
     invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
     credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
   }
 
   export type ArticleServiceCreateOrConnectWithoutDelivery_note_linesInput = {
@@ -114033,6 +122635,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -114053,6 +122659,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutDelivery_note_linesInput = {
@@ -114071,6 +122679,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -114084,6 +122696,8 @@ export namespace Prisma {
     order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type VatRateUpsertWithoutDelivery_note_linesInput = {
@@ -117760,6 +126374,744 @@ export namespace Prisma {
     regularizations_out?: PaymentRegularizationUncheckedUpdateManyWithoutReglement_regularisationNestedInput
   }
 
+  export type PaymentTermCreateWithoutSuppliersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_reglement: $Enums.PaymentMethod
+    base_calcul_echeance: $Enums.DueDateBase
+    nb_jours: number
+    fin_de_mois?: boolean
+    nb_echeances: number
+    tranches_json: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: Decimal | DecimalJsLike | number | string
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    customers?: CustomerCreateNestedManyWithoutModalite_paiementInput
+    quotes?: SalesQuoteCreateNestedManyWithoutModalite_paiementInput
+    orders?: SalesOrderCreateNestedManyWithoutModalite_paiementInput
+    invoices?: SalesInvoiceCreateNestedManyWithoutModalite_paiementInput
+  }
+
+  export type PaymentTermUncheckedCreateWithoutSuppliersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    mode_reglement: $Enums.PaymentMethod
+    base_calcul_echeance: $Enums.DueDateBase
+    nb_jours: number
+    fin_de_mois?: boolean
+    nb_echeances: number
+    tranches_json: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: Decimal | DecimalJsLike | number | string
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    customers?: CustomerUncheckedCreateNestedManyWithoutModalite_paiementInput
+    quotes?: SalesQuoteUncheckedCreateNestedManyWithoutModalite_paiementInput
+    orders?: SalesOrderUncheckedCreateNestedManyWithoutModalite_paiementInput
+    invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutModalite_paiementInput
+  }
+
+  export type PaymentTermCreateOrConnectWithoutSuppliersInput = {
+    where: PaymentTermWhereUniqueInput
+    create: XOR<PaymentTermCreateWithoutSuppliersInput, PaymentTermUncheckedCreateWithoutSuppliersInput>
+  }
+
+  export type PaymentTermUpsertWithoutSuppliersInput = {
+    update: XOR<PaymentTermUpdateWithoutSuppliersInput, PaymentTermUncheckedUpdateWithoutSuppliersInput>
+    create: XOR<PaymentTermCreateWithoutSuppliersInput, PaymentTermUncheckedCreateWithoutSuppliersInput>
+    where?: PaymentTermWhereInput
+  }
+
+  export type PaymentTermUpdateToOneWithWhereWithoutSuppliersInput = {
+    where?: PaymentTermWhereInput
+    data: XOR<PaymentTermUpdateWithoutSuppliersInput, PaymentTermUncheckedUpdateWithoutSuppliersInput>
+  }
+
+  export type PaymentTermUpdateWithoutSuppliersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFieldUpdateOperationsInput | $Enums.DueDateBase
+    nb_jours?: IntFieldUpdateOperationsInput | number
+    fin_de_mois?: BoolFieldUpdateOperationsInput | boolean
+    nb_echeances?: IntFieldUpdateOperationsInput | number
+    tranches_json?: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    customers?: CustomerUpdateManyWithoutModalite_paiementNestedInput
+    quotes?: SalesQuoteUpdateManyWithoutModalite_paiementNestedInput
+    orders?: SalesOrderUpdateManyWithoutModalite_paiementNestedInput
+    invoices?: SalesInvoiceUpdateManyWithoutModalite_paiementNestedInput
+  }
+
+  export type PaymentTermUncheckedUpdateWithoutSuppliersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    mode_reglement?: EnumPaymentMethodFieldUpdateOperationsInput | $Enums.PaymentMethod
+    base_calcul_echeance?: EnumDueDateBaseFieldUpdateOperationsInput | $Enums.DueDateBase
+    nb_jours?: IntFieldUpdateOperationsInput | number
+    fin_de_mois?: BoolFieldUpdateOperationsInput | boolean
+    nb_echeances?: IntFieldUpdateOperationsInput | number
+    tranches_json?: JsonNullValueInput | InputJsonValue
+    taux_rs_defaut?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    customers?: CustomerUncheckedUpdateManyWithoutModalite_paiementNestedInput
+    quotes?: SalesQuoteUncheckedUpdateManyWithoutModalite_paiementNestedInput
+    orders?: SalesOrderUncheckedUpdateManyWithoutModalite_paiementNestedInput
+    invoices?: SalesInvoiceUncheckedUpdateManyWithoutModalite_paiementNestedInput
+  }
+
+  export type StockLevelCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    qte_physique?: Decimal | DecimalJsLike | number | string
+    qte_reservee?: Decimal | DecimalJsLike | number | string
+    qte_disponible?: Decimal | DecimalJsLike | number | string
+    cump_tnd?: Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: Date | string | null
+    derniere_sortie_at?: Date | string | null
+    updated_at?: Date | string
+    article: ArticleServiceCreateNestedOneWithoutStock_levelsInput
+  }
+
+  export type StockLevelUncheckedCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    qte_physique?: Decimal | DecimalJsLike | number | string
+    qte_reservee?: Decimal | DecimalJsLike | number | string
+    qte_disponible?: Decimal | DecimalJsLike | number | string
+    cump_tnd?: Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: Date | string | null
+    derniere_sortie_at?: Date | string | null
+    updated_at?: Date | string
+  }
+
+  export type StockLevelCreateOrConnectWithoutDepotInput = {
+    where: StockLevelWhereUniqueInput
+    create: XOR<StockLevelCreateWithoutDepotInput, StockLevelUncheckedCreateWithoutDepotInput>
+  }
+
+  export type StockLevelCreateManyDepotInputEnvelope = {
+    data: StockLevelCreateManyDepotInput | StockLevelCreateManyDepotInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StockMovementCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+    article: ArticleServiceCreateNestedOneWithoutStock_movementsInput
+  }
+
+  export type StockMovementUncheckedCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type StockMovementCreateOrConnectWithoutDepotInput = {
+    where: StockMovementWhereUniqueInput
+    create: XOR<StockMovementCreateWithoutDepotInput, StockMovementUncheckedCreateWithoutDepotInput>
+  }
+
+  export type StockMovementCreateManyDepotInputEnvelope = {
+    data: StockMovementCreateManyDepotInput | StockMovementCreateManyDepotInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type StockLevelUpsertWithWhereUniqueWithoutDepotInput = {
+    where: StockLevelWhereUniqueInput
+    update: XOR<StockLevelUpdateWithoutDepotInput, StockLevelUncheckedUpdateWithoutDepotInput>
+    create: XOR<StockLevelCreateWithoutDepotInput, StockLevelUncheckedCreateWithoutDepotInput>
+  }
+
+  export type StockLevelUpdateWithWhereUniqueWithoutDepotInput = {
+    where: StockLevelWhereUniqueInput
+    data: XOR<StockLevelUpdateWithoutDepotInput, StockLevelUncheckedUpdateWithoutDepotInput>
+  }
+
+  export type StockLevelUpdateManyWithWhereWithoutDepotInput = {
+    where: StockLevelScalarWhereInput
+    data: XOR<StockLevelUpdateManyMutationInput, StockLevelUncheckedUpdateManyWithoutDepotInput>
+  }
+
+  export type StockMovementUpsertWithWhereUniqueWithoutDepotInput = {
+    where: StockMovementWhereUniqueInput
+    update: XOR<StockMovementUpdateWithoutDepotInput, StockMovementUncheckedUpdateWithoutDepotInput>
+    create: XOR<StockMovementCreateWithoutDepotInput, StockMovementUncheckedCreateWithoutDepotInput>
+  }
+
+  export type StockMovementUpdateWithWhereUniqueWithoutDepotInput = {
+    where: StockMovementWhereUniqueInput
+    data: XOR<StockMovementUpdateWithoutDepotInput, StockMovementUncheckedUpdateWithoutDepotInput>
+  }
+
+  export type StockMovementUpdateManyWithWhereWithoutDepotInput = {
+    where: StockMovementScalarWhereInput
+    data: XOR<StockMovementUpdateManyMutationInput, StockMovementUncheckedUpdateManyWithoutDepotInput>
+  }
+
+  export type WarehouseCreateWithoutStock_levelsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUncheckedCreateWithoutStock_levelsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseCreateOrConnectWithoutStock_levelsInput = {
+    where: WarehouseWhereUniqueInput
+    create: XOR<WarehouseCreateWithoutStock_levelsInput, WarehouseUncheckedCreateWithoutStock_levelsInput>
+  }
+
+  export type ArticleServiceCreateWithoutStock_levelsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutStock_levelsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutStock_levelsInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutStock_levelsInput, ArticleServiceUncheckedCreateWithoutStock_levelsInput>
+  }
+
+  export type WarehouseUpsertWithoutStock_levelsInput = {
+    update: XOR<WarehouseUpdateWithoutStock_levelsInput, WarehouseUncheckedUpdateWithoutStock_levelsInput>
+    create: XOR<WarehouseCreateWithoutStock_levelsInput, WarehouseUncheckedCreateWithoutStock_levelsInput>
+    where?: WarehouseWhereInput
+  }
+
+  export type WarehouseUpdateToOneWithWhereWithoutStock_levelsInput = {
+    where?: WarehouseWhereInput
+    data: XOR<WarehouseUpdateWithoutStock_levelsInput, WarehouseUncheckedUpdateWithoutStock_levelsInput>
+  }
+
+  export type WarehouseUpdateWithoutStock_levelsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUncheckedUpdateWithoutStock_levelsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+  }
+
+  export type ArticleServiceUpsertWithoutStock_levelsInput = {
+    update: XOR<ArticleServiceUpdateWithoutStock_levelsInput, ArticleServiceUncheckedUpdateWithoutStock_levelsInput>
+    create: XOR<ArticleServiceCreateWithoutStock_levelsInput, ArticleServiceUncheckedCreateWithoutStock_levelsInput>
+    where?: ArticleServiceWhereInput
+  }
+
+  export type ArticleServiceUpdateToOneWithWhereWithoutStock_levelsInput = {
+    where?: ArticleServiceWhereInput
+    data: XOR<ArticleServiceUpdateWithoutStock_levelsInput, ArticleServiceUncheckedUpdateWithoutStock_levelsInput>
+  }
+
+  export type ArticleServiceUpdateWithoutStock_levelsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutStock_levelsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
+  export type WarehouseCreateWithoutStock_movementsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUncheckedCreateWithoutStock_movementsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseCreateOrConnectWithoutStock_movementsInput = {
+    where: WarehouseWhereUniqueInput
+    create: XOR<WarehouseCreateWithoutStock_movementsInput, WarehouseUncheckedCreateWithoutStock_movementsInput>
+  }
+
+  export type ArticleServiceCreateWithoutStock_movementsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    designation_fr: string
+    designation_ar?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    famille: ArticleFamilyCreateNestedOneWithoutArticlesInput
+    sous_famille: ArticleSubFamilyCreateNestedOneWithoutArticlesInput
+    type_article: VocabularyCreateNestedOneWithoutArticle_typesInput
+    marque?: VocabularyCreateNestedOneWithoutArticle_brandsInput
+    modele?: VocabularyCreateNestedOneWithoutArticle_modelsInput
+    unite: VocabularyCreateNestedOneWithoutArticle_unitsInput
+    type_entite_indexation?: VocabularyCreateNestedOneWithoutArticle_index_entitiesInput
+    caracteristiques?: ArticleCharacteristicCreateNestedManyWithoutArticleInput
+    pricings?: PricingCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceUncheckedCreateWithoutStock_movementsInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    type_article_id: string
+    marque_id?: string | null
+    modele_id?: string | null
+    designation_fr: string
+    designation_ar?: string | null
+    famille_id: string
+    sous_famille_id: string
+    unite_id: string
+    type_entite_indexation_id?: string | null
+    soumis_fodec?: boolean
+    prix_verrouille_facture?: boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
+    statut?: $Enums.ArticleStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    caracteristiques?: ArticleCharacteristicUncheckedCreateNestedManyWithoutArticleInput
+    pricings?: PricingUncheckedCreateNestedManyWithoutArticleInput
+    price_list_lines?: PriceListLineUncheckedCreateNestedManyWithoutArticleInput
+    quote_lines?: SalesQuoteLineUncheckedCreateNestedManyWithoutArticleInput
+    order_lines?: SalesOrderLineUncheckedCreateNestedManyWithoutArticleInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    invoice_lines?: SalesInvoiceLineUncheckedCreateNestedManyWithoutArticleInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutArticleInput
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutArticleInput
+  }
+
+  export type ArticleServiceCreateOrConnectWithoutStock_movementsInput = {
+    where: ArticleServiceWhereUniqueInput
+    create: XOR<ArticleServiceCreateWithoutStock_movementsInput, ArticleServiceUncheckedCreateWithoutStock_movementsInput>
+  }
+
+  export type WarehouseUpsertWithoutStock_movementsInput = {
+    update: XOR<WarehouseUpdateWithoutStock_movementsInput, WarehouseUncheckedUpdateWithoutStock_movementsInput>
+    create: XOR<WarehouseCreateWithoutStock_movementsInput, WarehouseUncheckedCreateWithoutStock_movementsInput>
+    where?: WarehouseWhereInput
+  }
+
+  export type WarehouseUpdateToOneWithWhereWithoutStock_movementsInput = {
+    where?: WarehouseWhereInput
+    data: XOR<WarehouseUpdateWithoutStock_movementsInput, WarehouseUncheckedUpdateWithoutStock_movementsInput>
+  }
+
+  export type WarehouseUpdateWithoutStock_movementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUncheckedUpdateWithoutStock_movementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
+  }
+
+  export type ArticleServiceUpsertWithoutStock_movementsInput = {
+    update: XOR<ArticleServiceUpdateWithoutStock_movementsInput, ArticleServiceUncheckedUpdateWithoutStock_movementsInput>
+    create: XOR<ArticleServiceCreateWithoutStock_movementsInput, ArticleServiceUncheckedCreateWithoutStock_movementsInput>
+    where?: ArticleServiceWhereInput
+  }
+
+  export type ArticleServiceUpdateToOneWithWhereWithoutStock_movementsInput = {
+    where?: ArticleServiceWhereInput
+    data: XOR<ArticleServiceUpdateWithoutStock_movementsInput, ArticleServiceUncheckedUpdateWithoutStock_movementsInput>
+  }
+
+  export type ArticleServiceUpdateWithoutStock_movementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    famille?: ArticleFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    sous_famille?: ArticleSubFamilyUpdateOneRequiredWithoutArticlesNestedInput
+    type_article?: VocabularyUpdateOneRequiredWithoutArticle_typesNestedInput
+    marque?: VocabularyUpdateOneWithoutArticle_brandsNestedInput
+    modele?: VocabularyUpdateOneWithoutArticle_modelsNestedInput
+    unite?: VocabularyUpdateOneRequiredWithoutArticle_unitsNestedInput
+    type_entite_indexation?: VocabularyUpdateOneWithoutArticle_index_entitiesNestedInput
+    caracteristiques?: ArticleCharacteristicUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+  }
+
+  export type ArticleServiceUncheckedUpdateWithoutStock_movementsInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    type_article_id?: StringFieldUpdateOperationsInput | string
+    marque_id?: NullableStringFieldUpdateOperationsInput | string | null
+    modele_id?: NullableStringFieldUpdateOperationsInput | string | null
+    designation_fr?: StringFieldUpdateOperationsInput | string
+    designation_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    famille_id?: StringFieldUpdateOperationsInput | string
+    sous_famille_id?: StringFieldUpdateOperationsInput | string
+    unite_id?: StringFieldUpdateOperationsInput | string
+    type_entite_indexation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
+    prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
+    elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    caracteristiques?: ArticleCharacteristicUncheckedUpdateManyWithoutArticleNestedInput
+    pricings?: PricingUncheckedUpdateManyWithoutArticleNestedInput
+    price_list_lines?: PriceListLineUncheckedUpdateManyWithoutArticleNestedInput
+    quote_lines?: SalesQuoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    order_lines?: SalesOrderLineUncheckedUpdateManyWithoutArticleNestedInput
+    delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+  }
+
   export type VocabularyCreateManyVocabulary_typeInput = {
     id?: string
     tenant_id: string
@@ -117964,6 +127316,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -117987,6 +127343,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -118010,6 +127370,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -118033,6 +127397,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -118056,6 +127424,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -118312,6 +127684,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118332,6 +127708,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutType_articleInput = {
@@ -118349,6 +127727,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118363,6 +127745,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutType_articleInput = {
@@ -118380,6 +127764,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118397,6 +127785,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118417,6 +127809,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutMarqueInput = {
@@ -118434,6 +127828,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118448,6 +127846,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutMarqueInput = {
@@ -118465,6 +127865,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118482,6 +127886,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118502,6 +127910,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutModeleInput = {
@@ -118519,6 +127929,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118533,6 +127947,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutModeleInput = {
@@ -118550,6 +127966,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118567,6 +127987,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118587,6 +128011,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutUniteInput = {
@@ -118604,6 +128030,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118618,6 +128048,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutUniteInput = {
@@ -118635,6 +128067,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118652,6 +128088,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118672,6 +128112,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutType_entite_indexationInput = {
@@ -118689,6 +128131,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -118703,6 +128149,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutType_entite_indexationInput = {
@@ -118720,6 +128168,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -120647,6 +130099,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -120722,6 +130178,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -120742,6 +130202,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutFamilleInput = {
@@ -120759,6 +130221,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -120773,6 +130239,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutFamilleInput = {
@@ -120790,6 +130258,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -120831,6 +130303,10 @@ export namespace Prisma {
     soumis_fodec?: boolean
     prix_verrouille_facture?: boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: $Enums.StockManagementMode
+    politique_stock_negatif?: $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: Decimal | DecimalJsLike | number | string | null
+    stock_securite?: Decimal | DecimalJsLike | number | string | null
     statut?: $Enums.ArticleStatus
     created_at?: Date | string
     created_by: string
@@ -120906,6 +130382,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -120926,6 +130406,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateWithoutSous_familleInput = {
@@ -120943,6 +130425,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -120957,6 +130443,8 @@ export namespace Prisma {
     delivery_note_lines?: DeliveryNoteLineUncheckedUpdateManyWithoutArticleNestedInput
     invoice_lines?: SalesInvoiceLineUncheckedUpdateManyWithoutArticleNestedInput
     credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutArticleNestedInput
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutArticleNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutArticleNestedInput
   }
 
   export type ArticleServiceUncheckedUpdateManyWithoutSous_familleInput = {
@@ -120974,6 +130462,10 @@ export namespace Prisma {
     soumis_fodec?: BoolFieldUpdateOperationsInput | boolean
     prix_verrouille_facture?: BoolFieldUpdateOperationsInput | boolean
     elements_lies_ids?: JsonNullValueInput | InputJsonValue
+    mode_gestion_stock?: EnumStockManagementModeFieldUpdateOperationsInput | $Enums.StockManagementMode
+    politique_stock_negatif?: EnumNegativeStockPolicyFieldUpdateOperationsInput | $Enums.NegativeStockPolicy
+    seuil_alerte_stock?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    stock_securite?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
     statut?: EnumArticleStatusFieldUpdateOperationsInput | $Enums.ArticleStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
@@ -121182,6 +130674,39 @@ export namespace Prisma {
     base_tva: Decimal | DecimalJsLike | number | string
     montant_tva: Decimal | DecimalJsLike | number | string
     montant_ttc: Decimal | DecimalJsLike | number | string
+  }
+
+  export type StockLevelCreateManyArticleInput = {
+    id?: string
+    tenant_id: string
+    depot_id: string
+    qte_physique?: Decimal | DecimalJsLike | number | string
+    qte_reservee?: Decimal | DecimalJsLike | number | string
+    qte_disponible?: Decimal | DecimalJsLike | number | string
+    cump_tnd?: Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: Date | string | null
+    derniere_sortie_at?: Date | string | null
+    updated_at?: Date | string
+  }
+
+  export type StockMovementCreateManyArticleInput = {
+    id?: string
+    tenant_id: string
+    depot_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
   }
 
   export type ArticleCharacteristicUpdateWithoutArticleInput = {
@@ -121804,6 +131329,105 @@ export namespace Prisma {
     montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
   }
 
+  export type StockLevelUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    qte_physique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    derniere_sortie_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    depot?: WarehouseUpdateOneRequiredWithoutStock_levelsNestedInput
+  }
+
+  export type StockLevelUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    qte_physique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    derniere_sortie_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StockLevelUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    qte_physique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    derniere_sortie_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StockMovementUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    depot?: WarehouseUpdateOneRequiredWithoutStock_movementsNestedInput
+  }
+
+  export type StockMovementUncheckedUpdateWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockMovementUncheckedUpdateManyWithoutArticleInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
   export type CharacteristicProfileLineCreateManyProfilInput = {
     id?: string
     tenant_id: string
@@ -121933,6 +131557,33 @@ export namespace Prisma {
     vat_suspension_valid_from?: Date | string | null
     vat_suspension_valid_until?: Date | string | null
     statut?: $Enums.CustomerStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SupplierCreateManyModalite_paiementInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    raison_sociale: string
+    matricule_fiscal?: string | null
+    registre_rne?: string | null
+    categorie_fournisseur?: $Enums.SupplierCategory
+    regime_tva?: $Enums.SupplierVatRegime
+    delai_paiement_jours?: number
+    devise_defaut?: string
+    email?: string | null
+    telephone?: string | null
+    adresse?: string | null
+    ville?: string | null
+    code_postal?: string | null
+    pays?: string | null
+    notes?: string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: $Enums.ActiveStatus
     created_at?: Date | string
     created_by: string
     updated_at?: Date | string
@@ -122182,6 +131833,87 @@ export namespace Prisma {
     vat_suspension_valid_from?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     vat_suspension_valid_until?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     statut?: EnumCustomerStatusFieldUpdateOperationsInput | $Enums.CustomerStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SupplierUpdateWithoutModalite_paiementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    matricule_fiscal?: NullableStringFieldUpdateOperationsInput | string | null
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_fournisseur?: EnumSupplierCategoryFieldUpdateOperationsInput | $Enums.SupplierCategory
+    regime_tva?: EnumSupplierVatRegimeFieldUpdateOperationsInput | $Enums.SupplierVatRegime
+    delai_paiement_jours?: IntFieldUpdateOperationsInput | number
+    devise_defaut?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telephone?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    ville?: NullableStringFieldUpdateOperationsInput | string | null
+    code_postal?: NullableStringFieldUpdateOperationsInput | string | null
+    pays?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SupplierUncheckedUpdateWithoutModalite_paiementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    matricule_fiscal?: NullableStringFieldUpdateOperationsInput | string | null
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_fournisseur?: EnumSupplierCategoryFieldUpdateOperationsInput | $Enums.SupplierCategory
+    regime_tva?: EnumSupplierVatRegimeFieldUpdateOperationsInput | $Enums.SupplierVatRegime
+    delai_paiement_jours?: IntFieldUpdateOperationsInput | number
+    devise_defaut?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telephone?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    ville?: NullableStringFieldUpdateOperationsInput | string | null
+    code_postal?: NullableStringFieldUpdateOperationsInput | string | null
+    pays?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SupplierUncheckedUpdateManyWithoutModalite_paiementInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    raison_sociale?: StringFieldUpdateOperationsInput | string
+    matricule_fiscal?: NullableStringFieldUpdateOperationsInput | string | null
+    registre_rne?: NullableStringFieldUpdateOperationsInput | string | null
+    categorie_fournisseur?: EnumSupplierCategoryFieldUpdateOperationsInput | $Enums.SupplierCategory
+    regime_tva?: EnumSupplierVatRegimeFieldUpdateOperationsInput | $Enums.SupplierVatRegime
+    delai_paiement_jours?: IntFieldUpdateOperationsInput | number
+    devise_defaut?: StringFieldUpdateOperationsInput | string
+    email?: NullableStringFieldUpdateOperationsInput | string | null
+    telephone?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    ville?: NullableStringFieldUpdateOperationsInput | string | null
+    code_postal?: NullableStringFieldUpdateOperationsInput | string | null
+    pays?: NullableStringFieldUpdateOperationsInput | string | null
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    contacts_json?: JsonNullValueInput | InputJsonValue
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -129160,6 +138892,138 @@ export namespace Prisma {
     date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     reference_externe?: NullableStringFieldUpdateOperationsInput | string | null
     motif?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockLevelCreateManyDepotInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    qte_physique?: Decimal | DecimalJsLike | number | string
+    qte_reservee?: Decimal | DecimalJsLike | number | string
+    qte_disponible?: Decimal | DecimalJsLike | number | string
+    cump_tnd?: Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: Date | string | null
+    derniere_sortie_at?: Date | string | null
+    updated_at?: Date | string
+  }
+
+  export type StockMovementCreateManyDepotInput = {
+    id?: string
+    tenant_id: string
+    article_id: string
+    type_mouvement: $Enums.StockMovementType
+    sens: $Enums.StockMovementDirection
+    quantite: Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd: Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd: Decimal | DecimalJsLike | number | string
+    cump_apres_tnd: Decimal | DecimalJsLike | number | string
+    stock_apres: Decimal | DecimalJsLike | number | string
+    source_doc_type: $Enums.StockSourceDocType
+    source_doc_id?: string | null
+    source_doc_numero?: string | null
+    motif?: string | null
+    date_mouvement?: Date | string
+    created_at?: Date | string
+    created_by: string
+  }
+
+  export type StockLevelUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    qte_physique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    derniere_sortie_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_levelsNestedInput
+  }
+
+  export type StockLevelUncheckedUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_physique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    derniere_sortie_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StockLevelUncheckedUpdateManyWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    qte_physique?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_reservee?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    qte_disponible?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    derniere_entree_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    derniere_sortie_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+  }
+
+  export type StockMovementUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    article?: ArticleServiceUpdateOneRequiredWithoutStock_movementsNestedInput
+  }
+
+  export type StockMovementUncheckedUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+  }
+
+  export type StockMovementUncheckedUpdateManyWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    article_id?: StringFieldUpdateOperationsInput | string
+    type_mouvement?: EnumStockMovementTypeFieldUpdateOperationsInput | $Enums.StockMovementType
+    sens?: EnumStockMovementDirectionFieldUpdateOperationsInput | $Enums.StockMovementDirection
+    quantite?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cout_unitaire_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    valeur_totale_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    cump_apres_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    stock_apres?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    source_doc_type?: EnumStockSourceDocTypeFieldUpdateOperationsInput | $Enums.StockSourceDocType
+    source_doc_id?: NullableStringFieldUpdateOperationsInput | string | null
+    source_doc_numero?: NullableStringFieldUpdateOperationsInput | string | null
+    motif?: NullableStringFieldUpdateOperationsInput | string | null
+    date_mouvement?: DateTimeFieldUpdateOperationsInput | Date | string
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     created_by?: StringFieldUpdateOperationsInput | string
   }

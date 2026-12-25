@@ -1,0 +1,254 @@
+{
+  "suppliers": {
+    "title": "Fournisseurs",
+    "subtitle": "Référentiel des fournisseurs locaux, étrangers et administrations.",
+    "newSupplier": "Nouveau fournisseur",
+    "createTitle": "Nouveau fournisseur",
+    "createSubtitle": "Créez une fiche fournisseur dans le référentiel société.",
+    "editTitle": "Modifier le fournisseur",
+    "editSubtitle": "Mettez à jour les coordonnées, le régime TVA et les conditions de paiement.",
+    "searchPlaceholder": "Rechercher par code, raison sociale ou matricule fiscal...",
+    "emptyTitle": "Aucun fournisseur trouvé",
+    "emptyDescription": "Aucun fournisseur ne correspond aux critères sélectionnés.",
+    "filters": {
+      "allCategories": "Toutes les catégories",
+      "allStatuses": "Tous les statuts"
+    },
+    "categories": {
+      "LOCAL": "Local",
+      "ETRANGER": "Étranger",
+      "ETAT": "État / Administration",
+      "AUTRE": "Autre"
+    },
+    "vatRegimes": {
+      "ASSUJETTI": "Assujetti TVA",
+      "NON_ASSUJETTI": "Non assujetti",
+      "SUSPENSION": "Suspension TVA"
+    },
+    "statuses": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif"
+    },
+    "sections": {
+      "identity": "Identité & Fiscalité",
+      "payment": "Conditions de paiement",
+      "contact": "Coordonnées & Adresse",
+      "notes": "Notes internes"
+    },
+    "columns": {
+      "code": "Code",
+      "name": "Raison sociale",
+      "taxId": "Matricule fiscal",
+      "category": "Catégorie",
+      "vatRegime": "Régime TVA",
+      "paymentDelay": "Délai",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "fields": {
+      "code": "Code fournisseur",
+      "codePlaceholder": "FRN-001",
+      "raisonSociale": "Raison sociale",
+      "raisonSocialePlaceholder": "Ex. Maghreb Distribution SARL",
+      "categorie": "Catégorie fournisseur",
+      "matriculeFiscal": "Matricule fiscal",
+      "matriculeFiscalPlaceholder": "1234567/A/M/000",
+      "registreRne": "Registre RNE",
+      "regimeTva": "Régime TVA",
+      "delaiPaiementJours": "Délai de paiement (jours)",
+      "deviseDefaut": "Devise par défaut",
+      "modalitePaiement": "Modalité de paiement",
+      "noPaymentTerm": "Aucune modalité par défaut",
+      "email": "Adresse e-mail",
+      "telephone": "Téléphone",
+      "adresse": "Adresse",
+      "ville": "Ville",
+      "codePostal": "Code postal",
+      "pays": "Pays",
+      "notes": "Notes"
+    },
+    "daysSuffix": "{{count}} j",
+    "actions": {
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "statusDialog": {
+      "activateTitle": "Activer le fournisseur ?",
+      "deactivateTitle": "Désactiver le fournisseur ?",
+      "activateDescription": "Le fournisseur {{code}} sera de nouveau sélectionnable dans les documents achats.",
+      "deactivateDescription": "Le fournisseur {{code}} ne pourra plus être sélectionné sur de nouveaux documents.",
+      "confirm": "Confirmer"
+    },
+    "toasts": {
+      "created": "Fournisseur créé avec succès.",
+      "updated": "Fournisseur mis à jour avec succès.",
+      "activated": "Fournisseur activé.",
+      "deactivated": "Fournisseur désactivé."
+    }
+  },
+  "warehouses": {
+    "title": "Dépôts de stock",
+    "subtitle": "Gérez les dépôts de votre société et désignez le dépôt principal par défaut.",
+    "newWarehouse": "Nouveau dépôt",
+    "createTitle": "Nouveau dépôt",
+    "editTitle": "Modifier le dépôt",
+    "dialogDescription": "Configurez les informations du dépôt de stockage.",
+    "searchPlaceholder": "Rechercher par code ou libellé...",
+    "emptyTitle": "Aucun dépôt configuré",
+    "emptyDescription": "Créez votre premier dépôt pour suivre les mouvements de stock.",
+    "defaultBadge": "Dépôt par défaut",
+    "types": {
+      "PRINCIPAL": "Principal",
+      "SAV": "SAV",
+      "DEMO": "Démo / Showroom",
+      "TRANSIT": "Transit",
+      "AUTRE": "Autre"
+    },
+    "statuses": {
+      "ACTIF": "Actif",
+      "INACTIF": "Inactif"
+    },
+    "columns": {
+      "code": "Code",
+      "label": "Libellé",
+      "type": "Type",
+      "address": "Adresse",
+      "status": "Statut",
+      "actions": "Actions"
+    },
+    "fields": {
+      "code": "Code dépôt",
+      "codePlaceholder": "DEP-SFAX",
+      "libelleFr": "Libellé (FR)",
+      "libelleAr": "Libellé (AR)",
+      "typeDepot": "Type de dépôt",
+      "adresse": "Adresse",
+      "estDefaut": "Définir comme dépôt par défaut"
+    },
+    "actions": {
+      "setDefault": "Définir par défaut",
+      "activate": "Activer",
+      "deactivate": "Désactiver"
+    },
+    "toasts": {
+      "created": "Dépôt créé avec succès.",
+      "updated": "Dépôt mis à jour avec succès.",
+      "setDefault": "Dépôt par défaut mis à jour.",
+      "activated": "Dépôt activé.",
+      "deactivated": "Dépôt désactivé."
+    }
+  },
+  "stock": {
+    "levels": {
+      "title": "État de stock",
+      "subtitle": "Soldes matérialisés par dépôt, quantités disponibles, alertes et valorisation au CUMP.",
+      "searchPlaceholder": "Rechercher un article par code ou désignation...",
+      "allWarehouses": "Tous les dépôts",
+      "alertOnly": "Sous seuil d'alerte uniquement",
+      "nonZeroOnly": "Stock non nul uniquement",
+      "manualAdjustment": "Ajustement manuel",
+      "emptyTitle": "Aucun stock enregistré",
+      "emptyDescription": "Enregistrez une entrée ou un ajustement manuel pour initialiser vos soldes de stock.",
+      "kpis": {
+        "stockedLines": "Lignes suivies en stock",
+        "alertLines": "En alerte ou rupture",
+        "totalValuation": "Valorisation totale (CUMP)"
+      },
+      "columns": {
+        "article": "Article",
+        "warehouse": "Dépôt",
+        "physical": "Physique",
+        "reserved": "Réservé",
+        "available": "Disponible",
+        "alertThreshold": "Seuil alerte",
+        "cump": "CUMP (TND)",
+        "valuation": "Valeur stock (TND)",
+        "status": "Statut"
+      },
+      "statuses": {
+        "OK": "OK",
+        "SOUS_SEUIL": "Sous seuil",
+        "RUPTURE": "Rupture",
+        "NEGATIF": "Négatif"
+      }
+    },
+    "movements": {
+      "title": "Grand Livre de stock",
+      "subtitle": "Journal chronologique et immuable de tous les mouvements d'entrée et de sortie.",
+      "allWarehouses": "Tous les dépôts",
+      "allArticles": "Tous les articles",
+      "allTypes": "Tous les types",
+      "allDirections": "Tous les sens",
+      "dateFrom": "Du",
+      "dateTo": "Au",
+      "emptyTitle": "Aucun mouvement de stock",
+      "emptyDescription": "Aucun mouvement ne correspond aux filtres sélectionnés.",
+      "directions": {
+        "ENTREE": "Entrée",
+        "SORTIE": "Sortie"
+      },
+      "types": {
+        "ENTREE_ACHAT": "Entrée achat",
+        "SORTIE_VENTE": "Sortie vente",
+        "RETOUR_CLIENT": "Retour client",
+        "RETOUR_FOURNISSEUR": "Retour fournisseur",
+        "TRANSFERT_SORTIE": "Transfert sortie",
+        "TRANSFERT_ENTREE": "Transfert entrée",
+        "INVENTAIRE_PLUS": "Inventaire (+)",
+        "INVENTAIRE_MOINS": "Inventaire (-)",
+        "AJUSTEMENT_MANUEL": "Ajustement manuel"
+      },
+      "columns": {
+        "date": "Date",
+        "type": "Type",
+        "warehouse": "Dépôt",
+        "article": "Article",
+        "directionQty": "Sens & Qté",
+        "unitCost": "Coût unitaire",
+        "totalValue": "Valeur totale",
+        "cumpAfter": "CUMP après",
+        "stockAfter": "Stock après",
+        "sourceDoc": "Document source",
+        "motif": "Motif"
+      }
+    },
+    "adjustment": {
+      "title": "Ajustement manuel de stock",
+      "description": "Enregistrez une entrée ou une sortie exceptionnelle dans le Grand Livre immuable.",
+      "warehouse": "Dépôt",
+      "selectWarehouse": "Sélectionner un dépôt",
+      "article": "Article géré en stock",
+      "selectArticle": "Sélectionner un article stocké",
+      "noStockedArticles": "Aucun article actif géré en stock. Activez la gestion de stock sur une fiche article dans le catalogue.",
+      "direction": "Sens du mouvement",
+      "quantity": "Quantité",
+      "unitCost": "Coût unitaire HT (TND)",
+      "unitCostHint": "Requis en entrée lorsque le CUMP courant est à 0,000 TND.",
+      "motif": "Motif de l'ajustement",
+      "motifPlaceholder": "Ex. Stock initial d'ouverture ou casse constatée en entrepôt",
+      "submit": "Valider l'ajustement",
+      "createdToast": "Ajustement de stock enregistré dans le Grand Livre.",
+      "negativeWarningTitle": "Avertissement stock négatif",
+      "negativeWarningDescription": "Le mouvement a été autorisé (politique ALERTE) avec un stock résultant négatif de {{stock}}."
+    },
+    "articleSection": {
+      "title": "Gestion de stock",
+      "subtitle": "Configurez le suivi quantitatif, les seuils d'alerte et la politique de stock négatif de cet article.",
+      "managementMode": "Mode de gestion",
+      "modes": {
+        "NON_STOCKE": "Non stocké (service / frais)",
+        "QUANTITE": "Suivi par quantité (CUMP)",
+        "SERIE": "Numéro de série (Lot 2)"
+      },
+      "negativePolicy": "Politique stock négatif",
+      "policies": {
+        "HERITE_TENANT": "Hériter du paramètre société",
+        "BLOQUE": "Bloquer la sortie",
+        "ALERTE": "Autoriser avec alerte",
+        "AUTORISE": "Autoriser sans blocage"
+      },
+      "alertThreshold": "Seuil d'alerte stock",
+      "safetyStock": "Stock de sécurité"
+    }
+  }
+}

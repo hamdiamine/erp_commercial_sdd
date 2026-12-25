@@ -807,6 +807,7 @@ export async function seedTenantReferentials(
   demoPriceListsCount: number;
   penaltyFormulasCount: number;
   treasuryAccountsCount: number;
+  warehousesCount: number;
 }> {
   const vocabularyTypes = loadVocabularyTypeReferenceData();
   const generalParameters = loadGeneralParameterReferenceData();
@@ -1515,6 +1516,37 @@ export async function seedTenantReferentials(
         }
       });
     }
+
+    // Seed default warehouse (DEP-PRINCIPAL) if tenant has no default warehouse yet
+    const existingDefaultWarehouse = await tx.warehouse.findFirst({
+      where: {
+        tenant_id: tenantId,
+        est_defaut: true
+      },
+      select: { id: true }
+    });
+
+    await tx.warehouse.upsert({
+      where: {
+        tenant_id_code: {
+          tenant_id: tenantId,
+          code: "DEP-PRINCIPAL"
+        }
+      },
+      update: {},
+      create: {
+        tenant_id: tenantId,
+        code: "DEP-PRINCIPAL",
+        libelle_fr: "Dépôt Principal",
+        libelle_ar: "المستودع الرئيسي",
+        adresse: null,
+        type_depot: "PRINCIPAL",
+        est_defaut: existingDefaultWarehouse === null,
+        statut: "ACTIF",
+        created_by: actorUserId,
+        updated_by: actorUserId
+      }
+    });
   });
 
   return {
@@ -1532,7 +1564,8 @@ export async function seedTenantReferentials(
     demoCustomersCount: DEMO_CUSTOMERS.length,
     demoPriceListsCount: DEMO_PRICE_LISTS.length,
     penaltyFormulasCount: DEFAULT_PENALTY_FORMULAS.length,
-    treasuryAccountsCount: DEFAULT_TREASURY_ACCOUNTS.length
+    treasuryAccountsCount: DEFAULT_TREASURY_ACCOUNTS.length,
+    warehousesCount: 1
   };
 }
 

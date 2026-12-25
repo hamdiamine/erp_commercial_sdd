@@ -1,8 +1,11 @@
 import type * as React from "react";
 import {
+  ArrowLeftRight,
   Building2,
+  ClipboardCheck,
   ClipboardList,
   CreditCard,
+  Factory,
   FileMinus2,
   FileSpreadsheet,
   FileText,
@@ -20,6 +23,9 @@ export type DocumentLinkType =
   | "PAYMENT"
   | "REMITTANCE"
   | "CLIENT"
+  | "SUPPLIER"
+  | "STOCK_TRANSFER"
+  | "STOCK_INVENTORY"
   | "BANK_ACCOUNT";
 
 export interface DocumentLinkExtra {
@@ -167,6 +173,27 @@ export const DOCUMENT_LINK_REGISTRY: Record<DocumentLinkType, DocumentLinkConfig
     icon: Users,
     readPermissionsAnyOf: ["referentials:read", "customers:manage"],
     buildUrl: (id) => `/clients/${encodeURIComponent(id)}`
+  },
+  SUPPLIER: {
+    docType: "SUPPLIER",
+    labelKey: "common:linkedDocuments.types.SUPPLIER",
+    icon: Factory,
+    readPermissionsAnyOf: ["referentials:read", "suppliers:manage", "purchasing:read"],
+    buildUrl: (id) => `/referentials/suppliers/${encodeURIComponent(id)}/edit`
+  },
+  STOCK_TRANSFER: {
+    docType: "STOCK_TRANSFER",
+    labelKey: "common:linkedDocuments.types.STOCK_TRANSFER",
+    icon: ArrowLeftRight,
+    readPermissionsAnyOf: ["inventory:read", "stock_transfer:create", "stock_transfer:validate"],
+    buildUrl: (id) => `/inventory/transfers/${encodeURIComponent(id)}`
+  },
+  STOCK_INVENTORY: {
+    docType: "STOCK_INVENTORY",
+    labelKey: "common:linkedDocuments.types.STOCK_INVENTORY",
+    icon: ClipboardCheck,
+    readPermissionsAnyOf: ["inventory:read", "stock_inventory:create", "stock_inventory:validate"],
+    buildUrl: (id) => `/inventory/inventories/${encodeURIComponent(id)}`
   },
   BANK_ACCOUNT: {
     docType: "BANK_ACCOUNT",

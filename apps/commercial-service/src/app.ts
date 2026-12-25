@@ -166,6 +166,27 @@ import {
 } from "./modules/client-360/client-360.repository.js";
 import { registerClient360Routes } from "./modules/client-360/client-360.route.js";
 import { Client360Service } from "./modules/client-360/client-360.service.js";
+import { SuppliersController } from "./modules/suppliers/suppliers.controller.js";
+import {
+  PrismaSuppliersRepository,
+  type SuppliersRepository
+} from "./modules/suppliers/suppliers.repository.js";
+import { registerSuppliersRoutes } from "./modules/suppliers/suppliers.route.js";
+import { SuppliersService } from "./modules/suppliers/suppliers.service.js";
+import { WarehousesController } from "./modules/warehouses/warehouses.controller.js";
+import {
+  PrismaWarehousesRepository,
+  type WarehousesRepository
+} from "./modules/warehouses/warehouses.repository.js";
+import { registerWarehousesRoutes } from "./modules/warehouses/warehouses.route.js";
+import { WarehousesService } from "./modules/warehouses/warehouses.service.js";
+import { InventoryController } from "./modules/inventory/inventory.controller.js";
+import {
+  PrismaInventoryRepository,
+  type InventoryRepository
+} from "./modules/inventory/inventory.repository.js";
+import { registerInventoryRoutes } from "./modules/inventory/inventory.route.js";
+import { InventoryService } from "./modules/inventory/inventory.service.js";
 
 export const SERVICE_NAME = "commercial-service" as const;
 
@@ -195,6 +216,9 @@ export interface CommercialAppDeps {
   paymentsRepository?: PaymentsRepository;
   treasuryRemittancesRepository?: TreasuryRemittancesRepository;
   client360Repository?: Client360Repository;
+  suppliersRepository?: SuppliersRepository;
+  warehousesRepository?: WarehousesRepository;
+  inventoryRepository?: InventoryRepository;
 }
 
 export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
@@ -251,6 +275,12 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deps.treasuryRemittancesRepository ?? new PrismaTreasuryRemittancesRepository(prisma);
   const client360Repository =
     deps.client360Repository ?? new PrismaClient360Repository(prisma);
+  const suppliersRepository =
+    deps.suppliersRepository ?? new PrismaSuppliersRepository(prisma);
+  const warehousesRepository =
+    deps.warehousesRepository ?? new PrismaWarehousesRepository(prisma);
+  const inventoryRepository =
+    deps.inventoryRepository ?? new PrismaInventoryRepository(prisma);
 
   const systemParametersService = new SystemParametersService(
     systemParametersRepository,
@@ -372,6 +402,15 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   const client360Service = new Client360Service(client360Repository);
   const client360Controller = new Client360Controller(client360Service);
 
+  const suppliersService = new SuppliersService(suppliersRepository, eventPublisher);
+  const suppliersController = new SuppliersController(suppliersService);
+
+  const warehousesService = new WarehousesService(warehousesRepository, eventPublisher);
+  const warehousesController = new WarehousesController(warehousesService);
+
+  const inventoryService = new InventoryService(inventoryRepository, eventPublisher);
+  const inventoryController = new InventoryController(inventoryService);
+
   const app = Fastify({
     logger: false
   });
@@ -409,6 +448,9 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   registerPaymentsRoutes(app, paymentsController);
   registerTreasuryRemittancesRoutes(app, treasuryRemittancesController);
   registerClient360Routes(app, client360Controller);
+  registerSuppliersRoutes(app, suppliersController);
+  registerWarehousesRoutes(app, warehousesController);
+  registerInventoryRoutes(app, inventoryController);
 
   app.addHook("onClose", async () => {
     await eventPublisher.disconnect();
