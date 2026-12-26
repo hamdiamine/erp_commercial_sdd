@@ -882,5 +882,20 @@
       "empty": "لا توجد وصولات تسليم مصادق عليها في انتظار الفوترة.",
       "confirm": "فوترة الوصولات المحددة"
     }
+  },
+  "stock": {
+    "warehouseLabel": "المستودع",
+    "warehouseDefaultHint": "مملوء تلقائياً بالمستودع الافتراضي",
+    "warehouseFromBlInfo": "تم إخراج المخزون مسبقاً عبر وصل (وصولات) التسليم المرتبطة",
+    "availableShort": "المتاح: {{qty}}",
+    "insufficientBadge": "مخزون غير كافٍ ({{qty}} متاح)",
+    "creditNoteReintegrateLabel": "إرجاع المواد إلى المخزون",
+    "creditNoteReintegrateHelp": "فعّل هذا الخيار فقط عند الإرجاع المادي للسلع. اتركه غير مفعّل للإشعار الدائن المالي أو التخفيض التجاري.",
+    "creditNoteWarehouseLabel": "مستودع الإرجاع",
+    "creditNoteReturnedBadge": "تم الإرجاع إلى المخزون",
+    "creditNoteNoReturnBadge": "إشعار مالي (دون حركة مخزون)",
+    "negativeWarningTitle": "تمت المصادقة مع انتقال المخزون إلى السالب",
+    "negativeWarningDescription": "انتقلت {{count}} مادة (مواد) إلى مخزون سالب (مثال الرصيد بعد الحركة: {{stock}}).",
+    "insufficientStockDetail": "المخزون غير كافٍ: المتاح {{disponible}}، المطلوب {{demande}} (النقص {{manquant}})."
   }
 }

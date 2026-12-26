@@ -337,6 +337,33 @@ export interface InventoryRepository {
     userId: string,
     tx: StockTx
   ): Promise<void>;
+  findDefaultActiveWarehouseId?(tenantId: string, tx?: StockTx): Promise<string | null>;
+  isOrderReservationEnabled?(tenantId: string, tx?: StockTx): Promise<boolean>;
+  findStockedArticleIds?(
+    tenantId: string,
+    articleIds: readonly string[],
+    tx?: StockTx
+  ): Promise<Set<string>>;
+  findSourceExitMovements?(
+    tenantId: string,
+    sourceDocType: "DELIVERY_NOTE" | "INVOICE",
+    sourceDocId: string,
+    tx?: StockTx
+  ): Promise<
+    Array<{
+      id: string;
+      article_id: string;
+      depot_id: string;
+      quantite: string;
+      cout_unitaire_tnd: string;
+    }>
+  >;
+  findArticleCurrentCump?(
+    tenantId: string,
+    depotId: string,
+    articleId: string,
+    tx?: StockTx
+  ): Promise<string>;
 }
 
 function computeAlertStatus(
@@ -1394,5 +1421,111 @@ export class PrismaInventoryRepository implements InventoryRepository {
         updated_by: userId
       }
     });
+  }
+
+  async findDefaultActiveWarehouseId(tenantId: string, tx?: StockTx): Promise<string | null> {
+    const db = tx ?? this.prisma;
+    const def = await db.warehouse.findFirst({
+      where: { tenant_id: tenantId, est_defaut: true, statut: "ACTIF" },
+      select: { id: true }
+    });
+    if (def) return def.id;
+    const anyActive = await db.warehouse.findFirst({
+      where: { tenant_id: tenantId, statut: "ACTIF" },
+      orderBy: { created_at: "asc" },
+      select: { id: true }
+    });
+    return anyActive?.id ?? null;
+  }
+
+  async isOrderReservationEnabled(tenantId: string, tx?: StockTx): Promise<boolean> {
+    const db = tx ?? this.prisma;
+    const param = await db.generalParameter.findFirst({
+      where: { tenant_id: tenantId, code: "STOCK_RESERVATION_SUR_COMMANDE" },
+      select: { valeur_string: true, valeur_numerique: true }
+    });
+    if (!param) return true;
+    const raw = param.valeur_string?.trim().toLowerCase();
+    if (raw === "false" || raw === "0") return false;
+    if (param.valeur_numerique !== null && Number(param.valeur_numerique) === 0) return false;
+    return true;
+  }
+
+  async findStockedArticleIds(
+    tenantId: string,
+    articleIds: readonly string[],
+    tx?: StockTx
+  ): Promise<Set<string>> {
+    const uniqueIds = Array.from(new Set(articleIds));
+    if (uniqueIds.length === 0) return new Set();
+    const db = tx ?? this.prisma;
+    const rows = await db.articleService.findMany({
+      where: {
+        tenant_id: tenantId,
+        id: { in: uniqueIds },
+        mode_gestion_stock: { not: "NON_STOCKE" }
+      },
+      select: { id: true }
+    });
+    return new Set(rows.map((r) => r.id));
+  }
+
+  async findSourceExitMovements(
+    tenantId: string,
+    sourceDocType: "DELIVERY_NOTE" | "INVOICE",
+    sourceDocId: string,
+    tx?: StockTx
+  ): Promise<
+    Array<{
+      id: string;
+      article_id: string;
+      depot_id: string;
+      quantite: string;
+      cout_unitaire_tnd: string;
+    }>
+  > {
+    const db = tx ?? this.prisma;
+    const rows = await db.stockMovement.findMany({
+      where: {
+        tenant_id: tenantId,
+        source_doc_type: sourceDocType,
+        source_doc_id: sourceDocId,
+        type_mouvement: "LIVRAISON",
+        sens: "SORTIE"
+      },
+      select: {
+        id: true,
+        article_id: true,
+        depot_id: true,
+        quantite: true,
+        cout_unitaire_tnd: true
+      },
+      orderBy: { created_at: "asc" }
+    });
+    return rows.map((r) => ({
+      id: r.id,
+      article_id: r.article_id,
+      depot_id: r.depot_id,
+      quantite: toFixed3(r.quantite),
+      cout_unitaire_tnd: toFixed3(r.cout_unitaire_tnd)
+    }));
+  }
+
+  async findArticleCurrentCump(
+    tenantId: string,
+    depotId: string,
+    articleId: string,
+    tx?: StockTx
+  ): Promise<string> {
+    const db = tx ?? this.prisma;
+    const row = await db.stockLevel.findFirst({
+      where: {
+        tenant_id: tenantId,
+        depot_id: depotId,
+        article_id: articleId
+      },
+      select: { cump_tnd: true }
+    });
+    return row ? toFixed3(row.cump_tnd) : "0.000";
   }
 }

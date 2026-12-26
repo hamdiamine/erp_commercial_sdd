@@ -70,6 +70,8 @@ export const invoiceLineInputSchema = quoteLineInputSchema.extend({
 export const createInvoiceBodySchema = z
   .object({
     client_id: z.string().uuid(),
+    depot_id: z.string().uuid().nullable().optional(),
+    depotId: z.string().uuid().nullable().optional(),
     date_facture: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD"),
     modalite_paiement_id: z.string().uuid(),
     formule_penalite_id: z.string().uuid().nullable().optional(),
@@ -100,6 +102,8 @@ export const invoiceFromOrderModeEnumSchema = z.enum(["DELIVERED_ONLY", "ORDER_R
 export const createInvoiceFromOrderBodySchema = z
   .object({
     mode: invoiceFromOrderModeEnumSchema.optional(),
+    depot_id: z.string().uuid().nullable().optional(),
+    depotId: z.string().uuid().nullable().optional(),
     date_facture: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD").optional(),
     modalite_paiement_id: z.string().uuid().optional(),
     formule_penalite_id: z.string().uuid().nullable().optional(),
@@ -134,6 +138,8 @@ export const invoiceFromQuoteLineSelectionSchema = z
 
 export const createInvoiceFromQuoteBodySchema = z
   .object({
+    depot_id: z.string().uuid().nullable().optional(),
+    depotId: z.string().uuid().nullable().optional(),
     date_facture: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD").optional(),
     dateFacture: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD").optional(),
     modalite_paiement_id: z.string().uuid().optional(),
@@ -171,6 +177,8 @@ export const createInvoiceFromDeliveryNotesBodySchema = z
 
 export const updateInvoiceBodySchema = z
   .object({
+    depot_id: z.string().uuid().nullable().optional(),
+    depotId: z.string().uuid().nullable().optional(),
     date_facture: z.string().regex(ISO_DATE_REGEX).optional(),
     modalite_paiement_id: z.string().uuid().optional(),
     formule_penalite_id: z.string().uuid().nullable().optional(),

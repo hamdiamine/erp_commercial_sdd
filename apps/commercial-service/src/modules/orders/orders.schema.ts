@@ -42,6 +42,8 @@ export const listOrdersQuerySchema = z.object({
 export const createOrderBodySchema = z
   .object({
     client_id: z.string().uuid(),
+    depot_id: z.string().uuid().nullable().optional(),
+    depotId: z.string().uuid().nullable().optional(),
     reference_bc_client: z.string().trim().max(100).nullable().optional(),
     referenceBcClient: z.string().trim().max(100).nullable().optional(),
     date_commande: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD"),
@@ -71,6 +73,8 @@ export const convertQuoteLineInputSchema = z
 
 export const convertQuoteToOrderBodySchema = z
   .object({
+    depot_id: z.string().uuid().nullable().optional(),
+    depotId: z.string().uuid().nullable().optional(),
     reference_bc_client: z.string().trim().max(100).nullable().optional(),
     referenceBcClient: z.string().trim().max(100).nullable().optional(),
     date_commande: z.string().regex(ISO_DATE_REGEX).optional(),
@@ -87,6 +91,8 @@ export const convertQuoteToOrderBodySchema = z
 
 export const updateOrderBodySchema = z
   .object({
+    depot_id: z.string().uuid().nullable().optional(),
+    depotId: z.string().uuid().nullable().optional(),
     reference_bc_client: z.string().trim().max(100).nullable().optional(),
     referenceBcClient: z.string().trim().max(100).nullable().optional(),
     date_livraison_prevue: z.string().regex(ISO_DATE_REGEX).optional(),

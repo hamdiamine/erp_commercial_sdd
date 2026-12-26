@@ -45,8 +45,10 @@ import {
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
 import { Can } from "../../features/auth/can.js";
+import { useWarehousesQuery } from "../../features/inventory/hooks.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
 import { useGeneralParametersQuery } from "../../features/referentials/parameters-hooks.js";
@@ -223,6 +225,7 @@ export function OrderWorkspacePage() {
   const penaltyFormulasQuery = usePenaltyFormulasQuery({ statut: "ACTIF" });
   const vatRatesQuery = useVatRatesQuery({ statut: "ACTIF" });
   const generalParamsQuery = useGeneralParametersQuery({});
+  const warehousesQuery = useWarehousesQuery({ statut: "ACTIF" });
 
   const createMutation = useCreateOrderMutation();
   const updateMutation = useUpdateOrderMutation();
@@ -231,6 +234,7 @@ export function OrderWorkspacePage() {
   const prefillClientId = searchParams.get("clientId") ?? "";
 
   const [clientId, setClientId] = React.useState(isNew ? prefillClientId : "");
+  const [depotId, setDepotId] = React.useState("");
   const [dateCommande, setDateCommande] = React.useState(todayIso());
   const [dateLivraison, setDateLivraison] = React.useState(todayIso());
   const [modalitePaiementId, setModalitePaiementId] = React.useState("");
@@ -308,8 +312,15 @@ export function OrderWorkspacePage() {
   }, [generalParamsQuery.data]);
 
   React.useEffect(() => {
+    if (!isNew || depotId) return;
+    const def = (warehousesQuery.data ?? []).find((w) => w.est_defaut) ?? warehousesQuery.data?.[0];
+    if (def) setDepotId(def.id);
+  }, [isNew, depotId, warehousesQuery.data]);
+
+  React.useEffect(() => {
     if (!order || initializedId === order.id) return;
     setClientId(order.client_id);
+    setDepotId(order.depot_id ?? "");
     setDateCommande(order.date_commande);
     setDateLivraison(order.date_livraison_prevue);
     setModalitePaiementId(order.modalite_paiement_id);
@@ -540,6 +551,7 @@ export function OrderWorkspacePage() {
       if (isNew) {
         const created = await createMutation.mutateAsync({
           client_id: clientId,
+          depot_id: depotId || null,
           reference_bc_client: referenceBcClient.trim() || null,
           date_commande: dateCommande,
           date_livraison_prevue: dateLivraison,
@@ -561,6 +573,7 @@ export function OrderWorkspacePage() {
       const updated = await updateMutation.mutateAsync({
         id: order.id,
         payload: {
+          depot_id: depotId || null,
           reference_bc_client: referenceBcClient.trim() || null,
           date_livraison_prevue: dateLivraison,
           modalite_paiement_id: modalitePaiementId,
@@ -580,6 +593,7 @@ export function OrderWorkspacePage() {
     createMutation,
     dateCommande,
     dateLivraison,
+    depotId,
     formulePenaliteId,
     isCustomerBlocked,
     isNew,
@@ -1082,21 +1096,35 @@ export function OrderWorkspacePage() {
                 </select>
               </div>
             </div>
-            <div className="space-y-1.5">
-              <Label htmlFor="order-bc-client" className="text-xs">
-                {t("sales:orders.header.bcClientLabel")}
-              </Label>
-              <Input
-                id="order-bc-client"
-                type="text"
-                dir="ltr"
-                value={referenceBcClient}
-                disabled={!isEditable}
-                onChange={(e) => setReferenceBcClient(e.target.value)}
-                placeholder={t("sales:orders.header.bcClientPlaceholder")}
-                maxLength={100}
-                className="h-9 font-mono"
-              />
+            <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
+              <div className="space-y-1.5">
+                <Label htmlFor="order-bc-client" className="text-xs">
+                  {t("sales:orders.header.bcClientLabel")}
+                </Label>
+                <Input
+                  id="order-bc-client"
+                  type="text"
+                  dir="ltr"
+                  value={referenceBcClient}
+                  disabled={!isEditable}
+                  onChange={(e) => setReferenceBcClient(e.target.value)}
+                  placeholder={t("sales:orders.header.bcClientPlaceholder")}
+                  maxLength={100}
+                  className="h-9 font-mono"
+                />
+              </div>
+              <div className="space-y-1.5">
+                <Label htmlFor="order-warehouse" className="text-xs">
+                  {t("sales:stock.warehouseLabel")}
+                </Label>
+                <WarehouseCombobox
+                  id="order-warehouse"
+                  warehouses={warehousesQuery.data ?? []}
+                  value={depotId}
+                  disabled={!isEditable}
+                  onChange={(nextId) => setDepotId(nextId)}
+                />
+              </div>
             </div>
           </CardContent>
         </Card>

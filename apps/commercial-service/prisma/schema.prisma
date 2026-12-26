@@ -1133,6 +1133,7 @@ model SalesOrder {
   reference_bc_client     String?      @db.VarChar(100)
   devis_id                String?      @db.Uuid
   client_id               String       @db.Uuid
+  depot_id                String?      @db.Uuid
   secteur_zone_id         String       @db.Uuid
   date_commande           DateTime     @db.Date
   date_livraison_prevue   DateTime     @db.Date
@@ -1170,6 +1171,7 @@ model SalesOrder {
 
   devis             SalesQuote?      @relation(fields: [devis_id], references: [id], onDelete: Restrict)
   client            Customer         @relation(fields: [client_id], references: [id], onDelete: Restrict)
+  depot             Warehouse?       @relation(fields: [depot_id], references: [id], onDelete: Restrict)
   secteur_zone      SectorZone       @relation(fields: [secteur_zone_id], references: [id], onDelete: Restrict)
   modalite_paiement PaymentTerm      @relation(fields: [modalite_paiement_id], references: [id], onDelete: Restrict)
   formule_penalite  PenaltyFormula?  @relation(fields: [formule_penalite_id], references: [id], onDelete: Restrict)
@@ -1182,6 +1184,7 @@ model SalesOrder {
   @@index([tenant_id])
   @@index([tenant_id, statut])
   @@index([tenant_id, client_id])
+  @@index([tenant_id, depot_id])
   @@index([tenant_id, devis_id])
   @@index([tenant_id, reference_bc_client])
   @@index([tenant_id, date_commande])
@@ -1247,6 +1250,8 @@ model SalesInvoice {
   commande_id                  String?                 @db.Uuid
   valant_bl                    Boolean                 @default(false)
   client_id                    String                  @db.Uuid
+  depot_id                     String?                 @db.Uuid
+  stock_mouvement_genere       Boolean                 @default(false)
   secteur_zone_id              String                  @db.Uuid
   modalite_paiement_id         String                  @db.Uuid
   formule_penalite_id          String?                 @db.Uuid
@@ -1294,6 +1299,7 @@ model SalesInvoice {
   devis             SalesQuote?        @relation(fields: [devis_id], references: [id], onDelete: Restrict)
   commande          SalesOrder?        @relation(fields: [commande_id], references: [id], onDelete: Restrict)
   client            Customer           @relation(fields: [client_id], references: [id], onDelete: Restrict)
+  depot             Warehouse?         @relation(fields: [depot_id], references: [id], onDelete: Restrict)
   secteur_zone      SectorZone         @relation(fields: [secteur_zone_id], references: [id], onDelete: Restrict)
   modalite_paiement PaymentTerm        @relation(fields: [modalite_paiement_id], references: [id], onDelete: Restrict)
   formule_penalite  PenaltyFormula?    @relation(fields: [formule_penalite_id], references: [id], onDelete: Restrict)
@@ -1312,6 +1318,7 @@ model SalesInvoice {
   @@index([tenant_id, date_echeance, statut_reglement])
   @@index([tenant_id, devis_id])
   @@index([tenant_id, commande_id])
+  @@index([tenant_id, depot_id])
   @@map("com_facture")
 }
 
@@ -1400,6 +1407,9 @@ model SalesCreditNote {
   motif_id                       String           @db.Uuid
   commentaire_motif              String?          @db.Text
   rembourser_timbre                    Boolean          @default(false)
+  reintegrer_stock                     Boolean          @default(false)
+  depot_id                             String?          @db.Uuid
+  stock_mouvement_genere               Boolean          @default(false)
   reouvrir_source_pour_refacturation   Boolean          @default(false)
   sources_reouvertes                   Boolean          @default(false)
   sources_reouvertes_at                DateTime?        @db.Timestamptz(6)
@@ -1434,6 +1444,7 @@ model SalesCreditNote {
   version_lock                 Int              @default(1)
 
   client   Customer                @relation(fields: [client_id], references: [id], onDelete: Restrict)
+  depot    Warehouse?              @relation(fields: [depot_id], references: [id], onDelete: Restrict)
   motif    ReasonAction            @relation(fields: [motif_id], references: [id], onDelete: Restrict)
   lignes   SalesCreditNoteLine[]
   factures CreditNoteInvoiceLink[]
@@ -1444,6 +1455,7 @@ model SalesCreditNote {
   @@index([tenant_id, client_id])
   @@index([tenant_id, date_avoir])
   @@index([tenant_id, type_avoir])
+  @@index([tenant_id, depot_id])
   @@map("com_avoir")
 }
 
@@ -1516,6 +1528,8 @@ model DeliveryNote {
   type_document          DeliveryNoteType   @default(BON_LIVRAISON)
   commande_id            String?            @db.Uuid
   client_id              String             @db.Uuid
+  depot_id               String?            @db.Uuid
+  stock_mouvement_genere Boolean            @default(false)
   secteur_zone_id        String             @db.Uuid
   date_livraison         DateTime           @db.Date
   adresse_livraison      String?            @db.Text
@@ -1549,6 +1563,7 @@ model DeliveryNote {
 
   commande      SalesOrder?               @relation(fields: [commande_id], references: [id], onDelete: Restrict)
   client        Customer                  @relation(fields: [client_id], references: [id], onDelete: Restrict)
+  depot         Warehouse?                @relation(fields: [depot_id], references: [id], onDelete: Restrict)
   secteur_zone  SectorZone                @relation(fields: [secteur_zone_id], references: [id], onDelete: Restrict)
   lignes        DeliveryNoteLine[]
   invoice_links InvoiceDeliveryNoteLink[]
@@ -1560,6 +1575,7 @@ model DeliveryNote {
   @@index([tenant_id, commande_id])
   @@index([tenant_id, date_livraison])
   @@index([tenant_id, type_document])
+  @@index([tenant_id, depot_id])
   @@map("com_bon_livraison")
 }
 
@@ -1945,6 +1961,10 @@ model Warehouse {
   goods_receipts        GoodsReceipt[]
   supplier_invoices     SupplierInvoice[]
   supplier_credit_notes SupplierCreditNote[]
+  sales_orders          SalesOrder[]
+  delivery_notes        DeliveryNote[]
+  sales_invoices        SalesInvoice[]
+  sales_credit_notes    SalesCreditNote[]
 
   @@unique([tenant_id, code])
   @@index([tenant_id])

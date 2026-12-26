@@ -194,6 +194,74 @@ export class InventoryService {
     return this.repository.findTenantNegativeStockPolicy(tenantId, tx);
   }
 
+  async resolveActiveWarehouseId(
+    tenantId: string,
+    explicitDepotId?: string | null,
+    fallbackDepotId?: string | null,
+    tx?: StockTx
+  ): Promise<string | null> {
+    const candidateId = explicitDepotId ?? fallbackDepotId ?? null;
+    if (candidateId) {
+      const warehouse = await this.repository.findWarehouseForStock(tenantId, candidateId, tx);
+      if (!warehouse) {
+        throw new AppError(404, "ERR-STK-WAREHOUSE-NOT-FOUND", "Warehouse not found");
+      }
+      if (warehouse.statut !== "ACTIF") {
+        throw new AppError(409, "ERR-STK-WAREHOUSE-INACTIVE", "Warehouse is inactive");
+      }
+      return warehouse.id;
+    }
+    return this.repository.findDefaultActiveWarehouseId
+      ? this.repository.findDefaultActiveWarehouseId(tenantId, tx)
+      : null;
+  }
+
+  async isOrderReservationEnabled(tenantId: string, tx?: StockTx): Promise<boolean> {
+    return this.repository.isOrderReservationEnabled
+      ? this.repository.isOrderReservationEnabled(tenantId, tx)
+      : true;
+  }
+
+  async findStockedArticleIds(
+    tenantId: string,
+    articleIds: readonly string[],
+    tx?: StockTx
+  ): Promise<Set<string>> {
+    return this.repository.findStockedArticleIds
+      ? this.repository.findStockedArticleIds(tenantId, articleIds, tx)
+      : new Set();
+  }
+
+  async findSourceExitMovements(
+    tenantId: string,
+    sourceDocType: "DELIVERY_NOTE" | "INVOICE",
+    sourceDocId: string,
+    tx?: StockTx
+  ): Promise<
+    Array<{
+      id: string;
+      article_id: string;
+      depot_id: string;
+      quantite: string;
+      cout_unitaire_tnd: string;
+    }>
+  > {
+    return this.repository.findSourceExitMovements
+      ? this.repository.findSourceExitMovements(tenantId, sourceDocType, sourceDocId, tx)
+      : [];
+  }
+
+  async findArticleCurrentCump(
+    tenantId: string,
+    depotId: string,
+    articleId: string,
+    tx?: StockTx
+  ): Promise<string> {
+    return this.repository.findArticleCurrentCump
+      ? this.repository.findArticleCurrentCump(tenantId, depotId, articleId, tx)
+      : "0.000";
+  }
+
   /**
    * Model A continuous ledger guardrail: rejects any movement or reversal dated
    * on or before the tenant's `DATE_VERROUILLAGE_STOCK`.

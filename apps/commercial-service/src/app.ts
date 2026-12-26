@@ -412,11 +412,15 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
   );
   const quotesController = new QuotesController(quotesService);
 
+  const inventoryService = new InventoryService(inventoryRepository, eventPublisher);
+  const inventoryController = new InventoryController(inventoryService);
+
   const ordersService = new OrdersService(
     ordersRepository,
     salesPricingService,
     salesPricingRepository,
-    eventPublisher
+    eventPublisher,
+    !deps.ordersRepository || deps.inventoryRepository ? inventoryService : undefined
   );
   const ordersController = new OrdersController(ordersService);
 
@@ -424,7 +428,8 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     deliveryNotesRepository,
     salesPricingService,
     salesPricingRepository,
-    eventPublisher
+    eventPublisher,
+    !deps.deliveryNotesRepository || deps.inventoryRepository ? inventoryService : undefined
   );
   const deliveryNotesController = new DeliveryNotesController(deliveryNotesService);
 
@@ -432,13 +437,15 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
     invoicesRepository,
     salesPricingService,
     salesPricingRepository,
-    eventPublisher
+    eventPublisher,
+    !deps.invoicesRepository || deps.inventoryRepository ? inventoryService : undefined
   );
   const invoicesController = new InvoicesController(invoicesService);
 
   const creditNotesService = new CreditNotesService(
     creditNotesRepository,
-    eventPublisher
+    eventPublisher,
+    !deps.creditNotesRepository || deps.inventoryRepository ? inventoryService : undefined
   );
   const creditNotesController = new CreditNotesController(creditNotesService);
 
@@ -467,9 +474,6 @@ export function buildApp(deps: CommercialAppDeps = {}): FastifyInstance {
 
   const warehousesService = new WarehousesService(warehousesRepository, eventPublisher);
   const warehousesController = new WarehousesController(warehousesService);
-
-  const inventoryService = new InventoryService(inventoryRepository, eventPublisher);
-  const inventoryController = new InventoryController(inventoryService);
 
   const stockTransfersService = new StockTransfersService(
     stockTransfersRepository,

@@ -20,6 +20,7 @@ import { AppError } from "../../lib/errors.js";
 import type { CommercialEventPublisher } from "../../lib/kafka.js";
 import { generateOrderPdfBuffer } from "../../lib/order-pdf.js";
 import type { TenantContext } from "../../middlewares/tenantContext.js";
+import type { InventoryService } from "../inventory/inventory.service.js";
 import type {
   QuoteClientSnapshotDto,
   VatBreakdownItemDto
@@ -94,6 +95,13 @@ export interface OrderDto {
   reference_bc_client: string | null;
   devis_id: string | null;
   client_id: string;
+  depot_id: string | null;
+  depot?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
   secteur_zone_id: string;
   date_commande: string;
   date_livraison_prevue: string;
@@ -370,6 +378,8 @@ function toDto(record: OrderRecord): OrderDto {
     reference_bc_client: record.reference_bc_client,
     devis_id: record.devis_id,
     client_id: record.client_id,
+    depot_id: record.depot_id ?? null,
+    ...(record.depot !== undefined ? { depot: record.depot } : {}),
     secteur_zone_id: record.secteur_zone_id,
     date_commande: dateCmdIso,
     date_livraison_prevue: formatDateIso(record.date_livraison_prevue),
@@ -463,8 +473,95 @@ export class OrdersService {
     private readonly repository: OrdersRepository,
     private readonly salesPricingService: SalesPricingService,
     private readonly salesPricingRepository: SalesPricingRepository,
-    private readonly eventPublisher: CommercialEventPublisher
+    private readonly eventPublisher: CommercialEventPublisher,
+    private readonly inventoryService?: InventoryService
   ) {}
+
+  private async reserveOrderLinesInTx(
+    tx: Prisma.TransactionClient,
+    tenantId: string,
+    depotId: string | null | undefined,
+    lines: ReadonlyArray<{ article_id: string; qte_commandee: string }>
+  ): Promise<void> {
+    if (!this.inventoryService || lines.length === 0) return;
+    const enabled = await this.inventoryService.isOrderReservationEnabled(tenantId, tx);
+    if (!enabled) return;
+
+    const stockedIds = await this.inventoryService.findStockedArticleIds(
+      tenantId,
+      lines.map((l) => l.article_id),
+      tx
+    );
+    if (stockedIds.size === 0) return;
+
+    const resolvedDepotId = await this.inventoryService.resolveActiveWarehouseId(
+      tenantId,
+      depotId,
+      null,
+      tx
+    );
+    if (!resolvedDepotId) return;
+
+    for (const line of lines) {
+      if (!stockedIds.has(line.article_id)) continue;
+      if (decimalToScaledBigInt(line.qte_commandee, 3) <= 0n) continue;
+      await this.inventoryService.reserveStock(tx, {
+        tenantId,
+        depotId: resolvedDepotId,
+        articleId: line.article_id,
+        quantite: line.qte_commandee
+      });
+    }
+  }
+
+  private async releaseOrderLinesRemainingInTx(
+    tx: Prisma.TransactionClient,
+    tenantId: string,
+    depotId: string | null | undefined,
+    lines: ReadonlyArray<{
+      article_id: string;
+      qte_commandee: string;
+      qte_livree: string;
+      qte_facturee: string;
+      qte_soldee: string;
+    }>
+  ): Promise<void> {
+    if (!this.inventoryService || lines.length === 0) return;
+    const enabled = await this.inventoryService.isOrderReservationEnabled(tenantId, tx);
+    if (!enabled) return;
+
+    const stockedIds = await this.inventoryService.findStockedArticleIds(
+      tenantId,
+      lines.map((l) => l.article_id),
+      tx
+    );
+    if (stockedIds.size === 0) return;
+
+    const resolvedDepotId = await this.inventoryService.resolveActiveWarehouseId(
+      tenantId,
+      depotId,
+      null,
+      tx
+    );
+    if (!resolvedDepotId) return;
+
+    for (const line of lines) {
+      if (!stockedIds.has(line.article_id)) continue;
+      const qCmd = decimalToScaledBigInt(line.qte_commandee, 3);
+      const qLiv = decimalToScaledBigInt(line.qte_livree, 3);
+      const qFac = decimalToScaledBigInt(line.qte_facturee, 3);
+      const qSol = decimalToScaledBigInt(line.qte_soldee, 3);
+      const consumed = qLiv > qFac ? qLiv : qFac;
+      const remaining = qCmd > consumed + qSol ? qCmd - consumed - qSol : 0n;
+      if (remaining <= 0n) continue;
+      await this.inventoryService.releaseReservation(tx, {
+        tenantId,
+        depotId: resolvedDepotId,
+        articleId: line.article_id,
+        quantite: bigIntMillimesToString(remaining)
+      });
+    }
+  }
 
   private assertCustomerAllowedForOrder(customer: QuoteCustomerSummaryRecord): void {
     if (
@@ -818,6 +915,10 @@ export class OrdersService {
     );
 
     const exercice = Number.parseInt(body.date_commande.slice(0, 4), 10);
+    const requestedDepotId = body.depot_id !== undefined ? body.depot_id : body.depotId;
+    const resolvedDepotId = this.inventoryService
+      ? await this.inventoryService.resolveActiveWarehouseId(ctx.tenantId, requestedDepotId ?? null)
+      : (requestedDepotId ?? null);
 
     const { order, encoursAutoriseTnd, encoursConsommeTnd } =
       await this.repository.createWithCreditControl({
@@ -828,6 +929,7 @@ export class OrdersService {
           body.reference_bc_client !== undefined ? body.reference_bc_client : body.referenceBcClient
         ),
         client_id: customer.id,
+        depot_id: resolvedDepotId,
         secteur_zone_id: customer.secteur_zone_id,
         date_commande: parseIsoDateUtc(body.date_commande),
         date_livraison_prevue: parseIsoDateUtc(body.date_livraison_prevue),
@@ -849,7 +951,17 @@ export class OrdersService {
         client_snapshot_json: buildClientSnapshot(customer) as unknown as Prisma.InputJsonValue,
         created_by: ctx.userId,
         updated_by: ctx.userId,
-        lignes: computed.lines
+        lignes: computed.lines,
+        onInTx: async (tx, createdOrder) => {
+          if (createdOrder.statut === "EN_COURS") {
+            await this.reserveOrderLinesInTx(
+              tx,
+              ctx.tenantId,
+              createdOrder.depot_id ?? resolvedDepotId,
+              createdOrder.lignes
+            );
+          }
+        }
       });
 
     await this.publishOrderCreationEvents(ctx, order, encoursAutoriseTnd, encoursConsommeTnd);
@@ -1025,6 +1137,10 @@ export class OrdersService {
     const referenceBcClient = normalizeOptionalRef(
       body?.reference_bc_client !== undefined ? body.reference_bc_client : body?.referenceBcClient
     );
+    const requestedDepotId = body?.depot_id !== undefined ? body.depot_id : body?.depotId;
+    const resolvedDepotId = this.inventoryService
+      ? await this.inventoryService.resolveActiveWarehouseId(ctx.tenantId, requestedDepotId ?? null)
+      : (requestedDepotId ?? null);
 
     const { order, encoursAutoriseTnd, encoursConsommeTnd } =
       await this.repository.createWithCreditControl({
@@ -1033,6 +1149,7 @@ export class OrdersService {
         devis_id: quote.id,
         reference_bc_client: referenceBcClient,
         client_id: customer.id,
+        depot_id: resolvedDepotId,
         secteur_zone_id: customer.secteur_zone_id,
         date_commande: parseIsoDateUtc(dateCommandeIso),
         date_livraison_prevue: parseIsoDateUtc(dateLivraisonIso),
@@ -1054,7 +1171,17 @@ export class OrdersService {
         client_snapshot_json: buildClientSnapshot(customer) as unknown as Prisma.InputJsonValue,
         created_by: ctx.userId,
         updated_by: ctx.userId,
-        lignes: computed.lines
+        lignes: computed.lines,
+        onInTx: async (tx, createdOrder) => {
+          if (createdOrder.statut === "EN_COURS") {
+            await this.reserveOrderLinesInTx(
+              tx,
+              ctx.tenantId,
+              createdOrder.depot_id ?? resolvedDepotId,
+              createdOrder.lignes
+            );
+          }
+        }
       });
 
     await this.eventPublisher.publish({
@@ -1211,8 +1338,21 @@ export class OrdersService {
       existing.id
     );
 
+    const requestedDepotId =
+      body.depot_id !== undefined ? body.depot_id : body.depotId;
+    const nextDepotId =
+      requestedDepotId !== undefined
+        ? this.inventoryService
+          ? await this.inventoryService.resolveActiveWarehouseId(
+              ctx.tenantId,
+              requestedDepotId
+            )
+          : requestedDepotId
+        : (existing.depot_id ?? null);
+
     const { order, encoursAutoriseTnd, encoursConsommeTnd } =
       await this.repository.updateWithCreditControl(ctx.tenantId, id, {
+        depot_id: nextDepotId,
         reference_bc_client: nextReferenceBcClient,
         date_livraison_prevue: parseIsoDateUtc(nextDeliveryIso),
         modalite_paiement_id: nextPaymentTermId,
@@ -1231,7 +1371,24 @@ export class OrdersService {
         new_total_ttc_millimes: computed.totalTtcMillimes,
         vat_breakdown_json: computed.vatBreakdown as unknown as Prisma.InputJsonValue,
         updated_by: ctx.userId,
-        lignes: computed.lines
+        lignes: computed.lines,
+        onInTx: async (tx, updatedOrder) => {
+          // Release previous reservations from existing EN_COURS lines, then re-reserve if still EN_COURS
+          await this.releaseOrderLinesRemainingInTx(
+            tx,
+            ctx.tenantId,
+            existing.depot_id ?? null,
+            existing.lignes
+          );
+          if (updatedOrder.statut === "EN_COURS") {
+            await this.reserveOrderLinesInTx(
+              tx,
+              ctx.tenantId,
+              updatedOrder.depot_id ?? nextDepotId,
+              updatedOrder.lignes
+            );
+          }
+        }
       });
 
     if (order.est_bloquee_encours && order.depassement_encours_tnd) {
@@ -1278,7 +1435,15 @@ export class OrdersService {
       userId: ctx.userId,
       motifDeblocage: body.motif_deblocage.trim(),
       unblockedAt,
-      orderTotalTtcMillimes: decimalToScaledBigInt(existing.total_ttc, 3)
+      orderTotalTtcMillimes: decimalToScaledBigInt(existing.total_ttc, 3),
+      onInTx: async (tx, unblockedOrder) => {
+        await this.reserveOrderLinesInTx(
+          tx,
+          ctx.tenantId,
+          unblockedOrder.depot_id ?? existing.depot_id ?? null,
+          unblockedOrder.lignes
+        );
+      }
     });
 
     await this.eventPublisher.publish({
@@ -1338,7 +1503,15 @@ export class OrdersService {
       motifId: reason.id,
       commentaire: body.commentaire ?? null,
       releasedTtcMillimes: remainingMillimes,
-      updatedBy: ctx.userId
+      updatedBy: ctx.userId,
+      onInTx: async (tx) => {
+        await this.releaseOrderLinesRemainingInTx(
+          tx,
+          ctx.tenantId,
+          existing.depot_id ?? null,
+          existing.lignes
+        );
+      }
     });
 
     await this.eventPublisher.publish({
@@ -1445,7 +1618,17 @@ export class OrdersService {
       commentaire: body.commentaire ?? null,
       validatedBy: ctx.userId,
       restoreStatus: previousStatus,
-      releasedTtcMillimes: releasedMillimes
+      releasedTtcMillimes: releasedMillimes,
+      onInTx: async (tx) => {
+        if (body.decision === "VALIDER" && previousStatus !== "BLOQUEE_ENCOURS") {
+          await this.releaseOrderLinesRemainingInTx(
+            tx,
+            ctx.tenantId,
+            existing.depot_id ?? null,
+            existing.lignes
+          );
+        }
+      }
     });
 
     if (body.decision === "VALIDER" && updated.motif_solde_annul_id && updated.demandeur_annulation_id) {

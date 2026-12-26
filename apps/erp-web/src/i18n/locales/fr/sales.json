@@ -882,5 +882,20 @@
       "empty": "Aucun bon de livraison validé en attente de facturation.",
       "confirm": "Facturer les BL sélectionnés"
     }
+  },
+  "stock": {
+    "warehouseLabel": "Dépôt",
+    "warehouseDefaultHint": "Pré-rempli avec le dépôt par défaut",
+    "warehouseFromBlInfo": "Sortie de stock déjà effectuée sur le(s) Bon(s) de Livraison lié(s)",
+    "availableShort": "Dispo : {{qty}}",
+    "insufficientBadge": "Stock insuffisant ({{qty}} dispo)",
+    "creditNoteReintegrateLabel": "Réintégrer les articles en stock",
+    "creditNoteReintegrateHelp": "Cochez uniquement en cas de retour matériel physique. Laissez décoché pour un avoir financier ou une remise commerciale.",
+    "creditNoteWarehouseLabel": "Dépôt de réintégration",
+    "creditNoteReturnedBadge": "Réintégré en stock",
+    "creditNoteNoReturnBadge": "Avoir financier (sans mouvement stock)",
+    "negativeWarningTitle": "Validation effectuée avec passage en stock négatif",
+    "negativeWarningDescription": "{{count}} article(s) passé(s) en stock négatif (ex. stock après : {{stock}}).",
+    "insufficientStockDetail": "Stock insuffisant : disponible {{disponible}}, demandé {{demande}} (manquant {{manquant}})."
   }
 }

@@ -42,7 +42,16 @@ import {
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
+import {
+  useStockLevelsQuery,
+  useWarehousesQuery
+} from "../../features/inventory/hooks.js";
+import {
+  formatSalesApiError,
+  notifyStockWarnings
+} from "../../features/sales/stock-error-helper.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
@@ -198,6 +207,7 @@ export function DeliveryNoteWorkspacePage() {
 
   const [typeDocument, setTypeDocument] = React.useState<DeliveryNoteType>("BON_LIVRAISON");
   const [clientId, setClientId] = React.useState("");
+  const [depotId, setDepotId] = React.useState("");
   const [dateLivraison, setDateLivraison] = React.useState(todayIso());
   const [adresseLivraison, setAdresseLivraison] = React.useState("");
   const [transporteur, setTransporteur] = React.useState("");
@@ -215,6 +225,29 @@ export function DeliveryNoteWorkspacePage() {
   const customers = customersQuery.data?.data ?? [];
   const articles = catalogQuery.data ?? [];
   const doc = detailQuery.data;
+  const warehousesQuery = useWarehousesQuery({ statut: "ACTIF" });
+  const stockLevelsQuery = useStockLevelsQuery(
+    depotId ? { depot_id: depotId, limit: 200 } : { limit: 1 }
+  );
+
+  const availableByArticleId = React.useMemo(() => {
+    const map = new Map<string, string>();
+    for (const row of stockLevelsQuery.data?.data ?? []) {
+      map.set(row.article_id, row.qte_disponible);
+    }
+    return map;
+  }, [stockLevelsQuery.data]);
+
+  const articleById = React.useMemo(
+    () => new Map(articles.map((a) => [a.id, a])),
+    [articles]
+  );
+
+  React.useEffect(() => {
+    if (!isNew || depotId) return;
+    const def = (warehousesQuery.data ?? []).find((w) => w.est_defaut) ?? warehousesQuery.data?.[0];
+    if (def) setDepotId(def.id);
+  }, [isNew, depotId, warehousesQuery.data]);
 
   // Initialize imprimer_valorise from tenant parameter for new documents
   React.useEffect(() => {
@@ -228,6 +261,7 @@ export function DeliveryNoteWorkspacePage() {
     if (!doc || hydratedId === `${doc.id}:${doc.version_lock}`) return;
     setTypeDocument(doc.type_document);
     setClientId(doc.client_id);
+    setDepotId(doc.depot_id ?? "");
     setDateLivraison(doc.date_livraison);
     setAdresseLivraison(doc.adresse_livraison ?? "");
     setTransporteur(doc.transporteur ?? "");
@@ -522,6 +556,7 @@ export function DeliveryNoteWorkspacePage() {
         const created = await createMutation.mutateAsync({
           type_document: typeDocument,
           client_id: clientId,
+          depot_id: depotId || null,
           date_livraison: dateLivraison,
           adresse_livraison: isPv ? null : adresseLivraison || null,
           transporteur: isPv ? null : transporteur || null,
@@ -548,6 +583,7 @@ export function DeliveryNoteWorkspacePage() {
           id,
           payload: {
             type_document: typeDocument,
+            depot_id: depotId || null,
             date_livraison: dateLivraison,
             adresse_livraison: isPv ? null : adresseLivraison || null,
             transporteur: isPv ? null : transporteur || null,
@@ -583,8 +619,9 @@ export function DeliveryNoteWorkspacePage() {
       toast.success(
         t("sales:deliveryNotes.toasts.validated", { numero: validated.numero_bl })
       );
+      notifyStockWarnings(validated.warnings, t);
     } catch (error) {
-      handleApiError(error);
+      toast.error(formatSalesApiError(error, t));
     }
   };
 
@@ -845,6 +882,17 @@ export function DeliveryNoteWorkspacePage() {
                 onChange={(e) => setDateLivraison(e.target.value)}
               />
             </div>
+
+            <div className="space-y-1.5">
+              <Label htmlFor="bl-warehouse">{t("sales:stock.warehouseLabel")}</Label>
+              <WarehouseCombobox
+                id="bl-warehouse"
+                warehouses={warehousesQuery.data ?? []}
+                value={depotId}
+                disabled={isReadOnly}
+                onChange={(nextId) => setDepotId(nextId)}
+              />
+            </div>
           </div>
 
           {/* Logistics section — shown ONLY in BON_LIVRAISON mode */}
@@ -1059,6 +1107,34 @@ export function DeliveryNoteWorkspacePage() {
                           }
                           className="text-end tabular-nums"
                         />
+                        {!isReadOnly &&
+                          depotId &&
+                          line.article_id &&
+                          (articleById.get(line.article_id)?.mode_gestion_stock ?? "NON_STOCKE") !==
+                            "NON_STOCKE" && (() => {
+                            const availStr = availableByArticleId.get(line.article_id) ?? "0.000";
+                            const isInsufficient =
+                              tndToMillimes(line.qte_livree) > tndToMillimes(availStr);
+                            return (
+                              <div className="mt-1 flex justify-end">
+                                {isInsufficient ? (
+                                  <Badge
+                                    variant="warning"
+                                    className="px-1.5 py-0 text-[10px] tabular-nums"
+                                  >
+                                    {t("sales:stock.insufficientBadge", { qty: availStr })}
+                                  </Badge>
+                                ) : (
+                                  <span
+                                    dir="ltr"
+                                    className="text-[11px] text-muted-foreground tabular-nums"
+                                  >
+                                    {t("sales:stock.availableShort", { qty: availStr })}
+                                  </span>
+                                )}
+                              </div>
+                            );
+                          })()}
                       </td>
 
                       <td className="px-2 py-3 text-end text-xs text-muted-foreground tabular-nums" dir="ltr">

@@ -35,8 +35,11 @@ import {
   cn
 } from "@repo/ui";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
 import { Can } from "../../features/auth/can.js";
+import { useWarehousesQuery } from "../../features/inventory/hooks.js";
+import { formatSalesApiError } from "../../features/sales/stock-error-helper.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
 import { useGeneralParametersQuery } from "../../features/referentials/parameters-hooks.js";
 import { useReasonsDunningQuery } from "../../features/referentials/reasons-dunning-hooks.js";
@@ -167,6 +170,7 @@ export function CreditNoteWorkspacePage() {
   const vatRatesQuery = useVatRatesQuery({ statut: "ACTIF" });
   const reasonsQuery = useReasonsDunningQuery({ statut: "ACTIF" });
   const paramsQuery = useGeneralParametersQuery({});
+  const warehousesQuery = useWarehousesQuery({ statut: "ACTIF" });
 
   // Mutations
   const createMutation = useCreateCreditNoteMutation();
@@ -183,6 +187,8 @@ export function CreditNoteWorkspacePage() {
   const [motifId, setMotifId] = React.useState("");
   const [commentaireMotif, setCommentaireMotif] = React.useState("");
   const [rembourserTimbre, setRembourserTimbre] = React.useState(initialType === "FULL");
+  const [reintegrerStock, setReintegrerStock] = React.useState(false);
+  const [depotId, setDepotId] = React.useState("");
   const [reouvrirSource, setReouvrirSource] = React.useState(false);
   const [notes, setNotes] = React.useState("");
   const [allocations, setAllocations] = React.useState<EditableAllocation[]>([]);
@@ -243,6 +249,10 @@ export function CreditNoteWorkspacePage() {
     setMotifId(creditNote.motif_id);
     setCommentaireMotif(creditNote.commentaire_motif ?? "");
     setRembourserTimbre(creditNote.rembourser_timbre);
+    setReintegrerStock(
+      Boolean(creditNote.reintegrer_stock ?? creditNote.reintegrerStock ?? false)
+    );
+    setDepotId(creditNote.depot_id ?? "");
     setReouvrirSource(
       Boolean(
         creditNote.reouvrir_source_pour_refacturation ??
@@ -762,41 +772,47 @@ export function CreditNoteWorkspacePage() {
     }));
 
     try {
-      if (isNew) {
-        const created = await createMutation.mutateAsync({
-          client_id: clientId,
+    if (isNew) {
+      const created = await createMutation.mutateAsync({
+        client_id: clientId,
+        date_avoir: dateAvoir,
+        type_avoir: typeAvoir,
+        nature_avoir: natureAvoir,
+        motif_id: motifId,
+        commentaire_motif: commentaireMotif || null,
+        rembourser_timbre: rembourserTimbre,
+        reintegrer_stock: natureAvoir === "FINANCIER" ? false : reintegrerStock,
+        depot_id:
+          natureAvoir !== "FINANCIER" && reintegrerStock ? depotId || null : null,
+        reouvrir_source_pour_refacturation: canReopenSource ? reouvrirSource : false,
+        notes: notes || null,
+        allocations: allocPayloads,
+        lignes: linePayloads
+      });
+      toast.success(t("sales:creditNotes.toasts.created"));
+      navigate(`/sales/credit-notes/${created.id}`, { replace: true });
+    } else if (id) {
+      await updateMutation.mutateAsync({
+        id,
+        payload: {
           date_avoir: dateAvoir,
           type_avoir: typeAvoir,
           nature_avoir: natureAvoir,
           motif_id: motifId,
           commentaire_motif: commentaireMotif || null,
           rembourser_timbre: rembourserTimbre,
+          reintegrer_stock: natureAvoir === "FINANCIER" ? false : reintegrerStock,
+          depot_id:
+            natureAvoir !== "FINANCIER" && reintegrerStock ? depotId || null : null,
           reouvrir_source_pour_refacturation: canReopenSource ? reouvrirSource : false,
           notes: notes || null,
           allocations: allocPayloads,
-          lignes: linePayloads
-        });
-        toast.success(t("sales:creditNotes.toasts.created"));
-        navigate(`/sales/credit-notes/${created.id}`, { replace: true });
-      } else if (id) {
-        await updateMutation.mutateAsync({
-          id,
-          payload: {
-            date_avoir: dateAvoir,
-            type_avoir: typeAvoir,
-            nature_avoir: natureAvoir,
-            motif_id: motifId,
-            commentaire_motif: commentaireMotif || null,
-            rembourser_timbre: rembourserTimbre,
-            reouvrir_source_pour_refacturation: canReopenSource ? reouvrirSource : false,
-            notes: notes || null,
-            allocations: allocPayloads,
-            lignes: linePayloads,
-            ...(creditNote ? { version_lock: creditNote.version_lock } : {})
-          }
-        });
-        toast.success(t("sales:creditNotes.toasts.updated"));
-      }
+          lignes: linePayloads,
+          ...(creditNote ? { version_lock: creditNote.version_lock } : {})
+        }
+      });
+      toast.success(t("sales:creditNotes.toasts.updated"));
+    }
     } catch (err) {
       const msg = err instanceof ApiError ? err.message : t("errors:unexpected");
       toast.error(msg);
@@ -823,8 +839,7 @@ export function CreditNoteWorkspacePage() {
       );
       setValidateDialogOpen(false);
     } catch (err) {
-      const msg = err instanceof ApiError ? err.message : t("errors:unexpected");
-      toast.error(msg);
+      toast.error(formatSalesApiError(err, t));
     }
   };
 
@@ -1114,6 +1129,75 @@ export function CreditNoteWorkspacePage() {
                 onChange={(e) => setRembourserTimbre(e.target.checked)}
                 className="h-4 w-4 rounded border-input accent-primary"
               />
+            </div>
+
+            {/* Stock return option (disabled/unchecked for pure financial credit notes) */}
+            <div className="space-y-2.5 rounded-md border border-border bg-muted/30 px-3 py-2.5 text-start">
+              <div className="flex items-center justify-between gap-3">
+                <Label
+                  htmlFor="cn-reintegrate-stock"
+                  className={cn(
+                    "text-sm font-medium text-foreground",
+                    !(isReadOnly || natureAvoir === "FINANCIER") && "cursor-pointer"
+                  )}
+                >
+                  {t("sales:stock.creditNoteReintegrateLabel")}
+                </Label>
+                <Switch
+                  id="cn-reintegrate-stock"
+                  checked={natureAvoir === "FINANCIER" ? false : reintegrerStock}
+                  disabled={isReadOnly || natureAvoir === "FINANCIER"}
+                  onCheckedChange={(checked) => {
+                    setReintegrerStock(checked);
+                    if (checked && !depotId) {
+                      const def =
+                        (warehousesQuery.data ?? []).find((w) => w.est_defaut) ??
+                        warehousesQuery.data?.[0];
+                      if (def) setDepotId(def.id);
+                    }
+                  }}
+                />
+              </div>
+              <p className="text-xs text-muted-foreground">
+                {t("sales:stock.creditNoteReintegrateHelp")}
+              </p>
+
+              {natureAvoir !== "FINANCIER" && reintegrerStock && (
+                <div className="space-y-1.5 pt-1">
+                  <Label htmlFor="cn-warehouse" required={!isReadOnly} className="text-xs">
+                    {t("sales:stock.creditNoteWarehouseLabel")}
+                  </Label>
+                  <WarehouseCombobox
+                    id="cn-warehouse"
+                    warehouses={warehousesQuery.data ?? []}
+                    value={depotId}
+                    disabled={isReadOnly}
+                    ariaRequired={!isReadOnly}
+                    onChange={(nextId) => setDepotId(nextId)}
+                  />
+                </div>
+              )}
+
+              {isReadOnly && currentStatus === "VALIDEE" && (
+                <div className="flex flex-wrap items-center gap-2 pt-1">
+                  {creditNote?.stock_mouvement_genere || creditNote?.reintegrer_stock ? (
+                    <Badge variant="success" className="text-xs">
+                      {t("sales:stock.creditNoteReturnedBadge")}
+                      {creditNote?.depot
+                        ? ` — ${creditNote.depot.code} (${
+                            lang === "ar" && creditNote.depot.libelle_ar
+                              ? creditNote.depot.libelle_ar
+                              : creditNote.depot.libelle_fr
+                          })`
+                        : ""}
+                    </Badge>
+                  ) : (
+                    <Badge variant="secondary" className="text-xs">
+                      {t("sales:stock.creditNoteNoReturnBadge")}
+                    </Badge>
+                  )}
+                </div>
+              )}
             </div>
 
             {(hasReopenableSource || (isReadOnly && reouvrirSource)) && (

@@ -236,6 +236,14 @@ export interface InvoiceRecord {
   commande_id: string | null;
   valant_bl?: boolean;
   client_id: string;
+  depot_id?: string | null;
+  depot?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
+  stock_mouvement_genere?: boolean;
   secteur_zone_id: string;
   modalite_paiement_id: string;
   formule_penalite_id: string | null;
@@ -401,6 +409,7 @@ export interface OrderForInvoicingRecord {
   tenant_id: string;
   numero_commande: string;
   client_id: string;
+  depot_id?: string | null;
   secteur_zone_id: string;
   modalite_paiement_id: string;
   formule_penalite_id: string | null;
@@ -448,6 +457,7 @@ export interface CreateInvoiceData {
   commande_id: string | null;
   valant_bl?: boolean;
   client_id: string;
+  depot_id?: string | null;
   secteur_zone_id: string;
   modalite_paiement_id: string;
   formule_penalite_id: string | null;
@@ -485,6 +495,7 @@ export interface CreateInvoiceData {
 
 export interface UpdateInvoiceData {
   exercice_comptable: number;
+  depot_id?: string | null;
   modalite_paiement_id: string;
   formule_penalite_id: string | null;
   date_facture: Date;
@@ -517,6 +528,15 @@ export interface UpdateInvoiceData {
   user_id: string;
   deliveryNoteIds?: string[];
   lignes: InvoiceLineWriteData[];
+}
+
+export interface InvoiceOrderLinePreState {
+  commande_ligne_id: string;
+  order_depot_id: string | null;
+  qte_commandee: string;
+  qte_livree_before: string;
+  qte_facturee_before: string;
+  qte_soldee_before: string;
 }
 
 export interface ValidateInvoiceAtomicParams {
@@ -553,6 +573,15 @@ export interface ValidateInvoiceAtomicParams {
   invoicedOrderTtcMillimes: bigint;
   deliveryNoteLineQuantities?: Array<{ bl_ligne_id: string; quantite_milli: bigint }>;
   invoicedDirectBlTtcMillimes?: bigint;
+  onInTx?: (
+    tx: Prisma.TransactionClient,
+    ctx: {
+      referenceFacture: string;
+      depotId: string | null;
+      stockMouvementGenereBefore: boolean;
+      orderLinePreState: Map<string, InvoiceOrderLinePreState>;
+    }
+  ) => Promise<{ stockMouvementGenere: boolean }>;
 }
 
 export interface CancelValidationAtomicParams {
@@ -565,6 +594,17 @@ export interface CancelValidationAtomicParams {
   invoicedOrderTtcMillimes: bigint;
   deliveryNoteLineQuantities?: Array<{ bl_ligne_id: string; quantite_milli: bigint }>;
   invoicedDirectBlTtcMillimes?: bigint;
+  onInTx?: (
+    tx: Prisma.TransactionClient,
+    ctx: {
+      stockMouvementGenere: boolean;
+      reopenedOrderReservations: Array<{
+        order_depot_id: string | null;
+        article_id: string;
+        quantite: string;
+      }>;
+    }
+  ) => Promise<void>;
 }
 
 export interface InvoicesRepository {
@@ -714,6 +754,14 @@ const invoiceInclude = {
       vat_suspension_po_ref: true,
       vat_suspension_valid_from: true,
       vat_suspension_valid_until: true
+    }
+  },
+  depot: {
+    select: {
+      id: true,
+      code: true,
+      libelle_fr: true,
+      libelle_ar: true
     }
   },
   modalite_paiement: {
@@ -887,6 +935,9 @@ function mapInvoice(row: PrismaInvoiceWithRelations): InvoiceRecord {
     commande_id: row.commande_id,
     valant_bl: row.valant_bl,
     client_id: row.client_id,
+    depot_id: row.depot_id ?? null,
+    depot: row.depot ?? null,
+    stock_mouvement_genere: row.stock_mouvement_genere,
     secteur_zone_id: row.secteur_zone_id,
     modalite_paiement_id: row.modalite_paiement_id,
     formule_penalite_id: row.formule_penalite_id,
@@ -1602,6 +1653,7 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         commande_id: data.commande_id,
         valant_bl: data.valant_bl ?? false,
         client_id: data.client_id,
+        depot_id: data.depot_id ?? null,
         secteur_zone_id: data.secteur_zone_id,
         modalite_paiement_id: data.modalite_paiement_id,
         formule_penalite_id: data.formule_penalite_id,
@@ -1702,6 +1754,7 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         where: { id },
         data: {
           exercice_comptable: data.exercice_comptable,
+          ...(data.depot_id !== undefined ? { depot_id: data.depot_id } : {}),
           modalite_paiement_id: data.modalite_paiement_id,
           formule_penalite_id: data.formule_penalite_id,
           date_facture: data.date_facture,
@@ -1821,11 +1874,21 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
       }
 
       // Update order lines qte_facturee if linked to an order
+      const orderLinePreState = new Map<string, InvoiceOrderLinePreState>();
       for (const item of params.orderLineQuantities) {
         const orderLine = await tx.salesOrderLine.findFirst({
-          where: { id: item.commande_ligne_id, tenant_id: params.tenantId }
+          where: { id: item.commande_ligne_id, tenant_id: params.tenantId },
+          include: { commande: { select: { depot_id: true } } }
         });
         if (orderLine) {
+          orderLinePreState.set(orderLine.id, {
+            commande_ligne_id: orderLine.id,
+            order_depot_id: orderLine.commande.depot_id ?? null,
+            qte_commandee: orderLine.qte_commandee.toFixed(3),
+            qte_livree_before: orderLine.qte_livree.toFixed(3),
+            qte_facturee_before: orderLine.qte_facturee.toFixed(3),
+            qte_soldee_before: orderLine.qte_soldee.toFixed(3)
+          });
           const currentFacturee = tndStringToMillimesBigInt(orderLine.qte_facturee.toFixed(3));
           const nextFacturee = currentFacturee + item.quantite_milli;
           await tx.salesOrderLine.update({
@@ -1895,6 +1958,20 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         data: { encours_consomme_tnd: millimesBigIntToTndString(nextEncours) }
       });
 
+      // Execute transactional stock engine hook for direct (non-BL) lines
+      let stockMouvementGenere = existing.stock_mouvement_genere;
+      if (params.onInTx) {
+        const stockHookResult = await params.onInTx(tx, {
+          referenceFacture,
+          depotId: existing.depot_id ?? null,
+          stockMouvementGenereBefore: existing.stock_mouvement_genere,
+          orderLinePreState
+        });
+        if (stockHookResult.stockMouvementGenere) {
+          stockMouvementGenere = true;
+        }
+      }
+
       // Recreate payment schedule atomically
       await tx.paymentSchedule.deleteMany({
         where: { tenant_id: params.tenantId, facture_id: params.invoiceId }
@@ -1905,6 +1982,7 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         data: {
           reference_facture: referenceFacture,
           has_legal_number: true,
+          stock_mouvement_genere: stockMouvementGenere,
           date_echeance: params.date_echeance,
           montant_brut_ht: params.montant_brut_ht,
           total_remise: params.total_remise,
@@ -1981,12 +2059,20 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
   async cancelValidationAtomic(params: CancelValidationAtomicParams): Promise<InvoiceRecord> {
     return this.db.$transaction(async (tx) => {
       const existing = await tx.salesInvoice.findFirstOrThrow({
-        where: { id: params.invoiceId, tenant_id: params.tenantId }
+        where: { id: params.invoiceId, tenant_id: params.tenantId },
+        include: { lignes: true }
       });
+
+      const reopenedOrderReservations: Array<{
+        order_depot_id: string | null;
+        article_id: string;
+        quantite: string;
+      }> = [];
 
       for (const item of params.orderLineQuantities) {
         const orderLine = await tx.salesOrderLine.findFirst({
-          where: { id: item.commande_ligne_id, tenant_id: params.tenantId }
+          where: { id: item.commande_ligne_id, tenant_id: params.tenantId },
+          include: { commande: { select: { depot_id: true, statut: true } } }
         });
         if (orderLine) {
           const currentFacturee = tndStringToMillimesBigInt(orderLine.qte_facturee.toFixed(3));
@@ -1996,6 +2082,21 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
             where: { id: orderLine.id },
             data: { qte_facturee: millimesBigIntToTndString(nextFacturee) }
           });
+
+          const matchingDirectLine = existing.lignes.find(
+            (l) => l.commande_ligne_id === orderLine.id && !l.bl_ligne_id
+          );
+          if (
+            matchingDirectLine &&
+            (orderLine.commande.statut === "EN_COURS" ||
+              orderLine.commande.statut === "LIVREE_PARTIELLEMENT")
+          ) {
+            reopenedOrderReservations.push({
+              order_depot_id: orderLine.commande.depot_id ?? null,
+              article_id: orderLine.article_id,
+              quantite: millimesBigIntToTndString(item.quantite_milli)
+            });
+          }
         }
       }
 
@@ -2060,11 +2161,19 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
         where: { tenant_id: params.tenantId, facture_id: params.invoiceId }
       });
 
+      if (params.onInTx) {
+        await params.onInTx(tx, {
+          stockMouvementGenere: existing.stock_mouvement_genere,
+          reopenedOrderReservations
+        });
+      }
+
       const updated = await tx.salesInvoice.update({
         where: { id: params.invoiceId },
         data: {
           statut_facture: "EN_COURS",
           statut_reglement: "NON_REGLEE",
+          stock_mouvement_genere: false,
           montant_avoirs_tnd: "0.000",
           montant_regle_tnd: "0.000",
           reliquat_tnd: "0.000",
@@ -2474,6 +2583,7 @@ export class PrismaInvoicesRepository implements InvoicesRepository {
           commande_id: null,
           valant_bl: data.valant_bl ?? false,
           client_id: data.client_id,
+          depot_id: data.depot_id ?? null,
           secteur_zone_id: data.secteur_zone_id,
           modalite_paiement_id: data.modalite_paiement_id,
           formule_penalite_id: data.formule_penalite_id,

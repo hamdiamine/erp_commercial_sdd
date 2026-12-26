@@ -189,6 +189,15 @@ export interface CreditNoteRecord {
   motif_id: string;
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
+  reintegrer_stock?: boolean;
+  depot_id?: string | null;
+  depot?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
+  stock_mouvement_genere?: boolean;
   reouvrir_source_pour_refacturation: boolean;
   sources_reouvertes: boolean;
   sources_reouvertes_at: Date | null;
@@ -306,6 +315,8 @@ export interface CreateCreditNoteData {
   motif_id: string;
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
+  reintegrer_stock?: boolean;
+  depot_id?: string | null;
   reouvrir_source_pour_refacturation: boolean;
   accounting_sign: number;
   montant_brut_ht: string;
@@ -343,6 +354,8 @@ export interface UpdateCreditNoteData {
   motif_id: string;
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
+  reintegrer_stock?: boolean;
+  depot_id?: string | null;
   reouvrir_source_pour_refacturation: boolean;
   montant_brut_ht: string;
   total_remise: string;
@@ -407,6 +420,17 @@ export interface ValidateCreditNoteAtomicParams {
   computeNextInvoiceState: (
     input: ComputeInvoiceAfterCreditNoteInput
   ) => ComputeInvoiceAfterCreditNoteResult;
+  onInTx?: (
+    tx: Prisma.TransactionClient,
+    ctx: {
+      finalReference: string;
+      reintegrerStock: boolean;
+      depotId: string | null;
+      stockMouvementGenereBefore: boolean;
+      invoiceLineSourceMap: Map<string, { facture_id: string; bl_id: string | null }>;
+      fallbackInvoiceId: string | null;
+    }
+  ) => Promise<{ stockMouvementGenere: boolean }>;
 }
 
 export interface ReopenCreditNoteSourcesResult {
@@ -474,6 +498,14 @@ const CREDIT_NOTE_INCLUDE = {
       statut: true,
       encours_autorise_tnd: true,
       encours_consomme_tnd: true
+    }
+  },
+  depot: {
+    select: {
+      id: true,
+      code: true,
+      libelle_fr: true,
+      libelle_ar: true
     }
   },
   motif: {
@@ -618,6 +650,10 @@ function mapCreditNote(row: PrismaCreditNoteFull): CreditNoteRecord {
     motif_id: row.motif_id,
     commentaire_motif: row.commentaire_motif,
     rembourser_timbre: row.rembourser_timbre,
+    reintegrer_stock: row.reintegrer_stock,
+    depot_id: row.depot_id ?? null,
+    depot: row.depot ?? null,
+    stock_mouvement_genere: row.stock_mouvement_genere,
     reouvrir_source_pour_refacturation: row.reouvrir_source_pour_refacturation,
     sources_reouvertes: row.sources_reouvertes,
     sources_reouvertes_at: row.sources_reouvertes_at,
@@ -1239,6 +1275,8 @@ export class PrismaCreditNotesRepository implements CreditNotesRepository {
         motif_id: data.motif_id,
         commentaire_motif: data.commentaire_motif,
         rembourser_timbre: data.rembourser_timbre,
+        reintegrer_stock: data.reintegrer_stock ?? false,
+        depot_id: data.depot_id ?? null,
         reouvrir_source_pour_refacturation: data.reouvrir_source_pour_refacturation,
         accounting_sign: data.accounting_sign,
         montant_brut_ht: data.montant_brut_ht,
@@ -1339,6 +1377,10 @@ export class PrismaCreditNotesRepository implements CreditNotesRepository {
           motif_id: data.motif_id,
           commentaire_motif: data.commentaire_motif,
           rembourser_timbre: data.rembourser_timbre,
+          ...(data.reintegrer_stock !== undefined
+            ? { reintegrer_stock: data.reintegrer_stock }
+            : {}),
+          ...(data.depot_id !== undefined ? { depot_id: data.depot_id } : {}),
           reouvrir_source_pour_refacturation: data.reouvrir_source_pour_refacturation,
           montant_brut_ht: data.montant_brut_ht,
           total_remise: data.total_remise,
@@ -1577,6 +1619,50 @@ export class PrismaCreditNotesRepository implements CreditNotesRepository {
       // 4. Recompute customer encours_consomme_tnd under FOR UPDATE lock (zero double counting)
       await this.recomputeCustomerEncours(tx, params.tenantId, existing.client_id, params.userId);
 
+      // 4b. Execute transactional stock return hook (RETOUR_CLIENT) if reintegrer_stock === true
+      let stockMouvementGenere = existing.stock_mouvement_genere;
+      if (params.onInTx) {
+        const refInvLineIds = Array.from(
+          new Set(
+            params.lignes
+              .map((l) => l.facture_ligne_id)
+              .filter((id): id is string => typeof id === "string" && id.length > 0)
+          )
+        );
+        const invoiceLineSourceMap = new Map<
+          string,
+          { facture_id: string; bl_id: string | null }
+        >();
+        if (refInvLineIds.length > 0) {
+          const invLines = await tx.salesInvoiceLine.findMany({
+            where: { tenant_id: params.tenantId, id: { in: refInvLineIds } },
+            select: {
+              id: true,
+              facture_id: true,
+              bl_ligne: { select: { bon_livraison_id: true } }
+            }
+          });
+          for (const il of invLines) {
+            invoiceLineSourceMap.set(il.id, {
+              facture_id: il.facture_id,
+              bl_id: il.bl_ligne?.bon_livraison_id ?? null
+            });
+          }
+        }
+
+        const stockHookRes = await params.onInTx(tx, {
+          finalReference,
+          reintegrerStock: existing.reintegrer_stock,
+          depotId: existing.depot_id ?? null,
+          stockMouvementGenereBefore: existing.stock_mouvement_genere,
+          invoiceLineSourceMap,
+          fallbackInvoiceId: sortedLinks[0]?.facture_id ?? null
+        });
+        if (stockHookRes.stockMouvementGenere) {
+          stockMouvementGenere = true;
+        }
+      }
+
       // 5. Freeze lines & credit note header as VALIDEE
       await tx.salesCreditNoteLine.deleteMany({
         where: { avoir_id: existing.id, tenant_id: params.tenantId }
@@ -1588,6 +1674,7 @@ export class PrismaCreditNotesRepository implements CreditNotesRepository {
           reference_avoir: finalReference,
           has_legal_number: true,
           statut: "VALIDEE",
+          stock_mouvement_genere: stockMouvementGenere,
           validated_by: params.userId,
           validated_at: new Date(),
           sources_reouvertes: sourcesReouvertes,

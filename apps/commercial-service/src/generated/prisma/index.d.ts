@@ -8775,6 +8775,10 @@ export namespace Prisma {
     goods_receipts: number
     supplier_invoices: number
     supplier_credit_notes: number
+    sales_orders: number
+    delivery_notes: number
+    sales_invoices: number
+    sales_credit_notes: number
   }
 
   export type WarehouseCountOutputTypeSelect<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
@@ -8788,6 +8792,10 @@ export namespace Prisma {
     goods_receipts?: boolean | WarehouseCountOutputTypeCountGoods_receiptsArgs
     supplier_invoices?: boolean | WarehouseCountOutputTypeCountSupplier_invoicesArgs
     supplier_credit_notes?: boolean | WarehouseCountOutputTypeCountSupplier_credit_notesArgs
+    sales_orders?: boolean | WarehouseCountOutputTypeCountSales_ordersArgs
+    delivery_notes?: boolean | WarehouseCountOutputTypeCountDelivery_notesArgs
+    sales_invoices?: boolean | WarehouseCountOutputTypeCountSales_invoicesArgs
+    sales_credit_notes?: boolean | WarehouseCountOutputTypeCountSales_credit_notesArgs
   }
 
   // Custom InputTypes
@@ -8869,6 +8877,34 @@ export namespace Prisma {
    */
   export type WarehouseCountOutputTypeCountSupplier_credit_notesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     where?: SupplierCreditNoteWhereInput
+  }
+
+  /**
+   * WarehouseCountOutputType without action
+   */
+  export type WarehouseCountOutputTypeCountSales_ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesOrderWhereInput
+  }
+
+  /**
+   * WarehouseCountOutputType without action
+   */
+  export type WarehouseCountOutputTypeCountDelivery_notesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: DeliveryNoteWhereInput
+  }
+
+  /**
+   * WarehouseCountOutputType without action
+   */
+  export type WarehouseCountOutputTypeCountSales_invoicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesInvoiceWhereInput
+  }
+
+  /**
+   * WarehouseCountOutputType without action
+   */
+  export type WarehouseCountOutputTypeCountSales_credit_notesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    where?: SalesCreditNoteWhereInput
   }
 
 
@@ -41830,6 +41866,7 @@ export namespace Prisma {
     reference_bc_client: string | null
     devis_id: string | null
     client_id: string | null
+    depot_id: string | null
     secteur_zone_id: string | null
     date_commande: Date | null
     date_livraison_prevue: Date | null
@@ -41870,6 +41907,7 @@ export namespace Prisma {
     reference_bc_client: string | null
     devis_id: string | null
     client_id: string | null
+    depot_id: string | null
     secteur_zone_id: string | null
     date_commande: Date | null
     date_livraison_prevue: Date | null
@@ -41910,6 +41948,7 @@ export namespace Prisma {
     reference_bc_client: number
     devis_id: number
     client_id: number
+    depot_id: number
     secteur_zone_id: number
     date_commande: number
     date_livraison_prevue: number
@@ -41981,6 +42020,7 @@ export namespace Prisma {
     reference_bc_client?: true
     devis_id?: true
     client_id?: true
+    depot_id?: true
     secteur_zone_id?: true
     date_commande?: true
     date_livraison_prevue?: true
@@ -42021,6 +42061,7 @@ export namespace Prisma {
     reference_bc_client?: true
     devis_id?: true
     client_id?: true
+    depot_id?: true
     secteur_zone_id?: true
     date_commande?: true
     date_livraison_prevue?: true
@@ -42061,6 +42102,7 @@ export namespace Prisma {
     reference_bc_client?: true
     devis_id?: true
     client_id?: true
+    depot_id?: true
     secteur_zone_id?: true
     date_commande?: true
     date_livraison_prevue?: true
@@ -42191,6 +42233,7 @@ export namespace Prisma {
     reference_bc_client: string | null
     devis_id: string | null
     client_id: string
+    depot_id: string | null
     secteur_zone_id: string
     date_commande: Date
     date_livraison_prevue: Date
@@ -42253,6 +42296,7 @@ export namespace Prisma {
     reference_bc_client?: boolean
     devis_id?: boolean
     client_id?: boolean
+    depot_id?: boolean
     secteur_zone_id?: boolean
     date_commande?: boolean
     date_livraison_prevue?: boolean
@@ -42289,6 +42333,7 @@ export namespace Prisma {
     version_lock?: boolean
     devis?: boolean | SalesOrder$devisArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesOrder$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
@@ -42306,6 +42351,7 @@ export namespace Prisma {
     reference_bc_client?: boolean
     devis_id?: boolean
     client_id?: boolean
+    depot_id?: boolean
     secteur_zone_id?: boolean
     date_commande?: boolean
     date_livraison_prevue?: boolean
@@ -42342,6 +42388,7 @@ export namespace Prisma {
     version_lock?: boolean
     devis?: boolean | SalesOrder$devisArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesOrder$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
@@ -42355,6 +42402,7 @@ export namespace Prisma {
     reference_bc_client?: boolean
     devis_id?: boolean
     client_id?: boolean
+    depot_id?: boolean
     secteur_zone_id?: boolean
     date_commande?: boolean
     date_livraison_prevue?: boolean
@@ -42391,6 +42439,7 @@ export namespace Prisma {
     version_lock?: boolean
     devis?: boolean | SalesOrder$devisArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesOrder$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
@@ -42404,6 +42453,7 @@ export namespace Prisma {
     reference_bc_client?: boolean
     devis_id?: boolean
     client_id?: boolean
+    depot_id?: boolean
     secteur_zone_id?: boolean
     date_commande?: boolean
     date_livraison_prevue?: boolean
@@ -42440,10 +42490,11 @@ export namespace Prisma {
     version_lock?: boolean
   }
 
-  export type SalesOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "numero_commande" | "reference_bc_client" | "devis_id" | "client_id" | "secteur_zone_id" | "date_commande" | "date_livraison_prevue" | "modalite_paiement_id" | "responsable_suivi_id" | "formule_penalite_id" | "statut" | "statut_avant_annulation" | "est_bloquee_encours" | "depassement_encours_tnd" | "debloquee_par_user_id" | "debloquee_at" | "motif_deblocage" | "motif_solde_annul_id" | "demandeur_annulation_id" | "valideur_annulation_id" | "commentaire_cycle" | "commandes_doublons_ids" | "notes" | "total_brut_ht" | "total_remise" | "total_net_ht" | "total_fodec" | "total_base_tva" | "total_tva" | "total_tva_suspendue" | "total_ttc" | "vat_breakdown_json" | "client_snapshot_json" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["salesOrder"]>
+  export type SalesOrderOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "numero_commande" | "reference_bc_client" | "devis_id" | "client_id" | "depot_id" | "secteur_zone_id" | "date_commande" | "date_livraison_prevue" | "modalite_paiement_id" | "responsable_suivi_id" | "formule_penalite_id" | "statut" | "statut_avant_annulation" | "est_bloquee_encours" | "depassement_encours_tnd" | "debloquee_par_user_id" | "debloquee_at" | "motif_deblocage" | "motif_solde_annul_id" | "demandeur_annulation_id" | "valideur_annulation_id" | "commentaire_cycle" | "commandes_doublons_ids" | "notes" | "total_brut_ht" | "total_remise" | "total_net_ht" | "total_fodec" | "total_base_tva" | "total_tva" | "total_tva_suspendue" | "total_ttc" | "vat_breakdown_json" | "client_snapshot_json" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["salesOrder"]>
   export type SalesOrderInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     devis?: boolean | SalesOrder$devisArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesOrder$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
@@ -42456,6 +42507,7 @@ export namespace Prisma {
   export type SalesOrderIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     devis?: boolean | SalesOrder$devisArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesOrder$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
@@ -42464,6 +42516,7 @@ export namespace Prisma {
   export type SalesOrderIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     devis?: boolean | SalesOrder$devisArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesOrder$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesOrder$formule_penaliteArgs<ExtArgs>
@@ -42475,6 +42528,7 @@ export namespace Prisma {
     objects: {
       devis: Prisma.$SalesQuotePayload<ExtArgs> | null
       client: Prisma.$CustomerPayload<ExtArgs>
+      depot: Prisma.$WarehousePayload<ExtArgs> | null
       secteur_zone: Prisma.$SectorZonePayload<ExtArgs>
       modalite_paiement: Prisma.$PaymentTermPayload<ExtArgs>
       formule_penalite: Prisma.$PenaltyFormulaPayload<ExtArgs> | null
@@ -42490,6 +42544,7 @@ export namespace Prisma {
       reference_bc_client: string | null
       devis_id: string | null
       client_id: string
+      depot_id: string | null
       secteur_zone_id: string
       date_commande: Date
       date_livraison_prevue: Date
@@ -42920,6 +42975,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     devis<T extends SalesOrder$devisArgs<ExtArgs> = {}>(args?: Subset<T, SalesOrder$devisArgs<ExtArgs>>): Prisma__SalesQuoteClient<$Result.GetResult<Prisma.$SalesQuotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     client<T extends CustomerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerDefaultArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    depot<T extends SalesOrder$depotArgs<ExtArgs> = {}>(args?: Subset<T, SalesOrder$depotArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     secteur_zone<T extends SectorZoneDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SectorZoneDefaultArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     modalite_paiement<T extends PaymentTermDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTermDefaultArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     formule_penalite<T extends SalesOrder$formule_penaliteArgs<ExtArgs> = {}>(args?: Subset<T, SalesOrder$formule_penaliteArgs<ExtArgs>>): Prisma__PenaltyFormulaClient<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -42962,6 +43018,7 @@ export namespace Prisma {
     readonly reference_bc_client: FieldRef<"SalesOrder", 'String'>
     readonly devis_id: FieldRef<"SalesOrder", 'String'>
     readonly client_id: FieldRef<"SalesOrder", 'String'>
+    readonly depot_id: FieldRef<"SalesOrder", 'String'>
     readonly secteur_zone_id: FieldRef<"SalesOrder", 'String'>
     readonly date_commande: FieldRef<"SalesOrder", 'DateTime'>
     readonly date_livraison_prevue: FieldRef<"SalesOrder", 'DateTime'>
@@ -43408,6 +43465,25 @@ export namespace Prisma {
      */
     include?: SalesQuoteInclude<ExtArgs> | null
     where?: SalesQuoteWhereInput
+  }
+
+  /**
+   * SalesOrder.depot
+   */
+  export type SalesOrder$depotArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    where?: WarehouseWhereInput
   }
 
   /**
@@ -45237,6 +45313,8 @@ export namespace Prisma {
     commande_id: string | null
     valant_bl: boolean | null
     client_id: string | null
+    depot_id: string | null
+    stock_mouvement_genere: boolean | null
     secteur_zone_id: string | null
     modalite_paiement_id: string | null
     formule_penalite_id: string | null
@@ -45289,6 +45367,8 @@ export namespace Prisma {
     commande_id: string | null
     valant_bl: boolean | null
     client_id: string | null
+    depot_id: string | null
+    stock_mouvement_genere: boolean | null
     secteur_zone_id: string | null
     modalite_paiement_id: string | null
     formule_penalite_id: string | null
@@ -45341,6 +45421,8 @@ export namespace Prisma {
     commande_id: number
     valant_bl: number
     client_id: number
+    depot_id: number
+    stock_mouvement_genere: number
     secteur_zone_id: number
     modalite_paiement_id: number
     formule_penalite_id: number
@@ -45440,6 +45522,8 @@ export namespace Prisma {
     commande_id?: true
     valant_bl?: true
     client_id?: true
+    depot_id?: true
+    stock_mouvement_genere?: true
     secteur_zone_id?: true
     modalite_paiement_id?: true
     formule_penalite_id?: true
@@ -45492,6 +45576,8 @@ export namespace Prisma {
     commande_id?: true
     valant_bl?: true
     client_id?: true
+    depot_id?: true
+    stock_mouvement_genere?: true
     secteur_zone_id?: true
     modalite_paiement_id?: true
     formule_penalite_id?: true
@@ -45544,6 +45630,8 @@ export namespace Prisma {
     commande_id?: true
     valant_bl?: true
     client_id?: true
+    depot_id?: true
+    stock_mouvement_genere?: true
     secteur_zone_id?: true
     modalite_paiement_id?: true
     formule_penalite_id?: true
@@ -45686,6 +45774,8 @@ export namespace Prisma {
     commande_id: string | null
     valant_bl: boolean
     client_id: string
+    depot_id: string | null
+    stock_mouvement_genere: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id: string | null
@@ -45760,6 +45850,8 @@ export namespace Prisma {
     commande_id?: boolean
     valant_bl?: boolean
     client_id?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     secteur_zone_id?: boolean
     modalite_paiement_id?: boolean
     formule_penalite_id?: boolean
@@ -45806,6 +45898,7 @@ export namespace Prisma {
     devis?: boolean | SalesInvoice$devisArgs<ExtArgs>
     commande?: boolean | SalesInvoice$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesInvoice$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesInvoice$formule_penaliteArgs<ExtArgs>
@@ -45828,6 +45921,8 @@ export namespace Prisma {
     commande_id?: boolean
     valant_bl?: boolean
     client_id?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     secteur_zone_id?: boolean
     modalite_paiement_id?: boolean
     formule_penalite_id?: boolean
@@ -45874,6 +45969,7 @@ export namespace Prisma {
     devis?: boolean | SalesInvoice$devisArgs<ExtArgs>
     commande?: boolean | SalesInvoice$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesInvoice$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesInvoice$formule_penaliteArgs<ExtArgs>
@@ -45889,6 +45985,8 @@ export namespace Prisma {
     commande_id?: boolean
     valant_bl?: boolean
     client_id?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     secteur_zone_id?: boolean
     modalite_paiement_id?: boolean
     formule_penalite_id?: boolean
@@ -45935,6 +46033,7 @@ export namespace Prisma {
     devis?: boolean | SalesInvoice$devisArgs<ExtArgs>
     commande?: boolean | SalesInvoice$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesInvoice$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesInvoice$formule_penaliteArgs<ExtArgs>
@@ -45950,6 +46049,8 @@ export namespace Prisma {
     commande_id?: boolean
     valant_bl?: boolean
     client_id?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     secteur_zone_id?: boolean
     modalite_paiement_id?: boolean
     formule_penalite_id?: boolean
@@ -45995,11 +46096,12 @@ export namespace Prisma {
     version_lock?: boolean
   }
 
-  export type SalesInvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "reference_facture" | "has_legal_number" | "exercice_comptable" | "devis_id" | "commande_id" | "valant_bl" | "client_id" | "secteur_zone_id" | "modalite_paiement_id" | "formule_penalite_id" | "date_facture" | "date_echeance" | "nb_jours_retard_penalite" | "penalite_calculee_tnd" | "penalite_appliquee_tnd" | "penalite_surchargee" | "penalite_motif_surcharge" | "montant_brut_ht" | "total_remise" | "montant_ht" | "montant_fodec" | "total_base_tva" | "montant_tva" | "total_tva_suspendue" | "timbre_fiscal_applique" | "timbre_fiscal" | "montant_ttc" | "net_a_payer_ttc" | "montant_avoirs_tnd" | "montant_regle_tnd" | "reliquat_tnd" | "vat_suspension_applied" | "vat_suspension_cert_snapshot" | "vat_suspension_po_snapshot" | "montant_lettres_fr" | "montant_lettres_ar" | "ventilation_tva_json" | "client_snapshot_json" | "tenant_snapshot_json" | "notes" | "statut_facture" | "statut_reglement" | "validated_by" | "validated_at" | "motif_annulation_validation" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["salesInvoice"]>
+  export type SalesInvoiceOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "reference_facture" | "has_legal_number" | "exercice_comptable" | "devis_id" | "commande_id" | "valant_bl" | "client_id" | "depot_id" | "stock_mouvement_genere" | "secteur_zone_id" | "modalite_paiement_id" | "formule_penalite_id" | "date_facture" | "date_echeance" | "nb_jours_retard_penalite" | "penalite_calculee_tnd" | "penalite_appliquee_tnd" | "penalite_surchargee" | "penalite_motif_surcharge" | "montant_brut_ht" | "total_remise" | "montant_ht" | "montant_fodec" | "total_base_tva" | "montant_tva" | "total_tva_suspendue" | "timbre_fiscal_applique" | "timbre_fiscal" | "montant_ttc" | "net_a_payer_ttc" | "montant_avoirs_tnd" | "montant_regle_tnd" | "reliquat_tnd" | "vat_suspension_applied" | "vat_suspension_cert_snapshot" | "vat_suspension_po_snapshot" | "montant_lettres_fr" | "montant_lettres_ar" | "ventilation_tva_json" | "client_snapshot_json" | "tenant_snapshot_json" | "notes" | "statut_facture" | "statut_reglement" | "validated_by" | "validated_at" | "motif_annulation_validation" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["salesInvoice"]>
   export type SalesInvoiceInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     devis?: boolean | SalesInvoice$devisArgs<ExtArgs>
     commande?: boolean | SalesInvoice$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesInvoice$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesInvoice$formule_penaliteArgs<ExtArgs>
@@ -46015,6 +46117,7 @@ export namespace Prisma {
     devis?: boolean | SalesInvoice$devisArgs<ExtArgs>
     commande?: boolean | SalesInvoice$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesInvoice$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesInvoice$formule_penaliteArgs<ExtArgs>
@@ -46023,6 +46126,7 @@ export namespace Prisma {
     devis?: boolean | SalesInvoice$devisArgs<ExtArgs>
     commande?: boolean | SalesInvoice$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesInvoice$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     modalite_paiement?: boolean | PaymentTermDefaultArgs<ExtArgs>
     formule_penalite?: boolean | SalesInvoice$formule_penaliteArgs<ExtArgs>
@@ -46034,6 +46138,7 @@ export namespace Prisma {
       devis: Prisma.$SalesQuotePayload<ExtArgs> | null
       commande: Prisma.$SalesOrderPayload<ExtArgs> | null
       client: Prisma.$CustomerPayload<ExtArgs>
+      depot: Prisma.$WarehousePayload<ExtArgs> | null
       secteur_zone: Prisma.$SectorZonePayload<ExtArgs>
       modalite_paiement: Prisma.$PaymentTermPayload<ExtArgs>
       formule_penalite: Prisma.$PenaltyFormulaPayload<ExtArgs> | null
@@ -46054,6 +46159,8 @@ export namespace Prisma {
       commande_id: string | null
       valant_bl: boolean
       client_id: string
+      depot_id: string | null
+      stock_mouvement_genere: boolean
       secteur_zone_id: string
       modalite_paiement_id: string
       formule_penalite_id: string | null
@@ -46494,6 +46601,7 @@ export namespace Prisma {
     devis<T extends SalesInvoice$devisArgs<ExtArgs> = {}>(args?: Subset<T, SalesInvoice$devisArgs<ExtArgs>>): Prisma__SalesQuoteClient<$Result.GetResult<Prisma.$SalesQuotePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     commande<T extends SalesInvoice$commandeArgs<ExtArgs> = {}>(args?: Subset<T, SalesInvoice$commandeArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     client<T extends CustomerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerDefaultArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    depot<T extends SalesInvoice$depotArgs<ExtArgs> = {}>(args?: Subset<T, SalesInvoice$depotArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     secteur_zone<T extends SectorZoneDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SectorZoneDefaultArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     modalite_paiement<T extends PaymentTermDefaultArgs<ExtArgs> = {}>(args?: Subset<T, PaymentTermDefaultArgs<ExtArgs>>): Prisma__PaymentTermClient<$Result.GetResult<Prisma.$PaymentTermPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     formule_penalite<T extends SalesInvoice$formule_penaliteArgs<ExtArgs> = {}>(args?: Subset<T, SalesInvoice$formule_penaliteArgs<ExtArgs>>): Prisma__PenaltyFormulaClient<$Result.GetResult<Prisma.$PenaltyFormulaPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
@@ -46541,6 +46649,8 @@ export namespace Prisma {
     readonly commande_id: FieldRef<"SalesInvoice", 'String'>
     readonly valant_bl: FieldRef<"SalesInvoice", 'Boolean'>
     readonly client_id: FieldRef<"SalesInvoice", 'String'>
+    readonly depot_id: FieldRef<"SalesInvoice", 'String'>
+    readonly stock_mouvement_genere: FieldRef<"SalesInvoice", 'Boolean'>
     readonly secteur_zone_id: FieldRef<"SalesInvoice", 'String'>
     readonly modalite_paiement_id: FieldRef<"SalesInvoice", 'String'>
     readonly formule_penalite_id: FieldRef<"SalesInvoice", 'String'>
@@ -47015,6 +47125,25 @@ export namespace Prisma {
      */
     include?: SalesOrderInclude<ExtArgs> | null
     where?: SalesOrderWhereInput
+  }
+
+  /**
+   * SalesInvoice.depot
+   */
+  export type SalesInvoice$depotArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    where?: WarehouseWhereInput
   }
 
   /**
@@ -50088,6 +50217,9 @@ export namespace Prisma {
     motif_id: string | null
     commentaire_motif: string | null
     rembourser_timbre: boolean | null
+    reintegrer_stock: boolean | null
+    depot_id: string | null
+    stock_mouvement_genere: boolean | null
     reouvrir_source_pour_refacturation: boolean | null
     sources_reouvertes: boolean | null
     sources_reouvertes_at: Date | null
@@ -50132,6 +50264,9 @@ export namespace Prisma {
     motif_id: string | null
     commentaire_motif: string | null
     rembourser_timbre: boolean | null
+    reintegrer_stock: boolean | null
+    depot_id: string | null
+    stock_mouvement_genere: boolean | null
     reouvrir_source_pour_refacturation: boolean | null
     sources_reouvertes: boolean | null
     sources_reouvertes_at: Date | null
@@ -50176,6 +50311,9 @@ export namespace Prisma {
     motif_id: number
     commentaire_motif: number
     rembourser_timbre: number
+    reintegrer_stock: number
+    depot_id: number
+    stock_mouvement_genere: number
     reouvrir_source_pour_refacturation: number
     sources_reouvertes: number
     sources_reouvertes_at: number
@@ -50255,6 +50393,9 @@ export namespace Prisma {
     motif_id?: true
     commentaire_motif?: true
     rembourser_timbre?: true
+    reintegrer_stock?: true
+    depot_id?: true
+    stock_mouvement_genere?: true
     reouvrir_source_pour_refacturation?: true
     sources_reouvertes?: true
     sources_reouvertes_at?: true
@@ -50299,6 +50440,9 @@ export namespace Prisma {
     motif_id?: true
     commentaire_motif?: true
     rembourser_timbre?: true
+    reintegrer_stock?: true
+    depot_id?: true
+    stock_mouvement_genere?: true
     reouvrir_source_pour_refacturation?: true
     sources_reouvertes?: true
     sources_reouvertes_at?: true
@@ -50343,6 +50487,9 @@ export namespace Prisma {
     motif_id?: true
     commentaire_motif?: true
     rembourser_timbre?: true
+    reintegrer_stock?: true
+    depot_id?: true
+    stock_mouvement_genere?: true
     reouvrir_source_pour_refacturation?: true
     sources_reouvertes?: true
     sources_reouvertes_at?: true
@@ -50477,6 +50624,9 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif: string | null
     rembourser_timbre: boolean
+    reintegrer_stock: boolean
+    depot_id: string | null
+    stock_mouvement_genere: boolean
     reouvrir_source_pour_refacturation: boolean
     sources_reouvertes: boolean
     sources_reouvertes_at: Date | null
@@ -50543,6 +50693,9 @@ export namespace Prisma {
     motif_id?: boolean
     commentaire_motif?: boolean
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: boolean
@@ -50576,6 +50729,7 @@ export namespace Prisma {
     updated_by?: boolean
     version_lock?: boolean
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesCreditNote$depotArgs<ExtArgs>
     motif?: boolean | ReasonActionDefaultArgs<ExtArgs>
     lignes?: boolean | SalesCreditNote$lignesArgs<ExtArgs>
     factures?: boolean | SalesCreditNote$facturesArgs<ExtArgs>
@@ -50595,6 +50749,9 @@ export namespace Prisma {
     motif_id?: boolean
     commentaire_motif?: boolean
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: boolean
@@ -50628,6 +50785,7 @@ export namespace Prisma {
     updated_by?: boolean
     version_lock?: boolean
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesCreditNote$depotArgs<ExtArgs>
     motif?: boolean | ReasonActionDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["salesCreditNote"]>
 
@@ -50644,6 +50802,9 @@ export namespace Prisma {
     motif_id?: boolean
     commentaire_motif?: boolean
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: boolean
@@ -50677,6 +50838,7 @@ export namespace Prisma {
     updated_by?: boolean
     version_lock?: boolean
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesCreditNote$depotArgs<ExtArgs>
     motif?: boolean | ReasonActionDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["salesCreditNote"]>
 
@@ -50693,6 +50855,9 @@ export namespace Prisma {
     motif_id?: boolean
     commentaire_motif?: boolean
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: boolean
@@ -50727,9 +50892,10 @@ export namespace Prisma {
     version_lock?: boolean
   }
 
-  export type SalesCreditNoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "reference_avoir" | "has_legal_number" | "exercice_comptable" | "client_id" | "type_avoir" | "nature_avoir" | "date_avoir" | "motif_id" | "commentaire_motif" | "rembourser_timbre" | "reouvrir_source_pour_refacturation" | "sources_reouvertes" | "sources_reouvertes_at" | "sources_reouvertes_par" | "motif_reouverture_sources" | "accounting_sign" | "montant_brut_ht" | "total_remise" | "montant_ht" | "montant_fodec" | "total_base_tva" | "montant_tva" | "total_tva_suspendue" | "timbre_fiscal" | "montant_ttc" | "vat_suspension_applied" | "vat_suspension_cert_snapshot" | "vat_suspension_po_snapshot" | "montant_lettres_fr" | "montant_lettres_ar" | "ventilation_tva_json" | "client_snapshot_json" | "tenant_snapshot_json" | "notes" | "statut" | "validated_by" | "validated_at" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["salesCreditNote"]>
+  export type SalesCreditNoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "reference_avoir" | "has_legal_number" | "exercice_comptable" | "client_id" | "type_avoir" | "nature_avoir" | "date_avoir" | "motif_id" | "commentaire_motif" | "rembourser_timbre" | "reintegrer_stock" | "depot_id" | "stock_mouvement_genere" | "reouvrir_source_pour_refacturation" | "sources_reouvertes" | "sources_reouvertes_at" | "sources_reouvertes_par" | "motif_reouverture_sources" | "accounting_sign" | "montant_brut_ht" | "total_remise" | "montant_ht" | "montant_fodec" | "total_base_tva" | "montant_tva" | "total_tva_suspendue" | "timbre_fiscal" | "montant_ttc" | "vat_suspension_applied" | "vat_suspension_cert_snapshot" | "vat_suspension_po_snapshot" | "montant_lettres_fr" | "montant_lettres_ar" | "ventilation_tva_json" | "client_snapshot_json" | "tenant_snapshot_json" | "notes" | "statut" | "validated_by" | "validated_at" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["salesCreditNote"]>
   export type SalesCreditNoteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesCreditNote$depotArgs<ExtArgs>
     motif?: boolean | ReasonActionDefaultArgs<ExtArgs>
     lignes?: boolean | SalesCreditNote$lignesArgs<ExtArgs>
     factures?: boolean | SalesCreditNote$facturesArgs<ExtArgs>
@@ -50737,10 +50903,12 @@ export namespace Prisma {
   }
   export type SalesCreditNoteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesCreditNote$depotArgs<ExtArgs>
     motif?: boolean | ReasonActionDefaultArgs<ExtArgs>
   }
   export type SalesCreditNoteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | SalesCreditNote$depotArgs<ExtArgs>
     motif?: boolean | ReasonActionDefaultArgs<ExtArgs>
   }
 
@@ -50748,6 +50916,7 @@ export namespace Prisma {
     name: "SalesCreditNote"
     objects: {
       client: Prisma.$CustomerPayload<ExtArgs>
+      depot: Prisma.$WarehousePayload<ExtArgs> | null
       motif: Prisma.$ReasonActionPayload<ExtArgs>
       lignes: Prisma.$SalesCreditNoteLinePayload<ExtArgs>[]
       factures: Prisma.$CreditNoteInvoiceLinkPayload<ExtArgs>[]
@@ -50765,6 +50934,9 @@ export namespace Prisma {
       motif_id: string
       commentaire_motif: string | null
       rembourser_timbre: boolean
+      reintegrer_stock: boolean
+      depot_id: string | null
+      stock_mouvement_genere: boolean
       reouvrir_source_pour_refacturation: boolean
       sources_reouvertes: boolean
       sources_reouvertes_at: Date | null
@@ -51192,6 +51364,7 @@ export namespace Prisma {
   export interface Prisma__SalesCreditNoteClient<T, Null = never, ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs, GlobalOmitOptions = {}> extends Prisma.PrismaPromise<T> {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     client<T extends CustomerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerDefaultArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    depot<T extends SalesCreditNote$depotArgs<ExtArgs> = {}>(args?: Subset<T, SalesCreditNote$depotArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     motif<T extends ReasonActionDefaultArgs<ExtArgs> = {}>(args?: Subset<T, ReasonActionDefaultArgs<ExtArgs>>): Prisma__ReasonActionClient<$Result.GetResult<Prisma.$ReasonActionPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     lignes<T extends SalesCreditNote$lignesArgs<ExtArgs> = {}>(args?: Subset<T, SalesCreditNote$lignesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesCreditNoteLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     factures<T extends SalesCreditNote$facturesArgs<ExtArgs> = {}>(args?: Subset<T, SalesCreditNote$facturesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$CreditNoteInvoiceLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -51236,6 +51409,9 @@ export namespace Prisma {
     readonly motif_id: FieldRef<"SalesCreditNote", 'String'>
     readonly commentaire_motif: FieldRef<"SalesCreditNote", 'String'>
     readonly rembourser_timbre: FieldRef<"SalesCreditNote", 'Boolean'>
+    readonly reintegrer_stock: FieldRef<"SalesCreditNote", 'Boolean'>
+    readonly depot_id: FieldRef<"SalesCreditNote", 'String'>
+    readonly stock_mouvement_genere: FieldRef<"SalesCreditNote", 'Boolean'>
     readonly reouvrir_source_pour_refacturation: FieldRef<"SalesCreditNote", 'Boolean'>
     readonly sources_reouvertes: FieldRef<"SalesCreditNote", 'Boolean'>
     readonly sources_reouvertes_at: FieldRef<"SalesCreditNote", 'DateTime'>
@@ -51661,6 +51837,25 @@ export namespace Prisma {
      * Limit how many SalesCreditNotes to delete.
      */
     limit?: number
+  }
+
+  /**
+   * SalesCreditNote.depot
+   */
+  export type SalesCreditNote$depotArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    where?: WarehouseWhereInput
   }
 
   /**
@@ -54422,6 +54617,8 @@ export namespace Prisma {
     type_document: $Enums.DeliveryNoteType | null
     commande_id: string | null
     client_id: string | null
+    depot_id: string | null
+    stock_mouvement_genere: boolean | null
     secteur_zone_id: string | null
     date_livraison: Date | null
     adresse_livraison: string | null
@@ -54460,6 +54657,8 @@ export namespace Prisma {
     type_document: $Enums.DeliveryNoteType | null
     commande_id: string | null
     client_id: string | null
+    depot_id: string | null
+    stock_mouvement_genere: boolean | null
     secteur_zone_id: string | null
     date_livraison: Date | null
     adresse_livraison: string | null
@@ -54498,6 +54697,8 @@ export namespace Prisma {
     type_document: number
     commande_id: number
     client_id: number
+    depot_id: number
+    stock_mouvement_genere: number
     secteur_zone_id: number
     date_livraison: number
     adresse_livraison: number
@@ -54567,6 +54768,8 @@ export namespace Prisma {
     type_document?: true
     commande_id?: true
     client_id?: true
+    depot_id?: true
+    stock_mouvement_genere?: true
     secteur_zone_id?: true
     date_livraison?: true
     adresse_livraison?: true
@@ -54605,6 +54808,8 @@ export namespace Prisma {
     type_document?: true
     commande_id?: true
     client_id?: true
+    depot_id?: true
+    stock_mouvement_genere?: true
     secteur_zone_id?: true
     date_livraison?: true
     adresse_livraison?: true
@@ -54643,6 +54848,8 @@ export namespace Prisma {
     type_document?: true
     commande_id?: true
     client_id?: true
+    depot_id?: true
+    stock_mouvement_genere?: true
     secteur_zone_id?: true
     date_livraison?: true
     adresse_livraison?: true
@@ -54771,6 +54978,8 @@ export namespace Prisma {
     type_document: $Enums.DeliveryNoteType
     commande_id: string | null
     client_id: string
+    depot_id: string | null
+    stock_mouvement_genere: boolean
     secteur_zone_id: string
     date_livraison: Date
     adresse_livraison: string | null
@@ -54831,6 +55040,8 @@ export namespace Prisma {
     type_document?: boolean
     commande_id?: boolean
     client_id?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     secteur_zone_id?: boolean
     date_livraison?: boolean
     adresse_livraison?: boolean
@@ -54863,6 +55074,7 @@ export namespace Prisma {
     version_lock?: boolean
     commande?: boolean | DeliveryNote$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | DeliveryNote$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     lignes?: boolean | DeliveryNote$lignesArgs<ExtArgs>
     invoice_links?: boolean | DeliveryNote$invoice_linksArgs<ExtArgs>
@@ -54878,6 +55090,8 @@ export namespace Prisma {
     type_document?: boolean
     commande_id?: boolean
     client_id?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     secteur_zone_id?: boolean
     date_livraison?: boolean
     adresse_livraison?: boolean
@@ -54910,6 +55124,7 @@ export namespace Prisma {
     version_lock?: boolean
     commande?: boolean | DeliveryNote$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | DeliveryNote$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["deliveryNote"]>
 
@@ -54922,6 +55137,8 @@ export namespace Prisma {
     type_document?: boolean
     commande_id?: boolean
     client_id?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     secteur_zone_id?: boolean
     date_livraison?: boolean
     adresse_livraison?: boolean
@@ -54954,6 +55171,7 @@ export namespace Prisma {
     version_lock?: boolean
     commande?: boolean | DeliveryNote$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | DeliveryNote$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["deliveryNote"]>
 
@@ -54966,6 +55184,8 @@ export namespace Prisma {
     type_document?: boolean
     commande_id?: boolean
     client_id?: boolean
+    depot_id?: boolean
+    stock_mouvement_genere?: boolean
     secteur_zone_id?: boolean
     date_livraison?: boolean
     adresse_livraison?: boolean
@@ -54998,10 +55218,11 @@ export namespace Prisma {
     version_lock?: boolean
   }
 
-  export type DeliveryNoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "numero_bl" | "has_legal_number" | "exercice_comptable" | "type_document" | "commande_id" | "client_id" | "secteur_zone_id" | "date_livraison" | "adresse_livraison" | "transporteur" | "immatriculation_vehicule" | "nom_chauffeur" | "observations" | "imprimer_valorise" | "statut" | "validated_by" | "validated_at" | "motif_annulation" | "cancelled_by" | "cancelled_at" | "montant_brut_ht" | "total_remise" | "montant_ht" | "montant_fodec" | "total_base_tva" | "montant_tva" | "total_tva_suspendue" | "montant_ttc" | "ventilation_tva_json" | "client_snapshot_json" | "tenant_snapshot_json" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["deliveryNote"]>
+  export type DeliveryNoteOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "tenant_id" | "numero_bl" | "has_legal_number" | "exercice_comptable" | "type_document" | "commande_id" | "client_id" | "depot_id" | "stock_mouvement_genere" | "secteur_zone_id" | "date_livraison" | "adresse_livraison" | "transporteur" | "immatriculation_vehicule" | "nom_chauffeur" | "observations" | "imprimer_valorise" | "statut" | "validated_by" | "validated_at" | "motif_annulation" | "cancelled_by" | "cancelled_at" | "montant_brut_ht" | "total_remise" | "montant_ht" | "montant_fodec" | "total_base_tva" | "montant_tva" | "total_tva_suspendue" | "montant_ttc" | "ventilation_tva_json" | "client_snapshot_json" | "tenant_snapshot_json" | "created_at" | "created_by" | "updated_at" | "updated_by" | "version_lock", ExtArgs["result"]["deliveryNote"]>
   export type DeliveryNoteInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     commande?: boolean | DeliveryNote$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | DeliveryNote$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
     lignes?: boolean | DeliveryNote$lignesArgs<ExtArgs>
     invoice_links?: boolean | DeliveryNote$invoice_linksArgs<ExtArgs>
@@ -55010,11 +55231,13 @@ export namespace Prisma {
   export type DeliveryNoteIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     commande?: boolean | DeliveryNote$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | DeliveryNote$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
   }
   export type DeliveryNoteIncludeUpdateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     commande?: boolean | DeliveryNote$commandeArgs<ExtArgs>
     client?: boolean | CustomerDefaultArgs<ExtArgs>
+    depot?: boolean | DeliveryNote$depotArgs<ExtArgs>
     secteur_zone?: boolean | SectorZoneDefaultArgs<ExtArgs>
   }
 
@@ -55023,6 +55246,7 @@ export namespace Prisma {
     objects: {
       commande: Prisma.$SalesOrderPayload<ExtArgs> | null
       client: Prisma.$CustomerPayload<ExtArgs>
+      depot: Prisma.$WarehousePayload<ExtArgs> | null
       secteur_zone: Prisma.$SectorZonePayload<ExtArgs>
       lignes: Prisma.$DeliveryNoteLinePayload<ExtArgs>[]
       invoice_links: Prisma.$InvoiceDeliveryNoteLinkPayload<ExtArgs>[]
@@ -55036,6 +55260,8 @@ export namespace Prisma {
       type_document: $Enums.DeliveryNoteType
       commande_id: string | null
       client_id: string
+      depot_id: string | null
+      stock_mouvement_genere: boolean
       secteur_zone_id: string
       date_livraison: Date
       adresse_livraison: string | null
@@ -55462,6 +55688,7 @@ export namespace Prisma {
     readonly [Symbol.toStringTag]: "PrismaPromise"
     commande<T extends DeliveryNote$commandeArgs<ExtArgs> = {}>(args?: Subset<T, DeliveryNote$commandeArgs<ExtArgs>>): Prisma__SalesOrderClient<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     client<T extends CustomerDefaultArgs<ExtArgs> = {}>(args?: Subset<T, CustomerDefaultArgs<ExtArgs>>): Prisma__CustomerClient<$Result.GetResult<Prisma.$CustomerPayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
+    depot<T extends DeliveryNote$depotArgs<ExtArgs> = {}>(args?: Subset<T, DeliveryNote$depotArgs<ExtArgs>>): Prisma__WarehouseClient<$Result.GetResult<Prisma.$WarehousePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | null, null, ExtArgs, GlobalOmitOptions>
     secteur_zone<T extends SectorZoneDefaultArgs<ExtArgs> = {}>(args?: Subset<T, SectorZoneDefaultArgs<ExtArgs>>): Prisma__SectorZoneClient<$Result.GetResult<Prisma.$SectorZonePayload<ExtArgs>, T, "findUniqueOrThrow", GlobalOmitOptions> | Null, Null, ExtArgs, GlobalOmitOptions>
     lignes<T extends DeliveryNote$lignesArgs<ExtArgs> = {}>(args?: Subset<T, DeliveryNote$lignesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DeliveryNoteLinePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     invoice_links<T extends DeliveryNote$invoice_linksArgs<ExtArgs> = {}>(args?: Subset<T, DeliveryNote$invoice_linksArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$InvoiceDeliveryNoteLinkPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
@@ -55502,6 +55729,8 @@ export namespace Prisma {
     readonly type_document: FieldRef<"DeliveryNote", 'DeliveryNoteType'>
     readonly commande_id: FieldRef<"DeliveryNote", 'String'>
     readonly client_id: FieldRef<"DeliveryNote", 'String'>
+    readonly depot_id: FieldRef<"DeliveryNote", 'String'>
+    readonly stock_mouvement_genere: FieldRef<"DeliveryNote", 'Boolean'>
     readonly secteur_zone_id: FieldRef<"DeliveryNote", 'String'>
     readonly date_livraison: FieldRef<"DeliveryNote", 'DateTime'>
     readonly adresse_livraison: FieldRef<"DeliveryNote", 'String'>
@@ -55944,6 +56173,25 @@ export namespace Prisma {
      */
     include?: SalesOrderInclude<ExtArgs> | null
     where?: SalesOrderWhereInput
+  }
+
+  /**
+   * DeliveryNote.depot
+   */
+  export type DeliveryNote$depotArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the Warehouse
+     */
+    select?: WarehouseSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the Warehouse
+     */
+    omit?: WarehouseOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: WarehouseInclude<ExtArgs> | null
+    where?: WarehouseWhereInput
   }
 
   /**
@@ -71051,6 +71299,10 @@ export namespace Prisma {
     goods_receipts?: boolean | Warehouse$goods_receiptsArgs<ExtArgs>
     supplier_invoices?: boolean | Warehouse$supplier_invoicesArgs<ExtArgs>
     supplier_credit_notes?: boolean | Warehouse$supplier_credit_notesArgs<ExtArgs>
+    sales_orders?: boolean | Warehouse$sales_ordersArgs<ExtArgs>
+    delivery_notes?: boolean | Warehouse$delivery_notesArgs<ExtArgs>
+    sales_invoices?: boolean | Warehouse$sales_invoicesArgs<ExtArgs>
+    sales_credit_notes?: boolean | Warehouse$sales_credit_notesArgs<ExtArgs>
     _count?: boolean | WarehouseCountOutputTypeDefaultArgs<ExtArgs>
   }, ExtArgs["result"]["warehouse"]>
 
@@ -71117,6 +71369,10 @@ export namespace Prisma {
     goods_receipts?: boolean | Warehouse$goods_receiptsArgs<ExtArgs>
     supplier_invoices?: boolean | Warehouse$supplier_invoicesArgs<ExtArgs>
     supplier_credit_notes?: boolean | Warehouse$supplier_credit_notesArgs<ExtArgs>
+    sales_orders?: boolean | Warehouse$sales_ordersArgs<ExtArgs>
+    delivery_notes?: boolean | Warehouse$delivery_notesArgs<ExtArgs>
+    sales_invoices?: boolean | Warehouse$sales_invoicesArgs<ExtArgs>
+    sales_credit_notes?: boolean | Warehouse$sales_credit_notesArgs<ExtArgs>
     _count?: boolean | WarehouseCountOutputTypeDefaultArgs<ExtArgs>
   }
   export type WarehouseIncludeCreateManyAndReturn<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {}
@@ -71135,6 +71391,10 @@ export namespace Prisma {
       goods_receipts: Prisma.$GoodsReceiptPayload<ExtArgs>[]
       supplier_invoices: Prisma.$SupplierInvoicePayload<ExtArgs>[]
       supplier_credit_notes: Prisma.$SupplierCreditNotePayload<ExtArgs>[]
+      sales_orders: Prisma.$SalesOrderPayload<ExtArgs>[]
+      delivery_notes: Prisma.$DeliveryNotePayload<ExtArgs>[]
+      sales_invoices: Prisma.$SalesInvoicePayload<ExtArgs>[]
+      sales_credit_notes: Prisma.$SalesCreditNotePayload<ExtArgs>[]
     }
     scalars: $Extensions.GetPayloadResult<{
       id: string
@@ -71555,6 +71815,10 @@ export namespace Prisma {
     goods_receipts<T extends Warehouse$goods_receiptsArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$goods_receiptsArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$GoodsReceiptPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     supplier_invoices<T extends Warehouse$supplier_invoicesArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$supplier_invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     supplier_credit_notes<T extends Warehouse$supplier_credit_notesArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$supplier_credit_notesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SupplierCreditNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sales_orders<T extends Warehouse$sales_ordersArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$sales_ordersArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesOrderPayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    delivery_notes<T extends Warehouse$delivery_notesArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$delivery_notesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$DeliveryNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sales_invoices<T extends Warehouse$sales_invoicesArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$sales_invoicesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesInvoicePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
+    sales_credit_notes<T extends Warehouse$sales_credit_notesArgs<ExtArgs> = {}>(args?: Subset<T, Warehouse$sales_credit_notesArgs<ExtArgs>>): Prisma.PrismaPromise<$Result.GetResult<Prisma.$SalesCreditNotePayload<ExtArgs>, T, "findMany", GlobalOmitOptions> | Null>
     /**
      * Attaches callbacks for the resolution and/or rejection of the Promise.
      * @param onfulfilled The callback to execute when the Promise is resolved.
@@ -72223,6 +72487,102 @@ export namespace Prisma {
     take?: number
     skip?: number
     distinct?: SupplierCreditNoteScalarFieldEnum | SupplierCreditNoteScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse.sales_orders
+   */
+  export type Warehouse$sales_ordersArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesOrder
+     */
+    select?: SalesOrderSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesOrder
+     */
+    omit?: SalesOrderOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesOrderInclude<ExtArgs> | null
+    where?: SalesOrderWhereInput
+    orderBy?: SalesOrderOrderByWithRelationInput | SalesOrderOrderByWithRelationInput[]
+    cursor?: SalesOrderWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesOrderScalarFieldEnum | SalesOrderScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse.delivery_notes
+   */
+  export type Warehouse$delivery_notesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the DeliveryNote
+     */
+    select?: DeliveryNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the DeliveryNote
+     */
+    omit?: DeliveryNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: DeliveryNoteInclude<ExtArgs> | null
+    where?: DeliveryNoteWhereInput
+    orderBy?: DeliveryNoteOrderByWithRelationInput | DeliveryNoteOrderByWithRelationInput[]
+    cursor?: DeliveryNoteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: DeliveryNoteScalarFieldEnum | DeliveryNoteScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse.sales_invoices
+   */
+  export type Warehouse$sales_invoicesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesInvoice
+     */
+    select?: SalesInvoiceSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesInvoice
+     */
+    omit?: SalesInvoiceOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesInvoiceInclude<ExtArgs> | null
+    where?: SalesInvoiceWhereInput
+    orderBy?: SalesInvoiceOrderByWithRelationInput | SalesInvoiceOrderByWithRelationInput[]
+    cursor?: SalesInvoiceWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesInvoiceScalarFieldEnum | SalesInvoiceScalarFieldEnum[]
+  }
+
+  /**
+   * Warehouse.sales_credit_notes
+   */
+  export type Warehouse$sales_credit_notesArgs<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
+    /**
+     * Select specific fields to fetch from the SalesCreditNote
+     */
+    select?: SalesCreditNoteSelect<ExtArgs> | null
+    /**
+     * Omit specific fields from the SalesCreditNote
+     */
+    omit?: SalesCreditNoteOmit<ExtArgs> | null
+    /**
+     * Choose, which related nodes to fetch as well
+     */
+    include?: SalesCreditNoteInclude<ExtArgs> | null
+    where?: SalesCreditNoteWhereInput
+    orderBy?: SalesCreditNoteOrderByWithRelationInput | SalesCreditNoteOrderByWithRelationInput[]
+    cursor?: SalesCreditNoteWhereUniqueInput
+    take?: number
+    skip?: number
+    distinct?: SalesCreditNoteScalarFieldEnum | SalesCreditNoteScalarFieldEnum[]
   }
 
   /**
@@ -95398,6 +95758,7 @@ export namespace Prisma {
     reference_bc_client: 'reference_bc_client',
     devis_id: 'devis_id',
     client_id: 'client_id',
+    depot_id: 'depot_id',
     secteur_zone_id: 'secteur_zone_id',
     date_commande: 'date_commande',
     date_livraison_prevue: 'date_livraison_prevue',
@@ -95487,6 +95848,8 @@ export namespace Prisma {
     commande_id: 'commande_id',
     valant_bl: 'valant_bl',
     client_id: 'client_id',
+    depot_id: 'depot_id',
+    stock_mouvement_genere: 'stock_mouvement_genere',
     secteur_zone_id: 'secteur_zone_id',
     modalite_paiement_id: 'modalite_paiement_id',
     formule_penalite_id: 'formule_penalite_id',
@@ -95603,6 +95966,9 @@ export namespace Prisma {
     motif_id: 'motif_id',
     commentaire_motif: 'commentaire_motif',
     rembourser_timbre: 'rembourser_timbre',
+    reintegrer_stock: 'reintegrer_stock',
+    depot_id: 'depot_id',
+    stock_mouvement_genere: 'stock_mouvement_genere',
     reouvrir_source_pour_refacturation: 'reouvrir_source_pour_refacturation',
     sources_reouvertes: 'sources_reouvertes',
     sources_reouvertes_at: 'sources_reouvertes_at',
@@ -95695,6 +96061,8 @@ export namespace Prisma {
     type_document: 'type_document',
     commande_id: 'commande_id',
     client_id: 'client_id',
+    depot_id: 'depot_id',
+    stock_mouvement_genere: 'stock_mouvement_genere',
     secteur_zone_id: 'secteur_zone_id',
     date_livraison: 'date_livraison',
     adresse_livraison: 'adresse_livraison',
@@ -100374,6 +100742,7 @@ export namespace Prisma {
     reference_bc_client?: StringNullableFilter<"SalesOrder"> | string | null
     devis_id?: UuidNullableFilter<"SalesOrder"> | string | null
     client_id?: UuidFilter<"SalesOrder"> | string
+    depot_id?: UuidNullableFilter<"SalesOrder"> | string | null
     secteur_zone_id?: UuidFilter<"SalesOrder"> | string
     date_commande?: DateTimeFilter<"SalesOrder"> | Date | string
     date_livraison_prevue?: DateTimeFilter<"SalesOrder"> | Date | string
@@ -100410,6 +100779,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"SalesOrder"> | number
     devis?: XOR<SalesQuoteNullableScalarRelationFilter, SalesQuoteWhereInput> | null
     client?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    depot?: XOR<WarehouseNullableScalarRelationFilter, WarehouseWhereInput> | null
     secteur_zone?: XOR<SectorZoneScalarRelationFilter, SectorZoneWhereInput>
     modalite_paiement?: XOR<PaymentTermScalarRelationFilter, PaymentTermWhereInput>
     formule_penalite?: XOR<PenaltyFormulaNullableScalarRelationFilter, PenaltyFormulaWhereInput> | null
@@ -100426,6 +100796,7 @@ export namespace Prisma {
     reference_bc_client?: SortOrderInput | SortOrder
     devis_id?: SortOrderInput | SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrderInput | SortOrder
     secteur_zone_id?: SortOrder
     date_commande?: SortOrder
     date_livraison_prevue?: SortOrder
@@ -100462,6 +100833,7 @@ export namespace Prisma {
     version_lock?: SortOrder
     devis?: SalesQuoteOrderByWithRelationInput
     client?: CustomerOrderByWithRelationInput
+    depot?: WarehouseOrderByWithRelationInput
     secteur_zone?: SectorZoneOrderByWithRelationInput
     modalite_paiement?: PaymentTermOrderByWithRelationInput
     formule_penalite?: PenaltyFormulaOrderByWithRelationInput
@@ -100482,6 +100854,7 @@ export namespace Prisma {
     reference_bc_client?: StringNullableFilter<"SalesOrder"> | string | null
     devis_id?: UuidNullableFilter<"SalesOrder"> | string | null
     client_id?: UuidFilter<"SalesOrder"> | string
+    depot_id?: UuidNullableFilter<"SalesOrder"> | string | null
     secteur_zone_id?: UuidFilter<"SalesOrder"> | string
     date_commande?: DateTimeFilter<"SalesOrder"> | Date | string
     date_livraison_prevue?: DateTimeFilter<"SalesOrder"> | Date | string
@@ -100518,6 +100891,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"SalesOrder"> | number
     devis?: XOR<SalesQuoteNullableScalarRelationFilter, SalesQuoteWhereInput> | null
     client?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    depot?: XOR<WarehouseNullableScalarRelationFilter, WarehouseWhereInput> | null
     secteur_zone?: XOR<SectorZoneScalarRelationFilter, SectorZoneWhereInput>
     modalite_paiement?: XOR<PaymentTermScalarRelationFilter, PaymentTermWhereInput>
     formule_penalite?: XOR<PenaltyFormulaNullableScalarRelationFilter, PenaltyFormulaWhereInput> | null
@@ -100534,6 +100908,7 @@ export namespace Prisma {
     reference_bc_client?: SortOrderInput | SortOrder
     devis_id?: SortOrderInput | SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrderInput | SortOrder
     secteur_zone_id?: SortOrder
     date_commande?: SortOrder
     date_livraison_prevue?: SortOrder
@@ -100585,6 +100960,7 @@ export namespace Prisma {
     reference_bc_client?: StringNullableWithAggregatesFilter<"SalesOrder"> | string | null
     devis_id?: UuidNullableWithAggregatesFilter<"SalesOrder"> | string | null
     client_id?: UuidWithAggregatesFilter<"SalesOrder"> | string
+    depot_id?: UuidNullableWithAggregatesFilter<"SalesOrder"> | string | null
     secteur_zone_id?: UuidWithAggregatesFilter<"SalesOrder"> | string
     date_commande?: DateTimeWithAggregatesFilter<"SalesOrder"> | Date | string
     date_livraison_prevue?: DateTimeWithAggregatesFilter<"SalesOrder"> | Date | string
@@ -100851,6 +101227,8 @@ export namespace Prisma {
     commande_id?: UuidNullableFilter<"SalesInvoice"> | string | null
     valant_bl?: BoolFilter<"SalesInvoice"> | boolean
     client_id?: UuidFilter<"SalesInvoice"> | string
+    depot_id?: UuidNullableFilter<"SalesInvoice"> | string | null
+    stock_mouvement_genere?: BoolFilter<"SalesInvoice"> | boolean
     secteur_zone_id?: UuidFilter<"SalesInvoice"> | string
     modalite_paiement_id?: UuidFilter<"SalesInvoice"> | string
     formule_penalite_id?: UuidNullableFilter<"SalesInvoice"> | string | null
@@ -100897,6 +101275,7 @@ export namespace Prisma {
     devis?: XOR<SalesQuoteNullableScalarRelationFilter, SalesQuoteWhereInput> | null
     commande?: XOR<SalesOrderNullableScalarRelationFilter, SalesOrderWhereInput> | null
     client?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    depot?: XOR<WarehouseNullableScalarRelationFilter, WarehouseWhereInput> | null
     secteur_zone?: XOR<SectorZoneScalarRelationFilter, SectorZoneWhereInput>
     modalite_paiement?: XOR<PaymentTermScalarRelationFilter, PaymentTermWhereInput>
     formule_penalite?: XOR<PenaltyFormulaNullableScalarRelationFilter, PenaltyFormulaWhereInput> | null
@@ -100918,6 +101297,8 @@ export namespace Prisma {
     commande_id?: SortOrderInput | SortOrder
     valant_bl?: SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrderInput | SortOrder
+    stock_mouvement_genere?: SortOrder
     secteur_zone_id?: SortOrder
     modalite_paiement_id?: SortOrder
     formule_penalite_id?: SortOrderInput | SortOrder
@@ -100964,6 +101345,7 @@ export namespace Prisma {
     devis?: SalesQuoteOrderByWithRelationInput
     commande?: SalesOrderOrderByWithRelationInput
     client?: CustomerOrderByWithRelationInput
+    depot?: WarehouseOrderByWithRelationInput
     secteur_zone?: SectorZoneOrderByWithRelationInput
     modalite_paiement?: PaymentTermOrderByWithRelationInput
     formule_penalite?: PenaltyFormulaOrderByWithRelationInput
@@ -100989,6 +101371,8 @@ export namespace Prisma {
     commande_id?: UuidNullableFilter<"SalesInvoice"> | string | null
     valant_bl?: BoolFilter<"SalesInvoice"> | boolean
     client_id?: UuidFilter<"SalesInvoice"> | string
+    depot_id?: UuidNullableFilter<"SalesInvoice"> | string | null
+    stock_mouvement_genere?: BoolFilter<"SalesInvoice"> | boolean
     secteur_zone_id?: UuidFilter<"SalesInvoice"> | string
     modalite_paiement_id?: UuidFilter<"SalesInvoice"> | string
     formule_penalite_id?: UuidNullableFilter<"SalesInvoice"> | string | null
@@ -101035,6 +101419,7 @@ export namespace Prisma {
     devis?: XOR<SalesQuoteNullableScalarRelationFilter, SalesQuoteWhereInput> | null
     commande?: XOR<SalesOrderNullableScalarRelationFilter, SalesOrderWhereInput> | null
     client?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    depot?: XOR<WarehouseNullableScalarRelationFilter, WarehouseWhereInput> | null
     secteur_zone?: XOR<SectorZoneScalarRelationFilter, SectorZoneWhereInput>
     modalite_paiement?: XOR<PaymentTermScalarRelationFilter, PaymentTermWhereInput>
     formule_penalite?: XOR<PenaltyFormulaNullableScalarRelationFilter, PenaltyFormulaWhereInput> | null
@@ -101056,6 +101441,8 @@ export namespace Prisma {
     commande_id?: SortOrderInput | SortOrder
     valant_bl?: SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrderInput | SortOrder
+    stock_mouvement_genere?: SortOrder
     secteur_zone_id?: SortOrder
     modalite_paiement_id?: SortOrder
     formule_penalite_id?: SortOrderInput | SortOrder
@@ -101119,6 +101506,8 @@ export namespace Prisma {
     commande_id?: UuidNullableWithAggregatesFilter<"SalesInvoice"> | string | null
     valant_bl?: BoolWithAggregatesFilter<"SalesInvoice"> | boolean
     client_id?: UuidWithAggregatesFilter<"SalesInvoice"> | string
+    depot_id?: UuidNullableWithAggregatesFilter<"SalesInvoice"> | string | null
+    stock_mouvement_genere?: BoolWithAggregatesFilter<"SalesInvoice"> | boolean
     secteur_zone_id?: UuidWithAggregatesFilter<"SalesInvoice"> | string
     modalite_paiement_id?: UuidWithAggregatesFilter<"SalesInvoice"> | string
     formule_penalite_id?: UuidNullableWithAggregatesFilter<"SalesInvoice"> | string | null
@@ -101481,6 +101870,9 @@ export namespace Prisma {
     motif_id?: UuidFilter<"SalesCreditNote"> | string
     commentaire_motif?: StringNullableFilter<"SalesCreditNote"> | string | null
     rembourser_timbre?: BoolFilter<"SalesCreditNote"> | boolean
+    reintegrer_stock?: BoolFilter<"SalesCreditNote"> | boolean
+    depot_id?: UuidNullableFilter<"SalesCreditNote"> | string | null
+    stock_mouvement_genere?: BoolFilter<"SalesCreditNote"> | boolean
     reouvrir_source_pour_refacturation?: BoolFilter<"SalesCreditNote"> | boolean
     sources_reouvertes?: BoolFilter<"SalesCreditNote"> | boolean
     sources_reouvertes_at?: DateTimeNullableFilter<"SalesCreditNote"> | Date | string | null
@@ -101514,6 +101906,7 @@ export namespace Prisma {
     updated_by?: UuidFilter<"SalesCreditNote"> | string
     version_lock?: IntFilter<"SalesCreditNote"> | number
     client?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    depot?: XOR<WarehouseNullableScalarRelationFilter, WarehouseWhereInput> | null
     motif?: XOR<ReasonActionScalarRelationFilter, ReasonActionWhereInput>
     lignes?: SalesCreditNoteLineListRelationFilter
     factures?: CreditNoteInvoiceLinkListRelationFilter
@@ -101532,6 +101925,9 @@ export namespace Prisma {
     motif_id?: SortOrder
     commentaire_motif?: SortOrderInput | SortOrder
     rembourser_timbre?: SortOrder
+    reintegrer_stock?: SortOrder
+    depot_id?: SortOrderInput | SortOrder
+    stock_mouvement_genere?: SortOrder
     reouvrir_source_pour_refacturation?: SortOrder
     sources_reouvertes?: SortOrder
     sources_reouvertes_at?: SortOrderInput | SortOrder
@@ -101565,6 +101961,7 @@ export namespace Prisma {
     updated_by?: SortOrder
     version_lock?: SortOrder
     client?: CustomerOrderByWithRelationInput
+    depot?: WarehouseOrderByWithRelationInput
     motif?: ReasonActionOrderByWithRelationInput
     lignes?: SalesCreditNoteLineOrderByRelationAggregateInput
     factures?: CreditNoteInvoiceLinkOrderByRelationAggregateInput
@@ -101587,6 +101984,9 @@ export namespace Prisma {
     motif_id?: UuidFilter<"SalesCreditNote"> | string
     commentaire_motif?: StringNullableFilter<"SalesCreditNote"> | string | null
     rembourser_timbre?: BoolFilter<"SalesCreditNote"> | boolean
+    reintegrer_stock?: BoolFilter<"SalesCreditNote"> | boolean
+    depot_id?: UuidNullableFilter<"SalesCreditNote"> | string | null
+    stock_mouvement_genere?: BoolFilter<"SalesCreditNote"> | boolean
     reouvrir_source_pour_refacturation?: BoolFilter<"SalesCreditNote"> | boolean
     sources_reouvertes?: BoolFilter<"SalesCreditNote"> | boolean
     sources_reouvertes_at?: DateTimeNullableFilter<"SalesCreditNote"> | Date | string | null
@@ -101620,6 +102020,7 @@ export namespace Prisma {
     updated_by?: UuidFilter<"SalesCreditNote"> | string
     version_lock?: IntFilter<"SalesCreditNote"> | number
     client?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    depot?: XOR<WarehouseNullableScalarRelationFilter, WarehouseWhereInput> | null
     motif?: XOR<ReasonActionScalarRelationFilter, ReasonActionWhereInput>
     lignes?: SalesCreditNoteLineListRelationFilter
     factures?: CreditNoteInvoiceLinkListRelationFilter
@@ -101638,6 +102039,9 @@ export namespace Prisma {
     motif_id?: SortOrder
     commentaire_motif?: SortOrderInput | SortOrder
     rembourser_timbre?: SortOrder
+    reintegrer_stock?: SortOrder
+    depot_id?: SortOrderInput | SortOrder
+    stock_mouvement_genere?: SortOrder
     reouvrir_source_pour_refacturation?: SortOrder
     sources_reouvertes?: SortOrder
     sources_reouvertes_at?: SortOrderInput | SortOrder
@@ -101693,6 +102097,9 @@ export namespace Prisma {
     motif_id?: UuidWithAggregatesFilter<"SalesCreditNote"> | string
     commentaire_motif?: StringNullableWithAggregatesFilter<"SalesCreditNote"> | string | null
     rembourser_timbre?: BoolWithAggregatesFilter<"SalesCreditNote"> | boolean
+    reintegrer_stock?: BoolWithAggregatesFilter<"SalesCreditNote"> | boolean
+    depot_id?: UuidNullableWithAggregatesFilter<"SalesCreditNote"> | string | null
+    stock_mouvement_genere?: BoolWithAggregatesFilter<"SalesCreditNote"> | boolean
     reouvrir_source_pour_refacturation?: BoolWithAggregatesFilter<"SalesCreditNote"> | boolean
     sources_reouvertes?: BoolWithAggregatesFilter<"SalesCreditNote"> | boolean
     sources_reouvertes_at?: DateTimeNullableWithAggregatesFilter<"SalesCreditNote"> | Date | string | null
@@ -101989,6 +102396,8 @@ export namespace Prisma {
     type_document?: EnumDeliveryNoteTypeFilter<"DeliveryNote"> | $Enums.DeliveryNoteType
     commande_id?: UuidNullableFilter<"DeliveryNote"> | string | null
     client_id?: UuidFilter<"DeliveryNote"> | string
+    depot_id?: UuidNullableFilter<"DeliveryNote"> | string | null
+    stock_mouvement_genere?: BoolFilter<"DeliveryNote"> | boolean
     secteur_zone_id?: UuidFilter<"DeliveryNote"> | string
     date_livraison?: DateTimeFilter<"DeliveryNote"> | Date | string
     adresse_livraison?: StringNullableFilter<"DeliveryNote"> | string | null
@@ -102021,6 +102430,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"DeliveryNote"> | number
     commande?: XOR<SalesOrderNullableScalarRelationFilter, SalesOrderWhereInput> | null
     client?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    depot?: XOR<WarehouseNullableScalarRelationFilter, WarehouseWhereInput> | null
     secteur_zone?: XOR<SectorZoneScalarRelationFilter, SectorZoneWhereInput>
     lignes?: DeliveryNoteLineListRelationFilter
     invoice_links?: InvoiceDeliveryNoteLinkListRelationFilter
@@ -102035,6 +102445,8 @@ export namespace Prisma {
     type_document?: SortOrder
     commande_id?: SortOrderInput | SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrderInput | SortOrder
+    stock_mouvement_genere?: SortOrder
     secteur_zone_id?: SortOrder
     date_livraison?: SortOrder
     adresse_livraison?: SortOrderInput | SortOrder
@@ -102067,6 +102479,7 @@ export namespace Prisma {
     version_lock?: SortOrder
     commande?: SalesOrderOrderByWithRelationInput
     client?: CustomerOrderByWithRelationInput
+    depot?: WarehouseOrderByWithRelationInput
     secteur_zone?: SectorZoneOrderByWithRelationInput
     lignes?: DeliveryNoteLineOrderByRelationAggregateInput
     invoice_links?: InvoiceDeliveryNoteLinkOrderByRelationAggregateInput
@@ -102085,6 +102498,8 @@ export namespace Prisma {
     type_document?: EnumDeliveryNoteTypeFilter<"DeliveryNote"> | $Enums.DeliveryNoteType
     commande_id?: UuidNullableFilter<"DeliveryNote"> | string | null
     client_id?: UuidFilter<"DeliveryNote"> | string
+    depot_id?: UuidNullableFilter<"DeliveryNote"> | string | null
+    stock_mouvement_genere?: BoolFilter<"DeliveryNote"> | boolean
     secteur_zone_id?: UuidFilter<"DeliveryNote"> | string
     date_livraison?: DateTimeFilter<"DeliveryNote"> | Date | string
     adresse_livraison?: StringNullableFilter<"DeliveryNote"> | string | null
@@ -102117,6 +102532,7 @@ export namespace Prisma {
     version_lock?: IntFilter<"DeliveryNote"> | number
     commande?: XOR<SalesOrderNullableScalarRelationFilter, SalesOrderWhereInput> | null
     client?: XOR<CustomerScalarRelationFilter, CustomerWhereInput>
+    depot?: XOR<WarehouseNullableScalarRelationFilter, WarehouseWhereInput> | null
     secteur_zone?: XOR<SectorZoneScalarRelationFilter, SectorZoneWhereInput>
     lignes?: DeliveryNoteLineListRelationFilter
     invoice_links?: InvoiceDeliveryNoteLinkListRelationFilter
@@ -102131,6 +102547,8 @@ export namespace Prisma {
     type_document?: SortOrder
     commande_id?: SortOrderInput | SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrderInput | SortOrder
+    stock_mouvement_genere?: SortOrder
     secteur_zone_id?: SortOrder
     date_livraison?: SortOrder
     adresse_livraison?: SortOrderInput | SortOrder
@@ -102180,6 +102598,8 @@ export namespace Prisma {
     type_document?: EnumDeliveryNoteTypeWithAggregatesFilter<"DeliveryNote"> | $Enums.DeliveryNoteType
     commande_id?: UuidNullableWithAggregatesFilter<"DeliveryNote"> | string | null
     client_id?: UuidWithAggregatesFilter<"DeliveryNote"> | string
+    depot_id?: UuidNullableWithAggregatesFilter<"DeliveryNote"> | string | null
+    stock_mouvement_genere?: BoolWithAggregatesFilter<"DeliveryNote"> | boolean
     secteur_zone_id?: UuidWithAggregatesFilter<"DeliveryNote"> | string
     date_livraison?: DateTimeWithAggregatesFilter<"DeliveryNote"> | Date | string
     adresse_livraison?: StringNullableWithAggregatesFilter<"DeliveryNote"> | string | null
@@ -103712,6 +104132,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptListRelationFilter
     supplier_invoices?: SupplierInvoiceListRelationFilter
     supplier_credit_notes?: SupplierCreditNoteListRelationFilter
+    sales_orders?: SalesOrderListRelationFilter
+    delivery_notes?: DeliveryNoteListRelationFilter
+    sales_invoices?: SalesInvoiceListRelationFilter
+    sales_credit_notes?: SalesCreditNoteListRelationFilter
   }
 
   export type WarehouseOrderByWithRelationInput = {
@@ -103739,6 +104163,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptOrderByRelationAggregateInput
     supplier_invoices?: SupplierInvoiceOrderByRelationAggregateInput
     supplier_credit_notes?: SupplierCreditNoteOrderByRelationAggregateInput
+    sales_orders?: SalesOrderOrderByRelationAggregateInput
+    delivery_notes?: DeliveryNoteOrderByRelationAggregateInput
+    sales_invoices?: SalesInvoiceOrderByRelationAggregateInput
+    sales_credit_notes?: SalesCreditNoteOrderByRelationAggregateInput
   }
 
   export type WarehouseWhereUniqueInput = Prisma.AtLeast<{
@@ -103770,6 +104198,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptListRelationFilter
     supplier_invoices?: SupplierInvoiceListRelationFilter
     supplier_credit_notes?: SupplierCreditNoteListRelationFilter
+    sales_orders?: SalesOrderListRelationFilter
+    delivery_notes?: DeliveryNoteListRelationFilter
+    sales_invoices?: SalesInvoiceListRelationFilter
+    sales_credit_notes?: SalesCreditNoteListRelationFilter
   }, "id" | "tenant_id_code">
 
   export type WarehouseOrderByWithAggregationInput = {
@@ -109818,6 +110250,7 @@ export namespace Prisma {
     version_lock?: number
     devis?: SalesQuoteCreateNestedOneWithoutConverted_ordersInput
     client: CustomerCreateNestedOneWithoutOrdersInput
+    depot?: WarehouseCreateNestedOneWithoutSales_ordersInput
     secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
@@ -109834,6 +110267,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -109910,6 +110344,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     devis?: SalesQuoteUpdateOneWithoutConverted_ordersNestedInput
     client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_ordersNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
@@ -109926,6 +110361,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -109972,6 +110408,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -110052,6 +110489,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -110358,6 +110796,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -110401,6 +110840,7 @@ export namespace Prisma {
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
@@ -110422,6 +110862,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -110480,6 +110922,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -110523,6 +110966,7 @@ export namespace Prisma {
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
@@ -110544,6 +110988,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -110605,6 +111051,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -110657,6 +111105,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -110709,6 +111158,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -111109,6 +111560,8 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -111142,6 +111595,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     client: CustomerCreateNestedOneWithoutCredit_notesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_credit_notesInput
     motif: ReasonActionCreateNestedOneWithoutCredit_notesInput
     lignes?: SalesCreditNoteLineCreateNestedManyWithoutAvoirInput
     factures?: CreditNoteInvoiceLinkCreateNestedManyWithoutAvoirInput
@@ -111160,6 +111614,9 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -111207,6 +111664,8 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111240,6 +111699,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     client?: CustomerUpdateOneRequiredWithoutCredit_notesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_credit_notesNestedInput
     motif?: ReasonActionUpdateOneRequiredWithoutCredit_notesNestedInput
     lignes?: SalesCreditNoteLineUpdateManyWithoutAvoirNestedInput
     factures?: CreditNoteInvoiceLinkUpdateManyWithoutAvoirNestedInput
@@ -111258,6 +111718,9 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111307,6 +111770,9 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -111352,6 +111818,8 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111399,6 +111867,9 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -111713,6 +112184,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     type_document?: $Enums.DeliveryNoteType
+    stock_mouvement_genere?: boolean
     date_livraison: Date | string
     adresse_livraison?: string | null
     transporteur?: string | null
@@ -111744,6 +112216,7 @@ export namespace Prisma {
     version_lock?: number
     commande?: SalesOrderCreateNestedOneWithoutDelivery_notesInput
     client: CustomerCreateNestedOneWithoutDelivery_notesInput
+    depot?: WarehouseCreateNestedOneWithoutDelivery_notesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutDelivery_notesInput
     lignes?: DeliveryNoteLineCreateNestedManyWithoutBon_livraisonInput
     invoice_links?: InvoiceDeliveryNoteLinkCreateNestedManyWithoutBon_livraisonInput
@@ -111758,6 +112231,8 @@ export namespace Prisma {
     type_document?: $Enums.DeliveryNoteType
     commande_id?: string | null
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     date_livraison: Date | string
     adresse_livraison?: string | null
@@ -111799,6 +112274,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
     transporteur?: NullableStringFieldUpdateOperationsInput | string | null
@@ -111830,6 +112306,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     commande?: SalesOrderUpdateOneWithoutDelivery_notesNestedInput
     client?: CustomerUpdateOneRequiredWithoutDelivery_notesNestedInput
+    depot?: WarehouseUpdateOneWithoutDelivery_notesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutDelivery_notesNestedInput
     lignes?: DeliveryNoteLineUpdateManyWithoutBon_livraisonNestedInput
     invoice_links?: InvoiceDeliveryNoteLinkUpdateManyWithoutBon_livraisonNestedInput
@@ -111844,6 +112321,8 @@ export namespace Prisma {
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
@@ -111887,6 +112366,8 @@ export namespace Prisma {
     type_document?: $Enums.DeliveryNoteType
     commande_id?: string | null
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     date_livraison: Date | string
     adresse_livraison?: string | null
@@ -111926,6 +112407,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
     transporteur?: NullableStringFieldUpdateOperationsInput | string | null
@@ -111966,6 +112448,8 @@ export namespace Prisma {
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
@@ -113745,6 +114229,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateInput = {
@@ -113772,6 +114260,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUpdateInput = {
@@ -113799,6 +114291,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateInput = {
@@ -113826,6 +114322,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseCreateManyInput = {
@@ -119741,6 +120241,11 @@ export namespace Prisma {
     not?: NestedEnumOrderStatusNullableFilter<$PrismaModel> | $Enums.OrderStatus | null
   }
 
+  export type WarehouseNullableScalarRelationFilter = {
+    is?: WarehouseWhereInput | null
+    isNot?: WarehouseWhereInput | null
+  }
+
   export type PenaltyFormulaNullableScalarRelationFilter = {
     is?: PenaltyFormulaWhereInput | null
     isNot?: PenaltyFormulaWhereInput | null
@@ -119758,6 +120263,7 @@ export namespace Prisma {
     reference_bc_client?: SortOrder
     devis_id?: SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrder
     secteur_zone_id?: SortOrder
     date_commande?: SortOrder
     date_livraison_prevue?: SortOrder
@@ -119814,6 +120320,7 @@ export namespace Prisma {
     reference_bc_client?: SortOrder
     devis_id?: SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrder
     secteur_zone_id?: SortOrder
     date_commande?: SortOrder
     date_livraison_prevue?: SortOrder
@@ -119854,6 +120361,7 @@ export namespace Prisma {
     reference_bc_client?: SortOrder
     devis_id?: SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrder
     secteur_zone_id?: SortOrder
     date_commande?: SortOrder
     date_livraison_prevue?: SortOrder
@@ -120155,6 +120663,8 @@ export namespace Prisma {
     commande_id?: SortOrder
     valant_bl?: SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrder
+    stock_mouvement_genere?: SortOrder
     secteur_zone_id?: SortOrder
     modalite_paiement_id?: SortOrder
     formule_penalite_id?: SortOrder
@@ -120231,6 +120741,8 @@ export namespace Prisma {
     commande_id?: SortOrder
     valant_bl?: SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrder
+    stock_mouvement_genere?: SortOrder
     secteur_zone_id?: SortOrder
     modalite_paiement_id?: SortOrder
     formule_penalite_id?: SortOrder
@@ -120283,6 +120795,8 @@ export namespace Prisma {
     commande_id?: SortOrder
     valant_bl?: SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrder
+    stock_mouvement_genere?: SortOrder
     secteur_zone_id?: SortOrder
     modalite_paiement_id?: SortOrder
     formule_penalite_id?: SortOrder
@@ -120643,6 +121157,9 @@ export namespace Prisma {
     motif_id?: SortOrder
     commentaire_motif?: SortOrder
     rembourser_timbre?: SortOrder
+    reintegrer_stock?: SortOrder
+    depot_id?: SortOrder
+    stock_mouvement_genere?: SortOrder
     reouvrir_source_pour_refacturation?: SortOrder
     sources_reouvertes?: SortOrder
     sources_reouvertes_at?: SortOrder
@@ -120705,6 +121222,9 @@ export namespace Prisma {
     motif_id?: SortOrder
     commentaire_motif?: SortOrder
     rembourser_timbre?: SortOrder
+    reintegrer_stock?: SortOrder
+    depot_id?: SortOrder
+    stock_mouvement_genere?: SortOrder
     reouvrir_source_pour_refacturation?: SortOrder
     sources_reouvertes?: SortOrder
     sources_reouvertes_at?: SortOrder
@@ -120749,6 +121269,9 @@ export namespace Prisma {
     motif_id?: SortOrder
     commentaire_motif?: SortOrder
     rembourser_timbre?: SortOrder
+    reintegrer_stock?: SortOrder
+    depot_id?: SortOrder
+    stock_mouvement_genere?: SortOrder
     reouvrir_source_pour_refacturation?: SortOrder
     sources_reouvertes?: SortOrder
     sources_reouvertes_at?: SortOrder
@@ -121041,6 +121564,8 @@ export namespace Prisma {
     type_document?: SortOrder
     commande_id?: SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrder
+    stock_mouvement_genere?: SortOrder
     secteur_zone_id?: SortOrder
     date_livraison?: SortOrder
     adresse_livraison?: SortOrder
@@ -121095,6 +121620,8 @@ export namespace Prisma {
     type_document?: SortOrder
     commande_id?: SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrder
+    stock_mouvement_genere?: SortOrder
     secteur_zone_id?: SortOrder
     date_livraison?: SortOrder
     adresse_livraison?: SortOrder
@@ -121133,6 +121660,8 @@ export namespace Prisma {
     type_document?: SortOrder
     commande_id?: SortOrder
     client_id?: SortOrder
+    depot_id?: SortOrder
+    stock_mouvement_genere?: SortOrder
     secteur_zone_id?: SortOrder
     date_livraison?: SortOrder
     adresse_livraison?: SortOrder
@@ -123199,11 +123728,6 @@ export namespace Prisma {
   export type SupplierScalarRelationFilter = {
     is?: SupplierWhereInput
     isNot?: SupplierWhereInput
-  }
-
-  export type WarehouseNullableScalarRelationFilter = {
-    is?: WarehouseWhereInput | null
-    isNot?: WarehouseWhereInput | null
   }
 
   export type PurchaseOrderTenant_idNumero_commandeCompoundUniqueInput = {
@@ -128917,6 +129441,12 @@ export namespace Prisma {
     connect?: CustomerWhereUniqueInput
   }
 
+  export type WarehouseCreateNestedOneWithoutSales_ordersInput = {
+    create?: XOR<WarehouseCreateWithoutSales_ordersInput, WarehouseUncheckedCreateWithoutSales_ordersInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutSales_ordersInput
+    connect?: WarehouseWhereUniqueInput
+  }
+
   export type SectorZoneCreateNestedOneWithoutOrdersInput = {
     create?: XOR<SectorZoneCreateWithoutOrdersInput, SectorZoneUncheckedCreateWithoutOrdersInput>
     connectOrCreate?: SectorZoneCreateOrConnectWithoutOrdersInput
@@ -129007,6 +129537,16 @@ export namespace Prisma {
     upsert?: CustomerUpsertWithoutOrdersInput
     connect?: CustomerWhereUniqueInput
     update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutOrdersInput, CustomerUpdateWithoutOrdersInput>, CustomerUncheckedUpdateWithoutOrdersInput>
+  }
+
+  export type WarehouseUpdateOneWithoutSales_ordersNestedInput = {
+    create?: XOR<WarehouseCreateWithoutSales_ordersInput, WarehouseUncheckedCreateWithoutSales_ordersInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutSales_ordersInput
+    upsert?: WarehouseUpsertWithoutSales_ordersInput
+    disconnect?: WarehouseWhereInput | boolean
+    delete?: WarehouseWhereInput | boolean
+    connect?: WarehouseWhereUniqueInput
+    update?: XOR<XOR<WarehouseUpdateToOneWithWhereWithoutSales_ordersInput, WarehouseUpdateWithoutSales_ordersInput>, WarehouseUncheckedUpdateWithoutSales_ordersInput>
   }
 
   export type SectorZoneUpdateOneRequiredWithoutOrdersNestedInput = {
@@ -129289,6 +129829,12 @@ export namespace Prisma {
     connect?: CustomerWhereUniqueInput
   }
 
+  export type WarehouseCreateNestedOneWithoutSales_invoicesInput = {
+    create?: XOR<WarehouseCreateWithoutSales_invoicesInput, WarehouseUncheckedCreateWithoutSales_invoicesInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutSales_invoicesInput
+    connect?: WarehouseWhereUniqueInput
+  }
+
   export type SectorZoneCreateNestedOneWithoutInvoicesInput = {
     create?: XOR<SectorZoneCreateWithoutInvoicesInput, SectorZoneUncheckedCreateWithoutInvoicesInput>
     connectOrCreate?: SectorZoneCreateOrConnectWithoutInvoicesInput
@@ -129425,6 +129971,16 @@ export namespace Prisma {
     upsert?: CustomerUpsertWithoutInvoicesInput
     connect?: CustomerWhereUniqueInput
     update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutInvoicesInput, CustomerUpdateWithoutInvoicesInput>, CustomerUncheckedUpdateWithoutInvoicesInput>
+  }
+
+  export type WarehouseUpdateOneWithoutSales_invoicesNestedInput = {
+    create?: XOR<WarehouseCreateWithoutSales_invoicesInput, WarehouseUncheckedCreateWithoutSales_invoicesInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutSales_invoicesInput
+    upsert?: WarehouseUpsertWithoutSales_invoicesInput
+    disconnect?: WarehouseWhereInput | boolean
+    delete?: WarehouseWhereInput | boolean
+    connect?: WarehouseWhereUniqueInput
+    update?: XOR<XOR<WarehouseUpdateToOneWithWhereWithoutSales_invoicesInput, WarehouseUpdateWithoutSales_invoicesInput>, WarehouseUncheckedUpdateWithoutSales_invoicesInput>
   }
 
   export type SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput = {
@@ -129819,6 +130375,12 @@ export namespace Prisma {
     connect?: CustomerWhereUniqueInput
   }
 
+  export type WarehouseCreateNestedOneWithoutSales_credit_notesInput = {
+    create?: XOR<WarehouseCreateWithoutSales_credit_notesInput, WarehouseUncheckedCreateWithoutSales_credit_notesInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutSales_credit_notesInput
+    connect?: WarehouseWhereUniqueInput
+  }
+
   export type ReasonActionCreateNestedOneWithoutCredit_notesInput = {
     create?: XOR<ReasonActionCreateWithoutCredit_notesInput, ReasonActionUncheckedCreateWithoutCredit_notesInput>
     connectOrCreate?: ReasonActionCreateOrConnectWithoutCredit_notesInput
@@ -129871,6 +130433,16 @@ export namespace Prisma {
     upsert?: CustomerUpsertWithoutCredit_notesInput
     connect?: CustomerWhereUniqueInput
     update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutCredit_notesInput, CustomerUpdateWithoutCredit_notesInput>, CustomerUncheckedUpdateWithoutCredit_notesInput>
+  }
+
+  export type WarehouseUpdateOneWithoutSales_credit_notesNestedInput = {
+    create?: XOR<WarehouseCreateWithoutSales_credit_notesInput, WarehouseUncheckedCreateWithoutSales_credit_notesInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutSales_credit_notesInput
+    upsert?: WarehouseUpsertWithoutSales_credit_notesInput
+    disconnect?: WarehouseWhereInput | boolean
+    delete?: WarehouseWhereInput | boolean
+    connect?: WarehouseWhereUniqueInput
+    update?: XOR<XOR<WarehouseUpdateToOneWithWhereWithoutSales_credit_notesInput, WarehouseUpdateWithoutSales_credit_notesInput>, WarehouseUncheckedUpdateWithoutSales_credit_notesInput>
   }
 
   export type ReasonActionUpdateOneRequiredWithoutCredit_notesNestedInput = {
@@ -130053,6 +130625,12 @@ export namespace Prisma {
     connect?: CustomerWhereUniqueInput
   }
 
+  export type WarehouseCreateNestedOneWithoutDelivery_notesInput = {
+    create?: XOR<WarehouseCreateWithoutDelivery_notesInput, WarehouseUncheckedCreateWithoutDelivery_notesInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutDelivery_notesInput
+    connect?: WarehouseWhereUniqueInput
+  }
+
   export type SectorZoneCreateNestedOneWithoutDelivery_notesInput = {
     create?: XOR<SectorZoneCreateWithoutDelivery_notesInput, SectorZoneUncheckedCreateWithoutDelivery_notesInput>
     connectOrCreate?: SectorZoneCreateOrConnectWithoutDelivery_notesInput
@@ -130111,6 +130689,16 @@ export namespace Prisma {
     upsert?: CustomerUpsertWithoutDelivery_notesInput
     connect?: CustomerWhereUniqueInput
     update?: XOR<XOR<CustomerUpdateToOneWithWhereWithoutDelivery_notesInput, CustomerUpdateWithoutDelivery_notesInput>, CustomerUncheckedUpdateWithoutDelivery_notesInput>
+  }
+
+  export type WarehouseUpdateOneWithoutDelivery_notesNestedInput = {
+    create?: XOR<WarehouseCreateWithoutDelivery_notesInput, WarehouseUncheckedCreateWithoutDelivery_notesInput>
+    connectOrCreate?: WarehouseCreateOrConnectWithoutDelivery_notesInput
+    upsert?: WarehouseUpsertWithoutDelivery_notesInput
+    disconnect?: WarehouseWhereInput | boolean
+    delete?: WarehouseWhereInput | boolean
+    connect?: WarehouseWhereUniqueInput
+    update?: XOR<XOR<WarehouseUpdateToOneWithWhereWithoutDelivery_notesInput, WarehouseUpdateWithoutDelivery_notesInput>, WarehouseUncheckedUpdateWithoutDelivery_notesInput>
   }
 
   export type SectorZoneUpdateOneRequiredWithoutDelivery_notesNestedInput = {
@@ -131283,6 +131871,34 @@ export namespace Prisma {
     connect?: SupplierCreditNoteWhereUniqueInput | SupplierCreditNoteWhereUniqueInput[]
   }
 
+  export type SalesOrderCreateNestedManyWithoutDepotInput = {
+    create?: XOR<SalesOrderCreateWithoutDepotInput, SalesOrderUncheckedCreateWithoutDepotInput> | SalesOrderCreateWithoutDepotInput[] | SalesOrderUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutDepotInput | SalesOrderCreateOrConnectWithoutDepotInput[]
+    createMany?: SalesOrderCreateManyDepotInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+  }
+
+  export type DeliveryNoteCreateNestedManyWithoutDepotInput = {
+    create?: XOR<DeliveryNoteCreateWithoutDepotInput, DeliveryNoteUncheckedCreateWithoutDepotInput> | DeliveryNoteCreateWithoutDepotInput[] | DeliveryNoteUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: DeliveryNoteCreateOrConnectWithoutDepotInput | DeliveryNoteCreateOrConnectWithoutDepotInput[]
+    createMany?: DeliveryNoteCreateManyDepotInputEnvelope
+    connect?: DeliveryNoteWhereUniqueInput | DeliveryNoteWhereUniqueInput[]
+  }
+
+  export type SalesInvoiceCreateNestedManyWithoutDepotInput = {
+    create?: XOR<SalesInvoiceCreateWithoutDepotInput, SalesInvoiceUncheckedCreateWithoutDepotInput> | SalesInvoiceCreateWithoutDepotInput[] | SalesInvoiceUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesInvoiceCreateOrConnectWithoutDepotInput | SalesInvoiceCreateOrConnectWithoutDepotInput[]
+    createMany?: SalesInvoiceCreateManyDepotInputEnvelope
+    connect?: SalesInvoiceWhereUniqueInput | SalesInvoiceWhereUniqueInput[]
+  }
+
+  export type SalesCreditNoteCreateNestedManyWithoutDepotInput = {
+    create?: XOR<SalesCreditNoteCreateWithoutDepotInput, SalesCreditNoteUncheckedCreateWithoutDepotInput> | SalesCreditNoteCreateWithoutDepotInput[] | SalesCreditNoteUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesCreditNoteCreateOrConnectWithoutDepotInput | SalesCreditNoteCreateOrConnectWithoutDepotInput[]
+    createMany?: SalesCreditNoteCreateManyDepotInputEnvelope
+    connect?: SalesCreditNoteWhereUniqueInput | SalesCreditNoteWhereUniqueInput[]
+  }
+
   export type StockLevelUncheckedCreateNestedManyWithoutDepotInput = {
     create?: XOR<StockLevelCreateWithoutDepotInput, StockLevelUncheckedCreateWithoutDepotInput> | StockLevelCreateWithoutDepotInput[] | StockLevelUncheckedCreateWithoutDepotInput[]
     connectOrCreate?: StockLevelCreateOrConnectWithoutDepotInput | StockLevelCreateOrConnectWithoutDepotInput[]
@@ -131351,6 +131967,34 @@ export namespace Prisma {
     connectOrCreate?: SupplierCreditNoteCreateOrConnectWithoutDepotInput | SupplierCreditNoteCreateOrConnectWithoutDepotInput[]
     createMany?: SupplierCreditNoteCreateManyDepotInputEnvelope
     connect?: SupplierCreditNoteWhereUniqueInput | SupplierCreditNoteWhereUniqueInput[]
+  }
+
+  export type SalesOrderUncheckedCreateNestedManyWithoutDepotInput = {
+    create?: XOR<SalesOrderCreateWithoutDepotInput, SalesOrderUncheckedCreateWithoutDepotInput> | SalesOrderCreateWithoutDepotInput[] | SalesOrderUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutDepotInput | SalesOrderCreateOrConnectWithoutDepotInput[]
+    createMany?: SalesOrderCreateManyDepotInputEnvelope
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+  }
+
+  export type DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput = {
+    create?: XOR<DeliveryNoteCreateWithoutDepotInput, DeliveryNoteUncheckedCreateWithoutDepotInput> | DeliveryNoteCreateWithoutDepotInput[] | DeliveryNoteUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: DeliveryNoteCreateOrConnectWithoutDepotInput | DeliveryNoteCreateOrConnectWithoutDepotInput[]
+    createMany?: DeliveryNoteCreateManyDepotInputEnvelope
+    connect?: DeliveryNoteWhereUniqueInput | DeliveryNoteWhereUniqueInput[]
+  }
+
+  export type SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput = {
+    create?: XOR<SalesInvoiceCreateWithoutDepotInput, SalesInvoiceUncheckedCreateWithoutDepotInput> | SalesInvoiceCreateWithoutDepotInput[] | SalesInvoiceUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesInvoiceCreateOrConnectWithoutDepotInput | SalesInvoiceCreateOrConnectWithoutDepotInput[]
+    createMany?: SalesInvoiceCreateManyDepotInputEnvelope
+    connect?: SalesInvoiceWhereUniqueInput | SalesInvoiceWhereUniqueInput[]
+  }
+
+  export type SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput = {
+    create?: XOR<SalesCreditNoteCreateWithoutDepotInput, SalesCreditNoteUncheckedCreateWithoutDepotInput> | SalesCreditNoteCreateWithoutDepotInput[] | SalesCreditNoteUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesCreditNoteCreateOrConnectWithoutDepotInput | SalesCreditNoteCreateOrConnectWithoutDepotInput[]
+    createMany?: SalesCreditNoteCreateManyDepotInputEnvelope
+    connect?: SalesCreditNoteWhereUniqueInput | SalesCreditNoteWhereUniqueInput[]
   }
 
   export type EnumWarehouseTypeFieldUpdateOperationsInput = {
@@ -131497,6 +132141,62 @@ export namespace Prisma {
     deleteMany?: SupplierCreditNoteScalarWhereInput | SupplierCreditNoteScalarWhereInput[]
   }
 
+  export type SalesOrderUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutDepotInput, SalesOrderUncheckedCreateWithoutDepotInput> | SalesOrderCreateWithoutDepotInput[] | SalesOrderUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutDepotInput | SalesOrderCreateOrConnectWithoutDepotInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutDepotInput | SalesOrderUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: SalesOrderCreateManyDepotInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutDepotInput | SalesOrderUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutDepotInput | SalesOrderUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+  }
+
+  export type DeliveryNoteUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<DeliveryNoteCreateWithoutDepotInput, DeliveryNoteUncheckedCreateWithoutDepotInput> | DeliveryNoteCreateWithoutDepotInput[] | DeliveryNoteUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: DeliveryNoteCreateOrConnectWithoutDepotInput | DeliveryNoteCreateOrConnectWithoutDepotInput[]
+    upsert?: DeliveryNoteUpsertWithWhereUniqueWithoutDepotInput | DeliveryNoteUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: DeliveryNoteCreateManyDepotInputEnvelope
+    set?: DeliveryNoteWhereUniqueInput | DeliveryNoteWhereUniqueInput[]
+    disconnect?: DeliveryNoteWhereUniqueInput | DeliveryNoteWhereUniqueInput[]
+    delete?: DeliveryNoteWhereUniqueInput | DeliveryNoteWhereUniqueInput[]
+    connect?: DeliveryNoteWhereUniqueInput | DeliveryNoteWhereUniqueInput[]
+    update?: DeliveryNoteUpdateWithWhereUniqueWithoutDepotInput | DeliveryNoteUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: DeliveryNoteUpdateManyWithWhereWithoutDepotInput | DeliveryNoteUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: DeliveryNoteScalarWhereInput | DeliveryNoteScalarWhereInput[]
+  }
+
+  export type SalesInvoiceUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<SalesInvoiceCreateWithoutDepotInput, SalesInvoiceUncheckedCreateWithoutDepotInput> | SalesInvoiceCreateWithoutDepotInput[] | SalesInvoiceUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesInvoiceCreateOrConnectWithoutDepotInput | SalesInvoiceCreateOrConnectWithoutDepotInput[]
+    upsert?: SalesInvoiceUpsertWithWhereUniqueWithoutDepotInput | SalesInvoiceUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: SalesInvoiceCreateManyDepotInputEnvelope
+    set?: SalesInvoiceWhereUniqueInput | SalesInvoiceWhereUniqueInput[]
+    disconnect?: SalesInvoiceWhereUniqueInput | SalesInvoiceWhereUniqueInput[]
+    delete?: SalesInvoiceWhereUniqueInput | SalesInvoiceWhereUniqueInput[]
+    connect?: SalesInvoiceWhereUniqueInput | SalesInvoiceWhereUniqueInput[]
+    update?: SalesInvoiceUpdateWithWhereUniqueWithoutDepotInput | SalesInvoiceUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: SalesInvoiceUpdateManyWithWhereWithoutDepotInput | SalesInvoiceUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: SalesInvoiceScalarWhereInput | SalesInvoiceScalarWhereInput[]
+  }
+
+  export type SalesCreditNoteUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<SalesCreditNoteCreateWithoutDepotInput, SalesCreditNoteUncheckedCreateWithoutDepotInput> | SalesCreditNoteCreateWithoutDepotInput[] | SalesCreditNoteUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesCreditNoteCreateOrConnectWithoutDepotInput | SalesCreditNoteCreateOrConnectWithoutDepotInput[]
+    upsert?: SalesCreditNoteUpsertWithWhereUniqueWithoutDepotInput | SalesCreditNoteUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: SalesCreditNoteCreateManyDepotInputEnvelope
+    set?: SalesCreditNoteWhereUniqueInput | SalesCreditNoteWhereUniqueInput[]
+    disconnect?: SalesCreditNoteWhereUniqueInput | SalesCreditNoteWhereUniqueInput[]
+    delete?: SalesCreditNoteWhereUniqueInput | SalesCreditNoteWhereUniqueInput[]
+    connect?: SalesCreditNoteWhereUniqueInput | SalesCreditNoteWhereUniqueInput[]
+    update?: SalesCreditNoteUpdateWithWhereUniqueWithoutDepotInput | SalesCreditNoteUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: SalesCreditNoteUpdateManyWithWhereWithoutDepotInput | SalesCreditNoteUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: SalesCreditNoteScalarWhereInput | SalesCreditNoteScalarWhereInput[]
+  }
+
   export type StockLevelUncheckedUpdateManyWithoutDepotNestedInput = {
     create?: XOR<StockLevelCreateWithoutDepotInput, StockLevelUncheckedCreateWithoutDepotInput> | StockLevelCreateWithoutDepotInput[] | StockLevelUncheckedCreateWithoutDepotInput[]
     connectOrCreate?: StockLevelCreateOrConnectWithoutDepotInput | StockLevelCreateOrConnectWithoutDepotInput[]
@@ -131635,6 +132335,62 @@ export namespace Prisma {
     update?: SupplierCreditNoteUpdateWithWhereUniqueWithoutDepotInput | SupplierCreditNoteUpdateWithWhereUniqueWithoutDepotInput[]
     updateMany?: SupplierCreditNoteUpdateManyWithWhereWithoutDepotInput | SupplierCreditNoteUpdateManyWithWhereWithoutDepotInput[]
     deleteMany?: SupplierCreditNoteScalarWhereInput | SupplierCreditNoteScalarWhereInput[]
+  }
+
+  export type SalesOrderUncheckedUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<SalesOrderCreateWithoutDepotInput, SalesOrderUncheckedCreateWithoutDepotInput> | SalesOrderCreateWithoutDepotInput[] | SalesOrderUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesOrderCreateOrConnectWithoutDepotInput | SalesOrderCreateOrConnectWithoutDepotInput[]
+    upsert?: SalesOrderUpsertWithWhereUniqueWithoutDepotInput | SalesOrderUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: SalesOrderCreateManyDepotInputEnvelope
+    set?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    disconnect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    delete?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    connect?: SalesOrderWhereUniqueInput | SalesOrderWhereUniqueInput[]
+    update?: SalesOrderUpdateWithWhereUniqueWithoutDepotInput | SalesOrderUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: SalesOrderUpdateManyWithWhereWithoutDepotInput | SalesOrderUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: SalesOrderScalarWhereInput | SalesOrderScalarWhereInput[]
+  }
+
+  export type DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<DeliveryNoteCreateWithoutDepotInput, DeliveryNoteUncheckedCreateWithoutDepotInput> | DeliveryNoteCreateWithoutDepotInput[] | DeliveryNoteUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: DeliveryNoteCreateOrConnectWithoutDepotInput | DeliveryNoteCreateOrConnectWithoutDepotInput[]
+    upsert?: DeliveryNoteUpsertWithWhereUniqueWithoutDepotInput | DeliveryNoteUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: DeliveryNoteCreateManyDepotInputEnvelope
+    set?: DeliveryNoteWhereUniqueInput | DeliveryNoteWhereUniqueInput[]
+    disconnect?: DeliveryNoteWhereUniqueInput | DeliveryNoteWhereUniqueInput[]
+    delete?: DeliveryNoteWhereUniqueInput | DeliveryNoteWhereUniqueInput[]
+    connect?: DeliveryNoteWhereUniqueInput | DeliveryNoteWhereUniqueInput[]
+    update?: DeliveryNoteUpdateWithWhereUniqueWithoutDepotInput | DeliveryNoteUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: DeliveryNoteUpdateManyWithWhereWithoutDepotInput | DeliveryNoteUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: DeliveryNoteScalarWhereInput | DeliveryNoteScalarWhereInput[]
+  }
+
+  export type SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<SalesInvoiceCreateWithoutDepotInput, SalesInvoiceUncheckedCreateWithoutDepotInput> | SalesInvoiceCreateWithoutDepotInput[] | SalesInvoiceUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesInvoiceCreateOrConnectWithoutDepotInput | SalesInvoiceCreateOrConnectWithoutDepotInput[]
+    upsert?: SalesInvoiceUpsertWithWhereUniqueWithoutDepotInput | SalesInvoiceUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: SalesInvoiceCreateManyDepotInputEnvelope
+    set?: SalesInvoiceWhereUniqueInput | SalesInvoiceWhereUniqueInput[]
+    disconnect?: SalesInvoiceWhereUniqueInput | SalesInvoiceWhereUniqueInput[]
+    delete?: SalesInvoiceWhereUniqueInput | SalesInvoiceWhereUniqueInput[]
+    connect?: SalesInvoiceWhereUniqueInput | SalesInvoiceWhereUniqueInput[]
+    update?: SalesInvoiceUpdateWithWhereUniqueWithoutDepotInput | SalesInvoiceUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: SalesInvoiceUpdateManyWithWhereWithoutDepotInput | SalesInvoiceUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: SalesInvoiceScalarWhereInput | SalesInvoiceScalarWhereInput[]
+  }
+
+  export type SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput = {
+    create?: XOR<SalesCreditNoteCreateWithoutDepotInput, SalesCreditNoteUncheckedCreateWithoutDepotInput> | SalesCreditNoteCreateWithoutDepotInput[] | SalesCreditNoteUncheckedCreateWithoutDepotInput[]
+    connectOrCreate?: SalesCreditNoteCreateOrConnectWithoutDepotInput | SalesCreditNoteCreateOrConnectWithoutDepotInput[]
+    upsert?: SalesCreditNoteUpsertWithWhereUniqueWithoutDepotInput | SalesCreditNoteUpsertWithWhereUniqueWithoutDepotInput[]
+    createMany?: SalesCreditNoteCreateManyDepotInputEnvelope
+    set?: SalesCreditNoteWhereUniqueInput | SalesCreditNoteWhereUniqueInput[]
+    disconnect?: SalesCreditNoteWhereUniqueInput | SalesCreditNoteWhereUniqueInput[]
+    delete?: SalesCreditNoteWhereUniqueInput | SalesCreditNoteWhereUniqueInput[]
+    connect?: SalesCreditNoteWhereUniqueInput | SalesCreditNoteWhereUniqueInput[]
+    update?: SalesCreditNoteUpdateWithWhereUniqueWithoutDepotInput | SalesCreditNoteUpdateWithWhereUniqueWithoutDepotInput[]
+    updateMany?: SalesCreditNoteUpdateManyWithWhereWithoutDepotInput | SalesCreditNoteUpdateManyWithWhereWithoutDepotInput[]
+    deleteMany?: SalesCreditNoteScalarWhereInput | SalesCreditNoteScalarWhereInput[]
   }
 
   export type WarehouseCreateNestedOneWithoutStock_levelsInput = {
@@ -136288,6 +137044,7 @@ export namespace Prisma {
     version_lock?: number
     devis?: SalesQuoteCreateNestedOneWithoutConverted_ordersInput
     client: CustomerCreateNestedOneWithoutOrdersInput
+    depot?: WarehouseCreateNestedOneWithoutSales_ordersInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
     motif_solde_annul?: ReasonActionCreateNestedOneWithoutClosed_ordersInput
@@ -136303,6 +137060,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     date_commande: Date | string
     date_livraison_prevue: Date | string
     modalite_paiement_id: string
@@ -136358,6 +137116,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     type_document?: $Enums.DeliveryNoteType
+    stock_mouvement_genere?: boolean
     date_livraison: Date | string
     adresse_livraison?: string | null
     transporteur?: string | null
@@ -136389,6 +137148,7 @@ export namespace Prisma {
     version_lock?: number
     commande?: SalesOrderCreateNestedOneWithoutDelivery_notesInput
     client: CustomerCreateNestedOneWithoutDelivery_notesInput
+    depot?: WarehouseCreateNestedOneWithoutDelivery_notesInput
     lignes?: DeliveryNoteLineCreateNestedManyWithoutBon_livraisonInput
     invoice_links?: InvoiceDeliveryNoteLinkCreateNestedManyWithoutBon_livraisonInput
   }
@@ -136402,6 +137162,8 @@ export namespace Prisma {
     type_document?: $Enums.DeliveryNoteType
     commande_id?: string | null
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     date_livraison: Date | string
     adresse_livraison?: string | null
     transporteur?: string | null
@@ -136452,6 +137214,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -136495,6 +137258,7 @@ export namespace Prisma {
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
     lignes?: SalesInvoiceLineCreateNestedManyWithoutFactureInput
@@ -136515,6 +137279,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     modalite_paiement_id: string
     formule_penalite_id?: string | null
     date_facture: Date | string
@@ -136832,6 +137598,7 @@ export namespace Prisma {
     reference_bc_client?: StringNullableFilter<"SalesOrder"> | string | null
     devis_id?: UuidNullableFilter<"SalesOrder"> | string | null
     client_id?: UuidFilter<"SalesOrder"> | string
+    depot_id?: UuidNullableFilter<"SalesOrder"> | string | null
     secteur_zone_id?: UuidFilter<"SalesOrder"> | string
     date_commande?: DateTimeFilter<"SalesOrder"> | Date | string
     date_livraison_prevue?: DateTimeFilter<"SalesOrder"> | Date | string
@@ -136896,6 +137663,8 @@ export namespace Prisma {
     type_document?: EnumDeliveryNoteTypeFilter<"DeliveryNote"> | $Enums.DeliveryNoteType
     commande_id?: UuidNullableFilter<"DeliveryNote"> | string | null
     client_id?: UuidFilter<"DeliveryNote"> | string
+    depot_id?: UuidNullableFilter<"DeliveryNote"> | string | null
+    stock_mouvement_genere?: BoolFilter<"DeliveryNote"> | boolean
     secteur_zone_id?: UuidFilter<"DeliveryNote"> | string
     date_livraison?: DateTimeFilter<"DeliveryNote"> | Date | string
     adresse_livraison?: StringNullableFilter<"DeliveryNote"> | string | null
@@ -136957,6 +137726,8 @@ export namespace Prisma {
     commande_id?: UuidNullableFilter<"SalesInvoice"> | string | null
     valant_bl?: BoolFilter<"SalesInvoice"> | boolean
     client_id?: UuidFilter<"SalesInvoice"> | string
+    depot_id?: UuidNullableFilter<"SalesInvoice"> | string | null
+    stock_mouvement_genere?: BoolFilter<"SalesInvoice"> | boolean
     secteur_zone_id?: UuidFilter<"SalesInvoice"> | string
     modalite_paiement_id?: UuidFilter<"SalesInvoice"> | string
     formule_penalite_id?: UuidNullableFilter<"SalesInvoice"> | string | null
@@ -143545,6 +144316,7 @@ export namespace Prisma {
     version_lock?: number
     devis?: SalesQuoteCreateNestedOneWithoutConverted_ordersInput
     client: CustomerCreateNestedOneWithoutOrdersInput
+    depot?: WarehouseCreateNestedOneWithoutSales_ordersInput
     secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
     motif_solde_annul?: ReasonActionCreateNestedOneWithoutClosed_ordersInput
@@ -143560,6 +144332,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -143615,6 +144388,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -143658,6 +144432,7 @@ export namespace Prisma {
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
     lignes?: SalesInvoiceLineCreateNestedManyWithoutFactureInput
@@ -143678,6 +144453,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     formule_penalite_id?: string | null
     date_facture: Date | string
@@ -144091,6 +144868,7 @@ export namespace Prisma {
     version_lock?: number
     devis?: SalesQuoteCreateNestedOneWithoutConverted_ordersInput
     client: CustomerCreateNestedOneWithoutOrdersInput
+    depot?: WarehouseCreateNestedOneWithoutSales_ordersInput
     secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
@@ -144106,6 +144884,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -144165,6 +144944,8 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -144198,6 +144979,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     client: CustomerCreateNestedOneWithoutCredit_notesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_credit_notesInput
     lignes?: SalesCreditNoteLineCreateNestedManyWithoutAvoirInput
     factures?: CreditNoteInvoiceLinkCreateNestedManyWithoutAvoirInput
   }
@@ -144214,6 +144996,9 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -144463,6 +145248,9 @@ export namespace Prisma {
     motif_id?: UuidFilter<"SalesCreditNote"> | string
     commentaire_motif?: StringNullableFilter<"SalesCreditNote"> | string | null
     rembourser_timbre?: BoolFilter<"SalesCreditNote"> | boolean
+    reintegrer_stock?: BoolFilter<"SalesCreditNote"> | boolean
+    depot_id?: UuidNullableFilter<"SalesCreditNote"> | string | null
+    stock_mouvement_genere?: BoolFilter<"SalesCreditNote"> | boolean
     reouvrir_source_pour_refacturation?: BoolFilter<"SalesCreditNote"> | boolean
     sources_reouvertes?: BoolFilter<"SalesCreditNote"> | boolean
     sources_reouvertes_at?: DateTimeNullableFilter<"SalesCreditNote"> | Date | string | null
@@ -145262,6 +146050,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     devis?: SalesQuoteCreateNestedOneWithoutConverted_ordersInput
+    depot?: WarehouseCreateNestedOneWithoutSales_ordersInput
     secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
@@ -145277,6 +146066,7 @@ export namespace Prisma {
     numero_commande: string
     reference_bc_client?: string | null
     devis_id?: string | null
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -145333,6 +146123,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     type_document?: $Enums.DeliveryNoteType
+    stock_mouvement_genere?: boolean
     date_livraison: Date | string
     adresse_livraison?: string | null
     transporteur?: string | null
@@ -145363,6 +146154,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     commande?: SalesOrderCreateNestedOneWithoutDelivery_notesInput
+    depot?: WarehouseCreateNestedOneWithoutDelivery_notesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutDelivery_notesInput
     lignes?: DeliveryNoteLineCreateNestedManyWithoutBon_livraisonInput
     invoice_links?: InvoiceDeliveryNoteLinkCreateNestedManyWithoutBon_livraisonInput
@@ -145376,6 +146168,8 @@ export namespace Prisma {
     exercice_comptable: number
     type_document?: $Enums.DeliveryNoteType
     commande_id?: string | null
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     date_livraison: Date | string
     adresse_livraison?: string | null
@@ -145427,6 +146221,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -145469,6 +146264,7 @@ export namespace Prisma {
     version_lock?: number
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
@@ -145489,6 +146285,8 @@ export namespace Prisma {
     devis_id?: string | null
     commande_id?: string | null
     valant_bl?: boolean
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -145561,6 +146359,8 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -145593,6 +146393,7 @@ export namespace Prisma {
     updated_at?: Date | string
     updated_by: string
     version_lock?: number
+    depot?: WarehouseCreateNestedOneWithoutSales_credit_notesInput
     motif: ReasonActionCreateNestedOneWithoutCredit_notesInput
     lignes?: SalesCreditNoteLineCreateNestedManyWithoutAvoirInput
     factures?: CreditNoteInvoiceLinkCreateNestedManyWithoutAvoirInput
@@ -145610,6 +146411,9 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -146814,6 +147618,7 @@ export namespace Prisma {
     version_lock?: number
     devis?: SalesQuoteCreateNestedOneWithoutConverted_ordersInput
     client: CustomerCreateNestedOneWithoutOrdersInput
+    depot?: WarehouseCreateNestedOneWithoutSales_ordersInput
     secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
     motif_solde_annul?: ReasonActionCreateNestedOneWithoutClosed_ordersInput
@@ -146829,6 +147634,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -146884,6 +147690,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -146927,6 +147734,7 @@ export namespace Prisma {
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     lignes?: SalesInvoiceLineCreateNestedManyWithoutFactureInput
@@ -146947,6 +147755,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     date_facture: Date | string
@@ -147596,6 +148406,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     client: CustomerCreateNestedOneWithoutOrdersInput
+    depot?: WarehouseCreateNestedOneWithoutSales_ordersInput
     secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
@@ -147611,6 +148422,7 @@ export namespace Prisma {
     numero_commande: string
     reference_bc_client?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -147667,6 +148479,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -147709,6 +148522,7 @@ export namespace Prisma {
     version_lock?: number
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
@@ -147729,6 +148543,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -149115,6 +149931,71 @@ export namespace Prisma {
     create: XOR<CustomerCreateWithoutOrdersInput, CustomerUncheckedCreateWithoutOrdersInput>
   }
 
+  export type WarehouseCreateWithoutSales_ordersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutDepotInput
+    purchase_orders?: PurchaseOrderCreateNestedManyWithoutDepotInput
+    goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
+    supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
+    supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUncheckedCreateWithoutSales_ordersInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferUncheckedCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferUncheckedCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryUncheckedCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutDepotInput
+    purchase_orders?: PurchaseOrderUncheckedCreateNestedManyWithoutDepotInput
+    goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
+    supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseCreateOrConnectWithoutSales_ordersInput = {
+    where: WarehouseWhereUniqueInput
+    create: XOR<WarehouseCreateWithoutSales_ordersInput, WarehouseUncheckedCreateWithoutSales_ordersInput>
+  }
+
   export type SectorZoneCreateWithoutOrdersInput = {
     id?: string
     tenant_id: string
@@ -149410,6 +150291,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     type_document?: $Enums.DeliveryNoteType
+    stock_mouvement_genere?: boolean
     date_livraison: Date | string
     adresse_livraison?: string | null
     transporteur?: string | null
@@ -149440,6 +150322,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     client: CustomerCreateNestedOneWithoutDelivery_notesInput
+    depot?: WarehouseCreateNestedOneWithoutDelivery_notesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutDelivery_notesInput
     lignes?: DeliveryNoteLineCreateNestedManyWithoutBon_livraisonInput
     invoice_links?: InvoiceDeliveryNoteLinkCreateNestedManyWithoutBon_livraisonInput
@@ -149453,6 +150336,8 @@ export namespace Prisma {
     exercice_comptable: number
     type_document?: $Enums.DeliveryNoteType
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     date_livraison: Date | string
     adresse_livraison?: string | null
@@ -149504,6 +150389,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -149546,6 +150432,7 @@ export namespace Prisma {
     version_lock?: number
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
@@ -149566,6 +150453,8 @@ export namespace Prisma {
     devis_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -149819,6 +150708,77 @@ export namespace Prisma {
     invoices?: SalesInvoiceUncheckedUpdateManyWithoutClientNestedInput
     credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutClientNestedInput
     payments?: CustomerPaymentUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type WarehouseUpsertWithoutSales_ordersInput = {
+    update: XOR<WarehouseUpdateWithoutSales_ordersInput, WarehouseUncheckedUpdateWithoutSales_ordersInput>
+    create: XOR<WarehouseCreateWithoutSales_ordersInput, WarehouseUncheckedCreateWithoutSales_ordersInput>
+    where?: WarehouseWhereInput
+  }
+
+  export type WarehouseUpdateToOneWithWhereWithoutSales_ordersInput = {
+    where?: WarehouseWhereInput
+    data: XOR<WarehouseUpdateWithoutSales_ordersInput, WarehouseUncheckedUpdateWithoutSales_ordersInput>
+  }
+
+  export type WarehouseUpdateWithoutSales_ordersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutDepotNestedInput
+    purchase_orders?: PurchaseOrderUpdateManyWithoutDepotNestedInput
+    goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
+    supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
+    supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUncheckedUpdateWithoutSales_ordersInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUncheckedUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUncheckedUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUncheckedUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutDepotNestedInput
+    purchase_orders?: PurchaseOrderUncheckedUpdateManyWithoutDepotNestedInput
+    goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
+    supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type SectorZoneUpsertWithoutOrdersInput = {
@@ -150132,6 +151092,7 @@ export namespace Prisma {
     version_lock?: number
     devis?: SalesQuoteCreateNestedOneWithoutConverted_ordersInput
     client: CustomerCreateNestedOneWithoutOrdersInput
+    depot?: WarehouseCreateNestedOneWithoutSales_ordersInput
     secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
@@ -150147,6 +151108,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -150627,6 +151589,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     devis?: SalesQuoteUpdateOneWithoutConverted_ordersNestedInput
     client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_ordersNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
@@ -150642,6 +151605,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -151091,6 +152055,7 @@ export namespace Prisma {
     version_lock?: number
     devis?: SalesQuoteCreateNestedOneWithoutConverted_ordersInput
     client: CustomerCreateNestedOneWithoutOrdersInput
+    depot?: WarehouseCreateNestedOneWithoutSales_ordersInput
     secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
@@ -151106,6 +152071,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -151230,6 +152196,71 @@ export namespace Prisma {
   export type CustomerCreateOrConnectWithoutInvoicesInput = {
     where: CustomerWhereUniqueInput
     create: XOR<CustomerCreateWithoutInvoicesInput, CustomerUncheckedCreateWithoutInvoicesInput>
+  }
+
+  export type WarehouseCreateWithoutSales_invoicesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutDepotInput
+    purchase_orders?: PurchaseOrderCreateNestedManyWithoutDepotInput
+    goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
+    supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
+    supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUncheckedCreateWithoutSales_invoicesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferUncheckedCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferUncheckedCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryUncheckedCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutDepotInput
+    purchase_orders?: PurchaseOrderUncheckedCreateNestedManyWithoutDepotInput
+    goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
+    supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseCreateOrConnectWithoutSales_invoicesInput = {
+    where: WarehouseWhereUniqueInput
+    create: XOR<WarehouseCreateWithoutSales_invoicesInput, WarehouseUncheckedCreateWithoutSales_invoicesInput>
   }
 
   export type SectorZoneCreateWithoutInvoicesInput = {
@@ -151812,6 +152843,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     devis?: SalesQuoteUpdateOneWithoutConverted_ordersNestedInput
     client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_ordersNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
@@ -151827,6 +152859,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -151952,6 +152985,77 @@ export namespace Prisma {
     delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutClientNestedInput
     credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutClientNestedInput
     payments?: CustomerPaymentUncheckedUpdateManyWithoutClientNestedInput
+  }
+
+  export type WarehouseUpsertWithoutSales_invoicesInput = {
+    update: XOR<WarehouseUpdateWithoutSales_invoicesInput, WarehouseUncheckedUpdateWithoutSales_invoicesInput>
+    create: XOR<WarehouseCreateWithoutSales_invoicesInput, WarehouseUncheckedCreateWithoutSales_invoicesInput>
+    where?: WarehouseWhereInput
+  }
+
+  export type WarehouseUpdateToOneWithWhereWithoutSales_invoicesInput = {
+    where?: WarehouseWhereInput
+    data: XOR<WarehouseUpdateWithoutSales_invoicesInput, WarehouseUncheckedUpdateWithoutSales_invoicesInput>
+  }
+
+  export type WarehouseUpdateWithoutSales_invoicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutDepotNestedInput
+    purchase_orders?: PurchaseOrderUpdateManyWithoutDepotNestedInput
+    goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
+    supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
+    supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUncheckedUpdateWithoutSales_invoicesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUncheckedUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUncheckedUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUncheckedUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutDepotNestedInput
+    purchase_orders?: PurchaseOrderUncheckedUpdateManyWithoutDepotNestedInput
+    goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
+    supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type SectorZoneUpsertWithoutInvoicesInput = {
@@ -152281,6 +153385,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -152324,6 +153429,7 @@ export namespace Prisma {
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
@@ -152344,6 +153450,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -152870,6 +153978,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -152913,6 +154022,7 @@ export namespace Prisma {
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
@@ -152933,6 +154043,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -153417,6 +154529,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -153460,6 +154573,7 @@ export namespace Prisma {
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
@@ -153480,6 +154594,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -153593,6 +154709,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -153636,6 +154753,7 @@ export namespace Prisma {
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
@@ -153656,6 +154774,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -153803,6 +154923,71 @@ export namespace Prisma {
   export type CustomerCreateOrConnectWithoutCredit_notesInput = {
     where: CustomerWhereUniqueInput
     create: XOR<CustomerCreateWithoutCredit_notesInput, CustomerUncheckedCreateWithoutCredit_notesInput>
+  }
+
+  export type WarehouseCreateWithoutSales_credit_notesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutDepotInput
+    purchase_orders?: PurchaseOrderCreateNestedManyWithoutDepotInput
+    goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
+    supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
+    supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUncheckedCreateWithoutSales_credit_notesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferUncheckedCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferUncheckedCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryUncheckedCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutDepotInput
+    purchase_orders?: PurchaseOrderUncheckedCreateNestedManyWithoutDepotInput
+    goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
+    supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseCreateOrConnectWithoutSales_credit_notesInput = {
+    where: WarehouseWhereUniqueInput
+    create: XOR<WarehouseCreateWithoutSales_credit_notesInput, WarehouseUncheckedCreateWithoutSales_credit_notesInput>
   }
 
   export type ReasonActionCreateWithoutCredit_notesInput = {
@@ -154041,6 +155226,77 @@ export namespace Prisma {
     payments?: CustomerPaymentUncheckedUpdateManyWithoutClientNestedInput
   }
 
+  export type WarehouseUpsertWithoutSales_credit_notesInput = {
+    update: XOR<WarehouseUpdateWithoutSales_credit_notesInput, WarehouseUncheckedUpdateWithoutSales_credit_notesInput>
+    create: XOR<WarehouseCreateWithoutSales_credit_notesInput, WarehouseUncheckedCreateWithoutSales_credit_notesInput>
+    where?: WarehouseWhereInput
+  }
+
+  export type WarehouseUpdateToOneWithWhereWithoutSales_credit_notesInput = {
+    where?: WarehouseWhereInput
+    data: XOR<WarehouseUpdateWithoutSales_credit_notesInput, WarehouseUncheckedUpdateWithoutSales_credit_notesInput>
+  }
+
+  export type WarehouseUpdateWithoutSales_credit_notesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutDepotNestedInput
+    purchase_orders?: PurchaseOrderUpdateManyWithoutDepotNestedInput
+    goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
+    supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
+    supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUncheckedUpdateWithoutSales_credit_notesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUncheckedUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUncheckedUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUncheckedUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutDepotNestedInput
+    purchase_orders?: PurchaseOrderUncheckedUpdateManyWithoutDepotNestedInput
+    goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
+    supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+  }
+
   export type ReasonActionUpsertWithoutCredit_notesInput = {
     update: XOR<ReasonActionUpdateWithoutCredit_notesInput, ReasonActionUncheckedUpdateWithoutCredit_notesInput>
     create: XOR<ReasonActionCreateWithoutCredit_notesInput, ReasonActionUncheckedCreateWithoutCredit_notesInput>
@@ -154141,6 +155397,8 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -154174,6 +155432,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     client: CustomerCreateNestedOneWithoutCredit_notesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_credit_notesInput
     motif: ReasonActionCreateNestedOneWithoutCredit_notesInput
     factures?: CreditNoteInvoiceLinkCreateNestedManyWithoutAvoirInput
   }
@@ -154191,6 +155450,9 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -154238,6 +155500,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -154281,6 +155544,7 @@ export namespace Prisma {
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
@@ -154301,6 +155565,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -154605,6 +155871,8 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -154638,6 +155906,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     client?: CustomerUpdateOneRequiredWithoutCredit_notesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_credit_notesNestedInput
     motif?: ReasonActionUpdateOneRequiredWithoutCredit_notesNestedInput
     factures?: CreditNoteInvoiceLinkUpdateManyWithoutAvoirNestedInput
   }
@@ -154655,6 +155924,9 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -154708,6 +155980,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -154751,6 +156024,7 @@ export namespace Prisma {
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
@@ -154771,6 +156045,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -155077,6 +156353,8 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -155110,6 +156388,7 @@ export namespace Prisma {
     updated_by: string
     version_lock?: number
     client: CustomerCreateNestedOneWithoutCredit_notesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_credit_notesInput
     motif: ReasonActionCreateNestedOneWithoutCredit_notesInput
     lignes?: SalesCreditNoteLineCreateNestedManyWithoutAvoirInput
   }
@@ -155127,6 +156406,9 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -155174,6 +156456,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -155217,6 +156500,7 @@ export namespace Prisma {
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
@@ -155237,6 +156521,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -155314,6 +156600,8 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -155347,6 +156635,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     client?: CustomerUpdateOneRequiredWithoutCredit_notesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_credit_notesNestedInput
     motif?: ReasonActionUpdateOneRequiredWithoutCredit_notesNestedInput
     lignes?: SalesCreditNoteLineUpdateManyWithoutAvoirNestedInput
   }
@@ -155364,6 +156653,9 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -155417,6 +156709,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -155460,6 +156753,7 @@ export namespace Prisma {
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
@@ -155480,6 +156774,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -155567,6 +156863,7 @@ export namespace Prisma {
     version_lock?: number
     devis?: SalesQuoteCreateNestedOneWithoutConverted_ordersInput
     client: CustomerCreateNestedOneWithoutOrdersInput
+    depot?: WarehouseCreateNestedOneWithoutSales_ordersInput
     secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
@@ -155582,6 +156879,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -155706,6 +157004,71 @@ export namespace Prisma {
   export type CustomerCreateOrConnectWithoutDelivery_notesInput = {
     where: CustomerWhereUniqueInput
     create: XOR<CustomerCreateWithoutDelivery_notesInput, CustomerUncheckedCreateWithoutDelivery_notesInput>
+  }
+
+  export type WarehouseCreateWithoutDelivery_notesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureCreateNestedManyWithoutDepotInput
+    purchase_orders?: PurchaseOrderCreateNestedManyWithoutDepotInput
+    goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
+    supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
+    supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseUncheckedCreateWithoutDelivery_notesInput = {
+    id?: string
+    tenant_id: string
+    code: string
+    libelle_fr: string
+    libelle_ar?: string | null
+    adresse?: string | null
+    type_depot?: $Enums.WarehouseType
+    est_defaut?: boolean
+    statut?: $Enums.ActiveStatus
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    stock_levels?: StockLevelUncheckedCreateNestedManyWithoutDepotInput
+    stock_movements?: StockMovementUncheckedCreateNestedManyWithoutDepotInput
+    transfers_as_source?: StockTransferUncheckedCreateNestedManyWithoutDepot_sourceInput
+    transfers_as_dest?: StockTransferUncheckedCreateNestedManyWithoutDepot_destinationInput
+    stock_inventories?: StockInventoryUncheckedCreateNestedManyWithoutDepotInput
+    stock_closures?: StockFiscalYearClosureUncheckedCreateNestedManyWithoutDepotInput
+    purchase_orders?: PurchaseOrderUncheckedCreateNestedManyWithoutDepotInput
+    goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
+    supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+  }
+
+  export type WarehouseCreateOrConnectWithoutDelivery_notesInput = {
+    where: WarehouseWhereUniqueInput
+    create: XOR<WarehouseCreateWithoutDelivery_notesInput, WarehouseUncheckedCreateWithoutDelivery_notesInput>
   }
 
   export type SectorZoneCreateWithoutDelivery_notesInput = {
@@ -155911,6 +157274,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     devis?: SalesQuoteUpdateOneWithoutConverted_ordersNestedInput
     client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_ordersNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
@@ -155926,6 +157290,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -156053,6 +157418,77 @@ export namespace Prisma {
     payments?: CustomerPaymentUncheckedUpdateManyWithoutClientNestedInput
   }
 
+  export type WarehouseUpsertWithoutDelivery_notesInput = {
+    update: XOR<WarehouseUpdateWithoutDelivery_notesInput, WarehouseUncheckedUpdateWithoutDelivery_notesInput>
+    create: XOR<WarehouseCreateWithoutDelivery_notesInput, WarehouseUncheckedCreateWithoutDelivery_notesInput>
+    where?: WarehouseWhereInput
+  }
+
+  export type WarehouseUpdateToOneWithWhereWithoutDelivery_notesInput = {
+    where?: WarehouseWhereInput
+    data: XOR<WarehouseUpdateWithoutDelivery_notesInput, WarehouseUncheckedUpdateWithoutDelivery_notesInput>
+  }
+
+  export type WarehouseUpdateWithoutDelivery_notesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUpdateManyWithoutDepotNestedInput
+    purchase_orders?: PurchaseOrderUpdateManyWithoutDepotNestedInput
+    goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
+    supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
+    supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
+  }
+
+  export type WarehouseUncheckedUpdateWithoutDelivery_notesInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    code?: StringFieldUpdateOperationsInput | string
+    libelle_fr?: StringFieldUpdateOperationsInput | string
+    libelle_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    adresse?: NullableStringFieldUpdateOperationsInput | string | null
+    type_depot?: EnumWarehouseTypeFieldUpdateOperationsInput | $Enums.WarehouseType
+    est_defaut?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumActiveStatusFieldUpdateOperationsInput | $Enums.ActiveStatus
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    stock_levels?: StockLevelUncheckedUpdateManyWithoutDepotNestedInput
+    stock_movements?: StockMovementUncheckedUpdateManyWithoutDepotNestedInput
+    transfers_as_source?: StockTransferUncheckedUpdateManyWithoutDepot_sourceNestedInput
+    transfers_as_dest?: StockTransferUncheckedUpdateManyWithoutDepot_destinationNestedInput
+    stock_inventories?: StockInventoryUncheckedUpdateManyWithoutDepotNestedInput
+    stock_closures?: StockFiscalYearClosureUncheckedUpdateManyWithoutDepotNestedInput
+    purchase_orders?: PurchaseOrderUncheckedUpdateManyWithoutDepotNestedInput
+    goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
+    supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+  }
+
   export type SectorZoneUpsertWithoutDelivery_notesInput = {
     update: XOR<SectorZoneUpdateWithoutDelivery_notesInput, SectorZoneUncheckedUpdateWithoutDelivery_notesInput>
     create: XOR<SectorZoneCreateWithoutDelivery_notesInput, SectorZoneUncheckedCreateWithoutDelivery_notesInput>
@@ -156151,6 +157587,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     type_document?: $Enums.DeliveryNoteType
+    stock_mouvement_genere?: boolean
     date_livraison: Date | string
     adresse_livraison?: string | null
     transporteur?: string | null
@@ -156182,6 +157619,7 @@ export namespace Prisma {
     version_lock?: number
     commande?: SalesOrderCreateNestedOneWithoutDelivery_notesInput
     client: CustomerCreateNestedOneWithoutDelivery_notesInput
+    depot?: WarehouseCreateNestedOneWithoutDelivery_notesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutDelivery_notesInput
     invoice_links?: InvoiceDeliveryNoteLinkCreateNestedManyWithoutBon_livraisonInput
   }
@@ -156195,6 +157633,8 @@ export namespace Prisma {
     type_document?: $Enums.DeliveryNoteType
     commande_id?: string | null
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     date_livraison: Date | string
     adresse_livraison?: string | null
@@ -156564,6 +158004,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
     transporteur?: NullableStringFieldUpdateOperationsInput | string | null
@@ -156595,6 +158036,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     commande?: SalesOrderUpdateOneWithoutDelivery_notesNestedInput
     client?: CustomerUpdateOneRequiredWithoutDelivery_notesNestedInput
+    depot?: WarehouseUpdateOneWithoutDelivery_notesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutDelivery_notesNestedInput
     invoice_links?: InvoiceDeliveryNoteLinkUpdateManyWithoutBon_livraisonNestedInput
   }
@@ -156608,6 +158050,8 @@ export namespace Prisma {
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
@@ -156911,6 +158355,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -156954,6 +158399,7 @@ export namespace Prisma {
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
@@ -156974,6 +158420,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -157036,6 +158484,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     type_document?: $Enums.DeliveryNoteType
+    stock_mouvement_genere?: boolean
     date_livraison: Date | string
     adresse_livraison?: string | null
     transporteur?: string | null
@@ -157067,6 +158516,7 @@ export namespace Prisma {
     version_lock?: number
     commande?: SalesOrderCreateNestedOneWithoutDelivery_notesInput
     client: CustomerCreateNestedOneWithoutDelivery_notesInput
+    depot?: WarehouseCreateNestedOneWithoutDelivery_notesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutDelivery_notesInput
     lignes?: DeliveryNoteLineCreateNestedManyWithoutBon_livraisonInput
   }
@@ -157080,6 +158530,8 @@ export namespace Prisma {
     type_document?: $Enums.DeliveryNoteType
     commande_id?: string | null
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     date_livraison: Date | string
     adresse_livraison?: string | null
@@ -157136,6 +158588,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -157179,6 +158632,7 @@ export namespace Prisma {
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
@@ -157199,6 +158653,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -157267,6 +158723,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
     transporteur?: NullableStringFieldUpdateOperationsInput | string | null
@@ -157298,6 +158755,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     commande?: SalesOrderUpdateOneWithoutDelivery_notesNestedInput
     client?: CustomerUpdateOneRequiredWithoutDelivery_notesNestedInput
+    depot?: WarehouseUpdateOneWithoutDelivery_notesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutDelivery_notesNestedInput
     lignes?: DeliveryNoteLineUpdateManyWithoutBon_livraisonNestedInput
   }
@@ -157311,6 +158769,8 @@ export namespace Prisma {
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
@@ -159167,6 +160627,7 @@ export namespace Prisma {
     has_legal_number?: boolean
     exercice_comptable: number
     valant_bl?: boolean
+    stock_mouvement_genere?: boolean
     date_facture: Date | string
     date_echeance: Date | string
     nb_jours_retard_penalite?: number
@@ -159210,6 +160671,7 @@ export namespace Prisma {
     devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
     commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
     client: CustomerCreateNestedOneWithoutInvoicesInput
+    depot?: WarehouseCreateNestedOneWithoutSales_invoicesInput
     secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
     modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
     formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
@@ -159230,6 +160692,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -159433,6 +160897,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -159476,6 +160941,7 @@ export namespace Prisma {
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
@@ -159496,6 +160962,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -161866,6 +163334,452 @@ export namespace Prisma {
     skipDuplicates?: boolean
   }
 
+  export type SalesOrderCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    reference_bc_client?: string | null
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    responsable_suivi_id: string
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    devis?: SalesQuoteCreateNestedOneWithoutConverted_ordersInput
+    client: CustomerCreateNestedOneWithoutOrdersInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutOrdersInput
+    modalite_paiement: PaymentTermCreateNestedOneWithoutOrdersInput
+    formule_penalite?: PenaltyFormulaCreateNestedOneWithoutOrdersInput
+    motif_solde_annul?: ReasonActionCreateNestedOneWithoutClosed_ordersInput
+    lignes?: SalesOrderLineCreateNestedManyWithoutCommandeInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutCommandeInput
+    invoices?: SalesInvoiceCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderUncheckedCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    reference_bc_client?: string | null
+    devis_id?: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: SalesOrderLineUncheckedCreateNestedManyWithoutCommandeInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutCommandeInput
+    invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutCommandeInput
+  }
+
+  export type SalesOrderCreateOrConnectWithoutDepotInput = {
+    where: SalesOrderWhereUniqueInput
+    create: XOR<SalesOrderCreateWithoutDepotInput, SalesOrderUncheckedCreateWithoutDepotInput>
+  }
+
+  export type SalesOrderCreateManyDepotInputEnvelope = {
+    data: SalesOrderCreateManyDepotInput | SalesOrderCreateManyDepotInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type DeliveryNoteCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    numero_bl: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    type_document?: $Enums.DeliveryNoteType
+    stock_mouvement_genere?: boolean
+    date_livraison: Date | string
+    adresse_livraison?: string | null
+    transporteur?: string | null
+    immatriculation_vehicule?: string | null
+    nom_chauffeur?: string | null
+    observations?: string | null
+    imprimer_valorise?: boolean
+    statut?: $Enums.DeliveryNoteStatus
+    validated_by?: string | null
+    validated_at?: Date | string | null
+    motif_annulation?: string | null
+    cancelled_by?: string | null
+    cancelled_at?: Date | string | null
+    montant_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    montant_ht?: Decimal | DecimalJsLike | number | string
+    montant_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    montant_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    montant_ttc?: Decimal | DecimalJsLike | number | string
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    commande?: SalesOrderCreateNestedOneWithoutDelivery_notesInput
+    client: CustomerCreateNestedOneWithoutDelivery_notesInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutDelivery_notesInput
+    lignes?: DeliveryNoteLineCreateNestedManyWithoutBon_livraisonInput
+    invoice_links?: InvoiceDeliveryNoteLinkCreateNestedManyWithoutBon_livraisonInput
+  }
+
+  export type DeliveryNoteUncheckedCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    numero_bl: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    type_document?: $Enums.DeliveryNoteType
+    commande_id?: string | null
+    client_id: string
+    stock_mouvement_genere?: boolean
+    secteur_zone_id: string
+    date_livraison: Date | string
+    adresse_livraison?: string | null
+    transporteur?: string | null
+    immatriculation_vehicule?: string | null
+    nom_chauffeur?: string | null
+    observations?: string | null
+    imprimer_valorise?: boolean
+    statut?: $Enums.DeliveryNoteStatus
+    validated_by?: string | null
+    validated_at?: Date | string | null
+    motif_annulation?: string | null
+    cancelled_by?: string | null
+    cancelled_at?: Date | string | null
+    montant_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    montant_ht?: Decimal | DecimalJsLike | number | string
+    montant_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    montant_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    montant_ttc?: Decimal | DecimalJsLike | number | string
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: DeliveryNoteLineUncheckedCreateNestedManyWithoutBon_livraisonInput
+    invoice_links?: InvoiceDeliveryNoteLinkUncheckedCreateNestedManyWithoutBon_livraisonInput
+  }
+
+  export type DeliveryNoteCreateOrConnectWithoutDepotInput = {
+    where: DeliveryNoteWhereUniqueInput
+    create: XOR<DeliveryNoteCreateWithoutDepotInput, DeliveryNoteUncheckedCreateWithoutDepotInput>
+  }
+
+  export type DeliveryNoteCreateManyDepotInputEnvelope = {
+    data: DeliveryNoteCreateManyDepotInput | DeliveryNoteCreateManyDepotInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SalesInvoiceCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    reference_facture: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    valant_bl?: boolean
+    stock_mouvement_genere?: boolean
+    date_facture: Date | string
+    date_echeance: Date | string
+    nb_jours_retard_penalite?: number
+    penalite_calculee_tnd?: Decimal | DecimalJsLike | number | string
+    penalite_appliquee_tnd?: Decimal | DecimalJsLike | number | string
+    penalite_surchargee?: boolean
+    penalite_motif_surcharge?: string | null
+    montant_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    montant_ht?: Decimal | DecimalJsLike | number | string
+    montant_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    montant_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    timbre_fiscal_applique?: boolean
+    timbre_fiscal?: Decimal | DecimalJsLike | number | string
+    montant_ttc?: Decimal | DecimalJsLike | number | string
+    net_a_payer_ttc?: Decimal | DecimalJsLike | number | string
+    montant_avoirs_tnd?: Decimal | DecimalJsLike | number | string
+    montant_regle_tnd?: Decimal | DecimalJsLike | number | string
+    reliquat_tnd?: Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: boolean
+    vat_suspension_cert_snapshot?: string | null
+    vat_suspension_po_snapshot?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: string | null
+    statut_facture?: $Enums.InvoiceStatus
+    statut_reglement?: $Enums.PaymentSettlementStatus
+    validated_by?: string | null
+    validated_at?: Date | string | null
+    motif_annulation_validation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    devis?: SalesQuoteCreateNestedOneWithoutConverted_invoicesInput
+    commande?: SalesOrderCreateNestedOneWithoutInvoicesInput
+    client: CustomerCreateNestedOneWithoutInvoicesInput
+    secteur_zone: SectorZoneCreateNestedOneWithoutInvoicesInput
+    modalite_paiement: PaymentTermCreateNestedOneWithoutInvoicesInput
+    formule_penalite?: PenaltyFormulaCreateNestedOneWithoutInvoicesInput
+    lignes?: SalesInvoiceLineCreateNestedManyWithoutFactureInput
+    echeancier?: PaymentScheduleCreateNestedManyWithoutFactureInput
+    delivery_note_links?: InvoiceDeliveryNoteLinkCreateNestedManyWithoutFactureInput
+    credit_note_links?: CreditNoteInvoiceLinkCreateNestedManyWithoutFactureInput
+    credit_note_lines?: SalesCreditNoteLineCreateNestedManyWithoutFactureInput
+    payment_allocations?: PaymentAllocationCreateNestedManyWithoutFactureInput
+  }
+
+  export type SalesInvoiceUncheckedCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    reference_facture: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    devis_id?: string | null
+    commande_id?: string | null
+    valant_bl?: boolean
+    client_id: string
+    stock_mouvement_genere?: boolean
+    secteur_zone_id: string
+    modalite_paiement_id: string
+    formule_penalite_id?: string | null
+    date_facture: Date | string
+    date_echeance: Date | string
+    nb_jours_retard_penalite?: number
+    penalite_calculee_tnd?: Decimal | DecimalJsLike | number | string
+    penalite_appliquee_tnd?: Decimal | DecimalJsLike | number | string
+    penalite_surchargee?: boolean
+    penalite_motif_surcharge?: string | null
+    montant_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    montant_ht?: Decimal | DecimalJsLike | number | string
+    montant_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    montant_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    timbre_fiscal_applique?: boolean
+    timbre_fiscal?: Decimal | DecimalJsLike | number | string
+    montant_ttc?: Decimal | DecimalJsLike | number | string
+    net_a_payer_ttc?: Decimal | DecimalJsLike | number | string
+    montant_avoirs_tnd?: Decimal | DecimalJsLike | number | string
+    montant_regle_tnd?: Decimal | DecimalJsLike | number | string
+    reliquat_tnd?: Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: boolean
+    vat_suspension_cert_snapshot?: string | null
+    vat_suspension_po_snapshot?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: string | null
+    statut_facture?: $Enums.InvoiceStatus
+    statut_reglement?: $Enums.PaymentSettlementStatus
+    validated_by?: string | null
+    validated_at?: Date | string | null
+    motif_annulation_validation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: SalesInvoiceLineUncheckedCreateNestedManyWithoutFactureInput
+    echeancier?: PaymentScheduleUncheckedCreateNestedManyWithoutFactureInput
+    delivery_note_links?: InvoiceDeliveryNoteLinkUncheckedCreateNestedManyWithoutFactureInput
+    credit_note_links?: CreditNoteInvoiceLinkUncheckedCreateNestedManyWithoutFactureInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutFactureInput
+    payment_allocations?: PaymentAllocationUncheckedCreateNestedManyWithoutFactureInput
+  }
+
+  export type SalesInvoiceCreateOrConnectWithoutDepotInput = {
+    where: SalesInvoiceWhereUniqueInput
+    create: XOR<SalesInvoiceCreateWithoutDepotInput, SalesInvoiceUncheckedCreateWithoutDepotInput>
+  }
+
+  export type SalesInvoiceCreateManyDepotInputEnvelope = {
+    data: SalesInvoiceCreateManyDepotInput | SalesInvoiceCreateManyDepotInput[]
+    skipDuplicates?: boolean
+  }
+
+  export type SalesCreditNoteCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    reference_avoir: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    type_avoir?: $Enums.CreditNoteType
+    nature_avoir?: $Enums.CreditNoteNature
+    date_avoir: Date | string
+    commentaire_motif?: string | null
+    rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    stock_mouvement_genere?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
+    accounting_sign?: number
+    montant_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    montant_ht?: Decimal | DecimalJsLike | number | string
+    montant_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    montant_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    timbre_fiscal?: Decimal | DecimalJsLike | number | string
+    montant_ttc?: Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: boolean
+    vat_suspension_cert_snapshot?: string | null
+    vat_suspension_po_snapshot?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: string | null
+    statut?: $Enums.CreditNoteStatus
+    validated_by?: string | null
+    validated_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    client: CustomerCreateNestedOneWithoutCredit_notesInput
+    motif: ReasonActionCreateNestedOneWithoutCredit_notesInput
+    lignes?: SalesCreditNoteLineCreateNestedManyWithoutAvoirInput
+    factures?: CreditNoteInvoiceLinkCreateNestedManyWithoutAvoirInput
+  }
+
+  export type SalesCreditNoteUncheckedCreateWithoutDepotInput = {
+    id?: string
+    tenant_id: string
+    reference_avoir: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    client_id: string
+    type_avoir?: $Enums.CreditNoteType
+    nature_avoir?: $Enums.CreditNoteNature
+    date_avoir: Date | string
+    motif_id: string
+    commentaire_motif?: string | null
+    rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    stock_mouvement_genere?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
+    accounting_sign?: number
+    montant_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    montant_ht?: Decimal | DecimalJsLike | number | string
+    montant_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    montant_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    timbre_fiscal?: Decimal | DecimalJsLike | number | string
+    montant_ttc?: Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: boolean
+    vat_suspension_cert_snapshot?: string | null
+    vat_suspension_po_snapshot?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: string | null
+    statut?: $Enums.CreditNoteStatus
+    validated_by?: string | null
+    validated_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+    lignes?: SalesCreditNoteLineUncheckedCreateNestedManyWithoutAvoirInput
+    factures?: CreditNoteInvoiceLinkUncheckedCreateNestedManyWithoutAvoirInput
+  }
+
+  export type SalesCreditNoteCreateOrConnectWithoutDepotInput = {
+    where: SalesCreditNoteWhereUniqueInput
+    create: XOR<SalesCreditNoteCreateWithoutDepotInput, SalesCreditNoteUncheckedCreateWithoutDepotInput>
+  }
+
+  export type SalesCreditNoteCreateManyDepotInputEnvelope = {
+    data: SalesCreditNoteCreateManyDepotInput | SalesCreditNoteCreateManyDepotInput[]
+    skipDuplicates?: boolean
+  }
+
   export type StockLevelUpsertWithWhereUniqueWithoutDepotInput = {
     where: StockLevelWhereUniqueInput
     update: XOR<StockLevelUpdateWithoutDepotInput, StockLevelUncheckedUpdateWithoutDepotInput>
@@ -162079,6 +163993,70 @@ export namespace Prisma {
     data: XOR<SupplierCreditNoteUpdateManyMutationInput, SupplierCreditNoteUncheckedUpdateManyWithoutDepotInput>
   }
 
+  export type SalesOrderUpsertWithWhereUniqueWithoutDepotInput = {
+    where: SalesOrderWhereUniqueInput
+    update: XOR<SalesOrderUpdateWithoutDepotInput, SalesOrderUncheckedUpdateWithoutDepotInput>
+    create: XOR<SalesOrderCreateWithoutDepotInput, SalesOrderUncheckedCreateWithoutDepotInput>
+  }
+
+  export type SalesOrderUpdateWithWhereUniqueWithoutDepotInput = {
+    where: SalesOrderWhereUniqueInput
+    data: XOR<SalesOrderUpdateWithoutDepotInput, SalesOrderUncheckedUpdateWithoutDepotInput>
+  }
+
+  export type SalesOrderUpdateManyWithWhereWithoutDepotInput = {
+    where: SalesOrderScalarWhereInput
+    data: XOR<SalesOrderUpdateManyMutationInput, SalesOrderUncheckedUpdateManyWithoutDepotInput>
+  }
+
+  export type DeliveryNoteUpsertWithWhereUniqueWithoutDepotInput = {
+    where: DeliveryNoteWhereUniqueInput
+    update: XOR<DeliveryNoteUpdateWithoutDepotInput, DeliveryNoteUncheckedUpdateWithoutDepotInput>
+    create: XOR<DeliveryNoteCreateWithoutDepotInput, DeliveryNoteUncheckedCreateWithoutDepotInput>
+  }
+
+  export type DeliveryNoteUpdateWithWhereUniqueWithoutDepotInput = {
+    where: DeliveryNoteWhereUniqueInput
+    data: XOR<DeliveryNoteUpdateWithoutDepotInput, DeliveryNoteUncheckedUpdateWithoutDepotInput>
+  }
+
+  export type DeliveryNoteUpdateManyWithWhereWithoutDepotInput = {
+    where: DeliveryNoteScalarWhereInput
+    data: XOR<DeliveryNoteUpdateManyMutationInput, DeliveryNoteUncheckedUpdateManyWithoutDepotInput>
+  }
+
+  export type SalesInvoiceUpsertWithWhereUniqueWithoutDepotInput = {
+    where: SalesInvoiceWhereUniqueInput
+    update: XOR<SalesInvoiceUpdateWithoutDepotInput, SalesInvoiceUncheckedUpdateWithoutDepotInput>
+    create: XOR<SalesInvoiceCreateWithoutDepotInput, SalesInvoiceUncheckedCreateWithoutDepotInput>
+  }
+
+  export type SalesInvoiceUpdateWithWhereUniqueWithoutDepotInput = {
+    where: SalesInvoiceWhereUniqueInput
+    data: XOR<SalesInvoiceUpdateWithoutDepotInput, SalesInvoiceUncheckedUpdateWithoutDepotInput>
+  }
+
+  export type SalesInvoiceUpdateManyWithWhereWithoutDepotInput = {
+    where: SalesInvoiceScalarWhereInput
+    data: XOR<SalesInvoiceUpdateManyMutationInput, SalesInvoiceUncheckedUpdateManyWithoutDepotInput>
+  }
+
+  export type SalesCreditNoteUpsertWithWhereUniqueWithoutDepotInput = {
+    where: SalesCreditNoteWhereUniqueInput
+    update: XOR<SalesCreditNoteUpdateWithoutDepotInput, SalesCreditNoteUncheckedUpdateWithoutDepotInput>
+    create: XOR<SalesCreditNoteCreateWithoutDepotInput, SalesCreditNoteUncheckedCreateWithoutDepotInput>
+  }
+
+  export type SalesCreditNoteUpdateWithWhereUniqueWithoutDepotInput = {
+    where: SalesCreditNoteWhereUniqueInput
+    data: XOR<SalesCreditNoteUpdateWithoutDepotInput, SalesCreditNoteUncheckedUpdateWithoutDepotInput>
+  }
+
+  export type SalesCreditNoteUpdateManyWithWhereWithoutDepotInput = {
+    where: SalesCreditNoteScalarWhereInput
+    data: XOR<SalesCreditNoteUpdateManyMutationInput, SalesCreditNoteUncheckedUpdateManyWithoutDepotInput>
+  }
+
   export type WarehouseCreateWithoutStock_levelsInput = {
     id?: string
     tenant_id: string
@@ -162103,6 +164081,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutStock_levelsInput = {
@@ -162129,6 +164111,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutStock_levelsInput = {
@@ -162264,6 +164250,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutStock_levelsInput = {
@@ -162290,6 +164280,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type ArticleServiceUpsertWithoutStock_levelsInput = {
@@ -162415,6 +164409,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutStock_movementsInput = {
@@ -162441,6 +164439,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutStock_movementsInput = {
@@ -162683,6 +164685,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutStock_movementsInput = {
@@ -162709,6 +164715,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type ArticleServiceUpsertWithoutStock_movementsInput = {
@@ -162907,6 +164917,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutTransfers_as_sourceInput = {
@@ -162933,6 +164947,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutTransfers_as_sourceInput = {
@@ -162964,6 +164982,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutTransfers_as_destInput = {
@@ -162990,6 +165012,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutTransfers_as_destInput = {
@@ -163070,6 +165096,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutTransfers_as_sourceInput = {
@@ -163096,6 +165126,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUpsertWithoutTransfers_as_destInput = {
@@ -163133,6 +165167,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutTransfers_as_destInput = {
@@ -163159,6 +165197,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type StockTransferLineUpsertWithWhereUniqueWithoutTransfertInput = {
@@ -163505,6 +165547,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutStock_inventoriesInput = {
@@ -163531,6 +165577,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutStock_inventoriesInput = {
@@ -163619,6 +165669,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutStock_inventoriesInput = {
@@ -163645,6 +165699,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type StockInventoryLineUpsertWithWhereUniqueWithoutInventaireInput = {
@@ -163987,6 +166045,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutStock_closuresInput = {
@@ -164013,6 +166075,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutStock_closuresInput = {
@@ -164148,6 +166214,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutStock_closuresInput = {
@@ -164174,6 +166244,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type ArticleServiceUpsertWithoutStock_closuresInput = {
@@ -164366,6 +166440,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutPurchase_ordersInput = {
@@ -164392,6 +166470,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutPurchase_ordersInput = {
@@ -164763,6 +166845,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutPurchase_ordersInput = {
@@ -164789,6 +166875,10 @@ export namespace Prisma {
     goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type PurchaseOrderLineUpsertWithWhereUniqueWithoutCommandeInput = {
@@ -165661,6 +167751,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutGoods_receiptsInput = {
@@ -165687,6 +167781,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderUncheckedCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutGoods_receiptsInput = {
@@ -165983,6 +168081,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutGoods_receiptsInput = {
@@ -166009,6 +168111,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderUncheckedUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type GoodsReceiptLineUpsertWithWhereUniqueWithoutBon_receptionInput = {
@@ -166929,6 +169035,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderCreateNestedManyWithoutDepotInput
     goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutSupplier_invoicesInput = {
@@ -166955,6 +169065,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderUncheckedCreateNestedManyWithoutDepotInput
     goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutSupplier_invoicesInput = {
@@ -167341,6 +169455,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderUpdateManyWithoutDepotNestedInput
     goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutSupplier_invoicesInput = {
@@ -167367,6 +169485,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderUncheckedUpdateManyWithoutDepotNestedInput
     goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
     supplier_credit_notes?: SupplierCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type SupplierInvoiceLineUpsertWithWhereUniqueWithoutFactureInput = {
@@ -168829,6 +170951,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderCreateNestedManyWithoutDepotInput
     goods_receipts?: GoodsReceiptCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseUncheckedCreateWithoutSupplier_credit_notesInput = {
@@ -168855,6 +170981,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderUncheckedCreateNestedManyWithoutDepotInput
     goods_receipts?: GoodsReceiptUncheckedCreateNestedManyWithoutDepotInput
     supplier_invoices?: SupplierInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_orders?: SalesOrderUncheckedCreateNestedManyWithoutDepotInput
+    delivery_notes?: DeliveryNoteUncheckedCreateNestedManyWithoutDepotInput
+    sales_invoices?: SalesInvoiceUncheckedCreateNestedManyWithoutDepotInput
+    sales_credit_notes?: SalesCreditNoteUncheckedCreateNestedManyWithoutDepotInput
   }
 
   export type WarehouseCreateOrConnectWithoutSupplier_credit_notesInput = {
@@ -169137,6 +171267,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderUpdateManyWithoutDepotNestedInput
     goods_receipts?: GoodsReceiptUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUpdateManyWithoutDepotNestedInput
   }
 
   export type WarehouseUncheckedUpdateWithoutSupplier_credit_notesInput = {
@@ -169163,6 +171297,10 @@ export namespace Prisma {
     purchase_orders?: PurchaseOrderUncheckedUpdateManyWithoutDepotNestedInput
     goods_receipts?: GoodsReceiptUncheckedUpdateManyWithoutDepotNestedInput
     supplier_invoices?: SupplierInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_orders?: SalesOrderUncheckedUpdateManyWithoutDepotNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutDepotNestedInput
+    sales_invoices?: SalesInvoiceUncheckedUpdateManyWithoutDepotNestedInput
+    sales_credit_notes?: SalesCreditNoteUncheckedUpdateManyWithoutDepotNestedInput
   }
 
   export type SupplierCreditNoteLineUpsertWithWhereUniqueWithoutAvoirInput = {
@@ -171233,6 +173371,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     date_commande: Date | string
     date_livraison_prevue: Date | string
     modalite_paiement_id: string
@@ -171277,6 +173416,8 @@ export namespace Prisma {
     type_document?: $Enums.DeliveryNoteType
     commande_id?: string | null
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     date_livraison: Date | string
     adresse_livraison?: string | null
     transporteur?: string | null
@@ -171318,6 +173459,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     modalite_paiement_id: string
     formule_penalite_id?: string | null
     date_facture: Date | string
@@ -171616,6 +173759,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     devis?: SalesQuoteUpdateOneWithoutConverted_ordersNestedInput
     client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_ordersNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
     motif_solde_annul?: ReasonActionUpdateOneWithoutClosed_ordersNestedInput
@@ -171631,6 +173775,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
@@ -171676,6 +173821,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
@@ -171718,6 +173864,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
     transporteur?: NullableStringFieldUpdateOperationsInput | string | null
@@ -171749,6 +173896,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     commande?: SalesOrderUpdateOneWithoutDelivery_notesNestedInput
     client?: CustomerUpdateOneRequiredWithoutDelivery_notesNestedInput
+    depot?: WarehouseUpdateOneWithoutDelivery_notesNestedInput
     lignes?: DeliveryNoteLineUpdateManyWithoutBon_livraisonNestedInput
     invoice_links?: InvoiceDeliveryNoteLinkUpdateManyWithoutBon_livraisonNestedInput
   }
@@ -171762,6 +173910,8 @@ export namespace Prisma {
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
     transporteur?: NullableStringFieldUpdateOperationsInput | string | null
@@ -171804,6 +173954,8 @@ export namespace Prisma {
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
     transporteur?: NullableStringFieldUpdateOperationsInput | string | null
@@ -171842,6 +173994,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -171885,6 +174038,7 @@ export namespace Prisma {
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
     lignes?: SalesInvoiceLineUpdateManyWithoutFactureNestedInput
@@ -171905,6 +174059,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -171965,6 +174121,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -175610,6 +177768,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -175655,6 +177814,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     formule_penalite_id?: string | null
     date_facture: Date | string
@@ -176072,6 +178233,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     devis?: SalesQuoteUpdateOneWithoutConverted_ordersNestedInput
     client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_ordersNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
     motif_solde_annul?: ReasonActionUpdateOneWithoutClosed_ordersNestedInput
@@ -176087,6 +178249,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -176132,6 +178295,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -176174,6 +178338,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -176217,6 +178382,7 @@ export namespace Prisma {
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
     lignes?: SalesInvoiceLineUpdateManyWithoutFactureNestedInput
@@ -176237,6 +178403,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -176297,6 +178465,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -176410,6 +178580,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -176457,6 +178628,9 @@ export namespace Prisma {
     date_avoir: Date | string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -176767,6 +178941,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     devis?: SalesQuoteUpdateOneWithoutConverted_ordersNestedInput
     client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_ordersNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
@@ -176782,6 +178957,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -176827,6 +179003,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -176873,6 +179050,8 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -176906,6 +179085,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     client?: CustomerUpdateOneRequiredWithoutCredit_notesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_credit_notesNestedInput
     lignes?: SalesCreditNoteLineUpdateManyWithoutAvoirNestedInput
     factures?: CreditNoteInvoiceLinkUpdateManyWithoutAvoirNestedInput
   }
@@ -176922,6 +179102,9 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -176970,6 +179153,9 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -177477,6 +179663,7 @@ export namespace Prisma {
     numero_commande: string
     reference_bc_client?: string | null
     devis_id?: string | null
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -177521,6 +179708,8 @@ export namespace Prisma {
     exercice_comptable: number
     type_document?: $Enums.DeliveryNoteType
     commande_id?: string | null
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     date_livraison: Date | string
     adresse_livraison?: string | null
@@ -177562,6 +179751,8 @@ export namespace Prisma {
     devis_id?: string | null
     commande_id?: string | null
     valant_bl?: boolean
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -177619,6 +179810,9 @@ export namespace Prisma {
     motif_id: string
     commentaire_motif?: string | null
     rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     reouvrir_source_pour_refacturation?: boolean
     sources_reouvertes?: boolean
     sources_reouvertes_at?: Date | string | null
@@ -177926,6 +180120,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     devis?: SalesQuoteUpdateOneWithoutConverted_ordersNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_ordersNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
@@ -177941,6 +180136,7 @@ export namespace Prisma {
     numero_commande?: StringFieldUpdateOperationsInput | string
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -177986,6 +180182,7 @@ export namespace Prisma {
     numero_commande?: StringFieldUpdateOperationsInput | string
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -178029,6 +180226,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
     transporteur?: NullableStringFieldUpdateOperationsInput | string | null
@@ -178059,6 +180257,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     commande?: SalesOrderUpdateOneWithoutDelivery_notesNestedInput
+    depot?: WarehouseUpdateOneWithoutDelivery_notesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutDelivery_notesNestedInput
     lignes?: DeliveryNoteLineUpdateManyWithoutBon_livraisonNestedInput
     invoice_links?: InvoiceDeliveryNoteLinkUpdateManyWithoutBon_livraisonNestedInput
@@ -178072,6 +180271,8 @@ export namespace Prisma {
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
@@ -178114,6 +180315,8 @@ export namespace Prisma {
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
@@ -178153,6 +180356,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -178195,6 +180399,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
@@ -178215,6 +180420,8 @@ export namespace Prisma {
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -178275,6 +180482,8 @@ export namespace Prisma {
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -178331,6 +180540,8 @@ export namespace Prisma {
     date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -178363,6 +180574,7 @@ export namespace Prisma {
     updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
+    depot?: WarehouseUpdateOneWithoutSales_credit_notesNestedInput
     motif?: ReasonActionUpdateOneRequiredWithoutCredit_notesNestedInput
     lignes?: SalesCreditNoteLineUpdateManyWithoutAvoirNestedInput
     factures?: CreditNoteInvoiceLinkUpdateManyWithoutAvoirNestedInput
@@ -178380,6 +180592,9 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -178428,6 +180643,9 @@ export namespace Prisma {
     motif_id?: StringFieldUpdateOperationsInput | string
     commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
     rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
     sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
@@ -178818,6 +181036,7 @@ export namespace Prisma {
     reference_bc_client?: string | null
     devis_id?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -178863,6 +181082,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     date_facture: Date | string
@@ -178944,6 +181165,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     devis?: SalesQuoteUpdateOneWithoutConverted_ordersNestedInput
     client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_ordersNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
     motif_solde_annul?: ReasonActionUpdateOneWithoutClosed_ordersNestedInput
@@ -178959,6 +181181,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -179004,6 +181227,7 @@ export namespace Prisma {
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -179046,6 +181270,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -179089,6 +181314,7 @@ export namespace Prisma {
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     lignes?: SalesInvoiceLineUpdateManyWithoutFactureNestedInput
@@ -179109,6 +181335,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -179169,6 +181397,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -179296,6 +181526,7 @@ export namespace Prisma {
     numero_commande: string
     reference_bc_client?: string | null
     client_id: string
+    depot_id?: string | null
     secteur_zone_id: string
     date_commande: Date | string
     date_livraison_prevue: Date | string
@@ -179341,6 +181572,8 @@ export namespace Prisma {
     commande_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -179665,6 +181898,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_ordersNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
@@ -179680,6 +181914,7 @@ export namespace Prisma {
     numero_commande?: StringFieldUpdateOperationsInput | string
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -179725,6 +181960,7 @@ export namespace Prisma {
     numero_commande?: StringFieldUpdateOperationsInput | string
     reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
     date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
@@ -179768,6 +182004,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -179810,6 +182047,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
@@ -179830,6 +182068,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -179890,6 +182130,8 @@ export namespace Prisma {
     commande_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -180273,6 +182515,8 @@ export namespace Prisma {
     exercice_comptable: number
     type_document?: $Enums.DeliveryNoteType
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     date_livraison: Date | string
     adresse_livraison?: string | null
@@ -180314,6 +182558,8 @@ export namespace Prisma {
     devis_id?: string | null
     valant_bl?: boolean
     client_id: string
+    depot_id?: string | null
+    stock_mouvement_genere?: boolean
     secteur_zone_id: string
     modalite_paiement_id: string
     formule_penalite_id?: string | null
@@ -180478,6 +182724,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
     transporteur?: NullableStringFieldUpdateOperationsInput | string | null
@@ -180508,6 +182755,7 @@ export namespace Prisma {
     updated_by?: StringFieldUpdateOperationsInput | string
     version_lock?: IntFieldUpdateOperationsInput | number
     client?: CustomerUpdateOneRequiredWithoutDelivery_notesNestedInput
+    depot?: WarehouseUpdateOneWithoutDelivery_notesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutDelivery_notesNestedInput
     lignes?: DeliveryNoteLineUpdateManyWithoutBon_livraisonNestedInput
     invoice_links?: InvoiceDeliveryNoteLinkUpdateManyWithoutBon_livraisonNestedInput
@@ -180521,6 +182769,8 @@ export namespace Prisma {
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
@@ -180563,6 +182813,8 @@ export namespace Prisma {
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
     adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
@@ -180602,6 +182854,7 @@ export namespace Prisma {
     has_legal_number?: BoolFieldUpdateOperationsInput | boolean
     exercice_comptable?: IntFieldUpdateOperationsInput | number
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
     date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
     nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
@@ -180644,6 +182897,7 @@ export namespace Prisma {
     version_lock?: IntFieldUpdateOperationsInput | number
     devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
     client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    depot?: WarehouseUpdateOneWithoutSales_invoicesNestedInput
     secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
     modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
     formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
@@ -180664,6 +182918,8 @@ export namespace Prisma {
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -180724,6 +182980,8 @@ export namespace Prisma {
     devis_id?: NullableStringFieldUpdateOperationsInput | string | null
     valant_bl?: BoolFieldUpdateOperationsInput | boolean
     client_id?: StringFieldUpdateOperationsInput | string
+    depot_id?: NullableStringFieldUpdateOperationsInput | string | null
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
     secteur_zone_id?: StringFieldUpdateOperationsInput | string
     modalite_paiement_id?: StringFieldUpdateOperationsInput | string
     formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
@@ -183752,6 +186010,196 @@ export namespace Prisma {
     version_lock?: number
   }
 
+  export type SalesOrderCreateManyDepotInput = {
+    id?: string
+    tenant_id: string
+    numero_commande: string
+    reference_bc_client?: string | null
+    devis_id?: string | null
+    client_id: string
+    secteur_zone_id: string
+    date_commande: Date | string
+    date_livraison_prevue: Date | string
+    modalite_paiement_id: string
+    responsable_suivi_id: string
+    formule_penalite_id?: string | null
+    statut?: $Enums.OrderStatus
+    statut_avant_annulation?: $Enums.OrderStatus | null
+    est_bloquee_encours?: boolean
+    depassement_encours_tnd?: Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: string | null
+    debloquee_at?: Date | string | null
+    motif_deblocage?: string | null
+    motif_solde_annul_id?: string | null
+    demandeur_annulation_id?: string | null
+    valideur_annulation_id?: string | null
+    commentaire_cycle?: string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: string | null
+    total_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    total_net_ht?: Decimal | DecimalJsLike | number | string
+    total_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    total_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    total_ttc?: Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type DeliveryNoteCreateManyDepotInput = {
+    id?: string
+    tenant_id: string
+    numero_bl: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    type_document?: $Enums.DeliveryNoteType
+    commande_id?: string | null
+    client_id: string
+    stock_mouvement_genere?: boolean
+    secteur_zone_id: string
+    date_livraison: Date | string
+    adresse_livraison?: string | null
+    transporteur?: string | null
+    immatriculation_vehicule?: string | null
+    nom_chauffeur?: string | null
+    observations?: string | null
+    imprimer_valorise?: boolean
+    statut?: $Enums.DeliveryNoteStatus
+    validated_by?: string | null
+    validated_at?: Date | string | null
+    motif_annulation?: string | null
+    cancelled_by?: string | null
+    cancelled_at?: Date | string | null
+    montant_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    montant_ht?: Decimal | DecimalJsLike | number | string
+    montant_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    montant_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    montant_ttc?: Decimal | DecimalJsLike | number | string
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SalesInvoiceCreateManyDepotInput = {
+    id?: string
+    tenant_id: string
+    reference_facture: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    devis_id?: string | null
+    commande_id?: string | null
+    valant_bl?: boolean
+    client_id: string
+    stock_mouvement_genere?: boolean
+    secteur_zone_id: string
+    modalite_paiement_id: string
+    formule_penalite_id?: string | null
+    date_facture: Date | string
+    date_echeance: Date | string
+    nb_jours_retard_penalite?: number
+    penalite_calculee_tnd?: Decimal | DecimalJsLike | number | string
+    penalite_appliquee_tnd?: Decimal | DecimalJsLike | number | string
+    penalite_surchargee?: boolean
+    penalite_motif_surcharge?: string | null
+    montant_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    montant_ht?: Decimal | DecimalJsLike | number | string
+    montant_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    montant_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    timbre_fiscal_applique?: boolean
+    timbre_fiscal?: Decimal | DecimalJsLike | number | string
+    montant_ttc?: Decimal | DecimalJsLike | number | string
+    net_a_payer_ttc?: Decimal | DecimalJsLike | number | string
+    montant_avoirs_tnd?: Decimal | DecimalJsLike | number | string
+    montant_regle_tnd?: Decimal | DecimalJsLike | number | string
+    reliquat_tnd?: Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: boolean
+    vat_suspension_cert_snapshot?: string | null
+    vat_suspension_po_snapshot?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: string | null
+    statut_facture?: $Enums.InvoiceStatus
+    statut_reglement?: $Enums.PaymentSettlementStatus
+    validated_by?: string | null
+    validated_at?: Date | string | null
+    motif_annulation_validation?: string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
+  export type SalesCreditNoteCreateManyDepotInput = {
+    id?: string
+    tenant_id: string
+    reference_avoir: string
+    has_legal_number?: boolean
+    exercice_comptable: number
+    client_id: string
+    type_avoir?: $Enums.CreditNoteType
+    nature_avoir?: $Enums.CreditNoteNature
+    date_avoir: Date | string
+    motif_id: string
+    commentaire_motif?: string | null
+    rembourser_timbre?: boolean
+    reintegrer_stock?: boolean
+    stock_mouvement_genere?: boolean
+    reouvrir_source_pour_refacturation?: boolean
+    sources_reouvertes?: boolean
+    sources_reouvertes_at?: Date | string | null
+    sources_reouvertes_par?: string | null
+    motif_reouverture_sources?: string | null
+    accounting_sign?: number
+    montant_brut_ht?: Decimal | DecimalJsLike | number | string
+    total_remise?: Decimal | DecimalJsLike | number | string
+    montant_ht?: Decimal | DecimalJsLike | number | string
+    montant_fodec?: Decimal | DecimalJsLike | number | string
+    total_base_tva?: Decimal | DecimalJsLike | number | string
+    montant_tva?: Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: Decimal | DecimalJsLike | number | string
+    timbre_fiscal?: Decimal | DecimalJsLike | number | string
+    montant_ttc?: Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: boolean
+    vat_suspension_cert_snapshot?: string | null
+    vat_suspension_po_snapshot?: string | null
+    montant_lettres_fr?: string | null
+    montant_lettres_ar?: string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: string | null
+    statut?: $Enums.CreditNoteStatus
+    validated_by?: string | null
+    validated_at?: Date | string | null
+    created_at?: Date | string
+    created_by: string
+    updated_at?: Date | string
+    updated_by: string
+    version_lock?: number
+  }
+
   export type StockLevelUpdateWithoutDepotInput = {
     id?: StringFieldUpdateOperationsInput | string
     tenant_id?: StringFieldUpdateOperationsInput | string
@@ -184564,6 +187012,602 @@ export namespace Prisma {
     ventilation_tva_json?: JsonNullValueInput | InputJsonValue
     fournisseur_snapshot_json?: JsonNullValueInput | InputJsonValue
     statut?: EnumSupplierCreditNoteStatusFieldUpdateOperationsInput | $Enums.SupplierCreditNoteStatus
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SalesOrderUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    devis?: SalesQuoteUpdateOneWithoutConverted_ordersNestedInput
+    client?: CustomerUpdateOneRequiredWithoutOrdersNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutOrdersNestedInput
+    modalite_paiement?: PaymentTermUpdateOneRequiredWithoutOrdersNestedInput
+    formule_penalite?: PenaltyFormulaUpdateOneWithoutOrdersNestedInput
+    motif_solde_annul?: ReasonActionUpdateOneWithoutClosed_ordersNestedInput
+    lignes?: SalesOrderLineUpdateManyWithoutCommandeNestedInput
+    delivery_notes?: DeliveryNoteUpdateManyWithoutCommandeNestedInput
+    invoices?: SalesInvoiceUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: SalesOrderLineUncheckedUpdateManyWithoutCommandeNestedInput
+    delivery_notes?: DeliveryNoteUncheckedUpdateManyWithoutCommandeNestedInput
+    invoices?: SalesInvoiceUncheckedUpdateManyWithoutCommandeNestedInput
+  }
+
+  export type SalesOrderUncheckedUpdateManyWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_commande?: StringFieldUpdateOperationsInput | string
+    reference_bc_client?: NullableStringFieldUpdateOperationsInput | string | null
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_commande?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_livraison_prevue?: DateTimeFieldUpdateOperationsInput | Date | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    responsable_suivi_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus
+    statut_avant_annulation?: NullableEnumOrderStatusFieldUpdateOperationsInput | $Enums.OrderStatus | null
+    est_bloquee_encours?: BoolFieldUpdateOperationsInput | boolean
+    depassement_encours_tnd?: NullableDecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string | null
+    debloquee_par_user_id?: NullableStringFieldUpdateOperationsInput | string | null
+    debloquee_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_deblocage?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_solde_annul_id?: NullableStringFieldUpdateOperationsInput | string | null
+    demandeur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valideur_annulation_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commentaire_cycle?: NullableStringFieldUpdateOperationsInput | string | null
+    commandes_doublons_ids?: JsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    total_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_net_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_breakdown_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type DeliveryNoteUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bl?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
+    date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
+    adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
+    transporteur?: NullableStringFieldUpdateOperationsInput | string | null
+    immatriculation_vehicule?: NullableStringFieldUpdateOperationsInput | string | null
+    nom_chauffeur?: NullableStringFieldUpdateOperationsInput | string | null
+    observations?: NullableStringFieldUpdateOperationsInput | string | null
+    imprimer_valorise?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumDeliveryNoteStatusFieldUpdateOperationsInput | $Enums.DeliveryNoteStatus
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    commande?: SalesOrderUpdateOneWithoutDelivery_notesNestedInput
+    client?: CustomerUpdateOneRequiredWithoutDelivery_notesNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutDelivery_notesNestedInput
+    lignes?: DeliveryNoteLineUpdateManyWithoutBon_livraisonNestedInput
+    invoice_links?: InvoiceDeliveryNoteLinkUpdateManyWithoutBon_livraisonNestedInput
+  }
+
+  export type DeliveryNoteUncheckedUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bl?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
+    commande_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
+    adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
+    transporteur?: NullableStringFieldUpdateOperationsInput | string | null
+    immatriculation_vehicule?: NullableStringFieldUpdateOperationsInput | string | null
+    nom_chauffeur?: NullableStringFieldUpdateOperationsInput | string | null
+    observations?: NullableStringFieldUpdateOperationsInput | string | null
+    imprimer_valorise?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumDeliveryNoteStatusFieldUpdateOperationsInput | $Enums.DeliveryNoteStatus
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: DeliveryNoteLineUncheckedUpdateManyWithoutBon_livraisonNestedInput
+    invoice_links?: InvoiceDeliveryNoteLinkUncheckedUpdateManyWithoutBon_livraisonNestedInput
+  }
+
+  export type DeliveryNoteUncheckedUpdateManyWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    numero_bl?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    type_document?: EnumDeliveryNoteTypeFieldUpdateOperationsInput | $Enums.DeliveryNoteType
+    commande_id?: NullableStringFieldUpdateOperationsInput | string | null
+    client_id?: StringFieldUpdateOperationsInput | string
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    date_livraison?: DateTimeFieldUpdateOperationsInput | Date | string
+    adresse_livraison?: NullableStringFieldUpdateOperationsInput | string | null
+    transporteur?: NullableStringFieldUpdateOperationsInput | string | null
+    immatriculation_vehicule?: NullableStringFieldUpdateOperationsInput | string | null
+    nom_chauffeur?: NullableStringFieldUpdateOperationsInput | string | null
+    observations?: NullableStringFieldUpdateOperationsInput | string | null
+    imprimer_valorise?: BoolFieldUpdateOperationsInput | boolean
+    statut?: EnumDeliveryNoteStatusFieldUpdateOperationsInput | $Enums.DeliveryNoteStatus
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_annulation?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_by?: NullableStringFieldUpdateOperationsInput | string | null
+    cancelled_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SalesInvoiceUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reference_facture?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
+    date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
+    nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
+    penalite_calculee_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    penalite_appliquee_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    penalite_surchargee?: BoolFieldUpdateOperationsInput | boolean
+    penalite_motif_surcharge?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    timbre_fiscal_applique?: BoolFieldUpdateOperationsInput | boolean
+    timbre_fiscal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_a_payer_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_avoirs_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_regle_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reliquat_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    statut_facture?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+    statut_reglement?: EnumPaymentSettlementStatusFieldUpdateOperationsInput | $Enums.PaymentSettlementStatus
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_annulation_validation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    devis?: SalesQuoteUpdateOneWithoutConverted_invoicesNestedInput
+    commande?: SalesOrderUpdateOneWithoutInvoicesNestedInput
+    client?: CustomerUpdateOneRequiredWithoutInvoicesNestedInput
+    secteur_zone?: SectorZoneUpdateOneRequiredWithoutInvoicesNestedInput
+    modalite_paiement?: PaymentTermUpdateOneRequiredWithoutInvoicesNestedInput
+    formule_penalite?: PenaltyFormulaUpdateOneWithoutInvoicesNestedInput
+    lignes?: SalesInvoiceLineUpdateManyWithoutFactureNestedInput
+    echeancier?: PaymentScheduleUpdateManyWithoutFactureNestedInput
+    delivery_note_links?: InvoiceDeliveryNoteLinkUpdateManyWithoutFactureNestedInput
+    credit_note_links?: CreditNoteInvoiceLinkUpdateManyWithoutFactureNestedInput
+    credit_note_lines?: SalesCreditNoteLineUpdateManyWithoutFactureNestedInput
+    payment_allocations?: PaymentAllocationUpdateManyWithoutFactureNestedInput
+  }
+
+  export type SalesInvoiceUncheckedUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reference_facture?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commande_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    client_id?: StringFieldUpdateOperationsInput | string
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
+    nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
+    penalite_calculee_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    penalite_appliquee_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    penalite_surchargee?: BoolFieldUpdateOperationsInput | boolean
+    penalite_motif_surcharge?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    timbre_fiscal_applique?: BoolFieldUpdateOperationsInput | boolean
+    timbre_fiscal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_a_payer_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_avoirs_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_regle_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reliquat_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    statut_facture?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+    statut_reglement?: EnumPaymentSettlementStatusFieldUpdateOperationsInput | $Enums.PaymentSettlementStatus
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_annulation_validation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: SalesInvoiceLineUncheckedUpdateManyWithoutFactureNestedInput
+    echeancier?: PaymentScheduleUncheckedUpdateManyWithoutFactureNestedInput
+    delivery_note_links?: InvoiceDeliveryNoteLinkUncheckedUpdateManyWithoutFactureNestedInput
+    credit_note_links?: CreditNoteInvoiceLinkUncheckedUpdateManyWithoutFactureNestedInput
+    credit_note_lines?: SalesCreditNoteLineUncheckedUpdateManyWithoutFactureNestedInput
+    payment_allocations?: PaymentAllocationUncheckedUpdateManyWithoutFactureNestedInput
+  }
+
+  export type SalesInvoiceUncheckedUpdateManyWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reference_facture?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    devis_id?: NullableStringFieldUpdateOperationsInput | string | null
+    commande_id?: NullableStringFieldUpdateOperationsInput | string | null
+    valant_bl?: BoolFieldUpdateOperationsInput | boolean
+    client_id?: StringFieldUpdateOperationsInput | string
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
+    secteur_zone_id?: StringFieldUpdateOperationsInput | string
+    modalite_paiement_id?: StringFieldUpdateOperationsInput | string
+    formule_penalite_id?: NullableStringFieldUpdateOperationsInput | string | null
+    date_facture?: DateTimeFieldUpdateOperationsInput | Date | string
+    date_echeance?: DateTimeFieldUpdateOperationsInput | Date | string
+    nb_jours_retard_penalite?: IntFieldUpdateOperationsInput | number
+    penalite_calculee_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    penalite_appliquee_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    penalite_surchargee?: BoolFieldUpdateOperationsInput | boolean
+    penalite_motif_surcharge?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    timbre_fiscal_applique?: BoolFieldUpdateOperationsInput | boolean
+    timbre_fiscal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    net_a_payer_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_avoirs_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_regle_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    reliquat_tnd?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    statut_facture?: EnumInvoiceStatusFieldUpdateOperationsInput | $Enums.InvoiceStatus
+    statut_reglement?: EnumPaymentSettlementStatusFieldUpdateOperationsInput | $Enums.PaymentSettlementStatus
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    motif_annulation_validation?: NullableStringFieldUpdateOperationsInput | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+  }
+
+  export type SalesCreditNoteUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reference_avoir?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    type_avoir?: EnumCreditNoteTypeFieldUpdateOperationsInput | $Enums.CreditNoteType
+    nature_avoir?: EnumCreditNoteNatureFieldUpdateOperationsInput | $Enums.CreditNoteNature
+    date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
+    commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
+    rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
+    accounting_sign?: IntFieldUpdateOperationsInput | number
+    montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    timbre_fiscal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumCreditNoteStatusFieldUpdateOperationsInput | $Enums.CreditNoteStatus
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    client?: CustomerUpdateOneRequiredWithoutCredit_notesNestedInput
+    motif?: ReasonActionUpdateOneRequiredWithoutCredit_notesNestedInput
+    lignes?: SalesCreditNoteLineUpdateManyWithoutAvoirNestedInput
+    factures?: CreditNoteInvoiceLinkUpdateManyWithoutAvoirNestedInput
+  }
+
+  export type SalesCreditNoteUncheckedUpdateWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reference_avoir?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    client_id?: StringFieldUpdateOperationsInput | string
+    type_avoir?: EnumCreditNoteTypeFieldUpdateOperationsInput | $Enums.CreditNoteType
+    nature_avoir?: EnumCreditNoteNatureFieldUpdateOperationsInput | $Enums.CreditNoteNature
+    date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
+    motif_id?: StringFieldUpdateOperationsInput | string
+    commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
+    rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
+    accounting_sign?: IntFieldUpdateOperationsInput | number
+    montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    timbre_fiscal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumCreditNoteStatusFieldUpdateOperationsInput | $Enums.CreditNoteStatus
+    validated_by?: NullableStringFieldUpdateOperationsInput | string | null
+    validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    created_by?: StringFieldUpdateOperationsInput | string
+    updated_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    updated_by?: StringFieldUpdateOperationsInput | string
+    version_lock?: IntFieldUpdateOperationsInput | number
+    lignes?: SalesCreditNoteLineUncheckedUpdateManyWithoutAvoirNestedInput
+    factures?: CreditNoteInvoiceLinkUncheckedUpdateManyWithoutAvoirNestedInput
+  }
+
+  export type SalesCreditNoteUncheckedUpdateManyWithoutDepotInput = {
+    id?: StringFieldUpdateOperationsInput | string
+    tenant_id?: StringFieldUpdateOperationsInput | string
+    reference_avoir?: StringFieldUpdateOperationsInput | string
+    has_legal_number?: BoolFieldUpdateOperationsInput | boolean
+    exercice_comptable?: IntFieldUpdateOperationsInput | number
+    client_id?: StringFieldUpdateOperationsInput | string
+    type_avoir?: EnumCreditNoteTypeFieldUpdateOperationsInput | $Enums.CreditNoteType
+    nature_avoir?: EnumCreditNoteNatureFieldUpdateOperationsInput | $Enums.CreditNoteNature
+    date_avoir?: DateTimeFieldUpdateOperationsInput | Date | string
+    motif_id?: StringFieldUpdateOperationsInput | string
+    commentaire_motif?: NullableStringFieldUpdateOperationsInput | string | null
+    rembourser_timbre?: BoolFieldUpdateOperationsInput | boolean
+    reintegrer_stock?: BoolFieldUpdateOperationsInput | boolean
+    stock_mouvement_genere?: BoolFieldUpdateOperationsInput | boolean
+    reouvrir_source_pour_refacturation?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes?: BoolFieldUpdateOperationsInput | boolean
+    sources_reouvertes_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
+    sources_reouvertes_par?: NullableStringFieldUpdateOperationsInput | string | null
+    motif_reouverture_sources?: NullableStringFieldUpdateOperationsInput | string | null
+    accounting_sign?: IntFieldUpdateOperationsInput | number
+    montant_brut_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_remise?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ht?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_fodec?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_base_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_tva?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    total_tva_suspendue?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    timbre_fiscal?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    montant_ttc?: DecimalFieldUpdateOperationsInput | Decimal | DecimalJsLike | number | string
+    vat_suspension_applied?: BoolFieldUpdateOperationsInput | boolean
+    vat_suspension_cert_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    vat_suspension_po_snapshot?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_fr?: NullableStringFieldUpdateOperationsInput | string | null
+    montant_lettres_ar?: NullableStringFieldUpdateOperationsInput | string | null
+    ventilation_tva_json?: JsonNullValueInput | InputJsonValue
+    client_snapshot_json?: JsonNullValueInput | InputJsonValue
+    tenant_snapshot_json?: NullableJsonNullValueInput | InputJsonValue
+    notes?: NullableStringFieldUpdateOperationsInput | string | null
+    statut?: EnumCreditNoteStatusFieldUpdateOperationsInput | $Enums.CreditNoteStatus
     validated_by?: NullableStringFieldUpdateOperationsInput | string | null
     validated_at?: NullableDateTimeFieldUpdateOperationsInput | Date | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string

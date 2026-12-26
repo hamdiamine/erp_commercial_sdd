@@ -73,6 +73,13 @@ export interface OrderRecord {
   reference_bc_client: string | null;
   devis_id: string | null;
   client_id: string;
+  depot_id?: string | null;
+  depot?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
   secteur_zone_id: string;
   date_commande: Date;
   date_livraison_prevue: Date;
@@ -181,6 +188,7 @@ export interface CreateOrderWriteData {
   devis_id: string | null;
   reference_bc_client: string | null;
   client_id: string;
+  depot_id?: string | null;
   secteur_zone_id: string;
   date_commande: Date;
   date_livraison_prevue: Date;
@@ -203,9 +211,11 @@ export interface CreateOrderWriteData {
   created_by: string;
   updated_by: string;
   lignes: OrderLineWriteData[];
+  onInTx?: (tx: Prisma.TransactionClient, order: OrderRecord) => Promise<void>;
 }
 
 export interface UpdateOrderWriteData {
+  depot_id?: string | null;
   reference_bc_client: string | null;
   date_livraison_prevue: Date;
   modalite_paiement_id: string;
@@ -225,6 +235,7 @@ export interface UpdateOrderWriteData {
   vat_breakdown_json: Prisma.InputJsonValue;
   updated_by: string;
   lignes: OrderLineWriteData[];
+  onInTx?: (tx: Prisma.TransactionClient, order: OrderRecord) => Promise<void>;
 }
 
 export interface OrderListFilters {
@@ -296,6 +307,7 @@ export interface OrdersRepository {
     motifDeblocage: string;
     unblockedAt: Date;
     orderTotalTtcMillimes: bigint;
+    onInTx?: (tx: Prisma.TransactionClient, order: OrderRecord) => Promise<void>;
   }): Promise<OrderRecord>;
   closeOrder(params: {
     tenantId: string;
@@ -304,6 +316,7 @@ export interface OrdersRepository {
     commentaire: string | null;
     releasedTtcMillimes: bigint;
     updatedBy: string;
+    onInTx?: (tx: Prisma.TransactionClient, order: OrderRecord) => Promise<void>;
   }): Promise<OrderRecord>;
   requestCancelOrder(params: {
     tenantId: string;
@@ -321,6 +334,7 @@ export interface OrdersRepository {
     validatedBy: string;
     restoreStatus: OrderStatus;
     releasedTtcMillimes: bigint;
+    onInTx?: (tx: Prisma.TransactionClient, order: OrderRecord) => Promise<void>;
   }): Promise<OrderRecord>;
 }
 
@@ -350,6 +364,14 @@ const ORDER_INCLUDE = {
           path: true
         }
       }
+    }
+  },
+  depot: {
+    select: {
+      id: true,
+      code: true,
+      libelle_fr: true,
+      libelle_ar: true
     }
   },
   modalite_paiement: {
@@ -550,6 +572,8 @@ function mapOrderRecord(row: PrismaOrderWithRelations): OrderRecord {
     reference_bc_client: row.reference_bc_client,
     devis_id: row.devis_id,
     client_id: row.client_id,
+    depot_id: row.depot_id ?? null,
+    depot: row.depot ?? null,
     secteur_zone_id: row.secteur_zone_id,
     date_commande: row.date_commande,
     date_livraison_prevue: row.date_livraison_prevue,
@@ -1286,6 +1310,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
           reference_bc_client: data.reference_bc_client,
           devis_id: data.devis_id,
           client_id: data.client_id,
+          depot_id: data.depot_id ?? null,
           secteur_zone_id: data.secteur_zone_id,
           date_commande: data.date_commande,
           date_livraison_prevue: data.date_livraison_prevue,
@@ -1346,8 +1371,13 @@ export class PrismaOrdersRepository implements OrdersRepository {
         include: ORDER_INCLUDE
       });
 
+      const mappedOrder = mapOrderRecord(created);
+      if (data.onInTx) {
+        await data.onInTx(tx, mappedOrder);
+      }
+
       return {
-        order: mapOrderRecord(created),
+        order: mappedOrder,
         encoursAutoriseTnd: millimesBigIntToTndString(autorise),
         encoursConsommeTnd: millimesBigIntToTndString(blocked ? consomme : projected)
       };
@@ -1402,6 +1432,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
       const updated = await tx.salesOrder.update({
         where: { id },
         data: {
+          ...(data.depot_id !== undefined ? { depot_id: data.depot_id } : {}),
           reference_bc_client: data.reference_bc_client,
           date_livraison_prevue: data.date_livraison_prevue,
           modalite_paiement_id: data.modalite_paiement_id,
@@ -1461,8 +1492,13 @@ export class PrismaOrdersRepository implements OrdersRepository {
         include: ORDER_INCLUDE
       });
 
+      const mappedOrder = mapOrderRecord(updated);
+      if (data.onInTx) {
+        await data.onInTx(tx, mappedOrder);
+      }
+
       return {
-        order: mapOrderRecord(updated),
+        order: mappedOrder,
         encoursAutoriseTnd: millimesBigIntToTndString(autorise),
         encoursConsommeTnd: millimesBigIntToTndString(nextConsomme)
       };
@@ -1476,6 +1512,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
     motifDeblocage: string;
     unblockedAt: Date;
     orderTotalTtcMillimes: bigint;
+    onInTx?: (tx: Prisma.TransactionClient, order: OrderRecord) => Promise<void>;
   }): Promise<OrderRecord> {
     return this.prisma.$transaction(async (tx) => {
       const orderRow = await tx.salesOrder.findFirst({
@@ -1512,7 +1549,11 @@ export class PrismaOrdersRepository implements OrdersRepository {
         include: ORDER_INCLUDE
       });
 
-      return mapOrderRecord(updated);
+      const mappedOrder = mapOrderRecord(updated);
+      if (params.onInTx) {
+        await params.onInTx(tx, mappedOrder);
+      }
+      return mappedOrder;
     });
   }
 
@@ -1523,6 +1564,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
     commentaire: string | null;
     releasedTtcMillimes: bigint;
     updatedBy: string;
+    onInTx?: (tx: Prisma.TransactionClient, order: OrderRecord) => Promise<void>;
   }): Promise<OrderRecord> {
     return this.prisma.$transaction(async (tx) => {
       const orderRow = await tx.salesOrder.findFirst({
@@ -1568,7 +1610,11 @@ export class PrismaOrdersRepository implements OrdersRepository {
         include: ORDER_INCLUDE
       });
 
-      return mapOrderRecord(updated);
+      const mappedOrder = mapOrderRecord(updated);
+      if (params.onInTx) {
+        await params.onInTx(tx, mappedOrder);
+      }
+      return mappedOrder;
     });
   }
 
@@ -1604,6 +1650,7 @@ export class PrismaOrdersRepository implements OrdersRepository {
     validatedBy: string;
     restoreStatus: OrderStatus;
     releasedTtcMillimes: bigint;
+    onInTx?: (tx: Prisma.TransactionClient, order: OrderRecord) => Promise<void>;
   }): Promise<OrderRecord> {
     return this.prisma.$transaction(async (tx) => {
       const orderRow = await tx.salesOrder.findFirst({
@@ -1722,7 +1769,11 @@ export class PrismaOrdersRepository implements OrdersRepository {
         include: ORDER_INCLUDE
       });
 
-      return mapOrderRecord(updated);
+      const mappedOrder = mapOrderRecord(updated);
+      if (params.onInTx) {
+        await params.onInTx(tx, mappedOrder);
+      }
+      return mappedOrder;
     });
   }
 }

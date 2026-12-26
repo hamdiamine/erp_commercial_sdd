@@ -26,6 +26,7 @@ import {
 } from "../../lib/document-links.js";
 import { AppError } from "../../lib/errors.js";
 import type { CommercialEventPublisher } from "../../lib/kafka.js";
+import type { InventoryService } from "../inventory/inventory.service.js";
 import type {
   InvoiceClientSnapshot
 } from "../invoices/invoices.service.js";
@@ -160,6 +161,16 @@ export interface CreditNoteDto {
   };
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
+  reintegrer_stock: boolean;
+  reintegrerStock: boolean;
+  depot_id: string | null;
+  depot?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
+  stock_mouvement_genere: boolean;
   reouvrir_source_pour_refacturation: boolean;
   reouvrirSourcePourRefacturation: boolean;
   sources_reouvertes: boolean;
@@ -386,6 +397,11 @@ function toDto(rec: CreditNoteRecord): CreditNoteDto {
     motif: rec.motif,
     commentaire_motif: rec.commentaire_motif,
     rembourser_timbre: rec.rembourser_timbre,
+    reintegrer_stock: Boolean(rec.reintegrer_stock),
+    reintegrerStock: Boolean(rec.reintegrer_stock),
+    depot_id: rec.depot_id ?? null,
+    ...(rec.depot !== undefined ? { depot: rec.depot } : {}),
+    stock_mouvement_genere: Boolean(rec.stock_mouvement_genere),
     reouvrir_source_pour_refacturation: rec.reouvrir_source_pour_refacturation,
     reouvrirSourcePourRefacturation: rec.reouvrir_source_pour_refacturation,
     sources_reouvertes: rec.sources_reouvertes,
@@ -462,7 +478,8 @@ function toDto(rec: CreditNoteRecord): CreditNoteDto {
 export class CreditNotesService {
   constructor(
     private readonly repository: CreditNotesRepository,
-    private readonly eventPublisher: CommercialEventPublisher
+    private readonly eventPublisher: CommercialEventPublisher,
+    private readonly inventoryService?: InventoryService
   ) {}
 
   async list(ctx: CreditNoteActorContext, query: ListCreditNotesQuery): Promise<ListCreditNotesResult> {
@@ -918,6 +935,18 @@ export class CreditNotesService {
     const primaryInvoice = invoicesById.get(body.allocations[0]!.facture_id)!;
     const reouvrirSource =
       body.reouvrir_source_pour_refacturation ?? body.reouvrirSourcePourRefacturation ?? false;
+    const requestedReintegrer =
+      body.reintegrer_stock ?? body.reintegrerStock ?? false;
+    const reintegrerStock = body.nature_avoir === "FINANCIER" ? false : requestedReintegrer;
+    const requestedDepotId = body.depot_id !== undefined ? body.depot_id : body.depotId;
+    const resolvedDepotId = reintegrerStock
+      ? this.inventoryService
+        ? await this.inventoryService.resolveActiveWarehouseId(
+            ctx.tenantId,
+            requestedDepotId ?? null
+          )
+        : (requestedDepotId ?? null)
+      : null;
 
     // Auto-attach facture_ligne_id for FULL credit notes if not explicitly provided
     const normalizedLines: CreditNoteLineInput[] = body.lignes.map((line, idx) => {
@@ -984,6 +1013,8 @@ export class CreditNotesService {
       motif_id: reason.id,
       commentaire_motif: body.commentaire_motif ?? null,
       rembourser_timbre: rembourserTimbreEffective,
+      reintegrer_stock: reintegrerStock,
+      depot_id: resolvedDepotId,
       reouvrir_source_pour_refacturation: reouvrirSource,
       accounting_sign: fiscalResult.accounting_sign,
       montant_brut_ht: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_gross_ht_millimes)),
@@ -1114,6 +1145,18 @@ export class CreditNotesService {
 
     const reouvrirSource =
       body.reouvrir_source_pour_refacturation ?? body.reouvrirSourcePourRefacturation ?? false;
+    const requestedReintegrer =
+      body.reintegrer_stock ?? body.reintegrerStock ?? false;
+    const reintegrerStock = body.nature_avoir === "FINANCIER" ? false : requestedReintegrer;
+    const requestedDepotId = body.depot_id !== undefined ? body.depot_id : body.depotId;
+    const resolvedDepotId = reintegrerStock
+      ? this.inventoryService
+        ? await this.inventoryService.resolveActiveWarehouseId(
+            ctx.tenantId,
+            requestedDepotId ?? null
+          )
+        : (requestedDepotId ?? null)
+      : null;
 
     this.assertReopenEligibility({
       reouvrirSource,
@@ -1163,6 +1206,8 @@ export class CreditNotesService {
       motif_id: reason.id,
       commentaire_motif: body.commentaire_motif ?? null,
       rembourser_timbre: rembourserTimbreEffective,
+      reintegrer_stock: reintegrerStock,
+      depot_id: resolvedDepotId,
       reouvrir_source_pour_refacturation: reouvrirSource,
       accounting_sign: fiscalResult.accounting_sign,
       montant_brut_ht: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_gross_ht_millimes)),
@@ -1249,6 +1294,22 @@ export class CreditNotesService {
       explicitReouvrirSource !== undefined
         ? explicitReouvrirSource
         : existing.reouvrir_source_pour_refacturation;
+    const explicitReintegrer =
+      body.reintegrer_stock !== undefined ? body.reintegrer_stock : body.reintegrerStock;
+    const rawNextReintegrer =
+      explicitReintegrer !== undefined ? explicitReintegrer : Boolean(existing.reintegrer_stock);
+    const nextReintegrerStock = nextNature === "FINANCIER" ? false : rawNextReintegrer;
+    const requestedDepotId = body.depot_id !== undefined ? body.depot_id : body.depotId;
+    const nextDepotId = nextReintegrerStock
+      ? requestedDepotId !== undefined
+        ? this.inventoryService
+          ? await this.inventoryService.resolveActiveWarehouseId(ctx.tenantId, requestedDepotId)
+          : requestedDepotId
+        : (existing.depot_id ??
+          (this.inventoryService
+            ? await this.inventoryService.resolveActiveWarehouseId(ctx.tenantId, null)
+            : null))
+      : null;
 
     const nextAllocationsInput: CreditNoteAllocationInput[] =
       body.allocations ??
@@ -1336,6 +1397,8 @@ export class CreditNotesService {
       commentaire_motif:
         body.commentaire_motif !== undefined ? body.commentaire_motif : existing.commentaire_motif,
       rembourser_timbre: rembourserTimbreEffective,
+      reintegrer_stock: nextReintegrerStock,
+      depot_id: nextDepotId,
       reouvrir_source_pour_refacturation: nextReouvrirSource,
       montant_brut_ht: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_gross_ht_millimes)),
       total_remise: millimesBigIntToTndString(BigInt(fiscalResult.totals.total_discount_millimes)),
@@ -1514,7 +1577,120 @@ export class CreditNotesService {
       client_snapshot_json: buildClientSnapshot(customer),
       tenant_snapshot_json: tenantSnapshot,
       lignes: linesWrite,
-      computeNextInvoiceState: computeInvoiceStateAfterCreditNote
+      computeNextInvoiceState: computeInvoiceStateAfterCreditNote,
+      onInTx: async (tx, txCtx) => {
+        if (
+          !this.inventoryService ||
+          !txCtx.reintegrerStock ||
+          existing.nature_avoir === "FINANCIER" ||
+          txCtx.stockMouvementGenereBefore
+        ) {
+          return { stockMouvementGenere: txCtx.stockMouvementGenereBefore };
+        }
+
+        const articleIds = linesWrite
+          .map((l) => l.article_id)
+          .filter((aid): aid is string => typeof aid === "string" && aid.length > 0);
+        const stockedIds = await this.inventoryService.findStockedArticleIds(
+          ctx.tenantId,
+          articleIds,
+          tx
+        );
+        if (stockedIds.size === 0) {
+          return { stockMouvementGenere: false };
+        }
+
+        const resolvedDepotId = await this.inventoryService.resolveActiveWarehouseId(
+          ctx.tenantId,
+          txCtx.depotId,
+          null,
+          tx
+        );
+        if (!resolvedDepotId) {
+          throw new AppError(
+            400,
+            "ERR-STK-WAREHOUSE-REQUIRED",
+            "Un dépôt actif est obligatoire pour réintégrer les articles en stock"
+          );
+        }
+
+        // Cache original exit movements by source doc so we recover exact original exit CUMP
+        const exitCostCache = new Map<string, Map<string, string>>();
+        const getOriginalExitCost = async (
+          sourceType: "DELIVERY_NOTE" | "INVOICE",
+          sourceId: string,
+          articleId: string
+        ): Promise<string | null> => {
+          const cacheKey = `${sourceType}:${sourceId}`;
+          let byArticle = exitCostCache.get(cacheKey);
+          if (!byArticle) {
+            const movs = await this.inventoryService!.findSourceExitMovements(
+              ctx.tenantId,
+              sourceType,
+              sourceId,
+              tx
+            );
+            byArticle = new Map<string, string>();
+            for (const m of movs) {
+              if (!byArticle.has(m.article_id)) {
+                byArticle.set(m.article_id, m.cout_unitaire_tnd);
+              }
+            }
+            exitCostCache.set(cacheKey, byArticle);
+          }
+          return byArticle.get(articleId) ?? null;
+        };
+
+        let generatedAny = false;
+        for (const line of linesWrite) {
+          if (!line.article_id || !stockedIds.has(line.article_id)) continue;
+
+          let unitCostTnd: string | null = null;
+          if (line.facture_ligne_id) {
+            const src = txCtx.invoiceLineSourceMap.get(line.facture_ligne_id);
+            if (src?.bl_id) {
+              unitCostTnd = await getOriginalExitCost("DELIVERY_NOTE", src.bl_id, line.article_id);
+            }
+            if (unitCostTnd === null && src?.facture_id) {
+              unitCostTnd = await getOriginalExitCost("INVOICE", src.facture_id, line.article_id);
+            }
+          }
+          if (unitCostTnd === null && (line.facture_id ?? txCtx.fallbackInvoiceId)) {
+            unitCostTnd = await getOriginalExitCost(
+              "INVOICE",
+              (line.facture_id ?? txCtx.fallbackInvoiceId)!,
+              line.article_id
+            );
+          }
+          if (unitCostTnd === null) {
+            unitCostTnd = await this.inventoryService.findArticleCurrentCump(
+              ctx.tenantId,
+              resolvedDepotId,
+              line.article_id,
+              tx
+            );
+          }
+
+          const entryRes = await this.inventoryService.recordEntry(tx, {
+            tenantId: ctx.tenantId,
+            userId: ctx.userId,
+            depotId: resolvedDepotId,
+            articleId: line.article_id,
+            typeMouvement: "RETOUR_CLIENT",
+            quantite: line.quantite,
+            coutUnitaireTnd: unitCostTnd,
+            sourceDocType: "CREDIT_NOTE",
+            sourceDocId: existing.id,
+            sourceDocNumero: txCtx.finalReference,
+            dateMouvement: existing.date_avoir
+          });
+          if (!entryRes.skipped) {
+            generatedAny = true;
+          }
+        }
+
+        return { stockMouvementGenere: generatedAny };
+      }
     });
 
     await this.eventPublisher.publish({

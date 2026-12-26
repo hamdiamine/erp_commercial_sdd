@@ -9066,6 +9066,7 @@ components:
         reference_bc_client: { type: string, maxLength: 100, nullable: true }
         devis_id: { type: string, format: uuid, nullable: true }
         client_id: { type: string, format: uuid }
+        depot_id: { type: string, format: uuid, nullable: true, description: "Dépôt de réservation/livraison (résolu au dépôt par défaut du tenant si omis)" }
         date_commande: { type: string, format: date }
         date_livraison_prevue: { type: string, format: date }
         modalite_paiement_id: { type: string, format: uuid }
@@ -9132,6 +9133,12 @@ components:
       properties:
         type_document: { $ref: '#/components/schemas/DeliveryNoteType', default: BON_LIVRAISON }
         client_id: { type: string, format: uuid }
+        depot_id: { type: string, format: uuid, nullable: true, description: "Dépôt de sortie de stock (résolu au dépôt du BC parent ou dépôt par défaut si omis)" }
+        stock_mouvement_genere: { type: boolean, description: "True si au moins un mouvement LIVRAISON a été généré à la validation" }
+        warnings:
+          type: array
+          description: "Alertes non bloquantes de stock négatif retournées à la validation en politique ALERTE"
+          items: { $ref: '#/components/schemas/StockWarning' }
         secteur_zone_id: { type: string, format: uuid }
         date_livraison: { type: string, format: date }
         adresse_livraison: { type: string, nullable: true }
@@ -9276,6 +9283,12 @@ components:
           description: Liste des références BC client uniques non nulles des commandes couvertes par ce BL
           items: { type: string }
         client_id: { type: string, format: uuid }
+        depot_id: { type: string, format: uuid, nullable: true, description: "Dépôt de sortie de stock (résolu au dépôt du BC parent ou dépôt par défaut si omis)" }
+        stock_mouvement_genere: { type: boolean, description: "True si au moins un mouvement LIVRAISON a été généré à la validation" }
+        warnings:
+          type: array
+          description: "Alertes non bloquantes de stock négatif retournées à la validation en politique ALERTE"
+          items: { $ref: '#/components/schemas/StockWarning' }
         secteur_zone_id: { type: string, format: uuid }
         date_livraison: { type: string, format: date }
         adresse_livraison: { type: string, nullable: true }
@@ -9368,6 +9381,12 @@ components:
       required: [client_id, date_facture, modalite_paiement_id, lignes]
       properties:
         client_id: { type: string, format: uuid }
+        depot_id: { type: string, format: uuid, nullable: true, description: "Dépôt utilisé pour les sorties de stock des lignes directes sans BL (ignoré pour les lignes issues de BL)" }
+        stock_mouvement_genere: { type: boolean, description: "True si au moins un mouvement LIVRAISON a été généré sur des lignes directes" }
+        warnings:
+          type: array
+          description: "Alertes non bloquantes de stock négatif retournées à la validation en politique ALERTE"
+          items: { $ref: '#/components/schemas/StockWarning' }
         date_facture: { type: string, format: date }
         modalite_paiement_id: { type: string, format: uuid }
         valant_bl:
@@ -9452,6 +9471,12 @@ components:
           description: Liste des références BC client uniques non nulles des commandes couvertes par cette facture
           items: { type: string }
         client_id: { type: string, format: uuid }
+        depot_id: { type: string, format: uuid, nullable: true, description: "Dépôt utilisé pour les sorties de stock des lignes directes sans BL (ignoré pour les lignes issues de BL)" }
+        stock_mouvement_genere: { type: boolean, description: "True si au moins un mouvement LIVRAISON a été généré sur des lignes directes" }
+        warnings:
+          type: array
+          description: "Alertes non bloquantes de stock négatif retournées à la validation en politique ALERTE"
+          items: { $ref: '#/components/schemas/StockWarning' }
         date_facture: { type: string, format: date }
         date_echeance_globale: { type: string, format: date }
         modalite_paiement_id: { type: string, format: uuid }
@@ -9627,6 +9652,9 @@ components:
         statut: { $ref: '#/components/schemas/CreditNoteStatus' }
         accounting_sign: { type: integer, enum: [-1] }
         refund_stamp_duty: { type: boolean }
+        reintegrer_stock: { type: boolean, default: false, description: "Si true (et nature_avoir != FINANCIER), génère un mouvement RETOUR_CLIENT à la validation" }
+        depot_id: { type: string, format: uuid, nullable: true, description: "Dépôt de réintégration en stock lorsque reintegrer_stock = true" }
+        stock_mouvement_genere: { type: boolean, description: "True si au moins un mouvement RETOUR_CLIENT a été généré à la validation" }
         reouvrir_source_pour_refacturation: { type: boolean }
         sources_reouvertes:
           type: boolean

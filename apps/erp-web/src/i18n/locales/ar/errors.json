@@ -147,6 +147,7 @@
     "ERR-STK-CANNOT-DEACTIVATE-DEFAULT-WAREHOUSE": "لا يمكن تعطيل المستودع الافتراضي. يرجى تعيين مستودع افتراضي آخر أولاً.",
     "ERR-STK-WAREHOUSE-HAS-STOCK": "لا يمكن تعطيل مستودع يحتوي على مخزون فعلي أو محجوز غير صفري.",
     "ERR-STK-WAREHOUSE-INACTIVE": "هذا المستودع غير نشط.",
+    "ERR-STK-WAREHOUSE-REQUIRED": "يجب اختيار مستودع نشط لتنفيذ هذه العملية على المخزون.",
     "ERR-STK-INSUFFICIENT-STOCK": "المخزون غير كافٍ: السياسة النشطة تمنع المخزون السالب.",
     "ERR-STK-ARTICLE-NOT-STOCKED": "هذه المادة مهيأة كغير مخزّنة.",
     "ERR-STK-UNIT-COST-REQUIRED": "تكلفة الوحدة إجبارية عند الإدخال عندما تكون التكلفة المتوسطة الحالية صفراً.",

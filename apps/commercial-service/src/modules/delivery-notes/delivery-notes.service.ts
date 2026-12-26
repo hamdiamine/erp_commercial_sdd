@@ -13,6 +13,10 @@ import {
 import { AppError } from "../../lib/errors.js";
 import type { CommercialEventPublisher } from "../../lib/kafka.js";
 import type { TenantContext } from "../../middlewares/tenantContext.js";
+import type {
+  InventoryService,
+  StockWarningDto
+} from "../inventory/inventory.service.js";
 import {
   millimesBigIntToTndString,
   tndStringToMillimesBigInt,
@@ -209,6 +213,15 @@ export interface DeliveryNoteDto {
   commandes_liees: DeliveryNoteLinkedOrderRecord[];
   client_id: string;
   client: DeliveryNoteRecord["client"] | null;
+  depot_id: string | null;
+  depot?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
+  stock_mouvement_genere: boolean;
+  warnings?: StockWarningDto[];
   secteur_zone_id: string;
   date_livraison: string;
   adresse_livraison: string | null;
@@ -273,6 +286,9 @@ function toDeliveryNoteDto(record: DeliveryNoteRecord): DeliveryNoteDto {
       record.commandes_liees ?? (record.commande ? [record.commande] : []),
     client_id: record.client_id,
     client: record.client ?? null,
+    depot_id: record.depot_id ?? null,
+    ...(record.depot !== undefined ? { depot: record.depot } : {}),
+    stock_mouvement_genere: Boolean(record.stock_mouvement_genere),
     secteur_zone_id: record.secteur_zone_id,
     date_livraison: formatIsoDate(record.date_livraison),
     adresse_livraison: record.adresse_livraison,
@@ -366,7 +382,8 @@ export class DeliveryNotesService {
     private readonly repo: DeliveryNotesRepository,
     private readonly salesPricingService: SalesPricingService,
     private readonly salesPricingRepo: SalesPricingRepository,
-    private readonly publisher: CommercialEventPublisher
+    private readonly publisher: CommercialEventPublisher,
+    private readonly inventoryService?: InventoryService
   ) {}
 
   async list(
@@ -494,6 +511,11 @@ export class DeliveryNotesService {
     );
 
     const isPv = body.type_document === "PV_RECEPTION";
+    const requestedDepotId = body.depot_id !== undefined ? body.depot_id : body.depotId;
+    const resolvedDepotId = this.inventoryService
+      ? await this.inventoryService.resolveActiveWarehouseId(ctx.tenantId, requestedDepotId ?? null)
+      : (requestedDepotId ?? null);
+
     const created = await this.repo.create({
       tenant_id: ctx.tenantId,
       numero_bl: generateDraftDeliveryNoteNumber(),
@@ -501,6 +523,7 @@ export class DeliveryNotesService {
       type_document: body.type_document,
       commande_id: resolvedCommandeId,
       client_id: customer.id,
+      depot_id: resolvedDepotId,
       secteur_zone_id: body.secteur_zone_id ?? customer.secteur_zone_id,
       date_livraison: deliveryDate,
       adresse_livraison: isPv ? null : (body.adresse_livraison ?? customer.adresse),
@@ -720,6 +743,14 @@ export class DeliveryNotesService {
 
     const typeDocument = body?.type_document ?? "BON_LIVRAISON";
     const isPv = typeDocument === "PV_RECEPTION";
+    const requestedDepotId = body?.depot_id !== undefined ? body.depot_id : body?.depotId;
+    const resolvedDepotId = this.inventoryService
+      ? await this.inventoryService.resolveActiveWarehouseId(
+          ctx.tenantId,
+          requestedDepotId ?? null,
+          order.depot_id ?? null
+        )
+      : (requestedDepotId ?? order.depot_id ?? null);
 
     const created = await this.repo.create({
       tenant_id: ctx.tenantId,
@@ -728,6 +759,7 @@ export class DeliveryNotesService {
       type_document: typeDocument,
       commande_id: order.id,
       client_id: customer.id,
+      depot_id: resolvedDepotId,
       secteur_zone_id: order.secteur_zone_id,
       date_livraison: deliveryDate,
       adresse_livraison: isPv ? null : (body?.adresse_livraison ?? customer.adresse),
@@ -846,9 +878,21 @@ export class DeliveryNotesService {
       };
     }
 
+    const requestedDepotId = body.depot_id !== undefined ? body.depot_id : body.depotId;
+    const nextDepotId =
+      requestedDepotId !== undefined
+        ? this.inventoryService
+          ? await this.inventoryService.resolveActiveWarehouseId(
+              ctx.tenantId,
+              requestedDepotId
+            )
+          : requestedDepotId
+        : undefined;
+
     const updated = await this.repo.update(ctx.tenantId, id, {
       type_document: nextType,
       ...(nextCommandeId !== undefined ? { commande_id: nextCommandeId } : {}),
+      ...(nextDepotId !== undefined ? { depot_id: nextDepotId } : {}),
       date_livraison: nextDate,
       exercice_comptable: nextDate.getUTCFullYear(),
       adresse_livraison: isPv
@@ -935,6 +979,7 @@ export class DeliveryNotesService {
     });
 
     const now = new Date();
+    const collectedWarnings: StockWarningDto[] = [];
     let validated: DeliveryNoteRecord;
     try {
       validated = await this.repo.validateAtomic({
@@ -984,7 +1029,106 @@ export class DeliveryNotesService {
           montant_tva: l.montant_tva,
           montant_ttc: l.montant_ttc,
           numero_serie_lot: l.numero_serie_lot
-        }))
+        })),
+        onInTx: async (tx, txCtx) => {
+          if (!this.inventoryService || txCtx.stockMouvementGenereBefore) {
+            return { stockMouvementGenere: txCtx.stockMouvementGenereBefore };
+          }
+          const stockedIds = await this.inventoryService.findStockedArticleIds(
+            ctx.tenantId,
+            existing.lignes.map((l) => l.article_id),
+            tx
+          );
+          if (stockedIds.size === 0) {
+            return { stockMouvementGenere: false };
+          }
+
+          const firstOrderDepotId =
+            Array.from(txCtx.orderLinePreState.values()).find((s) => s.order_depot_id)
+              ?.order_depot_id ?? null;
+          const resolvedDepotId = await this.inventoryService.resolveActiveWarehouseId(
+            ctx.tenantId,
+            txCtx.depotId,
+            firstOrderDepotId,
+            tx
+          );
+          if (!resolvedDepotId) {
+            throw new AppError(
+              400,
+              "ERR-STK-WAREHOUSE-REQUIRED",
+              "Aucun dépôt actif configuré pour enregistrer la sortie de stock"
+            );
+          }
+
+          const reservationEnabled = await this.inventoryService.isOrderReservationEnabled(
+            ctx.tenantId,
+            tx
+          );
+
+          // Track remaining reserved per order line across lines of the same BL
+          const remainingReservedByOrderLine = new Map<string, bigint>();
+          for (const [olId, pre] of txCtx.orderLinePreState.entries()) {
+            const qCmd = tndStringToMillimesBigInt(pre.qte_commandee);
+            const qLiv = tndStringToMillimesBigInt(pre.qte_livree_before);
+            const qFac = tndStringToMillimesBigInt(pre.qte_facturee_before);
+            const qSol = tndStringToMillimesBigInt(pre.qte_soldee_before);
+            const consumed = qLiv > qFac ? qLiv : qFac;
+            const rem = qCmd > consumed + qSol ? qCmd - consumed - qSol : 0n;
+            remainingReservedByOrderLine.set(olId, rem);
+          }
+
+          let generatedAny = false;
+          for (const line of existing.lignes) {
+            if (!stockedIds.has(line.article_id)) continue;
+
+            // Release BC reservation BEFORE recordExit so BC never blocks its own delivery
+            if (reservationEnabled && line.commande_ligne_id) {
+              const rem = remainingReservedByOrderLine.get(line.commande_ligne_id) ?? 0n;
+              const qtyMilli = tndStringToMillimesBigInt(line.qte_livree);
+              const toRelease = qtyMilli < rem ? qtyMilli : rem;
+              if (toRelease > 0n) {
+                const pre = txCtx.orderLinePreState.get(line.commande_ligne_id);
+                const reserveDepotId =
+                  (pre?.order_depot_id
+                    ? await this.inventoryService.resolveActiveWarehouseId(
+                        ctx.tenantId,
+                        pre.order_depot_id,
+                        null,
+                        tx
+                      )
+                    : null) ?? resolvedDepotId;
+                await this.inventoryService.releaseReservation(tx, {
+                  tenantId: ctx.tenantId,
+                  depotId: reserveDepotId,
+                  articleId: line.article_id,
+                  quantite: millimesBigIntToTndString(toRelease)
+                });
+                remainingReservedByOrderLine.set(line.commande_ligne_id, rem - toRelease);
+              }
+            }
+
+            const exitRes = await this.inventoryService.recordExit(tx, {
+              tenantId: ctx.tenantId,
+              userId: ctx.userId,
+              depotId: resolvedDepotId,
+              articleId: line.article_id,
+              typeMouvement: "LIVRAISON",
+              quantite: line.qte_livree,
+              sourceDocType: "DELIVERY_NOTE",
+              sourceDocId: existing.id,
+              sourceDocNumero: txCtx.numeroBl,
+              dateMouvement: existing.date_livraison
+            });
+            if (!exitRes.skipped) {
+              generatedAny = true;
+              if (exitRes.warnings.length > 0) {
+                collectedWarnings.push(...exitRes.warnings);
+              }
+            }
+          }
+
+          return { stockMouvementGenere: generatedAny };
+        }
       });
     } catch (err) {
       if (err instanceof Error && err.message === "ERR-BL-EXCEEDS-ORDER") {
@@ -1019,7 +1163,8 @@ export class DeliveryNotesService {
       }
     });
 
-    return toDeliveryNoteDto(validated);
+    const dto = toDeliveryNoteDto(validated);
+    return collectedWarnings.length > 0 ? { ...dto, warnings: collectedWarnings } : dto;
   }
 
   async cancel(
@@ -1067,7 +1212,58 @@ export class DeliveryNotesService {
         deliveryNoteId: id,
         userId: ctx.userId,
         motifAnnulation: body.motif_annulation.trim(),
-        cancelledAt: now
+        cancelledAt: now,
+        onInTx: async (tx, txCtx) => {
+          if (!this.inventoryService || !txCtx.stockMouvementGenere) return;
+          const exitMovements = await this.inventoryService.findSourceExitMovements(
+            ctx.tenantId,
+            "DELIVERY_NOTE",
+            existing.id,
+            tx
+          );
+          for (const mov of exitMovements) {
+            await this.inventoryService.reverseMovement(tx, {
+              tenantId: ctx.tenantId,
+              userId: ctx.userId,
+              movementId: mov.id,
+              motif: `Annulation BL ${existing.numero_bl}`,
+              sourceDocType: "DELIVERY_NOTE",
+              sourceDocId: existing.id,
+              sourceDocNumero: existing.numero_bl,
+              dateMouvement: existing.date_livraison
+            });
+          }
+
+          if (txCtx.reopenedOrderReservations.length > 0) {
+            const reservationEnabled = await this.inventoryService.isOrderReservationEnabled(
+              ctx.tenantId,
+              tx
+            );
+            if (reservationEnabled) {
+              const stockedIds = await this.inventoryService.findStockedArticleIds(
+                ctx.tenantId,
+                txCtx.reopenedOrderReservations.map((r) => r.article_id),
+                tx
+              );
+              for (const item of txCtx.reopenedOrderReservations) {
+                if (!stockedIds.has(item.article_id)) continue;
+                const reserveDepotId = await this.inventoryService.resolveActiveWarehouseId(
+                  ctx.tenantId,
+                  item.order_depot_id,
+                  existing.depot_id ?? null,
+                  tx
+                );
+                if (!reserveDepotId) continue;
+                await this.inventoryService.reserveStock(tx, {
+                  tenantId: ctx.tenantId,
+                  depotId: reserveDepotId,
+                  articleId: item.article_id,
+                  quantite: item.quantite
+                });
+              }
+            }
+          }
+        }
       });
     } catch (err) {
       if (err instanceof Error && err.message === "ERR-BL-ALREADY-INVOICED") {

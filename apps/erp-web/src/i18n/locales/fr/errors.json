@@ -147,6 +147,7 @@
     "ERR-STK-CANNOT-DEACTIVATE-DEFAULT-WAREHOUSE": "Impossible de désactiver le dépôt par défaut. Désignez d'abord un autre dépôt par défaut.",
     "ERR-STK-WAREHOUSE-HAS-STOCK": "Impossible de désactiver un dépôt détenant un stock physique ou réservé non nul.",
     "ERR-STK-WAREHOUSE-INACTIVE": "Ce dépôt est inactif.",
+    "ERR-STK-WAREHOUSE-REQUIRED": "Un dépôt actif est obligatoire pour cette opération de stock.",
     "ERR-STK-INSUFFICIENT-STOCK": "Stock insuffisant : la politique active interdit le passage en stock négatif.",
     "ERR-STK-ARTICLE-NOT-STOCKED": "Cet article est configuré en mode non stocké.",
     "ERR-STK-UNIT-COST-REQUIRED": "Le coût unitaire HT est obligatoire pour une entrée lorsque le CUMP courant est nul.",

@@ -125,6 +125,14 @@ export interface DeliveryNoteRecord {
   type_document: DeliveryNoteType;
   commande_id: string | null;
   client_id: string;
+  depot_id?: string | null;
+  depot?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
+  stock_mouvement_genere?: boolean;
   secteur_zone_id: string;
   date_livraison: Date;
   adresse_livraison: string | null;
@@ -180,6 +188,7 @@ export interface OrderForDeliveryRecord {
   tenant_id: string;
   numero_commande: string;
   client_id: string;
+  depot_id?: string | null;
   secteur_zone_id: string;
   statut: OrderStatus;
   lignes: Array<{
@@ -271,6 +280,7 @@ export interface CreateDeliveryNoteData {
   type_document: DeliveryNoteType;
   commande_id: string | null;
   client_id: string;
+  depot_id?: string | null;
   secteur_zone_id: string;
   date_livraison: Date;
   adresse_livraison: string | null;
@@ -297,6 +307,7 @@ export interface CreateDeliveryNoteData {
 export interface UpdateDeliveryNoteData {
   type_document?: DeliveryNoteType | undefined;
   commande_id?: string | null | undefined;
+  depot_id?: string | null | undefined;
   date_livraison?: Date | undefined;
   exercice_comptable?: number | undefined;
   adresse_livraison?: string | null | undefined;
@@ -319,6 +330,15 @@ export interface UpdateDeliveryNoteData {
   lignes?: CreateDeliveryNoteLineData[] | undefined;
 }
 
+export interface DeliveryNoteOrderLinePreState {
+  commande_ligne_id: string;
+  order_depot_id: string | null;
+  qte_commandee: string;
+  qte_livree_before: string;
+  qte_facturee_before: string;
+  qte_soldee_before: string;
+}
+
 export interface ValidateDeliveryNoteAtomicParams {
   tenantId: string;
   deliveryNoteId: string;
@@ -338,6 +358,15 @@ export interface ValidateDeliveryNoteAtomicParams {
   montant_ttc: string;
   ventilation_tva_json: unknown;
   lignes: CreateDeliveryNoteLineData[];
+  onInTx?: (
+    tx: Prisma.TransactionClient,
+    ctx: {
+      numeroBl: string;
+      depotId: string | null;
+      stockMouvementGenereBefore: boolean;
+      orderLinePreState: Map<string, DeliveryNoteOrderLinePreState>;
+    }
+  ) => Promise<{ stockMouvementGenere: boolean }>;
 }
 
 export interface CancelDeliveryNoteAtomicParams {
@@ -346,6 +375,17 @@ export interface CancelDeliveryNoteAtomicParams {
   userId: string;
   motifAnnulation: string;
   cancelledAt: Date;
+  onInTx?: (
+    tx: Prisma.TransactionClient,
+    ctx: {
+      stockMouvementGenere: boolean;
+      reopenedOrderReservations: Array<{
+        order_depot_id: string | null;
+        article_id: string;
+        quantite: string;
+      }>;
+    }
+  ) => Promise<void>;
 }
 
 export interface DeliveryNotesRepository {
@@ -475,6 +515,14 @@ const DELIVERY_NOTE_INCLUDE = {
       encours_consomme_tnd: true
     }
   },
+  depot: {
+    select: {
+      id: true,
+      code: true,
+      libelle_fr: true,
+      libelle_ar: true
+    }
+  },
   lignes: {
     orderBy: { ordre: "asc" as const },
     include: {
@@ -571,6 +619,9 @@ function mapDeliveryNoteRecord(row: PrismaDeliveryNoteWithRelations): DeliveryNo
     type_document: row.type_document,
     commande_id: row.commande_id,
     client_id: row.client_id,
+    depot_id: row.depot_id ?? null,
+    depot: row.depot ?? null,
+    stock_mouvement_genere: row.stock_mouvement_genere,
     secteur_zone_id: row.secteur_zone_id,
     date_livraison: row.date_livraison,
     adresse_livraison: row.adresse_livraison,
@@ -921,6 +972,7 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
       tenant_id: order.tenant_id,
       numero_commande: order.numero_commande,
       client_id: order.client_id,
+      depot_id: order.depot_id ?? null,
       secteur_zone_id: order.secteur_zone_id,
       statut: order.statut,
       lignes: order.lignes.map((l) => ({
@@ -1321,6 +1373,7 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
         type_document: data.type_document,
         commande_id: data.commande_id,
         client_id: data.client_id,
+        depot_id: data.depot_id ?? null,
         secteur_zone_id: data.secteur_zone_id,
         date_livraison: data.date_livraison,
         adresse_livraison: data.adresse_livraison,
@@ -1401,6 +1454,7 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
         data: {
           ...(data.type_document !== undefined ? { type_document: data.type_document } : {}),
           ...(data.commande_id !== undefined ? { commande_id: data.commande_id } : {}),
+          ...(data.depot_id !== undefined ? { depot_id: data.depot_id } : {}),
           ...(data.date_livraison !== undefined ? { date_livraison: data.date_livraison } : {}),
           ...(data.exercice_comptable !== undefined
             ? { exercice_comptable: data.exercice_comptable }
@@ -1520,6 +1574,7 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
       }
 
       // 2. For all lines linked to orders (single-order OR multi-order BL), update qte_livree and recompute each impacted order's status
+      const orderLinePreState = new Map<string, DeliveryNoteOrderLinePreState>();
       const orderLineIds = Array.from(
         new Set(
           current.lignes
@@ -1547,6 +1602,16 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
         for (const ord of impactedOrders) {
           for (const ol of ord.lignes) {
             orderLineMap.set(ol.id, ol);
+            if (orderLineIds.includes(ol.id)) {
+              orderLinePreState.set(ol.id, {
+                commande_ligne_id: ol.id,
+                order_depot_id: ord.depot_id ?? null,
+                qte_commandee: decToString(ol.qte_commandee, 3),
+                qte_livree_before: decToString(ol.qte_livree, 3),
+                qte_facturee_before: decToString(ol.qte_facturee, 3),
+                qte_soldee_before: decToString(ol.qte_soldee, 3)
+              });
+            }
           }
         }
 
@@ -1594,6 +1659,20 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
         }
       }
 
+      // 2b. Execute transactional stock engine hook (release BC reservations + record LIVRAISON exits)
+      let stockMouvementGenere = current.stock_mouvement_genere;
+      if (params.onInTx) {
+        const stockHookResult = await params.onInTx(tx, {
+          numeroBl,
+          depotId: current.depot_id ?? null,
+          stockMouvementGenereBefore: current.stock_mouvement_genere,
+          orderLinePreState
+        });
+        if (stockHookResult.stockMouvementGenere) {
+          stockMouvementGenere = true;
+        }
+      }
+
       // 3. Freeze BL totals & snapshots and mark VALIDE
       const updatedBl = await tx.deliveryNote.update({
         where: { id: params.deliveryNoteId },
@@ -1601,6 +1680,7 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
           numero_bl: numeroBl,
           has_legal_number: true,
           statut: "VALIDE",
+          stock_mouvement_genere: stockMouvementGenere,
           validated_by: params.userId,
           validated_at: params.validatedAt,
           montant_brut_ht: params.montant_brut_ht,
@@ -1647,6 +1727,11 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
       }
 
       // Restore order line qte_livree & order status for ALL impacted orders (single-order OR multi-order BL)
+      const reopenedOrderReservations: Array<{
+        order_depot_id: string | null;
+        article_id: string;
+        quantite: string;
+      }> = [];
       const orderLineIds = Array.from(
         new Set(
           current.lignes
@@ -1667,6 +1752,7 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
           include: { lignes: true }
         });
 
+        const orderByLineId = new Map<string, (typeof impactedOrders)[number]>();
         const orderLineMap = new Map<
           string,
           (typeof impactedOrders)[number]["lignes"][number]
@@ -1674,6 +1760,7 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
         for (const ord of impactedOrders) {
           for (const ol of ord.lignes) {
             orderLineMap.set(ol.id, ol);
+            orderByLineId.set(ol.id, ord);
           }
         }
 
@@ -1694,6 +1781,20 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
           orderLine.qte_livree = new (orderLine.qte_livree.constructor as new (
             v: string
           ) => Prisma.Decimal)(nextLivStr);
+
+          const parentOrder = orderByLineId.get(orderLine.id);
+          if (
+            parentOrder &&
+            (parentOrder.statut === "EN_COURS" ||
+              parentOrder.statut === "LIVREE_PARTIELLEMENT" ||
+              parentOrder.statut === "LIVREE")
+          ) {
+            reopenedOrderReservations.push({
+              order_depot_id: parentOrder.depot_id ?? null,
+              article_id: blLine.article_id,
+              quantite: decToString(blLine.qte_livree, 3)
+            });
+          }
         }
 
         for (const order of impactedOrders) {
@@ -1715,6 +1816,13 @@ export class PrismaDeliveryNotesRepository implements DeliveryNotesRepository {
             });
           }
         }
+      }
+
+      if (params.onInTx) {
+        await params.onInTx(tx, {
+          stockMouvementGenere: current.stock_mouvement_genere,
+          reopenedOrderReservations
+        });
       }
 
       const updatedBl = await tx.deliveryNote.update({

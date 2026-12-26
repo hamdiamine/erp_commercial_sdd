@@ -321,6 +321,13 @@ export interface SalesOrderDto {
   reference_bc_client: string | null;
   devis_id: string | null;
   client_id: string;
+  depot_id?: string | null;
+  depot?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
   secteur_zone_id: string;
   date_commande: string;
   date_livraison_prevue: string;
@@ -432,6 +439,7 @@ export interface PaginatedSalesOrdersResponse {
 
 export interface CreateSalesOrderPayload {
   client_id: string;
+  depot_id?: string | null;
   reference_bc_client?: string | null;
   date_commande: string;
   date_livraison_prevue: string;
@@ -451,6 +459,7 @@ export interface ConvertQuoteToOrderPayload {
 }
 
 export interface UpdateSalesOrderPayload {
+  depot_id?: string | null;
   reference_bc_client?: string | null;
   date_livraison_prevue?: string;
   modalite_paiement_id?: string;
@@ -563,6 +572,13 @@ export interface InvoicePenaltyFormulaSummary {
   modifiable_facture: boolean;
 }
 
+export interface SalesStockWarningDto {
+  code: "WARN-STK-NEGATIVE-STOCK";
+  article_id: string;
+  depot_id: string;
+  stock_apres: string;
+}
+
 export interface SalesInvoiceDto {
   id: string;
   tenant_id: string;
@@ -573,6 +589,15 @@ export interface SalesInvoiceDto {
   commande_id: string | null;
   valant_bl: boolean;
   client_id: string;
+  depot_id?: string | null;
+  depot?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
+  stock_mouvement_genere?: boolean;
+  warnings?: SalesStockWarningDto[];
   secteur_zone_id: string;
   modalite_paiement_id: string;
   formule_penalite_id: string | null;
@@ -710,6 +735,7 @@ export interface SalesInvoiceLinePayload extends SalesQuoteLinePayload {
 
 export interface CreateSalesInvoicePayload {
   client_id: string;
+  depot_id?: string | null;
   date_facture: string;
   modalite_paiement_id: string;
   formule_penalite_id?: string | null;
@@ -751,6 +777,7 @@ export interface CreateInvoiceFromQuotePayload {
 }
 
 export interface UpdateSalesInvoicePayload {
+  depot_id?: string | null;
   date_facture?: string;
   modalite_paiement_id?: string;
   formule_penalite_id?: string | null;
@@ -870,6 +897,16 @@ export interface SalesCreditNoteDto {
   };
   commentaire_motif: string | null;
   rembourser_timbre: boolean;
+  reintegrer_stock?: boolean;
+  reintegrerStock?: boolean;
+  depot_id?: string | null;
+  depot?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
+  stock_mouvement_genere?: boolean;
   reouvrir_source_pour_refacturation: boolean;
   reouvrirSourcePourRefacturation?: boolean;
   sources_reouvertes?: boolean;
@@ -958,6 +995,10 @@ export interface CreateSalesCreditNotePayload {
   motif_id: string;
   commentaire_motif?: string | null;
   rembourser_timbre?: boolean;
+  reintegrer_stock?: boolean;
+  reintegrerStock?: boolean;
+  depot_id?: string | null;
+  depotId?: string | null;
   reouvrir_source_pour_refacturation?: boolean;
   reouvrirSourcePourRefacturation?: boolean;
   notes?: string | null;
@@ -972,6 +1013,10 @@ export interface CreateCreditNoteFromInvoicePayload {
   motif_id: string;
   commentaire_motif?: string | null;
   rembourser_timbre?: boolean;
+  reintegrer_stock?: boolean;
+  reintegrerStock?: boolean;
+  depot_id?: string | null;
+  depotId?: string | null;
   reouvrir_source_pour_refacturation?: boolean;
   reouvrirSourcePourRefacturation?: boolean;
   notes?: string | null;
@@ -988,6 +1033,10 @@ export interface UpdateSalesCreditNotePayload {
   motif_id?: string;
   commentaire_motif?: string | null;
   rembourser_timbre?: boolean;
+  reintegrer_stock?: boolean;
+  reintegrerStock?: boolean;
+  depot_id?: string | null;
+  depotId?: string | null;
   reouvrir_source_pour_refacturation?: boolean;
   reouvrirSourcePourRefacturation?: boolean;
   notes?: string | null;
@@ -1109,6 +1158,15 @@ export interface DeliveryNoteDto {
     encours_autorise_tnd: string;
     encours_consomme_tnd: string;
   } | null;
+  depot_id?: string | null;
+  depot?: {
+    id: string;
+    code: string;
+    libelle_fr: string;
+    libelle_ar: string | null;
+  } | null;
+  stock_mouvement_genere?: boolean;
+  warnings?: SalesStockWarningDto[];
   secteur_zone_id: string;
   date_livraison: string;
   adresse_livraison: string | null;
@@ -1184,6 +1242,7 @@ export interface DeliveryNoteLinePayload {
 export interface CreateDeliveryNotePayload {
   type_document: DeliveryNoteType;
   client_id: string;
+  depot_id?: string | null;
   secteur_zone_id?: string;
   date_livraison: string;
   adresse_livraison?: string | null;
@@ -1214,6 +1273,7 @@ export interface CreateDeliveryNoteFromOrderPayload {
 
 export interface UpdateDeliveryNotePayload {
   type_document?: DeliveryNoteType;
+  depot_id?: string | null;
   date_livraison?: string;
   adresse_livraison?: string | null;
   transporteur?: string | null;

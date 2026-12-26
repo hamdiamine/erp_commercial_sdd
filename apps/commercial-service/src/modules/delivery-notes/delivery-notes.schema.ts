@@ -79,6 +79,8 @@ export const createDeliveryNoteBodySchema = z
   .object({
     type_document: deliveryNoteTypeEnumSchema.default("BON_LIVRAISON"),
     client_id: z.string().uuid(),
+    depot_id: z.string().uuid().nullable().optional(),
+    depotId: z.string().uuid().nullable().optional(),
     secteur_zone_id: z.string().uuid().optional(),
     date_livraison: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD"),
     adresse_livraison: z.string().trim().max(1000).nullable().optional(),
@@ -105,6 +107,8 @@ export const deliveryNoteFromOrderLineSelectionSchema = z
 export const createDeliveryNoteFromOrderBodySchema = z
   .object({
     type_document: deliveryNoteTypeEnumSchema.default("BON_LIVRAISON"),
+    depot_id: z.string().uuid().nullable().optional(),
+    depotId: z.string().uuid().nullable().optional(),
     date_livraison: z.string().regex(ISO_DATE_REGEX, "Format date attendu : YYYY-MM-DD").optional(),
     adresse_livraison: z.string().trim().max(1000).nullable().optional(),
     transporteur: z.string().trim().max(150).nullable().optional(),
@@ -120,6 +124,8 @@ export const createDeliveryNoteFromOrderBodySchema = z
 export const updateDeliveryNoteBodySchema = z
   .object({
     type_document: deliveryNoteTypeEnumSchema.optional(),
+    depot_id: z.string().uuid().nullable().optional(),
+    depotId: z.string().uuid().nullable().optional(),
     date_livraison: z.string().regex(ISO_DATE_REGEX).optional(),
     adresse_livraison: z.string().trim().max(1000).nullable().optional(),
     transporteur: z.string().trim().max(150).nullable().optional(),

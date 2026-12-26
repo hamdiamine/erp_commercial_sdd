@@ -40,9 +40,18 @@ import {
   cn
 } from "@repo/ui";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
 import { InvoiceLinkedPaymentsSection } from "../../components/document-links/invoice-linked-payments-section.js";
 import { Can } from "../../features/auth/can.js";
+import {
+  useStockLevelsQuery,
+  useWarehousesQuery
+} from "../../features/inventory/hooks.js";
+import {
+  formatSalesApiError,
+  notifyStockWarnings
+} from "../../features/sales/stock-error-helper.js";
 import { useCatalogItemsListQuery } from "../../features/referentials/catalog-hooks.js";
 import { useCustomersQuery } from "../../features/referentials/customers-hooks.js";
 import { useGeneralParametersQuery } from "../../features/referentials/parameters-hooks.js";
@@ -237,6 +246,7 @@ export function InvoiceWorkspacePage() {
   const prefillClientId = searchParams.get("clientId") ?? "";
 
   const [clientId, setClientId] = React.useState(isNew ? prefillClientId : "");
+  const [depotId, setDepotId] = React.useState("");
   const [dateFacture, setDateFacture] = React.useState(() => new Date().toISOString().slice(0, 10));
   const [modalitePaiementId, setModalitePaiementId] = React.useState("");
   const [formulePenaliteId, setFormulePenaliteId] = React.useState<string>("");
@@ -258,6 +268,24 @@ export function InvoiceWorkspacePage() {
   const currentStatus: InvoiceStatus = invoice?.statut_facture ?? "EN_COURS";
   const isEditable = isNew || currentStatus === "EN_COURS";
   const hasLinkedDeliveryNotes = Boolean(invoice?.delivery_notes && invoice.delivery_notes.length > 0);
+  const warehousesQuery = useWarehousesQuery({ statut: "ACTIF" });
+  const stockLevelsQuery = useStockLevelsQuery(
+    depotId && !hasLinkedDeliveryNotes ? { depot_id: depotId, limit: 200 } : { limit: 1 }
+  );
+
+  const availableByArticleId = React.useMemo(() => {
+    const map = new Map<string, string>();
+    for (const row of stockLevelsQuery.data?.data ?? []) {
+      map.set(row.article_id, row.qte_disponible);
+    }
+    return map;
+  }, [stockLevelsQuery.data]);
+
+  React.useEffect(() => {
+    if (!isNew || depotId || hasLinkedDeliveryNotes) return;
+    const def = (warehousesQuery.data ?? []).find((w) => w.est_defaut) ?? warehousesQuery.data?.[0];
+    if (def) setDepotId(def.id);
+  }, [isNew, depotId, hasLinkedDeliveryNotes, warehousesQuery.data]);
 
   const customers = React.useMemo(() => customersQuery.data?.data ?? [], [customersQuery.data]);
 
@@ -300,6 +328,7 @@ export function InvoiceWorkspacePage() {
   React.useEffect(() => {
     if (!invoice) return;
     setClientId(invoice.client_id);
+    setDepotId(invoice.depot_id ?? "");
     setDateFacture(invoice.date_facture);
     setModalitePaiementId(invoice.modalite_paiement_id);
     setFormulePenaliteId(invoice.formule_penalite_id ?? "");
@@ -618,6 +647,7 @@ export function InvoiceWorkspacePage() {
       if (isNew) {
         const created = await createMutation.mutateAsync({
           client_id: clientId,
+          depot_id: depotId || null,
           date_facture: dateFacture,
           modalite_paiement_id: modalitePaiementId,
           formule_penalite_id: formulePenaliteId || null,
@@ -640,6 +670,7 @@ export function InvoiceWorkspacePage() {
         const updated = await updateMutation.mutateAsync({
           id: invoice.id,
           payload: {
+            depot_id: hasLinkedDeliveryNotes ? null : depotId || null,
             date_facture: dateFacture,
             modalite_paiement_id: modalitePaiementId,
             formule_penalite_id: formulePenaliteId || null,
@@ -672,7 +703,9 @@ export function InvoiceWorkspacePage() {
     penaliteMotifSurcharge,
     isNew,
     dateFacture,
+    depotId,
     formulePenaliteId,
+    hasLinkedDeliveryNotes,
     nbJoursRetard,
     notes,
     invoice,
@@ -699,9 +732,10 @@ export function InvoiceWorkspacePage() {
       toast.success(
         t("sales:invoices.toasts.validated", { reference: validated.reference_facture })
       );
+      notifyStockWarnings(validated.warnings, t);
       setValidateDialogOpen(false);
     } catch (error) {
-      toast.error(t(getApiErrorTranslationKey(error)));
+      toast.error(formatSalesApiError(error, t));
     }
   };
 
@@ -1198,6 +1232,26 @@ export function InvoiceWorkspacePage() {
               </div>
             </div>
 
+            {/* Warehouse selector for direct invoices (hidden / informative when invoice comes from BLs) */}
+            {hasLinkedDeliveryNotes ? (
+              <div className="rounded-md border border-border bg-muted/20 px-3 py-2 text-xs text-muted-foreground">
+                {t("sales:stock.warehouseFromBlInfo")}
+              </div>
+            ) : (
+              <div className="space-y-1.5">
+                <Label htmlFor="inv-warehouse" className="text-xs">
+                  {t("sales:stock.warehouseLabel")}
+                </Label>
+                <WarehouseCombobox
+                  id="inv-warehouse"
+                  warehouses={warehousesQuery.data ?? []}
+                  value={depotId}
+                  disabled={!isEditable}
+                  onChange={(nextId) => setDepotId(nextId)}
+                />
+              </div>
+            )}
+
             {/* Facture valant Bon de Livraison (valant_bl) switch */}
             <div
               title={
@@ -1464,6 +1518,35 @@ export function InvoiceWorkspacePage() {
                             }}
                             className="h-9 text-end text-xs tabular-nums"
                           />
+                          {isEditable &&
+                            !hasLinkedDeliveryNotes &&
+                            depotId &&
+                            line.article_id &&
+                            (articles.find((a) => a.id === line.article_id)?.mode_gestion_stock ??
+                              "NON_STOCKE") !== "NON_STOCKE" && (() => {
+                              const availStr = availableByArticleId.get(line.article_id) ?? "0.000";
+                              const isInsufficient =
+                                decimalToMillimes(line.quantite) > decimalToMillimes(availStr);
+                              return (
+                                <div className="mt-1 flex justify-end">
+                                  {isInsufficient ? (
+                                    <Badge
+                                      variant="warning"
+                                      className="px-1.5 py-0 text-[10px] tabular-nums"
+                                    >
+                                      {t("sales:stock.insufficientBadge", { qty: availStr })}
+                                    </Badge>
+                                  ) : (
+                                    <span
+                                      dir="ltr"
+                                      className="text-[11px] text-muted-foreground tabular-nums"
+                                    >
+                                      {t("sales:stock.availableShort", { qty: availStr })}
+                                    </span>
+                                  )}
+                                </div>
+                              );
+                            })()}
                         </td>
 
                         <td className="px-2 py-2">
