@@ -32,6 +32,7 @@ import {
   Switch,
   Textarea
 } from "@repo/ui";
+import { ClientCombobox } from "../../components/client-combobox.js";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
@@ -616,31 +617,27 @@ export function PaymentWorkspacePage() {
                   <Label htmlFor="pay-client" required>
                     {t("payments:workspace.customer")}
                   </Label>
-                  <select
+                  <ClientCombobox
                     id="pay-client"
-                    aria-required="true"
-                    required
+                    ariaRequired
                     value={clientId}
-                    onChange={(e) => {
-                      const v = e.target.value;
+                    fallbackCustomer={
+                      customersQuery.data?.data.find((x) => x.id === clientId) ?? null
+                    }
+                    placeholder={t("payments:workspace.selectCustomer")}
+                    triggerClassName="h-10"
+                    onChange={(v, selectedCustomer) => {
                       setClientId(v);
                       setAllocationsMap({});
                       setRegularizationsMap({});
                       setIsRsManual(false);
                       setMontantRs("0.000");
                       setMontantEncaisse("");
-                      const c = customersQuery.data?.data.find((x) => x.id === v);
+                      const c =
+                        selectedCustomer ?? customersQuery.data?.data.find((x) => x.id === v);
                       if (c) setTireur(c.raison_sociale);
                     }}
-                    className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <option value="">{t("payments:workspace.selectCustomer")}</option>
-                    {(customersQuery.data?.data ?? []).map((c) => (
-                      <option key={c.id} value={c.id}>
-                        {c.raison_sociale} ({c.code_client})
-                      </option>
-                    ))}
-                  </select>
+                  />
                 </div>
 
                 <div className="space-y-1.5">

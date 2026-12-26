@@ -28,6 +28,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { Can } from "../../features/auth/can.js";
+import { ClientCombobox } from "../../components/client-combobox.js";
 import { SplitButton } from "../../components/ui/split-button.js";
 import { usePermissions } from "../../features/auth/use-permissions.js";
 import { PullOrdersToDeliveryNoteDialog } from "../../features/sales/components/sales-pull-modals.js";
@@ -57,6 +58,7 @@ export function DeliveryNotesListPage() {
 
   const [tab, setTab] = React.useState<QuickTab>("ALL");
   const [typeFilter, setTypeFilter] = React.useState<DeliveryNoteType | "">("");
+  const [clientId, setClientId] = React.useState("");
   const [searchInput, setSearchInput] = React.useState("");
   const [debouncedSearch, setDebouncedSearch] = React.useState("");
   const [page, setPage] = React.useState(1);
@@ -91,6 +93,7 @@ export function DeliveryNotesListPage() {
     page,
     limit: 20,
     ...(debouncedSearch ? { q: debouncedSearch } : {}),
+    ...(clientId ? { clientId } : {}),
     ...(statusFilter ? { statut: statusFilter } : {}),
     ...(tab === "TO_INVOICE" ? { nonFacturesUniquement: true } : {}),
     ...(typeFilter ? { typeDocument: typeFilter } : {})
@@ -316,6 +319,17 @@ export function DeliveryNotesListPage() {
               {t("sales:deliveryNotes.filters.typePv")}
             </Button>
           </div>
+
+          <ClientCombobox
+            value={clientId}
+            allowClear
+            className="w-full sm:w-64"
+            triggerClassName="h-10"
+            onChange={(nextId) => {
+              setClientId(nextId);
+              setPage(1);
+            }}
+          />
 
           <div className="relative w-full sm:w-72">
             <Search className="pointer-events-none absolute start-2.5 top-2.5 h-4 w-4 text-muted-foreground" />

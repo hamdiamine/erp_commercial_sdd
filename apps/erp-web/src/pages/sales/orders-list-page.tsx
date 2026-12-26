@@ -39,6 +39,7 @@ import {
   cn
 } from "@repo/ui";
 import { toast } from "sonner";
+import { ClientCombobox } from "../../components/client-combobox.js";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
 import { SplitButton } from "../../components/ui/split-button.js";
 import { Can } from "../../features/auth/can.js";
@@ -72,6 +73,7 @@ export function OrdersListPage() {
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = React.useState<OrderFilterTab>("ALL");
+  const [clientId, setClientId] = React.useState("");
   const [searchInput, setSearchInput] = React.useState("");
   const [debouncedSearch, setDebouncedSearch] = React.useState("");
   const [dateFrom, setDateFrom] = React.useState("");
@@ -116,6 +118,7 @@ export function OrdersListPage() {
     page,
     limit: 20,
     ...(debouncedSearch ? { q: debouncedSearch } : {}),
+    ...(clientId ? { client_id: clientId } : {}),
     ...(queryStatut ? { statut: queryStatut } : {}),
     ...(dateFrom ? { date_from: dateFrom } : {}),
     ...(dateTo ? { date_to: dateTo } : {})
@@ -521,6 +524,17 @@ export function OrdersListPage() {
               />
             </div>
 
+            <ClientCombobox
+              value={clientId}
+              allowClear
+              className="w-full md:w-64"
+              triggerClassName="h-10"
+              onChange={(nextId) => {
+                setClientId(nextId);
+                setPage(1);
+              }}
+            />
+
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-1.5">
                 <span className="text-xs text-muted-foreground">{t("sales:quotes.dateFrom")}</span>
@@ -548,7 +562,7 @@ export function OrdersListPage() {
                   className="w-36 tabular-nums"
                 />
               </div>
-              {(searchInput || dateFrom || dateTo || activeTab !== "ALL") && (
+              {(searchInput || clientId || dateFrom || dateTo || activeTab !== "ALL") && (
                 <Button
                   type="button"
                   variant="ghost"
@@ -556,6 +570,7 @@ export function OrdersListPage() {
                   onClick={() => {
                     setSearchInput("");
                     setDebouncedSearch("");
+                    setClientId("");
                     setDateFrom("");
                     setDateTo("");
                     setActiveTab("ALL");

@@ -17,6 +17,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { SupplierCombobox } from "../../components/supplier-combobox.js";
 import { Can } from "../../features/auth/can.js";
 import { useSupplierInvoicesQuery } from "../../features/purchasing/hooks.js";
 import type { SupplierInvoiceStatus } from "../../features/purchasing/types.js";
@@ -35,11 +36,13 @@ export function SupplierInvoicesListPage() {
   const navigate = useNavigate();
 
   const [search, setSearch] = React.useState("");
+  const [fournisseurId, setFournisseurId] = React.useState("");
   const [statut, setStatut] = React.useState<SupplierInvoiceStatus | "">("");
   const [page, setPage] = React.useState(1);
 
   const query = useSupplierInvoicesQuery({
     search: search.trim() || undefined,
+    fournisseur_id: fournisseurId || undefined,
     statut,
     page,
     limit: 20
@@ -79,6 +82,17 @@ export function SupplierInvoicesListPage() {
               className="ps-9"
             />
           </div>
+          <SupplierCombobox
+            value={fournisseurId}
+            allowClear
+            ariaLabel={t("purchasing:common.supplier")}
+            className="w-full sm:w-64"
+            triggerClassName="h-10"
+            onChange={(nextId) => {
+              setFournisseurId(nextId);
+              setPage(1);
+            }}
+          />
           <select
             value={statut}
             onChange={(e) => {

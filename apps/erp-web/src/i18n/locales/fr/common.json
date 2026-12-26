@@ -97,6 +97,44 @@
       "SERIE": "Série"
     }
   },
+  "combobox": {
+    "searchPlaceholder": "Rechercher...",
+    "noResults": "Aucun résultat",
+    "loading": "Chargement...",
+    "clearSelection": "Effacer la sélection",
+    "clearAria": "Effacer la sélection",
+    "client": {
+      "selectPlaceholder": "Sélectionner un client...",
+      "allClients": "Tous les clients",
+      "searchPlaceholder": "Rechercher par code, raison sociale ou MF...",
+      "noResults": "Aucun client trouvé",
+      "taxIdPrefix": "MF"
+    },
+    "supplier": {
+      "selectPlaceholder": "Sélectionner un fournisseur...",
+      "allSuppliers": "Tous les fournisseurs",
+      "searchPlaceholder": "Rechercher par code, raison sociale ou MF...",
+      "noResults": "Aucun fournisseur trouvé",
+      "categories": {
+        "LOCAL": "Local",
+        "ETRANGER": "Étranger",
+        "ETAT": "État",
+        "AUTRE": "Autre"
+      },
+      "vatRegimes": {
+        "ASSUJETTI": "Assujetti TVA",
+        "NON_ASSUJETTI": "Non assujetti",
+        "SUSPENSION": "Suspension TVA"
+      }
+    },
+    "warehouse": {
+      "selectPlaceholder": "Sélectionner un dépôt...",
+      "allWarehouses": "Tous les dépôts",
+      "searchPlaceholder": "Rechercher par code ou libellé...",
+      "noResults": "Aucun dépôt trouvé",
+      "defaultBadge": "Par défaut"
+    }
+  },
   "pagination": {
     "pageOf": "Page {{page}} sur {{totalPages}}",
     "previous": "Précédent",

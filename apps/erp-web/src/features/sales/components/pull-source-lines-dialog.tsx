@@ -24,6 +24,7 @@ import {
   Skeleton,
   cn
 } from "@repo/ui";
+import { ClientCombobox } from "../../../components/client-combobox.js";
 import { RequiredFieldsLegend } from "../../../components/required-fields-legend.js";
 
 export interface PullSourceLine {
@@ -339,19 +340,15 @@ export function PullSourceLinesDialog({
                 </Button>
               </div>
             ) : (
-              <select
+              <ClientCombobox
+                customers={clients}
                 value={clientFilterId}
-                onChange={(e) => onClientFilterIdChange(e.target.value)}
-                aria-label={t("sales:pull.clientFilterLabel")}
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground ring-offset-background focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <option value="">{t("sales:pull.allClients")}</option>
-                {clients.map((c) => (
-                  <option key={c.id} value={c.id}>
-                    {c.code_client} — {c.raison_sociale}
-                  </option>
-                ))}
-              </select>
+                allowClear
+                clearLabel={t("sales:pull.allClients")}
+                ariaLabel={t("sales:pull.clientFilterLabel")}
+                triggerClassName="h-10"
+                onChange={(nextId) => onClientFilterIdChange(nextId)}
+              />
             )}
           </div>
 

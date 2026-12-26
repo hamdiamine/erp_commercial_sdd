@@ -34,6 +34,7 @@ import {
   TableHeader,
   TableRow
 } from "@repo/ui";
+import { ClientCombobox } from "../../components/client-combobox.js";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import {
@@ -101,6 +102,7 @@ export function PortfolioPage() {
   const canCancelRs = hasPermission("withholding_tax:cancel");
 
   const [tab, setTab] = React.useState<PortfolioTabStatus>("EN_PORTEFEUILLE");
+  const [clientId, setClientId] = React.useState("");
   const [modeFilter, setModeFilter] = React.useState<"" | "CHEQUE" | "EFFET_TRAITE">("");
   const [dueFilter, setDueFilter] = React.useState<DueFilter>("ALL");
   const [search, setSearch] = React.useState("");
@@ -126,6 +128,7 @@ export function PortfolioPage() {
     page,
     limit: 20,
     statut: tab,
+    ...(clientId ? { client_id: clientId } : {}),
     ...(modeFilter ? { mode_reglement: modeFilter } : {}),
     due_filter: dueFilter,
     ...(search.trim() ? { search: search.trim() } : {})
@@ -401,6 +404,17 @@ export function PortfolioPage() {
                 className="ps-9"
               />
             </div>
+
+            <ClientCombobox
+              value={clientId}
+              allowClear
+              className="w-full sm:w-64"
+              triggerClassName="h-10"
+              onChange={(nextId) => {
+                setClientId(nextId);
+                setPage(1);
+              }}
+            />
 
             <select
               value={modeFilter}

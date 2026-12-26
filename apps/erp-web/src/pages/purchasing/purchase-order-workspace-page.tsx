@@ -20,6 +20,8 @@ import {
 import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { SupplierCombobox } from "../../components/supplier-combobox.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { Can } from "../../features/auth/can.js";
 import { useSuppliersQuery, useWarehousesQuery } from "../../features/inventory/hooks.js";
 import {
@@ -299,44 +301,36 @@ export function PurchaseOrderWorkspacePage() {
               <Label required htmlFor="po-supplier">
                 {t("purchasing:common.supplier")}
               </Label>
-              <select
+              <SupplierCombobox
                 id="po-supplier"
+                statut="ACTIF"
+                fallbackSupplier={selectedSupplier}
                 disabled={readOnly}
-                aria-required="true"
+                ariaRequired
                 value={fournisseurId}
-                onChange={(e) => {
-                  const sid = e.target.value;
+                placeholder={t("purchasing:common.selectSupplier")}
+                triggerClassName="h-10"
+                onChange={(sid, sup) => {
                   setFournisseurId(sid);
-                  const sup = suppliers.find((s) => s.id === sid);
-                  if (sup) setVatSuspension(sup.regime_tva === "SUSPENSION");
+                  const resolved = sup ?? suppliers.find((s) => s.id === sid);
+                  if (resolved) setVatSuspension(resolved.regime_tva === "SUSPENSION");
                 }}
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-              >
-                <option value="">{t("purchasing:common.selectSupplier")}</option>
-                {suppliers.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.code} — {s.raison_sociale}
-                  </option>
-                ))}
-              </select>
+              />
             </div>
 
             <div className="space-y-1.5">
               <Label htmlFor="po-warehouse">{t("purchasing:common.warehouse")}</Label>
-              <select
+              <WarehouseCombobox
                 id="po-warehouse"
+                warehouses={warehouses}
                 disabled={readOnly}
                 value={depotId}
-                onChange={(e) => setDepotId(e.target.value)}
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-              >
-                <option value="">{t("purchasing:common.selectWarehouse")}</option>
-                {warehouses.map((w) => (
-                  <option key={w.id} value={w.id}>
-                    {w.code} — {w.libelle_fr}
-                  </option>
-                ))}
-              </select>
+                allowClear
+                clearLabel={t("purchasing:common.selectWarehouse")}
+                placeholder={t("purchasing:common.selectWarehouse")}
+                triggerClassName="h-10"
+                onChange={(nextId) => setDepotId(nextId)}
+              />
             </div>
 
             <div className="space-y-1.5">

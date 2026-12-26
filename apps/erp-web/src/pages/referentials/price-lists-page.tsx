@@ -34,6 +34,7 @@ import {
   TableHeader,
   TableRow
 } from "@repo/ui";
+import { ClientCombobox } from "../../components/client-combobox.js";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
@@ -701,23 +702,18 @@ export function PriceListsPage() {
                     <Label htmlFor="pl-client" required>
                       {t("referentials:priceLists.fields.client")}
                     </Label>
-                    <select
+                    <ClientCombobox
                       id="pl-client"
-                      required
-                      aria-required="true"
+                      statut="ACTIF"
+                      ariaRequired
                       value={form.client_id}
-                      onChange={(e) => setForm((prev) => ({ ...prev, client_id: e.target.value }))}
-                      className="h-9 w-full rounded-md border border-input bg-background px-3 text-sm text-foreground"
-                    >
-                      <option value="">
-                        {t("referentials:priceLists.fields.clientPlaceholder")}
-                      </option>
-                      {(customersQuery.data?.data ?? []).map((cust) => (
-                        <option key={cust.id} value={cust.id}>
-                          {cust.code_client} — {cust.raison_sociale}
-                        </option>
-                      ))}
-                    </select>
+                      fallbackCustomer={
+                        (customersQuery.data?.data ?? []).find((c) => c.id === form.client_id) ??
+                        null
+                      }
+                      placeholder={t("referentials:priceLists.fields.clientPlaceholder")}
+                      onChange={(nextId) => setForm((prev) => ({ ...prev, client_id: nextId }))}
+                    />
                   </div>
                 ) : null}
 

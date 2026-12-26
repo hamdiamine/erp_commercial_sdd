@@ -37,6 +37,7 @@ import {
   TableRow,
   cn
 } from "@repo/ui";
+import { ClientCombobox } from "../../components/client-combobox.js";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
 import { Can } from "../../features/auth/can.js";
 import { QuoteConvertOrderDialog } from "../../features/sales/components/quote-convert-order-dialog.js";
@@ -65,6 +66,7 @@ export function QuotesListPage() {
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = React.useState<FilterTab>("ALL");
+  const [clientId, setClientId] = React.useState("");
   const [searchInput, setSearchInput] = React.useState("");
   const [debouncedSearch, setDebouncedSearch] = React.useState("");
   const [dateFrom, setDateFrom] = React.useState("");
@@ -87,6 +89,7 @@ export function QuotesListPage() {
     page,
     limit: 20,
     ...(debouncedSearch ? { q: debouncedSearch } : {}),
+    ...(clientId ? { client_id: clientId } : {}),
     ...(activeTab !== "ALL" ? { statut: activeTab as QuoteStatus } : {}),
     ...(dateFrom ? { date_from: dateFrom } : {}),
     ...(dateTo ? { date_to: dateTo } : {})
@@ -496,6 +499,17 @@ export function QuotesListPage() {
               />
             </div>
 
+            <ClientCombobox
+              value={clientId}
+              allowClear
+              className="w-full md:w-64"
+              triggerClassName="h-10"
+              onChange={(nextId) => {
+                setClientId(nextId);
+                setPage(1);
+              }}
+            />
+
             <div className="flex flex-wrap items-center gap-2">
               <div className="flex items-center gap-1.5">
                 <span className="text-xs text-muted-foreground">{t("sales:quotes.dateFrom")}</span>
@@ -523,7 +537,7 @@ export function QuotesListPage() {
                   className="w-36 tabular-nums"
                 />
               </div>
-              {(searchInput || dateFrom || dateTo || activeTab !== "ALL") && (
+              {(searchInput || clientId || dateFrom || dateTo || activeTab !== "ALL") && (
                 <Button
                   type="button"
                   variant="ghost"
@@ -531,6 +545,7 @@ export function QuotesListPage() {
                   onClick={() => {
                     setSearchInput("");
                     setDebouncedSearch("");
+                    setClientId("");
                     setDateFrom("");
                     setDateTo("");
                     setActiveTab("ALL");

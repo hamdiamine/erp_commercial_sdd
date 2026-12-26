@@ -97,6 +97,44 @@
       "SERIE": "تسلسلي"
     }
   },
+  "combobox": {
+    "searchPlaceholder": "بحث...",
+    "noResults": "لا توجد نتائج",
+    "loading": "جاري التحميل...",
+    "clearSelection": "مسح الاختيار",
+    "clearAria": "مسح الاختيار",
+    "client": {
+      "selectPlaceholder": "اختر حريفاً...",
+      "allClients": "جميع الحرفاء",
+      "searchPlaceholder": "البحث بالرمز، الاسم الاجتماعي أو المعرّف الجبائي...",
+      "noResults": "لم يتم العثور على أي حريف",
+      "taxIdPrefix": "م.ج"
+    },
+    "supplier": {
+      "selectPlaceholder": "اختر مزوّداً...",
+      "allSuppliers": "جميع المزوّدين",
+      "searchPlaceholder": "البحث بالرمز، الاسم الاجتماعي أو المعرّف الجبائي...",
+      "noResults": "لم يتم العثور على أي مزوّد",
+      "categories": {
+        "LOCAL": "محلي",
+        "ETRANGER": "أجنبي",
+        "ETAT": "الدولة",
+        "AUTRE": "أخرى"
+      },
+      "vatRegimes": {
+        "ASSUJETTI": "خاضع للأداء",
+        "NON_ASSUJETTI": "غير خاضع",
+        "SUSPENSION": "إيقاف العمل بالأداء"
+      }
+    },
+    "warehouse": {
+      "selectPlaceholder": "اختر مستودعاً...",
+      "allWarehouses": "جميع المستودعات",
+      "searchPlaceholder": "البحث بالرمز أو التسمية...",
+      "noResults": "لم يتم العثور على أي مستودع",
+      "defaultBadge": "افتراضي"
+    }
+  },
   "pagination": {
     "pageOf": "الصفحة {{page}} من {{totalPages}}",
     "previous": "السابق",

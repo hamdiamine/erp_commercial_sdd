@@ -18,6 +18,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { Can } from "../../features/auth/can.js";
 import {
   useStockTransfersQuery,
@@ -100,39 +101,29 @@ export function StockTransfersListPage() {
               />
             </div>
 
-            <select
+            <WarehouseCombobox
+              warehouses={warehouses}
               value={sourceId}
-              onChange={(e) => {
-                setSourceId(e.target.value);
+              allowClear
+              clearLabel={t("inventory:stock.transfers.allSources")}
+              ariaLabel={t("inventory:stock.transfers.columns.source")}
+              onChange={(nextId) => {
+                setSourceId(nextId);
                 setPage(1);
               }}
-              aria-label={t("inventory:stock.transfers.columns.source")}
-              className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <option value="">{t("inventory:stock.transfers.allSources")}</option>
-              {warehouses.map((w) => (
-                <option key={w.id} value={w.id}>
-                  {w.code} — {isAr && w.libelle_ar ? w.libelle_ar : w.libelle_fr}
-                </option>
-              ))}
-            </select>
+            />
 
-            <select
+            <WarehouseCombobox
+              warehouses={warehouses}
               value={destId}
-              onChange={(e) => {
-                setDestId(e.target.value);
+              allowClear
+              clearLabel={t("inventory:stock.transfers.allDestinations")}
+              ariaLabel={t("inventory:stock.transfers.columns.destination")}
+              onChange={(nextId) => {
+                setDestId(nextId);
                 setPage(1);
               }}
-              aria-label={t("inventory:stock.transfers.columns.destination")}
-              className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <option value="">{t("inventory:stock.transfers.allDestinations")}</option>
-              {warehouses.map((w) => (
-                <option key={w.id} value={w.id}>
-                  {w.code} — {isAr && w.libelle_ar ? w.libelle_ar : w.libelle_fr}
-                </option>
-              ))}
-            </select>
+            />
 
             <select
               value={statut}

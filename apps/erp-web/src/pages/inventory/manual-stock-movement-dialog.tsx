@@ -17,6 +17,7 @@ import {
 } from "@repo/ui";
 import { ArticleCombobox } from "../../components/article-combobox.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { useCreateManualStockMovementMutation } from "../../features/inventory/hooks.js";
 import type { ManualStockMovementType, Warehouse } from "../../features/inventory/types.js";
 import { ApiError } from "../../lib/api-client.js";
@@ -89,8 +90,7 @@ export function ManualStockMovementDialog({
   stockedArticles,
   defaultDepotId
 }: ManualStockMovementDialogProps) {
-  const { t, i18n } = useTranslation(["inventory", "common", "errors"]);
-  const isAr = i18n.language === "ar";
+  const { t } = useTranslation(["inventory", "common", "errors"]);
   const createMut = useCreateManualStockMovementMutation();
 
   const defaultWarehouse = React.useMemo(
@@ -128,6 +128,7 @@ export function ManualStockMovementDialog({
   }, [open, defaultDepotId, defaultWarehouse?.id, stockedArticles, form]);
 
   const watchedType = form.watch("type_mouvement");
+  const watchedDepotId = form.watch("depot_id");
   const watchedArticleId = form.watch("article_id");
   const isInit = watchedType === "INITIALISATION";
   const isConsumption = watchedType === "CONSOMMATION";
@@ -218,20 +219,21 @@ export function ManualStockMovementDialog({
               <Label htmlFor="man-mvt-depot" required>
                 {t("inventory:stock.adjustment.warehouse")}
               </Label>
-              <select
+              <WarehouseCombobox
                 id="man-mvt-depot"
-                aria-required="true"
+                warehouses={warehouses}
+                value={watchedDepotId}
                 disabled={createMut.isPending}
-                {...form.register("depot_id")}
-                className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-              >
-                <option value="">{t("inventory:stock.adjustment.selectWarehouse")}</option>
-                {warehouses.map((w) => (
-                  <option key={w.id} value={w.id}>
-                    {w.code} — {isAr && w.libelle_ar ? w.libelle_ar : w.libelle_fr}
-                  </option>
-                ))}
-              </select>
+                ariaRequired
+                error={Boolean(form.formState.errors.depot_id)}
+                placeholder={t("inventory:stock.adjustment.selectWarehouse")}
+                onChange={(nextId) =>
+                  form.setValue("depot_id", nextId, {
+                    shouldValidate: true,
+                    shouldDirty: true
+                  })
+                }
+              />
             </div>
 
             <div className="space-y-1.5">

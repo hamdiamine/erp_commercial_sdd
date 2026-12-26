@@ -30,6 +30,7 @@ import {
 import { DocumentReferenceLink } from "../../components/document-links/document-reference-link.js";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { Can } from "../../features/auth/can.js";
 import {
   useReverseStockMovementMutation,
@@ -226,22 +227,17 @@ export function StockMovementsPage() {
       <Card>
         <CardHeader className="pb-4">
           <div className="grid grid-cols-1 gap-3 sm:grid-cols-2 lg:grid-cols-6">
-            <select
+            <WarehouseCombobox
+              warehouses={warehousesQuery.data ?? []}
               value={depotId}
-              onChange={(e) => {
-                setDepotId(e.target.value);
+              allowClear
+              clearLabel={t("inventory:stock.movements.allWarehouses")}
+              ariaLabel={t("inventory:stock.movements.columns.warehouse")}
+              onChange={(nextId) => {
+                setDepotId(nextId);
                 setPage(1);
               }}
-              aria-label={t("inventory:stock.movements.columns.warehouse")}
-              className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-            >
-              <option value="">{t("inventory:stock.movements.allWarehouses")}</option>
-              {(warehousesQuery.data ?? []).map((w) => (
-                <option key={w.id} value={w.id}>
-                  {w.code} — {isAr && w.libelle_ar ? w.libelle_ar : w.libelle_fr}
-                </option>
-              ))}
-            </select>
+            />
 
             <select
               value={articleId}

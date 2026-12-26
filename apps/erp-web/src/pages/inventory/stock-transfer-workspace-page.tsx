@@ -37,6 +37,7 @@ import {
 import { ArticleCombobox } from "../../components/article-combobox.js";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { Can } from "../../features/auth/can.js";
 import {
   useCancelStockTransferMutation,
@@ -313,50 +314,35 @@ export function StockTransferWorkspacePage() {
                 <Label htmlFor="trf-source" required={isEditable}>
                   {t("inventory:stock.transfers.fields.sourceWarehouse")}
                 </Label>
-                <select
+                <WarehouseCombobox
                   id="trf-source"
+                  warehouses={warehouses}
                   value={sourceId}
+                  excludeId={destId || undefined}
                   disabled={!isEditable}
-                  required
-                  aria-required="true"
-                  onChange={(e) => {
-                    const next = e.target.value;
+                  ariaRequired
+                  placeholder={t("inventory:stock.transfers.fields.selectWarehouse")}
+                  onChange={(next) => {
                     setSourceId(next);
                     if (next && next === destId) setDestId("");
                   }}
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-                >
-                  <option value="">{t("inventory:stock.transfers.fields.selectWarehouse")}</option>
-                  {warehouses.map((w) => (
-                    <option key={w.id} value={w.id}>
-                      {w.code} — {isAr && w.libelle_ar ? w.libelle_ar : w.libelle_fr}
-                    </option>
-                  ))}
-                </select>
+                />
               </div>
 
               <div className="space-y-1.5">
                 <Label htmlFor="trf-dest" required={isEditable}>
                   {t("inventory:stock.transfers.fields.destinationWarehouse")}
                 </Label>
-                <select
+                <WarehouseCombobox
                   id="trf-dest"
+                  warehouses={warehouses}
                   value={destId}
+                  excludeId={sourceId || undefined}
                   disabled={!isEditable}
-                  required
-                  aria-required="true"
-                  onChange={(e) => setDestId(e.target.value)}
-                  className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-                >
-                  <option value="">{t("inventory:stock.transfers.fields.selectWarehouse")}</option>
-                  {warehouses
-                    .filter((w) => w.id !== sourceId)
-                    .map((w) => (
-                      <option key={w.id} value={w.id}>
-                        {w.code} — {isAr && w.libelle_ar ? w.libelle_ar : w.libelle_fr}
-                      </option>
-                    ))}
-                </select>
+                  ariaRequired
+                  placeholder={t("inventory:stock.transfers.fields.selectWarehouse")}
+                  onChange={(next) => setDestId(next)}
+                />
               </div>
 
               <div className="space-y-1.5">

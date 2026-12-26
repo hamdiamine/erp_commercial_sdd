@@ -34,6 +34,7 @@ import {
   TableRow,
   cn
 } from "@repo/ui";
+import { ClientCombobox } from "../../components/client-combobox.js";
 import { Can } from "../../features/auth/can.js";
 import {
   useCreditNotesListQuery,
@@ -69,6 +70,7 @@ export function CreditNotesListPage() {
   const navigate = useNavigate();
 
   const [activeTab, setActiveTab] = React.useState<CreditNoteFilterTab>("ALL");
+  const [clientId, setClientId] = React.useState("");
   const [searchInput, setSearchInput] = React.useState("");
   const [debouncedSearch, setDebouncedSearch] = React.useState("");
   const [dateFrom, setDateFrom] = React.useState("");
@@ -93,6 +95,7 @@ export function CreditNotesListPage() {
     page,
     limit: 20,
     ...(debouncedSearch ? { q: debouncedSearch } : {}),
+    ...(clientId ? { clientId } : {}),
     ...(statusFilter ? { statut: statusFilter } : {}),
     ...(dateFrom ? { dateFrom } : {}),
     ...(dateTo ? { dateTo } : {})
@@ -433,6 +436,17 @@ export function CreditNotesListPage() {
                 className="ps-9"
               />
             </div>
+
+            <ClientCombobox
+              value={clientId}
+              allowClear
+              className="w-full md:w-64"
+              triggerClassName="h-10"
+              onChange={(nextId) => {
+                setClientId(nextId);
+                setPage(1);
+              }}
+            />
 
             <div className="flex items-center gap-2">
               <Input

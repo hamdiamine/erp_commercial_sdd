@@ -50,9 +50,10 @@ export interface SuppliersFilterParams {
   limit?: number;
 }
 
-export function useSuppliersQuery(filters: SuppliersFilterParams = {}) {
+export function useSuppliersQuery(filters: SuppliersFilterParams = {}, enabled = true) {
   return useQuery({
     queryKey: [...SUPPLIERS_QUERY_KEY, filters],
+    enabled,
     queryFn: async () => {
       const qs = new URLSearchParams();
       if (filters.search?.trim()) qs.set("search", filters.search.trim());
@@ -134,9 +135,10 @@ export interface WarehousesFilterParams {
   search?: string;
 }
 
-export function useWarehousesQuery(filters: WarehousesFilterParams = {}) {
+export function useWarehousesQuery(filters: WarehousesFilterParams = {}, enabled = true) {
   return useQuery({
     queryKey: [...WAREHOUSES_QUERY_KEY, filters],
+    enabled,
     queryFn: async () => {
       const qs = new URLSearchParams();
       if (filters.statut) qs.set("statut", filters.statut);

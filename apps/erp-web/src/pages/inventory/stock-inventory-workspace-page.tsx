@@ -28,6 +28,7 @@ import {
 } from "@repo/ui";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { Can } from "../../features/auth/can.js";
 import {
   useCancelStockInventoryMutation,
@@ -253,23 +254,14 @@ export function StockInventoryWorkspacePage() {
                   <Label htmlFor="inv-depot" required>
                     {t("inventory:stock.inventories.fields.warehouse")}
                   </Label>
-                  <select
+                  <WarehouseCombobox
                     id="inv-depot"
+                    warehouses={warehouses}
                     value={depotId}
-                    required
-                    aria-required="true"
-                    onChange={(e) => setDepotId(e.target.value)}
-                    className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring"
-                  >
-                    <option value="">
-                      {t("inventory:stock.inventories.fields.selectWarehouse")}
-                    </option>
-                    {warehouses.map((w) => (
-                      <option key={w.id} value={w.id}>
-                        {w.code} — {isAr && w.libelle_ar ? w.libelle_ar : w.libelle_fr}
-                      </option>
-                    ))}
-                  </select>
+                    ariaRequired
+                    placeholder={t("inventory:stock.inventories.fields.selectWarehouse")}
+                    onChange={(nextId) => setDepotId(nextId)}
+                  />
                 </div>
 
                 <div className="space-y-1.5">

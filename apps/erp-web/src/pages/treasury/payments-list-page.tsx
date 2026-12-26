@@ -26,6 +26,7 @@ import {
   Skeleton,
   Textarea
 } from "@repo/ui";
+import { ClientCombobox } from "../../components/client-combobox.js";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
 import { Can } from "../../features/auth/can.js";
@@ -65,6 +66,7 @@ export function PaymentsListPage() {
   const lang = i18n.language === "ar" ? "ar" : "fr";
 
   const [tab, setTab] = React.useState<QuickTab>("ALL");
+  const [clientId, setClientId] = React.useState("");
   const [search, setSearch] = React.useState("");
   const [modeFilter, setModeFilter] = React.useState<PaymentMethod | "ALL">("ALL");
   const [dateFrom, setDateFrom] = React.useState("");
@@ -82,6 +84,7 @@ export function PaymentsListPage() {
   const queryFilters = React.useMemo(() => {
     const f: Parameters<typeof usePayments>[0] = { page, limit: 20 };
     if (search.trim()) f.search = search.trim();
+    if (clientId) f.client_id = clientId;
     if (modeFilter !== "ALL") f.mode_reglement = modeFilter;
     if (dateFrom) f.date_debut = dateFrom;
     if (dateTo) f.date_fin = dateTo;
@@ -91,7 +94,7 @@ export function PaymentsListPage() {
     else if (tab === "UNALLOCATED") f.has_unallocated_balance = true;
     else if (tab === "RS_PENDING") f.withholding_cert_status = "EN_ATTENTE";
     return f;
-  }, [page, search, modeFilter, dateFrom, dateTo, tab]);
+  }, [page, search, clientId, modeFilter, dateFrom, dateTo, tab]);
 
   const paymentsQuery = usePayments(queryFilters);
   const certMutation = useUpdateWithholdingCertificate();
@@ -245,6 +248,16 @@ export function PaymentsListPage() {
             className="ps-9"
           />
         </div>
+        <ClientCombobox
+          value={clientId}
+          allowClear
+          className="w-full sm:w-64"
+          triggerClassName="h-10"
+          onChange={(nextId) => {
+            setClientId(nextId);
+            setPage(1);
+          }}
+        />
         <select
           value={modeFilter}
           onChange={(e) => {

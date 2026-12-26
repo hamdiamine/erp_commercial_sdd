@@ -19,6 +19,7 @@ import {
   TableRow
 } from "@repo/ui";
 import { EmptyState, ErrorState } from "../../components/page-states.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { Can } from "../../features/auth/can.js";
 import { useStockLevelsQuery, useWarehousesQuery } from "../../features/inventory/hooks.js";
 import type { StockAlertStatus } from "../../features/inventory/types.js";
@@ -148,22 +149,18 @@ export function StockLevelsPage() {
               />
             </div>
 
-            <select
+            <WarehouseCombobox
+              warehouses={warehouses}
               value={depotId}
-              onChange={(e) => {
-                setDepotId(e.target.value);
+              allowClear
+              clearLabel={t("inventory:stock.levels.allWarehouses")}
+              ariaLabel={t("inventory:stock.levels.columns.warehouse")}
+              className="md:w-64"
+              onChange={(nextId) => {
+                setDepotId(nextId);
                 setPage(1);
               }}
-              aria-label={t("inventory:stock.levels.columns.warehouse")}
-              className="flex h-9 w-full rounded-md border border-input bg-background px-3 py-1 text-sm text-foreground shadow-sm focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring md:w-64"
-            >
-              <option value="">{t("inventory:stock.levels.allWarehouses")}</option>
-              {warehouses.map((w) => (
-                <option key={w.id} value={w.id}>
-                  {w.code} — {isAr && w.libelle_ar ? w.libelle_ar : w.libelle_fr}
-                </option>
-              ))}
-            </select>
+            />
 
             <label className="flex items-center gap-2 whitespace-nowrap text-sm text-foreground">
               <Checkbox

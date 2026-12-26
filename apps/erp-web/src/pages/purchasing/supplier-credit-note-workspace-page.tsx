@@ -7,6 +7,8 @@ import { Badge, Button, Card, CardContent, Input, Label, Skeleton } from "@repo/
 import { LinkedDocumentsBar } from "../../components/document-links/linked-documents-bar.js";
 import { ErrorState } from "../../components/page-states.js";
 import { RequiredFieldsLegend } from "../../components/required-fields-legend.js";
+import { SupplierCombobox } from "../../components/supplier-combobox.js";
+import { WarehouseCombobox } from "../../components/warehouse-combobox.js";
 import { Can } from "../../features/auth/can.js";
 import { useSuppliersQuery, useWarehousesQuery } from "../../features/inventory/hooks.js";
 import {
@@ -294,21 +296,17 @@ export function SupplierCreditNoteWorkspacePage() {
               <Label required htmlFor="avf-supplier">
                 {t("purchasing:common.supplier")}
               </Label>
-              <select
+              <SupplierCombobox
                 id="avf-supplier"
+                statut="ACTIF"
+                fallbackSupplier={selectedSupplier}
                 disabled={readOnly || Boolean(factureOrigineId)}
-                aria-required="true"
+                ariaRequired
                 value={fournisseurId}
-                onChange={(e) => setFournisseurId(e.target.value)}
-                className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-              >
-                <option value="">{t("purchasing:common.selectSupplier")}</option>
-                {suppliers.map((s) => (
-                  <option key={s.id} value={s.id}>
-                    {s.code} — {s.raison_sociale}
-                  </option>
-                ))}
-              </select>
+                placeholder={t("purchasing:common.selectSupplier")}
+                triggerClassName="h-10"
+                onChange={(sid) => setFournisseurId(sid)}
+              />
             </div>
 
             <div className="space-y-1.5">
@@ -393,21 +391,16 @@ export function SupplierCreditNoteWorkspacePage() {
                 <Label required htmlFor="avf-warehouse">
                   {t("purchasing:common.warehouse")}
                 </Label>
-                <select
+                <WarehouseCombobox
                   id="avf-warehouse"
+                  warehouses={warehouses}
                   disabled={readOnly}
-                  aria-required="true"
+                  ariaRequired
                   value={depotId}
-                  onChange={(e) => setDepotId(e.target.value)}
-                  className="flex h-10 w-full rounded-md border border-input bg-background px-3 py-2 text-sm text-foreground focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-ring disabled:opacity-60"
-                >
-                  <option value="">{t("purchasing:common.selectWarehouse")}</option>
-                  {warehouses.map((w) => (
-                    <option key={w.id} value={w.id}>
-                      {w.code} — {w.libelle_fr}
-                    </option>
-                  ))}
-                </select>
+                  placeholder={t("purchasing:common.selectWarehouse")}
+                  triggerClassName="h-10"
+                  onChange={(nextId) => setDepotId(nextId)}
+                />
               </div>
             ) : null}
           </div>

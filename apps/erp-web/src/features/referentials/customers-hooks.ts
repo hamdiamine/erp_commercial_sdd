@@ -49,9 +49,10 @@ function buildQueryString(filters: CustomersFilterParams): string {
   return qs.toString();
 }
 
-export function useCustomersQuery(filters: CustomersFilterParams = {}) {
+export function useCustomersQuery(filters: CustomersFilterParams = {}, enabled = true) {
   return useQuery({
     queryKey: [...CUSTOMERS_QUERY_KEY, filters],
+    enabled,
     queryFn: async () => {
       const suffix = buildQueryString(filters);
       return apiRequest<PaginatedCustomersResponse>(
